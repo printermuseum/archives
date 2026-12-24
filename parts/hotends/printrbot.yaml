@@ -1,0 +1,119 @@
+maker: Printrbot
+parts:
+- id: ubis
+  name: Ubis hot end
+  designer: Carl Ubis
+  summary: The ceramic-topped hot end on every early Printrbot. Carl Ubis designed it and kept the heater wire that others
+    had given up.
+  known_by: '2012-03-17'
+  released_note: In the shop at US$59 on 17 March 2012, as "the original Ubis Hot End which is used on all printrbots".
+  facts:
+  - label: Heater
+    value: Nichrome wire on a brass barrel
+    sources:
+    - ub12
+  - label: Heat barrier
+    value: PEEK, with a ceramic insulator
+    sources:
+    - ub12
+  - label: Filament
+    value: 3 mm, and 1.75 mm by March 2013
+    sources:
+    - ub12
+    - ub175
+  used_in:
+  - printrbot/lc
+  - printrbot/plus
+  - printrbot/go-large
+  - printrbot/jr-v2
+  - printrbot/simple
+  - printrbot/simple-makers-kit
+  - printrbot/simple-metal
+  note: A 3 mm version with a heater cartridge was sold as well.
+  sources:
+  - ub12
+  - ub175
+- id: metal-ubis
+  name: Metal Ubis
+  summary: The first Ubis without PEEK. It was cheaper to make and could print hotter, but it needed a fan.
+  known_by: '2015-03-15'
+  released_note: On sale by 15 March 2015.
+  based_on:
+  - name: Ubis hot end
+    part: printrbot/ubis
+    sources:
+    - ubm
+  facts:
+  - label: Highest temperature
+    value: 300 °C
+    sources:
+    - ubm
+  - label: Heat barrier
+    value: Stainless steel
+    sources:
+    - ubm
+  - label: Heater
+    value: Nichrome wire
+    sources:
+    - ubm
+  used_in:
+  - printrbot/pro
+  sources:
+  - ubm
+- id: ubis-13s
+  name: Ubis 13 and 13S
+  summary: Printrbot's last hot end. The 13S went back to a PTFE and PEEK middle, so it needed no fan and was easier to
+    live with.
+  known_by: '2015-10-11'
+  released_note: Nozzles for the Ubis 13 were in the shop on 11 October 2015, and the 13S by 12 January 2016.
+  based_on:
+  - name: Metal Ubis
+    part: printrbot/metal-ubis
+    sources:
+    - ub13s
+  facts:
+  - label: Heat barrier
+    value: PTFE, with a PEEK insulator round the heater
+    sources:
+    - ub13s
+  - label: Nozzle
+    value: 0.4 mm
+    sources:
+    - ub13s
+  used_in:
+  - printrbot/play
+  - printrbot/metal-plus
+  sources:
+  - ub13s
+  - ub13
+sources:
+- id: ub12
+  title: 'Printrbot shop: Ubis Hot End (archived 2012-03-17)'
+  url: https://web.archive.org/web/20120317060150/http://printrbot.com:80/shop/ubis-hot-end/
+  kind: manufacturer
+  date: '2012-03-17'
+  note: Read 2026-12-24.
+- id: ub175
+  title: 'Printrbot shop: 1.75mm Ubis Ceramic Hot End (archived 2013-03-03)'
+  url: https://web.archive.org/web/20130303003212/http://printrbot.com:80/shop/1-75mm-ubis-ceramic-hot-end/
+  kind: manufacturer
+  date: '2013-03-03'
+  note: Read 2026-12-24.
+- id: ubm
+  title: 'Printrbot shop: Metal Ubis Hot End (archived 2015-04-18)'
+  url: https://web.archive.org/web/20150418100809/https://printrbot.com/shop/metal-ubis-hot-end-2/
+  kind: manufacturer
+  date: '2015-04-18'
+  note: Read 2026-12-24.
+- id: ub13s
+  title: 'Printrbot shop: Ubis 13S Hot End (archived 2016-01-12)'
+  url: https://web.archive.org/web/20160112222055/http://printrbot.com/shop/ubis-13-s-hot-end/
+  kind: manufacturer
+  date: '2016-01-12'
+  note: Read 2026-12-24.
+- id: ub13
+  title: 'Printrbot shop: Hot End Tips for the Ubis 13 Metal Hot End (archived 2015-10-11)'
+  url: https://web.archive.org/web/20151011050111/http://printrbot.com/shop/hot-end-tips-for-the-ubis-13-metal-hot-end/
+  kind: manufacturer
+  date: '2015-10-11'
+  note: Only the title and archive date were used.

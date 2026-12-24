@@ -1,0 +1,140 @@
+maker: RepRap project
+parts:
+- id: thermoplast-2
+  name: Thermoplast extruder, version 2
+  designer: Adrian Bowyer, on an idea by Vik Olliver
+  summary: The RepRap project's early printing head. A brass nozzle heated by wire sat below a PTFE tube, which kept the
+    heat from climbing.
+  released: 2005-11
+  released_note: The wiki page was started on 2 November 2005.
+  facts:
+  - label: Filament
+    value: 3 mm
+    sources:
+    - darwin
+  - label: Heat barrier
+    value: PTFE, so no hotter than 250 °C
+    sources:
+    - thermo
+  - label: Line width
+    value: About 0.5 mm
+    sources:
+    - thermo
+  open: full
+  files:
+  - title: RepRap wiki page
+    url: https://reprap.org/wiki/ThermoplastExtruder
+  sources:
+  - thermo
+- id: darwin
+  name: Darwin extruder barrel
+  designer: Adrian Bowyer
+  summary: The hot end of the first complete RepRap printer. PTFE both insulated it and held it up, and that turned out
+    to be its weak point.
+  released: 2007-05
+  released_note: The wiki page was started on 6 May 2007.
+  based_on:
+  - name: Thermoplast extruder, version 2
+    part: reprap/thermoplast-2
+    sources:
+    - thermo
+  facts:
+  - label: Filament
+    value: 3 mm
+    sources:
+    - darwin
+  - label: Heat barrier
+    value: PTFE, pinned in the clamp
+    sources:
+    - darwin
+  open: full
+  files:
+  - title: RepRap wiki page
+    url: https://reprap.org/wiki/RepRapOneDarwinThermoplastExtruder
+  used_in:
+  - reprap/darwin
+  sources:
+  - darwin
+- id: geared-nozzle
+  name: Geared extruder nozzle
+  designer: Adrian Bowyer
+  summary: PEEK took over the job of holding the nozzle, so the soft PTFE only had to insulate. It also put a resistor in
+    a metal block in place of hand-wound heater wire. Other designers built on this plan.
+  released: 2010-06
+  released_note: The wiki page was started on 20 June 2010.
+  based_on:
+  - name: Darwin extruder barrel
+    part: reprap/darwin
+    note: The same project, two generations on.
+    sources:
+    - geared
+  facts:
+  - label: Heat barrier
+    value: PTFE, with a PEEK support taking the load
+    sources:
+    - geared
+  - label: Heater
+    value: 6.8 ohm wire-wound resistor in a brass block
+    sources:
+    - geared
+  open: full
+  licence: GPL
+  files:
+  - title: RepRap wiki page
+    url: https://reprap.org/wiki/Geared_extruder_nozzle
+  sources:
+  - geared
+- id: mini-extruder
+  name: RepRap Universal Mini Extruder hot end
+  designer: Adrian Bowyer
+  summary: An early hot end for thin 1.75 mm filament, with parts that push together and a PTFE liner that can be changed.
+    A fan with a duct kept the top cool.
+  released: 2011-01
+  released_note: The wiki page was started on 13 January 2011.
+  based_on:
+  - name: Geared extruder nozzle
+    part: reprap/geared-nozzle
+    note: By the same designer. The page names Jstkatz for the filament drive.
+    sources:
+    - mini
+  facts:
+  - label: Filament
+    value: 1.75 mm
+    sources:
+    - mini
+  - label: Cooling
+    value: Fan with a duct
+    sources:
+    - mini
+  open: full
+  licence: GPL
+  files:
+  - title: OpenSCAD files
+    url: https://github.com/reprap/huxley/tree/master/OpenSCAD-huxley
+  sources:
+  - mini
+sources:
+- id: thermo
+  title: 'RepRap wiki: ThermoplastExtruder'
+  url: https://reprap.org/wiki/ThermoplastExtruder
+  kind: community
+  date: '2015-01-05'
+  note: First written 2005-11-02. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: darwin
+  title: 'RepRap wiki: RepRapOneDarwinThermoplastExtruder'
+  url: https://reprap.org/wiki/RepRapOneDarwinThermoplastExtruder
+  kind: community
+  date: '2012-06-15'
+  note: First written 2007-05-06. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: geared
+  title: 'RepRap wiki: Geared extruder nozzle'
+  url: https://reprap.org/wiki/Geared_extruder_nozzle
+  kind: community
+  date: '2018-11-30'
+  note: First written 2010-06-20. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: mini
+  title: 'RepRap wiki: RepRap Universal Mini Extruder'
+  url: https://reprap.org/wiki/RepRap_Universal_Mini_Extruder
+  kind: community
+  date: '2015-11-22'
+  note: First written 2011-01-13. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.

@@ -1,0 +1,198 @@
+maker: MakerBot Industries
+parts:
+- id: mk3
+  name: Plastruder MK3
+  summary: 'The head of MakerBot''s first kits. It was close to the RepRap design: heater wire on a barrel, with a plastic
+    insulator above.'
+  released: 2009-04
+  released_note: The kit was on pre-sale in March 2009, to ship by 15 April. The shop called it MK3 in May 2009.
+  based_on:
+  - name: Darwin extruder barrel
+    part: reprap/darwin
+    note: MakerBot says it was developed as part of the RepRap project.
+    sources:
+    - mb3
+  facts:
+  - label: Heater
+    value: Nichrome wire
+    sources:
+    - mb3
+  - label: Filament
+    value: 3 mm
+    sources:
+    - mb4
+  open: full
+  sources:
+  - mb3
+  - mbpre
+- id: mk4
+  name: Plastruder MK4
+  summary: A revision of the MK3 with the same general layout.
+  known_by: '2009-12-05'
+  released_note: MakerGear sold parts for it on 5 December 2009.
+  based_on:
+  - name: Plastruder MK3
+    part: makerbot/mk3
+    note: MakerGear sold the same spare parts for both.
+    sources:
+    - mgparts
+  facts:
+  - label: Filament
+    value: 3 mm
+    sources:
+    - mb4
+  - label: Fastest feed
+    value: 16 mm of filament a second
+    sources:
+    - mb4
+  open: full
+  sources:
+  - mb4
+  - mgparts
+- id: mk5
+  name: Plastruder MK5
+  summary: A full redesign, based on what users said about the MK4. Two screw-on resistors replaced the heater wire, and
+    the hot part was all stainless steel. Its PTFE tube down to the tip gave Brian Reifsnyder the idea for the J-Head liner.
+  known_by: '2010-09-17'
+  released_note: In the shop at US$185 on 17 September 2010.
+  based_on:
+  - name: Plastruder MK4
+    part: makerbot/mk4
+    sources:
+    - mb5
+  facts:
+  - label: Heater
+    value: Two power resistors
+    sources:
+    - mb5
+  - label: Hot part
+    value: Stainless steel
+    sources:
+    - mb5
+  open: full
+  used_in:
+  - makerbot/thing-o-matic
+  sources:
+  - mb5
+  - jhead
+- id: mk6
+  name: StepStruder MK6
+  summary: MakerBot moved to a stepper motor. It brought nozzles without the long tip, coated in Teflon, that also fitted
+    the MK5.
+  known_by: '2011-04-10'
+  released_note: Its nozzles were in the shop on 10 April 2011.
+  based_on:
+  - name: Plastruder MK5
+    part: makerbot/mk5
+    note: The nozzles fit both.
+    sources:
+    - mb6
+  facts:
+  - label: Nozzle
+    value: 0.4 to 1.0 mm, Teflon coated
+    sources:
+    - mb6
+  sources:
+  - mb6
+- id: mk7
+  name: StepStruder MK7
+  summary: MakerBot's first head for 1.75 mm filament.
+  known_by: '2011-09-25'
+  released_note: Its nozzle was in the shop on 25 September 2011.
+  based_on:
+  - name: StepStruder MK6
+    part: makerbot/mk6
+    sources:
+    - mb7
+  facts:
+  - label: Filament
+    value: 1.75 mm
+    sources:
+    - mb7
+  used_in:
+  - makerbot/thing-o-matic
+  sources:
+  - mb7
+  - mb7n
+- id: mk8
+  name: MK8
+  summary: 'The follow-up to the MK7. Its name lives on: many makers still sell "MK8" nozzles and extruders, most of them
+    never made by MakerBot.'
+  known_by: '2012-06-18'
+  released_note: QU-BD called its own extruder "based on the Makerbot Mk7/8" by 18 June 2012. The nozzle was in MakerBot's
+    shop on 6 March 2013.
+  based_on:
+  - name: StepStruder MK7
+    part: makerbot/mk7
+    sources:
+    - qubd
+  note: No page that dates its first sale was found.
+  sources:
+  - mb8
+  - qubd
+sources:
+- id: mb3
+  title: 'MakerBot store: Plastruder MK3 Kit (archived 2009-05-17)'
+  url: https://web.archive.org/web/20090517104424/http://store.makerbot.com:80/featured-products/plastruder-kit-mk3.html
+  kind: manufacturer
+  date: '2009-05-17'
+  note: Read 2026-12-24.
+- id: mbpre
+  title: 'MakerBot store: Plastruder Kit Presale (archived 2009-03-21)'
+  url: https://web.archive.org/web/20090321034035/http://store.makerbot.com:80/featured-products/plastruder-kit-presale.html
+  kind: manufacturer
+  date: '2009-03-21'
+  note: Read 2026-12-24.
+- id: mb4
+  title: 'MakerBot wiki: Plastruder MK4 (archived 2010-12-06)'
+  url: https://web.archive.org/web/20101206102813/http://wiki.makerbot.com:80/plastruder-mk4
+  kind: manufacturer
+  date: '2010-12-06'
+  note: Read 2026-12-24.
+- id: mgparts
+  title: 'MakerGear: Plastruder Parts (archived 2009-12-05)'
+  url: https://web.archive.org/web/20091205095544/http://www.makergear.com:80/products/plastruder-replacement-parts
+  kind: manufacturer
+  date: '2009-12-05'
+  note: Read 2026-12-24.
+- id: mb5
+  title: 'MakerBot store: Plastruder MK5 Complete Kit (archived 2010-09-17)'
+  url: https://web.archive.org/web/20100917111712/http://store.makerbot.com:80/featured-products/plastruder-mk5.html
+  kind: manufacturer
+  date: '2010-09-17'
+  note: Read 2026-12-24.
+- id: jhead
+  title: 'RepRap wiki: J Head Nozzle'
+  url: https://reprap.org/wiki/J_Head_Nozzle
+  kind: community
+  date: '2023-12-20'
+  note: First written 2011-05-05. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: mb6
+  title: 'MakerBot store: MK6 Nozzle (archived 2011-04-10)'
+  url: https://web.archive.org/web/20110410182522/http://store.makerbot.com:80/makerbot-mk6-nozzle-teflon-coated-0-40mm-width.html
+  kind: manufacturer
+  date: '2011-04-10'
+  note: Read 2026-12-24.
+- id: mb7
+  title: 'Make: MakerBot Releases MK7 Stepstruder'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/makerbot-releases-mk7-stepstruder
+  kind: review
+  note: Read 2026-12-24.
+- id: mb7n
+  title: 'MakerBot store: MK7 nozzle (archived 2011-09-25)'
+  url: https://web.archive.org/web/20110925030118/http://store.makerbot.com:80/makerbotr-mk7-4mm-nozzle.html
+  kind: manufacturer
+  date: '2011-09-25'
+  note: Only the address and archive date were used.
+- id: mb8
+  title: 'MakerBot store: MK8 nozzle (archived 2013-03-06)'
+  url: https://web.archive.org/web/20130306001156/http://store.makerbot.com:80/makerbotr-mk8-4mm-nozzle.html
+  kind: manufacturer
+  date: '2013-03-06'
+  note: Read 2026-12-24.
+- id: qubd
+  title: 'QU-BD: MBG Extruder (archived 2012-06-18)'
+  url: https://web.archive.org/web/20120618202702/http://www.qu-bd.com:80/portfolio-view/mbg-extruder/
+  kind: manufacturer
+  date: '2012-06-18'
+  note: Read 2026-12-24.

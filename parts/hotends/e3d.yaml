@@ -1,0 +1,332 @@
+maker: E3D-Online
+about: Started in 2012 on the Isle of Wight by Sanjay Mortimer, David Lamb and Joshua Rowley.
+parts:
+- id: v4
+  name: E3D v4
+  designer: Sanjay Mortimer and David Lamb
+  summary: The hot end that made all-metal normal. Two teachers, Sanjay Mortimer and David Lamb, made the first batch with
+    the machines at their school, and it sold out in 48 hours.
+  released: '2012'
+  released_note: Year given by E3D. In March 2013 the kit cost £32.
+  facts:
+  - label: Type
+    value: All metal, no PEEK or PTFE
+    sources:
+    - e3d13
+  - label: Cooling
+    value: Fan, always on
+    sources:
+    - e3d13
+  - label: Heater
+    value: Cartridge
+    sources:
+    - e3d13
+  note: E3D calls it the V4. No page about earlier versions was found.
+  sources:
+  - e3dabout
+  - e3d13
+  - tct
+- id: v5
+  name: E3D v5
+  summary: Printer makers began to fit this one. It was tall and safe, and needed a printed duct for its fan.
+  known_by: '2013'
+  released_note: E3D wrote in May 2014 that it came out "last year".
+  based_on:
+  - name: E3D v4
+    part: e3d/v4
+    sources:
+    - e3dabout
+  facts:
+  - label: Type
+    value: All metal
+    sources:
+    - e3d14
+  - label: Filament
+    value: 1.75 or 3 mm
+    sources:
+    - e3d14
+  - label: Price
+    value: £44 to £48.80, January 2014
+    sources:
+    - e3d14
+  licence: CC BY-NC-SA 3.0
+  sources:
+  - v6
+  - e3d14
+- id: kraken
+  name: Kraken
+  summary: Four nozzles on one block, cooled with water.
+  known_by: '2013'
+  released_note: Year given by E3D. It was in the shop at £135 in January 2014.
+  based_on:
+  - name: E3D v5
+    part: e3d/v5
+    sources:
+    - e3d14
+  facts:
+  - label: Nozzles
+    value: Four
+    sources:
+    - e3d14
+  - label: Cooling
+    value: Water
+    sources:
+    - e3d14
+  sources:
+  - e3d14
+  - chim
+  - e3dabout
+- id: v6
+  name: E3D v6
+  summary: Shorter, lighter and easier to put together than the v5. Its nozzle and heater block became the pattern for the
+    whole trade, and "V6 type" is still how others describe theirs.
+  released: '2014-05-15'
+  based_on:
+  - name: E3D v5
+    part: e3d/v5
+    sources:
+    - v6
+  facts:
+  - label: Type
+    value: All metal
+    sources:
+    - lite
+  - label: Heater
+    value: Cartridge in a clamp
+    sources:
+    - v6
+    - chim
+  - label: Mount
+    value: Groove mount
+    sources:
+    - e3dgroove
+  used_in:
+  - prusa/mk2
+  - prusa/mk2s
+  - prusa/mk3
+  - prusa/mk3s
+  - prusa/mk3s-plus
+  - e3d/toolchanger
+  - ultibots/kossel-250-v-slot
+  sources:
+  - v6
+  - e3dabout
+  - revoew
+- id: chimera
+  name: Chimera and Cyclops
+  summary: Two filaments in one compact head. The Chimera has two nozzles; the Cyclops brings both filaments to one.
+  released: '2014-11-27'
+  released_note: Date of E3D's announcement. Its history page puts them in 2013.
+  based_on:
+  - name: Kraken
+    part: e3d/kraken
+    sources:
+    - chim
+  - name: E3D v6
+    part: e3d/v6
+    sources:
+    - chim
+  facts:
+  - label: Cooling
+    value: One air-cooled heat sink for both
+    sources:
+    - chim
+  - label: Nozzles
+    value: Two on the Chimera, one on the Cyclops
+    sources:
+    - chim
+  sources:
+  - chim
+  - e3dabout
+- id: volcano
+  name: Volcano
+  summary: A longer heater block and nozzle that melt more plastic at once.
+  released: '2014-12-17'
+  based_on:
+  - name: E3D v6
+    part: e3d/v6
+    sources:
+    - volc
+  facts:
+  - label: Nozzle
+    value: 0.6 to 1.2 mm
+    sources:
+    - volc
+  - label: Fits
+    value: v6, Chimera, Kraken, Titan Aero
+    sources:
+    - volc
+  note: The SuperVolcano of 2018 went further. E3D gives it up to 11 times the flow of a v6.
+  sources:
+  - volc
+- id: lite6
+  name: E3D Lite6
+  summary: A cheaper v6 with a PTFE liner. E3D priced it below many copies of its own hot end.
+  released: '2015-04-01'
+  based_on:
+  - name: E3D v6
+    part: e3d/v6
+    sources:
+    - lite
+  facts:
+  - label: Highest temperature
+    value: 240 °C
+    sources:
+    - lite
+  - label: Price
+    value: £21.50
+    sources:
+    - lite
+  sources:
+  - lite
+- id: titan-aero
+  name: Titan Aero
+  summary: Hot end and extruder in one short unit, for printers with the motor on the head.
+  released: '2017'
+  released_note: Year given by E3D. Thomas Sanladerer reviewed it on 23 April 2017.
+  based_on:
+  - name: E3D v6
+    part: e3d/v6
+    sources:
+    - e3dabout
+  used_in:
+  - lulzbot/mini-2
+  - lulzbot/taz-workhorse
+  - lulzbot/taz-pro
+  - lulzbot/taz-pro-xt
+  - ultibots/d300vs-plus
+  sources:
+  - e3dabout
+  - tomaero
+- id: hemera
+  name: Hemera
+  summary: The next all-in-one, with two driven gears gripping the filament. It was first shown as "Hermes".
+  known_by: '2019-10-20'
+  released_note: Joel Telling showed it on 20 October 2019. E3D's history page puts it in 2020.
+  based_on:
+  - name: Titan Aero
+    part: e3d/titan-aero
+    sources:
+    - e3dabout
+  facts:
+  - label: Drive
+    value: Two gears
+    sources:
+    - e3dabout
+  sources:
+  - e3dabout
+  - joelhem
+  - tomhem
+- id: revo
+  name: Revo
+  summary: The nozzle and the heat break are one piece that unscrews by hand, cold, without tools. It ended the hot, fiddly
+    nozzle change.
+  released: 2021-09
+  released_note: Electronics Weekly reported it on 30 September 2021.
+  based_on:
+  - name: E3D v6
+    part: e3d/v6
+    sources:
+    - revo
+  facts:
+  - label: Nozzle change
+    value: By hand, at room temperature
+    sources:
+    - revo
+  - label: Weight
+    value: The Revo Micro is half as heavy as a v6
+    sources:
+    - revo
+  note: High-flow nozzles for it came in 2023.
+  sources:
+  - revo
+  - revoew
+  - e3dabout
+  - tomhf
+sources:
+- id: e3dabout
+  title: 'E3D: About us'
+  url: https://e3d-online.com/pages/about-us
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: e3d13
+  title: E3D front page (archived 2013-03-06)
+  url: https://web.archive.org/web/20130306091348/http://e3d-online.com:80/
+  kind: manufacturer
+  date: '2013-03-06'
+  note: Read 2026-12-24.
+- id: tct
+  title: 'TCT Magazine: Ten years of E3D, interview with Joshua Rowley'
+  url: https://www.tctmagazine.com/ten-years-of-e3d-interview-co-founder-joshua-rowley/
+  kind: review
+  note: Read 2026-12-24.
+- id: v6
+  title: 'E3D blog, 15 May 2014: The E3D v6 HotEnd Design and Details (archived 2019-09-20)'
+  url: https://web.archive.org/web/20190920094026/https://e3d-online.com/blog/2014/05/15/v6-blog-announcement
+  kind: manufacturer
+  date: '2019-09-20'
+  note: Read 2026-12-24.
+- id: e3d14
+  title: E3D front page (archived 2014-01-26)
+  url: https://web.archive.org/web/20140126114448/http://e3d-online.com:80/
+  kind: manufacturer
+  date: '2014-01-26'
+  note: Read 2026-12-24.
+- id: chim
+  title: 'E3D blog, 27 November 2014: Introducing the legendary Cyclops and Chimera (archived 2019-09-20)'
+  url: https://web.archive.org/web/20190920093839/https://e3d-online.com/blog/2014/11/27/chimera-cyclops/
+  kind: manufacturer
+  date: '2019-09-20'
+  note: Read 2026-12-24.
+- id: revoew
+  title: 'Electronics Weekly: E3D 3D printing hot-end has tool-free nozzle change'
+  url: https://www.electronicsweekly.com/news/products/emech-enclosures/uk-made-e3d-3d-printing-hot-end-tool-free-nozzle-change-2021-09/
+  kind: review
+  date: '2021-09-30'
+  note: Read 2026-12-24.
+- id: lite
+  title: 'E3D blog, 1 April 2015: Lite6 (archived 2019-09-21)'
+  url: https://web.archive.org/web/20190921214711/https://e3d-online.com/blog/2015/04/01/lite6-for-all/
+  kind: manufacturer
+  date: '2019-09-21'
+  note: Read 2026-12-24.
+- id: e3dgroove
+  title: 'E3D: We need to talk to you about groovemount'
+  url: https://e3d-online.com/blogs/news/hi-e3d-here-we-need-to-talk-to-you-about-groovemount
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: volc
+  title: 'E3D blog, 17 December 2014: Volcano (archived 2019-09-21)'
+  url: https://web.archive.org/web/20190921180415/https://e3d-online.com/blog/2014/12/17/volcano/
+  kind: manufacturer
+  date: '2019-09-21'
+  note: Read 2026-12-24.
+- id: tomaero
+  title: 'Thomas Sanladerer: My take on the E3D Titan Aero!'
+  url: https://www.youtube.com/watch?v=WzaP-ynI-Oo
+  kind: review
+  date: '2017-04-23'
+  note: Only the title and date were used.
+- id: joelhem
+  title: 'Joel Telling (3D Printing Nerd): First Look at the E3D Hemera 3D Printer Extruder'
+  url: https://www.youtube.com/watch?v=q2ZAFQhTBdE
+  kind: review
+  date: '2019-10-20'
+  note: Only the title and date were used.
+- id: tomhem
+  title: 'Thomas Sanladerer: How to upgrade the Anet A8 to E3D Hemera and Marlin 2.0! #FormerlyKnownAsHermes'
+  url: https://www.youtube.com/watch?v=0tzpdNVskBQ
+  kind: review
+  date: '2019-11-30'
+  note: Only the title and date were used.
+- id: revo
+  title: 'E3D: Introducing RapidChange Revo'
+  url: https://e3d-online.com/blogs/news/rapidchangerevo
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: tomhf
+  title: 'Thomas Sanladerer: Testing E3D''s new Revo High Flow nozzle to its limits!'
+  url: https://www.youtube.com/watch?v=S_ILPuO9358
+  kind: review
+  date: '2023-05-31'
+  note: Only the title and date were used.

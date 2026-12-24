@@ -1,0 +1,116 @@
+maker: MakerGear
+parts:
+- id: groovemount
+  name: Hybrid GrooveMount
+  summary: A PEEK holder with a PTFE core and a groove cut round it, held in a slotted plate. The groove became the usual
+    way to mount a hot end, on J-Heads, on E3D's and on most others.
+  released: '2010'
+  released_note: MakerGear says it had used them "since the beginning of 2010".
+  facts:
+  - label: Heat barrier
+    value: PEEK with PTFE inside
+    sources:
+    - mggm
+  - label: Size
+    value: 27 mm long, 16 mm wide, 12 mm at the groove
+    sources:
+    - mggm
+  - label: Highest temperature
+    value: 250 °C
+    sources:
+    - mgv3
+  used_in:
+  - makergear/mosaic
+  - makergear/prusa-mendel
+  - kossel/rostock
+  note: E3D writes that the groove was meant for fixing a hot end to laser-cut wood. There was never a written standard;
+    the RepRap wiki lists the sizes that most makers share.
+  sources:
+  - mggm
+  - mgv3
+  - e3dgroove
+  - groove
+- id: bighead
+  name: BigHead Plastruder v2
+  summary: A complete hot end that worked out of the box, tested before it was sent.
+  known_by: '2010-06-28'
+  released_note: In the shop at US$120 on 28 June 2010.
+  based_on:
+  - name: Plastruder MK4
+    part: makerbot/mk4
+    note: MakerGear began with replacement parts for MakerBot's MK3 and MK4.
+    sources:
+    - mgparts
+  facts:
+  - label: Heater
+    value: MakerGear HeatCore
+    sources:
+    - mgpl
+  - label: Nozzle
+    value: 0.25 to 0.5 mm
+    sources:
+    - mgpl
+  - label: Mount
+    value: Groove mount
+    sources:
+    - mgpl
+  sources:
+  - mgpl
+- id: v4
+  name: V4 hot end
+  summary: The version for MakerGear's later printers.
+  known_by: '2015-05-18'
+  released_note: Its notes were online on 18 May 2015, before the extruder was in production.
+  based_on:
+  - name: Hybrid GrooveMount
+    part: makergear/groovemount
+    note: The V3 with this mount came before it.
+    sources:
+    - mgv4
+  used_in:
+  - makergear/m3-se
+  - makergear/m3-id
+  sources:
+  - mgv4
+sources:
+- id: mggm
+  title: 'MakerGear: GrooveMounts (archived 2010-12-08)'
+  url: https://web.archive.org/web/20101208034737/http://www.makergear.com:80/products/groovemounts
+  kind: manufacturer
+  date: '2010-12-08'
+  note: Read 2026-12-24.
+- id: mgv3
+  title: 'MakerGear: V3b Hybrid GrooveMount (archived 2016-08-31)'
+  url: https://web.archive.org/web/20160831175724/http://www.makergear.com:80/products/v3-groovemount
+  kind: manufacturer
+  date: '2016-08-31'
+  note: Read 2026-12-24.
+- id: e3dgroove
+  title: 'E3D: We need to talk to you about groovemount'
+  url: https://e3d-online.com/blogs/news/hi-e3d-here-we-need-to-talk-to-you-about-groovemount
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: groove
+  title: 'RepRap wiki: Groove Mount'
+  url: https://reprap.org/wiki/Groove_Mount
+  kind: community
+  date: '2014-09-29'
+  note: First written 2014-03-15. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: mgpl
+  title: 'MakerGear: Plastruders (archived 2010-06-28)'
+  url: https://web.archive.org/web/20100628020503/http://www.makergear.com:80/products/plastruder
+  kind: manufacturer
+  date: '2010-06-28'
+  note: Read 2026-12-24.
+- id: mgparts
+  title: 'MakerGear: Plastruder Parts (archived 2009-12-05)'
+  url: https://web.archive.org/web/20091205095544/http://www.makergear.com:80/products/plastruder-replacement-parts
+  kind: manufacturer
+  date: '2009-12-05'
+  note: Read 2026-12-24.
+- id: mgv4
+  title: MakerGear v4 Notes and Documentation (archived 2015-05-18)
+  url: https://web.archive.org/web/20150518000032/http://www.makergear.com:80/pages/makergear-v4-notes-and-documentation
+  kind: manufacturer
+  date: '2015-05-18'
+  note: Read 2026-12-24.

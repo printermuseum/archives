@@ -280,15 +280,17 @@ workflow:
     alive: true
 model:
   status: in-progress
-  note: The factory CAD is ready. A version with working axes is next, then a complete one.
+  note: The axes and the feeder work. A complete version, with moving belts, is next.
   versions:
-    - id: factory
-      kind: factory
-      name: Factory CAD
-      file: model/original-factory.sc
-      summary: Ultimaker's own CAD of the whole Original, imported as published, with its reel and Bowden tube. All 798 bodies came in as closed solids. 121 of Ultimaker's 141 numbered parts are in the file. It leaves out the cables, the power supply leads, the extended feeder plates and eight small parts.
-      camera: { target: [150, 150, 230], yaw: 2.5, pitch: 0.45, distance: 1100 }
+    - id: constrained
+      kind: constrained
+      name: Working axes
+      file: model/original-constrained.sc
+      summary: Ultimaker's own CAD of the whole Original with joints added. Turn the X motor, the Y motor, the Z screw or the feeder motor, or drag an axis. X travels 189 mm, Y 202 mm and Z 200 mm before parts meet. All 798 bodies sit where Ultimaker's file has them.
       based_on: assembly-step
+      assumed:
+        - The joints are ours. Ultimaker's file has none.
+      note: The belts, the Bowden tube and the wires to the head are in the file but stay still when the machine moves. The end switches are drawn rigid and stop X and Y early; without them X travels 213 mm and Y 210 mm. The file leaves out the cables, the power supply leads, the extended feeder plates and eight small parts.
       licence: CC-BY-NC-3.0
       credit: Ultimaker (original CAD)
 sources:

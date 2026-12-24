@@ -1,0 +1,201 @@
+maker: Reifsnyder Precision Works
+parts:
+- id: j-head-mk1
+  name: J-Head Mk I to Mk III
+  designer: Brian Reifsnyder
+  summary: Brian Reifsnyder made the nozzle and heater one piece of brass, and ran a PTFE liner through a PEEK holder right
+    down to it. Fewer parts meant fewer leaks, and it handled PLA better than most.
+  released: 2011-05
+  released_note: The wiki page was started on 5 May 2011. The Mk III was added on 8 September 2011.
+  based_on:
+  - name: ParCan inline heater nozzle
+    part: community/parcan-inline
+    note: For the one-piece nozzle and heater.
+    sources:
+    - jhead
+  - name: Plastruder MK5
+    part: makerbot/mk5
+    note: For the PTFE liner.
+    sources:
+    - jhead
+  facts:
+  - label: Heat barrier
+    value: PEEK with a PTFE liner
+    sources:
+    - jhead
+  - label: Heater
+    value: 5.6 ohm resistor
+    sources:
+    - jhead
+  - label: Highest temperature
+    value: 248 °C
+    sources:
+    - jhead
+  open: partial
+  licence: GPL
+  files:
+  - title: RepRap wiki page with drawings
+    url: https://reprap.org/wiki/J_Head_Nozzle
+  note: Mk II added a hollow screw that holds the liner. Mk III added a heat sink for PLA.
+  sources:
+  - jhead
+- id: j-head-mk4
+  name: J-Head Mk IV
+  designer: Brian Reifsnyder
+  summary: Slots cut through the PEEK holder replaced the heat sink. This is the look people remember, and the one that
+    was copied most.
+  released: 2011-09
+  released_note: Added to the wiki page on 8 September 2011.
+  based_on:
+  - name: J-Head Mk I to Mk III
+    part: reifsnyder/j-head-mk1
+    sources:
+    - jhead
+  facts:
+  - label: Cooling
+    value: Slots in the PEEK holder
+    sources:
+    - jhead
+  open: partial
+  licence: GPL
+  note: Reifsnyder's own collection includes a Chinese copy of the Mk IV from 2012 and one of the Mk V from 2013.
+  sources:
+  - jhead
+  - compare
+- id: j-head-mk5
+  name: J-Head Mk V
+  designer: Brian Reifsnyder
+  summary: Smaller, with a longer melt zone. The RepRap wiki uses the drawing of its groove to show the usual size.
+  released: 2011-10
+  released_note: Added to the wiki page on 31 October 2011.
+  based_on:
+  - name: J-Head Mk IV
+    part: reifsnyder/j-head-mk4
+    sources:
+    - jhead
+  - name: Hybrid GrooveMount
+    part: makergear/groovemount
+    note: For the way it mounts.
+    sources:
+    - groove
+  facts:
+  - label: Groove
+    value: 16 mm holder, 12 mm groove, 4.64 mm wide
+    sources:
+    - groove
+  - label: Filament
+    value: 1.75 or 3 mm
+    sources:
+    - compare
+  open: partial
+  licence: GPL
+  used_in:
+  - reprap/mendel90
+  - kossel/mini-kossel
+  - ultibots/mini-kossel-v-slot
+  note: The Mk V-B has a brass nozzle. The Mk V-BV of November 2012 has a new thermistor, because the old one was no longer
+    made.
+  sources:
+  - jhead
+  - groove
+- id: j-head-mk6
+  name: J-Head Mk VI to Mk 8
+  designer: Brian Reifsnyder
+  summary: A heater cartridge took the place of the resistor. Two thermistors watched each other, so that the printer could
+    switch off if one failed.
+  released: 2012-08
+  released_note: The Mk VI-B was added to the wiki page on 16 August 2012, the Mk 8 on 24 May 2014.
+  based_on:
+  - name: J-Head Mk V
+    part: reifsnyder/j-head-mk5
+    sources:
+    - jhead
+  facts:
+  - label: Heater
+    value: 12 V, 30 W cartridge
+    sources:
+    - jhead
+  open: partial
+  licence: GPL
+  sources:
+  - jhead
+- id: hammerhead
+  name: Hammerhead
+  designer: Brian Reifsnyder
+  summary: A hot end with two heaters for nozzles of 1 mm and up. Reifsnyder kept the plans closed, because of "low quality
+    Chinese counterfeiting" of his earlier ones.
+  released: 2013-11
+  released_note: The wiki page was started on 17 November 2013.
+  based_on:
+  - name: J-Head Mk VI to Mk 8
+    part: reifsnyder/j-head-mk6
+    sources:
+    - hammer
+  facts:
+  - label: Heater
+    value: Two
+    sources:
+    - hammer
+  - label: Nozzle
+    value: 1 mm or more
+    sources:
+    - hammer
+  open: 'no'
+  sources:
+  - hammer
+- id: farmer
+  name: J-Head Farmer
+  designer: Nick Stratton
+  summary: The J-Head name lives on in this all-metal hot end for print farms. It has little in common with the first ones.
+  known_by: '2022-04-05'
+  released_note: On the RepRap wiki's list by 5 April 2022.
+  based_on:
+  - name: J-Head Mk VI to Mk 8
+    part: reifsnyder/j-head-mk6
+    note: The name and the shop.
+    sources:
+    - farmer
+  facts:
+  - label: Type
+    value: All metal
+    sources:
+    - compare
+  - label: Nozzle
+    value: Standard, replaceable
+    sources:
+    - farmer
+  open: unknown
+  sources:
+  - farmer
+  - compare
+sources:
+- id: jhead
+  title: 'RepRap wiki: J Head Nozzle'
+  url: https://reprap.org/wiki/J_Head_Nozzle
+  kind: community
+  date: '2023-12-20'
+  note: First written 2011-05-05. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: compare
+  title: 'RepRap wiki: Hot End Comparison'
+  url: https://reprap.org/wiki/Hot_End_Comparison
+  kind: community
+  date: '2022-04-05'
+  note: First written 2014-03-14. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: groove
+  title: 'RepRap wiki: Groove Mount'
+  url: https://reprap.org/wiki/Groove_Mount
+  kind: community
+  date: '2014-09-29'
+  note: First written 2014-03-15. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: hammer
+  title: 'RepRap wiki: Hammerhead Nozzle'
+  url: https://reprap.org/wiki/Hammerhead_Nozzle
+  kind: community
+  date: '2015-08-24'
+  note: First written 2013-11-17. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: farmer
+  title: 'hotends.com: J-Head Farmer (archived 2023-02-07)'
+  url: https://web.archive.org/web/20230207050751/https://hotends.com/
+  kind: manufacturer
+  date: '2023-02-07'
+  note: Read 2026-12-24.
