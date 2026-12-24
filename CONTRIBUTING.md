@@ -78,6 +78,8 @@ node tools/commons-photo.mjs brands/<brand>/<machine> "File:<Commons file>.jpg" 
 node tools/add-photo.mjs brands/<brand>/<machine> <url or file> [--plain] --caption "…" --licence "CC BY-SA 4.0" --credit "…" --origin-url <page>
 ```
 
+A plain grey studio background becomes white with `python3 tools/whiten-photo.py IN OUT`.
+
 Both resize the photo, record its licence, author and source, and add it to `photos.yaml`. `add-photo` also strips
 metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lists its credit.
 
