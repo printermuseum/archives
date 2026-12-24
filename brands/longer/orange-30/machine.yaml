@@ -1,0 +1,131 @@
+id: orange-30
+brand: longer
+name: "Orange 30"
+tagline: "2K resin printer that started on Kickstarter"
+summary: "The Orange 30 is Longer’s 2K resin printer from 2019, sold first on Kickstarter. It prints 120 × 68 × 170 mm with pixels of about 47 µm. It prints from a USB drive and warns when it gets too hot."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2019-06"
+  display: "June 2019"
+  confidence: sourced
+  sources: [ orange-30-news ]
+  note: "The launch was reported on 6 June 2019."
+price:
+  value: 450
+  display: "US$450 (planned retail price, June 2019)"
+  confidence: sourced
+  sources: [ orange-30-news ]
+  note: "All3DP saw it for about US$300 in February 2020. US$189 in January 2021 (source orange-30-page)."
+key_facts:
+  - value: "120 × 68 × 170"
+    label: "build volume, mm"
+  - value: "47.25 µm"
+    label: "pixel size"
+  - value: "US$450"
+    label: "planned price, 2019"
+specs:
+  build_volume:
+    value: { x: 120, y: 68, z: 170 }
+    display: "120 × 68 × 170 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ orange-30-page, orange-30-catalogue ]
+  resin:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  light_source:
+    value: "Matrix of UV LEDs with parallel light"
+    confidence: sourced
+    sources: [ orange-30-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ orange-30-page, orange-30-catalogue ]
+  xy_resolution:
+    value: 47.25
+    display: "47.25 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ orange-30-page, orange-30-catalogue ]
+  screen:
+    value: "LCD, 2560 × 1440 (2K)"
+    confidence: sourced
+    sources: [ orange-30-page, orange-30-catalogue ]
+  layer_height:
+    value: 0.01
+    display: "10 to 100 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ orange-30-catalogue ]
+  max_speed:
+    value: 30
+    display: "30 mm/h"
+    unit: "mm/h"
+    confidence: sourced
+    sources: [ orange-30-page, orange-30-catalogue ]
+  connectivity:
+    value: "USB drive"
+    confidence: sourced
+    sources: [ orange-30-page ]
+  weight:
+    confidence: disputed
+    values:
+      - value: "7.8 kg"
+        sources: [ orange-30-page ]
+      - value: "6.7 kg"
+        sources: [ orange-30-catalogue, orange-30-review ]
+    note: "Both are net weights from Longer."
+  footprint:
+    value: "200 × 200 × 390 mm"
+    confidence: sourced
+    sources: [ orange-30-page, orange-30-catalogue ]
+electronics:
+  display:
+    value: "2.8 in colour touchscreen"
+    confidence: sourced
+    sources: [ orange-30-page, orange-30-catalogue ]
+  psu:
+    confidence: disputed
+    values:
+      - value: "12 V, 5 A"
+        sources: [ orange-30-page ]
+      - value: "72 W"
+        sources: [ orange-30-catalogue ]
+    note: "12 V at 5 A is 60 W, less than the 72 W in the catalogue sheet."
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Longerware, Longer’s own slicer, or in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: orange-30-page
+    title: "longer3d.com: Orange 30 (archived 21 Jan 2021)"
+    url: "https://web.archive.org/web/20210121225721/https://www.longer3d.com/collections/1/products/orange-30-resin-3d-printer"
+    kind: manufacturer
+    date: "2021-01-21"
+    note: "Read 2026-12-24."
+  - id: orange-30-catalogue
+    title: "Longer: Orange 30 catalogue sheet (PDF, July 2019)"
+    url: "https://5e1fdc24-c0d9-4129-83d6-cefb597c6fcd.filesusr.com/ugd/94d900_cbba22f25c724c29872e6b6dcb69c4cd.pdf"
+    kind: manufacturer
+    date: "2019-07"
+    note: "Read 2026-12-24."
+  - id: orange-30-review
+    title: "All3DP: Longer Orange 30 review of the specs"
+    url: "https://all3dp.com/1/longer-orange-30-review-3d-printer-specs/"
+    kind: review
+    date: "2020-02-18"
+    note: "Read 2026-12-24."
+  - id: orange-30-news
+    title: "3D Printing Industry: Longer 3D launches the Orange 30"
+    url: "https://3dprintingindustry.com/news/longer-3d-launches-affordable-desktop-sla-orange-30-3d-printer-156600/"
+    kind: review
+    date: "2019-06-06"
+    note: "Read 2026-12-24."

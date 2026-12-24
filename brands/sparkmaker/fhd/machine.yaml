@@ -1,0 +1,115 @@
+id: fhd
+brand: sparkmaker
+name: "FHD"
+aliases: [ "SparkMaker Full HD" ]
+tagline: "The SparkMaker with a 1080p screen and an app"
+summary: "The SparkMaker FHD is the Original with a 1080p screen, a slightly larger plate, a metal panel and a metal tank. A phone app can start a print from the SD card over Bluetooth."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2019-07"
+  display: "By July 2019"
+  confidence: sourced
+  sources: [ fhd-review ]
+  note: "No launch date was found. The All3DP article is dated 22 July 2019."
+price:
+  value: 320
+  display: "Just under US$320 (July 2019)"
+  confidence: sourced
+  sources: [ fhd-review ]
+predecessor: original
+key_facts:
+  - value: "110 × 62 × 125"
+    label: "build volume, mm"
+  - value: "1080p"
+    label: "screen"
+  - value: "US$320"
+    label: "in 2019, just under"
+specs:
+  build_volume:
+    value: { x: 110, y: 61.8, z: 125 }
+    display: "110 × 61.8 × 125 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ fhd-page-2019, fhd-review ]
+  resin:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  light_source:
+    value: "UV LED, 84 W"
+    confidence: sourced
+    sources: [ fhd-review ]
+  wavelength:
+    value: "400 to 405 nm"
+    confidence: sourced
+    sources: [ fhd-review ]
+  xy_resolution:
+    confidence: disputed
+    values:
+      - value: 57
+        display: "57 µm"
+        sources: [ fhd-page-2019, fhd-page-2021 ]
+      - value: 100
+        display: "100 µm"
+        sources: [ fhd-review ]
+    note: "The table of the All3DP article gives 100 µm. Its text gives 57 µm."
+  screen:
+    value: "LCD, 1080p"
+    confidence: sourced
+    sources: [ fhd-page-2021, fhd-review ]
+  layer_height:
+    value: 0.025
+    display: "25 to 100 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ fhd-review ]
+  max_speed:
+    value: "20 to 25 mm/h"
+    confidence: sourced
+    sources: [ fhd-page-2019 ]
+  connectivity:
+    value: "SD card, and Bluetooth for the phone app"
+    confidence: sourced
+    sources: [ fhd-page-2021, fhd-review ]
+  weight:
+    value: "2.2 kg"
+    confidence: sourced
+    sources: [ fhd-review ]
+  footprint:
+    value: "170 × 288 mm"
+    confidence: sourced
+    sources: [ fhd-review ]
+    note: "The article gives two figures only."
+electronics:
+  psu:
+    value: "24 V, 4 A (96 W)"
+    confidence: sourced
+    sources: [ fhd-review ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in SparkStudio."
+    alive: true
+  - step: "Print"
+    text: "Start the print from the SD card, with the button or the app."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fhd-page-2019
+    title: "sparkmaker3d.com: SparkMaker FHD (archived 21 Aug 2019)"
+    url: "https://web.archive.org/web/20190821105442/https://www.sparkmaker3d.com/sparkmaker-fhd"
+    kind: manufacturer
+    date: "2019-08-21"
+    note: "Read 2026-12-24."
+  - id: fhd-page-2021
+    title: "sparkmaker3d.com: SparkMaker FHD (archived 25 Jun 2021)"
+    url: "https://web.archive.org/web/20210625140046/https://sparkmaker3d.com/pages/sparkmaker-fhd"
+    kind: manufacturer
+    date: "2021-06-25"
+    note: "Read 2026-12-24."
+  - id: fhd-review
+    title: "All3DP: SparkMaker FHD review of the specs"
+    url: "https://all3dp.com/1/sparkmaker-fhd-review-3d-printer-specs/"
+    kind: review
+    date: "2019-07-22"
+    note: "The writers had not tested the machine. Read 2026-12-24."

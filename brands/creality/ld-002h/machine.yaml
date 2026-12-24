@@ -1,0 +1,123 @@
+id: ld-002h
+brand: creality
+name: "LD-002H"
+aliases: [ "LD-002H Mono LCD" ]
+tagline: "Creality’s first resin printer with a monochrome screen"
+summary: "The LD-002H replaced the colour screen of the LD-002R with a 6.08 in monochrome one, which lets more light through. Creality gives 1 to 4 seconds per layer."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: 2020
+  display: "2020"
+  confidence: sourced
+  sources: [ ld-002h-store, ld-002h-shop ]
+  note: "Creality’s shop calls it newly released in 2020. The oldest shop page we read is from 21 September 2020."
+price:
+  value: 249
+  display: "US$249 (January 2021)"
+  confidence: sourced
+  sources: [ ld-002r-shop-2021 ]
+  note: "Reduced from US$289. Creality’s own shop asked US$99 in January 2023, reduced from US$199 (source ld-002h-store)."
+predecessor: ld-002r
+key_facts:
+  - value: "130 × 82 × 160"
+    label: "build volume, mm"
+  - value: "51 µm"
+    label: "pixel size"
+specs:
+  build_volume:
+    value: { x: 130, y: 82, z: 160 }
+    display: "130 × 82 × 160 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ ld-002h-set, fabbaloo-ld-006, launch-halot-one ]
+  bed_levelling:
+    value: "By hand: lower the plate onto a sheet of paper and tighten the nut"
+    confidence: sourced
+    sources: [ ld-002h-shop, ld-002h-set ]
+  light_source:
+    value: "UV LED module, 8000 µW/cm²"
+    confidence: sourced
+    sources: [ ld-002h-shop, ld-002h-set ]
+  xy_resolution:
+    value: 51
+    display: "51 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ ld-002h-set, fabbaloo-ld-006 ]
+  screen:
+    value: "6.08 in monochrome LCD, 2560 × 1620 (2K)"
+    confidence: sourced
+    sources: [ ld-002h-shop, ld-002h-set ]
+  layer_height:
+    confidence: needs-source
+    note: "The shop pages we read keep the full table in a picture."
+  max_speed:
+    value: "1 to 4 s per layer"
+    confidence: sourced
+    sources: [ ld-002h-set ]
+  connectivity:
+    value: "USB"
+    confidence: sourced
+    sources: [ ld-002h-store ]
+  weight:
+    confidence: needs-source
+    note: "The shop pages we read do not give it in text."
+  footprint:
+    confidence: needs-source
+    note: "The shop pages we read do not give it in text."
+electronics:
+  display:
+    value: "3.5 in colour touchscreen"
+    confidence: sourced
+    sources: [ ld-002h-shop, ld-002h-set ]
+  motion:
+    value: "Linear rail on Z"
+    confidence: sourced
+    sources: [ ld-002h-shop, ld-002h-set ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ld-002r-shop-2021
+    title: "creality3dofficial.com: LD-002R (archived 19 Jan 2021)"
+    url: "https://web.archive.org/web/20210119144520/https://www.creality3dofficial.com/collections/3d-printer/products/ld-002r-lcd-resin-3d-printer"
+    kind: listing
+    date: "2021-01-19"
+    note: "Read 2026-12-24."
+  - id: ld-002h-shop
+    title: "creality3dofficial.com: LD-002H (archived 21 Sep 2020)"
+    url: "https://web.archive.org/web/20200921094436/https://www.creality3dofficial.com/products/ld-002h-resin-3d-printer"
+    kind: listing
+    date: "2020-09-21"
+    note: "Read 2026-12-24."
+  - id: ld-002h-set
+    title: "creality3dofficial.com: LD-002H and UW-01 set (archived 18 Mar 2021)"
+    url: "https://web.archive.org/web/20210318112243/https://www.creality3dofficial.com/products/creality-resin-printers-set-ld-002h-uw-01"
+    kind: listing
+    date: "2021-03-18"
+    note: "Read 2026-12-24."
+  - id: ld-002h-store
+    title: "store.creality.com: LD-002H (archived 30 Jan 2023)"
+    url: "https://web.archive.org/web/20230130125525/https://store.creality.com/products/ld-002h-resin-3d-printer"
+    kind: manufacturer
+    date: "2023-01-30"
+    note: "Read 2026-12-24."
+  - id: fabbaloo-ld-006
+    title: "Fabbaloo: Creality LD-006 review, part one"
+    url: "https://www.fabbaloo.com/news/creality-ld-006-review-part-one"
+    kind: review
+    date: "2021-04-23"
+    note: "Read 2026-12-24."
+  - id: launch-halot-one
+    title: "3D Printing Industry: Creality on the Halot-One"
+    url: "https://3dprintingindustry.com/news/creality-hails-halot-one-as-the-dark-horse-of-desktop-sla-3d-printing-191997/"
+    kind: review
+    date: "2021-06-28"
+    note: "Read 2026-12-24."

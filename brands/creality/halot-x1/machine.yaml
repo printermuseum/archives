@@ -1,0 +1,125 @@
+id: halot-x1
+brand: creality
+name: "Halot-X1"
+aliases: [ "HALOT-X1" ]
+tagline: "16K resin printer with a plate that stands still"
+summary: "The Halot-X1 is a 16K resin printer of 2025. Its build plate stands still while the vat and the light move down. The light is split into 92 zones that switch on only where they are needed. An optional unit heats, weighs and pumps the resin."
+process: resin-lcd
+kinematics: resin-vat
+kinematics_note: "The build plate stands still. The vat and the light move down away from it."
+variants:
+  - id: halot-x1-combo
+    name: "Halot-X1 Combo"
+    differences: "Comes with the AFU resin unit. It feeds and drains the resin, heats it to 30 to 35 °C, weighs what is left and reads the bottle’s RFID tag."
+    sources: [ halot-x1-store, halot-x1-page ]
+released:
+  value: "2025-08"
+  display: "By August 2025"
+  confidence: sourced
+  sources: [ halot-x1-store ]
+  note: "No launch date was found. The Halot line had moved to PioCreat, a spin-off by one of Creality’s founders, by March 2025 (source halot-piocreat)."
+price:
+  value: 599
+  display: "US$599 (August 2025)"
+  confidence: sourced
+  sources: [ halot-x1-store ]
+  note: "The price is in the page’s product data. A second offer there is US$629."
+key_facts:
+  - value: "211.68 × 118.37 × 200"
+    label: "build volume, mm"
+  - value: "14 × 19 µm"
+    label: "pixel size"
+  - value: "US$599"
+    label: "in 2025"
+specs:
+  build_volume:
+    value: { x: 211.68, y: 118.37, z: 200 }
+    display: "211.68 × 118.37 × 200 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ halot-x1-page, halot-x1-store, x1-table ]
+  bed:
+    value: "Quick-release plate: twist two handles to push the print off"
+    confidence: sourced
+    sources: [ halot-x1-page, halot-x1-store ]
+  bed_levelling:
+    value: "Levelled at the factory"
+    confidence: sourced
+    sources: [ halot-x1-page ]
+  light_source:
+    value: "First-generation honeycomb matrix light with 92 zones"
+    confidence: sourced
+    sources: [ x1-table, halot-x1-page ]
+  xy_resolution:
+    value: 14
+    display: "14 × 19 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ halot-x1-page, halot-x1-store, x1-table ]
+  screen:
+    value: "10.1 in monochrome LCD, 15120 × 6230 (16K)"
+    confidence: sourced
+    sources: [ halot-x1-page, halot-x1-store ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ x1-table ]
+  max_speed:
+    value: "170 mm/h"
+    confidence: sourced
+    sources: [ halot-x1-page, halot-x1-store, x1-table ]
+  connectivity:
+    value: "USB and 2.4 GHz Wi-Fi"
+    confidence: sourced
+    sources: [ x1-table ]
+  weight:
+    value: "12.93 kg"
+    confidence: sourced
+    sources: [ x1-table ]
+  footprint:
+    value: "344 × 331 × 434 mm"
+    confidence: sourced
+    sources: [ x1-table ]
+electronics:
+  motion:
+    value: "Two lead screws and two linear rails"
+    confidence: sourced
+    sources: [ x1-table ]
+  psu:
+    value: "350 W rated power"
+    confidence: sourced
+    sources: [ x1-table ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Halot Box or ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Wi-Fi."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: halot-x1-page
+    title: "creality.com: Halot-X1"
+    url: "https://www.creality.com/products/halot-x1"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: halot-x1-store
+    title: "store.creality.com: Halot-X1 (archived 21 Aug 2025)"
+    url: "https://web.archive.org/web/20250821030425/https://store.creality.com/products/halot-x1-resin-3d-printer"
+    kind: manufacturer
+    date: "2025-08-21"
+    note: "Read 2026-12-24."
+  - id: x1-table
+    title: "creality.com: Halot-X1 Max, with a table of the three X1 printers"
+    url: "https://www.creality.com/products/halot-x1-max"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: halot-piocreat
+    title: "Fabbaloo: Creality moves the Halot line to PioCreat"
+    url: "https://www.fabbaloo.com/news/creality-shifts-halot-resin-3d-printer-line-to-piocreat-in-strategic-move"
+    kind: review
+    date: "2025-03-07"
+    note: "Read 2026-12-24."

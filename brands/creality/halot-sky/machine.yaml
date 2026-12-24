@@ -1,0 +1,128 @@
+id: halot-sky
+brand: creality
+name: "Halot-Sky"
+aliases: [ "HALOT-SKY", "CL-89" ]
+tagline: "The 2021 flagship of the Halot line"
+summary: "The Halot-Sky was the flagship of the Halot line in 2021. It has an 8.9 in 4K screen, a flip-up cover and a reinforced Z axis. Creality revised it in 2022 with a finer 9.25 in screen."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: halot-sky-2022
+    name: "Halot-Sky 2022"
+    differences: "9.25 in monochrome LCD, 5760 × 3600, with 34 µm pixels. 198 × 123 × 200 mm build volume, integral light source 2.0 and 15.73 kg. The outer size is unchanged."
+    sources: [ halot-table ]
+released:
+  value: "2021-06"
+  display: "June 2021"
+  confidence: sourced
+  sources: [ launch-halot-sky ]
+  note: "The article of 3 June 2021 says it can be ordered now."
+price:
+  value: 949
+  display: "US$949 (June 2021)"
+  confidence: sourced
+  sources: [ launch-halot-sky ]
+  note: "Creality’s shop asked US$989 in May 2022 (source halot-sky-store)."
+key_facts:
+  - value: "192 × 120 × 200"
+    label: "build volume, mm"
+  - value: "50 µm"
+    label: "pixel size"
+  - value: "US$949"
+    label: "in 2021"
+specs:
+  build_volume:
+    value: { x: 192, y: 120, z: 200 }
+    display: "192 × 120 × 200 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ halot-sky-store, launch-halot-sky, halot-table ]
+  light_source:
+    value: "Integral light source 1.0, 4000 µW/cm²"
+    confidence: sourced
+    sources: [ halot-table ]
+    note: "At launch the lamp was given as 120 W (source launch-halot-sky)."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ halot-sky-store ]
+  xy_resolution:
+    value: 50
+    display: "50 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ halot-sky-store, halot-table ]
+  screen:
+    value: "8.9 in monochrome LCD, 3840 × 2400 (4K)"
+    confidence: sourced
+    sources: [ halot-table ]
+  layer_height:
+    confidence: disputed
+    values:
+      - value: 0.01
+        display: "10 to 200 µm"
+        sources: [ halot-sky-store, launch-halot-sky ]
+      - value: 0.05
+        display: "50 to 150 µm"
+        sources: [ halot-table ]
+    note: "Creality’s shop page and its later comparison table differ."
+  max_speed:
+    value: "1 to 4 s per layer"
+    confidence: sourced
+    sources: [ halot-sky-store ]
+    note: "Creality’s later comparison table gives 60 mm/h (source halot-table)."
+  connectivity:
+    value: "USB drive and Wi-Fi"
+    confidence: sourced
+    sources: [ launch-halot-sky, halot-table ]
+  weight:
+    value: "16.5 kg"
+    confidence: sourced
+    sources: [ halot-sky-store, launch-halot-sky, halot-table ]
+  footprint:
+    value: "340 × 292 × 552 mm"
+    confidence: sourced
+    sources: [ halot-sky-store, launch-halot-sky, halot-table ]
+electronics:
+  mcu:
+    value: "ARM Cortex-A53"
+    confidence: sourced
+    sources: [ launch-halot-sky ]
+  display:
+    value: "5 in touchscreen"
+    confidence: sourced
+    sources: [ launch-halot-sky ]
+  psu:
+    value: "250 W rated power"
+    confidence: sourced
+    sources: [ halot-sky-store ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Halot Box."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Wi-Fi."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: halot-table
+    title: "store.creality.com: Halot series parameter comparison (archived 6 Feb 2023)"
+    url: "https://web.archive.org/web/20230206202620/https://store.creality.com/blog/creality-halot-series-resin-printers-parameter-comparison"
+    kind: manufacturer
+    date: "2023-02-06"
+    note: "Read 2026-12-24."
+  - id: halot-sky-store
+    title: "store.creality.com: Halot-Sky (archived 18 May 2022)"
+    url: "https://web.archive.org/web/20220518035601/https://store.creality.com/products/halot-sky-resin-3d-printer"
+    kind: manufacturer
+    date: "2022-05-18"
+    note: "Read 2026-12-24."
+  - id: launch-halot-sky
+    title: "3D Printing Industry: Creality launches the Halot-Sky"
+    url: "https://3dprintingindustry.com/news/creality-launches-new-resin-based-halot-sky-3d-printer-technical-specifications-and-pricing-191040/"
+    kind: review
+    date: "2021-06-03"
+    note: "Read 2026-12-24."

@@ -1,0 +1,132 @@
+id: x10
+brand: epax
+name: "X10"
+tagline: "The X1 with a 10.1 in screen"
+summary: "The X10 is the larger X1, on sale since 2019. It has a 10.1 in 2K colour screen and prints 250 mm tall. Later versions have monochrome screens of up to 16K."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: x10-8k
+    name: "X10-8K"
+    differences: "8K monochrome screen with 28.5 µm pixels. Prints 218.88 × 123.12 × 250 mm. US$1,899 in July 2022."
+    sources: [ x10-8k-page ]
+  - id: x10-14kw
+    name: "X10-14KW"
+    differences: "14K monochrome screen with 16.8 µm pixels, Wi-Fi and a wider vat. Prints 223.78 × 126.2 × 250 mm. US$1,699 in April 2024."
+    sources: [ x10-14k-page ]
+  - id: x10-16k
+    name: "X10-16K"
+    differences: "16K monochrome screen with 14 × 19 µm pixels, a heated chamber and a resin feeder. Prints 211 × 118 × 240 mm. US$1,699 in March 2025."
+    sources: [ x10-16k-page ]
+released:
+  value: "2019"
+  confidence: sourced
+  sources: [ x10-specs ]
+price:
+  value: 1199
+  display: "US$1,199 (March 2021)"
+  confidence: sourced
+  sources: [ x10-page ]
+  note: "The price in 2019 was not found."
+predecessor: x1
+key_facts:
+  - value: "216 × 135 × 250"
+    label: "build volume, mm"
+  - value: "85 µm"
+    label: "pixel size"
+  - value: "US$1,199"
+    label: "in 2021"
+specs:
+  build_volume:
+    value: { x: 216, y: 135, z: 250 }
+    display: "216 × 135 × 250 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ x10-page, x10-specs ]
+  resin:
+    value: "405 nm resin"
+    confidence: sourced
+    sources: [ x10-specs ]
+  light_source:
+    confidence: needs-source
+    note: "The pages read do not describe the lamp of the first X10."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ x10-specs ]
+  xy_resolution:
+    value: 85
+    display: "85 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ x10-page, x10-specs ]
+  screen:
+    value: "10.1 in colour LCD, 2560 × 1600 (2K)"
+    confidence: sourced
+    sources: [ x10-page ]
+  layer_height:
+    confidence: needs-source
+    note: "The review gives 50 µm layers and EPAX 10 µm on Z. Neither gives a range."
+  max_speed:
+    value: "20 mm/h suggested"
+    confidence: sourced
+    sources: [ x10-specs ]
+  connectivity:
+    value: "USB and Ethernet"
+    confidence: sourced
+    sources: [ x10-specs ]
+  weight:
+    value: "20 kg"
+    confidence: sourced
+    sources: [ x10-specs ]
+  footprint:
+    value: "360 × 380 × 530 mm"
+    confidence: sourced
+    sources: [ x10-specs ]
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ x10-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Ethernet."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x10-page
+    title: "epax3d.com: X10 (archived 2 Mar 2021)"
+    url: "https://web.archive.org/web/20210302112109/https://epax3d.com/products/epax-x10?ref=5"
+    kind: manufacturer
+    date: "2021-03-02"
+    note: "Read 2026-12-24."
+  - id: x10-8k-page
+    title: "epax3d.com: X10-8K (archived 4 Jul 2022)"
+    url: "https://web.archive.org/web/20220704030644/https://epax3d.com/products/x10-8k-printer"
+    kind: manufacturer
+    date: "2022-07-04"
+    note: "Read 2026-12-24."
+  - id: x10-14k-page
+    title: "epax3d.com: X10-14KW (archived 17 Apr 2024)"
+    url: "https://web.archive.org/web/20240417151559/https://epax3d.com/products/epax-x10-14k-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2024-04-17"
+    note: "Read 2026-12-24."
+  - id: x10-16k-page
+    title: "epax3d.com: X10-16K (archived 18 Mar 2025)"
+    url: "https://web.archive.org/web/20250318230358/https://epax3d.com/products/epax-x10-10-1-16k-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2025-03-18"
+    note: "Read 2026-12-24."
+  - id: x10-specs
+    title: "All3DP: Epax X10, review the specs"
+    url: "https://all3dp.com/1/epax-x10-review-3d-printer-specs/"
+    kind: review
+    date: "2020-02-24"
+    note: "Read 2026-12-24."

@@ -1,0 +1,130 @@
+id: orange-4k
+brand: longer
+name: "Orange 4K"
+tagline: "4K printer with a colour or monochrome screen"
+summary: "The Orange 4K is Longer’s 4K resin printer, launched on Kickstarter in October 2020. Its 5.5 in screen has 3840 × 2160 dots. It was sold with a colour screen or with a faster monochrome one."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: colour
+    name: "Colour screen"
+    differences: "30 mm/h. Planned retail price US$449."
+    sources: [ orange-4k-page, orange-4k-news ]
+  - id: mono
+    name: "Monochrome screen"
+    differences: "Up to 60 mm/h. Planned retail price US$529."
+    sources: [ orange-4k-page, orange-4k-news ]
+released:
+  value: "2020-10"
+  display: "October 2020 (Kickstarter)"
+  confidence: sourced
+  sources: [ orange-4k-news ]
+price:
+  value: 449
+  display: "US$449 (planned retail price, October 2020)"
+  confidence: sourced
+  sources: [ orange-4k-news ]
+  note: "US$529 with the monochrome screen. Longer’s shop asked US$439 in January 2021 (source orange-4k-page)."
+key_facts:
+  - value: "3840 × 2160"
+    label: "screen"
+  - value: "60 mm/h"
+    label: "monochrome screen"
+  - value: "US$449"
+    label: "planned price, 2020"
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value: { x: 120, y: 68, z: 190 }
+        display: "120 × 68 × 190 mm"
+        sources: [ orange-4k-page ]
+      - value: { x: 118, y: 66, z: 190 }
+        display: "118 × 66 × 190 mm"
+        sources: [ orange-4k-catalogue, orange-4k-news ]
+    note: "Longer’s shop page and its catalogue sheet differ."
+  resin:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  light_source:
+    value: "Matrix of UV LEDs with parallel light"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ orange-4k-page, orange-4k-catalogue ]
+  xy_resolution:
+    value: 31.5
+    display: "31.5 µm (colour screen); 31.5 × 10.5 µm (monochrome screen)"
+    unit: "µm"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+  screen:
+    value: "5.5 in LCD, 3840 × 2160 (4K), colour or monochrome"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 100 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ orange-4k-catalogue ]
+  max_speed:
+    value: 60
+    display: "60 mm/h (monochrome screen)"
+    unit: "mm/h"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+    note: "30 mm/h with the colour screen."
+  connectivity:
+    value: "USB drive"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+  weight:
+    value: "8.3 kg"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+  footprint:
+    value: "230 × 230 × 437 mm"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+electronics:
+  motion:
+    value: "Two linear guides on Z"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+  psu:
+    value: "18 V, 5 A (90 W)"
+    confidence: sourced
+    sources: [ orange-4k-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Longerware, Longer’s own slicer, or in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: orange-4k-page
+    title: "longer3d.com: Orange 4K (archived 22 Jan 2021)"
+    url: "https://web.archive.org/web/20210122002807/https://www.longer3d.com/collections/1/products/orange-4k-resin-3d-printer"
+    kind: manufacturer
+    date: "2021-01-22"
+    note: "Read 2026-12-24."
+  - id: orange-4k-catalogue
+    title: "Longer: Orange 4K catalogue sheet (PDF, December 2020)"
+    url: "https://5e1fdc24-c0d9-4129-83d6-cefb597c6fcd.filesusr.com/ugd/94d900_f79e6280f8dd43bc8f3c8c12e87bf8c4.pdf"
+    kind: manufacturer
+    date: "2020-12"
+    note: "Read 2026-12-24."
+  - id: orange-4k-news
+    title: "3D Printing Industry: Longer launches the Orange 4K on Kickstarter"
+    url: "https://3dprintingindustry.com/news/longer-launches-the-orange-4k-on-kickstarter-technical-specifications-and-pricing-178226/"
+    kind: review
+    date: "2020-10-29"
+    note: "Read 2026-12-24."

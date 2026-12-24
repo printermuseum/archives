@@ -1,0 +1,101 @@
+id: halot-ray
+brand: creality
+name: "Halot-Ray"
+aliases: [ "HALOT-RAY" ]
+tagline: "6K mid-size resin printer of 2022"
+summary: "The Halot-Ray is a mid-size resin printer of 2022 with a 9.25 in 6K screen and 34 µm pixels. Creality launched it with the second version of its even light source."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2022-08"
+  display: "By August 2022"
+  confidence: sourced
+  sources: [ halot-ray-news ]
+  note: "Creality’s launch notice has no date in the text. The copy we read is from 17 August 2022."
+price:
+  confidence: needs-source
+  note: "Creality’s pages that we read give no price."
+key_facts:
+  - value: "198 × 123 × 210"
+    label: "build volume, mm"
+  - value: "34 µm"
+    label: "pixel size"
+specs:
+  build_volume:
+    value: { x: 198, y: 123, z: 210 }
+    display: "198 × 123 × 210 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ halot-table ]
+  light_source:
+    confidence: disputed
+    values:
+      - value: "Integral light source 2.0, 5000 µW/cm²"
+        sources: [ halot-table ]
+      - value: "Integral light source, 12 LED modules, 5500 µW/cm²"
+        sources: [ halot-ray-page ]
+    note: "The two Creality pages give different brightness."
+  xy_resolution:
+    value: 34
+    display: "34 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ halot-table ]
+  screen:
+    value: "9.25 in monochrome LCD, 5760 × 3600 (6K)"
+    confidence: sourced
+    sources: [ halot-table, halot-ray-news ]
+  layer_height:
+    value: 0.05
+    display: "50 to 150 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ halot-table ]
+  max_speed:
+    value: "60 mm/h"
+    confidence: sourced
+    sources: [ halot-table ]
+  connectivity:
+    value: "USB drive, Wi-Fi and Creality Cloud"
+    confidence: sourced
+    sources: [ halot-table, halot-ray-page ]
+  weight:
+    value: "11.7 kg"
+    confidence: sourced
+    sources: [ halot-table ]
+  footprint:
+    value: "330 × 301 × 572 mm"
+    confidence: sourced
+    sources: [ halot-table ]
+electronics:
+  display:
+    value: "5 in touchscreen"
+    confidence: sourced
+    sources: [ halot-ray-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Halot Box, ChiTuBox or Lychee."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Wi-Fi."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: halot-table
+    title: "store.creality.com: Halot series parameter comparison (archived 6 Feb 2023)"
+    url: "https://web.archive.org/web/20230206202620/https://store.creality.com/blog/creality-halot-series-resin-printers-parameter-comparison"
+    kind: manufacturer
+    date: "2023-02-06"
+    note: "Read 2026-12-24."
+  - id: halot-ray-news
+    title: "creality.com: Ender-3 Neo series and Halot-Ray launch (archived 17 Aug 2022)"
+    url: "https://web.archive.org/web/20220817132117/https://www.creality.com/blog/creality-launches-ender-3-neo-series-and-halot-ray-releasing-teaser-for-klipper_02ce"
+    kind: manufacturer
+    date: "2022-08-17"
+    note: "Read 2026-12-24."
+  - id: halot-ray-page
+    title: "creality.com: Halot-Ray"
+    url: "https://www.creality.com/products/halot-ray-3d-printer"
+    kind: manufacturer
+    note: "Read 2026-12-24."

@@ -1,0 +1,121 @@
+id: sonic-mighty-revo-16k-max
+brand: phrozen
+name: "Sonic Mighty Revo 16K Max"
+tagline: "Large 16K printer with a 2 litre vat"
+summary: "The Sonic Mighty Revo 16K Max is the large version of the Revo 16K, from September 2026. It has a 14 in screen, a vat for 2 litres of resin and a chamber heated to 30 °C. The film of the vat is changed without screws."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2026-09"
+  display: "September 2026"
+  confidence: sourced
+  sources: [ launch-revo-max ]
+price:
+  value: 1600
+  display: "US$1,600 (September 2026)"
+  confidence: sourced
+  sources: [ launch-revo-max ]
+  note: "20 % less for early buyers."
+key_facts:
+  - value: "302.4 × 162 × 300"
+    label: "build volume, mm"
+  - value: "20 × 26 µm"
+    label: "pixel size"
+  - value: "US$1,600"
+    label: "list price, 2026"
+specs:
+  build_volume:
+    value: { x: 302.4, y: 161.98, z: 300 }
+    display: "302.4 × 161.98 × 300 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ revo-max-page, launch-revo-max ]
+  bed:
+    value: "All-metal plate with a sloped top, so that resin runs off"
+    confidence: sourced
+    sources: [ launch-revo-max ]
+  resin:
+    value: "Photopolymer resin"
+    confidence: sourced
+    sources: [ launch-revo-max ]
+    note: "A heated vat for thick resins costs extra."
+  light_source:
+    value: "ParaLED Matrix 3.0, 5000 ± 150 µW/cm²"
+    confidence: sourced
+    sources: [ revo-max-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ revo-max-page ]
+  xy_resolution:
+    value: 20
+    display: "20 × 26 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ revo-max-page, launch-revo-max ]
+  screen:
+    value: "14 in monochrome LCD, 15104 × 6230 (16K)"
+    confidence: sourced
+    sources: [ revo-max-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ revo-max-page ]
+  max_speed:
+    confidence: disputed
+    values:
+      - value: "450 layers per hour"
+        sources: [ revo-max-page ]
+      - value: "245 layers per hour"
+        sources: [ revo-max-page ]
+    note: "Phrozen’s page gives both as the average speed: 450 in the list of specs and 245 in the comparison with its other printers."
+  connectivity:
+    value: "USB, Ethernet and Wi-Fi"
+    confidence: sourced
+    sources: [ revo-max-page ]
+  weight:
+    value: "29 kg"
+    confidence: sourced
+    sources: [ revo-max-page, launch-revo-max ]
+  footprint:
+    value: "520 × 450 × 627 mm"
+    confidence: sourced
+    sources: [ revo-max-page, launch-revo-max ]
+electronics:
+  display:
+    value: "5 in touchscreen"
+    confidence: sourced
+    sources: [ revo-max-page ]
+  motion:
+    value: "Lead screw and two rails on Z"
+    confidence: sourced
+    sources: [ revo-max-page ]
+  psu:
+    value: "435 W system power"
+    confidence: sourced
+    sources: [ revo-max-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox or Lychee."
+    alive: true
+  - step: "Print"
+    text: "Print from USB or over the network. The Phrozen GO app shows the 1080p camera."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: revo-max-page
+    title: "phrozen3d.com: Sonic Mighty Revo 16K MAX"
+    url: "https://phrozen3d.com/en/products/sonic-mighty-revo-max"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: launch-revo-max
+    title: "3D Printing Industry: Phrozen launches the Sonic Mighty Revo 16K Max"
+    url: "https://3dprintingindustry.com/news/phrozen-launches-sonic-mighty-revo-16k-max-large-format-resin-3d-printer-255096/"
+    kind: review
+    date: "2026-09-28"
+    note: "Read 2026-12-24."

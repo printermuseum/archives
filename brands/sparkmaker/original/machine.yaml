@@ -1,0 +1,131 @@
+id: original
+brand: sparkmaker
+name: "Original"
+aliases: [ "SparkMaker", "SparkMaker SLA" ]
+tagline: "Very small resin printer with one button"
+summary: "The SparkMaker Original is a very small, low-cost resin printer that started on Kickstarter in July 2017. It has one button and a coloured light instead of a screen for the user. It prints from an SD card."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2017-07"
+  display: "July 2017 (Kickstarter)"
+  confidence: sourced
+  sources: [ original-news, story-page ]
+price:
+  value: 249
+  display: "US$249 (planned retail price, July 2017)"
+  confidence: sourced
+  sources: [ original-news ]
+  note: "US$99 to US$159 on Kickstarter. SparkMaker’s shop asked US$99 in June 2021 (source original-shop)."
+successor: fhd
+key_facts:
+  - value: "One"
+    label: "button"
+  - value: "100 µm"
+    label: "pixel size"
+  - value: "US$249"
+    label: "planned price, 2017"
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value: { x: 98.6, y: 55.4, z: 125 }
+        display: "98.6 × 55.4 × 125 mm"
+        sources: [ original-page ]
+      - value: { x: 98, y: 55, z: 125 }
+        display: "98 × 55 × 125 mm"
+        sources: [ original-shop, original-review ]
+      - value: { x: 102, y: 56, z: 125 }
+        display: "102 × 56 × 125 mm"
+        sources: [ original-news ]
+    note: "SparkMaker’s own pages and the Kickstarter news differ."
+  resin:
+    value: "Resin that cures at 405 to 410 nm"
+    confidence: sourced
+    sources: [ original-news ]
+  light_source:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  wavelength:
+    confidence: needs-source
+    note: "Only the range of the resin is given, 405 to 410 nm."
+  xy_resolution:
+    value: 100
+    display: "100 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ original-page, original-news ]
+  screen:
+    confidence: needs-source
+    note: "The pages only say that it uses an LCD."
+  layer_height:
+    confidence: disputed
+    values:
+      - value: "From 20 µm"
+        sources: [ original-page, original-news ]
+      - value: "25 to 100 µm"
+        sources: [ original-shop ]
+    note: "SparkMaker’s own pages differ."
+  max_speed:
+    confidence: needs-source
+    note: "SparkMaker’s shop gives 8 to 15 seconds per layer, no speed."
+  connectivity:
+    value: "SD card"
+    confidence: sourced
+    sources: [ original-page, original-shop ]
+  weight:
+    value: "2.2 kg"
+    confidence: sourced
+    sources: [ original-page ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: "170 × 170 × 284 mm"
+        sources: [ original-page ]
+      - value: "170 × 170 × 254 mm"
+        sources: [ original-news ]
+electronics:
+  display:
+    value: "None. One button and a light in three colours"
+    confidence: sourced
+    sources: [ original-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox and save it as print.wow."
+    alive: true
+  - step: "Print"
+    text: "Put the SD card in and press the button."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: original-news
+    title: "3D Printing Industry: SparkMaker SLA reaches its Kickstarter goal in 20 minutes"
+    url: "https://3dprintingindustry.com/news/100-3d-printer-sparkmaker-sla-reaches-kickstarter-goal-20-minutes-119359/"
+    kind: review
+    date: "2017-07-28"
+    note: "Read 2026-12-24."
+  - id: original-review
+    title: "All3DP: SparkMaker 3D printer review"
+    url: "https://all3dp.com/1/sparkmaker-3d-printer-review/"
+    kind: review
+    date: "2018-03-30"
+    note: "Read 2026-12-24."
+  - id: original-page
+    title: "sparkmaker3d.com: SparkMaker Original (archived 25 Jun 2021)"
+    url: "https://web.archive.org/web/20210625131456/https://sparkmaker3d.com/pages/sparkmaker-original"
+    kind: manufacturer
+    date: "2021-06-25"
+    note: "Read 2026-12-24."
+  - id: original-shop
+    title: "sparkmaker3d.com: SparkMaker Original in the shop (archived 25 Jun 2021)"
+    url: "https://web.archive.org/web/20210625124210/https://sparkmaker3d.com/products/hd-3d-lcd-printer"
+    kind: manufacturer
+    date: "2021-06-25"
+    note: "Read 2026-12-24."
+  - id: story-page
+    title: "sparkmaker3d.com: company story (archived 21 Oct 2021)"
+    url: "https://web.archive.org/web/20211021144654/https://sparkmaker3d.com/pages/story"
+    kind: manufacturer
+    date: "2021-10-21"
+    note: "Read 2026-12-24."

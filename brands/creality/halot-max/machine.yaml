@@ -1,0 +1,128 @@
+id: halot-max
+brand: creality
+name: "Halot-Max"
+aliases: [ "HALOT-MAX" ]
+tagline: "13.3 in resin printer of the first Halot line"
+summary: "The Halot-Max is the largest printer of the first Halot line. It has a 13.3 in 4K screen, a ball screw on the Z axis and a 293 × 165 × 300 mm build volume. It weighs 32.5 kg."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2021-05"
+  display: "Shown by May 2021"
+  confidence: sourced
+  sources: [ halot-max-page ]
+  note: "The page was up on 7 May 2021. Creality’s shop still sold it as a pre-order in May 2022, so when it first shipped is not known."
+price:
+  value: 3099
+  display: "US$3,099 (pre-order, May 2022)"
+  confidence: sourced
+  sources: [ halot-max-store ]
+key_facts:
+  - value: "293 × 165 × 300"
+    label: "build volume, mm"
+  - value: "13.3 in"
+    label: "4K screen"
+specs:
+  build_volume:
+    value: { x: 293, y: 165, z: 300 }
+    display: "293 × 165 × 300 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ halot-max-store, halot-max-shop, halot-table ]
+  light_source:
+    value: "Integral light source 1.0, 3500 µW/cm²"
+    confidence: sourced
+    sources: [ halot-table ]
+  xy_resolution:
+    confidence: disputed
+    values:
+      - value: 76.5
+        display: "76.5 µm"
+        sources: [ halot-max-store, halot-table ]
+      - value: 75
+        display: "75 µm"
+        sources: [ halot-max-shop ]
+  screen:
+    value: "13.3 in monochrome LCD, 3840 × 2160 (4K)"
+    confidence: sourced
+    sources: [ halot-table, halot-max-shop, halot-max-store ]
+    note: "The shop gives the screen a life of 2000 hours (source halot-max-shop)."
+  layer_height:
+    confidence: disputed
+    values:
+      - value: 0.01
+        display: "10 to 200 µm"
+        sources: [ halot-max-store ]
+      - value: 0.03
+        display: "30 to 50 µm"
+        sources: [ halot-max-shop ]
+      - value: 0.05
+        display: "50 to 150 µm"
+        sources: [ halot-table ]
+  max_speed:
+    value: "1 to 4 s per layer"
+    confidence: sourced
+    sources: [ halot-max-shop ]
+    note: "Creality’s later comparison table gives 60 mm/h (source halot-table)."
+  connectivity:
+    value: "USB drive, Wi-Fi and Creality Cloud"
+    confidence: sourced
+    sources: [ halot-max-store, halot-max-shop ]
+  weight:
+    value: "32.5 kg"
+    confidence: sourced
+    sources: [ halot-max-store, halot-max-shop, halot-table ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: "480 × 387 × 770 mm"
+        sources: [ halot-max-store ]
+      - value: "480 × 405 × 770 mm"
+        sources: [ halot-table ]
+electronics:
+  display:
+    value: "5 in touchscreen"
+    confidence: sourced
+    sources: [ halot-max-store, halot-max-shop ]
+  motion:
+    value: "Linear rails and ball screws on Z"
+    confidence: sourced
+    sources: [ halot-max-store ]
+  psu:
+    value: "500 W rated power"
+    confidence: sourced
+    sources: [ halot-max-store ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Halot Box or Lychee."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Wi-Fi."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: halot-table
+    title: "store.creality.com: Halot series parameter comparison (archived 6 Feb 2023)"
+    url: "https://web.archive.org/web/20230206202620/https://store.creality.com/blog/creality-halot-series-resin-printers-parameter-comparison"
+    kind: manufacturer
+    date: "2023-02-06"
+    note: "Read 2026-12-24."
+  - id: halot-max-page
+    title: "creality.com: Halot-Max (archived 7 May 2021)"
+    url: "https://web.archive.org/web/20210507011309/https://www.creality.com/goods-detail/creality-halot-max-resin-3d-printer"
+    kind: manufacturer
+    date: "2021-05-07"
+    note: "Read 2026-12-24."
+  - id: halot-max-store
+    title: "store.creality.com: Halot-Max pre-sale (archived 18 May 2022)"
+    url: "https://web.archive.org/web/20220518025853/https://store.creality.com/products/halot-max-resin-3d-printer-pre-sale"
+    kind: manufacturer
+    date: "2022-05-18"
+    note: "Read 2026-12-24."
+  - id: halot-max-shop
+    title: "creality3dofficial.com: Halot-Max (archived 22 Sep 2021)"
+    url: "https://web.archive.org/web/20210922022331/https://www.creality3dofficial.com/products/halot-max-resin-3d-printer"
+    kind: listing
+    date: "2021-09-22"
+    note: "Read 2026-12-24."

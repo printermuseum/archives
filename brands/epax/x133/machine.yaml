@@ -1,0 +1,95 @@
+id: x133
+brand: epax
+name: "X133"
+tagline: "Large all-metal printer, 400 mm tall prints"
+summary: "The X133 is a large, all-metal resin printer for businesses, with a 13.3 in monochrome screen. It prints up to 400 mm tall and weighs 52 kg. A 7K screen replaced the 6K one by October 2023."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: x133-7k
+    name: "X133-7K"
+    differences: "7K screen, 6480 × 3600. Prints 298.08 × 165.6 × 400 mm. US$2,899 in October 2023."
+    sources: [ x133-7k-page ]
+released:
+  value: "2022-05"
+  display: "By May 2022"
+  confidence: sourced
+  sources: [ x133-6k-page ]
+  note: "No launch date was found."
+price:
+  value: 3299
+  display: "US$3,299 (May 2022)"
+  confidence: sourced
+  sources: [ x133-6k-page ]
+key_facts:
+  - value: "292 × 165 × 400"
+    label: "build volume, mm"
+  - value: "52 kg"
+    label: "weight"
+  - value: "US$3,299"
+    label: "in 2022"
+specs:
+  build_volume:
+    value: { x: 292, y: 165, z: 400 }
+    display: "292 × 165 × 400 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ x133-6k-page, x133-7k-page ]
+  resin:
+    value: "405 nm resin"
+    confidence: sourced
+    sources: [ x133-6k-page ]
+    note: "EPAX recommends its own Hard and Hard & Tough resins."
+  light_source:
+    value: "Parallel light with lenses"
+    confidence: sourced
+    sources: [ x133-6k-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ x133-6k-page ]
+  xy_resolution:
+    confidence: needs-source
+    note: "EPAX only gives the pixel count. 298.08 mm over 6480 pixels is 46 µm on the 7K version."
+  screen:
+    value: "13.3 in monochrome LCD (6K)"
+    confidence: sourced
+    sources: [ x133-6k-page ]
+  layer_height:
+    confidence: needs-source
+    note: "Not on EPAX’s two pages."
+  max_speed:
+    confidence: needs-source
+    note: "Not on EPAX’s two pages."
+  connectivity:
+    confidence: needs-source
+    note: "Not on EPAX’s two pages."
+  weight:
+    value: "52 kg"
+    confidence: sourced
+    sources: [ x133-6k-page, x133-7k-page ]
+  footprint:
+    value: "457 × 381 × 787 mm"
+    confidence: sourced
+    sources: [ x133-6k-page, x133-7k-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x133-6k-page
+    title: "epax3d.com: X133-6K (archived 23 May 2022)"
+    url: "https://web.archive.org/web/20220523151242/https://epax3d.com/products/epax-x133-13-3-6k-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2022-05-23"
+    note: "Read 2026-12-24."
+  - id: x133-7k-page
+    title: "epax3d.com: X133-7K (archived 4 Oct 2023)"
+    url: "https://web.archive.org/web/20231004105806/https://epax3d.com/products/x133-7k-printer"
+    kind: manufacturer
+    date: "2023-10-04"
+    note: "Read 2026-12-24."

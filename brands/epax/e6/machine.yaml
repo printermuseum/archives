@@ -1,0 +1,117 @@
+id: e6
+brand: epax
+name: "E6"
+tagline: "Small, cheaper printer with a monochrome screen"
+summary: "The E6 is EPAX’s cheaper small printer of 2020. It has a 6 in 2K monochrome screen. The vat is moulded plastic and the build plate is partly moulded, to keep the price down."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2020-10"
+  display: "October 2020 (pre-order)"
+  confidence: sourced
+  sources: [ e6-page ]
+  note: "Pre-orders were planned to start on 7 October 2020."
+price:
+  value: 289
+  display: "US$289 (October 2020)"
+  confidence: sourced
+  sources: [ e6-page ]
+  note: "About US$299 in March 2021 (source e6-specs)."
+key_facts:
+  - value: "128 × 81 × 155"
+    label: "build volume, mm"
+  - value: "50 µm"
+    label: "pixel size"
+  - value: "US$289"
+    label: "in 2020"
+specs:
+  build_volume:
+    value: { x: 128, y: 81, z: 155 }
+    display: "128 × 81 × 155 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ e6-page, e6-specs ]
+  bed:
+    value: "Metal plate in a moulded holder"
+    confidence: sourced
+    sources: [ e6-page, e6-specs ]
+  bed_levelling:
+    value: "By hand"
+    confidence: sourced
+    sources: [ e6-specs ]
+  resin:
+    value: "405 nm resin"
+    confidence: sourced
+    sources: [ e6-page ]
+  light_source:
+    value: "Parallel light"
+    confidence: sourced
+    sources: [ e6-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ e6-page ]
+  xy_resolution:
+    value: 50
+    display: "50 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ e6-specs ]
+  screen:
+    value: "6 in monochrome LCD, 2560 × 1620 (2K)"
+    confidence: sourced
+    sources: [ e6-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 100 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ e6-page ]
+  max_speed:
+    confidence: needs-source
+    note: "Neither EPAX nor the review gives it."
+  connectivity:
+    value: "USB and Ethernet"
+    confidence: sourced
+    sources: [ e6-page, e6-specs ]
+  weight:
+    value: "9 kg"
+    confidence: sourced
+    sources: [ e6-page, e6-specs ]
+  footprint:
+    value: "230 × 200 × 390 mm"
+    confidence: sourced
+    sources: [ e6-page, e6-specs ]
+electronics:
+  mainboard:
+    value: "Standard ChiTu board"
+    confidence: sourced
+    sources: [ e6-page, e6-specs ]
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ e6-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Ethernet."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: e6-page
+    title: "epax3d.com: E6 (archived 20 Oct 2020)"
+    url: "https://web.archive.org/web/20201020200823/https://epax3d.com/products/epax-e6-uv-lcd-3d-printer"
+    kind: manufacturer
+    date: "2020-10-20"
+    note: "Read 2026-12-24."
+  - id: e6-specs
+    title: "All3DP: Epax E6 specs, price and release"
+    url: "https://all3dp.com/1/epax-e6-review-3d-printer-specs/"
+    kind: review
+    date: "2021-03-29"
+    note: "Read 2026-12-24."

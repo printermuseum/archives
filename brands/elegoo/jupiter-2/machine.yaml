@@ -1,0 +1,126 @@
+id: jupiter-2
+brand: elegoo
+name: "Jupiter 2"
+tagline: "Large 16K printer that feeds and takes back resin"
+summary: "The Jupiter 2 is Elegoo’s large resin printer of 2025, with a 14 in 16K screen. It levels itself. A pump feeds resin into a heated vat and can also pump it back into the bottle."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2025-11"
+  display: "November 2025 (Formnext)"
+  confidence: sourced
+  sources: [ formnext-2025 ]
+  note: "The article calls it the international debut. The first day of sale was not found."
+price:
+  confidence: needs-source
+  note: "The two news articles give no price and Elegoo’s shop refuses our reader."
+predecessor: jupiter-se
+key_facts:
+  - value: "302 × 162 × 300"
+    label: "build volume, mm"
+  - value: "20 × 26 µm"
+    label: "pixel size"
+  - value: "16K"
+    label: "screen"
+specs:
+  build_volume:
+    value: { x: 302, y: 162, z: 300 }
+    display: "302 × 162 × 300 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ formnext-2025 ]
+  bed_levelling:
+    value: "Automatic, at several points"
+    confidence: sourced
+    sources: [ rapid-2026 ]
+    note: "Manual levelling, with four adjustable sensors, is in the menu too (source jupiter-2-levelling)."
+  resin:
+    value: "Most standard 405 nm resins, also water-washable ones"
+    confidence: sourced
+    sources: [ jupiter-2-faq ]
+    note: "The pump refills the vat when less than 250 ml is left (source jupiter-2-feeding)."
+  light_source:
+    value: "LED board with a Fresnel lens"
+    confidence: sourced
+    sources: [ jupiter-2-lens ]
+    note: "The page does not give the strength."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ jupiter-2-faq ]
+  xy_resolution:
+    value: 20
+    display: "20 × 26 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ jupiter-2-faq, formnext-2025 ]
+  screen:
+    value: "14 in LCD (16K)"
+    confidence: sourced
+    sources: [ formnext-2025 ]
+  layer_height:
+    confidence: needs-source
+    note: "Elegoo’s wiki and the two news articles do not give it."
+  max_speed:
+    confidence: needs-source
+    note: "Elegoo’s wiki and the two news articles do not give it."
+  connectivity:
+    value: "USB and Wi-Fi"
+    confidence: sourced
+    sources: [ jupiter-2-update ]
+  weight:
+    confidence: needs-source
+    note: "Elegoo’s wiki and the two news articles do not give it."
+  footprint:
+    confidence: needs-source
+    note: "Elegoo only gives the space it needs with both doors open: 1150 × 670 × 660 mm (source jupiter-2-faq)."
+electronics_note: "The mainboard, the pressure sensors, the camera and the Wi-Fi module are listed as spare parts in Elegoo’s wiki."
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ELEGOO SatelLite. When we read the FAQ it was the only slicer that worked with this printer."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB stick or over the network."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: formnext-2025
+    title: "3D Printing Industry: Elegoo at Formnext 2025"
+    url: "https://3dprintingindustry.com/news/elegoo-celebrates-10-years-with-exciting-3d-printing-launches-at-formnext-2025-246335/"
+    kind: review
+    date: "2025-11-17"
+    note: "Read 2026-12-24."
+  - id: rapid-2026
+    title: "3D Printing Industry: Elegoo at RAPID + TCT 2026"
+    url: "https://3dprintingindustry.com/news/elegoo-makes-its-mark-at-rapid-tct-2026-with-jupiter-2-and-unexpected-canvas-debut-250801/"
+    kind: review
+    date: "2026-04-25"
+    note: "Read 2026-12-24."
+  - id: jupiter-2-faq
+    title: "ELEGOO Wiki: Jupiter 2 FAQ"
+    url: "https://wiki.elegoo.com/en/faq/jupiter-2"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: jupiter-2-feeding
+    title: "ELEGOO Wiki: Jupiter 2 resin feeding and recycling"
+    url: "https://wiki.elegoo.com/en/jupiter/jupiter-2/automatic-resin-feeding-recycling-operation-guide"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: jupiter-2-levelling
+    title: "ELEGOO Wiki: Jupiter 2 manual leveling"
+    url: "https://wiki.elegoo.com/en/jupiter/jupiter-2/manual-leveling"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: jupiter-2-update
+    title: "ELEGOO Wiki: Jupiter 2 firmware update"
+    url: "https://wiki.elegoo.com/en/jupiter/jupiter-2/how-to-update-firmware-via-usb-flash-drive-or-ota"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: jupiter-2-lens
+    title: "ELEGOO Wiki: Jupiter 2 Fresnel lens replacement"
+    url: "https://wiki.elegoo.com/en/jupiter/jupiter-2/fresnel-lens-replacement"
+    kind: manufacturer
+    note: "Read 2026-12-24."
