@@ -1,0 +1,198 @@
+id: kobra
+brand: anycubic
+name: "Kobra"
+tagline: "The first Kobra: direct drive and its own bed probing for US$299"
+summary: >-
+  The first Kobra, from March 2022: a direct-drive bed-slinger with a 220 x 220 x 250 mm build volume. It probes 25
+  points by itself, has a spring-steel plate and started at US$299.
+released:
+  value: 2022
+  display: "27 March 2022"
+  confidence: sourced
+  sources: [ i-kobra ]
+price:
+  value: 299
+  display: "US$299, March 2022"
+  unit: "USD"
+  confidence: sourced
+  sources: [ st-kobra, i-kobra ]
+successor: kobra-2
+kinematics: cartesian-bed-y
+frame: "Aluminium, one Z screw"
+key_facts:
+  - value: "220 × 220 × 250"
+    label: "build volume, mm"
+  - value: "US$299"
+    label: "launch price"
+  - value: "25"
+    label: "probe points"
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    Anycubic published the firmware source as Kobra on GitHub. No frame drawings were found. GitHub shows it as GPL-3.0.
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 250 }
+    display: "220 × 220 × 250 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-kobra, st-kobra ]
+  bed:
+    value: "Heated, magnetic spring-steel sheet with PEI"
+    confidence: sourced
+    sources: [ st-kobra ]
+  bed_levelling:
+    value: "Automatic, 25 points (LeviQ)"
+    confidence: sourced
+    sources: [ st-kobra ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-kobra ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ i-krev ]
+  extruder:
+    value: "Direct drive, Titan Aero type"
+    confidence: sourced
+    sources: [ b3-kobra ]
+  hotend:
+    value: "PTFE-lined, V6-type nozzle"
+    confidence: sourced
+    sources: [ b3-kobra ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-kobra, st-kobra ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-kobra, st-kobra ]
+  homing:
+    value: "Sensorless on X and Y; probe on Z"
+    confidence: sourced
+    sources: [ b3-kobra ]
+  max_speed:
+    unit: "mm/s"
+    confidence: disputed
+    values:
+      - value: 180
+        display: "Up to 180 mm/s, 50 to 80 on average"
+        sources: [ st-kobra ]
+      - value: 100
+        display: "20 to 100 mm/s (50 mm/s advised)"
+        sources: [ m-kobra ]
+    note: "The store page and the manual do not agree."
+  layer_height:
+    value: "0.05 to 0.3 mm"
+    confidence: sourced
+    sources: [ m-kobra, i-krev ]
+  weight:
+    unit: "kg"
+    confidence: disputed
+    values:
+      - value: 7
+        display: "7 kg"
+        sources: [ st-kobra ]
+      - value: 7.5
+        display: "About 7.5 kg"
+        sources: [ m-kobra, st-kgo ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: "486 × 430 × 486 mm"
+        display: "486 × 430 × 486 mm"
+        sources: [ st-kobra ]
+      - value: "487 × 433 × 645 mm"
+        display: "487 × 433 × 645 mm"
+        sources: [ m-kobra ]
+        note: "The drawing in the manual has the spool arm on top."
+      - value: "445 × 443 × 490 mm"
+        display: "445 × 443 × 490 mm"
+        sources: [ st-kgo ]
+        note: "From the table on the Kobra Go page."
+  connectivity:
+    value: "Micro SD card and USB"
+    confidence: sourced
+    sources: [ i-krev, m-kobra ]
+electronics:
+  mainboard:
+    value: "TriGorilla Pro A V1.0.4"
+    confidence: sourced
+    sources: [ b3-kobra ]
+  mcu:
+    value: "HC32F460 (Cortex-M4)"
+    confidence: sourced
+    sources: [ b3-kobra ]
+  display:
+    value: "4.3-inch touch screen"
+    confidence: sourced
+    sources: [ st-kobra ]
+  probe:
+    value: "Inductive sensor"
+    confidence: sourced
+    sources: [ b3-kobra, i-krev ]
+  psu:
+    value: "24 V, 400 W"
+    confidence: sourced
+    sources: [ b3-kobra, m-kobra ]
+    note: "The reviewer found no brand on the supply."
+firmware:
+  mainboard:
+    name: "Anycubic Kobra firmware"
+    confidence: needs-source
+    note: >-
+      Anycubic posts the source on GitHub under GPL-3.0. It was not opened, so the base is not confirmed here.
+workflow:
+  - step: Slicer
+    text: "The manual names Cura, Simplify3D and Repetier-Host."
+    alive: true
+  - step: Printing
+    text: "G-code from a micro SD card. The manual keeps USB for expert users."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: i-kobra
+    title: "3D Printing Industry: Anycubic announces the Kobra and Kobra Max"
+    url: https://3dprintingindustry.com/news/anycubic-unveils-kobra-series-and-anycubic-photon-m3-series-of-3d-printers-206761/
+    kind: review
+    date: "2022-03-27"
+    note: "Read 2026-12-24."
+  - id: st-kobra
+    title: "Anycubic store: Kobra (archived)"
+    url: https://web.archive.org/web/20220328145323/https://www.anycubic.com/collections/3d-printers/products/kobra
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: m-kobra
+    title: "Anycubic: Kobra user manual (PDF)"
+    url: https://drive.google.com/open?id=1icFTsizYVNsLmBEsLAE9iXPsM4DhwXYl
+    kind: manufacturer
+    date: "2021-12-26"
+    note: "Read 2026-12-24."
+  - id: i-krev
+    title: "3D Printing Industry: Anycubic Kobra review"
+    url: https://3dprintingindustry.com/news/review-anycubic-kobra-entry-level-fff-desktop-3d-printer-210559/
+    kind: review
+    date: "2022-06-13"
+    note: "Read 2026-12-24."
+  - id: b3-kobra
+    title: "3DPrintBeginner: Anycubic Kobra review"
+    url: https://3dprintbeginner.com/anycubic-kobra-review/
+    kind: review
+    date: "2022-03-28"
+    note: "Read 2026-12-24."
+  - id: st-kgo
+    title: "Anycubic store: Kobra Go (archived)"
+    url: https://web.archive.org/web/20221209210526/https://www.anycubic.com/collections/3d-printers/products/kobra-go
+    kind: manufacturer
+    note: "Has a table that compares the Kobra models. Read 2026-12-24."

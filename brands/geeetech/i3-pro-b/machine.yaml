@@ -1,0 +1,141 @@
+id: i3-pro-b
+brand: geeetech
+name: "Prusa i3 Pro B"
+summary: >-
+  An acrylic i3 kit with a GT2560 board, sold for US$169 in 2019. The build volume is 200 x 200 x 180 mm. Geeetech based
+  it on its own I3 pro and made it simpler to build.
+built_on:
+  relation: derived
+  name: "Prusa i3"
+  machine: reprap/prusa-i3
+  note: "Geeetech based it on its own I3 pro, and the store page calls it part of the RepRap project."
+  sources: [ p-pb, k-pb2 ]
+released:
+  confidence: needs-source
+  note: >-
+    No page that was read gives the release date. The wiki page was last edited on 6 September 2016.
+price:
+  value: 169
+  display: "US$169, July 2019"
+  unit: "USD"
+  confidence: sourced
+  sources: [ p-pb ]
+kinematics: cartesian-bed-y
+frame: "Acrylic plate, 8 mm"
+key_facts:
+  - value: "200 × 200 × 180"
+    label: "build volume, mm"
+  - value: "US$169"
+    label: "2019 price"
+  - value: "GT2560"
+    label: "board"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 180 }
+    display: "200 × 200 × 180 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ p-pb, k-pb ]
+  bed:
+    value: "Borosilicate glass on an MK2A heater"
+    confidence: sourced
+    sources: [ p-pb ]
+  nozzle:
+    value: "0.3 to 0.5 mm, by choice"
+    confidence: sourced
+    sources: [ p-pb, k-pb ]
+    note: "Units from warehouses outside China had a 0.3 mm nozzle."
+  filament:
+    value: "1.75 mm or 3 mm, by choice"
+    confidence: sourced
+    sources: [ p-pb, k-pb ]
+  extruder:
+    value: "MK8"
+    confidence: sourced
+    sources: [ k-pb ]
+  max_hotend_temp:
+    value: 240
+    display: "240 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ p-pb, k-pb ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ p-pb, k-pb ]
+  layer_height:
+    value: "0.1 to 0.3 mm"
+    confidence: sourced
+    sources: [ p-pb, k-pb ]
+  weight:
+    value: 8.5
+    display: "8.5 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ p-pb, k-pb ]
+  footprint:
+    value: "450 × 440 × 440 mm, 680 mm tall with a spool"
+    confidence: sourced
+    sources: [ p-pb ]
+  connectivity:
+    value: "SD card and USB"
+    confidence: sourced
+    sources: [ p-pb ]
+electronics:
+  mainboard:
+    value: "GT2560"
+    confidence: sourced
+    sources: [ p-pb ]
+    note: "Geeetech calls it open source."
+  mcu:
+    value: "Mega 2560 type"
+    confidence: sourced
+    sources: [ p-pb ]
+    note: "Geeetech describes the board as a Mega 2560 with RAMPS 1.4."
+  display:
+    value: "LCD2004 with a card reader"
+    confidence: sourced
+    sources: [ p-pb ]
+  probe:
+    value: "None; a 3D Touch probe was sold as an extra"
+    confidence: sourced
+    sources: [ p-pb ]
+  motion:
+    value: "1.8° motors, 1/16 steps"
+    confidence: sourced
+    sources: [ p-pb ]
+  psu:
+    value: "12 V, 15 A"
+    confidence: sourced
+    sources: [ p-pb ]
+electronics_note: >-
+  3D Print Wiki shows that the maker build guide places the stop collars on the X rods wrongly. Check that page before
+  building one.
+model:
+  status: wanted
+sources:
+  - id: p-pb
+    title: "Geeetech store: Acrylic Prusa I3 pro B (archived)"
+    url: https://web.archive.org/web/20190716042107/https://www.geeetech.com/acrylic-prusa-i3-pro-b-3d-priner-diy-kit-p-917.html
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: k-pb2
+    title: "Geeetech Wiki: Acrylic Prusa I3 pro B 3D printer"
+    url: https://wiki.geeetech.com/index.php/Geeetech_Acrylic_Prusa_I3_pro_B_3D_Printer
+    kind: manufacturer
+    date: "2016-09-06"
+    note: "Last edited on that date. Read 2026-12-24."
+  - id: k-pb
+    title: "Geeetech Wiki: Acrylic Prusa I3 pro B"
+    url: https://wiki.geeetech.com/index.php/Acrylic_Prusa_I3_pro_B
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: w-i3
+    title: "3D Print Wiki: Geeetech i3"
+    url: https://3dprint.wiki/printers/geeetech/i3
+    kind: community
+    note: "Read 2026-12-24."

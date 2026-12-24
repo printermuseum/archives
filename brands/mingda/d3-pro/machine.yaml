@@ -1,0 +1,106 @@
+id: d3-pro
+brand: mingda
+name: "D3 Pro"
+summary: >-
+  A large bed-slinger, reviewed in September 2020, with a 320 x 320 x 400 mm build volume, a direct extruder, two Z
+  motors and a probe that measures nine points. It follows the D3, which printed 320 x 310 x 400 mm.
+variants:
+  - id: d3
+    name: "D3"
+    differences: "The earlier model, 320 × 310 × 400 mm, with a filament sensor."
+    sources: [ md-d3 ]
+released:
+  confidence: needs-source
+  note: >-
+    No page that was read gives the release date. The maker page was archived on 30 June 2020, and the review is from 7
+    September 2020.
+kinematics: cartesian-bed-y
+key_facts:
+  - value: "320 × 320 × 400"
+    label: "build volume, mm"
+  - value: "9"
+    label: "probe points"
+  - value: "TMC2208"
+    label: "drivers"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 320, y: 320, z: 400 }
+    display: "320 × 320 × 400 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ md-d3p, b3-d3p ]
+  bed:
+    value: "3 mm aluminium plate, 24 V, with a magnetic print sheet"
+    confidence: sourced
+    sources: [ b3-d3p ]
+    note: "The reviewer timed 3 minutes to 60 °C and 13 minutes to 90 °C."
+  bed_levelling:
+    value: "Automatic, 9 points, with four hand knobs"
+    confidence: sourced
+    sources: [ b3-d3p ]
+    note: "The points are lost at power-off and must be measured again."
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ b3-d3p ]
+  extruder:
+    value: "Direct, on the print head"
+    confidence: sourced
+    sources: [ b3-d3p ]
+  hotend:
+    value: "PTFE-lined"
+    confidence: sourced
+    sources: [ b3-d3p ]
+    note: "The reviewer advises staying at or below 240 °C to protect the PTFE tube."
+  max_hotend_temp:
+    confidence: needs-source
+    note: >-
+      The specification table on the MINGDA page is a picture that was not saved, so the other figures are missing.
+  connectivity:
+    value: "SD card"
+    confidence: sourced
+    sources: [ b3-d3p ]
+electronics:
+  mainboard:
+    value: "MINGDA 32-bit board"
+    confidence: sourced
+    sources: [ b3-d3p ]
+    note: "The reviewer calls it a board of its own design."
+  drivers:
+    value: "TMC2208, five, soldered on"
+    confidence: sourced
+    sources: [ b3-d3p ]
+  probe:
+    value: "3D Touch (a BLTouch copy)"
+    confidence: sourced
+    sources: [ b3-d3p ]
+  psu:
+    value: "24 V, 360 W, no known brand"
+    confidence: sourced
+    sources: [ b3-d3p ]
+electronics_note: >-
+  3DPrintBeginner, 7 September 2020: the bed cable has a plug held by a bracket but no strain relief. The two Z screws
+  are not linked by a belt.
+model:
+  status: wanted
+sources:
+  - id: md-d3
+    title: "MINGDA: D3 page (archived)"
+    url: https://web.archive.org/web/20191023103032/http://3dmingda.com/download/DIY_Seriesnok/MINGDA_D3_320310400mm_3d_printer_222.html
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: md-d3p
+    title: "MINGDA: D3 Pro page (archived)"
+    url: https://web.archive.org/web/20200630072231/http://www.3dmingda.com:80/download/DIY_Seriesnok/MINGDA_D3_Pro_320320400mm_3d_printer_222.html
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: b3-d3p
+    title: "3DPrintBeginner: Mingda D3 Pro review"
+    url: https://3dprintbeginner.com/mingda-d3-pro-review-sidewinder-x1-alternative/
+    kind: review
+    date: "2020-09-07"
+    note: "Updated in January 2021. Read 2026-12-24."

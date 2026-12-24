@@ -1,0 +1,104 @@
+id: et4-pro
+brand: anet
+name: "ET4 Pro"
+summary: >-
+  The ET4 with quiet TMC2208 drivers and a Mean Well power supply. Tom's 3D reviewed it in December 2020 and found
+  working bed probing and a 32-bit board, but a frame that was not grounded.
+released:
+  confidence: needs-source
+  note: "No page that was read gives the release date. The Anet page was archived on 7 May 2020."
+predecessor: et4
+kinematics: cartesian-bed-y
+frame: "Metal, mostly assembled"
+key_facts:
+  - value: "TMC2208"
+    label: "drivers"
+  - value: "25"
+    label: "probe points"
+  - value: "7.6 kg"
+    label: "net weight"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 250 }
+    display: "220 × 220 × 250 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-et4p ]
+  bed_levelling:
+    value: "Automatic, 25 points"
+    confidence: sourced
+    sources: [ an-et4p ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-et4p ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-et4p ]
+  max_speed:
+    value: 150
+    display: "Up to 150 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ an-et4p ]
+  layer_height:
+    value: "0.1 to 0.3 mm"
+    confidence: sourced
+    sources: [ an-et4p ]
+  weight:
+    value: 7.6
+    display: "7.6 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ an-et4p ]
+  footprint:
+    value: "440 × 340 × 480 mm"
+    confidence: sourced
+    sources: [ an-et4p ]
+electronics:
+  mainboard:
+    value: "32-bit board"
+    confidence: sourced
+    sources: [ toms-et4p ]
+    note: "The review does not name it. New firmware needs no separate programmer."
+  drivers:
+    value: "TMC2208"
+    confidence: sourced
+    sources: [ an-et4p ]
+  display:
+    value: "Colour touch screen"
+    confidence: sourced
+    sources: [ an-et4p, toms-et4p ]
+  probe:
+    value: "Capacitive sensor"
+    confidence: sourced
+    sources: [ toms-et4p ]
+  psu:
+    value: "Mean Well, 350 W"
+    confidence: sourced
+    sources: [ an-et4p, toms-et4p ]
+electronics_note: "Anet's page says the bed cable is soldered on and held in place."
+safety:
+  - text: "December 2020: Tom's 3D found that the metal frame was not connected to ground, and that a plug at the power supply reached about 50 °C."
+    sources: [ toms-et4p ]
+model:
+  status: wanted
+sources:
+  - id: an-et4p
+    title: "Anet: ET4 Pro page (archived)"
+    url: https://web.archive.org/web/20200507091605/https://anet3d.com/pages/et4-pro
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: toms-et4p
+    title: "Tom's 3D: Anet ET4 Pro review"
+    url: https://toms3d.org/2020/12/11/anet-et4-pro-review/
+    kind: review
+    date: "2020-12-11"
+    note: "Read 2026-12-24."

@@ -133,11 +133,13 @@ electronics:
     value: 24 V, 221 W
     confidence: sourced
     sources: [ mp-15710b, mm-15710 ]
-electronics_note: >-
-  Known faults. The relay that switches the 24 V supply on the board is overloaded and fails. New Screwdriver looked
-  it up: it is rated for 10 A and the machine can draw more than 12.5 A. Wanhao published a bypass. The same owner
-  found the PTFE liner in the hot end charred. Wanhao's bulletins for the Duplicator 6 also cover a bed that heats
-  without stopping, because a screw cuts the bed's coating.
+safety:
+  - text: "This is a Wanhao Duplicator 6. Wanhao's August 2016 bulletin says the bed can heat without stopping, because a screw cuts the bed's coating."
+    sources: [ wh-d6-heat ]
+  - text: "Relay: the one that switches the 24 V supply is rated for 10 A, but the machine can draw more than 12.5 A. It fails. Wanhao published a bypass."
+    sources: [ nsd-relay, wh-d6-relay ]
+  - text: "The same owner found the PTFE liner in the hotend charred."
+    sources: [ nsd-liner ]
 firmware:
   mainboard:
     name: Wanhao Duplicator 6 firmware

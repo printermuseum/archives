@@ -1,0 +1,83 @@
+id: a8-plus
+brand: anet
+name: "A8 Plus"
+summary: >-
+  The larger follow-up to the A8. It has a frame of aluminium profile in place of acrylic, a 300 x 300 x 350 mm build
+  volume, a glass bed, a Mean Well power supply and a board that Anet says is protected against over-current and shorts.
+  It is still a kit.
+released:
+  confidence: needs-source
+  note: >-
+    No page that was read gives the release date. A copy of the manual on a shop server is dated 14 January 2019.
+predecessor: a8
+kinematics: cartesian-bed-y
+frame: "Aluminium profile, a kit"
+key_facts:
+  - value: "300 × 300 × 350"
+    label: "build volume, mm"
+  - value: "Mean Well"
+    label: "power supply"
+  - value: "10 kg"
+    label: "net weight"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 350 }
+    display: "300 × 300 × 350 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a8p ]
+  bed:
+    value: "Heated, with a removable glass plate"
+    confidence: sourced
+    sources: [ an-a8p ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a8p ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a8p ]
+  weight:
+    value: 10
+    display: "10 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ an-a8p ]
+  footprint:
+    value: "612 × 462 × 573 mm"
+    confidence: sourced
+    sources: [ an-a8p ]
+  connectivity:
+    value: "TF (micro SD) card and USB"
+    confidence: sourced
+    sources: [ an-a8p ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: >-
+      The Anet page only calls it an upgraded board with over-current and short-circuit protection. The manual was read
+      for the frame and power only.
+  psu:
+    value: "Mean Well, 360 W, 115 or 230 V"
+    confidence: sourced
+    sources: [ an-a8p, an-a8p-man ]
+model:
+  status: wanted
+sources:
+  - id: an-a8p
+    title: "Anet: A8 Plus page (archived)"
+    url: https://web.archive.org/web/20200507164753/https://anet3d.com/pages/a8-plus
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: an-a8p-man
+    title: "Anet: A8 Plus user manual, DIY (PDF)"
+    url: http://myosuploads3.banggood.com/products/20190114/20190114030812A8PLusUserManualDIY.pdf
+    kind: manufacturer
+    note: "A copy of the maker manual, 49 pages, on a shop server. Read 2026-12-24."

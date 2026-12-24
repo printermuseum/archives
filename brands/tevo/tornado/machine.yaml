@@ -1,0 +1,111 @@
+id: tornado
+brand: tevo
+name: "Tornado"
+summary: >-
+  A large bed-slinger that comes 95% assembled, with a 300 x 300 x 400 mm build volume, a mains-voltage bed heater and a
+  Bowden Titan extruder. The electronics sit in a separate box with the screen.
+released:
+  confidence: needs-source
+  note: "No page that was read gives the release date. The product page was archived on 29 May 2018."
+kinematics: cartesian-bed-y
+frame: "Aluminium profile"
+key_facts:
+  - value: "300 × 300 × 400"
+    label: "build volume, mm"
+  - value: "95%"
+    label: "assembled, by the maker"
+  - value: "14 kg"
+    label: "weight"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 400 }
+    display: "300 × 300 × 400 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-to, tv-to19 ]
+  bed:
+    value: "Mains-voltage heater"
+    confidence: sourced
+    sources: [ tv-to, tv-to19 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-to, tv-to19 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-to ]
+  extruder:
+    value: "Bowden, Titan"
+    confidence: sourced
+    sources: [ tv-to, tv-to19 ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ tv-to19 ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ tv-to19 ]
+  max_speed:
+    value: 200
+    display: "Up to 200 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ tv-to ]
+  layer_height:
+    value: "0.05 to 0.4 mm"
+    confidence: sourced
+    sources: [ tv-to19 ]
+  weight:
+    value: 14
+    display: "14 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ tv-to, tv-to19 ]
+  footprint:
+    value: "560 × 600 × 620 mm"
+    confidence: sourced
+    sources: [ tv-to ]
+  connectivity:
+    value: "SD card and USB"
+    confidence: sourced
+    sources: [ tv-to ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named on the archived TEVO pages."
+  display:
+    value: "LCD control panel in the power box"
+    confidence: sourced
+    sources: [ tv-to ]
+  psu:
+    value: "250 W at 220 V"
+    confidence: sourced
+    sources: [ tv-to ]
+electronics_note: >-
+  The bed heater runs on mains voltage. Check the earth wire and the bed cable before use. No TEVO page that was read
+  names another printer it is based on.
+model:
+  status: wanted
+sources:
+  - id: tv-to
+    title: "TEVO: Tornado page, 2018 (archived)"
+    url: https://web.archive.org/web/20180529072201/http://tevo.cn:80/product/tornado.php
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: tv-to19
+    title: "TEVO: Tornado page, 2019 (archived)"
+    url: https://web.archive.org/web/20190714112954/https://www.tevo.cn/products/3d-printers/tevo-tornado/
+    kind: manufacturer
+    note: "Read 2026-12-24."

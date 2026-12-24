@@ -1,0 +1,112 @@
+id: mega-pro
+brand: anycubic
+name: "Mega Pro"
+summary: >-
+  A 2020 version of the i3 Mega that also engraves. It swaps the print head for a laser head and has quiet TMC2208
+  drivers. The build volume is still 210 x 210 x 205 mm.
+released:
+  value: 2020
+  display: "2020"
+  confidence: sourced
+  sources: [ m-pro ]
+  note: "The manual was made on 21 June 2020."
+kinematics: cartesian-bed-y
+frame: "Metal upright frame bolted to a closed metal base"
+key_facts:
+  - value: "210 × 210 × 205"
+    label: "build volume, mm"
+  - value: "1500 mW"
+    label: "laser head"
+  - value: "220 × 140"
+    label: "laser area, mm"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 210, y: 210, z: 205 }
+    display: "210 × 210 × 205 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-pro, st-pro ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-pro ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-pro ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-pro, st-pro ]
+  max_bed_temp:
+    value: 100
+    display: "100 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-pro ]
+  max_speed:
+    value: 100
+    display: "20 to 100 mm/s (60 mm/s advised)"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ m-pro ]
+  layer_height:
+    value: "0.05 to 0.3 mm"
+    confidence: sourced
+    sources: [ m-pro ]
+  weight:
+    unit: "kg"
+    confidence: disputed
+    values:
+      - value: 11
+        display: "About 11 kg"
+        sources: [ m-pro ]
+      - value: 15
+        display: "About 15 kg"
+        sources: [ st-pro ]
+    note: "The manual and the store page do not agree."
+  footprint:
+    value: "405 × 410 × 453 mm"
+    confidence: sourced
+    sources: [ m-pro, st-pro ]
+  connectivity:
+    value: "SD card and USB"
+    confidence: sourced
+    sources: [ m-pro ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named in the manual or on the store page."
+  drivers:
+    value: "TMC2208"
+    confidence: sourced
+    sources: [ st-pro ]
+  psu:
+    value: "12 V, 25 A, for 110 to 240 V mains"
+    confidence: sourced
+    sources: [ m-pro ]
+electronics_note: >-
+  The laser head is rated 1500 mW on the store page and works over 220 x 140 mm. Eye protection is in the box. The
+  manual names only PLA and TPU as filament.
+model:
+  status: wanted
+sources:
+  - id: m-pro
+    title: "Anycubic: Mega Pro user manual (PDF)"
+    url: https://drive.google.com/open?id=165HDaMl_XMOhhf6BhScLgpxMaQuoi1vE
+    kind: manufacturer
+    date: "2020-06-21"
+    note: "Read 2026-12-24."
+  - id: st-pro
+    title: "Anycubic store: Mega Pro (archived)"
+    url: https://web.archive.org/web/20200806154831/https://www.anycubic.com/collections/3d-printers/products/mega-pro
+    kind: manufacturer
+    note: "Read 2026-12-24."

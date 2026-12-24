@@ -1,0 +1,270 @@
+id: a8
+brand: anet
+name: "A8"
+aliases:
+  - "Anet3D A8"
+  - "Anet A8-B"
+tagline: "The US$150 acrylic Prusa i3 kit that needed care"
+summary: >-
+  A very cheap 2016 kit with a laser-cut acrylic frame and a 220 x 220 x 240 mm build volume. Anet called it a Prusa i3
+  kit. It sold for about US$150 in 2017 and has a long record of owner notes. It also has a record of fires and burned
+  connectors. The Safety list says what was reported, by whom and when.
+built_on:
+  relation: derived
+  name: "Prusa i3"
+  machine: reprap/prusa-i3
+  note: >-
+    Anet sold it as a do-it-yourself Prusa i3 kit. Hackaday says it was billed as a Prusa i3 clone.
+  sources: [ an-list, had-a8 ]
+released:
+  confidence: needs-source
+  note: >-
+    Not stated by Anet. The build guide is dated 30 June 2016, the A8-B page is dated 5 July 2016, and the wiki says
+    Repetier-Firmware added the A8 on 14 June 2016.
+price:
+  value: 150
+  display: "About US$150, December 2017"
+  unit: "USD"
+  confidence: sourced
+  sources: [ had-a8 ]
+  note: "What the Hackaday writer paid for the printer. It is not a launch price."
+successor: a8-plus
+successor_note: "The A8 Plus has an aluminium frame and a 300 mm bed. An A8 V2 followed in 2021."
+kinematics: cartesian-bed-y
+frame: "Laser-cut acrylic plates with smooth rods, bolted together by the buyer"
+key_facts:
+  - value: "220 × 220 × 240"
+    label: "build volume, mm"
+  - value: "About US$150"
+    label: "price in 2017"
+  - value: "8 to 10 h"
+    label: "build time, by Hackaday"
+flags:
+  open_hardware: unknown
+  open_hardware_note: "No licence or drawings from Anet were found."
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 240 }
+    display: "220 × 220 × 240 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a8-180, an-a8-182, an-a8-2020, w-a8-spec ]
+  bed:
+    value: "Heated aluminium circuit-board plate"
+    confidence: sourced
+    sources: [ an-a8-180, an-a8-182 ]
+    note: "The Hackaday unit came with masking tape as the print surface."
+  bed_levelling:
+    value: "Manual, wing nuts under the corners"
+    confidence: sourced
+    sources: [ an-a8-guide ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a8-180, an-a8-2020 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a8-180, an-a8-2020 ]
+  max_hotend_temp:
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 260
+        display: "260 °C"
+        sources: [ an-a8-180 ]
+        note: "Printed on the page under a wrong label."
+      - value: 250
+        display: "250 °C"
+        sources: [ an-a8-182 ]
+    note: "Both numbers are from Anet, four months apart."
+  max_bed_temp:
+    value: 100
+    display: "100 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ an-a8-180, an-a8-182 ]
+  max_speed:
+    value: 120
+    display: "40 to 120 mm/s when printing"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ an-a8-2020, an-a8-182 ]
+    note: >-
+      The July 2018 page gives 10 to 300 mm/s for moves. The wiki's table gives 100 mm/s for printing.
+  layer_height:
+    confidence: disputed
+    values:
+      - value: "0.1 to 0.4 mm"
+        display: "0.1 to 0.4 mm"
+        sources: [ an-a8-182, an-a8-2020 ]
+      - value: "0.1 to 0.3 mm"
+        display: "0.1 to 0.3 mm"
+        sources: [ w-a8-spec ]
+  weight:
+    unit: "kg"
+    confidence: disputed
+    values:
+      - value: 8.5
+        display: "8.5 kg"
+        sources: [ an-a8-180, an-a8-182 ]
+      - value: 8.8
+        display: "8.8 kg"
+        sources: [ an-a8-2020 ]
+      - value: 7.4
+        display: "7.4 kg"
+        sources: [ w-a8-spec ]
+    note: "The first two are the net weight on Anet pages."
+  footprint:
+    value: "500 × 400 × 450 mm"
+    confidence: sourced
+    sources: [ an-a8-180, an-a8-2020, w-a8-spec ]
+  connectivity:
+    value: "TF (micro SD) card and USB"
+    confidence: sourced
+    sources: [ an-a8-2020 ]
+electronics:
+  mainboard:
+    value: "Anet A8 board, 100 × 95 mm"
+    confidence: sourced
+    sources: [ w-a8-board, w-a8-spec ]
+    note: >-
+      Wiki owners write that the board changed several times without a new version number. The power plugs and the trim
+      pots differ.
+  drivers:
+    value: "A4988"
+    confidence: sourced
+    sources: [ w-a8-board ]
+    note: "Found by taking a heatsink off, the wiki says."
+  display:
+    value: "2004 character LCD with five keys, on top of the frame"
+    confidence: sourced
+    sources: [ an-a8-2020, an-a8-182 ]
+  probe:
+    value: "None"
+    display: "None; levelled by hand"
+    confidence: sourced
+    sources: [ an-a8-guide ]
+    note: "The build guide levels the bed by hand with wing nuts."
+  psu:
+    confidence: disputed
+    values:
+      - value: "300 W"
+        display: "300 W, 110 or 220 V"
+        sources: [ an-a8-180, an-a8-182 ]
+      - value: "250 W"
+        display: "250 W, 110 or 220 V"
+        sources: [ an-a8-2020 ]
+safety:
+  - text: "Bed plug: rated for 10 A, about what the cold bed draws. Scorched plugs are very common, according to 3D Print Wiki."
+    sources: [ w-a8-bed ]
+  - text: "Board plugs: the older slide-on power plugs often melted, according to 3D Print Wiki."
+    sources: [ w-a8-conn ]
+  - text: "December 2017: a Hackaday writer's heater wires came loose at about 130 hours, and the bed plug failed and was singed at about 150. A unit bought in August 2017 had screw terminals instead of the weak plug."
+    sources: [ had-a8 ]
+  - text: "December 2018: Fabbaloo reported an owner's A8 that burned ten hours into a print with nobody in the room. It was heavily changed but still had the stock bed plug."
+    sources: [ fab-fire ]
+  - text: "Fabbaloo says early firmware had no thermal runaway check, which switches the heaters off when a sensor fails. We found no dated test of a stock A8."
+    sources: [ fab-fire ]
+firmware:
+  mainboard:
+    name: "Anet firmware"
+    confidence: needs-source
+    note: >-
+      The wiki lists an original Anet firmware but not what it is based on. Anet later posted an open-source firmware
+      page for the A8. The source was not read. The wiki says Repetier-Firmware listed the A8 as a clone of the Zonestar
+      P802M; no other source for that was found.
+workflow:
+  - step: Slicer
+    text: "Anet names Cura. Any slicer that writes G-code for a 220 x 220 x 240 mm bed works."
+    alive: true
+  - step: Printing
+    text: "G-code from a micro SD card, or over USB."
+    alive: true
+workflow_note: >-
+  Do not leave a stock A8 printing alone. Look at the bed plug and the board plugs for browning first.
+model:
+  status: wanted
+sources:
+  - id: an-list
+    title: "Anet: product list on the E12 page (archived)"
+    url: https://web.archive.org/web/20180424093057/http://www.anet3d.com:80/ProductsStd_167.html
+    kind: manufacturer
+    date: "2018-02-01"
+    note: "The page for the E12. Its product list has a line on each printer. Read 2026-12-24."
+  - id: had-a8
+    title: "Hackaday: How cheap can a 3D printer get? The Anet A8"
+    url: https://hackaday.com/2017/12/08/how-cheap-can-a-3d-printer-get-the-anet-a8/
+    kind: review
+    date: "2017-12-08"
+    note: "A review after 330 hours of printing. Read 2026-12-24."
+  - id: an-a8-180
+    title: "Anet: A8 product page, listing of 14 March 2018 (archived)"
+    url: https://web.archive.org/web/20180501175721/http://www.anet3d.com:80/ProductsStd_180.html
+    kind: manufacturer
+    date: "2018-03-14"
+    note: "The temperature rows are wrongly labelled as movement speeds. Read 2026-12-24."
+  - id: an-a8-182
+    title: "Anet: A8 product page, listing of 25 July 2018 (archived)"
+    url: https://web.archive.org/web/20180728041906/http://www.anet3d.com:80/ProductsStd_182.html
+    kind: manufacturer
+    date: "2018-07-25"
+    note: "Read 2026-12-24."
+  - id: an-a8-2020
+    title: "Anet: A8 page, 2020 (archived)"
+    url: https://web.archive.org/web/20200507145342/https://anet3d.com/pages/a8
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: w-a8-spec
+    title: "3D Print Wiki: Anet A8 specification"
+    url: https://3dprint.wiki/printers/anet/a8/specification
+    kind: community
+    note: "Read 2026-12-24."
+  - id: an-a8-guide
+    title: "Anet: A8 installation instructions, 30 June 2016 (PDF)"
+    url: https://www.china-gadgets.de/app/uploads/2016/11/A8-3D-Printer-Installation-Instructions-2016-6-30.pdf
+    kind: manufacturer
+    date: "2016-06-30"
+    note: "A copy of the maker PDF, 46 pages, kept by a shop-news site. Read 2026-12-24."
+  - id: w-a8-board
+    title: "3D Print Wiki: Anet A8 mainboard"
+    url: https://3dprint.wiki/printers/anet/a8/mainboard
+    kind: community
+    note: "Read 2026-12-24."
+  - id: fab-fire
+    title: "Fabbaloo: 3D printer safety, another Anet A8 burns (archived)"
+    url: https://web.archive.org/web/20190819182613/https://www.fabbaloo.com/blog/2018/12/26/3d-printer-safety-another-anet-a8-burns
+    kind: review
+    date: "2018-12-26"
+    note: "Read 2026-12-24."
+  - id: toms-runaway
+    title: "Tom's 3D: Test your printers for thermal runaway"
+    url: https://toms3d.org/2021/08/20/test-your-printers-for-thermal-runaway/
+    kind: review
+    date: "2021-08-20"
+    note: "Explains the test. No Anet A8 was tested in it. Read 2026-12-24."
+  - id: w-a8
+    title: "3D Print Wiki: Anet A8"
+    url: https://3dprint.wiki/printers/anet/a8
+    kind: community
+    note: "Read 2026-12-24."
+  - id: w-a8-conn
+    title: "3D Print Wiki: Replacing the connectors on the Anet mainboard"
+    url: https://3dprint.wiki/printers/anet/a8/replace_connectors
+    kind: community
+    note: "Read 2026-12-24."
+  - id: w-a8-bed
+    title: "3D Print Wiki: Replacing the Anet heated bed connector"
+    url: https://3dprint.wiki/printers/anet/a8/replace_hb_connector
+    kind: community
+    note: "Read 2026-12-24."
+  - id: an-a8b
+    title: "Anet: A8-B page (archived)"
+    url: https://web.archive.org/web/20160804021044/http://www.anet3d.com:80/English/3D_Printer/106.html
+    kind: manufacturer
+    date: "2016-07-05"
+    note: "Read 2026-12-24."

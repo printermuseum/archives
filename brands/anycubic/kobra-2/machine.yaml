@@ -1,0 +1,122 @@
+id: kobra-2
+brand: anycubic
+name: "Kobra 2"
+summary: >-
+  The faster second Kobra, on sale in the US from May 2023 and in Europe from June. It has a 60 W hot end, two Z screws
+  and metal guide rods in place of rubber wheels. The build volume is 220 x 220 x 250 mm.
+released:
+  value: 2023
+  display: "May 2023"
+  confidence: sourced
+  sources: [ i-k2, b-k2 ]
+  note: >-
+    The maker blog says 20 May 2023 in the US and 1 June in Europe. The report of 25 May gives that day for the US sale.
+price:
+  value: 269
+  display: "US$269 at launch, €299 in Europe"
+  unit: "USD"
+  confidence: sourced
+  sources: [ i-k2 ]
+predecessor: kobra
+successor: kobra-3
+kinematics: cartesian-bed-y
+key_facts:
+  - value: "220 × 220 × 250"
+    label: "build volume, mm"
+  - value: "60 W"
+    label: "hot end"
+  - value: "US$269"
+    label: "launch price"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 250 }
+    display: "220 × 220 × 250 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+  bed_levelling:
+    value: "Automatic (LeviQ 2.0), with automatic Z offset"
+    confidence: sourced
+    sources: [ st-k2 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ st-k2 ]
+  extruder:
+    value: "Direct drive, two gears"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+  hotend:
+    value: "60 W"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+  max_speed:
+    unit: "mm/s"
+    confidence: disputed
+    values:
+      - value: 250
+        display: "Up to 250 mm/s, 150 typical"
+        sources: [ i-k2, b-k2 ]
+        note: "May 2023, at launch."
+      - value: 300
+        display: "Up to 300 mm/s, 200 typical"
+        sources: [ st-k2 ]
+        note: "September 2023, on the store page."
+  weight:
+    value: 8.4
+    display: "8.4 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+  footprint:
+    value: "486 × 440 × 435 mm"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+  connectivity:
+    value: "Micro SD card"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named in the sources that were read."
+  display:
+    value: "4.3-inch touch screen"
+    confidence: sourced
+    sources: [ st-k2, i-k2 ]
+model:
+  status: wanted
+sources:
+  - id: i-k2
+    title: "3D Printing Industry: Anycubic Kobra 2"
+    url: https://3dprintingindustry.com/news/anycubic-kobra-2-fdm-3d-printer-delivers-fast-prints-while-maintaining-high-quality-results-222229/
+    kind: review
+    date: "2023-05-25"
+    note: "Read 2026-12-24."
+  - id: b-k2
+    title: "Anycubic: Kobra 2 release (archived)"
+    url: https://web.archive.org/web/20230606071235/https://www.anycubic.com/blogs/news/anycubic-kobra-2-release
+    kind: manufacturer
+    date: "2023-05-19"
+    note: "Read 2026-12-24."
+  - id: st-k2
+    title: "Anycubic store: Kobra 2 (archived)"
+    url: https://web.archive.org/web/20230928202602/https://www.anycubic.com/collections/3d-printers/products/kobra-2
+    kind: manufacturer
+    note: "Read 2026-12-24."

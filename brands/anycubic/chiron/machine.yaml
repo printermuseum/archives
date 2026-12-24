@@ -1,0 +1,141 @@
+id: chiron
+brand: anycubic
+name: "Chiron"
+summary: >-
+  A very large bed-slinger from 2018, with a 400 x 400 x 450 mm build volume. A clip-on probe measures 25 points on the
+  bed, and each Z motor has its own limit switch.
+released:
+  value: 2018
+  display: "2018, by September"
+  confidence: sourced
+  sources: [ m-chiron ]
+  note: "The manual is marked 7 September 2018."
+price:
+  value: 409.99
+  display: "US$409.99 to US$419.99 on sale, US$509.99 list, July 2019"
+  unit: "USD"
+  confidence: sourced
+  sources: [ st-chiron ]
+kinematics: cartesian-bed-y
+frame: "Aluminium profile"
+key_facts:
+  - value: "400 × 400 × 450"
+    label: "build volume, mm"
+  - value: "25"
+    label: "probe points"
+  - value: "About 20 kg"
+    label: "net weight"
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    Anycubic published the firmware source as ANYCUBIC_CHIRON on GitHub. No frame drawings were found.
+specs:
+  build_volume:
+    value: { x: 400, y: 400, z: 450 }
+    display: "400 × 400 × 450 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-chiron, st-chiron ]
+  bed_levelling:
+    value: "Clip-on probe, 25 points"
+    confidence: sourced
+    sources: [ st-chiron, m-chiron ]
+    note: >-
+      The probe is a separate part that is fitted for levelling. Manual levelling is also described.
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-chiron ]
+  extruder:
+    value: "Bowden, with a short tube"
+    confidence: sourced
+    sources: [ st-chiron ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-chiron, st-chiron ]
+  max_bed_temp:
+    value: 100
+    display: "100 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-chiron ]
+  homing:
+    value: "Limit switch on X and two on Z"
+    confidence: sourced
+    sources: [ m-chiron ]
+  max_speed:
+    value: 100
+    display: "20 to 100 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ m-chiron, st-chiron ]
+  layer_height:
+    value: "0.05 to 0.3 mm"
+    confidence: sourced
+    sources: [ m-chiron, st-chiron ]
+  weight:
+    value: 20
+    display: "About 20 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ m-chiron ]
+  footprint:
+    value: "651 × 612 × 720 mm"
+    confidence: sourced
+    sources: [ m-chiron ]
+  connectivity:
+    value: "Memory card and USB"
+    confidence: sourced
+    sources: [ m-chiron ]
+electronics:
+  mainboard:
+    value: "TriGorilla"
+    confidence: sourced
+    sources: [ tri ]
+    note: >-
+      The store sells this board for the Mega, Kossel, Chiron and 4Max Pro. It joins a Mega 2560 and RAMPS 1.4 on one
+      board.
+  mcu:
+    value: "ATmega2560 type"
+    confidence: sourced
+    sources: [ tri ]
+    note: "The store describes the board as a Mega 2560 with RAMPS 1.4."
+  drivers:
+    confidence: needs-source
+    note: "The store page for the TriGorilla board does not name the drivers."
+  display:
+    value: "Colour touch screen"
+    confidence: sourced
+    sources: [ st-chiron, m-chiron ]
+  probe:
+    value: "Clip-on levelling module"
+    confidence: sourced
+    sources: [ m-chiron ]
+  psu:
+    value: "About 600 W, 110 or 220 V"
+    confidence: sourced
+    sources: [ m-chiron ]
+model:
+  status: wanted
+sources:
+  - id: m-chiron
+    title: "Anycubic: Chiron user manual (PDF)"
+    url: https://drive.google.com/open?id=1ArxYckBoXfHWiq06bcsk7FtgU1yg7bhO
+    kind: manufacturer
+    date: "2018-09-07"
+    note: "File marked 20180907, V7. Read 2026-12-24."
+  - id: st-chiron
+    title: "Anycubic store: Chiron (archived)"
+    url: https://web.archive.org/web/20190720133459/https://www.anycubic.com/collections/3d-printers/products/anycubic-chiron-3d-printer
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: tri
+    title: "Anycubic store: TriGorilla motherboard for Mega, Kossel, Chiron and 4Max Pro (archived)"
+    url: https://web.archive.org/web/20210919223849/https://www.anycubic.com/collections/3d-printer-parts-accessories/products/trigorilla-motherboard-for-mega-kossel
+    kind: manufacturer
+    note: "Read 2026-12-24."

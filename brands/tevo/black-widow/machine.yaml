@@ -1,0 +1,154 @@
+id: black-widow
+brand: tevo
+name: "Black Widow"
+summary: >-
+  A large aluminium-profile kit with a direct-drive extruder and a wide 370 x 250 x 300 mm build volume. TEVO says it is
+  based on the RepRap Prusa i3 layout. The board is an MKS Gen.
+built_on:
+  relation: derived
+  name: "Prusa i3"
+  machine: reprap/prusa-i3
+  note: "TEVO writes that it is based on a classic RepRap Prusa i3 architecture."
+  sources: [ tv-bw20 ]
+released:
+  confidence: needs-source
+  note: >-
+    No page that was read gives the release date. Tom's 3D built one live on 17 January 2017, and 3DPrint.com named it
+    as an earlier model in December 2016.
+kinematics: cartesian-bed-y
+frame: "Aluminium profile and plates, a kit"
+key_facts:
+  - value: "370 × 250 × 300"
+    label: "build volume, mm"
+  - value: "5:1"
+    label: "geared direct extruder"
+  - value: "MKS Gen"
+    label: "board"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 370, y: 250, z: 300 }
+    display: "370 × 250 × 300 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-bw, tv-bw20 ]
+  bed_levelling:
+    value: "Inductive Z sensor; a BLTouch probe was an option"
+    confidence: sourced
+    sources: [ tv-bw20 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-bw20 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-bw ]
+  extruder:
+    value: "Direct drive, 5:1 geared, all metal"
+    confidence: sourced
+    sources: [ tv-bw, tv-bw20 ]
+  max_hotend_temp:
+    value: 240
+    display: "240 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ tv-bw ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ tv-bw ]
+  max_speed:
+    unit: "mm/s"
+    confidence: disputed
+    values:
+      - value: 100
+        display: "Up to 100 mm/s"
+        sources: [ tv-bw ]
+      - value: 150
+        display: "Up to 150 mm/s, 60 typical"
+        sources: [ tv-bw20 ]
+  layer_height:
+    value: "0.05 mm at the finest"
+    confidence: sourced
+    sources: [ tv-bw ]
+  weight:
+    unit: "kg"
+    confidence: disputed
+    values:
+      - value: 15
+        display: "15 kg net"
+        sources: [ tv-bw ]
+      - value: 13
+        display: "About 13 kg"
+        sources: [ tv-bw20 ]
+    note: "The 2019 page also has 7.5 kg in one sentence."
+  footprint:
+    confidence: disputed
+    values:
+      - value: "600 × 600 × 600 mm"
+        display: "600 × 600 × 600 mm"
+        sources: [ tv-bw ]
+      - value: "580 × 576 × 590 mm"
+        display: "580 × 576 × 590 mm"
+        sources: [ tv-bw20 ]
+  connectivity:
+    value: "SD card and USB"
+    confidence: sourced
+    sources: [ tv-bw ]
+electronics:
+  mainboard:
+    confidence: disputed
+    values:
+      - value: "MKS Gen v1.4"
+        display: "MKS Gen v1.4"
+        sources: [ tv-bw ]
+      - value: "MKS Gen v1.3"
+        display: "MKS Gen v1.3"
+        sources: [ tv-bw20 ]
+  probe:
+    value: "Inductive sensor"
+    confidence: sourced
+    sources: [ tv-bw20 ]
+  psu:
+    value: "250 W at 220 V"
+    confidence: sourced
+    sources: [ tv-bw20 ]
+firmware:
+  mainboard:
+    name: "Marlin"
+    confidence: sourced
+    sources: [ tv-bw20 ]
+    note: "The version is not given on the page."
+model:
+  status: wanted
+sources:
+  - id: tv-bw20
+    title: "TEVO: Black Widow page, 2019 (archived)"
+    url: https://web.archive.org/web/20201027141920/https://www.tevo.cn/products/3d-printers/tevo-black-widow/
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: tv-bw
+    title: "TEVO: Black Widow page, 2018 (archived)"
+    url: https://web.archive.org/web/20180629035047/http://www.tevo.cn/product/black-widow.php
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: toms-bw
+    title: "Tom's 3D: TEVO Black Widow live build"
+    url: https://toms3d.org/2017/01/17/tevo-black-widow-unboxing/
+    kind: review
+    date: "2017-01-17"
+    note: "Read 2026-12-24."
+  - id: tdp-lm
+    title: "3DPrint.com: TEVO Little Monster delta kit"
+    url: https://3dprint.com/159288/tevo-little-monster-delta-kit/
+    kind: review
+    date: "2016-12-20"
+    note: "Written with material from the maker. Read 2026-12-24."

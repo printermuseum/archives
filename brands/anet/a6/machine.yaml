@@ -1,0 +1,128 @@
+id: a6
+brand: anet
+name: "A6"
+summary: >-
+  An acrylic Prusa i3 style kit sold next to the A8. The build volume is 220 x 220 x 250 mm, 10 mm taller than the A8,
+  and it has a graphic screen in place of the A8 text screen.
+released:
+  confidence: needs-source
+  note: >-
+    No page that was read gives the release date. Anet has a page headed New Version Anet A6 dated 5 July 2016, so an
+    earlier version was already on sale.
+kinematics: cartesian-bed-y
+frame: "Acrylic plates"
+key_facts:
+  - value: "220 × 220 × 250"
+    label: "build volume, mm"
+  - value: "Acrylic"
+    label: "frame"
+  - value: "250 W"
+    label: "power"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 250 }
+    display: "220 × 220 × 250 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a6, w-a6 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a6, w-a6 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-a6, w-a6 ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ an-a6 ]
+    note: "The page prints both temperatures under wrong labels, as movement speeds."
+  max_bed_temp:
+    value: 100
+    display: "100 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ an-a6 ]
+    note: "The page prints both temperatures under wrong labels, as movement speeds."
+  max_speed:
+    value: 120
+    display: "40 to 120 mm/s when printing"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ an-a6 ]
+    note: "Moves run at 30 to 200 mm/s. The wiki gives 100 mm/s for printing."
+  layer_height:
+    confidence: disputed
+    values:
+      - value: "0.1 to 0.4 mm"
+        display: "0.1 to 0.4 mm"
+        sources: [ an-a6 ]
+      - value: "0.1 to 0.3 mm"
+        display: "0.1 to 0.3 mm"
+        sources: [ w-a6 ]
+  weight:
+    unit: "kg"
+    confidence: disputed
+    values:
+      - value: 8.5
+        display: "8.5 kg"
+        sources: [ an-a6 ]
+      - value: 7.6
+        display: "7.6 kg"
+        sources: [ w-a6 ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: "400 × 480 × 400 mm"
+        display: "400 × 480 × 400 mm"
+        sources: [ an-a6 ]
+      - value: "480 × 400 × 400 mm"
+        display: "480 × 400 × 400 mm"
+        sources: [ w-a6 ]
+    note: "The same three numbers in a different order."
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named on the Anet page or on the wiki page for the A6."
+  display:
+    confidence: disputed
+    values:
+      - value: "2.8-inch touch screen"
+        display: "2.8-inch touch screen"
+        sources: [ an-a6 ]
+      - value: "LCD12864"
+        display: "12864 graphic LCD"
+        sources: [ w-a6 ]
+  psu:
+    value: "250 W, 110 or 220 V"
+    confidence: sourced
+    sources: [ an-a6 ]
+model:
+  status: wanted
+sources:
+  - id: an-a6
+    title: "Anet: A6 product page (archived)"
+    url: https://web.archive.org/web/20180502093830/http://www.anet3d.com:80/ProductsStd_179.html
+    kind: manufacturer
+    date: "2018-03-14"
+    note: "Read 2026-12-24."
+  - id: w-a6
+    title: "3D Print Wiki: Anet A6"
+    url: https://3dprint.wiki/printers/anet/a6
+    kind: community
+    note: "Read 2026-12-24."
+  - id: an-a6-2016
+    title: "Anet: New Version Anet A6 (archived)"
+    url: https://web.archive.org/web/20160805171017/http://www.anet3d.com:80/English/3D_Printer/105.html
+    kind: manufacturer
+    date: "2016-07-05"
+    note: "Read 2026-12-24."

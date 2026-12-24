@@ -20,6 +20,8 @@ your job is data only. Never write HTML.
   saying where it came from, or leave the value out). If sources disagree, use `confidence: disputed` with
   `values:` listing each value and its sources. Never invent a value, a URL, a date or a price. A wrong fact
   is worse than a missing one.
+- **Fires, burned parts and recalls go in `safety:`**, one short entry each with who said it, when, and its sources.
+  They are shown near the top of the page. Other board tips go in `electronics_note:`.
 - Good sources: manufacturer pages and manuals (use a `web.archive.org` URL for dead sites, in `url` or
   `archived_url`; always the full 14-digit capture timestamp of the copy you read, since a rough one like
   `/web/2016/` redirects to whichever capture is nearest), official GitHub repos, Wikipedia (as `kind: community`, and better with the reference it cites),

@@ -1,0 +1,123 @@
+id: mega-x
+brand: anycubic
+name: "Mega X"
+summary: >-
+  The large Mega, with a 300 x 300 x 305 mm build volume, two Z screws and a metal frame. The manual is dated December
+  2019, and Anycubic sold it as a new model for 2020.
+released:
+  value: 2020
+  display: "2020"
+  confidence: sourced
+  sources: [ st-x, m-x ]
+  note: "The store page says 2020 new release. The manual was made on 18 December 2019."
+price:
+  value: 399
+  display: "US$399 with 1 kg of PLA, August 2020"
+  unit: "USD"
+  confidence: sourced
+  sources: [ st-x ]
+kinematics: cartesian-bed-y
+frame: "Metal upright frame bolted to a closed metal base"
+key_facts:
+  - value: "300 × 300 × 305"
+    label: "build volume, mm"
+  - value: "2"
+    label: "Z screws"
+  - value: "250 °C"
+    label: "top nozzle temperature"
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    Anycubic published the firmware source as MEGA_X_V1.2.6 on GitHub. No frame drawings were found.
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 305 }
+    display: "300 × 300 × 305 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-x, st-x ]
+  bed:
+    value: "Heated, with a coated glass plate (Ultrabase)"
+    confidence: sourced
+    sources: [ st-x ]
+  bed_levelling:
+    value: "Manual, nuts under the bed"
+    confidence: sourced
+    sources: [ m-x ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-x ]
+  extruder:
+    value: "Bowden, single"
+    confidence: sourced
+    sources: [ m-x ]
+  max_hotend_temp:
+    value: 250
+    display: "250 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-x, st-x ]
+  max_bed_temp:
+    value: 90
+    display: "90 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-x, st-x ]
+  homing:
+    value: "Limit switches on X and Y and two on Z"
+    confidence: sourced
+    sources: [ m-x ]
+  max_speed:
+    value: 100
+    display: "20 to 100 mm/s (60 mm/s advised)"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ m-x, st-x ]
+  layer_height:
+    value: "0.05 to 0.3 mm"
+    confidence: sourced
+    sources: [ m-x, st-x ]
+  weight:
+    unit: "kg"
+    confidence: disputed
+    values:
+      - value: 14
+        display: "About 14 kg"
+        sources: [ m-x ]
+      - value: 29
+        display: "About 29 kg"
+        sources: [ st-x ]
+    note: "Both are given as net weight. The manual and the store page do not agree."
+  footprint:
+    value: "500 × 500 × 553 mm"
+    confidence: sourced
+    sources: [ m-x, st-x ]
+  connectivity:
+    value: "Memory card and USB"
+    confidence: sourced
+    sources: [ m-x ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "The TriGorilla store page says Mega but does not say Mega X."
+  display:
+    value: "Colour touch screen in the base"
+    confidence: sourced
+    sources: [ m-x ]
+model:
+  status: wanted
+sources:
+  - id: st-x
+    title: "Anycubic store: Mega X (archived)"
+    url: https://web.archive.org/web/20200812231646/https://www.anycubic.com/collections/3d-printers/products/mega-x
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: m-x
+    title: "Anycubic: Mega X user manual (PDF)"
+    url: https://drive.google.com/open?id=1dcJ754sxTxDVkp1uNNpMaPQjTXJ2HocI
+    kind: manufacturer
+    date: "2019-12-18"
+    note: "Read 2026-12-24."

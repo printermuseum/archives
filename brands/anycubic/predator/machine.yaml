@@ -1,0 +1,89 @@
+id: predator
+brand: anycubic
+name: "Predator"
+summary: >-
+  A very large delta with a 370 mm round bed and 455 mm of height. It probes 37 points, and the extruder hangs near the
+  print head to help with flexible filament.
+released:
+  confidence: needs-source
+  note: >-
+    No page that was read gives the release date. The files on the store page are in folders of March 2019.
+kinematics: delta
+frame: "Metal"
+key_facts:
+  - value: "Ø370 × 455"
+    label: "build volume, mm"
+  - value: "37"
+    label: "probe points"
+  - value: "Delta"
+    label: "motion"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 370, y: 370, z: 455 }
+    display: "Ø370 × 455 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ st-pred ]
+    note: "The store page prints it as 370 × 370 × 455 mm."
+  bed:
+    value: "Coated glass plate (Ultrabase Pro)"
+    confidence: sourced
+    sources: [ st-pred ]
+  bed_levelling:
+    value: "Automatic, 37 points"
+    confidence: sourced
+    sources: [ st-pred ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ st-pred ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ st-pred ]
+  extruder:
+    value: "Titan type, hung near the head (flying extruder)"
+    confidence: sourced
+    sources: [ st-pred ]
+  max_hotend_temp:
+    value: 250
+    display: "250 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ st-pred ]
+  max_speed:
+    value: 150
+    display: "20 to 150 mm/s (60 mm/s advised)"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ st-pred ]
+  layer_height:
+    value: "0.05 to 0.3 mm"
+    confidence: sourced
+    sources: [ st-pred ]
+  connectivity:
+    value: "Memory card and USB"
+    confidence: sourced
+    sources: [ st-pred ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named on the store page."
+  display:
+    value: "Colour touch screen"
+    confidence: sourced
+    sources: [ st-pred ]
+model:
+  status: wanted
+sources:
+  - id: st-pred
+    title: "Anycubic store: Predator (archived)"
+    url: https://web.archive.org/web/20190720141021/https://www.anycubic.com/collections/3d-printers/products/anycubic-predator-fdm-printer
+    kind: manufacturer
+    note: "Read 2026-12-24."

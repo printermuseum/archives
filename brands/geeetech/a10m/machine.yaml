@@ -1,0 +1,133 @@
+id: a10m
+brand: geeetech
+name: "A10M"
+summary: >-
+  The A10 with two extruders that feed one nozzle, so it can blend two colours. It has a filament sensor and can go on
+  after a power cut.
+built_on:
+  relation: derived
+  name: "Prusa i3"
+  machine: reprap/prusa-i3
+  note: "Geeetech says it keeps the gantry structure of the Prusa i3."
+  sources: [ k-a10m ]
+released:
+  value: 2018
+  display: "2018, by November"
+  confidence: sourced
+  sources: [ k-a10m ]
+  note: "The wiki page was last edited on 15 November 2018."
+price:
+  value: 229
+  display: "US$229 on sale, US$299 list, August 2021"
+  unit: "USD"
+  confidence: sourced
+  sources: [ p-a10m ]
+predecessor: a10
+successor: a10t
+successor_note: "The A10T takes three filaments."
+kinematics: cartesian-bed-y
+key_facts:
+  - value: "2 into 1"
+    label: "mixing head"
+  - value: "220 × 220 × 260"
+    label: "build volume, mm"
+  - value: "GT2560"
+    label: "board"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 260 }
+    display: "220 × 220 × 260 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ p-a10m, k-a10m ]
+  bed:
+    value: "Silicon-carbide coated glass"
+    confidence: sourced
+    sources: [ k-a10m ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ p-a10m ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ p-a10m ]
+  extruder:
+    value: "Two, into one nozzle"
+    confidence: sourced
+    sources: [ p-a10m ]
+    note: "A mixing head: the filaments melt together in one nozzle."
+  max_hotend_temp:
+    value: 250
+    display: "250 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ p-a10m ]
+  max_bed_temp:
+    value: 100
+    display: "100 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ p-a10m ]
+  max_speed:
+    unit: "mm/s"
+    confidence: disputed
+    values:
+      - value: 60
+        display: "60 mm/s"
+        sources: [ p-a10m ]
+      - value: 120
+        display: "Up to 120 mm/s"
+        sources: [ k-a10m ]
+  layer_height:
+    value: "0.1 to 0.2 mm accuracy, by the maker"
+    confidence: sourced
+    sources: [ p-a10m ]
+  weight:
+    value: 7.9
+    display: "About 7.9 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ p-a10m ]
+  footprint:
+    value: "478 × 413 × 485 mm"
+    confidence: sourced
+    sources: [ p-a10m ]
+  connectivity:
+    value: "TF (micro SD) card and USB"
+    confidence: sourced
+    sources: [ p-a10m ]
+electronics:
+  mainboard:
+    value: "GT2560"
+    confidence: sourced
+    sources: [ p-a10m, k-a10m ]
+    note: "Geeetech calls it open source."
+  display:
+    value: "LCD2004"
+    confidence: sourced
+    sources: [ p-a10m, k-a10m ]
+  psu:
+    value: "24 V, 360 W"
+    confidence: sourced
+    sources: [ p-a10m, k-a10m ]
+model:
+  status: wanted
+sources:
+  - id: k-a10m
+    title: "Geeetech Wiki: A10M"
+    url: https://wiki.geeetech.com/index.php/Geeetech_A10M_3D_printer
+    kind: manufacturer
+    date: "2018-11-15"
+    note: "Last edited on that date. Read 2026-12-24."
+  - id: p-a10m
+    title: "Geeetech store: A10M (archived)"
+    url: https://web.archive.org/web/20210804185615/https://www.geeetech.com/a10m-mix-color-3d-printer-p-1114.html
+    kind: manufacturer
+    note: "Read 2026-12-24."

@@ -158,6 +158,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
         specs: md.specs || {},
         electronics: md.electronics || {},
         electronics_note: md.electronics_note || null,
+        safety: md.safety || [],
         firmware: md.firmware || {},
         workflow: md.workflow || [],
         workflow_note: md.workflow_note || null,

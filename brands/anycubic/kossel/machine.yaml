@@ -1,0 +1,97 @@
+id: kossel
+brand: anycubic
+name: "Kossel"
+aliases:
+  - "Kossel Plus"
+summary: >-
+  A delta kit in two sizes, the Kossel and the larger Kossel Plus. It arrives as seven modules that take two to four
+  hours to join. It has carbon rods, automatic levelling and a TriGorilla board.
+variants:
+  - id: kossel-plus
+    name: "Kossel Plus"
+    differences: "The larger one, with its own firmware file. Its size was not found on a maker page."
+    sources: [ st-kossel ]
+released:
+  value: 2017
+  display: "By 2017"
+  confidence: sourced
+  sources: [ st-kossel ]
+  note: >-
+    The driver files are marked 3 March 2017 and the manual of the upgraded version 18 September 2017. The first sale
+    date was not found.
+price:
+  value: 529.99
+  display: "US$529.99 for the Kossel Plus with 1 kg of PLA, November 2019"
+  unit: "USD"
+  confidence: sourced
+  sources: [ st-kossel ]
+kinematics: delta
+key_facts:
+  - value: "Delta"
+    label: "motion"
+  - value: "7"
+    label: "modules to join"
+  - value: "2 to 4 h"
+    label: "build time, by the maker"
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    Anycubic published the firmware source as ANYCUBIC_Kossel_Source_Code on GitHub. No frame drawings were found.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: >-
+      The store page and the maker downloads page do not give it. The manual is on a server that no longer answers.
+  bed_levelling:
+    value: "Automatic"
+    confidence: sourced
+    sources: [ st-kossel ]
+    note: "The maker also offered firmware for manual levelling."
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ st-kossel ]
+  max_speed:
+    value: 60
+    display: "20 to 60 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ st-kossel ]
+  layer_height:
+    value: "0.1 to 0.4 mm"
+    confidence: sourced
+    sources: [ st-kossel ]
+electronics:
+  mainboard:
+    value: "TriGorilla"
+    confidence: sourced
+    sources: [ tri ]
+    note: >-
+      The store sells this board for the Mega, Kossel, Chiron and 4Max Pro. It joins a Mega 2560 and RAMPS 1.4 on one
+      board.
+  mcu:
+    value: "ATmega2560 type"
+    confidence: sourced
+    sources: [ tri ]
+    note: "The store describes the board as a Mega 2560 with RAMPS 1.4."
+  drivers:
+    confidence: needs-source
+    note: "The store page for the TriGorilla board does not name the drivers."
+electronics_note: >-
+  It shares its name with the open Kossel design of Johann Rocholl. No Anycubic page that was read says it comes from
+  that design, so no origin is recorded.
+model:
+  status: wanted
+sources:
+  - id: st-kossel
+    title: "Anycubic store: Kossel Plus (archived)"
+    url: https://web.archive.org/web/20191113014345/https://www.anycubic.com/collections/3d-printers/products/anycubic-kossel-3d-printer
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: tri
+    title: "Anycubic store: TriGorilla motherboard for Mega, Kossel, Chiron and 4Max Pro (archived)"
+    url: https://web.archive.org/web/20210919223849/https://www.anycubic.com/collections/3d-printer-parts-accessories/products/trigorilla-motherboard-for-mega-kossel
+    kind: manufacturer
+    note: "Read 2026-12-24."

@@ -1,0 +1,161 @@
+id: kobra-max
+brand: anycubic
+name: "Kobra Max"
+summary: >-
+  The largest first-series Kobra, announced with the Kobra in March 2022. The build volume is 400 x 400 x 450 mm. It has
+  a Bowden extruder, a coated glass bed, two Z screws and a strain gauge in the head for probing.
+released:
+  value: 2022
+  display: "27 March 2022"
+  confidence: sourced
+  sources: [ i-kobra ]
+price:
+  value: 569
+  display: "US$569, 2022"
+  unit: "USD"
+  confidence: sourced
+  sources: [ st-kmax, th-max ]
+  note: "The announcement said from US$539."
+successor: kobra-2-max
+kinematics: cartesian-bed-y
+key_facts:
+  - value: "400 × 400 × 450"
+    label: "build volume, mm"
+  - value: "2"
+    label: "Z screws"
+  - value: "US$569"
+    label: "2022 price"
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    Anycubic published the firmware source as Kobra_Max on GitHub. No frame drawings were found.
+specs:
+  build_volume:
+    value: { x: 400, y: 400, z: 450 }
+    display: "400 × 400 × 450 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-kmax, st-kmax ]
+  bed:
+    value: "Heated, coated glass"
+    confidence: sourced
+    sources: [ th-max ]
+  bed_levelling:
+    value: "Automatic, 25 points (LeviQ)"
+    confidence: sourced
+    sources: [ st-kmax ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-kmax, st-kmax ]
+  extruder:
+    value: "Bowden, BMG type"
+    confidence: sourced
+    sources: [ b3-max, th-max ]
+  hotend:
+    value: "PTFE-lined, V6 and Volcano type"
+    confidence: sourced
+    sources: [ b3-max ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-kmax, st-kmax ]
+  max_bed_temp:
+    value: 90
+    display: "90 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-kmax, st-kmax ]
+  max_speed:
+    unit: "mm/s"
+    confidence: disputed
+    values:
+      - value: 180
+        display: "Up to 180 mm/s"
+        sources: [ st-kmax ]
+      - value: 100
+        display: "20 to 100 mm/s (80 mm/s advised)"
+        sources: [ m-kmax ]
+  layer_height:
+    value: "0.05 to 0.3 mm"
+    confidence: sourced
+    sources: [ m-kmax ]
+  weight:
+    value: 16
+    display: "About 16 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ m-kmax ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: "720 × 715 × 665 mm"
+        display: "720 × 715 × 665 mm"
+        sources: [ st-kmax, th-max ]
+      - value: "665 × 719 × 516 mm"
+        display: "665 × 719 × 516 mm"
+        sources: [ m-kmax ]
+  connectivity:
+    value: "Memory card and USB"
+    confidence: sourced
+    sources: [ m-kmax ]
+electronics:
+  mainboard:
+    value: "TriGorilla Pro A V1.0.4"
+    confidence: sourced
+    sources: [ b3-max ]
+  mcu:
+    value: "HC32F460 (Cortex-M4)"
+    confidence: sourced
+    sources: [ b3-max ]
+  drivers:
+    value: "TMC2209"
+    confidence: sourced
+    sources: [ b3-max ]
+  display:
+    value: "4.3-inch touch screen"
+    confidence: sourced
+    sources: [ st-kmax ]
+  probe:
+    value: "Strain gauge"
+    confidence: sourced
+    sources: [ b3-max ]
+  psu:
+    value: "24 V, 500 W"
+    confidence: sourced
+    sources: [ b3-max, m-kmax ]
+model:
+  status: wanted
+sources:
+  - id: i-kobra
+    title: "3D Printing Industry: Anycubic announces the Kobra and Kobra Max"
+    url: https://3dprintingindustry.com/news/anycubic-unveils-kobra-series-and-anycubic-photon-m3-series-of-3d-printers-206761/
+    kind: review
+    date: "2022-03-27"
+    note: "Read 2026-12-24."
+  - id: st-kmax
+    title: "Anycubic store: Kobra Max (archived)"
+    url: https://web.archive.org/web/20220328145222/https://www.anycubic.com/collections/3d-printers/products/kobra-max
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: th-max
+    title: "Tom's Hardware: Anycubic Kobra Max review"
+    url: https://www.tomshardware.com/reviews/anycubic-kobra-max
+    kind: review
+    date: "2022-05-27"
+    note: "Read 2026-12-24."
+  - id: m-kmax
+    title: "Anycubic: Kobra Max user manual (PDF)"
+    url: https://drive.google.com/open?id=1QIsqRmGKSgp42inYBWhQ7s-1IeehGvw6
+    kind: manufacturer
+    date: "2022-03-08"
+    note: "Read 2026-12-24."
+  - id: b3-max
+    title: "3DPrintBeginner: Anycubic Kobra Max review"
+    url: https://3dprintbeginner.com/anycubic-kobra-max-review/
+    kind: review
+    note: "Read 2026-12-24."

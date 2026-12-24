@@ -1,0 +1,207 @@
+id: i3-mega
+brand: anycubic
+name: "i3 Mega"
+aliases:
+  - "Mega i3"
+  - "Mega M"
+  - "I3-MEGA"
+tagline: "The metal i3 that needs eight screws"
+summary: >-
+  A metal-framed printer from 2017 that arrives almost built: eight screws and three plugs. The build volume is 210 x
+  210 x 205 mm. It has two Z motors, each with its own limit switch, a coated glass bed that Anycubic calls Ultrabase,
+  and a colour touch screen.
+variants:
+  - id: mega-s
+    name: "i3 Mega S"
+    differences: >-
+      Titan-type extruder for flexible filament and a spool holder on the frame. It has its own page here.
+    sources: [ st-megas ]
+  - id: mega-pro
+    name: "Mega Pro"
+    differences: "Adds a laser head and quiet TMC2208 drivers. It has its own page here."
+    sources: [ st-pro ]
+released:
+  value: 2017
+  display: "2017, by August"
+  confidence: sourced
+  sources: [ m-i3 ]
+  note: "The manual is marked 9 August 2017. The day it went on sale was not found."
+price:
+  value: 199.99
+  display: "US$199.99 on sale, US$278.99 list, August 2019"
+  unit: "USD"
+  confidence: sourced
+  sources: [ st-i3 ]
+  note: "A later shop price, not the launch price."
+successor: i3-mega-s
+kinematics: cartesian-bed-y
+frame: "Metal upright frame bolted to a closed metal base"
+key_facts:
+  - value: "210 × 210 × 205"
+    label: "build volume, mm"
+  - value: "8"
+    label: "screws to put it together"
+  - value: "2017"
+    label: "first manual"
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    Anycubic published the firmware source as I3-MEGA on GitHub. No frame drawings were found.
+specs:
+  build_volume:
+    value: { x: 210, y: 210, z: 205 }
+    display: "210 × 210 × 205 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  bed:
+    value: "Heated, with a coated glass plate (Ultrabase)"
+    confidence: sourced
+    sources: [ st-i3 ]
+  bed_levelling:
+    value: "Manual, four nuts under the bed"
+    confidence: sourced
+    sources: [ m-i3 ]
+    note: "Two Z limit switches keep the X beam level."
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  extruder:
+    value: "Bowden, single"
+    confidence: sourced
+    sources: [ m-i3 ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  homing:
+    value: "Limit switches on X and Y and two on Z"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  max_speed:
+    value: 100
+    display: "20 to 100 mm/s (60 mm/s advised)"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  layer_height:
+    value: "0.05 to 0.3 mm"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  weight:
+    value: 11
+    display: "About 11 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ m-i3 ]
+  footprint:
+    value: "405 × 410 × 453 mm"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  connectivity:
+    value: "SD card and USB"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+electronics:
+  mainboard:
+    value: "TriGorilla"
+    confidence: sourced
+    sources: [ tri ]
+    note: >-
+      The store sells this board for the Mega, Kossel, Chiron and 4Max Pro. It joins a Mega 2560 and RAMPS 1.4 on one
+      board.
+  mcu:
+    value: "ATmega2560 type"
+    confidence: sourced
+    sources: [ tri ]
+    note: "The store describes the board as a Mega 2560 with RAMPS 1.4."
+  drivers:
+    confidence: needs-source
+    note: "The store page for the TriGorilla board does not name the drivers."
+  display:
+    value: "Colour touch screen in the base"
+    confidence: sourced
+    sources: [ m-i3, st-i3 ]
+  probe:
+    value: "None"
+    display: "None; levelled by hand"
+    confidence: sourced
+    sources: [ m-i3 ]
+  psu:
+    value: "12 V, for 110 or 220 V mains"
+    confidence: sourced
+    sources: [ m-i3 ]
+electronics_note: >-
+  The name has i3 in it, but no Anycubic page that was read says which design it comes from, so no origin is recorded.
+  The manual lists a filament sensor. The bed cable, the plugs and any thermal runaway check were not covered by the
+  sources that were read.
+firmware:
+  mainboard:
+    name: "Anycubic i3 Mega firmware"
+    version: "V1.1.5 (on the maker page in 2020)"
+    confidence: sourced
+    sources: [ b-i3 ]
+    note: "The source on GitHub was not opened."
+workflow:
+  - step: Slicer
+    text: >-
+      The maker supplied Cura 15.04.6. Any slicer that writes G-code for a 210 x 210 x 205 mm bed works.
+    alive: true
+  - step: Printing
+    text: "G-code from an SD card. The manual keeps USB for expert users."
+    alive: true
+  - step: Power cut
+    text: "The printer can go on after a power cut, but only for a print from the SD card."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: st-megas
+    title: "Anycubic store: i3 Mega S (archived)"
+    url: https://web.archive.org/web/20190720144553/https://www.anycubic.com/collections/3d-printers/products/anycubic-i3-mega-s
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: st-pro
+    title: "Anycubic store: Mega Pro (archived)"
+    url: https://web.archive.org/web/20200806154831/https://www.anycubic.com/collections/3d-printers/products/mega-pro
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: m-i3
+    title: "Anycubic: i3 Mega user manual (PDF)"
+    url: https://drive.google.com/open?id=1Jrre9JH4Yxv7frFJ-pRwkVioU1UMLfGr
+    kind: manufacturer
+    date: "2017-08-09"
+    note: "Manual file marked 20170809, linked from the store page. Read 2026-12-24."
+  - id: st-i3
+    title: "Anycubic store: i3 Mega (archived)"
+    url: https://web.archive.org/web/20190821155043/https://www.anycubic.com/collections/3d-printers/products/anycubic-i3-mega
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: tri
+    title: "Anycubic store: TriGorilla motherboard for Mega, Kossel, Chiron and 4Max Pro (archived)"
+    url: https://web.archive.org/web/20210919223849/https://www.anycubic.com/collections/3d-printer-parts-accessories/products/trigorilla-motherboard-for-mega-kossel
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: b-i3
+    title: "Anycubic: i3 Mega and Mega S manuals and firmware (archived)"
+    url: https://web.archive.org/web/20200615051011/https://www.anycubic.com/blogs/news/all-you-need-to-know-about-i3-mega-m-s
+    kind: manufacturer
+    date: "2020-03-19"
+    note: "Read 2026-12-24."

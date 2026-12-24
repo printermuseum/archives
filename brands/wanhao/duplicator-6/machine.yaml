@@ -136,12 +136,12 @@ electronics:
     value: 24 V, 221 W
     confidence: sourced
     sources: [ wh-d6-cat, pw-d6spec ]
-electronics_note: >-
-  Known faults. Bed keeps heating: Wanhao's bulletin OQD0107001 of 2 August 2016 says the bed can heat to 120 °C
-  without stopping, because the bolts scratch the heater board; the cure is insulation under the bolts. 3dprint.wiki
-  lists the same fault as a fire hazard. Bed sensor: bulletin OQD0107002 of the same day covers a sensor that breaks.
-  Relay: the main 24 V relay on the board can burn out and stop the printer. Wanhao published a bypass; New
-  Screwdriver thinks the relay is a safety part and fitted a new one instead.
+electronics_note: "Bed sensor: Wanhao's bulletin OQD0107002 of 2 August 2016 covers a sensor that breaks."
+safety:
+  - text: "August 2016: Wanhao's bulletin OQD0107001 says the bed can heat to 120 °C without stopping, because the bolts scratch the heater board. The cure is insulation under the bolts. 3dprint.wiki lists it as a fire hazard."
+    sources: [ wh-d6-heat, pw-d6fire ]
+  - text: "Relay: the main 24 V relay on the board can burn out. Wanhao published a bypass. New Screwdriver thinks the relay is a safety part and fitted a new one instead."
+    sources: [ nsd-relay, wh-d6-relay ]
 firmware:
   mainboard:
     name: Wanhao D6 firmware

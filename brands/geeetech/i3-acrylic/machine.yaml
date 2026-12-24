@@ -1,0 +1,83 @@
+id: i3-acrylic
+brand: geeetech
+name: "Prusa i3 (acrylic)"
+aliases:
+  - "Acrylic Prusa Mendel I3"
+summary: >-
+  An acrylic Prusa i3 kit from Geeetech, based on the free RepRap design. It has an 8 mm acrylic frame, a 200 x 200 x
+  180 mm build volume and a glass-topped heated bed.
+built_on:
+  relation: derived
+  name: "Prusa i3"
+  machine: reprap/prusa-i3
+  note: "Geeetech writes that it is based on the RepRap Prusa i3."
+  sources: [ k-ac ]
+released:
+  confidence: needs-source
+  note: "No page that was read gives the release date. The wiki page has no date."
+kinematics: cartesian-bed-y
+frame: "Acrylic plate, 8 mm; a 5 mm version also has a build guide"
+key_facts:
+  - value: "200 × 200 × 180"
+    label: "build volume, mm"
+  - value: "8 mm"
+    label: "acrylic frame"
+  - value: "12 V"
+    label: "supply"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 180 }
+    display: "200 × 200 × 180 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ k-ac ]
+  bed:
+    value: "Borosilicate glass on an MK2A heater"
+    confidence: sourced
+    sources: [ k-ac ]
+  nozzle:
+    value: "0.3 to 0.5 mm, by choice"
+    confidence: sourced
+    sources: [ k-ac ]
+  filament:
+    value: "1.75 mm or 3 mm, by choice"
+    confidence: sourced
+    sources: [ k-ac ]
+  extruder:
+    value: "MK8"
+    confidence: sourced
+    sources: [ k-ac ]
+  max_hotend_temp:
+    value: 240
+    display: "240 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ k-ac ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ k-ac ]
+  layer_height:
+    value: "0.1 to 0.3 mm"
+    confidence: sourced
+    sources: [ k-ac ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "The specification table does not name it. The page links a driver for a RAMPS 1.4 board."
+  psu:
+    value: "12 V, 15 A"
+    confidence: sourced
+    sources: [ k-ac ]
+model:
+  status: wanted
+sources:
+  - id: k-ac
+    title: "Geeetech Wiki: Acrylic Prusa Mendel I3"
+    url: https://wiki.geeetech.com/index.php/Acrylic_Prusa_Mendel_I3
+    kind: manufacturer
+    note: "Read 2026-12-24."

@@ -1,0 +1,87 @@
+id: et5
+brand: anet
+name: "ET5"
+summary: >-
+  The large ET printer from Anet, with a 300 x 300 x 400 mm build volume, bed probing, a filament sensor and two belts
+  and motors on the bed axis.
+variants:
+  - id: et5-xr
+    name: "ET5 X-R (ET5 2021)"
+    differences: "The 2021 version that replaced the ET5 and ET5X after the company was reorganised."
+    sources: [ an-restructure ]
+released:
+  confidence: needs-source
+  note: "No page that was read gives the release date. The page was archived on 7 May 2020."
+successor: et5-pro
+kinematics: cartesian-bed-y
+key_facts:
+  - value: "300 × 300 × 400"
+    label: "build volume, mm"
+  - value: "2"
+    label: "belts on the bed axis"
+  - value: "9.7 kg"
+    label: "net weight"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 400 }
+    display: "300 × 300 × 400 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-et5 ]
+  bed_levelling:
+    value: "Automatic"
+    confidence: sourced
+    sources: [ an-et5 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-et5 ]
+  weight:
+    value: 9.7
+    display: "9.7 ± 0.2 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ an-et5 ]
+  footprint:
+    value: "540 × 520 × 640 mm"
+    confidence: sourced
+    sources: [ an-et5 ]
+  connectivity:
+    value: "TF (micro SD) card and USB"
+    confidence: sourced
+    sources: [ an-et5 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named. Anet says it has thermal runaway protection."
+  display:
+    confidence: disputed
+    values:
+      - value: 3.5
+        display: "3.5-inch touch screen"
+        sources: [ an-et5 ]
+      - value: 3.6
+        display: "3.6-inch touch screen"
+        sources: [ an-et5 ]
+    note: "The same Anet page gives both sizes."
+  psu:
+    value: "360 W, 110 or 220 V"
+    confidence: sourced
+    sources: [ an-et5 ]
+model:
+  status: wanted
+sources:
+  - id: an-restructure
+    title: "Anet: Restructuring announcement (archived)"
+    url: https://web.archive.org/web/20210524074252/https://anet3d.com/blogs/news/restructuring-announcement
+    kind: manufacturer
+    note: "New logo, new ET4 and ET5 versions and a warning about counterfeits. Read 2026-12-24."
+  - id: an-et5
+    title: "Anet: ET5 page (archived)"
+    url: https://web.archive.org/web/20200507052405/https://anet3d.com/pages/et5
+    kind: manufacturer
+    note: "Read 2026-12-24."

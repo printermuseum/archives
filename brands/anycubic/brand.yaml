@@ -1,44 +1,78 @@
 id: anycubic
-name: Anycubic
-summary: The resin printers of Anycubic, a Shenzhen company founded in 2015. The line began with the Photon in 2017 and has grown to more than 25 models.
-accent: "#6741d9"
-accent_dark: "#a488f7"
+name: "Anycubic"
+aliases: [ "Anycubic 3D", "Shenzhen Anycubic Technology" ]
+summary: >-
+  Shenzhen maker of low-cost filament and resin printers. Its first printer was sold in 2015. The i3 Mega
+  and Kobra lines print filament, and the Photon line prints resin.
+accent: "#1d6fb8"
+accent_dark: "#62b0f0"
 kind: company
 status: active
 country:
-  value: China
+  value: "China"
   confidence: sourced
-  sources: [ about, ouyang-interview ]
+  sources: [ i-ouyang ]
 city:
-  value: Shenzhen
+  value: "Shenzhen"
   confidence: sourced
-  sources: [ about, ouyang-interview ]
-founded:
-  value: 2015
-  display: "2015"
-  confidence: sourced
-  sources: [ about ]
-  note: The founding of Anycubic. The Photon line began in 2017.
+  sources: [ i-ouyang ]
 founders:
   value: Lu Ouyang and James Ouyang
   confidence: sourced
-  sources: [ about, ouyang-interview ]
+  sources: [ about, i-ouyang ]
+founded:
+  value: 2015
+  display: "2015 (first printer sold)"
+  confidence: sourced
+  sources: [ i-krev, b-k2s ]
+  note: >-
+    3D Printing Industry says the first printer was sold in 2015, and Anycubic called its 2023 launch its eighth
+    anniversary. The old website carried a 2013 to 2017 copyright line.
 story: |
-  Anycubic started in Shenzhen in 2015 and first sold filament printers. In 2017 it added the **Photon**, a small resin printer that uses an LCD as its mask.
+  Anycubic is based in Shenzhen. Its first system was sold in 2015, and by 2023 it had more than 700 staff. The
+  **Kossel** delta kit and the **i3 Mega** were its early printers. The i3 Mega had a metal frame and needed only
+  eight screws.
+
+  The **Chiron** and **Mega X** were larger, and the Mega Zero models were cheaper. The **Vyper** of 2021 probed its
+  bed with the nozzle. The **Kobra** line took over in March 2022 and now has enclosed CoreXY models and multi-colour
+  boxes.
+
+  Anycubic posts firmware source for many of these printers on GitHub. Its manuals up to 2022 are on Google Drive,
+  linked from old store pages. The specifications here come from those manuals and store pages. In several places they
+  do not agree, and both numbers are given.
+
+  In 2017 it added the **Photon**, a small resin printer that uses an LCD as its mask.
 
   The **Mono** models of 2020 changed the colour LCD for a monochrome one. It lets more light through, so each layer cures faster.
 
   The **Photon Ultra** and **Photon D2** used a DLP projector instead of a screen. Later models went back to LCDs with more and smaller pixels.
-
-  Its filament printers are still to be added here.
 links:
-  - title: Anycubic
-    url: "https://www.anycubic.com/"
-    kind: official
+  - { title: "anycubic.com", url: "https://www.anycubic.com", kind: official }
+  - { title: "Anycubic Wiki", url: "https://wiki.anycubic.com/en/fdm-3d-printer/f-d-m", kind: docs }
+  - { title: "ANYCUBIC-3D on GitHub", url: "https://github.com/ANYCUBIC-3D", kind: repo }
   - title: "Anycubic wiki: resin printers"
     url: "https://wiki.anycubic.com/en/resin-3d-printer"
     kind: docs
+community_repos:
+  - { title: "ANYCUBIC-3D/I3-MEGA: i3 Mega firmware source", url: "https://github.com/ANYCUBIC-3D/I3-MEGA", kind: repo }
+  - { title: "ANYCUBIC-3D/Kobra: Kobra firmware source", url: "https://github.com/ANYCUBIC-3D/Kobra", kind: repo }
+  - { title: "ANYCUBIC-3D/ANYCUBIC_CHIRON: Chiron firmware source", url: "https://github.com/ANYCUBIC-3D/ANYCUBIC_CHIRON", kind: repo }
+  - { title: "ANYCUBIC-3D/ANYCUBIC_PRUSA_I3_XL: Prusa i3 XL firmware source", url: "https://github.com/ANYCUBIC-3D/ANYCUBIC_PRUSA_I3_XL", kind: repo }
+  - { title: "ANYCUBIC-3D/4MAX: 4Max firmware source", url: "https://github.com/ANYCUBIC-3D/4MAX", kind: repo }
+  - { title: "ANYCUBIC-3D/4MAX_PRO: 4Max Pro firmware source", url: "https://github.com/ANYCUBIC-3D/4MAX_PRO", kind: repo }
+  - { title: "ANYCUBIC-3D/Kobra3: Kobra 3 firmware source", url: "https://github.com/ANYCUBIC-3D/Kobra3", kind: repo }
 series:
+  - { id: delta, name: "Deltas" }
+  - { id: early, name: "Early kits" }
+  - { id: mega, name: "Mega", group: "Mega" }
+  - { id: 4max, name: "4Max" }
+  - { id: large, name: "Chiron" }
+  - { id: vyper, name: "Vyper" }
+  - { id: kobra, name: "Kobra", group: "Kobra" }
+  - { id: kobra-2, name: "Kobra 2", group: "Kobra" }
+  - { id: kobra-3, name: "Kobra 3", group: "Kobra" }
+  - { id: kobra-s, name: "Kobra S", group: "Kobra" }
+  - { id: kobra-x, name: "Kobra X and 4", group: "Kobra" }
   - id: photon
     name: Photon
     group: Resin
@@ -63,6 +97,41 @@ series:
     name: Photon P1
     group: Resin
 family:
+  - { name: "Kossel", machine: kossel, years: "2017", series: delta }
+  - { name: "Kossel Plus", series: delta, note: "The larger Kossel; see the Kossel page", larger: true }
+  - { name: "Predator", machine: predator, series: delta, larger: true }
+  - { name: "Prusa i3 XL", series: early, note: "Known here only from its firmware source on GitHub" }
+  - { name: "i3 Mega", machine: i3-mega, years: "2017", series: mega }
+  - { name: "i3 Mega S", machine: i3-mega-s, series: mega }
+  - { name: "Mega Pro", machine: mega-pro, years: "2020", series: mega, note: "Prints and engraves" }
+  - { name: "Mega X", machine: mega-x, years: "2020", series: mega, larger: true }
+  - { name: "Mega Zero", machine: mega-zero, series: mega }
+  - { name: "Mega Zero 2.0", machine: mega-zero-2, series: mega }
+  - { name: "Mega SE", machine: mega-se, years: "2021", series: mega }
+  - { name: "4Max", series: 4max }
+  - { name: "4Max Pro", series: 4max }
+  - { name: "4Max Pro 2.0", series: 4max }
+  - { name: "4Max Metal", series: 4max }
+  - { name: "Chiron", machine: chiron, years: "2018", series: large, larger: true }
+  - { name: "Vyper", machine: vyper, years: "2021", series: vyper }
+  - { name: "Kobra", machine: kobra, years: "2022", series: kobra }
+  - { name: "Kobra Max", machine: kobra-max, years: "2022", series: kobra, larger: true }
+  - { name: "Kobra Plus", machine: kobra-plus, years: "2022", series: kobra, larger: true }
+  - { name: "Kobra Go", machine: kobra-go, years: "2022", series: kobra }
+  - { name: "Kobra Neo", machine: kobra-neo, series: kobra }
+  - { name: "Kobra 2", machine: kobra-2, years: "2023", series: kobra-2 }
+  - { name: "Kobra 2 Neo", machine: kobra-2-neo, years: "2023", series: kobra-2 }
+  - { name: "Kobra 2 Pro", machine: kobra-2-pro, years: "2023", series: kobra-2 }
+  - { name: "Kobra 2 Plus", machine: kobra-2-plus, years: "2023", series: kobra-2, larger: true }
+  - { name: "Kobra 2 Max", machine: kobra-2-max, years: "2023", series: kobra-2, larger: true }
+  - { name: "Kobra 3", machine: kobra-3, years: "2024", series: kobra-3 }
+  - { name: "Kobra 3 V2", series: kobra-3 }
+  - { name: "Kobra 3 Max", series: kobra-3, larger: true }
+  - { name: "Kobra 3 Max V2", series: kobra-3, larger: true }
+  - { name: "Kobra S1", machine: kobra-s1, series: kobra-s }
+  - { name: "Kobra S1 Max", series: kobra-s, larger: true }
+  - { name: "Kobra X", series: kobra-x }
+  - { name: "Kobra 4", series: kobra-x }
   - name: Photon
     machine: photon
     years: "2017"
@@ -192,15 +261,37 @@ family:
     series: p1
     larger: true
 sources:
+  - id: i-ouyang
+    title: "3D Printing Industry: Interview with James Ouyang of Anycubic"
+    url: https://3dprintingindustry.com/news/interview-james-ouyang-on-the-rise-of-anycubic-224609/
+    kind: review
+    date: "2023-09-12"
+    note: "Read 2026-12-24."
+  - id: i-krev
+    title: "3D Printing Industry: Anycubic Kobra review"
+    url: https://3dprintingindustry.com/news/review-anycubic-kobra-entry-level-fff-desktop-3d-printer-210559/
+    kind: review
+    date: "2022-06-13"
+    note: "Read 2026-12-24."
+  - id: b-k2s
+    title: "Anycubic: Kobra 2 series release (archived)"
+    url: https://web.archive.org/web/20231001091906/https://www.anycubic.com/blogs/news/anycubic-kobra-2-series-new-release
+    kind: manufacturer
+    date: "2023-08-31"
+    note: "Read 2026-12-24."
+  - id: ab
+    title: "Anycubic: About page, 2018, in Chinese (archived)"
+    url: https://web.archive.org/web/20180115225317/http://www.anycubic3d.com:80/about.html
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: wiki
+    title: "Anycubic Wiki: FDM printers"
+    url: https://wiki.anycubic.com/en/fdm-3d-printer/f-d-m
+    kind: manufacturer
+    note: "Read 2026-12-24."
   - id: about
     title: "anycubic.com: about (archived 21 Aug 2019)"
     url: "https://web.archive.org/web/20190821162139/https://www.anycubic.com/pages/about-anycubic"
     kind: manufacturer
     date: "2019-08-21"
-    note: Read 2026-12-24.
-  - id: ouyang-interview
-    title: "3D Printing Industry: James Ouyang on the rise of Anycubic"
-    url: "https://3dprintingindustry.com/news/interview-james-ouyang-on-the-rise-of-anycubic-224609/"
-    kind: review
-    date: "2023-09-12"
     note: Read 2026-12-24.

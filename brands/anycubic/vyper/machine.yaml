@@ -1,0 +1,148 @@
+id: vyper
+brand: anycubic
+name: "Vyper"
+summary: >-
+  A 2021 printer that levels its own bed by pressing the nozzle on it: a strain gauge in the head feels 16 points. The
+  build volume is 245 x 245 x 260 mm, and it has a 32-bit board with TMC2209 drivers.
+released:
+  value: 2021
+  display: "2021"
+  confidence: sourced
+  sources: [ m-vyper, b-vyper ]
+  note: "The manual was made on 6 May 2021, and the maker help page is dated 8 July 2021."
+price:
+  value: 359
+  display: "US$359, September 2021"
+  unit: "USD"
+  confidence: sourced
+  sources: [ st-vyper, a3-vyper ]
+kinematics: cartesian-bed-y
+frame: "Aluminium"
+key_facts:
+  - value: "245 × 245 × 260"
+    label: "build volume, mm"
+  - value: "16"
+    label: "probe points"
+  - value: "TMC2209"
+    label: "drivers"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 245, y: 245, z: 260 }
+    display: "245 × 245 × 260 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-vyper, st-vyper ]
+  bed_levelling:
+    value: "Automatic, 16 points, strain gauge in the head"
+    confidence: sourced
+    sources: [ st-vyper ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ m-vyper ]
+  extruder:
+    value: "Bowden, single"
+    confidence: sourced
+    sources: [ m-vyper ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-vyper, st-vyper ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ m-vyper, st-vyper ]
+  homing:
+    value: "Limit switches on Y and Z, by the manual"
+    confidence: sourced
+    sources: [ m-vyper ]
+  max_speed:
+    unit: "mm/s"
+    confidence: disputed
+    values:
+      - value: 180
+        display: "Up to 180 mm/s"
+        sources: [ st-vyper ]
+      - value: 100
+        display: "20 to 100 mm/s (80 mm/s advised)"
+        sources: [ m-vyper ]
+  weight:
+    value: 10
+    display: "About 10 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ m-vyper, st-vyper ]
+  footprint:
+    value: "508 × 457 × 516 mm"
+    confidence: sourced
+    sources: [ m-vyper, st-vyper ]
+  connectivity:
+    value: "Memory card and USB"
+    confidence: sourced
+    sources: [ m-vyper ]
+electronics:
+  mainboard:
+    value: "32-bit board"
+    confidence: sourced
+    sources: [ st-vyper ]
+    note: "The store page does not give a name."
+  mcu:
+    value: "Cortex-M3"
+    confidence: sourced
+    sources: [ st-vyper ]
+  drivers:
+    value: "TMC2209"
+    confidence: sourced
+    sources: [ st-vyper ]
+  display:
+    value: "4.3-inch touch screen"
+    confidence: sourced
+    sources: [ st-vyper ]
+  probe:
+    value: "Strain gauge"
+    confidence: sourced
+    sources: [ st-vyper ]
+  psu:
+    value: "24 V, 14.6 A, 350 W"
+    confidence: sourced
+    sources: [ m-vyper, st-vyper ]
+firmware:
+  mainboard:
+    name: "Anycubic Vyper firmware"
+    version: "V2.4.5 (on the maker page in 2022)"
+    confidence: sourced
+    sources: [ b-vyper ]
+model:
+  status: wanted
+sources:
+  - id: m-vyper
+    title: "Anycubic: Vyper user manual (PDF)"
+    url: https://drive.google.com/open?id=19A_eUjgLDzJai16sdxdYCRPp99WQV4tE
+    kind: manufacturer
+    date: "2021-05-06"
+    note: "Read 2026-12-24."
+  - id: b-vyper
+    title: "Anycubic: Vyper manual and firmware (archived)"
+    url: https://web.archive.org/web/20220808052745/https://www.anycubic.com/blogs/news/all-you-need-to-know-about-vyper
+    kind: manufacturer
+    date: "2021-07-08"
+    note: "Read 2026-12-24."
+  - id: st-vyper
+    title: "Anycubic store: Vyper (archived)"
+    url: https://web.archive.org/web/20210917124336/https://www.anycubic.com/collections/3d-printers/products/anycubic-vyper
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: a3-vyper
+    title: "All3DP: Anycubic Vyper review"
+    url: https://all3dp.com/1/anycubic-vyper-review-3d-printer-specs/
+    kind: review
+    date: "2022-06-17"
+    note: "Read 2026-12-24."

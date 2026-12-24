@@ -1,0 +1,114 @@
+id: tarantula
+brand: tevo
+name: "Tarantula"
+summary: >-
+  The first TEVO printer in this list, out in late 2015: a small aluminium-profile kit in the Prusa i3 layout. The build
+  volume is 200 x 200 x 200 mm, or 200 x 280 x 200 mm with the large bed.
+built_on:
+  relation: derived
+  name: "Prusa i3"
+  machine: reprap/prusa-i3
+  note: "TEVO headed the page New King of Prusa i3 Structure."
+  sources: [ tv-tar, tv-prod ]
+variants:
+  - id: large-bed
+    name: "Tarantula, large bed"
+    differences: "A build area of 200 × 280 × 200 mm, sold as an option."
+    sources: [ tv-tar ]
+released:
+  value: 2015
+  display: "Late 2015"
+  confidence: sourced
+  sources: [ tv-tarpro ]
+  note: "The Tarantula Pro page says TEVO released it in late 2015."
+successor: tarantula-pro
+kinematics: cartesian-bed-y
+key_facts:
+  - value: "200 × 200 × 200"
+    label: "build volume, mm"
+  - value: "Late 2015"
+    label: "released"
+  - value: "7.5 kg"
+    label: "weight"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 200 }
+    display: "200 × 200 × 200 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-tar ]
+    note: "A large-bed version prints 200 × 280 × 200 mm."
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-tar ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ tv-tar ]
+  extruder:
+    value: "Bowden, metal"
+    confidence: sourced
+    sources: [ tv-tar ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ tv-tar ]
+  max_speed:
+    value: 150
+    display: "Up to 150 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ tv-tar ]
+  layer_height:
+    value: "0.05 mm at the finest"
+    confidence: sourced
+    sources: [ tv-tar ]
+  weight:
+    value: 7.5
+    display: "7.5 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ tv-tar ]
+  footprint:
+    value: "430 × 440 × 400 mm"
+    confidence: sourced
+    sources: [ tv-tar ]
+  connectivity:
+    value: "SD card and USB"
+    confidence: sourced
+    sources: [ tv-tar ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named on the archived TEVO pages."
+  psu:
+    value: "250 W at 220 V"
+    confidence: sourced
+    sources: [ tv-tar ]
+model:
+  status: wanted
+sources:
+  - id: tv-tar
+    title: "TEVO: Tarantula page (archived)"
+    url: https://web.archive.org/web/20180801052500/http://www.tevo.cn:80/product/tevo-tarantula.php
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: tv-prod
+    title: "TEVO: Products page, 2018 (archived)"
+    url: https://web.archive.org/web/20180814224304/http://tevo.cn/product.php
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: tv-tarpro
+    title: "TEVO: Tarantula Pro page (archived)"
+    url: https://web.archive.org/web/20190819073827/https://www.tevo.cn/products/3d-printers/tevo-tarantula-pro/
+    kind: manufacturer
+    note: "Part of its text is copied from the Tornado page. Read 2026-12-24."

@@ -324,6 +324,20 @@
     "electronics_note": {
       "type": "string"
     },
+    "safety": {
+      "description": "Fires, burned parts and recalls reported for the stock machine, each with who said it and when. Shown near the top of the page.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "sources"],
+        "properties": {
+          "text": { "type": "string" },
+          "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
     "firmware": {
       "type": "object",
       "additionalProperties": false,

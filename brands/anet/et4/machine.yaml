@@ -1,0 +1,147 @@
+id: et4
+brand: anet
+name: "ET4"
+summary: >-
+  A mostly built all-metal printer from 2019, with a 220 x 220 x 250 mm build volume, bed probing, a colour touch screen
+  and a filament sensor. Anet says the board has thermal runaway protection, which the early A8 lacked.
+variants:
+  - id: et4-pro
+    name: "ET4 Pro"
+    differences: "TMC2208 drivers and a Mean Well supply. It has its own page here."
+    sources: [ an-et4p ]
+  - id: et4-xr
+    name: "ET4 X-R (ET4 2021)"
+    differences: "The 2021 version that replaced the ET4 and ET4X after the company was reorganised."
+    sources: [ an-restructure ]
+released:
+  value: 2019
+  display: "2019"
+  confidence: sourced
+  sources: [ an-et4-list ]
+  note: "Anet put the listing up on 8 August 2019."
+price:
+  value: "US$200 to US$300"
+  confidence: sourced
+  sources: [ tdp-et4 ]
+  note: "The price class given by 3DPrint.com in November 2019."
+successor: et4-pro
+kinematics: cartesian-bed-y
+frame: "Metal, mostly assembled"
+key_facts:
+  - value: "220 × 220 × 250"
+    label: "build volume, mm"
+  - value: "25"
+    label: "probe points"
+  - value: "2019"
+    label: "first sold"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 250 }
+    display: "220 × 220 × 250 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-et4 ]
+  bed_levelling:
+    value: "Automatic, 25 points"
+    confidence: sourced
+    sources: [ tdp-et4 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-et4 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-et4 ]
+  max_speed:
+    value: 150
+    display: "Up to 150 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ an-et4 ]
+  layer_height:
+    value: "0.1 to 0.3 mm"
+    confidence: sourced
+    sources: [ an-et4 ]
+  weight:
+    value: 7.2
+    display: "7.2 ± 0.2 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ an-et4 ]
+  footprint:
+    value: "440 × 340 × 480 mm"
+    confidence: sourced
+    sources: [ an-et4 ]
+  connectivity:
+    value: "TF (micro SD) card and USB"
+    confidence: sourced
+    sources: [ an-et4 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named by Anet, 3DPrint.com or the wiki page."
+  drivers:
+    value: "A4988 or TMC2208, by version"
+    confidence: sourced
+    sources: [ tdp-et4 ]
+    note: "The buyer could choose."
+  display:
+    value: "2.8-inch colour touch screen"
+    confidence: sourced
+    sources: [ an-et4, w-et4 ]
+  probe:
+    value: "Inductive sensor"
+    confidence: sourced
+    sources: [ w-et4 ]
+  psu:
+    value: "24 V, 240 W"
+    confidence: sourced
+    sources: [ an-et4, w-et4-faq ]
+    note: "Anet gives 240 W. The FAQ sheet gives 24 V parts."
+model:
+  status: wanted
+sources:
+  - id: an-et4p
+    title: "Anet: ET4 Pro page (archived)"
+    url: https://web.archive.org/web/20200507091605/https://anet3d.com/pages/et4-pro
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: an-restructure
+    title: "Anet: Restructuring announcement (archived)"
+    url: https://web.archive.org/web/20210524074252/https://anet3d.com/blogs/news/restructuring-announcement
+    kind: manufacturer
+    note: "New logo, new ET4 and ET5 versions and a warning about counterfeits. Read 2026-12-24."
+  - id: an-et4-list
+    title: "Anet: ET4 listing, 8 August 2019 (archived)"
+    url: https://web.archive.org/web/20190823121800/http://www.anet3d.com/prod_view.aspx?typeid=10&id=192&fid=t3:10:3
+    kind: manufacturer
+    date: "2019-08-08"
+    note: "Read 2026-12-24."
+  - id: tdp-et4
+    title: "3DPrint.com: Over 100 hours of printing with the Anet ET4"
+    url: https://3dprint.com/255918/honest-3d-printer-review-over-a-100-hours-of-printing-with-the-anet-et4/
+    kind: review
+    date: "2019-11-12"
+    note: "Read 2026-12-24."
+  - id: an-et4
+    title: "Anet: ET4 page (archived)"
+    url: https://web.archive.org/web/20200507135655/https://anet3d.com/pages/et4
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: w-et4
+    title: "3D Print Wiki: Anet ET4"
+    url: https://3dprint.wiki/printers/anet/et4
+    kind: community
+    note: "Read 2026-12-24."
+  - id: w-et4-faq
+    title: "Anet: ET4 FAQ (PDF, kept by 3D Print Wiki)"
+    url: https://3dprint.wiki/images/reprap/anet/et4/3.faq.pdf
+    kind: manufacturer
+    note: "Read 2026-12-24."

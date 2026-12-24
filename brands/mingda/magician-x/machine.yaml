@@ -1,0 +1,112 @@
+id: magician-x
+brand: mingda
+name: "Magician X"
+summary: >-
+  A small i3-style printer that levels itself: there are no knobs under the bed at all. It has a direct extruder, a
+  coated glass plate and a 230 x 230 x 260 mm build volume. Fabbaloo tested one in July 2022.
+released:
+  value: 2021
+  display: "2021, by June"
+  confidence: sourced
+  sources: [ md-mx ]
+  note: "Archived as a new arrival on 20 June 2021."
+kinematics: cartesian-bed-y
+key_facts:
+  - value: "230 × 230 × 260"
+    label: "build volume, mm"
+  - value: "0"
+    label: "levelling knobs"
+  - value: "TMC2208"
+    label: "drivers"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 230, y: 230, z: 260 }
+    display: "230 × 230 × 260 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ md-mx, fab-mx ]
+  bed:
+    value: "Heated, coated glass"
+    confidence: sourced
+    sources: [ fab-mx ]
+  bed_levelling:
+    value: "Automatic only; no hand adjustment"
+    confidence: sourced
+    sources: [ md-mx, fab-mx2 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ fab-mx ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ fab-mx ]
+  extruder:
+    value: "Direct drive, two gears"
+    confidence: sourced
+    sources: [ md-mx, fab-mx ]
+  hotend:
+    value: "PTFE-lined"
+    confidence: sourced
+    sources: [ fab-mx3 ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ fab-mx ]
+  max_bed_temp:
+    value: 110
+    display: "110 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ fab-mx ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named by MINGDA or Fabbaloo."
+  drivers:
+    value: "TMC2208, five"
+    confidence: sourced
+    sources: [ md-mx ]
+  display:
+    value: "3.5-inch colour touch screen"
+    confidence: sourced
+    sources: [ fab-mx ]
+  probe:
+    value: "Optical sensor, as Fabbaloo describes it"
+    confidence: sourced
+    sources: [ fab-mx2 ]
+electronics_note: >-
+  Fabbaloo, July 2022: it worked on first power-up and the levelling gave no trouble. Very small layers in PLA sometimes
+  failed, and large PLA prints could lift at the edge.
+model:
+  status: wanted
+sources:
+  - id: md-mx
+    title: "MINGDA: Magician X page (archived)"
+    url: https://web.archive.org/web/20210620123656/https://www.3dmingda.com/download/new_arrival/MINGDA_New_Arrival_Free_Leveling_3D_Printer_Magician_X_230230260mm_562.html
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: fab-mx
+    title: "Fabbaloo: Hands on with the MINGDA Magician X, part 1"
+    url: https://www.fabbaloo.com/news/hands-on-with-the-mingda-magician-x-3d-printer-part-1
+    kind: review
+    date: "2022-07-21"
+    note: "Read 2026-12-24."
+  - id: fab-mx2
+    title: "Fabbaloo: Hands on with the MINGDA Magician X, part 2"
+    url: https://www.fabbaloo.com/news/hands-on-with-the-mingda-magician-x-3d-printer-part-2
+    kind: review
+    note: "Read 2026-12-24."
+  - id: fab-mx3
+    title: "Fabbaloo: Hands on with the MINGDA Magician X, part 3"
+    url: https://www.fabbaloo.com/news/hands-on-with-the-mingda-magician-x-3d-printer-part-3
+    kind: review
+    note: "Read 2026-12-24."

@@ -1,0 +1,121 @@
+id: e10
+brand: anet
+name: "E10"
+summary: >-
+  An E series printer sold in 2017, with an aluminium frame that arrives mostly built. The bed is longer than it is
+  wide, for a 220 x 270 x 300 mm build volume.
+released:
+  value: 2017
+  display: "2017"
+  confidence: sourced
+  sources: [ an-e10-2017 ]
+  note: "Anet headed the page E10, 2017 new. The page was changed on 16 September 2017."
+kinematics: cartesian-bed-y
+frame: "Aluminium, mostly assembled"
+key_facts:
+  - value: "220 × 270 × 300"
+    label: "build volume, mm"
+  - value: "2017"
+    label: "first sold"
+  - value: "8.0 kg"
+    label: "net weight"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 220, y: 270, z: 300 }
+    display: "220 × 270 × 300 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-e10 ]
+  bed:
+    value: "Heated aluminium circuit-board plate"
+    confidence: sourced
+    sources: [ an-e10 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-e10 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ an-e10 ]
+  max_hotend_temp:
+    value: 260
+    display: "260 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ an-e10 ]
+    note: "The page prints both temperatures under wrong labels, as movement speeds."
+  max_bed_temp:
+    value: 100
+    display: "100 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ an-e10 ]
+    note: "The page prints both temperatures under wrong labels, as movement speeds."
+  max_speed:
+    value: 120
+    display: "40 to 120 mm/s when printing"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ an-e10 ]
+  layer_height:
+    value: "0.1 to 0.4 mm"
+    confidence: sourced
+    sources: [ an-e10 ]
+  weight:
+    value: 8.0
+    display: "8.0 kg"
+    unit: "kg"
+    confidence: sourced
+    sources: [ an-e10 ]
+  footprint:
+    value: "405 × 440 × 495 mm"
+    confidence: sourced
+    sources: [ an-e10 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not named on the Anet page or on the wiki page for the E10."
+  display:
+    value: "2.8-inch touch screen"
+    confidence: sourced
+    sources: [ an-e10 ]
+    note: "As printed on the Anet page."
+  psu:
+    value: "300 W, 110 or 220 V"
+    confidence: sourced
+    sources: [ an-e10 ]
+safety:
+  - text: "Bed plug: 3D Print Wiki says it is the same as on the A8. It is rated for 10 A, about what the cold bed draws, and scorched plugs are common."
+    sources: [ w-a8-bed ]
+model:
+  status: wanted
+sources:
+  - id: an-e10-2017
+    title: "Anet: E10, 2017 new (archived)"
+    url: https://web.archive.org/web/20170922095327/http://www.anet3d.com:80/English/3D_Printer/129.html
+    kind: manufacturer
+    date: "2017-09-16"
+    note: "Read 2026-12-24."
+  - id: an-e10
+    title: "Anet: E10 product page (archived)"
+    url: https://web.archive.org/web/20180501050735/http://www.anet3d.com:80/ProductsStd_168.html
+    kind: manufacturer
+    date: "2018-03-03"
+    note: "Read 2026-12-24."
+  - id: w-e10
+    title: "3D Print Wiki: Anet E10"
+    url: https://3dprint.wiki/printers/anet/e10
+    kind: community
+    note: "Read 2026-12-24."
+  - id: w-a8-bed
+    title: "3D Print Wiki: Replacing the Anet heated bed connector"
+    url: https://3dprint.wiki/printers/anet/a8/replace_hb_connector
+    kind: community
+    note: "Read 2026-12-24."

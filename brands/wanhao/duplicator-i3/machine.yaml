@@ -214,13 +214,12 @@ electronics:
     value: FTDI serial chip on the Melzi
     confidence: sourced
     sources: [ wk-parts ]
-electronics_note: >-
-  Known faults. Heater cable: Wanhao's notice says all units shipped before 27 August 2015 have the heater cable crimp
-  inside the moving drag chain, where it can break, short or start a fire; the cure is to pull the crimp out of the
-  chain. Bed terminals: the wiki reports that the bed connector on the main board runs hot and burns, because it is
-  too small for the current. Temperature readings: the wiki says the first boards had jumping readings, cured on the
-  V2 with jumper wires on the board. Thermistor: Wanhao's bulletin says the clamp screw can cut the sleeve of the
-  hot-end thermistor and stop heating with the message DEF.
+electronics_note: "Temperature readings: the wiki says the first boards had jumping readings, cured on the V2 with jumper wires on the board. Thermistor: Wanhao's bulletin says the clamp screw can cut the sleeve of the hot-end thermistor and stop heating with the message DEF."
+safety:
+  - text: "Heater cable: Wanhao's notice covers every unit shipped before 27 August 2015. The cable has a crimp inside the moving drag chain, where it can break, short or start a fire. The cure is to pull the crimp out of the chain."
+    sources: [ had-recall ]
+  - text: "Bed terminals: the connector on the main board is too small for the current, so it runs hot and burns, according to 3D Printer Wiki."
+    sources: [ wk-bedterm ]
 firmware:
   mainboard:
     name: Repetier-Firmware
