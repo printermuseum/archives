@@ -1,0 +1,189 @@
+id: x5sa
+brand: tronxy
+name: X5SA
+aliases:
+  - Tronxy X5SA
+tagline: The X5S with a touchscreen and bed probing
+summary: >-
+  The follow-up to the X5S, on Tronxy's site from 2018. It keeps the 330 x 330 x 400 mm build volume and the crossed
+  belts. The 24 V version of 2019 has a 3.5-inch touchscreen and measures the bed by itself. It was sold as a kit.
+released:
+  value: 2018
+  display: By August 2018
+  confidence: sourced
+  sources: [x5sa-2018]
+  note: The first page found on the maker's site.
+price:
+  confidence: needs-source
+  note: The shop's page of February 2021 says under $300 in its text. No exact price was found.
+predecessor: x5s
+successor: x5sa-pro
+kinematics: corexy
+kinematics_note: The head moves in X and Y by two crossed belts (CoreXY). The bed moves only up and down.
+frame: Aluminium profile with sheet metal parts
+key_facts:
+  - value: 330 × 330 × 400
+    label: build volume, mm
+  - value: 24 V
+    label: later version
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files or licence were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 330
+      y: 330
+      z: 400
+    display: 330 × 330 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [x5sa-2018, x5sa-2021, x5sa-shop]
+  bed:
+    value: Heated, with a lattice glass plate
+    confidence: sourced
+    sources: [x5sa-2021]
+  bed_levelling:
+    value: Automatic, with a sensor
+    confidence: sourced
+    sources: [x5sa-2019, x5sa-shop]
+    note: >-
+      From the 2019 version on. The 2018 page does not mention it. The 2021 page says the sensor works with glass
+      and other plates that are not clear.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [x5sa-2018, x5sa-2021]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [x5sa-shop]
+  extruder:
+    value: Bowden
+    confidence: sourced
+    sources: [x5sa-2021]
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 275
+        display: 275 °C
+        sources: [x5sa-2018, x5sa-2021]
+      - value: 270
+        display: 270 °C
+        sources: [x5sa-2019, x5sa-shop]
+        note: The shop page also says 260 °C or less.
+    note: Tronxy's own pages differ.
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [x5sa-2021, x5sa-shop]
+  max_speed:
+    value: 150
+    display: 20 to 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [x5sa-shop]
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.1–0.3
+        display: 0.1 to 0.3 mm
+        sources: [x5sa-2021]
+      - value: 0.1–0.4
+        display: 0.1 to 0.4 mm
+        sources: [x5sa-shop]
+    note: Tronxy's own pages differ.
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 11.5
+        display: About 11.5 kg
+        sources: [x5sa-2018]
+      - value: 13.5
+        display: About 13.5 kg
+        sources: [x5sa-2019]
+        note: 24 V version.
+      - value: 13.4
+        display: About 13.4 kg
+        sources: [x5sa-2021]
+  footprint:
+    confidence: disputed
+    values:
+      - value: 639 × 580 × 658 mm
+        sources: [x5sa-2018, x5sa-2019]
+      - value: 580 × 645 × 660 mm
+        sources: [x5sa-2021]
+      - value: 710 × 653 × 660 mm
+        sources: [x5sa-shop]
+        note: 24 V version.
+  connectivity:
+    value: USB and TF (microSD) card
+    confidence: sourced
+    sources: [x5sa-2018, x5sa-2021]
+    note: The shop sold a Wi-Fi module separately.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The maker pages do not name the board.
+  display:
+    value: 3.5-inch colour touchscreen
+    confidence: sourced
+    sources: [x5sa-2019, x5sa-2021, x5sa-shop]
+    note: The 2018 page does not name a screen.
+  probe:
+    value: Distance sensor that works on glass and other plates
+    confidence: sourced
+    sources: [x5sa-2021]
+  psu:
+    value: 360 W, 24 V, for 110 or 220 V mains
+    confidence: sourced
+    sources: [x5sa-2019, x5sa-2021, x5sa-shop]
+    note: The 2018 page gives 30 A and no voltage.
+electronics_note: >-
+  Print resume after a power cut is built in. The shop says the board can sense when filament runs out, but the sensor
+  was sold separately.
+workflow:
+  - step: Slicing
+    text: Any slicer. Tronxy names Repetier-Host and Cura.
+    alive: true
+  - step: Printing
+    text: G-code from a card or by USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x5sa-2018
+    title: 'Tronxy: X5SA (archived 27 August 2018)'
+    url: >-
+      https://web.archive.org/web/20180827132435/http://www.tronxy.com:80/x-series/tronxy-x5sa-3d-printer.html
+    kind: manufacturer
+    date: '2018-08-27'
+    note: Read 2026-12-24.
+  - id: x5sa-2021
+    title: 'Tronxy: X5SA (archived 13 June 2021)'
+    url: https://web.archive.org/web/20210613071511/https://www.tronxy.com/product/x5sa-fdm-3d-printer/
+    kind: manufacturer
+    date: '2021-06-13'
+    note: Read 2026-12-24.
+  - id: x5sa-shop
+    title: 'Tronxy online shop: X5SA 24 V (archived 25 February 2021)'
+    url: >-
+      https://web.archive.org/web/20210225110748/https://www.tronxyonline.com/TRONXY-X5SA-24V-3D-Printer-330-330-400mm-p50616.html
+    kind: manufacturer
+    date: '2021-02-25'
+    note: Read 2026-12-24.
+  - id: x5sa-2019
+    title: 'Tronxy: X5SA (archived 24 October 2019)'
+    url: https://web.archive.org/web/20191024061758/http://www.tronxy.com:80/x-series/x5sa.html
+    kind: manufacturer
+    date: '2019-10-24'
+    note: Read 2026-12-24.

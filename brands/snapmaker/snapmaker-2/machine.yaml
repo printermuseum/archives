@@ -1,0 +1,205 @@
+id: snapmaker-2
+brand: snapmaker
+name: '2.0'
+aliases:
+  - Snapmaker 2.0
+  - Snapmaker A150
+  - Snapmaker A250
+  - Snapmaker A350
+  - Snapmaker A350T
+  - Snapmaker F350
+tagline: The three-in-one machine in three sizes
+summary: >-
+  The second Snapmaker, funded on Kickstarter in 2019 and sold in three sizes. It prints, engraves with a laser and
+  carves. The print plate is held by magnets, and a sensor measures the bed. The A350 prints 320 x 350 x 330 mm. The
+  AT models of 2021 are faster and quieter versions, and the F models come as printers only.
+variants:
+  - id: a150
+    name: A150
+    differences: >-
+      The small one, with one tower. Prints 160 × 160 × 145 mm. Machine 300 × 316 × 390 mm. Bed up to 110 °C.
+    sources: [2-spec]
+  - id: a250
+    name: A250
+    differences: Two towers. Prints 230 × 250 × 235 mm. Machine 405 × 424 × 490 mm. Bed up to 100 °C.
+    sources: [2-spec]
+  - id: a350
+    name: A350
+    differences: Two towers. Prints 320 × 350 × 330 mm. Machine 495 × 506 × 580 mm. Bed up to 80 °C.
+    sources: [2-spec]
+  - id: at
+    name: AT models (A250T, A350T)
+    differences: >-
+      Announced in November 2021. The power supply is much quieter, the cooling is better and the hot end comes out
+      quickly. The A350T prints 320 × 335 × 310 mm with one nozzle.
+    sources: [tpi-atf, 2-at]
+  - id: f
+    name: F models (F250, F350)
+    differences: >-
+      Announced in November 2021 for beginners. They come as printers only, and can take the other heads later. The
+      F350 prints 320 × 350 × 325 mm.
+    sources: [tpi-atf, 2-at]
+released:
+  value: 2019
+  confidence: sourced
+  sources: [ks-2019, tpi-2ks]
+  note: >-
+    The Kickstarter ran in May 2019. Shipping was planned for November 2019. The real date of the first delivery was
+    not found.
+price:
+  value: 1799
+  display: US$1,199 (A150), $1,499 (A250), $1,799 (A350), July 2021
+  unit: USD
+  confidence: sourced
+  sources: [tpi-2]
+  note: On Kickstarter they cost $719, $899 and $1,079.
+predecessor: original
+successor: artisan
+kinematics: cartesian-bed-y
+kinematics_note: Closed metal drives with a screw inside move each axis.
+frame: Aluminium alloy
+key_facts:
+  - value: 320 × 350 × 330
+    label: A350 build volume, mm
+  - value: 3 in 1
+    label: print, laser, carve
+  - value: US$7.85 million
+    label: raised on Kickstarter
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 320
+      y: 350
+      z: 330
+    display: 320 × 350 × 330 mm
+    unit: mm
+    confidence: sourced
+    sources: [2-spec, tpi-2ks]
+    note: >-
+      For the A350. The other sizes are in the list of versions. For the A150, 3D Printing Industry writes 145 × 160
+      × 160 mm, but the maker's drawing shows 145 mm as the height.
+  bed:
+    value: Heated, with a flexible sheet held by magnets
+    confidence: sourced
+    sources: [ks-2019, 2-spec]
+  bed_levelling:
+    value: Automatic, with an inductive sensor
+    confidence: sourced
+    sources: [ks-2019, tpi-2]
+    note: The bed has no levelling screws. 3D Printing Industry had trouble with the first layer.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [2-at]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [tpi-2]
+  max_hotend_temp:
+    value: 275
+    display: 275 °C
+    unit: °C
+    confidence: sourced
+    sources: [2-spec, tpi-2]
+  max_bed_temp:
+    value: 80
+    display: 80 °C (A350), 100 °C (A250), 110 °C (A150)
+    unit: °C
+    confidence: sourced
+    sources: [2-spec, tpi-2]
+  layer_height:
+    value: 0.05–0.3
+    display: 0.05 to 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources: [2-spec]
+  footprint:
+    value: 495 × 506 × 580 mm (A350)
+    confidence: sourced
+    sources: [2-spec]
+    note: The bed sticks out to 660 mm when it is moved to the end.
+  connectivity:
+    value: Wi-Fi, USB cable and USB stick
+    confidence: sourced
+    sources: [2-spec]
+electronics:
+  mainboard:
+    value: Snapmaker controller; the heads and drives connect over a CAN bus
+    confidence: sourced
+    sources: [ks-2019]
+  mcu:
+    value: ARM Cortex-M4
+    confidence: sourced
+    sources: [tpi-2]
+  display:
+    value: 5-inch Android touchscreen, 1.1 GHz quad-core
+    confidence: sourced
+    sources: [2-spec, tpi-2]
+  probe:
+    value: Inductive sensor
+    confidence: sourced
+    sources: [ks-2019]
+  psu:
+    value: 320 W
+    confidence: sourced
+    sources: [2-spec]
+electronics_note: >-
+  Other heads: a 1.6 W, 450 nm laser with a camera, and a spindle of 6,000 to 12,000 turns a minute. It has a filament
+  sensor and can carry on after a power cut.
+workflow:
+  - step: Slicing
+    text: >-
+      Snapmaker Luban, the maker's own program for printing, laser and carving. Other slicers work for printing.
+    alive: true
+  - step: Printing
+    text: Send the file by Wi-Fi, or use a USB stick or cable.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 2-spec
+    title: 'Snapmaker: 2.0 A models, specs (archived 28 January 2022)'
+    url: https://web.archive.org/web/20220128084424/https://snapmaker.com/product/snapmaker-2/specs
+    kind: manufacturer
+    date: '2022-01-28'
+    note: The sizes are in the drawings on the page. Read 2026-12-24.
+  - id: tpi-atf
+    title: '3D Printing Industry: Snapmaker introduces Snapmaker 2.0 AT and F models'
+    url: https://3dprintingindustry.com/news/snapmaker-introduces-snapmaker-2-0-at-and-f-models-199377/
+    kind: review
+    date: '2021-11-10'
+    note: Read 2026-12-24.
+  - id: 2-at
+    title: 'Snapmaker: 2.0 A350T and F350 specs'
+    url: https://www.snapmaker.com/en-CA/snapmaker-2/specs-at
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: ks-2019
+    title: 'Kickstarter: Snapmaker 2.0 (archived 9 May 2019)'
+    url: >-
+      https://web.archive.org/web/20190509151149/https://www.kickstarter.com/projects/snapmaker/snapmaker-20-modular-3-in-1-3d-printers
+    kind: manufacturer
+    date: '2019-05-09'
+    note: Read 2026-12-24.
+  - id: tpi-2ks
+    title: '3D Printing Industry: Snapmaker 2.0 Kickstarter raises $3.5 million'
+    url: >-
+      https://3dprintingindustry.com/news/snapmaker-2-0-kickstarter-raises-3-5-million-for-3-in-1-3d-printer-155159/
+    kind: review
+    date: '2019-05-09'
+    note: Read 2026-12-24.
+  - id: tpi-2
+    title: '3D Printing Industry: Review, Snapmaker 2.0'
+    url: >-
+      https://3dprintingindustry.com/news/review-snapmaker-2-0-3-in-1-3d-printer-with-cnc-and-laser-capabilities-192268/
+    kind: review
+    date: '2021-07-02'
+    note: Read 2026-12-24.

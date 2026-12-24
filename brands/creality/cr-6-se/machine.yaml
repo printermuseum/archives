@@ -1,0 +1,235 @@
+id: cr-6-se
+brand: creality
+name: CR-6 SE
+aliases:
+  - Creality CR-6 SE
+  - CR6 SE
+tagline: Creality's first Kickstarter printer, with a nozzle that feels the bed
+summary: >-
+  A 235 x 235 x 250 mm bed-slinger from 2020, and the first printer Creality sold through Kickstarter. A pressure
+  sensor in the print head levels the bed, so there are no levelling knobs. It has a touchscreen, two linked Z screws,
+  a carry handle and a tool drawer. It was made with more than one mainboard, and the firmware must match the board.
+released:
+  value: 2020
+  display: '2020'
+  confidence: sourced
+  sources: [tpi-se, se-ship, wiki-creality]
+  note: The Kickstarter ran from 6 May to 6 June 2020. Printers were being shipped by August 2020.
+price:
+  value: 409
+  display: US$409 (Creality, now discontinued)
+  unit: USD
+  confidence: sourced
+  sources: [se-live, se-page]
+  note: Before the campaign, 3D Printing Industry expected $300 to $400.
+kinematics: cartesian-bed-y
+kinematics_note: Two screws lift the beam. A belt across the top keeps them in step.
+frame: Aluminium profile
+key_facts:
+  - value: 235 × 235 × 250
+    label: build volume, mm
+  - value: No knobs
+    label: the nozzle feels the bed
+  - value: US$4.3 million
+    label: raised on Kickstarter
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    No design files were found on the pages read. Creality does offer the firmware source for the CR-6 SE.
+specs:
+  build_volume:
+    value:
+      x: 235
+      y: 235
+      z: 250
+    display: 235 × 235 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources: [se-manual, se-vs]
+  bed:
+    value: Heated, with a carborundum-coated glass plate
+    confidence: sourced
+    sources: [se-page, tpi-se]
+  bed_levelling:
+    value: Automatic, by a pressure sensor in the print head
+    confidence: sourced
+    sources: [tpi-se, se-manual]
+    note: The nozzle touches the bed, and a pressure sensor in the print head feels it.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [se-manual]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [se-manual]
+    note: The manual lists PLA, TPU, PETG and wood-filled.
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources: [se-manual]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [se-manual]
+  max_speed:
+    value: 100
+    display: 80 to 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [se-manual]
+  layer_height:
+    value: 0.1–0.4
+    display: 0.1 to 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [se-manual]
+  weight:
+    value: 9.2
+    display: 9.2 kg
+    unit: kg
+    confidence: sourced
+    sources: [se-page]
+  footprint:
+    value: 442 × 462 × 540 mm
+    confidence: sourced
+    sources: [se-page]
+  connectivity:
+    value: Memory card and Micro USB
+    confidence: sourced
+    sources: [se-manual]
+electronics:
+  mainboard:
+    value: V4.5.2, V4.5.3 or CR-ERA V1.1.0.3 (32-bit); some printers have an 8-bit board
+    confidence: sourced
+    sources: [se-dl]
+    note: Read from the names of Creality's own firmware files.
+  mcu:
+    value: 32-bit on most listed boards, 8-bit on one
+    confidence: sourced
+    sources: [se-dl, tpi-se]
+    note: 3D Printing Industry named an ATmega2560 before the campaign, which is an 8-bit chip.
+  drivers:
+    value: Trinamic (model not named)
+    confidence: sourced
+    sources: [tpi-se]
+  display:
+    value: 4.3-inch colour touchscreen
+    confidence: sourced
+    sources: [tpi-se, se-vs]
+  probe:
+    value: Pressure sensor in the print head
+    confidence: sourced
+    sources: [tpi-se]
+    note: The manual also shows a light sensor (photoelectric switch) on the frame.
+  psu:
+    value: 350 W, 24 V, switched between 115 and 230 V
+    confidence: sourced
+    sources: [se-manual, se-vs]
+electronics_note: >-
+  Look at the number on the mainboard before you change the firmware. Creality's download page has separate files
+  for the 8-bit board, and one 32-bit file that covers V4.5.2, V4.5.3 and CR-ERA V1.1.0.3.
+safety:
+  - text: "August 2020: after reports of printers smoking or catching fire, Creality wrote that a small number had a fault that was not the owner's doing. It asked owners not to leave any CR-6 SE printing unattended while it looked for the cause."
+    sources: [ fab-cr6 ]
+  - text: "An owner's list names the main board as the largest problem, with a new board revision, V4.5.3, sent to some owners. It also says the power switch was fitted with the wrong crimps."
+    sources: [ gist-cr6 ]
+firmware:
+  mainboard:
+    name: Creality firmware (32-bit and 8-bit versions)
+    confidence: sourced
+    sources: [se-dl]
+    note: >-
+      Creality offers the source code of V1.0.3. A group of owners keeps its own version, CR6Community, on GitHub.
+workflow:
+  - step: Slicing
+    text: Any slicer. Creality's manual names its own slicer, Cura, Repetier-Host and Simplify3D.
+    alive: true
+  - step: Printing
+    text: G-code from a memory card or by USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-se
+    title: '3D Printing Industry: Creality announces its first crowdfunded 3D printer, the CR-6 SE'
+    url: >-
+      https://3dprintingindustry.com/news/creality-announces-its-first-crowdfunded-3d-printer-the-cr-6-se-171255/
+    kind: review
+    date: '2020-05-01'
+    note: Written before the campaign. Read 2026-12-24.
+  - id: se-ship
+    title: 'Creality blog: CR-6 SE shipment update, 27 August 2020 (archived)'
+    url: >-
+      https://web.archive.org/web/20200926014927/https://www.creality.com/blog-detail/creality-cr-6-se-3d-printer-shipment-update-16
+    kind: manufacturer
+    date: '2020-08-27'
+    note: Read 2026-12-24.
+  - id: wiki-creality
+    title: 'Wikipedia: Creality'
+    url: https://en.wikipedia.org/wiki/Creality
+    kind: community
+    note: Read 2026-12-24.
+  - id: se-live
+    title: 'Creality: CR-6 SE product page'
+    url: https://www.creality.com/products/cr-6-se-3d-printer
+    kind: listing
+    date: '2026-12-24'
+    note: Shows $409 and says the printer is discontinued. Read 2026-12-24.
+  - id: se-page
+    title: 'Creality: CR-6 SE product page (archived 14 March 2023)'
+    url: >-
+      https://web.archive.org/web/20230314023844/https://www.creality.com/ae/products/cr-6-se-3d-printer
+    kind: manufacturer
+    date: '2023-03-14'
+    note: Read 2026-12-24.
+  - id: se-manual
+    title: 'Creality: CR-6 SE user manual V1.2 (PDF)'
+    url: https://img.staticdj.com/b1e6f5bc90f5b4bad14715384108ef15.pdf
+    kind: manufacturer
+    note: Parameter table on page 5. The pages are pictures. Read 2026-12-24.
+  - id: se-vs
+    title: 'Creality blog: Ender-3 V2 vs CR-6 SE (archived 26 March 2023)'
+    url: >-
+      https://web.archive.org/web/20230326124419/https://www.creality.com/ae/blog/ender-3-v2-vs-cr-6-se-comparison-what-are-the-differences-and-similarities
+    kind: manufacturer
+    date: 2020
+    note: Written while the CR-6 SE was on Kickstarter. Read 2026-12-24.
+  - id: se-dl
+    title: 'Creality: CR-6 SE downloads (archived 23 March 2023)'
+    url: https://web.archive.org/web/20230323012214/https://www.creality.com/ae/pages/download-cr-6-se
+    kind: manufacturer
+    date: '2023-03-23'
+    note: Read 2026-12-24.
+  - id: tpi-ceo
+    title: '3D Printing Industry: Interview with Creality CEO Jack Chen after the Kickstarter campaign'
+    url: >-
+      https://3dprintingindustry.com/news/interview-creality-ceo-jack-chen-on-whats-next-after-4-3m-kickstarter-campaign-174437/
+    kind: review
+    date: '2020-08-11'
+    note: Read 2026-12-24.
+  - id: wk-cr6
+    title: '3dprint.wiki: Creality CR-6 SE and MAX'
+    url: https://3dprint.wiki/printers/creality/cr-6
+    kind: community
+    note: Read 2026-12-24.
+  - id: fab-cr6
+    title: "Fabbaloo: Creality Takes The High Road On A Technical Issue (archived)"
+    url: https://web.archive.org/web/20250824075025/https://www.fabbaloo.com/2020/08/creality-takes-the-high-road-on-a-technical-issue
+    kind: review
+    date: "2020-08-28"
+    note: Read 2026-12-24.
+  - id: gist-cr6
+    title: "Sebazzz: list of CR-6 SE issues"
+    url: https://gist.github.com/Sebazzz/ff4d716c8d2ad9bab1e87b3fc4238281
+    kind: community
+    date: "2021-07-17"
+    note: Read 2026-12-24.

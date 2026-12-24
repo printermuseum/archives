@@ -1,0 +1,133 @@
+id: x3s
+brand: tronxy
+name: X3S
+aliases:
+  - Tronxy X3S
+tagline: The bed-slinger of the X series
+summary: >-
+  A kit from 2017 with a 300 x 300 x 400 mm build volume and a heated bed. It is the closest printer to a plain X3
+  that was found on Tronxy's own site. The larger X3SA followed in 2018.
+released:
+  value: 2017
+  display: By October 2017
+  confidence: sourced
+  sources: [x3s]
+  note: The first page found on the maker's site. The launch date was not found.
+price:
+  confidence: needs-source
+  note: No price is on the maker page read.
+kinematics: cartesian-bed-y
+kinematics_note: >-
+  The bed moves back and forth. Two screws lift the beam that carries the head. Seen in the maker's picture.
+frame: Aluminium profile, with a separate control box
+key_facts:
+  - value: 300 × 300 × 400
+    label: build volume, mm
+  - value: 110 °C
+    label: top bed temperature
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files or licence were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [x3s]
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [x3s]
+  extruder:
+    value: Bowden, on the end of the beam
+    confidence: sourced
+    sources: [x3s-pic]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [x3s]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [x3s]
+  max_hotend_temp:
+    value: 275
+    display: 275 °C
+    unit: °C
+    confidence: sourced
+    sources: [x3s]
+    note: The maker gives a range of 170 to 275 °C.
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [x3s]
+  max_speed:
+    value: 150
+    display: 20 to 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [x3s]
+  layer_height:
+    value: 0.05–0.4
+    display: 0.05 to 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [x3s]
+  weight:
+    confidence: needs-source
+    note: The maker gives only the packed weight, 10 kg.
+  footprint:
+    value: 520 × 490 × 498 mm
+    confidence: sourced
+    sources: [x3s]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named on the maker page.
+  display:
+    value: Graphic LCD with a knob, on the control box
+    confidence: sourced
+    sources: [x3s-pic]
+  psu:
+    value: 20 A supply for 110 or 220 V mains
+    confidence: sourced
+    sources: [x3s]
+workflow:
+  - step: Slicing
+    text: Any slicer. Tronxy names Repetier-Host and Cura.
+    alive: true
+  - step: Printing
+    text: G-code from a card or by USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x3s
+    title: 'Tronxy: X3S (archived 17 October 2017)'
+    url: >-
+      https://web.archive.org/web/20171017062753/http://tronxy.com:80/x-series/tronxy-x3s-3d-printer.html
+    kind: manufacturer
+    date: '2017-10-17'
+    note: Read 2026-12-24.
+  - id: x3s-pic
+    title: 'Tronxy: X3S product picture (archived 17 October 2017)'
+    url: https://web.archive.org/web/20171017062753/http://tronxy.com/web/userfiles/X3S/1.jpg
+    kind: manufacturer
+    date: '2017-10-17'
+    note: Read from the picture, not from text. Read 2026-12-24.
+  - id: xlist
+    title: 'Tronxy: X Series list, page 1 (archived 2 August 2018)'
+    url: https://web.archive.org/web/20180802105706/http://www.tronxy.com:80/x-series/page1/
+    kind: manufacturer
+    date: '2018-08-02'
+    note: Read 2026-12-24.

@@ -1,0 +1,185 @@
+id: j1
+brand: snapmaker
+name: J1
+aliases:
+  - Snapmaker J1
+  - Snapmaker J1s
+tagline: Two heads that move on their own, up to 350 mm/s
+summary: >-
+  A closed printer from 2022 with two print heads that move on their own (IDEX). It can print two materials, or two
+  copies of a part at the same time. The frame is made of large cast metal pieces. It prints 300 x 200 x 200 mm at
+  up to 350 mm/s. The J1s of June 2023 is an updated version.
+variants:
+  - id: j1
+    name: J1
+    differences: The first version, 25 kg.
+    sources: [j1-spec, j1-blog]
+  - id: j1s
+    name: J1s
+    differences: Launched on 15 June 2023. It weighs 27.8 kg. The build volume and temperatures are the same.
+    sources: [j1-spec, tpi-7]
+released:
+  value: 2022
+  confidence: sourced
+  sources: [j1-blog]
+  note: Announced in October 2022 in the maker's blog.
+price:
+  confidence: needs-source
+  note: No price is on the pages read. The US shop did not open.
+kinematics: cartesian-bed-z
+kinematics_note: >-
+  Two heads share the X axis and park on their own side. The bed is held on arms from the back and moves up and down,
+  as the maker's drawing shows.
+frame: Die-cast metal top and base joined by four aluminium bars
+key_facts:
+  - value: 300 × 200 × 200
+    label: build volume, mm
+  - value: IDEX
+    label: two separate heads
+  - value: 350 mm/s
+    label: top speed
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    The source code of the controller firmware is public since May 2023. No hardware design files were found.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 200
+      z: 200
+    display: 300 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [j1-spec]
+    note: 160 mm wide when it prints two copies, and 150 mm wide for mirrored copies.
+  bed:
+    value: Heated PEI-coated glass plate
+    confidence: sourced
+    sources: [j1-spec, j1-blog]
+  bed_levelling:
+    value: By hand at 3 points, guided by the printer
+    confidence: sourced
+    sources: [j1-blog]
+    note: The nozzle senses the bed by electric contact. The same method lines up the two heads.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [j1-spec]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [j1-spec]
+  extruder:
+    value: Two direct-drive extruders
+    confidence: sourced
+    sources: [j1-blog]
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources: [j1-blog]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [j1-spec, j1-blog]
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [j1-spec]
+  max_speed:
+    value: 350
+    display: 350 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [j1-blog, tpi-7]
+    note: Acceleration up to 10,000 mm/s².
+  layer_height:
+    value: 0.05–0.3
+    display: 0.05 to 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources: [j1-spec]
+  weight:
+    value: 25
+    display: 25 kg
+    unit: kg
+    confidence: sourced
+    sources: [j1-spec]
+    note: The J1s weighs 27.8 kg.
+  footprint:
+    value: 539 × 401 × 464 mm
+    confidence: sourced
+    sources: [j1-spec]
+  connectivity:
+    value: Wi-Fi and USB
+    confidence: sourced
+    sources: [j1-spec]
+electronics:
+  display:
+    value: 5-inch Android touchscreen, 1280 × 720
+    confidence: sourced
+    sources: [j1-spec]
+  probe:
+    value: Electric contact between nozzle and bed
+    confidence: sourced
+    sources: [j1-blog]
+  motion:
+    value: Linear rails
+    confidence: sourced
+    sources: [j1-blog]
+  psu:
+    value: 400 W, 24 V
+    confidence: sourced
+    sources: [j1-spec]
+firmware:
+  mainboard:
+    name: Snapmaker controller, based on Marlin
+    confidence: sourced
+    sources: [j1-fw]
+    note: 'Source code: SnapmakerController-IDEX on GitHub. Not opened for this page.'
+workflow:
+  - step: Slicing
+    text: >-
+      Snapmaker Luban, the maker's own program for printing, laser and carving. Other slicers work for printing.
+    alive: true
+  - step: Printing
+    text: Send the file by Wi-Fi or use a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: j1-spec
+    title: 'Snapmaker: J1s specs'
+    url: https://www.snapmaker.com/en-US/j1s-idex-3d-printer/specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Gives the J1 beside the J1s. Read 2026-12-24.
+  - id: j1-blog
+    title: 'Snapmaker blog: J1 3D printer, IDEX made faster (archived 29 January 2023)'
+    url: >-
+      https://web.archive.org/web/20230129014213/https://snapmaker.com/blog/2022/10/25/snapmaker-j1-3d-printer-idex-made-faster/
+    kind: manufacturer
+    date: '2022-10-25'
+    note: Read 2026-12-24.
+  - id: tpi-7
+    title: '3D Printing Industry: Snapmaker marks 7th anniversary with new product launches'
+    url: >-
+      https://3dprintingindustry.com/news/snapmaker-marks-7th-anniversary-with-a-sale-on-3d-printers-new-product-launches-222688/
+    kind: review
+    date: '2023-06-20'
+    note: Read 2026-12-24.
+  - id: j1-fw
+    title: 'Snapmaker blog: J1 controller firmware open source release (archived 12 May 2023)'
+    url: >-
+      https://web.archive.org/web/20230512070548/https://snapmaker.com/blog/2023/05/12/snapmaker-j1-controller-firmware-open-source-release/
+    kind: manufacturer
+    date: '2023-05-12'
+    note: Read 2026-12-24.

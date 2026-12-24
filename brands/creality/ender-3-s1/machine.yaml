@@ -1,0 +1,197 @@
+id: ender-3-s1
+brand: creality
+name: Ender-3 S1
+aliases:
+  - Creality Ender-3 S1
+  - Ender 3 S1
+tagline: The Ender-3 with a direct extruder and a bed probe as standard
+summary: >-
+  An Ender-3 from 2021 with parts that owners used to add themselves. The light Sprite extruder sits on the print
+  head, a CR Touch probe measures the bed at 16 points, and two motors drive the Z axis. It has a 220 x 220 x 270
+  mm build volume and a removable spring steel plate.
+released:
+  value: 2021
+  confidence: sourced
+  sources: [wiki-creality]
+price:
+  value: 379
+  display: US$379 (Creality, now discontinued)
+  unit: USD
+  confidence: sourced
+  sources: [s1-live]
+  note: The archived page of March 2023 says $399.
+predecessor: ender-3-v2
+kinematics: cartesian-bed-y
+kinematics_note: Two motors and two screws lift the beam.
+frame: Aluminium profile
+key_facts:
+  - value: 220 × 220 × 270
+    label: build volume, mm
+  - value: Sprite
+    label: direct extruder
+  - value: CR Touch
+    label: bed probe, 16 points
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 270
+    display: 220 × 220 × 270 mm
+    unit: mm
+    confidence: sourced
+    sources: [wk-s1]
+  bed:
+    value: Heated, with a removable spring steel plate
+    confidence: sourced
+    sources: [s1-rev]
+  bed_levelling:
+    value: CR Touch probe, 16 points
+    confidence: sourced
+    sources: [s1-page, s1-manual]
+    note: >-
+      The manual says the probe cannot make up for a bed that is more than 2 mm out. Then the knobs under the bed
+      must be used first.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [wk-s1]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [wk-s1]
+    note: Creality lists PLA, TPU, PETG and ABS.
+  extruder:
+    value: Sprite direct extruder, two gears, 3.5:1
+    confidence: sourced
+    sources: [s1-page]
+    note: The guest review gives its weight as 210 g.
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources: [s1-cmp]
+    note: The S1 Pro goes to 300 °C.
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [s1-cmp]
+    note: The S1 Pro goes to 110 °C.
+  max_speed:
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [wk-s1]
+  layer_height:
+    value: 0.05–0.35
+    display: 0.05 to 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources: [wk-s1]
+  weight:
+    value: 8.6
+    display: 8.6 kg
+    unit: kg
+    confidence: sourced
+    sources: [wk-s1]
+  footprint:
+    value: 487 × 453 × 622 mm
+    confidence: sourced
+    sources: [wk-s1]
+  connectivity:
+    value: Memory card and USB-C
+    confidence: sourced
+    sources: [s1-manual]
+electronics:
+  mainboard:
+    value: 32-bit quiet board, firmware for V24S1_301
+    confidence: sourced
+    sources: [s1-page, s1-dl]
+    note: The number is the one Creality gives with its firmware file of March 2022.
+  display:
+    confidence: disputed
+    values:
+      - value: 4.3-inch screen with a knob
+        sources: [s1-page, s1-manual]
+      - value: 4.3-inch colour touchscreen
+        sources: [wk-s1]
+    note: >-
+      Creality's manual has the user turn and press a knob. The board also has a plug for a touchscreen.
+  probe:
+    value: CR Touch
+    confidence: sourced
+    sources: [s1-page, s1-manual]
+  psu:
+    value: 24 V, switched between 115 and 230 V
+    confidence: sourced
+    sources: [s1-manual]
+workflow:
+  - step: Slicing
+    text: Any slicer. Creality's manual names its own slicer, Cura, Repetier-Host and Simplify3D.
+    alive: true
+  - step: Printing
+    text: G-code from a memory card or by USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wiki-creality
+    title: 'Wikipedia: Creality'
+    url: https://en.wikipedia.org/wiki/Creality
+    kind: community
+    note: Read 2026-12-24.
+  - id: s1-live
+    title: 'Creality: Ender-3 S1 product page'
+    url: https://www.creality.com/products/creality-ender-3-s1-3d-printer
+    kind: listing
+    date: '2026-12-24'
+    note: Shows $379 and says the printer is discontinued. Read 2026-12-24.
+  - id: wk-s1
+    title: '3dprint.wiki: Creality Ender-3 S1'
+    url: https://3dprint.wiki/printers/creality/ender-3s1
+    kind: community
+    note: Read 2026-12-24.
+  - id: s1-rev
+    title: 'Creality blog: Ender-3 S1 review by a guest writer (archived 29 March 2023)'
+    url: >-
+      https://web.archive.org/web/20230329105701/https://www.creality.com/ae/blog/simple-creality-ender-3-s1-review-worth-buying-or-not
+    kind: review
+    date: '2023-03-29'
+    note: The writer was given the printer by Creality. Read 2026-12-24.
+  - id: s1-page
+    title: 'Creality: Ender-3 S1 product page (archived 14 March 2023)'
+    url: >-
+      https://web.archive.org/web/20230314023844/https://www.creality.com/ae/products/creality-ender-3-s1-3d-printer
+    kind: manufacturer
+    date: '2023-03-14'
+    note: Read 2026-12-24.
+  - id: s1-manual
+    title: 'Creality: Ender-3 S1 quick installation guide V1.1 (PDF)'
+    url: https://img.staticdj.com/176a642244a56d133e30883492628d47.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: s1-cmp
+    title: 'Creality blog: The differences of Ender-3 S1, S1 Pro and S1 Plus (archived 30 March 2023)'
+    url: >-
+      https://web.archive.org/web/20230330142007/https://www.creality.com/ae/blog/the-differences-of-ender-3-s1-ender-3-s1-pro-ender-3-s1-plus
+    kind: manufacturer
+    date: '2023-03-30'
+    note: Read 2026-12-24.
+  - id: s1-dl
+    title: 'Creality: Ender-3 S1 downloads (archived 30 March 2023)'
+    url: >-
+      https://web.archive.org/web/20230330115202/https://www.creality.com/ae/pages/download-ender-3-s1
+    kind: manufacturer
+    date: '2023-03-30'
+    note: Read 2026-12-24.

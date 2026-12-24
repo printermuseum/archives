@@ -1,0 +1,145 @@
+id: artisan
+brand: snapmaker
+name: Artisan
+aliases:
+  - Snapmaker Artisan
+  - Snapmaker Artisan Premium
+tagline: The 400 mm three-in-one machine with two nozzles
+summary: >-
+  The largest of Snapmaker's three-in-one machines, on sale from 2023. It prints up to 400 x 400 x 400 mm, with two
+  nozzles that take turns. It also works as a laser cutter and a carving machine. The bed has a hot middle and a cooler
+  outer ring. The Premium set has a stronger 40 W laser.
+released:
+  value: 2023
+  confidence: sourced
+  sources: [tpi-art, tpi-7]
+  note: >-
+    The version sold only as a printer came out on 22 June 2023. The machine was first shown in 2022.
+price:
+  value: 2599
+  display: US$2,599, or $2,999 for the Premium set
+  unit: USD
+  confidence: sourced
+  sources: [tpi-art]
+  note: Prices in the July 2025 review.
+predecessor: snapmaker-2
+kinematics: cartesian-bed-y
+frame: Aluminium alloy
+key_facts:
+  - value: 400 × 400 × 400
+    label: build volume, mm
+  - value: 2 nozzles
+    label: in one head
+  - value: 3 in 1
+    label: print, laser, carve
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 400
+      y: 400
+      z: 400
+    display: 400 × 400 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [art-spec]
+    note: With the right nozzle. The left one reaches 375 mm across, and both together 350 mm.
+  bed:
+    value: Heated in two zones, with a textured PEI sheet
+    confidence: sourced
+    sources: [art-spec]
+    note: The middle 260 × 260 mm gets hotter than the ring around it.
+  bed_levelling:
+    value: Automatic, with a proximity sensor
+    confidence: sourced
+    sources: [tpi-art]
+    note: A light switch sets the height of the two nozzles.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, brass
+    unit: mm
+    confidence: sourced
+    sources: [art-spec]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [art-spec]
+  max_bed_temp:
+    value: 110
+    display: 110 °C in the middle, 80 °C outside
+    unit: °C
+    confidence: sourced
+    sources: [art-spec]
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [art-spec]
+  layer_height:
+    confidence: needs-source
+    note: Neither the maker's specs page nor the review gives it.
+  weight:
+    confidence: needs-source
+    note: The maker gives only the packed weight, 37.3 kg and 25.2 kg in two boxes.
+  footprint:
+    value: 580 × 620 × 634 mm
+    confidence: sourced
+    sources: [art-spec]
+  connectivity:
+    value: Wi-Fi, USB cable and USB stick
+    confidence: sourced
+    sources: [art-spec]
+electronics:
+  drivers:
+    value: TMC2209
+    confidence: sourced
+    sources: [art-spec]
+  display:
+    value: 7-inch Android touchscreen
+    confidence: sourced
+    sources: [art-spec]
+  probe:
+    value: Proximity sensor and optical Z switch
+    confidence: sourced
+    sources: [tpi-art]
+  psu:
+    value: 350 W and 450 W, two supplies
+    confidence: sourced
+    sources: [art-spec]
+electronics_note: 'Other heads: a 10 W or 40 W laser, and a 200 W spindle of up to 18,000 turns a minute.'
+workflow:
+  - step: Slicing
+    text: >-
+      Snapmaker Luban, the maker's own program for printing, laser and carving. Other slicers work for printing.
+    alive: true
+  - step: Printing
+    text: Send the file by Wi-Fi, or use a USB stick or cable.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-art
+    title: '3D Printing Industry: Review, Snapmaker Artisan Premium'
+    url: >-
+      https://3dprintingindustry.com/news/review-can-one-machine-do-it-all-snapmaker-artisan-premium-3d-printer-cnc-laser-242053/
+    kind: review
+    date: '2025-07-22'
+    note: Read 2026-12-24.
+  - id: tpi-7
+    title: '3D Printing Industry: Snapmaker marks 7th anniversary with new product launches'
+    url: >-
+      https://3dprintingindustry.com/news/snapmaker-marks-7th-anniversary-with-a-sale-on-3d-printers-new-product-launches-222688/
+    kind: review
+    date: '2023-06-20'
+    note: Read 2026-12-24.
+  - id: art-spec
+    title: 'Snapmaker: Artisan specs'
+    url: https://www.snapmaker.com/en-US/snapmaker-artisan/specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

@@ -1,0 +1,144 @@
+id: x5s
+brand: tronxy
+name: X5S
+aliases:
+  - Tronxy X5S
+tagline: A big box printer sold as a cheap kit
+summary: >-
+  A large self-build kit from 2017 with an aluminium profile frame and a 330 x 330 x 400 mm build volume. Two crossed
+  belts move the head, and the bed moves only up and down. It was one of the cheapest printers of its size. Owners
+  often stiffen the frame and straighten the belts. The X5SA of 2018 kept the size.
+released:
+  value: 2017
+  display: By October 2017
+  confidence: sourced
+  sources: [x5s]
+  note: The first page found on the maker's site. The launch date was not found.
+price:
+  confidence: needs-source
+  note: >-
+    No price is on the maker pages read. Archived Gearbest and tronxy3d.com pages were looked for and not found.
+successor: x5sa
+kinematics: corexy
+kinematics_note: >-
+  The head moves in X and Y by two crossed belts (CoreXY). The bed moves only up and down. Tronxy's shop calls the
+  X5SA a CoreXY. The X5S page read does not use the word, so this needs a check on a real X5S.
+frame: Aluminium profile
+key_facts:
+  - value: 330 × 330 × 400
+    label: build volume, mm
+  - value: Kit
+    label: sold as
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files or licence were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 330
+      y: 330
+      z: 400
+    display: 330 × 330 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [x5s, wiki]
+  bed:
+    confidence: needs-source
+    note: The maker's 2017 page does not describe the bed. The wiki was also read.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [x5s, wiki]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [x5s, wiki]
+  max_hotend_temp:
+    value: 270
+    display: 270 °C
+    unit: °C
+    confidence: sourced
+    sources: [x5s, wiki]
+    note: The maker gives a range of 170 to 270 °C.
+  max_bed_temp:
+    confidence: needs-source
+    note: Not given on the maker page or the wiki.
+  max_speed:
+    value: 150
+    display: 20 to 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [x5s, wiki]
+  layer_height:
+    value: 0.1–0.4
+    display: 0.1 to 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [wiki]
+  weight:
+    value: 7.6
+    display: 7.6 kg
+    unit: kg
+    confidence: sourced
+    sources: [wiki]
+    note: The maker gives 13 kg for the full package.
+  footprint:
+    value: 658 × 580 × 639 mm
+    confidence: sourced
+    sources: [x5s, wiki]
+electronics:
+  mainboard:
+    value: Tronxy board that works like a RAMPS 1.4
+    confidence: sourced
+    sources: [board]
+    note: From the maker's spare part of 2019. Earlier printers may have another board.
+  drivers:
+    value: 4 × A4982
+    confidence: sourced
+    sources: [board]
+    note: From the same spare part.
+  display:
+    confidence: needs-source
+    note: The maker's 2017 page does not name the screen.
+  psu:
+    value: 30 A supply for 110 or 220 V mains
+    confidence: sourced
+    sources: [x5s]
+    note: The voltage is not on the page. The spare board takes 12 V.
+electronics_note: >-
+  Known faults. Owners in the 3dprint.wiki list share parts that brace the corners of the frame, straighten the belts
+  and add a second limit switch for the bed. This points to a frame that flexes, belts that run at an angle and a
+  bed that can go out of level from side to side. None of these parts come with the printer.
+workflow:
+  - step: Slicing
+    text: Any slicer. Tronxy names Repetier-Host and Cura.
+    alive: true
+  - step: Printing
+    text: G-code from a card or by USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x5s
+    title: 'Tronxy: X5S (archived 17 October 2017)'
+    url: >-
+      https://web.archive.org/web/20171017061734/http://tronxy.com:80/x-series/tronxy-x5s-3d-printer.html
+    kind: manufacturer
+    date: '2017-10-17'
+    note: Read 2026-12-24.
+  - id: wiki
+    title: '3dprint.wiki: Tronxy X5S'
+    url: https://3dprint.wiki/printers/tronxy/x5s
+    kind: community
+    note: Read 2026-12-24.
+  - id: board
+    title: 'Tronxy online shop: X5S mainboard, RAMPS 1.4 version (archived 28 February 2021)'
+    url: >-
+      https://web.archive.org/web/20210228222633/https://www.tronxyonline.com/Tronxy-X5S-3D-Printer-Mainboard-Control-Mendel-Ramps1-4-Version-p75043.html
+    kind: manufacturer
+    date: '2019-11-13'
+    note: Read 2026-12-24.

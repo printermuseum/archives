@@ -1,0 +1,170 @@
+id: cr-6-max
+brand: creality
+name: CR-6 MAX
+aliases:
+  - Creality CR-6 MAX
+  - CR-6 Max
+tagline: The CR-6 SE with a 400 mm cube of build space
+summary: >-
+  The large version of the CR-6 SE, shipped from October 2020. It has a 400 x 400 x 400 mm build volume. It keeps
+  the pressure sensor that levels the bed, the touchscreen and the two Z screws, and adds rods that brace the frame.
+  The bed goes to 90 °C, which is lower than on the CR-6 SE.
+released:
+  value: 2020-10
+  display: October 2020
+  confidence: sourced
+  sources: [max-ship]
+  note: The first 276 printers were shipped to backers by 28 October 2020.
+price:
+  value: 869
+  display: US$869 (Creality, March 2023)
+  unit: USD
+  confidence: sourced
+  sources: [max-page]
+predecessor: cr-6-se
+kinematics: cartesian-bed-y
+kinematics_note: The bed runs on two rails. Two screws lift the beam, and rods brace the frame.
+frame: Aluminium profile with brace rods
+key_facts:
+  - value: 400 × 400 × 400
+    label: build volume, mm
+  - value: 500 W
+    label: power supply
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 400
+      y: 400
+      z: 400
+    display: 400 × 400 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [max-manual, max-page]
+  bed:
+    value: Heated, with a glass plate
+    confidence: sourced
+    sources: [max-manual]
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [max-manual, max-blog]
+    note: Creality calls it the same leveling-free system as on the CR-6 SE.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [max-manual]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [max-manual]
+    note: The manual lists PLA, TPU, PETG and wood-filled.
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources: [max-manual]
+  max_bed_temp:
+    value: 90
+    display: 90 °C
+    unit: °C
+    confidence: sourced
+    sources: [max-manual]
+  max_speed:
+    value: 100
+    display: 80 to 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [max-manual]
+  layer_height:
+    value: 0.1–0.4
+    display: 0.1 to 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [max-manual]
+  weight:
+    confidence: needs-source
+    note: Not in the manual or on the product page.
+  footprint:
+    confidence: needs-source
+    note: Not in the manual or on the product page.
+  connectivity:
+    value: Memory card and USB
+    confidence: sourced
+    sources: [max-manual]
+electronics:
+  mainboard:
+    value: V4.5.3
+    confidence: sourced
+    sources: [max-dl]
+    note: Read from the name of Creality's firmware file.
+  display:
+    value: Colour touchscreen
+    confidence: sourced
+    sources: [max-blog]
+  psu:
+    value: 500 W, 24 V, for 100 to 240 V mains
+    confidence: sourced
+    sources: [max-manual]
+firmware:
+  mainboard:
+    name: Marlin
+    version: 2.0.1 (Creality V1.0.1, for board V4.5.3)
+    confidence: sourced
+    sources: [max-dl]
+    note: >-
+      From the notes with the August 2021 file. A version with nine languages followed in February 2022.
+workflow:
+  - step: Slicing
+    text: Any slicer. Creality's manual names its own slicer, Cura, Repetier-Host and Simplify3D.
+    alive: true
+  - step: Printing
+    text: G-code from a memory card or by USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: max-ship
+    title: 'Creality blog: CR-6 MAX first shipment, 28 October 2020 (archived)'
+    url: >-
+      https://web.archive.org/web/20201202101129/https://www.creality.com/blog-detail/creality-cr-6-max-3d-printer-shipment-update-1st
+    kind: manufacturer
+    date: '2020-10-28'
+    note: Read 2026-12-24.
+  - id: max-page
+    title: 'Creality: CR-6 MAX product page (archived 29 March 2023)'
+    url: >-
+      https://web.archive.org/web/20230329091646/https://www.creality.com/ae/products/creality-cr-6-max-3d-printer
+    kind: manufacturer
+    date: '2023-03-29'
+    note: Read 2026-12-24.
+  - id: max-manual
+    title: 'Creality: CR-6 Max user manual V1.2 (PDF)'
+    url: https://img.staticdj.com/d15c6a8083abf6236b274f852566737b.pdf
+    kind: manufacturer
+    note: Parameter table near the front. Read 2026-12-24.
+  - id: max-blog
+    title: 'Creality blog: About Creality CR-6 Max 3D printer (archived 2 December 2020)'
+    url: >-
+      https://web.archive.org/web/20201202101340/https://www.creality.com/blog-detail/creality-cr-6-max-3d-printer-introduction
+    kind: manufacturer
+    date: '2020-10-20'
+    note: Read 2026-12-24.
+  - id: max-dl
+    title: 'Creality: CR-6 MAX downloads (archived 26 March 2023)'
+    url: https://web.archive.org/web/20230326114031/https://www.creality.com/ae/pages/download-cr-6-max
+    kind: manufacturer
+    date: '2023-03-26'
+    note: Read 2026-12-24.
+  - id: wk-cr6
+    title: '3dprint.wiki: Creality CR-6 SE and MAX'
+    url: https://3dprint.wiki/printers/creality/cr-6
+    kind: community
+    note: Read 2026-12-24.

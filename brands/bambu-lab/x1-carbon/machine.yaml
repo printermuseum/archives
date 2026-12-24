@@ -1,0 +1,214 @@
+id: x1-carbon
+brand: bambu-lab
+name: X1 Carbon
+aliases:
+  - X1C
+  - X1-Carbon
+  - Bambu Lab X1 Carbon
+tagline: The fast closed printer that checks its own first layer
+summary: >-
+  Bambu Lab's first top model, sold from 2022 to 2026. It is a closed CoreXY printer that moves at up to 500 mm/s.
+  A small laser sensor on the head measures the bed, the flow of plastic and the first layer. The Carbon version has
+  a hardened nozzle and gears for fibre-filled filament. The AMS box adds up to 16 colours.
+variants:
+  - id: x1
+    name: X1
+    differences: >-
+      Plastic and glass case, stainless steel nozzle, steel gears. The side fan, air filter and camera are extras.
+      It weighs 13.18 kg.
+    sources: [x1-page]
+  - id: x1c
+    name: X1 Carbon
+    differences: >-
+      Aluminium and glass case, hardened steel nozzle and gears, side fan, carbon filter and camera built in. It weighs
+      14.13 kg.
+    sources: [x1-page]
+released:
+  value: '2022-05-24'
+  display: 24 May 2022 (Kickstarter)
+  confidence: sourced
+  sources: [wiki, tpi-end]
+discontinued:
+  value: '2026-03-31'
+  display: 31 March 2026
+  confidence: sourced
+  sources: [tpi-end]
+  note: Support is promised until March 2031.
+price:
+  value: 1199
+  display: US$1,199, or $1,449 with AMS (list price, 2022)
+  unit: USD
+  confidence: sourced
+  sources: [x1-ks]
+  note: Kickstarter places cost less. Make reviewed the set with AMS at $1,449 in August 2023.
+kinematics: corexy
+kinematics_note: Two fixed motors move the head. Three linked screws lift the bed.
+frame: Welded steel, with an aluminium and glass case
+key_facts:
+  - value: 500 mm/s
+    label: top speed
+  - value: Lidar
+    label: checks bed and first layer
+  - value: Up to 16
+    label: colours, with 4 AMS boxes
+flags:
+  open_hardware: none
+  open_hardware_note: Make calls the printer closed source. The slicer, Bambu Studio, is open source.
+  cloud_note: >-
+    Prints can go through the maker's cloud, over the home network or from a card. In August 2023 a cloud fault started
+    prints with nobody there.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: >-
+      No page that could be opened gives the number. Read: Bambu Lab's X1 page and wiki, the Kickstarter page (its
+      table is a lost picture) and Make's review. The P1P, which shares its motion system, is listed at 256 × 256
+      × 256 mm.
+  bed:
+    value: Heated, with a removable plate
+    confidence: sourced
+    sources: [x1-intro]
+    note: Bambu Lab says printers came with different kinds of plate.
+  bed_levelling:
+    value: Automatic, with a laser sensor and force sensors
+    confidence: sourced
+    sources: [x1-page]
+    note: Three knobs under the bed are there for setting it by hand if needed.
+  nozzle:
+    confidence: needs-source
+    note: The pages read give the material, hardened steel, but not the size.
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources: [x1-page, x1-intro]
+  hotend:
+    value: All metal, nozzle and heat block in one piece
+    confidence: sourced
+    sources: [x1-intro, x1-page]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [x1-page]
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 120
+        display: 120 °C
+        sources: [x1-page]
+        note: Product page.
+      - value: 110
+        display: 110 °C
+        sources: [x1-intro]
+        note: Bambu Lab wiki.
+    note: Bambu Lab's own pages differ.
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [x1-page]
+    note: Acceleration up to 20 m/s². Up to 32 mm³ of plastic a second.
+  weight:
+    value: 14.13
+    display: 14.13 kg
+    unit: kg
+    confidence: sourced
+    sources: [x1-page]
+    note: The X1 weighs 13.18 kg.
+  footprint:
+    confidence: needs-source
+    note: Not on the pages read.
+  connectivity:
+    value: Wi-Fi and SD card
+    confidence: sourced
+    sources: [x1-intro, x1-page]
+electronics:
+  mainboard:
+    value: Bambu Lab's own board, running Linux
+    confidence: sourced
+    sources: [x1-intro, had-x1]
+  mcu:
+    value: Quad-core processor and dual-core controller, with a 2 TOPS AI unit
+    confidence: sourced
+    sources: [x1-intro]
+  display:
+    value: 5-inch touchscreen
+    confidence: sourced
+    sources: [wiki]
+  probe:
+    value: Micro Lidar and force sensors
+    confidence: sourced
+    sources: [x1-page]
+  motion:
+    value: Two motors for X and Y, one motor for three Z screws
+    confidence: sourced
+    sources: [x1-intro]
+electronics_note: >-
+  Known limits, from Make's 2023 review: levelling before a print is slow, the plate needs washing and glue fairly
+  often, and colour changes throw away a lot of filament. A group of owners made its own firmware, X1Plus, by breaking
+  into the printer. The camera and AI unit watch for failed prints and can stop them, but Bambu Lab says they sometimes
+  stop a good one.
+firmware:
+  mainboard:
+    name: Bambu Lab firmware
+    version: 01.12.01.00 (12 November 2026)
+    confidence: sourced
+    sources: [x1-dl]
+    note: The newest version on the page. Bambu Lab also offers older ones for update by card.
+workflow:
+  - step: Slicing
+    text: Bambu Studio, or OrcaSlicer, which grew out of it.
+    alive: true
+  - step: Printing
+    text: Send the file by Wi-Fi or use the SD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x1-page
+    title: 'Bambu Lab: X1 series product page'
+    url: https://bambulab.com/en/x1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: wiki
+    title: 'Wikipedia: Bambu Lab'
+    url: https://en.wikipedia.org/wiki/Bambu_Lab
+    kind: community
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: tpi-end
+    title: '3D Printing Industry: Bambu Lab discontinues the X1 series'
+    url: >-
+      https://3dprintingindustry.com/news/bambu-lab-discontinues-the-x1-series-after-four-years-on-the-market-250791/
+    kind: review
+    date: '2026-04-22'
+    note: Read 2026-12-24.
+  - id: x1-ks
+    title: 'Kickstarter: Bambu Lab X1 (archived 7 June 2022)'
+    url: >-
+      https://web.archive.org/web/20220607065943/https://www.kickstarter.com/projects/bambulab/bambu-lab-x1-corexy-color-3d-printer-with-lidar-and-ai/description
+    kind: manufacturer
+    date: '2022-06-07'
+    note: The specification table is a picture that was not kept in the archive. Read 2026-12-24.
+  - id: x1-intro
+    title: 'Bambu Lab wiki: Introduction to X1/X1C'
+    url: https://wiki.bambulab.com/en/x1/manual/intro-x1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: had-x1
+    title: 'Hackaday: Joshua Wise hacks the Bambu X1 Carbon'
+    url: https://hackaday.com/2025/01/29/supercon-2024-joshua-wise-hacks-the-bambu-x1-carbon/
+    kind: review
+    date: '2025-01-29'
+    note: Read 2026-12-24.
+  - id: x1-dl
+    title: 'Bambu Lab: X1 firmware download page'
+    url: https://bambulab.com/en/support/firmware-download/x1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

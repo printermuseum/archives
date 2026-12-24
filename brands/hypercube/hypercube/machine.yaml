@@ -1,0 +1,137 @@
+id: hypercube
+brand: hypercube
+name: HyperCube
+aliases:
+  - Tech2C HyperCube
+  - HyperCube 3D Printer/CNC
+tagline: A light box frame for the parts of an old printer
+summary: >-
+  A self-build CoreXY printer by Tech2C, published in September 2016. The frame is 20 mm aluminium profile with printed
+  corner parts. The head rides on light aluminium tubes, and the filament motor stays on the frame. The published
+  size prints 200 x 200 x 155 mm. The parts list uses common RepRap electronics.
+released:
+  value: '2016-09-04'
+  display: 4 September 2016
+  confidence: sourced
+  sources: [thing-first]
+price:
+  confidence: needs-source
+  note: It was never sold as one product. The designer's page gives no total cost.
+kinematics: corexy
+kinematics_note: One screw lifts the bed along two rods.
+frame: 20 × 20 mm aluminium profile with printed parts
+key_facts:
+  - value: 200 × 200 × 155
+    label: build volume, mm
+  - value: CoreXY
+    label: head movement
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    All files are published, under a Creative Commons licence (CC BY-NC) that does not allow selling.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 155
+    display: 200 × 200 × 155 mm
+    unit: mm
+    confidence: sourced
+    sources: [thing-2016, wk]
+    note: For the profile lengths in the parts list. Builders can cut other lengths.
+  bed:
+    value: MK3 aluminium heated bed, 12 or 24 V
+    confidence: sourced
+    sources: [thing-2016, wk]
+  bed_levelling:
+    value: Screws and springs, with an inductive sensor for the height
+    confidence: sourced
+    sources: [thing-2016, wk]
+    note: >-
+      The parts list has five sets of levelling screws and one sensor. The page does not explain how they are used.
+  nozzle:
+    confidence: needs-source
+    note: The parts list names the hot end but no nozzle size.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [thing-2016]
+    note: From the extruder design the page points to.
+  extruder:
+    value: Bowden, with an MK7 drive gear
+    confidence: sourced
+    sources: [thing-2016, wk]
+  hotend:
+    value: E3D V6 or Lite6, long version
+    confidence: sourced
+    sources: [thing-2016, wk]
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega 2560
+    confidence: sourced
+    sources: [thing-2016, wk]
+  drivers:
+    value: A4988
+    confidence: sourced
+    sources: [thing-2016, wk]
+  probe:
+    value: Inductive sensor
+    confidence: sourced
+    sources: [thing-2016, wk]
+  motion:
+    value: 4 NEMA 17 motors, GT2 belts, one T8 screw
+    confidence: sourced
+    sources: [thing-2016, wk]
+  psu:
+    value: 360 W, 12 V, 30 A
+    confidence: sourced
+    sources: [thing-2016, wk]
+electronics_note: >-
+  This is the list of parts the designer suggests. Since the frame is meant for parts from another printer, real ones
+  differ.
+firmware:
+  mainboard:
+    name: Marlin
+    version: 1.1.0-RC7 (settings file)
+    confidence: sourced
+    sources: [thing-2016]
+    note: The page says a settings file for Marlin 1.1 RC7 is attached. The file was not opened.
+workflow:
+  - step: Building
+    text: >-
+      Print the plastic parts on another printer with 3 walls and 50% infill. Cut the profiles and rods to length.
+    alive: true
+  - step: Slicing and printing
+    text: Any slicer. G-code by USB or card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: thing-first
+    title: 'Thingiverse: HyperCube 3D Printer by Tech2C (archived 8 September 2016)'
+    url: https://web.archive.org/web/20160908031100/http://www.thingiverse.com:80/thing:1752766
+    kind: community
+    date: '2016-09-08'
+    note: Gives the publishing date. Read 2026-12-24.
+  - id: thing-2016
+    title: 'Thingiverse: HyperCube 3D Printer by Tech2C (archived 4 November 2016)'
+    url: https://web.archive.org/web/20161104131118/http://www.thingiverse.com:80/thing:1752766
+    kind: community
+    date: '2016-11-04'
+    note: The designer's own page, with parts list and licence. Read 2026-12-24.
+  - id: wk
+    title: '3dprint.wiki: HyperCube'
+    url: https://3dprint.wiki/printers/opensource/corexy/hypercube
+    kind: community
+    note: Repeats the parts list. Read 2026-12-24.
+  - id: thing-live
+    title: 'Thingiverse: HyperCube 3D Printer/CNC by Tech2C'
+    url: https://www.thingiverse.com/thing:1752766
+    kind: community
+    date: '2020-01-18'
+    note: >-
+      Only the short description could be read. It says CoreXY 3D printer and CNC, last updated 18 January 2020. Read
+      2026-12-24.

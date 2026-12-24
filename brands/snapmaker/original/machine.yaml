@@ -1,0 +1,169 @@
+id: original
+brand: snapmaker
+name: Original
+aliases:
+  - Snapmaker Original
+  - Snapmaker 1
+  - Snapmaker All-Metal 3D Printer
+tagline: A small metal printer whose head swaps for a laser or a carver
+summary: >-
+  Snapmaker's first machine, funded on Kickstarter in 2017. It is built from three equal metal screw drives, one for
+  each axis. The print head can be swapped for a laser or a carving spindle. It prints 125 x 125 x 125 mm. The two-tower
+  Snapmaker 2.0 took its place.
+released:
+  value: 2017
+  confidence: sourced
+  sources: [ks-2017]
+  note: The Kickstarter opened in March 2017. A year later the printer was on general sale.
+price:
+  value: 299
+  display: US$299 (Kickstarter, printer only)
+  unit: USD
+  confidence: sourced
+  sources: [ks-2017]
+  note: Early places cost $199 and $249. The set with laser and carver cost more.
+successor: snapmaker-2
+kinematics: cartesian-bed-y
+kinematics_note: Each axis is a closed metal drive with a screw inside. The head hangs from an arm on one tower.
+frame: Aluminium alloy
+key_facts:
+  - value: 125 × 125 × 125
+    label: build volume, mm
+  - value: 3 in 1
+    label: print, laser, carve
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 125
+      y: 125
+      z: 125
+    display: 125 × 125 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources: [o-spec]
+  bed:
+    value: Heated, with a reusable sticker sheet
+    confidence: sourced
+    sources: [o-spec, ks-2017]
+  bed_levelling:
+    value: By hand, guided on the touchscreen
+    confidence: sourced
+    sources: [tpi-o]
+    note: The Kickstarter page said it would never need levelling.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [o-spec]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [o-spec]
+    note: The maker names PLA and ABS.
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources: [tpi-o]
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources: [o-spec]
+  max_bed_temp:
+    value: 80
+    display: 80 °C
+    unit: °C
+    confidence: sourced
+    sources: [o-spec, tpi-o]
+    note: The maker's number. The bed in 3D Printing Industry's test reached 100 °C.
+  max_speed:
+    value: 100
+    display: 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [o-spec]
+  layer_height:
+    value: 0.05–0.3
+    display: 0.05 to 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources: [o-spec]
+  footprint:
+    value: 272 × 335 × 289 mm
+    confidence: sourced
+    sources: [o-spec]
+  connectivity:
+    value: USB stick and USB cable
+    confidence: sourced
+    sources: [o-spec]
+electronics:
+  mcu:
+    value: GD32
+    confidence: sourced
+    sources: [o-dl]
+    note: Read from the name of the maker's firmware file, Snapmaker-GD32Base.
+  display:
+    value: 3.5-inch colour touchscreen on a cable
+    confidence: sourced
+    sources: [o-spec, tpi-o]
+    note: The Kickstarter page said 3.2 inches.
+  motion:
+    value: Screw drives on all axes, with 42 mm stepper motors
+    confidence: sourced
+    sources: [ks-2017]
+electronics_note: >-
+  Other heads: a 200 mW, 405 nm laser (a 1.6 W laser was sold later) and a carving spindle. The first units had a
+  wrong sticker on the laser knob, reports 3D Printing Industry. The review also calls the machine noisy.
+firmware:
+  mainboard:
+    name: Snapmaker GD32Base
+    version: '2.11'
+    confidence: sourced
+    sources: [o-dl]
+    note: The newest version on the page of February 2023.
+workflow:
+  - step: Slicing
+    text: >-
+      Snapmaker Luban, the maker's own program for printing, laser and carving. Other slicers work for printing.
+    alive: true
+  - step: Printing
+    text: G-code from a USB stick or by USB cable.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ks-2017
+    title: 'Kickstarter: Snapmaker, the All-Metal 3D Printer (archived 14 March 2017)'
+    url: >-
+      https://web.archive.org/web/20170314211352/https://www.kickstarter.com/projects/snapmaker/snapmaker-the-all-metal-3d-printer
+    kind: manufacturer
+    date: '2017-03-14'
+    note: Read 2026-12-24.
+  - id: o-spec
+    title: 'Snapmaker: Original specs (archived 26 May 2022)'
+    url: >-
+      https://web.archive.org/web/20220526213121/https://snapmaker.com/product/snapmaker-original/specs
+    kind: manufacturer
+    date: '2022-05-26'
+    note: The sizes are in the drawings on the page. Read 2026-12-24.
+  - id: tpi-o
+    title: '3D Printing Industry: Review, the Snapmaker 3-in-1 3D printer'
+    url: >-
+      https://3dprintingindustry.com/news/review-the-snapmaker-3-in-1-3d-printer-laser-engraver-and-cnc-carver-135683/
+    kind: review
+    date: '2018-07-04'
+    note: Read 2026-12-24.
+  - id: o-dl
+    title: 'Snapmaker: Original downloads (archived 17 February 2023)'
+    url: >-
+      https://web.archive.org/web/20230217030657/https://snapmaker.com/product/snapmaker-original/downloads
+    kind: manufacturer
+    date: '2023-02-17'
+    note: Read 2026-12-24.

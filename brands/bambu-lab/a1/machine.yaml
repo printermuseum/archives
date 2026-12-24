@@ -1,0 +1,210 @@
+id: a1
+brand: bambu-lab
+name: A1
+aliases:
+  - Bambu Lab A1
+tagline: The larger open A-series printer, with a moving bed
+summary: >-
+  An open printer with a moving bed, announced in December 2023. It is the larger brother of the A1 mini and has a
+  frame with two uprights. It calibrates itself before every print, and one clip holds the hot end, so it swaps without
+  tools. The AMS lite, a stand for four spools, adds colour printing.
+released:
+  value: '2023-12-14'
+  display: 14 December 2023
+  confidence: sourced
+  sources: [make-a1, wiki]
+price:
+  value: 399
+  display: US$399, or $559 with AMS lite (December 2023)
+  unit: USD
+  confidence: sourced
+  sources: [make-a1, make-a1r]
+kinematics: cartesian-bed-y
+kinematics_note: >-
+  The head moves in X on a metal rail and the bed moves in Y on another. Two linked screws lift the beam.
+frame: Steel and extruded aluminium, two uprights
+key_facts:
+  - value: 256 × 256 × 256
+    label: build volume, mm
+  - value: 500 mm/s
+    label: top speed
+  - value: '4'
+    label: colours, with the AMS lite
+flags:
+  open_hardware: none
+  open_hardware_note: Make calls the printer closed source. The slicer, Bambu Studio, is open source.
+  cloud_note: >-
+    Prints can go through the maker's cloud, over the home network or from a card. In August 2023 a cloud fault started
+    prints with nobody there.
+specs:
+  build_volume:
+    value:
+      x: 256
+      y: 256
+      z: 256
+    display: 256 × 256 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources: [a1-specs, make-a1r]
+  bed:
+    value: Heated, with a textured PEI plate
+    confidence: sourced
+    sources: [a1-intro, a1-specs]
+  bed_levelling:
+    value: Automatic; the nozzle touches the bed
+    confidence: sourced
+    sources: [a1-intro]
+    note: It measures 49 points.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, stainless steel
+    unit: mm
+    confidence: sourced
+    sources: [a1-specs]
+    note: Sizes of 0.2, 0.6 and 0.8 mm are extras.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [a1-specs]
+  extruder:
+    value: Hardened steel gears, with a filament cutter
+    confidence: sourced
+    sources: [a1-specs]
+  hotend:
+    value: All metal, nozzle and heat sink in one piece
+    confidence: sourced
+    sources: [a1-intro, a1-specs]
+    note: It can be changed without tools.
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [a1-specs]
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [a1-specs]
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [a1-specs]
+    note: Acceleration up to 10 m/s². Up to 28 mm³ of plastic a second.
+  weight:
+    value: 8.3
+    display: 8.3 kg
+    unit: kg
+    confidence: sourced
+    sources: [a1-specs]
+  footprint:
+    value: 465 × 410 × 430 mm
+    confidence: sourced
+    sources: [a1-specs]
+  connectivity:
+    value: Wi-Fi and microSD card
+    confidence: sourced
+    sources: [a1-specs]
+electronics:
+  mainboard:
+    value: Bambu Lab's own board, with Wi-Fi and the motor drivers on it
+    confidence: sourced
+    sources: [a1-intro]
+  mcu:
+    value: Dual-core ARM Cortex-M4 for motion, plus a dual-core processor for the screen and network
+    confidence: sourced
+    sources: [a1-specs, a1-intro]
+  display:
+    value: 3.5-inch colour touchscreen, 320 × 240
+    confidence: sourced
+    sources: [a1-specs]
+  probe:
+    value: Eddy-current sensor in the hot end
+    confidence: sourced
+    sources: [a1-intro]
+  psu:
+    value: 1300 W on 220 V, 350 W on 110 V
+    confidence: sourced
+    sources: [a1-specs]
+electronics_note: >-
+  Make found that colour changes waste a lot of filament and make prints take much longer. Bambu Lab does not recommend
+  ABS, ASA, nylon, PC or fibre-filled filament for this open printer.
+safety:
+  - text: "Recalled. If the heatbed cable is bent or damaged, it can short-circuit and spark or burn through its insulation. Bambu Lab had 19 reports of damaged cables, one of them sparking, and no injuries."
+    sources: [ cpsc-a1 ]
+  - text: "4 February 2024: Bambu Lab asked every A1 owner to stop using the printer and offered a full refund or a new heatbed."
+    sources: [ bl-recall ]
+  - text: "13 June 2024: the US safety agency, CPSC, announced the recall of about 12,800 printers sold from December 2023 to January 2024. They have the letter A as the sixth character of the serial number."
+    sources: [ cpsc-a1 ]
+firmware:
+  mainboard:
+    name: Bambu Lab firmware
+    version: 01.09.00.00 (23 November 2026)
+    confidence: sourced
+    sources: [a1-dl]
+    note: The newest version on the page. Older ones are offered for update by card.
+workflow:
+  - step: Slicing
+    text: Bambu Studio, or OrcaSlicer, which grew out of it.
+    alive: true
+  - step: Printing
+    text: Send the file by Wi-Fi or use the microSD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: make-a1
+    title: 'Make: Bambu announces new 3D printer, the A1'
+    url: >-
+      https://makezine.com/article/digital-fabrication/3d-printing-workshop/bambu-announces-new-3d-printer-the-a1/
+    kind: review
+    date: 2023-12
+    note: Read 2026-12-24.
+  - id: wiki
+    title: 'Wikipedia: Bambu Lab'
+    url: https://en.wikipedia.org/wiki/Bambu_Lab
+    kind: community
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: make-a1r
+    title: 'Make: 3D printer review, Bambu A1 with AMS'
+    url: >-
+      https://makezine.com/article/digital-fabrication/3d-printing-workshop/3d-printer-review-bambu-a1-with-ams/
+    kind: review
+    date: '2023-12-22'
+    note: Read 2026-12-24.
+  - id: a1-specs
+    title: 'Bambu Lab: A1 technical specifications'
+    url: https://bambulab.com/en/a1/tech-specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: a1-intro
+    title: 'Bambu Lab wiki: A1 introduction'
+    url: https://wiki.bambulab.com/en/a1/manual/intro-a1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: a1-dl
+    title: 'Bambu Lab: A1 firmware download page'
+    url: https://bambulab.com/en/support/firmware-download/a1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: cpsc-a1
+    title: "CPSC: Bambu Lab Recalls A1 3D Printers Due to Electric Shock and Fire Hazards"
+    url: https://www.cpsc.gov/Recalls/2024/Bambu-Lab-Recalls-A1-3D-Printers-Due-to-Electric-Shock-and-Fire-Hazards
+    kind: listing
+    date: "2024-06-13"
+    note: Read 2026-12-24.
+  - id: bl-recall
+    title: "Bambu Lab: A1 Recall Update"
+    url: https://blog.bambulab.com/a1-recall-update
+    kind: manufacturer
+    date: "2024-02-04"
+    note: Read 2026-12-24.

@@ -1,0 +1,153 @@
+id: x5sa-pro
+brand: tronxy
+name: X5SA Pro
+aliases:
+  - Tronxy X5SA Pro
+tagline: The X5SA with rails, a Titan extruder and quiet drivers
+summary: >-
+  The better-equipped X5SA, on Tronxy's site from 2019. It has the same 330 x 330 x 400 mm build volume. It adds guide
+  rails, a geared Titan-type extruder, a quiet board, a filament sensor and bed measuring at 16 points. It was sold
+  as a kit.
+released:
+  value: 2019
+  display: By October 2019
+  confidence: sourced
+  sources: [pro-2019]
+  note: The first page found on the maker's site.
+price:
+  confidence: needs-source
+  note: No price is on the maker pages read.
+predecessor: x5sa
+kinematics: corexy
+kinematics_note: The head moves in X and Y by two crossed belts (CoreXY). The bed moves only up and down.
+frame: Aluminium profile
+key_facts:
+  - value: 330 × 330 × 400
+    label: build volume, mm
+  - value: '3:1'
+    label: extruder gearing
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files or licence were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 330
+      y: 330
+      z: 400
+    display: 330 × 330 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [pro-2019, pro-2021]
+  bed:
+    value: Heated, with a lattice glass plate
+    confidence: sourced
+    sources: [pro-2019, pro-2021]
+  bed_levelling:
+    value: Automatic, 16 points
+    confidence: sourced
+    sources: [pro-2021]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [pro-2019, pro-2021]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [pro-2021]
+  extruder:
+    value: Titan type, 3:1 gears, Bowden
+    confidence: sourced
+    sources: [pro-2021, pro-2019]
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 270
+        display: 270 °C
+        sources: [pro-2019]
+      - value: 275
+        display: 275 °C
+        sources: [pro-2021]
+    note: Tronxy's own pages differ.
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [pro-2021]
+  max_speed:
+    value: 150
+    display: 20 to 150 mm/s, 60 mm/s advised
+    unit: mm/s
+    confidence: sourced
+    sources: [pro-2021]
+  layer_height:
+    value: 0.1–0.3
+    display: 0.1 to 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources: [pro-2021]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 15
+        display: About 15 kg
+        sources: [pro-2019]
+      - value: 14.5
+        display: 14.5 kg
+        sources: [pro-2021]
+  footprint:
+    value: 580 × 645 × 660 mm
+    confidence: sourced
+    sources: [pro-2019, pro-2021]
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources: [pro-2019]
+electronics:
+  mainboard:
+    value: Quiet board (model not named)
+    confidence: sourced
+    sources: [pro-2021]
+    note: Tronxy says it runs Marlin firmware.
+  display:
+    value: 3.5-inch touchscreen
+    confidence: sourced
+    sources: [pro-2019, pro-2021]
+  probe:
+    value: Bed sensor
+    confidence: sourced
+    sources: [pro-2021]
+  psu:
+    value: 360 W, 24 V, for 110 or 220 V mains
+    confidence: sourced
+    sources: [pro-2019]
+electronics_note: It has a filament sensor and can carry on after a power cut.
+workflow:
+  - step: Slicing
+    text: Any slicer. Tronxy names Repetier-Host and Cura.
+    alive: true
+  - step: Printing
+    text: G-code from a card or by USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: pro-2019
+    title: 'Tronxy: X5SA Pro (archived 24 October 2019)'
+    url: https://web.archive.org/web/20191024061833/http://www.tronxy.com:80/x-series/x5sa-pro.html
+    kind: manufacturer
+    date: '2019-10-24'
+    note: Read 2026-12-24.
+  - id: pro-2021
+    title: 'Tronxy: X5SA Pro (archived 20 September 2021)'
+    url: https://web.archive.org/web/20210920132000/https://www.tronxy.com/product/3d-printer-x5sa-pro/
+    kind: manufacturer
+    date: '2021-09-20'
+    note: Read 2026-12-24.

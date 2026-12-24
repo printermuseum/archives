@@ -1,0 +1,110 @@
+id: p3steel
+brand: p3steel
+name: P3Steel
+aliases:
+  - P3 Steel
+  - Prusa i3 Steel
+  - Leonardo
+tagline: A Prusa i3 with a frame of slotted steel plates
+summary: >-
+  A self-build Prusa i3 from 2013 with a frame of laser-cut 3 mm steel. The plates slot and screw together, so the
+  base needs no adjusting. It prints 200 x 200 x 200 mm and uses standard RepRap electronics. This page covers the
+  first line of designs: versions 1.2, 2.0, 2.01 and 2.5.
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: A remix of Twelvepro's redesign of the Prusa i3.
+  sources: [rr]
+variants:
+  - id: v1-2
+    name: Version 1.2
+    differences: The first published version, by Irobri.
+    sources: [rr]
+  - id: v2-0
+    name: Version 2.0
+    differences: >-
+      By Irobri. The bed runs on four LM8UU bearings, not three, and is levelled at three points, not four. Smooth
+      rods: Z 320 mm, Y 341 mm, X 375 mm.
+    sources: [rr]
+  - id: v2-01
+    name: Version 2.01
+    differences: >-
+      By AndrewBCN. The frame is 9 mm longer, so the Y rods are 350 mm as on the first Prusa i3. A nut no longer hits
+      the Y motor.
+    sources: [rr]
+  - id: v2-5
+    name: Version 2.5
+    differences: >-
+      By AndrewBCN. The frame is 10 mm wider and 10 mm taller and has cut-outs for two Bowden extruders. The build
+      volume stays the same.
+    sources: [rr]
+released:
+  value: 2013
+  confidence: sourced
+  sources: [rr]
+  note: The page gives April 2013 in one place and October 2013 in another for the first printer.
+price:
+  confidence: needs-source
+  note: Frames and kits were sold by several shops. The RepRap wiki lists shops but no single price.
+kinematics: cartesian-bed-y
+frame: Laser-cut 3 mm steel plates
+key_facts:
+  - value: 3 mm steel
+    label: frame
+  - value: 200 × 200 × 200
+    label: build volume, mm
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    The drawings are published. The RepRap wiki gives the licence as CC BY-NC 3.0, which does not allow selling. The
+    same page argues that the GPL of the Prusa i3 should apply.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [rr]
+  bed:
+    value: MK2B heated bed
+    confidence: sourced
+    sources: [rr]
+  bed_levelling:
+    value: By hand, at 3 points from version 2.0
+    confidence: sourced
+    sources: [rr]
+  weight:
+    confidence: needs-source
+    note: The page says steel makes it heavier but gives no weight for a whole printer.
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega
+    confidence: sourced
+    sources: [rr]
+    note: The frame has mounting holes for this board.
+  motion:
+    value: NEMA 17 motors, GT2 belts, M5 threaded rods for Z
+    confidence: sourced
+    sources: [rr]
+electronics_note: >-
+  Fitting old parts: 3dprint.wiki warns that the X end parts of an Anet A8 do not fit, because the screws and rods
+  of the P3Steel are about 1 mm closer together.
+workflow:
+  - step: Building
+    text: Have the plates cut, paint them against rust, and print the plastic parts on another printer.
+    alive: true
+  - step: Slicing and printing
+    text: Any slicer. G-code by USB or card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: rr
+    title: 'RepRap wiki: P3Steel'
+    url: https://reprap.org/wiki/P3Steel
+    kind: community
+    note: Written by the designers of the different versions. Read 2026-12-24.

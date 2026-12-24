@@ -1,0 +1,162 @@
+id: u1
+brand: snapmaker
+name: U1
+aliases:
+  - Snapmaker U1
+tagline: Four print heads that swap in about five seconds
+summary: >-
+  A CoreXY printer with four complete print heads. It picks up the one it needs and parks the others, so it wastes
+  far less filament on colour changes than a printer with one nozzle. It prints 270 x 270 x 270 mm. It raised $20.2
+  million on Kickstarter in 2025 and went on general sale on 10 April 2026.
+released:
+  value: 2025
+  confidence: sourced
+  sources: [tpi-u1ks, tpi-u1]
+  note: Kickstarter in 2025. General sale from 10 April 2026.
+price:
+  value: 849
+  display: US$849
+  unit: USD
+  confidence: sourced
+  sources: [tpi-u1]
+  note: Price at the start of general sale.
+kinematics: corexy
+kinematics_note: Carbon fibre X beam. The head picks up one of four parked tools.
+key_facts:
+  - value: 4 heads
+    label: swapped in about 5 seconds
+  - value: 270 × 270 × 270
+    label: build volume, mm
+  - value: 500 mm/s
+    label: top speed
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    The maker publishes its changes to Klipper, Moonraker and Fluidd. No hardware design files were found.
+specs:
+  build_volume:
+    value:
+      x: 270
+      y: 270
+      z: 270
+    display: 270 × 270 × 270 mm
+    unit: mm
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+  bed:
+    value: Heated, with a flexible steel PEI sheet
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+  bed_levelling:
+    value: Automatic, measured in a grid
+    confidence: sourced
+    sources: [u1-wiki, u1-spec]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, stainless steel
+    unit: mm
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [u1-wiki]
+  extruder:
+    value: Four direct-drive print heads
+    confidence: sourced
+    sources: [u1-spec]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+    note: Acceleration up to 20,000 mm/s². Up to 32 mm³ of plastic a second.
+  weight:
+    value: 18.2
+    display: 18.2 kg
+    unit: kg
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+  footprint:
+    value: 584 × 499 × 730 mm
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+  connectivity:
+    value: Wi-Fi (2.4 GHz) and USB stick
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+electronics:
+  display:
+    value: 3.5-inch touchscreen, 320 × 480
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+  psu:
+    value: 1150 W on 220 to 240 V, 400 W on 100 to 120 V
+    confidence: sourced
+    sources: [u1-spec, u1-wiki]
+electronics_note: >-
+  Known fault: TPU can jam when the printer changes material. The 3dprint.wiki traces this to a 10 mm pull-back in
+  the default settings and advises 0 to 4 mm. The printer has a 2-megapixel camera and 26 GB of storage.
+firmware:
+  mainboard:
+    name: Klipper, changed by Snapmaker
+    confidence: sourced
+    sources: [u1-wiki, site]
+    note: >-
+      Source code since March 2026: u1-klipper, u1-moonraker and u1-fluidd on GitHub. Not opened for this page.
+workflow:
+  - step: Slicing
+    text: Snapmaker's version of Orca Slicer.
+    alive: true
+  - step: Printing
+    text: Send the file by Wi-Fi or use a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-u1ks
+    title: '3D Printing Industry: Snapmaker returns to Kickstarter with U1'
+    url: >-
+      https://3dprintingindustry.com/news/snapmaker-returns-to-kickstarter-with-u1-a-high-speed-toolchanging-3d-printer-241708/
+    kind: review
+    date: '2025-07-10'
+    note: Read 2026-12-24.
+  - id: tpi-u1
+    title: '3D Printing Industry: Snapmaker U1 launches on April 10'
+    url: >-
+      https://3dprintingindustry.com/news/snapmaker-u1-launches-on-april-10-now-pre-order-at-849-249864/
+    kind: review
+    date: '2026-03-13'
+    note: Read 2026-12-24.
+  - id: u1-spec
+    title: 'Snapmaker: U1 specs'
+    url: https://www.snapmaker.com/en-US/snapmaker-u1/specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: u1-wiki
+    title: '3dprint.wiki: Snapmaker U1'
+    url: https://3dprint.wiki/printers/snapmaker/u1
+    kind: community
+    note: Read 2026-12-24.
+  - id: site
+    title: 'snapmaker.com: home page'
+    url: https://www.snapmaker.com/
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

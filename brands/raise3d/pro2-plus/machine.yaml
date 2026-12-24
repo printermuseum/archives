@@ -1,0 +1,148 @@
+id: pro2-plus
+brand: raise3d
+name: Pro2 Plus
+aliases:
+  - Raise3D Pro2 Plus
+tagline: The Pro2 made twice as tall
+summary: >-
+  The tall version of the Pro2, brought out in March 2018. It has the same 305 mm square bed with 605 mm of height,
+  and it stands on wheels. Two nozzles come as standard, and a motor lifts the one that is not printing. It is closed
+  and prints at up to 300 °C. Raise3D later offered a free software upgrade, Hyper Speed, for faster printing.
+predecessor: n2-plus
+released:
+  value: '2018-03-29'
+  display: 29 March 2018
+  confidence: sourced
+  sources: [tpi-pro2]
+price:
+  value: 5999
+  display: US$5,999 (price before release, March 2018)
+  unit: USD
+  confidence: sourced
+  sources: [tpi-pro2]
+  note: Raise3D's shop page shows $4,499 in its title and $2,999 in its price box in December 2026.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves in X and Y. Ball screws move the bed up and down.
+frame: Closed
+key_facts:
+  - value: 305 × 305 × 605
+    label: build volume, mm
+  - value: '2'
+    label: nozzles that lift in turn
+  - value: 300 °C
+    label: top nozzle temperature
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files or licence were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 305
+      y: 305
+      z: 605
+    display: 305 × 305 × 605 mm
+    unit: mm
+    confidence: sourced
+    sources: [tpi-pro2, pro2p-now]
+    note: With one nozzle. With both it is 280 × 305 × 605 mm.
+  bed:
+    value: Heated, with a removable plate
+    confidence: sourced
+    sources: [pro2-qs]
+  bed_levelling:
+    value: Levelled at the factory; thumb screws adjust it
+    confidence: sourced
+    sources: [pro2-qs]
+    note: The guide says to check it with a 0.2 mm feeler gauge before the first print.
+  nozzle:
+    confidence: needs-source
+    note: Not in the quick start guide, on the shop page or in the launch article.
+  extruder:
+    value: Two
+    confidence: sourced
+    sources: [tpi-pro2, pro2p-now]
+  hotend:
+    value: Two; a motor lifts the one not in use
+    confidence: sourced
+    sources: [tpi-pro2, pro2p-now]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [tpi-pro2, pro2p-now]
+  max_bed_temp:
+    confidence: needs-source
+    note: Not in the quick start guide, on the shop page or in the launch article.
+  layer_height:
+    value: From 0.01
+    display: From 0.01 mm
+    unit: mm
+    confidence: sourced
+    sources: [tpi-pro2, pro2p-now]
+  footprint:
+    confidence: needs-source
+    note: Not in the quick start guide, on the shop page or in the launch article.
+  connectivity:
+    value: Wi-Fi, Ethernet and USB
+    confidence: sourced
+    sources: [pro2-qs, pro2p-now]
+electronics:
+  mainboard:
+    value: Raise3D's own 32-bit motion board
+    confidence: sourced
+    sources: [pro2p-now]
+  display:
+    value: 7-inch touchscreen
+    confidence: sourced
+    sources: [tpi-pro2, pro2p-now]
+electronics_note: >-
+  It has a camera, an air filter and a sensor that notices when filament runs out. A print can carry on after a power
+  cut.
+firmware:
+  mainboard:
+    name: Raise3D motion board firmware
+    version: 0-0-66
+    confidence: sourced
+    sources: [dl-now]
+  display:
+    name: RaiseTouch
+    version: 1.4.2 (11 August 2020)
+    confidence: sourced
+    sources: [dl-now]
+    note: Printers with the Hyper Speed upgrade use 1.9.1.513 (11 June 2025) and nothing else does.
+workflow:
+  - step: Slicing
+    text: ideaMaker, Raise3D's own slicer.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, by USB stick, Wi-Fi or network cable.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-pro2
+    title: '3D Printing Industry: Raise3D Pro2 series, technical specifications and pricing'
+    url: >-
+      https://3dprintingindustry.com/news/raise3d-pro2-series-3d-printers-technical-specifications-pricing-131294/
+    kind: review
+    date: '2018-03-29'
+    note: Read 2026-12-24.
+  - id: pro2p-now
+    title: 'Raise3D shop: Pro2 Plus'
+    url: https://www.raise3d.com/products/pro2-plus-3d-printer/
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: pro2-qs
+    title: 'Raise3D: Pro2 Series quick start guide (PDF)'
+    url: https://s1.raise3d.com/download_center/Pro2_Series_-_Quick_Start_Guide.pdf
+    kind: manufacturer
+    date: '2018-11-13'
+    note: Read 2026-12-24.
+  - id: dl-now
+    title: 'Raise3D: Download Center'
+    url: https://www.raise3d.com/download/
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

@@ -1,0 +1,176 @@
+id: x3
+brand: xvico
+name: X3
+aliases:
+  - XVICO X3
+  - Pioneer
+tagline: A small metal bed-slinger with a touchscreen
+summary: >-
+  A 220 x 220 x 240 mm printer kit from Shenzhen, sold around 2019 and 2020. It has a metal frame, a 2.4-inch touchscreen,
+  a filament sensor and print resume after a power cut. XVICO's own manual calls it the Pioneer. The wiki also names
+  an X3 Pro, but no maker page for that model was found.
+variants:
+  - id: x3-pro
+    name: X3 Pro
+    differences: >-
+      Named by 3dprint.wiki, which gives no specifications. It is not on XVICO's own pages of 2019 and 2020. How it
+      differs from the X3 is not known.
+    sources: [wk, list]
+released:
+  value: 2019
+  display: By December 2019
+  confidence: sourced
+  sources: [dl]
+  note: >-
+    The manual files on the maker's site carry a time stamp of December 2019. The launch date was not found.
+price:
+  confidence: needs-source
+  note: No price on the maker's site or the wiki.
+kinematics: cartesian-bed-y
+kinematics_note: Seen in the drawing on the front of the manual.
+frame: Metal, open upright frame
+key_facts:
+  - value: 220 × 220 × 240
+    label: build volume, mm
+  - value: 2.4-inch
+    label: touchscreen
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files or licence were found on the maker pages.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 240
+    display: 220 × 220 × 240 mm
+    unit: mm
+    confidence: sourced
+    sources: [x3, man]
+  bed:
+    value: Heated, removable
+    confidence: sourced
+    sources: [man, x3]
+  bed_levelling:
+    value: By hand at 4 corners, guided on the screen
+    confidence: sourced
+    sources: [man]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [x3, man]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [x3, man]
+    note: The product page lists PLA. The manual lists PLA and ABS.
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 265
+        display: 265 °C
+        sources: [x3]
+      - value: 260
+        display: 260 °C
+        sources: [man]
+    note: XVICO's page and manual differ.
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [x3, man]
+    note: The page advises 50 to 60 °C.
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 150
+        display: 20 to 150 mm/s
+        sources: [x3]
+      - value: 120
+        display: 10 to 120 mm/s
+        sources: [man]
+    note: XVICO's page and manual differ.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.05–0.3
+        display: 0.05 to 0.3 mm
+        sources: [x3]
+      - value: 0.1–0.3
+        display: 0.1 to 0.3 mm
+        sources: [man]
+    note: XVICO's page and manual differ.
+  weight:
+    value: 7
+    display: 7 kg
+    unit: kg
+    confidence: sourced
+    sources: [man]
+  footprint:
+    value: 390 × 410 × 490 mm
+    confidence: sourced
+    sources: [man]
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources: [x3, man]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The company makes its own control boards, but no page names the one in the X3.
+  display:
+    value: 2.4-inch colour touchscreen
+    confidence: sourced
+    sources: [man, list]
+  psu:
+    value: 220 W, 24 V, for 110 or 230 V mains
+    confidence: sourced
+    sources: [x3]
+electronics_note: It has a filament sensor and can carry on after a power cut.
+workflow:
+  - step: Slicing
+    text: XVICO names Cura. 3dprint.wiki suggests starting from the Creality CR-10 profile in Cura.
+    alive: true
+  - step: Printing
+    text: G-code from an SD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wk
+    title: '3dprint.wiki: XVICO X3 Pro'
+    url: https://3dprint.wiki/printers/xvico/x3/pro
+    kind: community
+    note: Read 2026-12-24.
+  - id: list
+    title: 'XVICO: printer list (archived 26 September 2020)'
+    url: https://web.archive.org/web/20200926190409/http://www.xvico3d.com/en/col.jsp?id=111
+    kind: manufacturer
+    date: '2020-09-26'
+    note: Read 2026-12-24.
+  - id: dl
+    title: 'XVICO: file download page (archived 26 September 2020)'
+    url: https://web.archive.org/web/20200926170347/http://www.xvico3d.com/en/col.jsp?id=112
+    kind: manufacturer
+    date: '2020-09-26'
+    note: Read 2026-12-24.
+  - id: x3
+    title: 'XVICO: X3 product page (archived 26 September 2020)'
+    url: https://web.archive.org/web/20200926170015/http://www.xvico3d.com/en/pd.jsp?id=21
+    kind: manufacturer
+    date: '2020-09-26'
+    note: Read 2026-12-24.
+  - id: man
+    title: 'XVICO: X3 operation manual, English (PDF)'
+    url: http://17396769.s21d-17.faiusrd.com/61/ABUIABA9GAAgi8rc7wUo2tHDrQI.pdf
+    kind: manufacturer
+    date: 2019
+    note: Linked as the X3 manual. Inside, the printer is called Pioneer. Read 2026-12-24.

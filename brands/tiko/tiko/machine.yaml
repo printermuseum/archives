@@ -1,0 +1,170 @@
+id: tiko
+brand: tiko
+name: Tiko
+aliases:
+  - Tiko Unibody 3D Printer
+tagline: The $179 Kickstarter delta that most backers never got
+summary: >-
+  A small closed delta printer with a one-piece extruded body, sold on Kickstarter in 2015 for US$179. It works over
+  Wi-Fi from a web page and has no screen and no card slot. A little over 4,000 were
+  shipped before the company ran out of money. About 12,000 backers got no printer and no refund. Its weak geared
+  motors are known to slip and shift prints.
+released:
+  confidence: needs-source
+  note: >-
+    The Kickstarter ran in spring 2015 and promised printers from November 2015. The date of the first delivery was not
+    found on the Kickstarter page, the company site, Hackaday or 3D Printing Industry.
+discontinued:
+  value: "2017-02"
+  display: February 2017
+  confidence: sourced
+  sources: [ had-tiko, tpi-tiko ]
+  note: The month the company let its team go. Its shop said out of stock in June 2017.
+price:
+  value: 179
+  display: US$179 (Kickstarter, 2015)
+  unit: USD
+  confidence: sourced
+  sources: [ tiko-ks, tpi-launch ]
+  note: >-
+    Early places cost $99 and $139. Shipping was charged later. The company's own shop later asked $199.
+kinematics: delta
+kinematics_note: The motors ride on the three carriages and drive along gear racks that are part of the body.
+frame: One-piece extruded body with the rails and gear racks built in
+key_facts:
+  - { value: "US$179", label: Kickstarter price }
+  - { value: "About 4,000 of 16,000", label: printers shipped }
+flags:
+  open_hardware: none
+  open_hardware_note: Nearly every part was made only for this printer. No design files were found.
+  cloud_note: >-
+    The printer was set up and run from the company's web page over Wi-Fi. This page did not check whether that service
+    still answers.
+  maker_closed: Tiko 3D let its team go in February 2017.
+specs:
+  build_volume:
+    value: { x: 125, y: 125, z: 125 }
+    display: 125 mm across × 125 mm high (round)
+    unit: mm
+    confidence: sourced
+    sources: [ tiko-site, tpi-launch ]
+    note: The company says there is some extra room in the corners.
+  bed:
+    value: Flexible plate, taken out by lifting the printer off its base
+    confidence: sourced
+    sources: [ tiko-ks, tpi-launch ]
+    note: No source read mentions a heated bed.
+  bed_levelling:
+    value: Automatic, with an accelerometer
+    confidence: sourced
+    sources: [ tiko-ks, tiko-site ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ tiko-ks ]
+    note: >-
+      The shop names PLA only. The 3D Printer Wiki also lists ABS, HIPS and nylon. A standard 1 kg spool 165 mm wide
+      fits inside.
+  nozzle:
+    confidence: needs-source
+    note: >-
+      The Kickstarter page describes a titanium alloy nozzle but gives no hole size. The company site was also read.
+  hotend:
+    value: Titanium alloy nozzle, cooled by air vents with no fan
+    confidence: sourced
+    sources: [ tiko-ks, tpi-launch ]
+  layer_height:
+    value: 0.05
+    display: From 0.05 mm
+    unit: mm
+    confidence: sourced
+    sources: [ tiko-ks, tiko-site ]
+  connectivity:
+    value: Wi-Fi only, on its own network or the home network
+    confidence: sourced
+    sources: [ tiko-ks, tpi-launch ]
+    note: 3D Printing Industry says it cannot print from a USB drive or an SD card.
+electronics:
+  mainboard:
+    value: Tiko's own board
+    confidence: sourced
+    sources: [ had-tiko ]
+  mcu:
+    value: Texas Instruments CC3200 (ARM Cortex-M4 with Wi-Fi)
+    confidence: sourced
+    sources: [ had-tiko ]
+  display:
+    value: None, only lights
+    confidence: sourced
+    sources: [ wk-setup, wk-faq ]
+  motion:
+    value: Small geared stepper motors on the carriages
+    confidence: sourced
+    sources: [ had-tiko, tiko-ks ]
+  psu:
+    value: External power brick, 100–240 V
+    confidence: sourced
+    sources: [ tiko-ks, tiko-site ]
+electronics_note: >-
+  Known faults. Slipping and play: Hackaday says the geared motors are too weak, so layers shift. The 3D Printer Wiki
+  finds play in the motor gearboxes, which shows as rough or loose walls. Lights: the wiki says lights climbing the
+  printer mean it is talking to the server, lights going down mean it is updating itself, and an SOS flash means it has
+  stalled.
+workflow:
+  - { step: Set-up, text: "Join the printer's own Wi-Fi network, then give it the home network.", alive: false }
+  - { step: Slicing and printing, text: "Load an STL file in the company's web page, which slices it and sends it by Wi-Fi.", alive: false }
+model:
+  status: wanted
+sources:
+  - id: tiko-ks
+    title: "Kickstarter: Tiko, the Unibody 3D Printer (archived 7 April 2015)"
+    url: https://web.archive.org/web/20150407013314/https://www.kickstarter.com/projects/tiko3d/tiko-the-unibody-3d-printer
+    kind: manufacturer
+    date: "2015-04-07"
+    note: Taken while the campaign was running, before the design was final. Read 2026-12-24.
+  - id: tiko-site
+    title: "tiko3d.com shop and terms, page code (archived 3 June 2017)"
+    url: https://web.archive.org/web/20170603211955/https://tiko3d.com/static/js/main.938790d6.js
+    kind: manufacturer
+    date: "2017-06-03"
+    note: The site's text is held in this script file. Read 2026-12-24.
+  - id: tpi-launch
+    title: "3D Printing Industry: The Tiko 3D printer launches on Kickstarter"
+    url: https://3dprintingindustry.com/news/the-tiko-3d-printer-launches-on-kickstarter-for-99-45581/
+    kind: review
+    date: 2015
+    note: Read 2026-12-24.
+  - id: had-tiko
+    title: "Hackaday: The Tiko printer, what happens when you innovate too much"
+    url: https://hackaday.com/2017/02/27/the-tiko-printer-what-happens-when-you-innovate-too-much/
+    kind: review
+    date: "2017-02-27"
+    note: Read 2026-12-24.
+  - id: tpi-tiko
+    title: "3D Printing Industry: Lights fading on the crowdfunded Tiko 3D printer"
+    url: https://3dprintingindustry.com/news/lights-fading-crowdfunded-tiko-3d-printer-106550/
+    kind: review
+    date: "2017-02-24"
+    note: Read 2026-12-24.
+  - id: wk-faq
+    title: "3D Printer Wiki: Tiko FAQs"
+    url: https://3dprinterwiki.info/tiko-faqs/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-setup
+    title: "3D Printer Wiki: Tiko unboxing and setup"
+    url: https://3dprinterwiki.info/tiko/tiko-unboxing-and-setup/
+    kind: community
+    note: Says the printer has no display, and describes the set-up over Wi-Fi. Read 2026-12-24.
+  - id: wk-backlash
+    title: "3D Printer Wiki: Tiko backlash"
+    url: https://3dprinterwiki.info/tiko-mod/tiko-mods-backlash/
+    kind: community
+    note: Play in the motor gearboxes, and the SOS flash. Read 2026-12-24.
+  - id: wk-tiko
+    title: "3D Printer Wiki: Tiko 3D Unibody Delta Printer"
+    url: https://3dprinterwiki.info/tiko3d-unibody-delta-printer/
+    kind: community
+    note: Read 2026-12-24.

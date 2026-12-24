@@ -1,0 +1,225 @@
+id: n1
+brand: raise3d
+name: N1
+aliases:
+  - Raise3D N1
+tagline: The small one of the three N series printers
+summary: >-
+  The smallest of Raise3D's three N series printers, first sold on Kickstarter in October 2015. It is a closed printer
+  with a 205 mm cube of build space, a 300 °C hot end and a 7-inch touchscreen. A second extruder was an option. A
+  battery lets it carry on after a power cut.
+released:
+  value: 2015
+  confidence: sourced
+  sources: [ks, tpi-n]
+  note: Kickstarter began on 14 October 2015. The date of the first delivery was not found.
+price:
+  value: 1799
+  display: US$1,799 with one extruder, $1,999 with two (June 2016)
+  unit: USD
+  confidence: sourced
+  sources: [n1-shop-2016]
+  note: In November 2018 the store asked $2,199 for the model with two extruders.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on crossed rods in X and Y. The bed moves up and down.
+frame: Aluminium frame with a closed case of ABS, acrylic and polycarbonate
+key_facts:
+  - value: 205 × 205 × 205
+    label: build volume, mm
+  - value: 300 °C
+    label: top nozzle temperature
+  - value: 7-inch
+    label: touchscreen
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files or licence were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 205
+      y: 205
+      z: 205
+    display: 205 × 205 × 205 mm
+    unit: mm
+    confidence: sourced
+    sources: [n1-2015, n1-2018]
+  bed:
+    value: Heated, up to 110 °C, in a closed chamber
+    confidence: sourced
+    sources: [n1-2016, n1-2018]
+    note: >-
+      The 2015 pages describe a removable glass plate. The 2018 table names BuildTak as the print surface.
+  bed_levelling:
+    value: Levelled at the factory
+    confidence: sourced
+    sources: [n1-2016, n1-2018]
+    note: The maker says no levelling is needed before a print.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [n1-2018]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [tpi-n]
+  extruder:
+    value: One, or two as an option
+    confidence: sourced
+    sources: [n1-2018]
+  hotend:
+    value: All metal, 170 to 300 °C
+    confidence: sourced
+    sources: [n1-2018, updates]
+    note: Raise3D changed to a second version (V2) within about a year, to handle more kinds of filament.
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [n1-2018]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [n1-2016, n1-2018]
+  max_speed:
+    value: 150
+    display: 150 mm/s printing, 300 mm/s moving
+    unit: mm/s
+    confidence: sourced
+    sources: [n1-2018]
+  layer_height:
+    value: 0.01–0.25
+    display: 0.01 to 0.25 mm
+    unit: mm
+    confidence: sourced
+    sources: [n1-2018]
+  footprint:
+    value: 362 × 529 × 651 mm
+    confidence: sourced
+    sources: [n1-2018]
+    note: The same size is printed on the N2 and N2 Plus pages, which are larger printers.
+  connectivity:
+    value: Wi-Fi b/g/n, Ethernet, USB (4) and SD card
+    confidence: sourced
+    sources: [n1-2018]
+electronics:
+  mainboard:
+    value: Raise3D's own motion board, plus a small computer for the screen
+    confidence: sourced
+    sources: [n1-2018, wk]
+  mcu:
+    value: ATmega2560 for motion; Freescale i.MX6 quad-core at 1 GHz for the screen
+    confidence: sourced
+    sources: [n1-2018, tpi-n]
+  drivers:
+    value: TMC2100 on X and Y
+    confidence: sourced
+    sources: [wk]
+    note: From an owner page of April 2016. The drivers on Z and the extruder are not given.
+  display:
+    value: 7-inch colour touchscreen, 1024 × 600
+    confidence: sourced
+    sources: [n1-2018]
+  psu:
+    value: 450 W, 24 V, for 100 to 240 V mains
+    confidence: sourced
+    sources: [n1-2018]
+electronics_note: >-
+  Known faults. Early printers: the 3D Printer Wiki says the first Kickstarter units had a fault in the heated bed
+  that could be unsafe, and that batches from about April 2016 had the fix. Raise3D's own list of changes says it
+  redesigned the bed so that the levelling screws stay clear of the wires, and added an insulation board. It also
+  changed the thermocouple, heater, limit switch and box cover. Power loss: a battery lets a print carry on after
+  a power cut, and the wiki says it must be charged first.
+workflow:
+  - step: Slicing
+    text: ideaMaker, Raise3D's own slicer, or Simplify3D.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, by USB stick, SD card, Wi-Fi or network cable.
+    alive: true
+firmware:
+  mainboard:
+    name: Raise3D motion board firmware
+    version: 1.1.6-rev1
+    confidence: sourced
+    sources: [dl-now]
+    note: Separate files for one and two extruders. Not for printers with the add-on filament sensor.
+  display:
+    name: RaiseTouch
+    version: 1.4.2 (11 August 2020)
+    confidence: sourced
+    sources: [dl-now]
+model:
+  status: wanted
+sources:
+  - id: ks
+    title: >-
+      Raise3D: We launched our Kickstarter today and reached our $50,000 goal in 41 minutes (archived 22 October 2015)
+    url: >-
+      https://web.archive.org/web/20151022173306/http://www.raise3d.com:80/2015/10/14/we-launched-our-kickstarter-today-and-reached-our-50000-goal-in-41-minutes/
+    kind: manufacturer
+    date: '2015-10-14'
+    note: Read 2026-12-24.
+  - id: tpi-n
+    title: '3D Printing Industry: Raise3D includes everything but the kitchen sink in 2nd gen 3D printers'
+    url: >-
+      https://3dprintingindustry.com/news/raise3d-includes-everything-but-kitchen-sink-in-2nd-gen-3d-printers-59939/
+    kind: review
+    date: '2015-10-14'
+    note: Read 2026-12-24.
+  - id: n1-shop-2016
+    title: 'Raise3D store: N1 (archived 19 June 2016)'
+    url: >-
+      https://web.archive.org/web/20160619050331/http://www.raise3d.com:80/collections/3d-printer/products/raise3d-n1-pre-order-fdm-3d-printer
+    kind: manufacturer
+    date: '2016-06-19'
+    note: Read 2026-12-24.
+  - id: n1-2015
+    title: 'Raise3D: N1 (archived 19 October 2015)'
+    url: https://web.archive.org/web/20151019115720/http://www.raise3d.com/product/n1/
+    kind: manufacturer
+    date: '2015-10-19'
+    note: Read 2026-12-24.
+  - id: n1-2018
+    title: 'Raise3D store: N1 with specification table (archived 30 November 2018)'
+    url: https://web.archive.org/web/20181130125638/https://www.raise3d.com/products/n1-fff-3d-printer
+    kind: manufacturer
+    date: '2018-11-30'
+    note: Read 2026-12-24.
+  - id: n1-2016
+    title: 'Raise3D: N1 (archived 16 June 2016)'
+    url: https://web.archive.org/web/20160616080209/http://www.raise3d.com:80/pages/raise3d-n1
+    kind: manufacturer
+    date: '2016-06-16'
+    note: Read 2026-12-24.
+  - id: updates
+    title: 'Raise3D: Important updates on Raise3D N series printers (archived 11 February 2017)'
+    url: >-
+      https://web.archive.org/web/20170211223005/https://www.raise3d.com/pages/important-updates-on-raise3d-n-series-printer
+    kind: manufacturer
+    date: '2017-02-11'
+    note: Read 2026-12-24.
+  - id: wk
+    title: '3D Printer Wiki: Raise 3D N Series (archived 9 April 2016)'
+    url: https://web.archive.org/web/20160409183320/http://3dprinterwiki.info:80/raise-3d-n-series/
+    kind: community
+    date: '2016-04-09'
+    note: The page is gone from the live wiki. Read 2026-12-24.
+  - id: dl-now
+    title: 'Raise3D: Download Center'
+    url: https://www.raise3d.com/download/
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: dl-2016
+    title: 'Raise3D: Download page (archived 7 January 2016)'
+    url: https://web.archive.org/web/20160107051059/http://www.raise3d.com:80/pages/download
+    kind: manufacturer
+    date: '2016-01-07'
+    note: Read 2026-12-24.

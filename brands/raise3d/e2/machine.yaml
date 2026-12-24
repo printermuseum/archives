@@ -1,0 +1,201 @@
+id: e2
+brand: raise3d
+name: E2
+aliases:
+  - Raise3D E2
+tagline: Two print heads that move on their own
+summary: >-
+  A closed printer with two heads that move independently on one beam, shown in September 2019. The heads can print
+  two copies, or two mirrored parts, at once. Raise3D aimed it first at schools. It levels its own bed, pauses a print
+  after a power cut without a battery and has a flexible steel plate.
+released:
+  value: 2019-09
+  display: September 2019
+  confidence: sourced
+  sources: [tpi-e2]
+  note: Shown at a trade fair in Birmingham, UK. The date of the first delivery was not found.
+price:
+  value: 1999
+  display: From US$1,999 (December 2026)
+  unit: USD
+  confidence: sourced
+  sources: [e2-now]
+  note: The page says this includes $1,000 off. The price in 2019 was not found.
+kinematics: cartesian-bed-y
+kinematics_note: >-
+  Both heads slide on one beam, and two motors lift the beam. The bed moves front to back: the guide does not say
+  this in words, but its drawings leave no other axis for it.
+frame: Closed
+key_facts:
+  - value: 330 × 240 × 240
+    label: build volume, mm
+  - value: '2'
+    label: separate print heads
+  - value: 300 °C
+    label: top nozzle temperature
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files or licence were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 330
+      y: 240
+      z: 240
+    display: 330 × 240 × 240 mm
+    unit: mm
+    confidence: sourced
+    sources: [e2-qs, live-e2, tpi-e2]
+    note: With one head. With both it is 295 × 240 × 240 mm.
+  bed:
+    value: Heated, with a flexible steel plate and BuildTak surface, held by magnets
+    confidence: sourced
+    sources: [e2-qs, live-e2]
+  bed_levelling:
+    value: Automatic, measured over a mesh
+    confidence: sourced
+    sources: [e2-qs, live-e2]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [e2-qs, live-e2]
+    note: Sizes of 0.2, 0.6, 0.8 and 1.0 mm are extras.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [e2-qs, live-e2]
+  extruder:
+    value: Two, one on each head
+    confidence: sourced
+    sources: [e2-qs]
+  hotend:
+    value: Two, type V3P with a PTFE liner
+    confidence: sourced
+    sources: [e2-qs, live-e2]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [e2-qs, live-e2]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [e2-qs, live-e2]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 30–150
+        display: 30 to 150 mm/s
+        sources: [e2-qs]
+        note: Quick start guide.
+      - value: 15–150
+        display: 15 to 150 mm/s
+        sources: [live-e2]
+        note: Product page.
+    note: The two agree on the top speed. They differ on the lowest.
+  layer_height:
+    value: 0.1–0.5
+    display: 0.1 to 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources: [live-e2]
+    note: 0.1 to 0.3 mm is advised for the 0.4 mm nozzle.
+  weight:
+    value: 35.1
+    display: 35.1 kg
+    unit: kg
+    confidence: sourced
+    sources: [e2-now]
+    note: Without packing.
+  footprint:
+    value: 607 × 596 × 465 mm
+    confidence: sourced
+    sources: [e2-qs, live-e2]
+  connectivity:
+    value: Wi-Fi, Ethernet and USB (2)
+    confidence: sourced
+    sources: [e2-qs]
+electronics:
+  mainboard:
+    value: Raise3D's own motion board, plus a small computer for the screen
+    confidence: sourced
+    sources: [e2-qs]
+  mcu:
+    value: ARM Cortex-M4 at 120 MHz for motion; NXP quad-core Cortex-A9 at 1 GHz for the screen
+    confidence: sourced
+    sources: [e2-qs]
+  display:
+    value: 7-inch touchscreen, 1024 × 600
+    confidence: sourced
+    sources: [e2-qs]
+  motion:
+    value: Two X motors, one for each head; two Z motors that lift the beam
+    confidence: sourced
+    sources: [e2-qs]
+  psu:
+    value: 350 W, 24 V, for 100 to 240 V mains
+    confidence: sourced
+    sources: [e2-qs]
+electronics_note: >-
+  It has a camera, a HEPA and charcoal filter and a sensor that notices when filament runs out. Opening the door pauses
+  the print.
+firmware:
+  mainboard:
+    name: Raise3D motion board firmware
+    version: 0.3.1026
+    confidence: sourced
+    sources: [dl-now]
+  display:
+    name: RaiseTouch
+    version: 1.5.1 (30 March 2022)
+    confidence: sourced
+    sources: [dl-now]
+workflow:
+  - step: Slicing
+    text: ideaMaker, Raise3D's own slicer.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, by USB stick, Wi-Fi or network cable.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-e2
+    title: '3D Printing Industry: Raise3D to debut new multi-purpose 3D printer at TCT 2019'
+    url: >-
+      https://3dprintingindustry.com/news/raise3d-to-debut-new-multi-purpose-industrial-grade-3d-printer-at-tct-2019-161817/
+    kind: review
+    date: '2019-09-18'
+    note: Read 2026-12-24.
+  - id: e2-now
+    title: 'Raise3D shop: E2'
+    url: https://www.raise3d.com/products/e2/
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: e2-qs
+    title: 'Raise3D: E2 quick start guide (PDF)'
+    url: https://s1.raise3d.com/2020/03/E2-Quick-Start-Guide.pdf
+    kind: manufacturer
+    date: 2020-03
+    note: Read 2026-12-24.
+  - id: live-e2
+    title: 'raise3d.com: E2 page and product menu'
+    url: https://www.raise3d.com/e2/
+    kind: manufacturer
+    date: '2026-12-24'
+    note: The menu lists the current printers. Read 2026-12-24.
+  - id: dl-now
+    title: 'Raise3D: Download Center'
+    url: https://www.raise3d.com/download/
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

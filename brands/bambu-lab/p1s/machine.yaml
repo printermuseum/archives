@@ -1,0 +1,159 @@
+id: p1s
+brand: bambu-lab
+name: P1S
+aliases:
+  - Bambu Lab P1S
+tagline: The P1P with a case, more fans and an air filter
+summary: >-
+  The closed version of the P1P, announced in July 2023. It has the same motion, bed and small screen with buttons.
+  Bambu Lab added side panels, a glass door and lid, a side fan, a chamber fan and a carbon filter. The chamber is
+  warmed only by the bed. It can use up to four AMS boxes, for 16 colours.
+released:
+  value: '2023-07-13'
+  display: 13 July 2023
+  confidence: sourced
+  sources: [wiki]
+price:
+  confidence: needs-source
+  note: Not on Bambu Lab's P1 page or wiki, and the shop page could not be read.
+kinematics: corexy
+kinematics_note: Two fixed motors move the head. Three linked screws lift the bed.
+frame: Closed, with plastic side panels, a metal back and a glass door and lid
+key_facts:
+  - value: 256 × 256 × 256
+    label: build volume, mm
+  - value: 500 mm/s
+    label: top speed
+  - value: Closed
+    label: with a carbon filter
+flags:
+  open_hardware: none
+  open_hardware_note: Make calls the printer closed source. The slicer, Bambu Studio, is open source.
+  cloud_note: >-
+    Prints can go through the maker's cloud, over the home network or from a card. In August 2023 a cloud fault started
+    prints with nobody there.
+specs:
+  build_volume:
+    value:
+      x: 256
+      y: 256
+      z: 256
+    display: 256 × 256 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources: [p1-faq]
+  bed:
+    value: Heated, with a two-sided textured PEI plate held by magnets
+    confidence: sourced
+    sources: [p1-intro]
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [p1-intro, p1-page]
+    note: Three knobs under the bed are there for setting it by hand if needed.
+  nozzle:
+    confidence: needs-source
+    note: >-
+      The P1 pages read say the fibre-ready nozzle is an extra, but not which size the printer comes with.
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources: [p1-page]
+    note: Bambu Lab says to change the extruder gears and hot end before printing fibre-filled filament.
+  hotend:
+    value: All metal, nozzle and heat block in one piece
+    confidence: sourced
+    sources: [p1-intro, p1-page]
+  max_hotend_temp:
+    confidence: needs-source
+    note: Not on the P1 pages read. The P1P is listed at 300 °C.
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [p1-faq, p1-intro]
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [p1-page]
+    note: Acceleration up to 20 m/s².
+  weight:
+    value: 12.95
+    display: 12.95 kg
+    unit: kg
+    confidence: sourced
+    sources: [p1-faq]
+  footprint:
+    value: 389 × 389 × 458 mm
+    confidence: sourced
+    sources: [p1-faq]
+  connectivity:
+    value: Wi-Fi, Bluetooth and microSD card
+    confidence: sourced
+    sources: [p1-intro]
+electronics:
+  mainboard:
+    value: Bambu Lab's own board
+    confidence: sourced
+    sources: [p1-intro]
+  display:
+    value: 2.7-inch screen, 192 × 64, with buttons
+    confidence: sourced
+    sources: [p1-intro]
+  motion:
+    value: Two motors for X and Y, one motor for three Z screws
+    confidence: sourced
+    sources: [p1-intro]
+electronics_note: The camera sends about one picture every two seconds. The chamber temperature cannot be set.
+firmware:
+  mainboard:
+    name: Bambu Lab firmware
+    version: 01.10.00.00 (13 April 2026)
+    confidence: sourced
+    sources: [p1-dl]
+    note: >-
+      The newest version on the page. The same firmware is for the P1P and P1S. Older ones are offered for update
+      by card.
+workflow:
+  - step: Slicing
+    text: Bambu Studio, or OrcaSlicer, which grew out of it.
+    alive: true
+  - step: Printing
+    text: Send the file by Wi-Fi or use the microSD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wiki
+    title: 'Wikipedia: Bambu Lab'
+    url: https://en.wikipedia.org/wiki/Bambu_Lab
+    kind: community
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: p1-faq
+    title: 'Bambu Lab wiki: FAQ for the P1'
+    url: https://wiki.bambulab.com/en/p1/manual/faq
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: p1-intro
+    title: 'Bambu Lab wiki: Introduction to P1 series'
+    url: https://wiki.bambulab.com/en/p1/manual/intro-p1p
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: p1-page
+    title: 'Bambu Lab: P1 series product page'
+    url: https://bambulab.com/en-us/p1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: p1-dl
+    title: 'Bambu Lab: P1 firmware download page'
+    url: https://bambulab.com/en/support/firmware-download/p1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

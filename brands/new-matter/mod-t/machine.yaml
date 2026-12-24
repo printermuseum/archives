@@ -1,0 +1,191 @@
+id: mod-t
+brand: new-matter
+name: MOD-t
+aliases:
+  - New Matter MOD-t
+tagline: The bed rides on two toothed rods, with no belts
+summary: >-
+  A small PLA printer from 2015 for people new to printing. The head stays still sideways and the bed slides in both
+  directions on two toothed rods. Motors with position sensors drive it in place of stepper motors. It was run from a
+  web page. New Matter closed in February 2018. Its last firmware turned Wi-Fi off and left the printer working by USB.
+released:
+  value: 2015
+  confidence: sourced
+  sources: [ wk-modt, nm-spec ]
+  note: >-
+    The writer of the 3D Printer Wiki page got theirs in October 2015. The Indiegogo printers were due in May 2015. The
+    first delivery date was not found.
+discontinued:
+  value: "2018-02"
+  display: February 2018
+  confidence: sourced
+  sources: [ nm-closure ]
+price:
+  value: 399
+  display: US$399
+  unit: USD
+  confidence: sourced
+  sources: [ nm-faq, wk-modt ]
+  note: In June 2014 the company told Hackaday it planned a price of $250.
+kinematics: other
+kinematics_note: >-
+  The bed moves in X and Y. It sits on two toothed rods that turn and slide, and lifts off by hand. The head moves only
+  up and down.
+frame: Moulded case with a clear cover
+key_facts:
+  - { value: 150 × 100 × 125, label: "build volume, mm" }
+  - { value: Bed on toothed rods, label: how X and Y move }
+  - { value: "More than 10,000", label: sold }
+flags:
+  open_hardware: none
+  open_hardware_note: Hackaday reported in 2014 that the design was not open source.
+  cloud_dead: true
+  cloud_note: >-
+    New Matter said the Wi-Fi printing service would stop in the middle of summer 2018. With the last firmware the
+    printer works by USB with the MOD-t desktop program.
+  maker_closed: New Matter closed on 28 February 2018.
+specs:
+  build_volume:
+    value: { x: 150, y: 100, z: 125 }
+    display: 150 × 100 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources: [ nm-spec, nm-spec-2014 ]
+  bed:
+    value: Removable plate, not heated
+    confidence: sourced
+    sources: [ nm-faq, had-modt ]
+    note: >-
+      New Matter's spec sheet lists no bed heater and gives PLA as the only material.
+  bed_levelling:
+    value: None needed, says the maker
+    confidence: sourced
+    sources: [ nm-faq, had-modt ]
+    note: The head does not move sideways, so it always prints at the same point above the rods.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ nm-spec ]
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources: [ nm-spec ]
+  max_hotend_temp:
+    value: 220
+    display: 220 °C
+    unit: °C
+    confidence: sourced
+    sources: [ nm-spec ]
+    note: The spec sheet gives 190 to 220 °C for PLA. It does not say if the heater can go higher.
+  homing:
+    value: By motor current, with no limit switches
+    confidence: sourced
+    sources: [ wk-modt ]
+  max_speed:
+    value: 80
+    display: 80 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ nm-spec, had-modt ]
+    note: Hackaday gives 200 mm/s for moves without printing, from the 2014 trial version.
+  layer_height:
+    confidence: disputed
+    values:
+      - { value: "0.1–0.4", display: 0.1 to 0.4 mm, sources: [ nm-spec ], note: Spec sheet of 2015. }
+      - { value: "0.05", display: From 0.05 mm, sources: [ nm-faq ], note: "Questions page, October 2016." }
+      - { value: "0.2–0.4", display: "0.2, 0.3 or 0.4 mm", sources: [ nm-spec-2014 ], note: Before release. }
+  weight:
+    confidence: disputed
+    values:
+      - { value: 5.5, display: 5.5 kg, sources: [ nm-spec ], note: "The same sheet also says 12.5 lb, which is 5.7 kg." }
+      - { value: 5, display: 5 kg, sources: [ nm-spec-2014 ], note: Before release. }
+  footprint:
+    confidence: disputed
+    values:
+      - { value: "383 × 340 × 295 mm", display: 383 × 340 × 295 mm with cover, sources: [ nm-spec ], note: Spec sheet of 2015. }
+      - { value: "380 × 280 × 365 mm", sources: [ nm-spec-2014 ], note: Before release. }
+  connectivity:
+    value: Wi-Fi b/g/n and USB 2.0
+    confidence: sourced
+    sources: [ nm-spec ]
+    note: The last firmware turns Wi-Fi off.
+electronics:
+  mainboard:
+    value: New Matter's own board
+    confidence: sourced
+    sources: [ wk-modt ]
+  mcu:
+    value: STM32 (ARM), with a TI CC3100 for Wi-Fi
+    confidence: sourced
+    sources: [ wk-modt ]
+    note: The wiki writes the chip as STM32F106. The marking on the chip should be checked on a real board.
+  motion:
+    value: DC motors with optical encoders on X, Y and the extruder
+    confidence: sourced
+    sources: [ wk-modt, had-modt ]
+  psu:
+    confidence: disputed
+    values:
+      - { value: 75, display: "75 W, 100–240 V", sources: [ nm-spec ] }
+      - { value: 80, display: "80 W, 100–240 V", sources: [ nm-faq, nm-spec-2014 ] }
+  usb:
+    value: USB 2.0
+    confidence: sourced
+    sources: [ nm-spec ]
+electronics_note: >-
+  Safety: the spec sheet lists a thermal fuse, and the 3D Printer Wiki describes a cut-off on the heater block that acts
+  if it gets too hot.
+workflow:
+  - { step: Slicing, text: "New Matter's web page and store took STL and OBJ files. They are gone. For Cura, New Matter names version 15.04.6.", alive: false }
+  - { step: Printing, text: "The MOD-t desktop program for Windows or Mac sends the file by USB. Put the last firmware on first.", alive: true }
+workflow_note: >-
+  New Matter said the last firmware also prints about 30% faster.
+model:
+  status: wanted
+sources:
+  - id: nm-spec
+    title: "New Matter: MOD-t product spec sheet (PDF, archived 23 November 2015)"
+    url: https://web.archive.org/web/20151123093216/http://www.newmatter.com:80/app-assets/press/press-kit-MOD-t_Product%20Spec_Sheet.pdf
+    kind: manufacturer
+    date: "2015-11-23"
+    note: Read 2026-12-24.
+  - id: nm-spec-2014
+    title: "New Matter: Detailed specs (archived 31 May 2014)"
+    url: https://web.archive.org/web/20140531170114/http://www.newmatter.com:80/detailed-specs
+    kind: manufacturer
+    date: "2014-05-31"
+    note: From before release. The 2014 information sheet has the same numbers. Read 2026-12-24.
+  - id: nm-faq
+    title: "New Matter: FAQ (archived 29 October 2016)"
+    url: https://web.archive.org/web/20161029090143/http://newmatter.com:80/faq/
+    kind: manufacturer
+    date: "2016-10-29"
+    note: Read 2026-12-24.
+  - id: nm-closure
+    title: "New Matter: Permanent closure (archived 8 February 2018)"
+    url: https://web.archive.org/web/20180208235617/https://newmatter.com/blog/permanent-closure/
+    kind: manufacturer
+    date: "2018-02-07"
+    note: Read 2026-12-24.
+  - id: nm-software
+    title: "New Matter: MOD-t desktop software download (archived 1 March 2018)"
+    url: https://web.archive.org/web/20180301192633/https://newmatter.com/mod-t-desktop-software-download/
+    kind: manufacturer
+    date: "2018-03-01"
+    note: Names Cura 15.04.6 and the 30% figure. Read 2026-12-24.
+  - id: had-modt
+    title: "Hackaday: A closer look at New Matter's MOD-t 3D printer"
+    url: https://hackaday.com/2014/06/09/a-closer-look-at-newmatters-mod-t-3d-printer/
+    kind: review
+    date: "2014-06-09"
+    note: About a trial version. Read 2026-12-24.
+  - id: wk-modt
+    title: "3D Printer Wiki: New Matter MOD-t"
+    url: https://3dprinterwiki.info/newmatter-mod-t/
+    kind: community
+    date: 2016
+    note: The writer took one apart. Read 2026-12-24.

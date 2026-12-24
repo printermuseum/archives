@@ -1,0 +1,191 @@
+id: p1p
+brand: bambu-lab
+name: P1P
+aliases:
+  - Bambu Lab P1P
+tagline: The X1 without its case, touchscreen and laser sensor
+summary: >-
+  The cheaper, open version of the X1, announced in November 2022. It has the same CoreXY motion and the same 500
+  mm/s top speed. The panels are left off so that owners can print their own. It has a small screen with buttons in
+  place of a touchscreen. A kit from the maker turns it into the closed P1S.
+released:
+  value: '2022-11-18'
+  display: 18 November 2022
+  confidence: sourced
+  sources: [wiki]
+discontinued:
+  value: '2026-02-10'
+  display: 10 February 2026
+  confidence: sourced
+  sources: [p1-faq]
+  note: The day Bambu Lab says it stopped making and selling it.
+price:
+  confidence: needs-source
+  note: Bambu Lab's shop no longer lists it, and the archive has no copy of the shop page.
+kinematics: corexy
+kinematics_note: Two fixed motors move the head. Three linked screws lift the bed.
+frame: Steel, open, with printable side panels
+key_facts:
+  - value: 256 × 256 × 256
+    label: build volume, mm
+  - value: 500 mm/s
+    label: top speed
+  - value: Open
+    label: panels to print yourself
+flags:
+  open_hardware: none
+  open_hardware_note: Make calls the printer closed source. The slicer, Bambu Studio, is open source.
+  cloud_note: >-
+    Prints can go through the maker's cloud, over the home network or from a card. In August 2023 a cloud fault started
+    prints with nobody there.
+specs:
+  build_volume:
+    value:
+      x: 256
+      y: 256
+      z: 256
+    display: 256 × 256 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources: [wk-p1p]
+    note: Bambu Lab's wiki gives the same size for the closed P1S.
+  bed:
+    value: Heated, with a two-sided textured PEI plate held by magnets
+    confidence: sourced
+    sources: [p1-intro, wk-p1p]
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [p1-intro, p1-page]
+    note: Three knobs under the bed are there for setting it by hand if needed.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, stainless steel
+    unit: mm
+    confidence: sourced
+    sources: [wk-p1p]
+    note: Sizes of 0.2, 0.6 and 0.8 mm were extras.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [wk-p1p]
+  extruder:
+    value: Direct drive, steel gears
+    confidence: sourced
+    sources: [p1-page, wk-p1p]
+  hotend:
+    value: All metal, nozzle and heat block in one piece
+    confidence: sourced
+    sources: [p1-intro, wk-p1p]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [wk-p1p]
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [p1-intro, wk-p1p]
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [wk-p1p]
+    note: Acceleration up to 20 m/s². Up to 32 mm³ of plastic a second.
+  weight:
+    value: 9.65
+    display: 9.65 kg
+    unit: kg
+    confidence: sourced
+    sources: [wk-p1p]
+  footprint:
+    value: 386 × 389 × 458 mm
+    confidence: sourced
+    sources: [wk-p1p]
+  connectivity:
+    value: Wi-Fi, Bluetooth and microSD card
+    confidence: sourced
+    sources: [p1-intro, wk-p1p]
+electronics:
+  mainboard:
+    value: Bambu Lab's own board
+    confidence: sourced
+    sources: [p1-intro]
+  mcu:
+    value: Dual-core ARM Cortex-M4
+    confidence: sourced
+    sources: [wk-p1p]
+  display:
+    value: 2.7-inch screen, 192 × 64, with buttons
+    confidence: sourced
+    sources: [p1-intro, wk-p1p]
+  motion:
+    value: Two motors for X and Y, one motor for three Z screws
+    confidence: sourced
+    sources: [p1-intro]
+  psu:
+    value: 1000 W on 220 V, 350 W on 110 V
+    confidence: sourced
+    sources: [wk-p1p]
+electronics_note: >-
+  The camera, side fan and AMS colour box were extras. The camera is slow, about one picture every two seconds.
+firmware:
+  mainboard:
+    name: Bambu Lab firmware
+    version: 01.10.00.00 (13 April 2026)
+    confidence: sourced
+    sources: [p1-dl]
+    note: >-
+      The newest version on the page. The same firmware is for the P1P and P1S. Older ones are offered for update
+      by card.
+workflow:
+  - step: Slicing
+    text: Bambu Studio, or OrcaSlicer, which grew out of it.
+    alive: true
+  - step: Printing
+    text: Send the file by Wi-Fi or use the microSD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wiki
+    title: 'Wikipedia: Bambu Lab'
+    url: https://en.wikipedia.org/wiki/Bambu_Lab
+    kind: community
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: p1-faq
+    title: 'Bambu Lab wiki: FAQ for the P1'
+    url: https://wiki.bambulab.com/en/p1/manual/faq
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: wk-p1p
+    title: '3dprint.wiki: Bambu Lab P1P'
+    url: https://3dprint.wiki/printers/bambu-lab/p1p
+    kind: community
+    note: Has a full specification table. Read 2026-12-24.
+  - id: p1-intro
+    title: 'Bambu Lab wiki: Introduction to P1 series'
+    url: https://wiki.bambulab.com/en/p1/manual/intro-p1p
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: p1-page
+    title: 'Bambu Lab: P1 series product page'
+    url: https://bambulab.com/en-us/p1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: p1-dl
+    title: 'Bambu Lab: P1 firmware download page'
+    url: https://bambulab.com/en/support/firmware-download/p1
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
