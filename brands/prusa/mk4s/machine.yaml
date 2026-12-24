@@ -1,0 +1,146 @@
+id: mk4s
+brand: prusa
+name: Original Prusa MK4S
+aliases: [ Prusa MK4S ]
+tagline: The MK4 with stronger part cooling and a high-flow nozzle
+summary: >-
+  An update of the MK4 released on 12 August 2024. It adds a fan duct that blows on the part from all sides, a high-flow
+  0.4 mm nozzle, and an NFC reader for setting it up from a phone. Build volume, main board and motors are the same as
+  on the MK4. It can be converted into a CORE One with a kit from Prusa.
+released: { value: "2024-08-12", display: "12 August 2024", confidence: sourced, sources: [ blog-mk4s ] }
+price:
+  value: 1099
+  display: "US$1,099 (assembled), US$799 (kit)"
+  unit: USD
+  confidence: sourced
+  sources: [ toms-mk4s ]
+  note: "At launch, from Tom's Hardware. Prusa's page in June 2025 showed US$999 and US$729."
+predecessor: mk4
+successor_note: "Still on sale when Prusa's page was read on 24 December 2026."
+kinematics: cartesian-bed-y
+frame: Aluminium frame and extrusions
+key_facts:
+  - { value: "250 × 210 × 220", label: "build volume, mm" }
+  - { value: "10:1", label: extruder gearbox }
+  - { value: "120 °C", label: bed maximum }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Prusa publishes the printed parts, and circuit diagrams for the main, extruder, screen and sensor boards under
+    CC BY-SA 4.0. The diagrams are PDFs. No board layout files or parts list were found.
+variants:
+  - { id: assembled, name: Assembled, differences: "Built by Prusa.", sources: [ page-mk4s-2025 ] }
+  - { id: kit, name: Kit, differences: "You build it yourself.", sources: [ toms-mk4s ] }
+specs:
+  build_volume:
+    value: { x: 250, y: 210, z: 220 }
+    display: "250 × 210 × 220 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-mk4s-2025, handbook-mk4s, toms-mk4s ]
+  bed:
+    value: "Magnetic heated bed with removable PEI-coated spring steel sheets"
+    confidence: sourced
+    sources: [ page-mk4s-2025 ]
+  bed_levelling:
+    value: "Automatic mesh levelling, only where the part will print"
+    confidence: sourced
+    sources: [ page-mk4s-2025 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm, high-flow CHT brass"
+    unit: mm
+    confidence: sourced
+    sources: [ page-mk4s-2025 ]
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-mk4s-2025 ] }
+  extruder:
+    value: "Nextruder, direct drive with a 10:1 planetary gearbox"
+    confidence: sourced
+    sources: [ page-mk4s-2025 ]
+  hotend: { value: "All-metal", confidence: sourced, sources: [ page-mk4s-2025 ] }
+  max_hotend_temp:
+    confidence: disputed
+    values:
+      - { value: 290, display: "290 °C", sources: [ page-mk4s-2025 ] }
+      - { value: 300, display: "up to 300 °C", sources: [ toms-mk4s ] }
+    note: "Prusa's product page and Tom's Hardware disagree."
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ page-mk4s-2025 ] }
+  max_speed:
+    confidence: needs-source
+    note: "Not given on the June 2025 product page or in handbook 1.0."
+  layer_height: { value: "0.05–0.30 mm", confidence: sourced, sources: [ page-mk4s-2025 ] }
+  weight:
+    confidence: disputed
+    values:
+      - { value: 7, display: "7 kg", sources: [ page-mk4s-2025 ] }
+      - { value: 7.6, display: "7.6 kg", sources: [ handbook-mk4s, toms-mk4s ] }
+    note: "Prusa's product page and its handbook disagree."
+  footprint:
+    confidence: disputed
+    values:
+      - { value: "500 × 550 × 400 mm", sources: [ page-mk4s-2025 ], note: "X × Y × Z, without the spool." }
+      - { value: "460 × 420 × 385 mm", sources: [ handbook-mk4s ], note: "Width × depth × height, bed centred." }
+    note: "The handbook measures with the bed centred. The product page does not say how it measured."
+  connectivity:
+    value: "USB drive, Ethernet, NFC, Wi-Fi with the module in the box"
+    confidence: sourced
+    sources: [ page-mk4s-2025, handbook-mk4s ]
+electronics:
+  mainboard: { value: "xBuddy (32-bit)", confidence: sourced, sources: [ page-mk4s-2025, handbook-mk4s ] }
+  mcu: { value: "STM32F427", confidence: sourced, sources: [ xbuddy-drawing ] }
+  drivers:
+    value: soldered
+    display: "Soldered Trinamic TMC2130"
+    confidence: sourced
+    sources: [ xbuddy-drawing, page-mk4s-2025 ]
+  display: { value: "3.5-inch colour touchscreen", confidence: sourced, sources: [ page-mk4s-2025, handbook-mk4s ] }
+  probe: { value: "Load cell in the extruder; the nozzle touches the bed", confidence: sourced, sources: [ page-mk4s-2025 ] }
+  motion: { value: "0.9° motors on X and Y", confidence: sourced, sources: [ page-mk4s-2025 ] }
+  psu:
+    value: "240 W, custom made by Delta, with power panic"
+    confidence: sourced
+    sources: [ page-mk4s-2025 ]
+firmware:
+  mainboard:
+    name: Prusa-Firmware-Buddy
+    confidence: sourced
+    sources: [ gh-buddy ]
+    note: "GitHub release 6.1.0 is dated 2024-08-13, the day after the printer was announced."
+model: { status: wanted }
+sources:
+  - id: blog-mk4s
+    title: "Prusa blog: The Original Prusa MK4S is here"
+    url: "https://blog.prusa3d.com/the-original-prusa-mk4s-is-here_100605/"
+    archived_url: "https://web.archive.org/web/20240812151037/https://blog.prusa3d.com/the-original-prusa-mk4s-is-here_100605/"
+    kind: manufacturer
+    date: "2024-08-12"
+    note: "Read 2026-12-24."
+  - id: page-mk4s-2025
+    title: "Prusa: Original Prusa MK4S (archived 5 June 2025)"
+    url: "https://web.archive.org/web/20250605223637/https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/"
+    kind: manufacturer
+    date: "2025-06-05"
+    note: "Specification table. The 2024 copies in the Internet Archive are blank. Read 2026-12-24."
+  - id: handbook-mk4s
+    title: "Prusa: 3D Printing Handbook for the MK4S, version 1.0 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_mk4s_en_1_0.pdf"
+    kind: manufacturer
+    date: "2024-09-26"
+    note: "Read 2026-12-24."
+  - id: toms-mk4s
+    title: "Tom's Hardware: Prusa MK4S review"
+    url: "https://www.tomshardware.com/3d-printing/prusa-mk4s-review"
+    archived_url: "https://web.archive.org/web/20240812145535/https://www.tomshardware.com/3d-printing/prusa-mk4s-review"
+    kind: review
+    date: "2024-08-12"
+    note: "Read 2026-12-24."
+  - id: xbuddy-drawing
+    title: "Prusa: xBuddy circuit diagram, revision 44 (PDF)"
+    url: "https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: gh-buddy
+    title: "GitHub: prusa3d/Prusa-Firmware-Buddy"
+    url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
+    kind: source-code
+    note: "Repository description and release list only. The code was not read. Read 2026-12-24."

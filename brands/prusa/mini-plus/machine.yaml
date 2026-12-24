@@ -1,0 +1,143 @@
+id: mini-plus
+brand: prusa
+name: Original Prusa MINI+
+aliases: [ Prusa MINI+, MINI Plus ]
+tagline: The MINI with the SuperPINDA probe
+summary: >-
+  The MINI with a better bed probe, sold from November 2020. The SuperPINDA took the place of the M.I.N.D.A., and metal
+  clips now hold the Y bearings. The price rose by US$50 to US$399, and Prusa announced a cheaper kit version. Build
+  volume, board and screen are the same as on the MINI.
+released:
+  value: "2020-11"
+  display: "November 2020"
+  confidence: sourced
+  sources: [ blog-nov2020 ]
+  note: "Announced 24 November 2020. The post says shipping began the week before."
+price:
+  value: 399
+  display: "US$399 (2020)"
+  unit: USD
+  confidence: sourced
+  sources: [ blog-nov2020 ]
+  note: "419 EUR with VAT. The kit was announced at US$349 or 379 EUR."
+predecessor: mini
+successor_note: "No successor was found. Wikipedia still listed it as on sale when read on 24 December 2026."
+kinematics: cartesian-bed-y
+kinematics_note: "The X axis is a single arm held at one end."
+key_facts:
+  - { value: "180 × 180 × 180", label: "build volume, mm" }
+  - { value: "280 °C", label: hotend maximum }
+  - { value: "100 °C", label: bed maximum }
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    Prusa's GitHub repository for the MINI has the parts list, STEP and STL files and source CAD under GPL-3.0. The
+    Buddy board and the heated bed board are published under CC BY-SA 4.0.
+variants:
+  - { id: assembled, name: Pre-assembled, differences: "Mostly built by Prusa. US$399.", sources: [ blog-nov2020 ] }
+  - { id: kit, name: Kit, differences: "You build it yourself. US$349, planned for early 2021.", sources: [ blog-nov2020 ] }
+specs:
+  build_volume:
+    value: { x: 180, y: 180, z: 180 }
+    display: "180 × 180 × 180 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-minip-2021, shop-minip-2021 ]
+  bed:
+    value: "Magnetic heated bed with removable steel sheets"
+    confidence: sourced
+    sources: [ page-minip-2021 ]
+  bed_levelling: { value: "Automatic mesh levelling", confidence: sourced, sources: [ shop-minip-2021, handbook-minip ] }
+  nozzle: { value: 0.4, display: "0.4 mm", unit: mm, confidence: sourced, sources: [ page-minip-2021 ] }
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-minip-2021 ] }
+  extruder: { value: "Bowden, with 3:1 gearing", confidence: sourced, sources: [ page-minip-2021 ] }
+  max_hotend_temp: { value: 280, display: "280 °C", unit: "°C", confidence: sourced, sources: [ page-minip-2021 ] }
+  max_bed_temp: { value: 100, display: "100 °C", unit: "°C", confidence: sourced, sources: [ page-minip-2021 ] }
+  homing: { value: "X and Y without endstop switches", confidence: sourced, sources: [ shop-minip-2021 ] }
+  max_speed: { value: 200, display: "200+ mm/s", unit: mm/s, confidence: sourced, sources: [ page-minip-2021 ] }
+  layer_height:
+    value: "0.05–0.25 mm"
+    confidence: sourced
+    sources: [ page-minip-2021 ]
+    note: "With the 0.4 mm nozzle."
+  weight:
+    confidence: disputed
+    values:
+      - { value: 4.5, display: "4.5 kg", sources: [ page-minip-2021 ] }
+      - { value: 4.85, display: "4.85 kg net", sources: [ handbook-minip ] }
+    note: "Prusa's product page and its handbook disagree."
+  footprint:
+    value: "380 × 330 × 380 mm"
+    confidence: sourced
+    sources: [ page-minip-2021 ]
+    note: "X × Y × Z, without the spool holder and the outside power supply."
+  connectivity:
+    value: "USB drive, Ethernet"
+    confidence: sourced
+    sources: [ page-minip-2021, handbook-minip ]
+    note: "The page lists a Wi-Fi module as a future add-on."
+electronics:
+  mainboard: { value: "Buddy (32-bit), Prusa's own board", confidence: sourced, sources: [ page-minip-2021 ] }
+  mcu:
+    value: "STM32F407"
+    confidence: sourced
+    sources: [ blog-mini ]
+    note: "Named in the MINI's launch post. The MINI+ page says only STM32, on the same Buddy board."
+  drivers:
+    value: soldered
+    display: "Soldered Trinamic TMC2209"
+    confidence: sourced
+    sources: [ page-minip-2021 ]
+  display: { value: "2.8-inch colour LCD", confidence: sourced, sources: [ page-minip-2021 ] }
+  probe: { value: "SuperPINDA induction probe", confidence: sourced, sources: [ blog-nov2020, page-minip-2021 ] }
+  psu:
+    value: "External, 24 V"
+    confidence: sourced
+    sources: [ handbook-minip ]
+    note: "Input 100–240 VAC, 2 A."
+electronics_note: "The filament sensor is an optional extra."
+firmware:
+  mainboard:
+    name: Prusa-Firmware-Buddy
+    confidence: sourced
+    sources: [ gh-buddy ]
+model: { status: wanted }
+sources:
+  - id: blog-nov2020
+    title: "Prusa blog: November 2020 update (MK3S+ and MINI+)"
+    url: "https://blog.prusa3d.com/november2020_40870/"
+    archived_url: "https://web.archive.org/web/20220609220458/https://blog.prusa3d.com/november2020_40870/"
+    kind: manufacturer
+    date: "2020-11-24"
+    note: "Read 2026-12-24."
+  - id: blog-mini
+    title: "Prusa blog: Original Prusa MINI announcement"
+    url: "https://blog.prusa3d.com/original-prusa-mini-is-here-smart-and-compact-3d-printer_30887/"
+    archived_url: "https://web.archive.org/web/20220519113359/https://blog.prusa3d.com/original-prusa-mini-is-here-smart-and-compact-3d-printer_30887/"
+    kind: manufacturer
+    date: "2019-10-12"
+    note: "Read 2026-12-24."
+  - id: page-minip-2021
+    title: "Prusa: Original Prusa MINI+ (archived 23 November 2021)"
+    url: "https://web.archive.org/web/20211123054707/https://www.prusa3d.com/product/original-prusa-mini/"
+    kind: manufacturer
+    date: "2021-11-23"
+    note: "Specification table. Read 2026-12-24."
+  - id: shop-minip-2021
+    title: "Prusa shop: Original Prusa MINI+ (archived 2 March 2021)"
+    url: "https://web.archive.org/web/20210302140940/https://shop.prusa3d.com/en/3d-printers/994-original-prusa-mini.html"
+    kind: manufacturer
+    date: "2021-03-02"
+    note: "Read 2026-12-24."
+  - id: handbook-minip
+    title: "Prusa: 3D Printing Handbook for the MINI+, version 1.09 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_mini_en.pdf"
+    archived_url: "https://web.archive.org/web/20220804104858/https://www.prusa3d.com/downloads/manual/prusa3d_manual_mini_en.pdf"
+    kind: manufacturer
+    date: "2022-04-05"
+    note: "Read 2026-12-24. The archived copy is the same file."
+  - id: gh-buddy
+    title: "GitHub: prusa3d/Prusa-Firmware-Buddy"
+    url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
+    kind: source-code
+    note: "Repository description and release list only. The code was not read. Read 2026-12-24."

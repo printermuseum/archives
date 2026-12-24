@@ -1,0 +1,160 @@
+id: mk2s
+brand: prusa
+name: Original Prusa i3 MK2S
+aliases: [ Prusa i3 MK2S, Prusa MK2S ]
+tagline: The MK2 with better bearings, rods and probe mount
+summary: >-
+  A small update of the MK2, announced in March 2017 at the same price. The bearings are held by U-bolts, the smooth
+  rods are hardened, and the probe mount and electronics cover are new. Build volume, board and firmware stayed the
+  same. Prusa stopped taking new orders by February 2019.
+released:
+  value: "2017-03"
+  display: "March 2017"
+  confidence: sourced
+  sources: [ blog-mk2s, shop-mk2s-2017 ]
+  note: "The blog post is dated 10 March 2017. The shop page gives 21 March 2017 as the release date."
+discontinued:
+  value: "2019-02"
+  display: "By February 2019"
+  confidence: sourced
+  sources: [ blog-mk3s ]
+  note: "Prusa's post of 12 February 2019 says it no longer takes new MK2S orders."
+price:
+  value: 699
+  display: "US$699 (kit, 2017)"
+  unit: USD
+  confidence: sourced
+  sources: [ shop-mk2s-2017 ]
+  note: "Prusa's June 2018 table lists US$599 for the kit and US$899 assembled."
+predecessor: mk2
+successor: mk3
+kinematics: cartesian-bed-y
+frame: Open i3-style frame
+key_facts:
+  - { value: "250 × 210 × 200", label: "build volume, mm" }
+  - { value: "300 °C", label: hotend maximum }
+  - { value: "100 mm/s", label: maximum speed }
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    Prusa publishes the printed parts and the heated bed on GitHub under GPL-2.0. Ultimachine publishes the RAMBo Mini
+    board files, but GitHub shows no licence for them. No parts list was found in the MK2S branch.
+variants:
+  - { id: kit, name: Kit, differences: "You build it yourself.", sources: [ shop-mk2s-2017 ] }
+  - { id: assembled, name: Assembled, differences: "Built by Prusa. US$899 in June 2018.", sources: [ shop-mk3-2018 ] }
+specs:
+  build_volume:
+    value: { x: 250, y: 210, z: 200 }
+    display: "250 × 210 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ shop-mk2s-2017, shop-mk3-2018 ]
+  bed:
+    value: "Heated bed with a PEI sheet glued on"
+    confidence: sourced
+    sources: [ handbook-mk2s ]
+  bed_levelling:
+    value: "Automatic mesh levelling, with XYZ calibration"
+    confidence: sourced
+    sources: [ handbook-mk2s, shop-mk2s-2017 ]
+  nozzle: { value: 0.4, display: "0.4 mm", unit: mm, confidence: sourced, sources: [ shop-mk2s-2017 ] }
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ shop-mk2s-2017 ] }
+  hotend: { value: "E3D V6 Full", confidence: sourced, sources: [ shop-mk2s-2017 ] }
+  max_hotend_temp: { value: 300, display: "300 °C", unit: "°C", confidence: sourced, sources: [ shop-mk3-2018 ] }
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ shop-mk3-2018 ] }
+  homing: { value: "Endstops on X, Y and Z", confidence: sourced, sources: [ handbook-mk2s ] }
+  max_speed:
+    value: 100
+    display: "100 mm/s"
+    unit: mm/s
+    confidence: sourced
+    sources: [ shop-mk3-2018, handbook-mk2s ]
+  layer_height: { value: "0.05–0.35 mm", confidence: sourced, sources: [ shop-mk3-2018 ] }
+  weight:
+    confidence: disputed
+    values:
+      - { value: 6.5, display: "6.5 kg", sources: [ shop-mk2s-2017 ] }
+      - { value: 6.3, display: "6.3 kg net", sources: [ handbook-mk2s ] }
+    note: "Prusa's shop page and its handbook disagree."
+  footprint: { value: "420 × 420 × 380 mm", confidence: sourced, sources: [ shop-mk2s-2017 ] }
+  connectivity: { value: "SD card, USB cable", confidence: sourced, sources: [ handbook-mk2s ] }
+electronics:
+  mainboard: { value: "RAMBo Mini", confidence: sourced, sources: [ handbook-mk2s, shop-mk2s-2017 ] }
+  mcu:
+    value: "ATmega2560, with an ATmega32U2 for USB"
+    confidence: sourced
+    sources: [ reprap-minirambo ]
+    note: "From the board's own page, not from Prusa."
+  drivers:
+    value: soldered
+    display: "Soldered A4982, 1/16 microstepping"
+    confidence: sourced
+    sources: [ reprap-minirambo ]
+    note: "From the board's own page, not from Prusa."
+  display: { value: "LCD with an SD card reader", confidence: sourced, sources: [ shop-mk2s-2017 ] }
+  probe:
+    value: "P.I.N.D.A. induction probe"
+    confidence: sourced
+    sources: [ blog-mk2s ]
+    note: "The MK2S got a new mount for it."
+  motion:
+    value: "LM8UU bearings held by U-bolts, hardened smooth rods"
+    confidence: sourced
+    sources: [ blog-mk2s ]
+  psu:
+    value: "Input 90–135 VAC, 2 A or 180–264 VAC, 1 A"
+    confidence: sourced
+    sources: [ handbook-mk2s ]
+    note: "The handbook gives the input rating. The output rating was not found."
+firmware:
+  mainboard:
+    name: "Prusa Firmware (Prusa's own fork of Marlin)"
+    confidence: sourced
+    sources: [ blog-mk2s, blog-mk2 ]
+    note: "The MK2S post says it uses the same firmware and G-code as the MK2."
+model: { status: wanted }
+sources:
+  - id: blog-mk2s
+    title: "Prusa blog: Original Prusa i3 MK2S release"
+    url: "https://blog.prusa3d.com/original-prusa-i3-mk2s-release_5472/"
+    archived_url: "https://web.archive.org/web/20220925231149/https://blog.prusa3d.com/original-prusa-i3-mk2s-release_5472/"
+    kind: manufacturer
+    date: "2017-03-10"
+    note: "Read 2026-12-24."
+  - id: blog-mk2
+    title: "Prusa blog: Original Prusa i3 MK2 release"
+    url: "https://blog.prusa3d.com/original-prusa-i3-mk2-release_4332/"
+    archived_url: "https://web.archive.org/web/20220925232255/https://blog.prusa3d.com/original-prusa-i3-mk2-release_4332/"
+    kind: manufacturer
+    date: "2016-05-14"
+    note: "Read 2026-12-24."
+  - id: shop-mk2s-2017
+    title: "Prusa shop: Original Prusa i3 MK2S kit (archived 2 May 2017)"
+    url: "https://web.archive.org/web/20170502131527/http://shop.prusa3d.com:80/en/3d-printers/59-original-prusa-i3-mk2-kit.html"
+    kind: manufacturer
+    date: "2017-05-02"
+    note: "Specification list. The address still says MK2. Read 2026-12-24."
+  - id: shop-mk3-2018
+    title: "Prusa shop: Original Prusa i3 MK3 kit (archived 29 June 2018)"
+    url: "https://web.archive.org/web/20180629183535/https://shop.prusa3d.com/en/3d-printers/180-original-prusa-i3-mk3-kit.html"
+    kind: manufacturer
+    date: "2018-06-29"
+    note: "Table comparing the MK2S and the MK3. Read 2026-12-24."
+  - id: handbook-mk2s
+    title: "Prusa: 3D Printing Handbook for the MK2S, version 2.02 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_mk2s_en.pdf"
+    kind: manufacturer
+    date: "2018-01-04"
+    note: "Read 2026-12-24. The copy in the Internet Archive from March 2017 is an older version."
+  - id: blog-mk3s
+    title: "Prusa blog: MK3S and MMU2S release"
+    url: "https://blog.prusa3d.com/original-prusa-i3-mk3s-and-mmu2s-release-sl1-and-powder-coated-sheets-update_29599/"
+    archived_url: "https://web.archive.org/web/20220517050849/https://blog.prusa3d.com/original-prusa-i3-mk3s-and-mmu2s-release-sl1-and-powder-coated-sheets-update_29599/"
+    kind: manufacturer
+    date: "2019-02-12"
+    note: "Read 2026-12-24."
+  - id: reprap-minirambo
+    title: "RepRap wiki: MiniRambo"
+    url: "https://reprap.org/wiki/MiniRambo"
+    kind: community
+    note: "Board page. Read 2026-12-24."

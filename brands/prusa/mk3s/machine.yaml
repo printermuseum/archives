@@ -1,0 +1,162 @@
+id: mk3s
+brand: prusa
+name: Original Prusa i3 MK3S
+aliases: [ Prusa i3 MK3S, Prusa MK3S ]
+tagline: The MK3 with a reworked extruder and infrared filament sensor
+summary: >-
+  An update of the MK3 that began shipping in February 2019 at the same price. The extruder was redesigned, the laser
+  filament sensor was replaced by a lever with an infrared sensor, and the Y belt became easier to tension. Build
+  volume, board and drivers stayed the same. The MK3S+ replaced it in November 2020.
+released:
+  value: "2019-02-08"
+  display: "8 February 2019 (first shipped)"
+  confidence: sourced
+  sources: [ blog-mk3s ]
+  note: "Prusa announced it four days later, on 12 February 2019."
+discontinued:
+  value: "2020-11"
+  display: "November 2020"
+  confidence: sourced
+  sources: [ blog-nov2020 ]
+  note: "Prusa said everyone still waiting for an MK3S would get an MK3S+ instead."
+price:
+  value: 749
+  display: "US$749 (kit), US$999 (assembled)"
+  unit: USD
+  confidence: sourced
+  sources: [ blog-mini ]
+  note: "From the table in the October 2019 MINI post. The kit was 769 EUR with VAT."
+predecessor: mk3
+successor: mk3s-plus
+kinematics: cartesian-bed-y
+frame: Aluminium frame with aluminium extrusions
+key_facts:
+  - { value: "250 × 210 × 210", label: "build volume, mm" }
+  - { value: "300 °C", label: hotend maximum }
+  - { value: "256", label: microsteps per step }
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    Prusa publishes the frame and printed parts on GitHub under GPL-2.0, and the heated bed and filament sensor boards
+    under CC BY-SA 4.0. Ultimachine publishes the EINSY RAMBo board files, but GitHub shows no licence for them. No
+    parts list was found in the MK3S branch.
+variants:
+  - { id: kit, name: Kit, differences: "You build it yourself.", sources: [ shop-mk3s-2019 ] }
+  - { id: assembled, name: Assembled, differences: "Built by Prusa. US$999.", sources: [ blog-mini ] }
+specs:
+  build_volume:
+    value: { x: 250, y: 210, z: 210 }
+    display: "250 × 210 × 210 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ shop-mk3s-2019 ]
+  bed:
+    value: "Magnetic heated bed with removable PEI-coated spring steel sheets"
+    confidence: sourced
+    sources: [ shop-mk3s-2019, blog-mini ]
+  bed_levelling: { value: "Automatic mesh levelling", confidence: sourced, sources: [ shop-mk3s-2019, blog-mini ] }
+  nozzle: { value: 0.4, display: "0.4 mm", unit: mm, confidence: sourced, sources: [ shop-mk3s-2019, blog-mini ] }
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ shop-mk3s-2019, blog-mini ] }
+  extruder:
+    value: "Direct drive with Bondtech gears"
+    confidence: sourced
+    sources: [ blog-mini, shop-mk3s-2019 ]
+  hotend: { value: "E3D V6", confidence: sourced, sources: [ shop-mk3s-2019 ] }
+  max_hotend_temp: { value: 300, display: "300 °C", unit: "°C", confidence: sourced, sources: [ blog-mini ] }
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ blog-mini ] }
+  homing: { value: "X and Y without endstop switches", confidence: sourced, sources: [ shop-mk3s-2019 ] }
+  max_speed: { value: 200, display: "200+ mm/s", unit: mm/s, confidence: sourced, sources: [ blog-mini, shop-mk3s-2019 ] }
+  layer_height: { value: "0.05–0.35 mm", confidence: sourced, sources: [ blog-mini ] }
+  weight:
+    confidence: disputed
+    values:
+      - { value: 7, display: "7 kg", sources: [ shop-mk3s-2019 ] }
+      - { value: 6.3, display: "6.3 kg net", sources: [ handbook-mk3s ] }
+    note: "Prusa's shop page and its handbook disagree."
+  footprint:
+    value: "500 × 550 × 400 mm"
+    confidence: sourced
+    sources: [ shop-mk3s-2019 ]
+    note: "Without the spool."
+  connectivity:
+    value: "SD card, USB cable"
+    confidence: sourced
+    sources: [ blog-mini, handbook-mk3s ]
+    note: "Ethernet and Wi-Fi needed an added Raspberry Pi."
+electronics:
+  mainboard: { value: "EINSY RAMBo (8-bit)", confidence: sourced, sources: [ blog-mini, shop-mk3s-2019 ] }
+  mcu:
+    value: "ATmega2560, with an ATmega32U2 for USB"
+    confidence: sourced
+    sources: [ reprap-einsy ]
+    note: "From the board's own page."
+  drivers:
+    value: soldered
+    display: "Soldered Trinamic TMC2130, 256 microsteps"
+    confidence: sourced
+    sources: [ blog-mini, shop-mk3s-2019, reprap-einsy ]
+  display: { value: "Single-colour LCD", confidence: sourced, sources: [ blog-mini ] }
+  probe:
+    value: "P.I.N.D.A. 2 induction probe with a built-in thermistor"
+    confidence: sourced
+    sources: [ shop-mk3s-2019 ]
+  psu:
+    value: "240 W, custom made by Delta, with power panic"
+    confidence: sourced
+    sources: [ blog-mini ]
+    note: >-
+      The handbook gives the input as 90–135 VAC, 3.6 A or 180–264 VAC, 1.8 A. Prusa's shop page gives average use as
+      80 W printing PLA and 120 W printing ABS.
+electronics_note: "The filament sensor is a lever that moves in front of an infrared sensor."
+firmware:
+  mainboard:
+    name: Prusa Firmware
+    confidence: sourced
+    sources: [ gh-prusa-firmware ]
+model: { status: wanted }
+sources:
+  - id: blog-mk3s
+    title: "Prusa blog: MK3S and MMU2S release"
+    url: "https://blog.prusa3d.com/original-prusa-i3-mk3s-and-mmu2s-release-sl1-and-powder-coated-sheets-update_29599/"
+    archived_url: "https://web.archive.org/web/20220517050849/https://blog.prusa3d.com/original-prusa-i3-mk3s-and-mmu2s-release-sl1-and-powder-coated-sheets-update_29599/"
+    kind: manufacturer
+    date: "2019-02-12"
+    note: "Read 2026-12-24."
+  - id: blog-mini
+    title: "Prusa blog: Original Prusa MINI announcement"
+    url: "https://blog.prusa3d.com/original-prusa-mini-is-here-smart-and-compact-3d-printer_30887/"
+    archived_url: "https://web.archive.org/web/20220519113359/https://blog.prusa3d.com/original-prusa-mini-is-here-smart-and-compact-3d-printer_30887/"
+    kind: manufacturer
+    date: "2019-10-12"
+    note: "Table comparing the MINI and the MK3S. Read 2026-12-24."
+  - id: blog-nov2020
+    title: "Prusa blog: November 2020 update (MK3S+ and MINI+)"
+    url: "https://blog.prusa3d.com/november2020_40870/"
+    archived_url: "https://web.archive.org/web/20220609220458/https://blog.prusa3d.com/november2020_40870/"
+    kind: manufacturer
+    date: "2020-11-24"
+    note: "Read 2026-12-24."
+  - id: shop-mk3s-2019
+    title: "Prusa shop: Original Prusa i3 MK3S kit (archived 16 March 2019)"
+    url: "https://web.archive.org/web/20190316165536/https://shop.prusa3d.com/en/3d-printers/180-original-prusa-i3-mk3-kit.html"
+    kind: manufacturer
+    date: "2019-03-16"
+    note: "Specification list. Read 2026-12-24."
+  - id: handbook-mk3s
+    title: "Prusa: 3D Printing Handbook for the MK3S, version 3.11 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_mk3s_en_3_11.pdf"
+    archived_url: "https://web.archive.org/web/20210615172915/https://prusa3d.com/downloads/manual/prusa3d_manual_mk3s_en_3_11.pdf"
+    kind: manufacturer
+    date: "2019-05-20"
+    note: "Read 2026-12-24. The archived copy is the same file."
+  - id: reprap-einsy
+    title: "RepRap wiki: EinsyRambo"
+    url: "https://reprap.org/wiki/EinsyRambo"
+    archived_url: "https://web.archive.org/web/20180325041037/http://reprap.org:80/wiki/EinsyRambo"
+    kind: community
+    note: "Board page. Read 2026-12-24."
+  - id: gh-prusa-firmware
+    title: "GitHub: prusa3d/Prusa-Firmware"
+    url: "https://github.com/prusa3d/Prusa-Firmware"
+    kind: source-code
+    note: "Repository description and release list only. The code was not read. Read 2026-12-24."

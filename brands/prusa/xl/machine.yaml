@@ -1,0 +1,193 @@
+id: xl
+brand: prusa
+name: Original Prusa XL
+aliases: [ Prusa XL ]
+tagline: 360 mm CoreXY with up to five toolheads
+summary: >-
+  A large CoreXY printer with a 360 mm cube build volume and room for up to five toolheads that it swaps during a print.
+  The bed is made of 16 separately heated tiles, so it can warm only the part in use. Preorders opened in November 2021
+  and the first units shipped in March 2023. The XL+ replaced it in August 2026.
+released:
+  value: "2023-03-13"
+  display: "13 March 2023 (first shipped)"
+  confidence: sourced
+  sources: [ blog-xl-ship, blog-xl ]
+  note: "Announced on 18 November 2021 with a refundable US$200 deposit. First out were assembled printers with one toolhead."
+discontinued:
+  value: "2026-08"
+  display: "August 2026"
+  confidence: sourced
+  sources: [ blog-2026 ]
+  note: "Prusa's post of 13 August 2026 says the XL is being upgraded to the XL+."
+price:
+  value: 1999
+  display: "US$1,999 (one toolhead, partly assembled)"
+  unit: USD
+  confidence: sourced
+  sources: [ blog-xl ]
+  note: "At the 2021 announcement: US$2,499 with two toolheads and US$3,499 with five. EUR prices were 2,099, 2,599 and 3,699 with VAT."
+successor_note: "Prusa XL+ (August 2026)."
+kinematics: corexy
+frame: Aluminium extrusion frame
+key_facts:
+  - { value: "360 × 360 × 360", label: "build volume, mm" }
+  - { value: "5", label: toolheads at most }
+  - { value: "16", label: heated bed tiles }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Prusa publishes the printed parts, and circuit diagrams for the screen and filament sensor boards under
+    CC BY-SA 4.0. No diagrams were found for the main board, the toolhead boards or the bed controller.
+variants:
+  - { id: single, name: One toolhead, differences: "Partly assembled from US$1,999, or assembled.", sources: [ blog-xl, page-xl-2024 ] }
+  - { id: dual, name: Two toolheads, differences: "Partly assembled from US$2,499.", sources: [ blog-xl ] }
+  - { id: five, name: Five toolheads, differences: "Partly assembled from US$3,499.", sources: [ blog-xl ] }
+specs:
+  build_volume:
+    value: { x: 360, y: 360, z: 360 }
+    display: "360 × 360 × 360 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-xl-2024, blog-xl ]
+  bed:
+    value: "16 separately heated tiles, with a removable magnetic steel sheet on top"
+    confidence: sourced
+    sources: [ page-xl-2024, blog-xl ]
+    note: "Each tile is about 90 × 90 mm."
+  bed_levelling:
+    value: "Automatic mesh levelling, only where the part will print"
+    confidence: sourced
+    sources: [ page-xl-2024 ]
+  nozzle:
+    confidence: disputed
+    values:
+      - { value: 0.6, display: "0.6 mm", sources: [ blog-xl-ship, handbook-xl-100 ], note: "Early 2023." }
+      - { value: 0.4, display: "0.4 mm", sources: [ page-xl-2024, handbook-xl-105 ], note: "April 2024 and later." }
+    note: "The fitted nozzle depends on when the printer was made. The date of the change was not found."
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-xl-2024 ]
+  extruder:
+    value: "Nextruder with a 10:1 planetary gearbox"
+    confidence: sourced
+    sources: [ page-xl-2024 ]
+    note: "The 2021 announcement planned a cycloidal gearbox. The printers sold have a planetary one."
+  hotend: { value: "All-metal", confidence: sourced, sources: [ page-xl-2024 ] }
+  max_hotend_temp: { value: 290, display: "290 °C", unit: "°C", confidence: sourced, sources: [ page-xl-2024 ] }
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ page-xl-2024 ] }
+  max_speed:
+    confidence: needs-source
+    note: "Not given on the 2021, 2023 or 2024 product pages, or in handbooks 1.00 and 1.05."
+  layer_height:
+    confidence: needs-source
+    note: "Not given on the 2021, 2023 or 2024 product pages. The handbook specification table does not list it."
+  weight:
+    value: 25.3
+    display: "up to 25.3 kg"
+    unit: kg
+    confidence: sourced
+    sources: [ handbook-xl-105, handbook-xl-100 ]
+    note: "Without packaging or filament."
+  footprint:
+    confidence: disputed
+    values:
+      - { value: "580 × 700 × 910 mm", sources: [ handbook-xl-105, handbook-xl-100 ], note: "Width with antenna and side sensor × depth × height with cables." }
+      - { value: "800 × 800 × 900 mm", sources: [ page-xl-2024 ], note: "Includes the side spool holders and a top cover sold later." }
+    note: "The two figures count different parts."
+  connectivity:
+    value: "USB drive, Ethernet, Wi-Fi"
+    confidence: sourced
+    sources: [ page-xl-2024, handbook-xl-105 ]
+electronics:
+  mainboard:
+    value: "XLBuddy (32-bit), on a Sandwich board that carries the ports"
+    confidence: sourced
+    sources: [ blog-xl-elec, page-xl-2024 ]
+    note: "Printers with three to five toolheads add a Splitter board."
+  mcu:
+    value: "STM32"
+    confidence: sourced
+    sources: [ page-xl-2024 ]
+    note: "The exact chip was not found. Prusa has not published this board's circuit diagram."
+  drivers:
+    value: "Trinamic TMC2130"
+    confidence: sourced
+    sources: [ page-xl-2024 ]
+    note: "Each toolhead board has its own driver (blog, 2022)."
+  display: { value: "3.5-inch colour touchscreen", confidence: sourced, sources: [ page-xl-2024, handbook-xl-105 ] }
+  probe:
+    value: "Load cell in the extruder; the nozzle touches the bed"
+    confidence: sourced
+    sources: [ page-xl-2024 ]
+  motion: { value: "1.8° motors, linear rails", confidence: sourced, sources: [ page-xl-2024 ] }
+  psu:
+    value: "Input 100–240 VAC, 10 A at most"
+    confidence: sourced
+    sources: [ handbook-xl-105 ]
+    note: "The wattage was not found."
+electronics_note: >-
+  Each toolhead has its own small board, called Dwarf, with a processor. A separate board runs the bed tiles.
+firmware:
+  mainboard:
+    name: Prusa-Firmware-Buddy
+    confidence: sourced
+    sources: [ gh-buddy ]
+    note: "The first GitHub release for the XL is 4.5.3, dated 2023-03-15."
+model: { status: wanted }
+sources:
+  - id: blog-xl
+    title: "Prusa blog: Original Prusa XL first look"
+    url: "https://blog.prusa3d.com/original-prusa-xl-first-look_58312/"
+    archived_url: "https://web.archive.org/web/20220330231339/https://blog.prusa3d.com/original-prusa-xl-first-look_58312/"
+    kind: manufacturer
+    date: "2021-11-18"
+    note: "Read 2026-12-24."
+  - id: blog-xl-elec
+    title: "Prusa blog: XL update 2, a closer look at the electronics"
+    url: "https://blog.prusa3d.com/xl-update-2-more-timelapses-a-closer-look-at-the-electronics-nextruder-news-and-schedule-update_72475/"
+    archived_url: "https://web.archive.org/web/20221111174642/https://blog.prusa3d.com/xl-update-2-more-timelapses-a-closer-look-at-the-electronics-nextruder-news-and-schedule-update_72475/"
+    kind: manufacturer
+    date: 2022
+    note: "Read 2026-12-24."
+  - id: blog-xl-ship
+    title: "Prusa blog: Original Prusa XL, first units ship"
+    url: "https://blog.prusa3d.com/original-prusa-xl-now-shipping_75721/"
+    archived_url: "https://web.archive.org/web/20230313195918/https://blog.prusa3d.com/original-prusa-xl-now-shipping_75721/"
+    kind: manufacturer
+    date: "2023-03-13"
+    note: "Read 2026-12-24."
+  - id: blog-2026
+    title: "Prusa blog: XL+, CORE One L+ and CORE One+ Gen 2"
+    url: "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+    archived_url: "https://web.archive.org/web/20260813190310/https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+    kind: manufacturer
+    date: "2026-08-13"
+    note: "Read 2026-12-24."
+  - id: page-xl-2024
+    title: "Prusa: Original Prusa XL, assembled (archived 3 April 2024)"
+    url: "https://web.archive.org/web/20240403141815/https://www.prusa3d.com/product/original-prusa-xl-assembled-single-toolhead-3d-printer/"
+    kind: manufacturer
+    date: "2024-04-03"
+    note: "Feature list and a table comparing the XL and the MK4. Read 2026-12-24."
+  - id: handbook-xl-100
+    title: "Prusa: 3D Printing Handbook for the XL, version 1.00 (PDF)"
+    url: "https://cdn.prusa3d.com/downloads/manual/prusa3d_manual_xl_en.pdf"
+    archived_url: "https://web.archive.org/web/20230313213351/https://www.prusa3d.com/downloads/manual/prusa3d_manual_xl_en.pdf"
+    kind: manufacturer
+    date: "2023-02-12"
+    note: "Read 2026-12-24. The archived copy is the same file."
+  - id: handbook-xl-105
+    title: "Prusa: 3D Printing Handbook for the XL, version 1.05 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_xl_105_en.pdf"
+    archived_url: "https://web.archive.org/web/20250823193047/https://www.prusa3d.com/downloads/manual/prusa3d_manual_xl_105_en.pdf"
+    kind: manufacturer
+    date: "2025-08-01"
+    note: "Read 2026-12-24. The archived copy is the same file."
+  - id: gh-buddy
+    title: "GitHub: prusa3d/Prusa-Firmware-Buddy"
+    url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
+    kind: source-code
+    note: "Repository description and release list only. The code was not read. Read 2026-12-24."

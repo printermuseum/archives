@@ -1,0 +1,173 @@
+id: core-one
+brand: prusa
+name: Prusa CORE One
+aliases: [ CORE One ]
+tagline: Enclosed steel CoreXY that controls its chamber temperature
+summary: >-
+  An enclosed CoreXY printer announced in November 2024. A steel shell is both the frame and the enclosure. The chamber
+  reaches 55 °C using heat from the bed, and two rear fans keep it cooler for PLA and PETG. The extruder and main board
+  come from the MK4S, and a kit turns an MK4S into a CORE One. The CORE One+ followed in November 2025.
+released:
+  value: "2024-11-19"
+  display: "Announced 19 November 2024"
+  confidence: sourced
+  sources: [ blog-c1, blog-c1-jan ]
+  note: >-
+    On 22 January 2025 Prusa said assembled printers would ship by the end of that month. No page confirming the
+    day was found.
+price:
+  value: 1199
+  display: "US$1,199 (assembled), US$949 (kit)"
+  unit: USD
+  confidence: sourced
+  sources: [ blog-c1, toms-c1 ]
+  note: "US prices leave out tax. The assembled printer was 1,349 EUR with VAT. The kit price is from Tom's Hardware."
+successor_note: "Prusa CORE One+ (announced 19 November 2025)."
+kinematics: corexy
+frame: All-steel outer shell that is also the enclosure
+key_facts:
+  - { value: "55 °C", label: chamber maximum }
+  - { value: "0.9°", label: X and Y motor step }
+  - { value: "22.5 kg", label: weight }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Since December 2025 Prusa has published the full frame CAD under its own Open Community License, which does not
+    allow selling machines made from it without an agreement. It also publishes printed parts, and circuit diagrams for
+    the main, extruder, screen and sensor boards under CC BY-SA 4.0.
+variants:
+  - { id: assembled, name: Assembled, differences: "Built by Prusa.", sources: [ blog-c1 ] }
+  - { id: kit, name: Kit, differences: "You build it yourself. US$949.", sources: [ toms-c1 ] }
+  - id: conversion-kit
+    name: MK4S conversion kit
+    differences: "Turns an MK4S into a CORE One. US$449."
+    sources: [ blog-c1, toms-c1 ]
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value: { x: 250, y: 220, z: 270 }
+        display: "250 × 220 × 270 mm"
+        sources: [ blog-c1, page-c1-2025 ]
+      - value: { x: 220, y: 250, z: 270 }
+        display: "220 × 250 × 270 mm"
+        sources: [ handbook-c1 ]
+        note: "Width × depth × height in the handbook's table."
+      - value: { x: 250, y: 210, z: 270 }
+        display: "250 × 210 × 270 mm"
+        sources: [ toms-c1 ]
+    note: >-
+      Prusa's handbook swaps width and depth compared with its product page. Tom's Hardware gives 210 mm for the
+      shorter side.
+  bed:
+    value: "Magnetic heated bed with removable PEI-coated spring steel sheets"
+    confidence: sourced
+    sources: [ page-c1-2025 ]
+  bed_levelling:
+    value: "Automatic mesh levelling, only where the part will print"
+    confidence: sourced
+    sources: [ page-c1-2025 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm, high-flow CHT brass"
+    unit: mm
+    confidence: sourced
+    sources: [ page-c1-2025, handbook-c1 ]
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-c1-2025, handbook-c1 ] }
+  extruder:
+    value: "Nextruder, direct drive with a 10:1 planetary gearbox"
+    confidence: sourced
+    sources: [ page-c1-2025 ]
+  hotend: { value: "All-metal", confidence: sourced, sources: [ page-c1-2025 ] }
+  max_hotend_temp:
+    confidence: disputed
+    values:
+      - { value: 290, display: "290 °C", sources: [ page-c1-2025 ] }
+      - { value: 300, display: "up to 300 °C", sources: [ toms-c1 ] }
+    note: "Prusa's product page and Tom's Hardware disagree."
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ page-c1-2025 ] }
+  max_speed:
+    confidence: needs-source
+    note: "Not given on the June 2025 product page or in handbook 1.00."
+  layer_height: { value: "0.05–0.30 mm", confidence: sourced, sources: [ page-c1-2025 ] }
+  weight: { value: 22.5, display: "22.5 kg", unit: kg, confidence: sourced, sources: [ page-c1-2025, handbook-c1 ] }
+  footprint:
+    confidence: disputed
+    values:
+      - { value: "415 × 444 × 555 mm", sources: [ page-c1-2025, toms-c1 ], note: "X × Y × Z, so 555 mm is the height." }
+      - { value: "415 × 555 × 444 mm", sources: [ handbook-c1 ], note: "Width × depth × height, so 444 mm is the height." }
+    note: "The three figures are the same. The handbook swaps depth and height."
+  connectivity:
+    value: "USB drive, Ethernet, NFC, Wi-Fi with the module in the box"
+    confidence: sourced
+    sources: [ page-c1-2025, handbook-c1 ]
+electronics:
+  mainboard: { value: "xBuddy (32-bit)", confidence: sourced, sources: [ page-c1-2025 ] }
+  mcu: { value: "STM32F427", confidence: sourced, sources: [ xbuddy-drawing ] }
+  drivers:
+    value: soldered
+    display: "Soldered Trinamic TMC2130"
+    confidence: sourced
+    sources: [ xbuddy-drawing, page-c1-2025 ]
+  display: { value: "3.5-inch colour touchscreen", confidence: sourced, sources: [ page-c1-2025 ] }
+  probe:
+    value: "Load cell in the extruder; the nozzle touches the bed"
+    confidence: sourced
+    sources: [ page-c1-2025 ]
+  motion: { value: "0.9° motors on X and Y", confidence: sourced, sources: [ page-c1-2025 ] }
+  psu:
+    value: "Input 100–240 VAC, 2.8 A at most"
+    confidence: sourced
+    sources: [ handbook-c1 ]
+    note: "The wattage was not found on the CORE One's own pages."
+electronics_note: "It has two filament sensors and a door sensor."
+firmware:
+  mainboard:
+    name: Prusa-Firmware-Buddy
+    confidence: sourced
+    sources: [ gh-buddy ]
+    note: "GitHub release 6.3.0 for the CORE One is dated 2025-02-05."
+model: { status: wanted }
+sources:
+  - id: blog-c1
+    title: "Prusa blog: Introducing Prusa CORE One"
+    url: "https://blog.prusa3d.com/introducing-prusa-core-one-fully-enclosed-corexy-3d-printer-with-active-temperature-control_105477/"
+    archived_url: "https://web.archive.org/web/20241119120936/https://blog.prusa3d.com/introducing-prusa-core-one-fully-enclosed-corexy-3d-printer-with-active-temperature-control_105477/"
+    kind: manufacturer
+    date: "2024-11-19"
+    note: "Read 2026-12-24."
+  - id: blog-c1-jan
+    title: "Prusa blog: CORE One January update"
+    url: "https://blog.prusa3d.com/prusa-core-one-january-update-its-just-around-the-corner_108917/"
+    kind: manufacturer
+    date: "2025-01-22"
+    note: "Read 2026-12-24."
+  - id: page-c1-2025
+    title: "Prusa: Prusa CORE One (archived 6 June 2025)"
+    url: "https://web.archive.org/web/20250606023033/https://www.prusa3d.com/product/prusa-core-one/"
+    kind: manufacturer
+    date: "2025-06-06"
+    note: "Specification table. The copies from before spring 2025 in the Internet Archive are blank. Read 2026-12-24."
+  - id: handbook-c1
+    title: "Prusa: 3D Printing Handbook for the CORE One, version 1.00 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_coreone_1_00_en.pdf"
+    archived_url: "https://web.archive.org/web/20250211075520/https://www.prusa3d.com/downloads/manual/prusa3d_manual_coreone_1_00_en.pdf"
+    kind: manufacturer
+    date: "2025-01-08"
+    note: "Read 2026-12-24. The archived copy is the same file."
+  - id: toms-c1
+    title: "Tom's Hardware: Prusa CORE One review"
+    url: "https://www.tomshardware.com/3d-printing/prusa-core-one-review"
+    kind: review
+    date: "2025-02-06"
+    note: "Read 2026-12-24."
+  - id: xbuddy-drawing
+    title: "Prusa: xBuddy circuit diagram, revision 44 (PDF)"
+    url: "https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: gh-buddy
+    title: "GitHub: prusa3d/Prusa-Firmware-Buddy"
+    url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
+    kind: source-code
+    note: "Repository description and release list only. The code was not read. Read 2026-12-24."

@@ -1,0 +1,132 @@
+id: mk2
+brand: prusa
+name: Original Prusa i3 MK2
+aliases: [ Prusa i3 MK2, Prusa MK2 ]
+tagline: Moving-bed printer with nine-point mesh levelling
+summary: >-
+  A moving-bed printer with a 250 x 210 x 200 mm build volume, sold as a kit from May 2016. It brought a new heated bed
+  with a PEI surface laminated onto it, nine calibration points that let the printer measure the bed, and Z motors with
+  the leadscrews built in. The MK2S replaced it in March 2017.
+released:
+  value: "2016-05-14"
+  display: "Announced 14 May 2016"
+  confidence: sourced
+  sources: [ blog-mk2 ]
+  note: "This is the date of Prusa's release post, which opened preorders. The date the first unit shipped was not found."
+price:
+  value: 699
+  display: "US$699 (kit, 2016)"
+  unit: USD
+  confidence: sourced
+  sources: [ blog-mk2, shop-mk2-2016 ]
+  note: "The release post also gives 739 EUR with VAT."
+successor: mk2s
+kinematics: cartesian-bed-y
+frame: Open i3-style frame
+key_facts:
+  - { value: "250 × 210 × 200", label: "build volume, mm" }
+  - { value: "9", label: bed calibration points }
+  - { value: "300 °C", label: hotend maximum }
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    Prusa publishes the printed parts and the heated bed on GitHub under GPL-2.0. Ultimachine publishes the RAMBo Mini
+    board files, but GitHub shows no licence for them. No parts list was found in the MK2 branch.
+variants:
+  - id: kit
+    name: Kit
+    differences: "You build it yourself. This is the version on the May 2016 shop page."
+    sources: [ shop-mk2-2016 ]
+specs:
+  build_volume:
+    value: { x: 250, y: 210, z: 200 }
+    display: "250 × 210 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ blog-mk2, shop-mk2-2016 ]
+  bed:
+    value: "MK42 heated bed with three power zones and a PEI surface laminated on"
+    confidence: sourced
+    sources: [ blog-mk2 ]
+    note: "The zones put more heat at the corners. The shop page calls this cold corner compensation."
+  bed_levelling:
+    value: "Automatic mesh levelling on 9 calibration points"
+    confidence: sourced
+    sources: [ blog-mk2, shop-mk2-2016 ]
+    note: >-
+      Firmware 3.0.6 added XYZ calibration, which also checks that the axes are square (GitHub release dated
+      2016-08-10). The first units shipped without it.
+  nozzle: { value: 0.4, display: "0.4 mm", unit: mm, confidence: sourced, sources: [ shop-mk2-2016 ] }
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ shop-mk2-2016 ] }
+  hotend: { value: "E3D V6 Full", confidence: sourced, sources: [ shop-mk2-2016, blog-mk2 ] }
+  max_hotend_temp: { value: 300, display: "300 °C", unit: "°C", confidence: sourced, sources: [ blog-mk2 ] }
+  max_bed_temp:
+    confidence: needs-source
+    note: >-
+      Not given in the release post or on the May 2016 shop page. Prusa's 2018 comparison table gives 120 °C for the
+      MK2S, not the MK2.
+  max_speed:
+    confidence: needs-source
+    note: >-
+      Not given in the release post or on the May 2016 shop page. Prusa's 2018 comparison table gives 100 mm/s for the
+      MK2S, not the MK2.
+  layer_height:
+    value: "from 0.05 mm"
+    confidence: sourced
+    sources: [ shop-mk2-2016 ]
+    note: "The page says from 50 microns. It gives no upper limit."
+  weight: { value: 6.5, display: "6.5 kg", unit: kg, confidence: sourced, sources: [ shop-mk2-2016 ] }
+  footprint: { value: "420 × 420 × 380 mm", confidence: sourced, sources: [ shop-mk2-2016 ] }
+  connectivity:
+    value: "SD card"
+    confidence: sourced
+    sources: [ shop-mk2-2016 ]
+    note: "An 8 GB card came with it."
+electronics:
+  mainboard: { value: "RAMBo Mini, made by Ultimachine", confidence: sourced, sources: [ blog-mk2 ] }
+  mcu:
+    value: "ATmega2560, with an ATmega32U2 for USB"
+    confidence: sourced
+    sources: [ reprap-minirambo ]
+    note: "From the board's own page. Prusa's MK2 pages name the board but not the chip."
+  drivers:
+    value: soldered
+    display: "Soldered A4982, 1/16 microstepping"
+    confidence: sourced
+    sources: [ reprap-minirambo ]
+    note: "From the board's own page, not from Prusa."
+  display: { value: "LCD with an SD card reader", confidence: sourced, sources: [ shop-mk2-2016 ] }
+  probe: { value: "Induction probe", confidence: sourced, sources: [ blog-mk2 ] }
+  motion:
+    value: "Z motors with built-in leadscrews"
+    confidence: sourced
+    sources: [ blog-mk2 ]
+  psu:
+    confidence: needs-source
+    note: >-
+      The shop page gives only average use: 70 W printing PLA and 100 W printing ABS. The supply's rating was not found.
+firmware:
+  mainboard:
+    name: "Prusa Firmware (Prusa's own fork of Marlin)"
+    confidence: sourced
+    sources: [ blog-mk2 ]
+model: { status: wanted }
+sources:
+  - id: blog-mk2
+    title: "Prusa blog: Original Prusa i3 MK2 release"
+    url: "https://blog.prusa3d.com/original-prusa-i3-mk2-release_4332/"
+    archived_url: "https://web.archive.org/web/20220925232255/https://blog.prusa3d.com/original-prusa-i3-mk2-release_4332/"
+    kind: manufacturer
+    date: "2016-05-14"
+    note: "Read 2026-12-24."
+  - id: shop-mk2-2016
+    title: "Prusa shop: Original Prusa i3 MK2 kit (archived 22 May 2016)"
+    url: "https://web.archive.org/web/20160522233840/http://shop.prusa3d.com:80/en/3d-printers/59-original-prusa-i3-mk2-kit.html"
+    kind: manufacturer
+    date: "2016-05-22"
+    note: "Specification list. Read 2026-12-24."
+  - id: reprap-minirambo
+    title: "RepRap wiki: MiniRambo"
+    url: "https://reprap.org/wiki/MiniRambo"
+    kind: community
+    note: "Board page. Read 2026-12-24."

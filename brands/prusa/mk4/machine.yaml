@@ -1,0 +1,176 @@
+id: mk4
+brand: prusa
+name: Original Prusa MK4
+aliases: [ Prusa MK4 ]
+tagline: New 32-bit board and an extruder that sets the first layer itself
+summary: >-
+  Prusa's March 2023 redesign of the MK line. It has a 32-bit board, a colour touchscreen, and a new geared extruder,
+  the Nextruder, which touches the bed with the nozzle and measures the force to set the first layer. The nozzle
+  changes without tools. The build volume is 10 mm taller than the MK3S+. The MK4S replaced it in August 2024.
+released:
+  value: "2023-03-29"
+  display: "29 March 2023 (assembled)"
+  confidence: sourced
+  sources: [ blog-mk4, blog-summer-2023 ]
+  note: "Prusa said kits were shipping on 15 June 2023."
+discontinued:
+  value: "2024-08-12"
+  display: "12 August 2024"
+  confidence: sourced
+  sources: [ blog-mk4s ]
+  note: "The MK4S replaced it. Orders not yet shipped were changed to the MK4S."
+price:
+  value: 1099
+  display: "US$1,099 (assembled), US$799 (kit)"
+  unit: USD
+  confidence: sourced
+  sources: [ blog-mk4, page-xl-2024 ]
+  note: "1,199 EUR assembled and 889 EUR as a kit, with VAT."
+predecessor: mk3s-plus
+successor: mk4s
+kinematics: cartesian-bed-y
+frame: Die-cast aluminium frame
+key_facts:
+  - { value: "250 × 210 × 220", label: "build volume, mm" }
+  - { value: "10:1", label: extruder gearbox }
+  - { value: "0.9°", label: X and Y motor step }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Prusa publishes the printed parts, and circuit diagrams for the main, extruder, screen and sensor boards under
+    CC BY-SA 4.0. The diagrams are PDFs. No board layout files or parts list were found.
+variants:
+  - { id: assembled, name: Assembled, differences: "Built by Prusa. In stock on launch day.", sources: [ blog-mk4 ] }
+  - { id: kit, name: Kit, differences: "You build it yourself. Shipping by 15 June 2023.", sources: [ blog-summer-2023 ] }
+specs:
+  build_volume:
+    value: { x: 250, y: 210, z: 220 }
+    display: "250 × 210 × 220 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-mk4-2023, handbook-mk4 ]
+  bed:
+    value: "Magnetic heated bed with removable PEI-coated spring steel sheets"
+    confidence: sourced
+    sources: [ page-mk4-2023 ]
+  bed_levelling:
+    value: "Automatic mesh levelling, only where the part will print"
+    confidence: sourced
+    sources: [ page-mk4-2023, handbook-mk4 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-mk4-2023, handbook-mk4 ]
+    note: "Held by two thumbscrews. E3D V6 nozzles fit with an adapter."
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-mk4-2023, handbook-mk4 ] }
+  extruder:
+    value: "Nextruder, direct drive with a 10:1 planetary gearbox"
+    confidence: sourced
+    sources: [ page-mk4-2023 ]
+  hotend: { value: "All-metal, no PTFE tube", confidence: sourced, sources: [ page-mk4-2023 ] }
+  max_hotend_temp:
+    confidence: disputed
+    values:
+      - { value: 300, display: "300 °C", sources: [ page-mk4-2023 ], note: "Launch page, March 2023." }
+      - { value: 290, display: "290 °C", sources: [ page-xl-2024 ], note: "XL and MK4 table, April 2024." }
+    note: "Prusa's own pages disagree. No explanation was found."
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ page-mk4-2023 ] }
+  max_speed:
+    confidence: needs-source
+    note: "Not given on the March 2023 product page, in handbook 1.01 or in the launch post."
+  layer_height: { value: "0.05–0.30 mm", confidence: sourced, sources: [ page-mk4-2023 ] }
+  weight:
+    confidence: disputed
+    values:
+      - { value: 7, display: "7 kg", sources: [ page-mk4-2023 ] }
+      - { value: 7.6, display: "7.6 kg", sources: [ handbook-mk4 ], note: "Without packaging." }
+    note: "Prusa's product page and its handbook disagree."
+  footprint:
+    confidence: disputed
+    values:
+      - { value: "500 × 550 × 400 mm", sources: [ page-mk4-2023 ], note: "X × Y × Z, without the spool." }
+      - { value: "460 × 420 × 385 mm", sources: [ handbook-mk4 ], note: "Width × depth × height, bed centred, no spool holder." }
+    note: "The handbook measures with the bed centred. The product page does not say how it measured."
+  connectivity:
+    value: "USB drive, Ethernet, Wi-Fi with the module in the box"
+    confidence: sourced
+    sources: [ page-mk4-2023, handbook-mk4 ]
+electronics:
+  mainboard: { value: "xBuddy (32-bit)", confidence: sourced, sources: [ page-mk4-2023, xbuddy-drawing ] }
+  mcu: { value: "STM32F427", confidence: sourced, sources: [ xbuddy-drawing ] }
+  drivers:
+    value: soldered
+    display: "Soldered Trinamic TMC2130"
+    confidence: sourced
+    sources: [ xbuddy-drawing, page-mk4-2023 ]
+  display: { value: "3.5-inch colour touchscreen with a knob", confidence: sourced, sources: [ page-mk4-2023, handbook-mk4 ] }
+  probe:
+    value: "Load cell in the extruder; the nozzle touches the bed"
+    confidence: sourced
+    sources: [ page-mk4-2023, handbook-mk4 ]
+  motion: { value: "0.9° motors on X and Y", confidence: sourced, sources: [ page-mk4-2023 ] }
+  psu:
+    value: "240 W, custom made by Delta, with power panic"
+    confidence: sourced
+    sources: [ page-mk4-2023 ]
+    note: "The handbook gives the input as 100–240 VAC, 2.8 A at most."
+electronics_note: "The Nextruder has its own small board that joins the fans, sensors and heater to the main board."
+firmware:
+  mainboard:
+    name: Prusa-Firmware-Buddy
+    confidence: sourced
+    sources: [ gh-buddy ]
+    note: "The first GitHub release for the MK4 is 4.5.4, dated 2023-03-30."
+model: { status: wanted }
+sources:
+  - id: blog-mk4
+    title: "Prusa blog: Announcing Original Prusa MK4"
+    url: "https://blog.prusa3d.com/announcing-original-prusa-mk4_76585/"
+    archived_url: "https://web.archive.org/web/20230329161947/https://blog.prusa3d.com/announcing-original-prusa-mk4_76585/"
+    kind: manufacturer
+    date: "2023-03-29"
+    note: "Read 2026-12-24."
+  - id: blog-summer-2023
+    title: "Prusa blog: Summer update, MK4, XL and MMU3 (2023)"
+    url: "https://blog.prusa3d.com/prusa-summer-update-mk4-xl-mmu3-assembly-kits-and-more_79420/"
+    kind: manufacturer
+    date: "2023-06-15"
+    note: "Read 2026-12-24."
+  - id: blog-mk4s
+    title: "Prusa blog: The Original Prusa MK4S is here"
+    url: "https://blog.prusa3d.com/the-original-prusa-mk4s-is-here_100605/"
+    archived_url: "https://web.archive.org/web/20240812151037/https://blog.prusa3d.com/the-original-prusa-mk4s-is-here_100605/"
+    kind: manufacturer
+    date: "2024-08-12"
+    note: "Read 2026-12-24."
+  - id: page-mk4-2023
+    title: "Prusa: Original Prusa MK4 (archived 29 March 2023)"
+    url: "https://web.archive.org/web/20230329155940/https://www.prusa3d.com/product/original-prusa-mk4-2/"
+    kind: manufacturer
+    date: "2023-03-29"
+    note: "Specification table. Read 2026-12-24."
+  - id: page-xl-2024
+    title: "Prusa: Original Prusa XL, assembled (archived 3 April 2024)"
+    url: "https://web.archive.org/web/20240403141815/https://www.prusa3d.com/product/original-prusa-xl-assembled-single-toolhead-3d-printer/"
+    kind: manufacturer
+    date: "2024-04-03"
+    note: "Table comparing the XL and the MK4. Read 2026-12-24."
+  - id: handbook-mk4
+    title: "Prusa: 3D Printing Handbook for the MK4, version 1.01 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_mk4_en_1_01.pdf"
+    archived_url: "https://web.archive.org/web/20230331182913/https://www.prusa3d.com/downloads/manual/prusa3d_manual_mk4_en_1_01.pdf"
+    kind: manufacturer
+    date: "2023-03-30"
+    note: "Read 2026-12-24. The archived copy is the same file."
+  - id: xbuddy-drawing
+    title: "Prusa: xBuddy circuit diagram, revision 44 (PDF)"
+    url: "https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: gh-buddy
+    title: "GitHub: prusa3d/Prusa-Firmware-Buddy"
+    url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
+    kind: source-code
+    note: "Repository description and release list only. The code was not read. Read 2026-12-24."

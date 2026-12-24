@@ -1,0 +1,144 @@
+id: prusa
+name: Prusa Research
+aliases: [ Prusa, Prusa3D, Original Prusa ]
+summary: >-
+  Prague maker of FDM and resin printers, founded in 2012 by Josef Prusa. Its Original Prusa i3 line grew out of the
+  RepRap project. Prusa sells most models as a kit or built, and publishes printed parts and firmware for them.
+accent: "#d9531e"
+accent_dark: "#ff8a5c"
+kind: company
+status: active
+country: { value: Czech Republic, confidence: sourced, sources: [ about-prusa, wiki-prusa ] }
+city: { value: Prague, confidence: sourced, sources: [ about-prusa ] }
+founded: { value: 2012, confidence: sourced, sources: [ about-prusa, wiki-prusa ] }
+founders:
+  value: Josef Prusa
+  confidence: sourced
+  sources: [ about-prusa, wiki-prusa ]
+  note: "Prusa's own page says it began as a one-man startup."
+story: |
+  Josef Prusa found 3D printing as a student in Prague in 2009 and joined RepRap, the open-source printer project. He
+  founded Prusa Research in 2012.
+
+  The **Original Prusa i3 MK2** (2016) was followed by the **MK3** line (2017 to 2024). In March 2023 Prusa said it
+  had sold more than 350,000 MK3-line printers. The small **MINI** came in 2019, the **XL** with up to five toolheads
+  shipped in 2023, and the enclosed **CORE One** was announced in 2024.
+
+  Prusa changed how much it publishes. The older printers have their part files and boards on GitHub under GPL and
+  Creative Commons licences. For the MK4, XL and CORE One, less is out: printed parts, some circuit diagrams and, since
+  December 2025, the CORE One frame CAD. That CAD uses Prusa's own Open Community License, which does not allow selling
+  machines made from it without an agreement.
+links:
+  - { title: prusa3d.com, url: "https://www.prusa3d.com", kind: official }
+  - { title: Prusa Knowledge Base, url: "https://help.prusa3d.com", kind: docs }
+  - { title: Prusa blog, url: "https://blog.prusa3d.com", kind: official }
+  - { title: Open source at Prusa Research, url: "https://www.prusa3d.com/page/open-source-at-prusa-research_236812/", kind: docs }
+  - { title: prusa3d on GitHub, url: "https://github.com/prusa3d", kind: repo }
+community_repos:
+  - {
+      title: "prusa3d/Original-Prusa-i3: frame, heated bed and printed parts, MK2 to MK3S (GPL-2.0)",
+      url: "https://github.com/prusa3d/Original-Prusa-i3",
+      kind: repo
+    }
+  - {
+      title: "prusa3d/Original-Prusa-MINI: parts list, STEP and STL files (GPL-3.0)",
+      url: "https://github.com/prusa3d/Original-Prusa-MINI",
+      kind: repo
+    }
+  - {
+      title: "prusa3d/Prusa-Firmware: firmware for the 8-bit printers (GPL-3.0)",
+      url: "https://github.com/prusa3d/Prusa-Firmware",
+      kind: repo
+    }
+  - {
+      title: "prusa3d/Prusa-Firmware-Buddy: firmware for the 32-bit printers",
+      url: "https://github.com/prusa3d/Prusa-Firmware-Buddy",
+      kind: repo
+    }
+series:
+  - { id: mk, name: MK, summary: "Moving-bed printers, called i3 up to the MK3S+." }
+  - { id: mini, name: MINI, summary: "Small printers with a single arm." }
+  - { id: core-one, name: CORE One, summary: "Enclosed CoreXY printers with a steel shell." }
+  - { id: xl, name: XL, summary: "Large CoreXY printers that can swap toolheads." }
+  - { id: sl, name: SL, summary: "Resin printers." }
+  - { id: pro, name: Prusa Pro, summary: "Machines for industry." }
+family:
+  - { name: i3 MK2, machine: mk2, years: "2016–2017", series: mk }
+  - { name: i3 MK2S, machine: mk2s, years: "2017–2019", series: mk }
+  - { name: i3 MK2.5, years: "2017", series: mk, note: "Upgrade kit for the MK2 and MK2S." }
+  - { name: i3 MK3, machine: mk3, years: "2017–2019", series: mk }
+  - { name: i3 MK3S, machine: mk3s, years: "2019–2020", series: mk }
+  - { name: i3 MK3S+, machine: mk3s-plus, years: "2020–2024", series: mk }
+  - { name: MK4, machine: mk4, years: "2023–2024", series: mk }
+  - { name: MK3.9, years: "2023", series: mk, note: "Upgrade kit for the MK3S+ that keeps its motors." }
+  - { name: MK3.5, years: "2024", series: mk, note: "Upgrade kit for the MK3S and MK3S+." }
+  - { name: MK4S, machine: mk4s, years: "2024", series: mk }
+  - { name: MINI, machine: mini, years: "2019–2020", series: mini }
+  - { name: MINI+, machine: mini-plus, years: "2020", series: mini }
+  - { name: CORE One, machine: core-one, years: "2024", series: core-one }
+  - { name: CORE One+, years: "2025", series: core-one }
+  - { name: CORE One+ (Gen 2), years: "2026", series: core-one }
+  - { name: CORE One L, years: "2025", series: core-one, larger: true }
+  - { name: CORE One L+, years: "2026", series: core-one, larger: true }
+  - { name: XL, machine: xl, years: "2023–2026", series: xl }
+  - { name: XL+, years: "2026", series: xl }
+  - { name: SL1, years: "2018", series: sl }
+  - { name: SL1S SPEED, series: sl }
+  - { name: Pro HT90, years: "2024", series: pro }
+  - { name: Pro AFS, series: pro, note: "Automated print farm." }
+maintainers: [ ray ]
+sources:
+  - id: about-prusa
+    title: "Prusa: About us, with a company timeline"
+    url: "https://www.prusa3d.com/page/about-us_77/"
+    kind: manufacturer
+    note: "Founding, city, and the years of the HT90, CORE One+ and the 2026 models. Read 2026-12-24."
+  - id: wiki-prusa
+    title: "Wikipedia: Prusa Research"
+    url: "https://en.wikipedia.org/wiki/Prusa_Research"
+    kind: community
+    note: "Read 2026-12-24."
+  - id: blog-goodbye-mk3
+    title: "Prusa blog: Goodbye MK3"
+    url: "https://blog.prusa3d.com/goodbye-mk3-the-end-of-an-era-is-close-or-is-it_93213/"
+    archived_url: "https://web.archive.org/web/20240228214625/https://blog.prusa3d.com/goodbye-mk3-the-end-of-an-era-is-close-or-is-it_93213/"
+    kind: manufacturer
+    date: "2024-02-27"
+    note: "The MK3 line's dates. Read 2026-12-24."
+  - id: blog-mk4
+    title: "Prusa blog: Announcing Original Prusa MK4"
+    url: "https://blog.prusa3d.com/announcing-original-prusa-mk4_76585/"
+    archived_url: "https://web.archive.org/web/20230329161947/https://blog.prusa3d.com/announcing-original-prusa-mk4_76585/"
+    kind: manufacturer
+    date: "2023-03-29"
+    note: "MK3 line sales figure and the MK3.9 upgrade. Read 2026-12-24."
+  - id: blog-ocl
+    title: "Prusa blog: CORE One CAD files under the Open Community License"
+    url: "https://blog.prusa3d.com/core-one-cad-files-release-under-the-new-open-community-license-ocl_127290/"
+    archived_url: "https://web.archive.org/web/20251219144619/https://blog.prusa3d.com/core-one-cad-files-release-under-the-new-open-community-license-ocl_127290/"
+    kind: manufacturer
+    date: "2025-12-19"
+    note: "Read 2026-12-24."
+  - id: blog-mk35
+    title: "Prusa blog: Original Prusa MK3.5 upgrade"
+    url: "https://blog.prusa3d.com/prusa-mk35-upgrade-is-here_92040/"
+    kind: manufacturer
+    date: "2024-02-07"
+    note: "Read 2026-12-24."
+  - id: blog-sl1
+    title: "Prusa blog: Introducing Original Prusa SL1"
+    url: "https://blog.prusa3d.com/introducing-original-prusa-sl1-open-source-sla-3d-printer-by-josef-prusa_8844/"
+    kind: manufacturer
+    date: "2018-09-22"
+    note: "Read 2026-12-24."
+  - id: blog-core-one-l
+    title: "Prusa blog: Introducing the Prusa CORE One L"
+    url: "https://blog.prusa3d.com/think-big-print-big-introducing-the-prusa-core-one-l_124294/"
+    kind: manufacturer
+    date: "2025-10-31"
+    note: "Read 2026-12-24."
+  - id: open-source-prusa
+    title: "Prusa: Open source at Prusa Research"
+    url: "https://www.prusa3d.com/page/open-source-at-prusa-research_236812/"
+    kind: manufacturer
+    note: "Lists the files Prusa publishes for each printer. Read 2026-12-24."
