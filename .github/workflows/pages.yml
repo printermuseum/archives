@@ -40,7 +40,7 @@ jobs:
         run: node tools/export.mjs _site/api/v1
       - name: Build the site
         env:
-          SITE_BASE: /${{ github.event.repository.name }}/
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}/ # empty path on our own domain, /repo on github.io
         run: node site/build.mjs _site/api/v1 _site
       - if: ${{ !github.event.repository.private }}
         uses: actions/upload-pages-artifact@v3

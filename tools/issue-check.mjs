@@ -123,7 +123,7 @@ export function report({ body, labels }) {
     if (!brand) lines.push(`\n**Brand:** \`${draft.data.brand}\` is not in the archive yet, so a New brand issue is needed too.`);
     else if (brand.machines.some((m) => m.id === draft.data.id)) lines.push(`\n**Already archived:** \`${draft.path}\` exists. Is this a variant, or a fix to that page?`);
     const ajv = makeAjv();
-    const v = ajv.getSchema('https://printermuseum.github.io/archives/schema/machine.schema.json');
+    const v = ajv.getSchema('https://printermuseum.xyz/schema/machine.schema.json');
     const ok = v(draft.data);
     lines.push('', `<details><summary>Draft <code>${draft.path}</code> (${ok ? 'passes the schema' : 'schema problems: ' + v.errors.length})</summary>`, '', '```yaml', YAML.stringify(draft.data).trim(), '```', '', '</details>');
   }

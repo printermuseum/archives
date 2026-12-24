@@ -65,7 +65,7 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
   const warn = (file, msg) => warnings.push({ file: rel(file), msg });
 
   const check = (schemaId, data, file) => {
-    const v = ajv.getSchema(`https://printermuseum.github.io/archives/schema/${schemaId}.schema.json`);
+    const v = ajv.getSchema(`https://printermuseum.xyz/schema/${schemaId}.schema.json`);
     if (!v(data)) for (const e of v.errors) err(file, `${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? `: ${e.params.additionalProperty}` : ''}`);
   };
 

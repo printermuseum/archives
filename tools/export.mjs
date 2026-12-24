@@ -366,7 +366,7 @@ export function checkApi(files) {
   const ajv = makeAjv();
   const dir = path.join(ROOT, 'schema', 'api', `v${API_VERSION}`);
   for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.schema.json'))) ajv.addSchema(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
-  const id = (n) => `https://printermuseum.github.io/archives/schema/api/v${API_VERSION}/${n}.schema.json`;
+  const id = (n) => `https://printermuseum.xyz/schema/api/v${API_VERSION}/${n}.schema.json`;
   const errors = [];
   for (const [p, data] of files) {
     const which = p === 'index.json' ? 'index' : p.startsWith('brands/') ? 'brand' : p.startsWith('machines/') ? 'machine' : p.replace(/\.json$/, '');
