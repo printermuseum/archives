@@ -1,0 +1,233 @@
+id: ultimaker-2-extended
+brand: ultimaker
+name: 2 Extended
+tagline: The Ultimaker 2, 100 mm taller, 2015
+summary: The Ultimaker 2 made 100 mm taller, so it can print objects up to about 30 cm high. The rest of the published
+  specification matches the Ultimaker 2. Ultimaker announced it at CES in January 2015 together with the 2 Go.
+released:
+  value: '2015-04'
+  display: April 2015 (announced 6 January 2015)
+  confidence: sourced
+  sources:
+    - press-ces2015
+  note: The announcement gives pre-orders from March and availability from April 2015.
+discontinued:
+  value: '2020-10-06'
+  display: Listed as discontinued 6 October 2020; service ended 6 October 2021
+  confidence: sourced
+  sources:
+    - eos-2020
+    - eos-2020-page
+  note: Date of Ultimaker's notice. Sales may have stopped earlier.
+price:
+  value: 2495
+  display: €2,495 / US$3,030 excluding VAT
+  unit: EUR
+  confidence: sourced
+  sources:
+    - press-ces2015
+    - page-ext
+successor: ultimaker-2-extended-plus
+successor_note: Ultimaker sold an Extrusion Upgrade Kit from March 2016 that gives the 2 Extended the geared feeder,
+  swappable nozzles and airflow of the 2 Extended+.
+kinematics: cartesian-bed-z
+kinematics_note: The print head moves in X and Y on two crossed shafts. The bed moves in Z on a lead screw.
+frame: 'flat panels: aluminium composite front and back, acrylic sides'
+key_facts:
+  - value: 223 × 223 × 305
+    label: build volume, mm
+  - value: 100 °C
+    label: heated glass bed
+  - value: €2,495
+    label: excluding VAT
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Ultimaker published the parts, drawings and parts list on GitHub for non-commercial use. The
+    LICENSE file says: "All files are released according to the following license unless specified differently in
+    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". The electronics folders are
+    marked GPLv2 instead.'
+specs:
+  build_volume:
+    value:
+      x: 223
+      y: 223
+      z: 305
+    display: 223 × 223 × 305 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+  bed:
+    value: Heated glass plate held by clamps
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+  bed_levelling:
+    value: 'Assisted: 3 screws and a calibration card, guided by the display'
+    confidence: sourced
+    sources:
+      - manual-ext
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+  extruder:
+    value: Feeder on the back of the frame with a Bowden tube to the print head
+    confidence: sourced
+    sources:
+      - manual-ext
+      - um2e-bom
+  hotend:
+    value: One-piece nozzle and heater block, PTFE coupler, 24 V 25 W heater cartridge, PT100 sensor
+    confidence: sourced
+    sources:
+      - um2e-bom
+  max_hotend_temp:
+    value: 260
+    display: 260 °C (range 180–260 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+  max_bed_temp:
+    value: 100
+    display: 100 °C (range 50–100 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+    note: The safety page of the manual warns that the bed can reach up to 120 °C.
+  homing:
+    value: The head homes to the back left corner; one limit switch per axis
+    confidence: sourced
+    sources:
+      - manual-ext
+      - um2e-bom
+  max_speed:
+    value: 300
+    display: 30–300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-ext
+  layer_height:
+    value: 0.02–0.2 mm
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+  connectivity:
+    value: SD card; USB socket for firmware updates
+    confidence: sourced
+    sources:
+      - manual-ext
+  weight:
+    value: 12.0
+    display: 12.0 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+  footprint:
+    value: 357 × 342 × 488 mm
+    confidence: sourced
+    sources:
+      - page-ext
+electronics:
+  mainboard:
+    value: UltiMainboard v2.1.4
+    confidence: sourced
+    sources:
+      - um2e-bom
+      - um2e-repo
+  mcu:
+    confidence: needs-source
+    note: Not named in the manual or parts list. The board readme says the design is based on the Arduino Mega 2560.
+      The design files are GPLv2 and were not opened.
+  drivers:
+    confidence: needs-source
+    note: The parts list has no separate driver boards. No source read names the driver chip.
+  display:
+    value: OLED display with push-and-turn knob
+    confidence: sourced
+    sources:
+      - um2e-bom
+      - manual-ext
+  psu:
+    value: 221 W maximum, 100–240 V input
+    confidence: sourced
+    sources:
+      - page-ext
+      - manual-ext
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: needs-source
+    note: Ultimaker's public repositories include one called Ultimaker2Marlin (GPL-3.0). It was not opened, and the
+      manual only says that Cura installs the firmware.
+model:
+  status: wanted
+  note: 'Ultimaker''s own CAD exists: a STEP file and a drawing for most parts, and a parts list. No STEP file of
+    the whole machine was found in the repository. Licence, quoted from the repository: "All files are released according
+    to the following license unless specified differently in the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/".
+    That is CC BY-NC 3.0: a model made from these files must credit Ultimaker and stay non-commercial.'
+sources:
+  - id: press-ces2015
+    title: 'Ultimaker press: launch of the Ultimaker 2 Go and Ultimaker 2 Extended at CES (archived 17 October 2019)'
+    url: https://web.archive.org/web/20191017124220/https://press.ultimaker.com/ultimaker-announces-the-launch-of-the-ultimaker-2-go-and-ultimaker-2-extended-at-ces/
+    kind: manufacturer
+    date: '2015-01-06'
+    note: Read 2026-12-24.
+  - id: eos-2020
+    title: 'Ultimaker: Product Discontinuance Notice for the Original, 2, 2 Go and 2 Extended (PDF, archived 22 September
+      2021)'
+    url: https://web.archive.org/web/20210922175004/https://support.ultimaker.com/hc/en-us/article_attachments/360017266159/Product_Discontinuance_Notice.pdf
+    kind: manufacturer
+    date: '2020-10-06'
+    note: Read 2026-12-24.
+  - id: eos-2020-page
+    title: 'Ultimaker support: Discontinuance notice Ultimaker 2 Family and Ultimaker Original (archived 30 October
+      2020)'
+    url: https://web.archive.org/web/20201030173243/https://support.ultimaker.com/hc/en-us/articles/360016908619-Discontinuance-notice-Ultimaker-2-Family-and-Ultimaker-Original
+    kind: manufacturer
+    date: '2020-10-06'
+    note: Read 2026-12-24.
+  - id: page-ext
+    title: 'ultimaker.com: Ultimaker 2 Extended (archived 4 July 2015)'
+    url: https://web.archive.org/web/20150704121725/http://ultimaker.com:80/en/products/ultimaker-2-family/ultimaker-2-extended
+    kind: manufacturer
+    date: '2015-07-04'
+    note: Read 2026-12-24.
+  - id: manual-ext
+    title: Ultimaker 2 Extended User Manual v2.1 (archived 13 November 2018)
+    url: https://web.archive.org/web/20181113233227/https://ultimaker.com/download/18091/UserManual-UM2Extended-v2.1.pdf
+    kind: manufacturer
+    date: '2018-11-13'
+    note: Read 2026-12-24.
+  - id: um2e-bom
+    title: 'GitHub: Ultimaker 2 Extended parts list (BOM)'
+    url: https://github.com/Ultimaker/Ultimaker2Extended/blob/eb58c0701882eaa34b4c79bec236757eea339cd9/BOM/BOM%20ultimaker%202%20extended%20voor%20assemblage.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: um2e-repo
+    title: 'GitHub: Ultimaker/Ultimaker2Extended (eb58c07): Ultimaker 2 Extended hardware files, README and LICENSE'
+    url: https://github.com/Ultimaker/Ultimaker2Extended/tree/eb58c0701882eaa34b4c79bec236757eea339cd9
+    kind: manufacturer
+    note: Read 2026-12-24.

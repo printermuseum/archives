@@ -1,0 +1,152 @@
+id: s7
+brand: ultimaker
+name: S7
+tagline: Top S-line printer with a flexible build plate and air filter, 2023
+summary: Launched in January 2023 as the new top model of the S line. It has the same build volume as the S5 and adds
+  a flexible steel build plate held by magnets, a built-in air filter unit and an inductive sensor for bed levelling.
+  Ultimaker says print files made for the S5 also work on it.
+variants:
+  - id: pro-bundle
+    name: S7 Pro Bundle
+    differences: The S7 with the Material Station, which holds up to six spools and switches between them.
+    sources:
+      - press-s7
+released:
+  value: '2023-01-24'
+  display: 24 January 2023
+  confidence: sourced
+  sources:
+    - press-s7
+price:
+  confidence: needs-source
+  note: The press release gives no price and the product page asks buyers to request a quote.
+predecessor: s5
+kinematics: cartesian-bed-z
+key_facts:
+  - value: 330 × 240 × 300
+    label: build volume, mm
+  - value: 280 °C
+    label: maximum nozzle temperature
+  - value: 29.1 kg
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: Ultimaker's list of public GitHub repositories, read on 24 December 2026, has hardware files
+    for the Original through the 3 Extended, but none for the S7.
+specs:
+  build_volume:
+    value:
+      x: 330
+      y: 240
+      z: 300
+    display: 330 × 240 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - press-s7
+      - page-s7-2023
+  bed:
+    value: Flexible steel plate with PEI coating, held by 25 magnets and 4 pins
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  bed_levelling:
+    value: 'Automatic: an inductive sensor in the print head scans the bed'
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  nozzle:
+    value: 0.4
+    display: 0.4 mm included; 0.25, 0.6 and 0.8 mm available
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  extruder:
+    value: Two geared feeders for abrasive materials; dual print head
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  hotend:
+    value: Two swappable print cores with automatic nozzle lifting
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  max_hotend_temp:
+    value: 280
+    display: 280 °C (range 180–280 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  max_bed_temp:
+    confidence: needs-source
+    note: The May 2023 product page gives a heat-up time from 20 to 60 °C but no maximum temperature. No archived
+      S7 manual was found.
+  max_speed:
+    confidence: needs-source
+    note: Not given on the May 2023 product page. No archived S7 manual was found.
+  layer_height:
+    value: 0.02–0.2 mm with the 0.4 mm nozzle; up to 0.6 mm with the 0.8 mm nozzle
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  connectivity:
+    value: Wi-Fi (2.4 and 5 GHz), Ethernet, USB
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  weight:
+    value: 29.1
+    display: 29.1 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  footprint:
+    value: 495 × 585 × 800 mm with spool holder
+    confidence: sourced
+    sources:
+      - page-s7-2023
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named on the product page. No archived S7 manual was found.
+  display:
+    value: 4.7 in colour touchscreen
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  probe:
+    value: Inductive sensor in the print head
+    confidence: sourced
+    sources:
+      - page-s7-2023
+  psu:
+    value: 500 W maximum
+    confidence: sourced
+    sources:
+      - page-s7-2023
+model:
+  status: wanted
+  note: No CAD files from the maker were found. A model would have to be drawn from measurements.
+sources:
+  - id: press-s7
+    title: 'UltiMaker press: UltiMaker launches the S7 (archived 29 January 2023)'
+    url: https://web.archive.org/web/20230129230840/https://press.ultimaker.com/ultimaker-launches-the-s7---the-new-flagship-s-series-3d-printer/
+    kind: manufacturer
+    date: '2023-01-24'
+    note: Read 2026-12-24.
+  - id: page-s7-2023
+    title: 'ultimaker.com: UltiMaker S7 (archived 13 May 2023)'
+    url: https://web.archive.org/web/20230513031343/https://ultimaker.com/3d-printers/s-series/ultimaker-s7/
+    kind: manufacturer
+    date: '2023-05-13'
+    note: Read 2026-12-24.

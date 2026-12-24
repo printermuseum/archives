@@ -1,0 +1,243 @@
+id: ultimaker-2-plus
+brand: ultimaker
+name: 2+
+tagline: The Ultimaker 2 with a geared feeder and swappable nozzles, 2016
+summary: The January 2016 update of the Ultimaker 2. It has a geared feeder, better part cooling and nozzles that
+  can be swapped. The nozzle holder is the Olsson Block, invented by Anders Olsson; Ultimaker says the changes were
+  inspired by its user community.
+released:
+  value: '2016-01-05'
+  display: 5 January 2016
+  confidence: sourced
+  sources:
+    - blog-2plus
+    - press-ces2016
+discontinued:
+  value: '2021-12'
+  display: No longer sold by 30 December 2021
+  confidence: sourced
+  sources:
+    - eos-2plus
+  note: Date of Ultimaker's notice page. Sales may have stopped earlier. Service was promised until 1 January 2025.
+price:
+  value: 2499
+  display: US$2,499 excluding VAT (May 2016)
+  unit: USD
+  confidence: sourced
+  sources:
+    - spec-2plus
+    - spec-go
+  note: The euro price was €1,895 excluding VAT in July 2017.
+predecessor: ultimaker-2
+successor: ultimaker-2-plus-connect
+kinematics: cartesian-bed-z
+kinematics_note: The print head moves in X and Y on two crossed shafts. The bed moves in Z on a lead screw.
+frame: 'flat panels: aluminium composite front, back, top and bottom, acrylic sides'
+key_facts:
+  - value: 0.25–0.8 mm
+    label: swappable nozzles
+  - value: 35 W
+    label: nozzle heater
+  - value: US$2,499
+    label: May 2016
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Ultimaker published the parts, drawings and parts list on GitHub for non-commercial use. The
+    LICENSE file says: "All files are released according to the following license unless specified differently in
+    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". The electronics folders are
+    marked GPLv2 instead.'
+specs:
+  build_volume:
+    value:
+      x: 223
+      y: 223
+      z: 205
+    display: 223 × 223 × 205 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+      - manual-2plus
+  bed:
+    value: Heated glass plate held by clamps
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+  bed_levelling:
+    value: 'Assisted: the printer moves to three points and the user turns the knobs'
+    confidence: sourced
+    sources:
+      - spec-2plus
+  nozzle:
+    value: 0.4
+    display: 0.4 mm fitted; 0.25, 0.6 and 0.8 mm included
+    unit: mm
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+  extruder:
+    value: Geared feeder with adjustable tension and a Bowden tube to the print head
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - blog-2plus
+      - um2p-bom
+  hotend:
+    value: Olsson block with swappable brass nozzles, TFM coupler, 24 V 35 W heater cartridge, PT100 sensor
+    confidence: sourced
+    sources:
+      - blog-2plus
+      - um2p-bom
+  max_hotend_temp:
+    value: 260
+    display: 260 °C (range 180–260 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+  max_bed_temp:
+    value: 100
+    display: 100 °C (range 50–100 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+  max_speed:
+    value: 300
+    display: 30–300 mm/s head travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+    note: Material flow is up to 16 mm³/s with the 0.4 mm nozzle and 24 mm³/s with the 0.8 mm nozzle.
+  layer_height:
+    value: 0.02–0.2 mm with the 0.4 mm nozzle; up to 0.6 mm with the 0.8 mm nozzle
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+  connectivity:
+    value: SD card; USB cable in the box
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+  weight:
+    value: 11.3
+    display: 11.3 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+      - manual-2plus
+  footprint:
+    value: 342 × 357 × 388 mm; 342 × 493 × 588 mm with Bowden tube and spool holder
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+electronics:
+  mainboard:
+    value: UltiMainboard v2.1.4
+    confidence: sourced
+    sources:
+      - um2p-bom
+      - um2p-repo
+  mcu:
+    confidence: needs-source
+    note: Not named in the manual or parts list. The board readme says the design is based on the Arduino Mega 2560.
+      The design files are GPLv2 and were not opened.
+  drivers:
+    confidence: needs-source
+    note: The parts list has no separate driver boards. No source read names the driver chip.
+  display:
+    value: OLED display with push-and-turn knob
+    confidence: sourced
+    sources:
+      - um2p-bom
+  psu:
+    value: 24 V DC, 9.2 A (221 W), 100–240 V input
+    confidence: sourced
+    sources:
+      - spec-2plus
+      - sheet-2plus
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: needs-source
+    note: Ultimaker's public repositories include one called Ultimaker2Marlin (GPL-3.0). It was not opened, and the
+      manual only says that Cura installs the firmware.
+model:
+  status: wanted
+  note: 'Ultimaker''s own CAD exists: the whole machine in one zipped STEP file ("Main assembly Ultimaker 2+.zip"),
+    a STEP file for most parts and a parts list with materials. Licence, quoted from the repository: "All files are
+    released according to the following license unless specified differently in the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/".
+    That is CC BY-NC 3.0: a model made from these files must credit Ultimaker and stay non-commercial.'
+sources:
+  - id: blog-2plus
+    title: 'Ultimaker blog: Launch of the Ultimaker 2+ and Ultimaker 2 Extended+ (archived 13 February 2016)'
+    url: https://web.archive.org/web/20160213052141/https://ultimaker.com/en/blog/18697-launch-of-the-ultimaker-2-plus-and-ultimaker-2-extended-plus
+    kind: manufacturer
+    date: '2016-01-05'
+    note: Read 2026-12-24.
+  - id: press-ces2016
+    title: 'Ultimaker press: two new 3D printers at CES Las Vegas 2016 (archived 17 October 2019)'
+    url: https://web.archive.org/web/20191017135434/https://press.ultimaker.com/ultimaker-launches-two-new-3d-printers-at-ces-las-vegas-2016/
+    kind: manufacturer
+    date: '2016-01-05'
+    note: Read 2026-12-24.
+  - id: eos-2plus
+    title: 'Ultimaker support: Product Discontinuance Notice, Ultimaker 2+ (archived 29 January 2022)'
+    url: https://web.archive.org/web/20220129014727/https://support.ultimaker.com/hc/en-us/articles/4414103710226-Product-Discontinuance-Notice-Ultimaker-2-
+    kind: manufacturer
+    date: '2021-12-30'
+    note: Read 2026-12-24.
+  - id: spec-2plus
+    title: 'ultimaker.com: Ultimaker 2+ and 2 Extended+ specifications (archived 27 May 2016)'
+    url: https://web.archive.org/web/20160527133139/https://ultimaker.com/en/products/ultimaker-2-plus/specifications
+    kind: manufacturer
+    date: '2016-05-27'
+    note: Read 2026-12-24.
+  - id: spec-go
+    title: 'ultimaker.com: Ultimaker 2 Go specifications (archived 10 July 2017)'
+    url: https://web.archive.org/web/20170710074159/https://ultimaker.com/en/products/ultimaker-2-go/specifications
+    kind: manufacturer
+    date: '2017-07-10'
+    note: Read 2026-12-24.
+  - id: sheet-2plus
+    title: Ultimaker 2+ specification sheet (archived 13 November 2018)
+    url: https://web.archive.org/web/20181113232418/https://ultimaker.com/download/22173/Ultimaker%202+%20specification%20sheet.pdf
+    kind: manufacturer
+    date: '2018-11-13'
+    note: Read 2026-12-24.
+  - id: manual-2plus
+    title: Ultimaker 2+ user manual (archived 13 November 2018)
+    url: https://web.archive.org/web/20181113232031/https://ultimaker.com/download/19573/UserManual_UM2+_EN.pdf
+    kind: manufacturer
+    date: '2018-11-13'
+    note: Read 2026-12-24.
+  - id: um2p-bom
+    title: 'GitHub: Ultimaker 2+ parts list (BOM)'
+    url: https://github.com/Ultimaker/Ultimaker2Plus/blob/830bcb6203b9c5c9794401b153fd75a019132bd2/BOM/BOM%20Ultimaker%202%2B.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: um2p-repo
+    title: 'GitHub: Ultimaker/Ultimaker2Plus (830bcb6): Ultimaker 2+ hardware files, README and LICENSE'
+    url: https://github.com/Ultimaker/Ultimaker2Plus/tree/830bcb6203b9c5c9794401b153fd75a019132bd2
+    kind: manufacturer
+    note: Read 2026-12-24.

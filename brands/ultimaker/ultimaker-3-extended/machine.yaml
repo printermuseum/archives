@@ -1,0 +1,209 @@
+id: ultimaker-3-extended
+brand: ultimaker
+name: 3 Extended
+tagline: The Ultimaker 3, 100 mm taller, 2016
+summary: The Ultimaker 3 made 100 mm taller, for objects up to 30 cm high. It has the same two swappable print cores,
+  automatic bed levelling and network printing.
+released:
+  value: '2016-10-18'
+  display: 18 October 2016 (launch event)
+  confidence: sourced
+  sources:
+    - blog-um3
+  note: The day it was shown. The first shipping date was not found.
+discontinued:
+  value: '2021-12'
+  display: No longer sold by 30 December 2021
+  confidence: sourced
+  sources:
+    - eos-um3
+  note: Date of Ultimaker's notice page. Sales may have stopped earlier. Service was promised until 1 January 2025.
+price:
+  value: 4295
+  display: US$4,295 excluding VAT
+  unit: USD
+  confidence: sourced
+  sources:
+    - spec-um3
+    - toms-um3
+    - spec-go
+  note: The euro price was €3,695 excluding VAT in July 2017.
+kinematics: cartesian-bed-z
+kinematics_note: The print head moves in X and Y on two crossed shafts. The bed moves in Z on a lead screw.
+frame: 'flat panels: aluminium composite front, back and top, frosted acrylic sides'
+key_facts:
+  - value: 215 × 215 × 300
+    label: build volume, mm
+  - value: '2'
+    label: swappable print cores
+  - value: US$4,295
+    label: excluding VAT
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Ultimaker published the parts, drawings and parts list on GitHub for non-commercial use. The
+    LICENSE file says: "All files are released according to the following license unless specified differently in
+    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". The electronics folders are
+    marked GPLv2 instead. Ultimaker released these files on 18 October 2017, a year after the printer.'
+specs:
+  build_volume:
+    value:
+      x: 215
+      y: 215
+      z: 300
+    display: 215 × 215 × 300 mm with one nozzle; 197 × 215 × 300 mm with both
+    unit: mm
+    confidence: sourced
+    sources:
+      - spec-um3
+  bed:
+    value: Heated glass plate
+    confidence: sourced
+    sources:
+      - spec-um3
+  bed_levelling:
+    value: 'Automatic: a capacitive sensor in the print head measures the bed'
+    confidence: sourced
+    sources:
+      - spec-um3
+      - um3e-bom
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (two AA print cores and one BB print core included)
+    unit: mm
+    confidence: sourced
+    sources:
+      - spec-um3
+      - um3e-bom
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - spec-um3
+  extruder:
+    value: Two geared feeders with Bowden tubes to a dual print head
+    confidence: sourced
+    sources:
+      - spec-um3
+      - um3e-bom
+  hotend:
+    value: Two swappable print cores; the parts list includes a lifting switch for the nozzles
+    confidence: sourced
+    sources:
+      - spec-um3
+      - um3e-bom
+  max_hotend_temp:
+    value: 280
+    display: 280 °C (range 180–280 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - spec-um3
+      - toms-um3
+  max_bed_temp:
+    value: 100
+    display: 100 °C (range 20–100 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - spec-um3
+  max_speed:
+    value: 300
+    display: 30–300 mm/s head travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - spec-um3
+    note: Material flow is up to 16 mm³/s with the 0.4 mm nozzle.
+  layer_height:
+    value: 0.02–0.2 mm
+    confidence: sourced
+    sources:
+      - spec-um3
+  connectivity:
+    value: Wi-Fi, Ethernet, USB stick
+    confidence: sourced
+    sources:
+      - spec-um3
+  weight:
+    value: 11.3
+    display: 11.3 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - spec-um3
+  footprint:
+    value: 342 × 380 × 489 mm; 342 × 505 × 688 mm with Bowden tubes and spool holder
+    confidence: sourced
+    sources:
+      - spec-um3
+electronics:
+  mainboard:
+    value: Ultimainboard (part 1548), with an Olimex A20 board
+    confidence: sourced
+    sources:
+      - um3e-bom
+  mcu:
+    confidence: needs-source
+    note: Not named in the specifications or parts list. The board design files are GPLv2 and were not opened.
+  drivers:
+    confidence: needs-source
+    note: The parts list has no separate driver boards. No source read names the driver chip.
+  display:
+    value: White OLED display with a front knob
+    confidence: sourced
+    sources:
+      - um3e-bom
+  probe:
+    value: Capacitive sensor in the print head
+    confidence: sourced
+    sources:
+      - spec-um3
+  psu:
+    value: 24 V DC, 9.2 A (221 W), 100–240 V input
+    confidence: sourced
+    sources:
+      - spec-um3
+model:
+  status: wanted
+  note: 'Ultimaker''s own CAD exists: the whole machine in one zipped STEP file ("9511.STEP.zip"), a STEP file for
+    most parts and a parts list with materials. Licence, quoted from the repository: "All files are released according
+    to the following license unless specified differently in the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/".
+    That is CC BY-NC 3.0: a model made from these files must credit Ultimaker and stay non-commercial.'
+sources:
+  - id: blog-um3
+    title: 'Ultimaker blog: The Ultimaker 3 unveiled in NYC (archived 13 November 2018)'
+    url: https://web.archive.org/web/20181113225043/https://ultimaker.com/en/blog/23450-the-ultimaker-3-unveiled-in-nyc
+    kind: manufacturer
+    date: '2016-10-27'
+    note: Read 2026-12-24.
+  - id: eos-um3
+    title: 'Ultimaker support: Product Discontinuance Notice, Ultimaker 3 (archived 29 January 2022)'
+    url: https://web.archive.org/web/20220129003038/https://support.ultimaker.com/hc/en-us/articles/4414091197970-Product-Discontinuance-Notice-Ultimaker-3
+    kind: manufacturer
+    date: '2021-12-30'
+    note: Read 2026-12-24.
+  - id: spec-um3
+    title: 'ultimaker.com: Ultimaker 3 and 3 Extended specifications (archived 31 January 2017)'
+    url: https://web.archive.org/web/20170131165220/https://ultimaker.com/en/products/ultimaker-3/specifications
+    kind: manufacturer
+    date: '2017-01-31'
+    note: Read 2026-12-24.
+  - id: toms-um3
+    title: 'Tom''s Guide: Ultimaker 3 3D Printer Review (archived 1 May 2018)'
+    url: https://web.archive.org/web/20180501004738/https://www.tomsguide.com/us/ultimaker-3-3d-printer,review-4131.html
+    kind: review
+    date: '2017-01-13'
+    note: Read 2026-12-24.
+  - id: spec-go
+    title: 'ultimaker.com: Ultimaker 2 Go specifications (archived 10 July 2017)'
+    url: https://web.archive.org/web/20170710074159/https://ultimaker.com/en/products/ultimaker-2-go/specifications
+    kind: manufacturer
+    date: '2017-07-10'
+    note: Read 2026-12-24.
+  - id: um3e-bom
+    title: 'GitHub: Ultimaker 3 Extended parts list (BOM)'
+    url: https://github.com/Ultimaker/Ultimaker3Extended/blob/96a578a52fc33270c7bef43bf60e181662f1c7fc/BOM/BOM%20Ultimaker%203%20extended.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

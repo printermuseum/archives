@@ -1,0 +1,252 @@
+id: ultimaker-2
+brand: ultimaker
+name: '2'
+tagline: Ultimaker's first ready-made printer, 2013
+summary: Ultimaker's second printer and its first that came built rather than as a kit. Flat aluminium-composite and
+  frosted acrylic panels replaced the plywood. It added a heated glass bed, a built-in display with a push-and-turn
+  knob, and a slightly larger print area in the same size of frame.
+released:
+  value: '2013-09'
+  display: September 2013
+  confidence: sourced
+  sources:
+    - tweakers
+    - page-um2-2013
+  note: Tweakers reported it as released on 22 September 2013.
+discontinued:
+  value: '2020-10-06'
+  display: Listed as discontinued 6 October 2020; service ended 6 October 2021
+  confidence: sourced
+  sources:
+    - eos-2020
+    - eos-2020-page
+  note: Date of Ultimaker's notice. Sales may have stopped earlier.
+price:
+  value: 1895
+  display: €1,895 excluding VAT
+  unit: EUR
+  confidence: sourced
+  sources:
+    - page-um2-2013
+    - tweakers
+    - page-um2-2015
+successor: ultimaker-2-plus
+successor_note: Ultimaker sold an Extrusion Upgrade Kit from March 2016 that gives the 2 the geared feeder, swappable
+  nozzles and airflow of the 2+.
+kinematics: cartesian-bed-z
+kinematics_note: The print head moves in X and Y on two crossed shafts. The bed moves in Z on a lead screw.
+frame: 'flat panels: aluminium composite front and back, frosted acrylic sides'
+key_facts:
+  - value: €1,895
+    label: excluding VAT, at launch
+  - value: 11.2 kg
+    label: weight
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Ultimaker published the parts, drawings and parts list on GitHub for non-commercial use. The
+    LICENSE file says: "All files are released according to the following license unless specified differently in
+    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". The electronics folders are
+    marked GPLv2 instead. Many of the drawing sheets also carry a printed line reading "All rights are reserved",
+    which does not match the LICENSE file.'
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 230
+          y: 225
+          z: 205
+        display: 230 × 225 × 205 mm
+        sources:
+          - page-um2-2013
+          - tweakers
+        note: At launch.
+      - value:
+          x: 223
+          y: 223
+          z: 205
+        display: 223 × 223 × 205 mm
+        sources:
+          - page-um2-2015
+          - manual-um2
+        note: In later material.
+  bed:
+    value: Heated glass plate held by clamps
+    confidence: sourced
+    sources:
+      - manual-um2
+      - um2-bom
+      - page-um2-2015
+  bed_levelling:
+    value: 'Assisted: 3 screws and a calibration card, guided by the display'
+    confidence: sourced
+    sources:
+      - manual-um2
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-um2-2015
+      - manual-um2
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-um2-2015
+      - manual-um2
+  extruder:
+    value: Feeder on the back of the frame with a Bowden tube to the print head
+    confidence: sourced
+    sources:
+      - manual-um2
+      - um2-bom
+  hotend:
+    value: One-piece nozzle and heater block, PTFE coupler, 24 V 25 W heater cartridge, PT100 sensor
+    confidence: sourced
+    sources:
+      - um2-bom
+  max_hotend_temp:
+    value: 260
+    display: 260 °C (range 180–260 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-um2-2015
+      - manual-um2
+  max_bed_temp:
+    value: 100
+    display: 100 °C (range 50–100 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-um2-2015
+      - manual-um2
+    note: The safety page of the manual warns that the bed can reach up to 120 °C.
+  homing:
+    value: The head homes to the back left corner; one limit switch per axis
+    confidence: sourced
+    sources:
+      - manual-um2
+      - um2-bom
+  max_speed:
+    value: 300
+    display: 30–300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-um2-2015
+      - manual-um2
+    note: The manual gives travel moves up to 350 mm/s.
+  layer_height:
+    value: 0.02–0.2 mm
+    confidence: sourced
+    sources:
+      - page-um2-2015
+      - manual-um2
+    note: The listed presets run from 0.04 to 0.2 mm; "up to 20 micron" is the stated limit.
+  connectivity:
+    value: SD card; USB socket for firmware updates
+    confidence: sourced
+    sources:
+      - manual-um2
+  weight:
+    value: 11.2
+    display: 11.2 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-um2-2015
+      - manual-um2
+  footprint:
+    value: 357 × 342 × 388 mm
+    confidence: sourced
+    sources:
+      - page-um2-2015
+      - manual-um2
+electronics:
+  mainboard:
+    value: UltiMainboard v2.1.1
+    confidence: sourced
+    sources:
+      - um2-bom
+    note: The repository also holds a v2.1.4 board, which is not in the parts list read.
+  mcu:
+    confidence: needs-source
+    note: Not named in the manual or parts list. The board readme says the design is based on the Arduino Mega 2560.
+      The design files are GPLv2 and were not opened.
+  drivers:
+    confidence: needs-source
+    note: The parts list has no separate driver boards. No source read names the driver chip.
+  display:
+    value: OLED display with push-and-turn knob
+    confidence: sourced
+    sources:
+      - um2-bom
+      - manual-um2
+  psu:
+    value: 24 V supply, 221 W maximum, 100–240 V input
+    confidence: sourced
+    sources:
+      - manual-um2
+      - um2-bom
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: needs-source
+    note: Ultimaker's public repositories include one called Ultimaker2Marlin (GPL-3.0). It was not opened, and the
+      manual only says that Cura installs the firmware.
+model:
+  status: wanted
+  note: 'Ultimaker''s own CAD exists: an assembly in one STEP file ("Assembly UM2 stepfile.STEP"), a STEP file for
+    most parts and a parts list. Licence, quoted from the repository: "All files are released according to the following
+    license unless specified differently in the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/".
+    That is CC BY-NC 3.0: a model made from these files must credit Ultimaker and stay non-commercial.'
+sources:
+  - id: tweakers
+    title: 'Tweakers: Ultimaker komt met nieuwe 3d-printer (archived 25 June 2015)'
+    url: https://web.archive.org/web/20150625020903/http://tweakers.net/nieuws/91438/ultimaker-komt-met-nieuwe-3d-printer.html
+    kind: review
+    date: '2013-09-22'
+    note: Read 2026-12-24.
+  - id: page-um2-2013
+    title: 'ultimaker.com: Ultimaker 2 (archived 9 October 2013)'
+    url: https://web.archive.org/web/20131009012104/https://www.ultimaker.com/pages/our-printers/ultimaker-2
+    kind: manufacturer
+    date: '2013-10-09'
+    note: Read 2026-12-24.
+  - id: eos-2020
+    title: 'Ultimaker: Product Discontinuance Notice for the Original, 2, 2 Go and 2 Extended (PDF, archived 22 September
+      2021)'
+    url: https://web.archive.org/web/20210922175004/https://support.ultimaker.com/hc/en-us/article_attachments/360017266159/Product_Discontinuance_Notice.pdf
+    kind: manufacturer
+    date: '2020-10-06'
+    note: Read 2026-12-24.
+  - id: eos-2020-page
+    title: 'Ultimaker support: Discontinuance notice Ultimaker 2 Family and Ultimaker Original (archived 30 October
+      2020)'
+    url: https://web.archive.org/web/20201030173243/https://support.ultimaker.com/hc/en-us/articles/360016908619-Discontinuance-notice-Ultimaker-2-Family-and-Ultimaker-Original
+    kind: manufacturer
+    date: '2020-10-06'
+    note: Read 2026-12-24.
+  - id: page-um2-2015
+    title: 'ultimaker.com: Ultimaker 2 (archived 22 April 2015)'
+    url: https://web.archive.org/web/20150422065205/https://ultimaker.com/en/products/ultimaker-2-family/ultimaker-2
+    kind: manufacturer
+    date: '2015-04-22'
+    note: Read 2026-12-24.
+  - id: manual-um2
+    title: Ultimaker 2 User Manual v2.1 (archived 13 November 2018)
+    url: https://web.archive.org/web/20181113233037/https://ultimaker.com/download/18090/UserManual-UM2-v2.1.pdf
+    kind: manufacturer
+    date: '2018-11-13'
+    note: Read 2026-12-24.
+  - id: um2-bom
+    title: 'GitHub: Ultimaker 2 parts list (BOM)'
+    url: https://github.com/Ultimaker/Ultimaker2/blob/de64dcd8bf8bc56c8d8938633f78e01e7babd376/_BOM/BOM%20ultimaker%202.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

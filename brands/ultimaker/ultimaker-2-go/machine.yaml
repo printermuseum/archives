@@ -1,0 +1,242 @@
+id: ultimaker-2-go
+brand: ultimaker
+name: 2 Go
+tagline: Small Ultimaker 2 with a travel case, 2015
+summary: A small, light version of the Ultimaker 2, sold with a travel case. It has no heated bed; the glass plate
+  is used with blue tape. Ultimaker announced it at CES in January 2015 together with the 2 Extended.
+released:
+  value: '2015-04'
+  display: April 2015 (announced 6 January 2015)
+  confidence: sourced
+  sources:
+    - press-ces2015
+  note: The announcement gives pre-orders from March and availability from April 2015.
+discontinued:
+  value: '2020-10-06'
+  display: Listed as discontinued 6 October 2020; service ended 6 October 2021
+  confidence: sourced
+  sources:
+    - eos-2020
+    - eos-2020-page
+  note: Date of Ultimaker's notice. Sales may have stopped earlier.
+price:
+  value: 1195
+  display: €1,195 / US$1,450 excluding VAT
+  unit: EUR
+  confidence: sourced
+  sources:
+    - press-ces2015
+    - page-go
+kinematics: cartesian-bed-z
+kinematics_note: The print head moves in X and Y on two crossed shafts. The bed moves in Z on a lead screw.
+frame: 'flat panels: aluminium composite front and back, frosted acrylic sides'
+key_facts:
+  - value: 120 × 120 × 115
+    label: build volume, mm
+  - value: 6.2 kg
+    label: weight
+  - value: €1,195
+    label: excluding VAT
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Ultimaker published the parts, drawings and parts list on GitHub for non-commercial use. The
+    LICENSE file says: "All files are released according to the following license unless specified differently in
+    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". The electronics folders are
+    marked GPLv2 instead.'
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 115
+    display: 120 × 120 × 115 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-go
+      - manual-go
+      - spec-go
+  bed:
+    value: Unheated glass plate, used with blue tape
+    confidence: sourced
+    sources:
+      - page-go
+      - spec-go
+      - press-ces2015
+  bed_levelling:
+    value: 'Assisted: the printer moves to three points and the user turns the knobs'
+    confidence: sourced
+    sources:
+      - spec-go
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-go
+      - manual-go
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-go
+      - manual-go
+  extruder:
+    value: Feeder on the back of the frame with a Bowden tube to the print head
+    confidence: sourced
+    sources:
+      - manual-go
+      - um2go-bom
+  hotend:
+    value: One-piece nozzle and heater block, PTFE coupler, 24 V 25 W heater cartridge, PT100 sensor
+    confidence: sourced
+    sources:
+      - um2go-bom
+  max_hotend_temp:
+    value: 260
+    display: 260 °C (range 180–260 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-go
+      - manual-go
+  homing:
+    value: The head homes to the back left corner; one limit switch per axis
+    confidence: sourced
+    sources:
+      - manual-go
+      - um2go-bom
+  max_speed:
+    value: 300
+    display: 30–300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-go
+      - manual-go
+    note: The manual gives travel moves up to 350 mm/s.
+  layer_height:
+    value: 0.02–0.2 mm
+    confidence: sourced
+    sources:
+      - spec-go
+      - manual-go
+  connectivity:
+    value: SD card; USB cable in the box
+    confidence: sourced
+    sources:
+      - manual-go
+      - page-go
+  weight:
+    value: 6.2
+    display: 6.2 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-go
+      - manual-go
+      - spec-go
+  footprint:
+    confidence: disputed
+    values:
+      - value: 258 × 250 × 287.5 mm
+        sources:
+          - page-go
+          - manual-go
+      - value: 255 × 280 × 287 mm
+        sources:
+          - spec-go
+electronics:
+  mainboard:
+    value: UltiMainboard v2.1.4
+    confidence: sourced
+    sources:
+      - um2go-bom
+      - um2go-repo
+  mcu:
+    confidence: needs-source
+    note: Not named in the manual or parts list. The board readme says the design is based on the Arduino Mega 2560.
+      The design files are GPLv2 and were not opened.
+  drivers:
+    confidence: needs-source
+    note: The parts list has no separate driver boards. No source read names the driver chip.
+  display:
+    value: OLED display with push-and-turn knob
+    confidence: sourced
+    sources:
+      - um2go-bom
+  psu:
+    confidence: disputed
+    values:
+      - value: 120 W maximum, 100–240 V input
+        sources:
+          - page-go
+          - manual-go
+      - value: 24 V DC, 9.2 A (221 W), 100–240 V input
+        sources:
+          - spec-go
+        note: The same figures as on the larger printers.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: needs-source
+    note: Ultimaker's public repositories include one called Ultimaker2Marlin (GPL-3.0). It was not opened, and the
+      manual only says that Cura installs the firmware.
+model:
+  status: wanted
+  note: 'Ultimaker''s own CAD exists: a STEP file and a drawing for most parts, and a parts list. No STEP file of
+    the whole machine was found in the repository. Licence, quoted from the repository: "All files are released according
+    to the following license unless specified differently in the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/".
+    That is CC BY-NC 3.0: a model made from these files must credit Ultimaker and stay non-commercial.'
+sources:
+  - id: press-ces2015
+    title: 'Ultimaker press: launch of the Ultimaker 2 Go and Ultimaker 2 Extended at CES (archived 17 October 2019)'
+    url: https://web.archive.org/web/20191017124220/https://press.ultimaker.com/ultimaker-announces-the-launch-of-the-ultimaker-2-go-and-ultimaker-2-extended-at-ces/
+    kind: manufacturer
+    date: '2015-01-06'
+    note: Read 2026-12-24.
+  - id: eos-2020
+    title: 'Ultimaker: Product Discontinuance Notice for the Original, 2, 2 Go and 2 Extended (PDF, archived 22 September
+      2021)'
+    url: https://web.archive.org/web/20210922175004/https://support.ultimaker.com/hc/en-us/article_attachments/360017266159/Product_Discontinuance_Notice.pdf
+    kind: manufacturer
+    date: '2020-10-06'
+    note: Read 2026-12-24.
+  - id: eos-2020-page
+    title: 'Ultimaker support: Discontinuance notice Ultimaker 2 Family and Ultimaker Original (archived 30 October
+      2020)'
+    url: https://web.archive.org/web/20201030173243/https://support.ultimaker.com/hc/en-us/articles/360016908619-Discontinuance-notice-Ultimaker-2-Family-and-Ultimaker-Original
+    kind: manufacturer
+    date: '2020-10-06'
+    note: Read 2026-12-24.
+  - id: page-go
+    title: 'ultimaker.com: Ultimaker 2 Go (archived 4 July 2015)'
+    url: https://web.archive.org/web/20150704121319/http://ultimaker.com:80/en/products/ultimaker-2-family/ultimaker-2-go
+    kind: manufacturer
+    date: '2015-07-04'
+    note: Read 2026-12-24.
+  - id: manual-go
+    title: Ultimaker 2 Go User Manual v2.1 (archived 13 November 2018)
+    url: https://web.archive.org/web/20181113232856/https://ultimaker.com/download/18089/UserManual-UM2Go-v2.1.pdf
+    kind: manufacturer
+    date: '2018-11-13'
+    note: Read 2026-12-24.
+  - id: spec-go
+    title: 'ultimaker.com: Ultimaker 2 Go specifications (archived 10 July 2017)'
+    url: https://web.archive.org/web/20170710074159/https://ultimaker.com/en/products/ultimaker-2-go/specifications
+    kind: manufacturer
+    date: '2017-07-10'
+    note: Read 2026-12-24.
+  - id: um2go-bom
+    title: 'GitHub: Ultimaker 2 Go parts list (BOM)'
+    url: https://github.com/Ultimaker/Ultimaker2Go/blob/b9a1bd0ce6d664a192067781673fec3aa40ad01d/BOM/BOM%20Ultimaker%202%20Go%20voor%20assemblage.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: um2go-repo
+    title: 'GitHub: Ultimaker/Ultimaker2Go (b9a1bd0): Ultimaker 2 Go hardware files, README and LICENSE'
+    url: https://github.com/Ultimaker/Ultimaker2Go/tree/b9a1bd0ce6d664a192067781673fec3aa40ad01d
+    kind: manufacturer
+    note: Read 2026-12-24.

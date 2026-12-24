@@ -1,0 +1,395 @@
+id: original
+brand: ultimaker
+name: Original
+aliases:
+  - Ultimaker (2011)
+  - Ultimaker Protobox
+  - UMO
+tagline: Laser-cut birch plywood kit, first shipped May 2011
+summary: 'Ultimaker''s first printer: a kit with a frame of 6 mm laser-cut birch plywood. A light print head moves
+  in X and Y and is fed through a Bowden tube, while the bed moves in Z. Pre-orders opened in March 2011 and the first
+  kits shipped on 13 May 2011. It was sold simply as the Ultimaker until the Ultimaker 2 came out in 2013. Ultimaker
+  published its part files, drawings and parts list for non-commercial use.'
+variants:
+  - id: kit
+    name: DIY kit
+    differences: The complete kit, built by the buyer. No soldering, sawing or drilling.
+    sources:
+      - shop-2011
+  - id: laserless-kit
+    name: Laser-less kit
+    differences: The kit without the laser-cut parts, for people who cut their own. €1,094 in October 2012, €100 less
+      than the full kit.
+    sources:
+      - shop-laserless
+  - id: assembled
+    name: Fully assembled
+    differences: The October 2013 product page says it was "Available as DIY kit or fully assembled".
+    sources:
+      - page-2013
+  - id: dual-extrusion
+    name: Dual extrusion pack
+    differences: Ultimaker's add-on for a second extruder. Discontinued with the printer.
+    sources:
+      - page-2013
+      - eos-2020-page
+  - id: heated-bed
+    name: Heated bed upgrade
+    differences: Ultimaker's add-on with a heated bed. The user manual gives 50–110 °C for the bed, and 24 V DC, 9.2
+      A for the supply.
+    sources:
+      - hbu-repo
+      - user-manual
+      - eos-2020-page
+released:
+  value: '2011-05-13'
+  display: 13 May 2011 (first kits shipped; pre-orders from 28 March 2011)
+  confidence: sourced
+  sources:
+    - blog-shipped
+    - blog-preorder
+discontinued:
+  value: '2020-10-06'
+  display: Listed as discontinued 6 October 2020; service ended 6 October 2021
+  confidence: sourced
+  sources:
+    - eos-2020
+    - eos-2020-page
+  note: Date of Ultimaker's notice. Sales may have stopped earlier.
+price:
+  value: 1194
+  display: €1,194 (kit, October 2011)
+  unit: EUR
+  confidence: sourced
+  sources:
+    - shop-2011
+  note: The page does not say if VAT is included. The October 2013 product page gives €1,194 excluding VAT. In January
+    2015 it was €995 excluding VAT.
+successor: original-plus
+kinematics: cartesian-bed-z
+kinematics_note: The print head moves in X and Y on two crossed shafts. The bed moves in Z on a lead screw.
+frame: laser-cut birch plywood, 6 mm panels
+key_facts:
+  - value: 6 mm
+    label: birch plywood panels
+  - value: '578'
+    label: parts in the parts list
+  - value: €1,194
+    label: kit, 2011
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Ultimaker published the parts, drawings and parts list on GitHub for non-commercial use. The
+    LICENSE file says: "All files are released according to the following license unless specified differently in
+    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". In 2014 Ultimaker wrote that
+    its printers "are open hardware, the design files are published for non-commercial usage". Many of the drawing
+    sheets also carry a printed line reading "All rights are reserved", which does not match the LICENSE file.'
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 210
+          y: 210
+          z: 220
+        display: 210 × 210 × 220 mm
+        sources:
+          - shop-2011
+          - wiki-specs
+        note: As given in 2011 and 2012.
+      - value:
+          x: 210
+          y: 210
+          z: 205
+        display: 210 × 210 × 205 mm
+        sources:
+          - page-2013
+          - user-manual
+          - page-2015
+          - spec-2017
+        note: As given from 2013 on.
+    note: Ultimaker gave a taller Z in its first years. No source read says why it changed.
+  bed:
+    value: Unheated acrylic plate, used with blue tape
+    confidence: sourced
+    sources:
+      - spec-2017
+      - shop-2011
+      - shop-laserless
+      - draw-platform
+    note: The 2011 shop page says 6 mm acrylic and the October 2012 one says 10 mm. The 2013 drawing of part 1114
+      shows a 242 × 242 × 10 mm PMMA plate.
+  bed_levelling:
+    value: Manual, by screws at the corners, guided by the Cura wizard
+    confidence: sourced
+    sources:
+      - user-manual
+      - spec-2017
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop-2011
+      - user-manual
+      - umo-bom
+  filament:
+    value: 2.85
+    display: 2.85 mm (often called 3 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - user-manual
+      - page-2015
+  extruder:
+    value: Geared feeder on the frame with a Bowden tube to the print head
+    confidence: sourced
+    sources:
+      - shop-2011
+      - umo-bom
+  hotend:
+    value: Brass nozzle, aluminium heater block, PEEK isolator, 18 V 40 W heater cartridge, thermocouple
+    confidence: sourced
+    sources:
+      - umo-bom
+      - shop-2011
+    note: Parts list numbers 1049, 1052, 1054, 1067 and 1073. The October 2012 shop page calls the hot end of that
+      time version 2.
+  max_hotend_temp:
+    value: 260
+    display: 260 °C (range 180–260 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - user-manual
+      - page-2015
+      - spec-2017
+  homing:
+    value: Mechanical switches at both ends of X, Y and Z; the head homes to the front left corner
+    confidence: sourced
+    sources:
+      - shop-2011
+      - user-manual
+  max_speed:
+    value: 300
+    display: 30–300 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-2013
+      - user-manual
+      - page-2015
+    note: The user manual gives travel moves up to 350 mm/s. Ultimaker's wiki gives about 400 mm/s.
+  layer_height:
+    value: 0.02–0.2 mm
+    confidence: sourced
+    sources:
+      - user-manual
+      - spec-2017
+  connectivity:
+    value: USB; SD card through the UltiController
+    confidence: sourced
+    sources:
+      - shop-2011
+      - user-manual
+      - page-2015
+    note: The UltiController (display, knob and SD slot) was "available soon" in October 2011 and an €80 option in
+      April 2013. By January 2015 it came with the kit.
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 9
+        display: about 9 kg
+        sources:
+          - wiki-specs
+        note: Ultimaker's wiki, Protobox v1.0.
+      - value: 11.5
+        display: 11.5 kg
+        sources:
+          - spec-2017
+  footprint:
+    value: 342 × 357 × 388 mm; 342 × 560 × 650 mm with Bowden tube and spool holder
+    confidence: sourced
+    sources:
+      - spec-2017
+    note: The user manual gives the same frame size, and 342 × 544 × 565 mm with the UltiController, spool holder
+      and guide tube. The 2013 page gives 358 × 338 × 389 mm.
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with the Ultimaker shield, v1.5.7 in the parts list
+    confidence: sourced
+    sources:
+      - umo-bom
+      - draw-electronics
+    note: 'The shield version changed over time: v1.5.3 in October 2011, v1.5.4 in October 2012, and v1.5.6 in an
+      undated kit list on the wiki.'
+  drivers:
+    value: stepstick
+    display: 4 plug-in stepper drivers (A4988)
+    confidence: sourced
+    sources:
+      - draw-electronics
+      - draw-driver
+      - shop-2011
+    note: The 2011 shop page calls them Pololu stepper drivers.
+  display:
+    value: UltiController with knob and SD card slot
+    confidence: sourced
+    sources:
+      - page-2015
+      - shop-2013
+    note: An extra at first; see Connectivity.
+  motion:
+    value: 1.8° motors, 1/16 microstepping, Z lead screw with 3 mm pitch, MXL belts
+    confidence: sourced
+    sources:
+      - blog-preorder
+      - draw-motor
+      - umo-bom
+  motor_current:
+    value: 1.68
+    display: 1.68 A rated (X and Y motors)
+    unit: A
+    confidence: sourced
+    sources:
+      - draw-motor
+    note: The rating of the motor, not the current the drivers were set to.
+  psu:
+    value: 19 V DC, 6.32 A (120 W), 100–240 V input
+    confidence: sourced
+    sources:
+      - user-manual
+      - spec-2017
+      - umo-bom
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - user-manual
+    note: The user manual has Cura load the Marlin firmware on first use. Which firmware the 2011 kits used was not
+      found.
+workflow:
+  - step: Slicing
+    text: ReplicatorG in 2011; Cura by April 2013 (shop pages).
+    alive: true
+  - step: Printing
+    text: Over USB, or from SD card with the UltiController.
+    alive: true
+model:
+  status: wanted
+  note: 'Ultimaker''s own CAD exists: a STEP file and a drawing for nearly every part, a numbered parts list, and
+    the whole machine in one STEP file, "Total UMOr.STEP", which sits in the Ultimaker 2 repository. Licence, quoted
+    from the repository: "All files are released according to the following license unless specified differently in
+    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". That is CC BY-NC 3.0: a model
+    made from these files must credit Ultimaker and stay non-commercial.'
+sources:
+  - id: shop-2011
+    title: 'Ultimaker shop: Complete Ultimaker Kit (Beta) (archived 25 October 2011)'
+    url: https://web.archive.org/web/20111025150516/https://shop.ultimaker.com/en/ultimaker-kits/ultimaker-kit-new.html
+    kind: manufacturer
+    date: '2011-10-25'
+    note: Read 2026-12-24.
+  - id: shop-laserless
+    title: 'Ultimaker shop: Laser less Ultimaker Kit (Beta) (archived 19 October 2012)'
+    url: https://web.archive.org/web/20121019092315/https://shop.ultimaker.com/en/laserless-ultimaker-kit-new.html
+    kind: manufacturer
+    date: '2012-10-19'
+    note: Read 2026-12-24.
+  - id: page-2013
+    title: 'ultimaker.com: Ultimaker Original (archived 22 October 2013)'
+    url: https://web.archive.org/web/20131022224334/https://www.ultimaker.com/pages/our-printers/ultimaker-original
+    kind: manufacturer
+    date: '2013-10-22'
+    note: Read 2026-12-24.
+  - id: eos-2020-page
+    title: 'Ultimaker support: Discontinuance notice Ultimaker 2 Family and Ultimaker Original (archived 30 October
+      2020)'
+    url: https://web.archive.org/web/20201030173243/https://support.ultimaker.com/hc/en-us/articles/360016908619-Discontinuance-notice-Ultimaker-2-Family-and-Ultimaker-Original
+    kind: manufacturer
+    date: '2020-10-06'
+    note: Read 2026-12-24.
+  - id: hbu-repo
+    title: 'GitHub: Ultimaker/HeatedBedUpgrade (d1629da): Original heated bed upgrade hardware files, README and LICENSE'
+    url: https://github.com/Ultimaker/HeatedBedUpgrade/tree/d1629da3c9ba94f2b2ca9bd0f5d5f87d9c913994
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: user-manual
+    title: Ultimaker Original User Manual, English version 1.1 (archived 16 March 2015)
+    url: https://web.archive.org/web/20150316105632/https://ultimaker.com/download/172/Ultimaker_Original_User_Manual.pdf
+    kind: manufacturer
+    date: '2015-03-16'
+    note: Read 2026-12-24.
+  - id: blog-shipped
+    title: 'Ultimaker blog: The first Ultimakers shipped today (archived 17 May 2011)'
+    url: https://web.archive.org/web/20110517100418/http://blog.ultimaker.com:80/2011/05/13/the-first-ultimakers-shipped-today/?
+    kind: manufacturer
+    date: '2011-05-13'
+    note: Read 2026-12-24.
+  - id: blog-preorder
+    title: 'Ultimaker blog: Ultimaker available for pre-order (archived 4 April 2011)'
+    url: https://web.archive.org/web/20110404003702/http://blog.ultimaker.com:80/2011/03/28/ultimaker-available-for-pre-order/
+    kind: manufacturer
+    date: '2011-03-28'
+    note: The lead screw pitch and microstepping are in a reply by co-founder Erik de Bruijn under the post. Read
+      2026-12-24.
+  - id: eos-2020
+    title: 'Ultimaker: Product Discontinuance Notice for the Original, 2, 2 Go and 2 Extended (PDF, archived 22 September
+      2021)'
+    url: https://web.archive.org/web/20210922175004/https://support.ultimaker.com/hc/en-us/article_attachments/360017266159/Product_Discontinuance_Notice.pdf
+    kind: manufacturer
+    date: '2020-10-06'
+    note: Read 2026-12-24.
+  - id: wiki-specs
+    title: 'Ultimaker wiki: Ultimaker specs and features (archived 13 March 2012)'
+    url: https://web.archive.org/web/20120313150137/http://wiki.ultimaker.com/Ultimaker_specs_and_features
+    kind: manufacturer
+    date: '2012-03-13'
+    note: Ultimaker's own wiki. The page describes the Ultimaker Protobox v1.0. Read 2026-12-24.
+  - id: page-2015
+    title: 'ultimaker.com: Ultimaker Original family (archived 15 January 2015)'
+    url: https://web.archive.org/web/20150115070154/http://ultimaker.com:80/en/products/ultimaker-original
+    kind: manufacturer
+    date: '2015-01-15'
+    note: Read 2026-12-24.
+  - id: spec-2017
+    title: 'ultimaker.com: Ultimaker Original and Original+ specifications (archived 10 July 2017)'
+    url: https://web.archive.org/web/20170710074416/https://ultimaker.com/en/products/ultimaker-original/specifications
+    kind: manufacturer
+    date: '2017-07-10'
+    note: Read 2026-12-24.
+  - id: draw-platform
+    title: 'GitHub: Ultimaker Original drawing, build platform 1114'
+    url: https://github.com/Ultimaker/UltimakerOriginal/blob/d72cd54202f0661c90d9c63fb5d4a42622985606/1114_Build_Platform_Acryllic/B1114-A2P-A.PDF
+    kind: manufacturer
+    date: '2013-03-20'
+    note: Read 2026-12-24.
+  - id: umo-bom
+    title: 'GitHub: Ultimaker Original parts list (BOM)'
+    url: https://github.com/Ultimaker/UltimakerOriginal/blob/d72cd54202f0661c90d9c63fb5d4a42622985606/BOM/Ultimaker%20Original%20BOM.xlsx
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: draw-electronics
+    title: 'GitHub: Ultimaker Original drawing, electronics 1.5.7 assembled 1077'
+    url: https://github.com/Ultimaker/UltimakerOriginal/blob/d72cd54202f0661c90d9c63fb5d4a42622985606/1077/B1077-A1A-A.PDF
+    kind: manufacturer
+    date: '2013-05-13'
+    note: Read 2026-12-24.
+  - id: draw-driver
+    title: 'GitHub: Ultimaker Original drawing, A4988 stepper driver schematic'
+    url: https://github.com/Ultimaker/UltimakerOriginal/blob/d72cd54202f0661c90d9c63fb5d4a42622985606/1098_Stepper_Driver/A4988.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: shop-2013
+    title: 'Ultimaker shop: Complete Ultimaker DIY-Kit (archived 23 April 2013)'
+    url: https://web.archive.org/web/20130423155600/https://shop.ultimaker.com/en/ultimaker-kits/ultimaker-kit-new.html?options=cart
+    kind: manufacturer
+    date: '2013-04-23'
+    note: Read 2026-12-24.
+  - id: draw-motor
+    title: 'GitHub: Ultimaker Original drawing, X and Y motor 1082'
+    url: https://github.com/Ultimaker/UltimakerOriginal/blob/d72cd54202f0661c90d9c63fb5d4a42622985606/1082_X%2CY-Motor/B1082-Z1P-A.PDF
+    kind: manufacturer
+    note: Read 2026-12-24.

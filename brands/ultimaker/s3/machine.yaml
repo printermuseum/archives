@@ -1,0 +1,179 @@
+id: s3
+brand: ultimaker
+name: S3
+tagline: Smaller S-line printer with dual extrusion, 2019
+summary: A desktop printer with two extruders, launched in September 2019 as the smaller partner of the S5. It has
+  a touchscreen, hardened feeder wheels for abrasive filament, and sensors that pause the print when a spool runs
+  out.
+released:
+  value: '2019-09-24'
+  display: 24 September 2019
+  confidence: sourced
+  sources:
+    - press-s3
+price:
+  value: 4395
+  display: €3,995 / US$4,395
+  unit: USD
+  confidence: sourced
+  sources:
+    - press-s3
+  note: The press release does not mention tax.
+kinematics: cartesian-bed-z
+key_facts:
+  - value: 230 × 190 × 200
+    label: build volume, mm (2023 page)
+  - value: 140 °C
+    label: maximum bed temperature
+  - value: US$4,395
+    label: at launch
+flags:
+  open_hardware: none
+  open_hardware_note: Ultimaker's list of public GitHub repositories, read on 24 December 2026, has hardware files
+    for the Original through the 3 Extended, but none for the S3.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 230
+          y: 192
+          z: 200
+        display: 230 × 192 × 200 mm
+        sources:
+          - manual-s3-s5
+      - value:
+          x: 230
+          y: 190
+          z: 200
+        display: 230 × 190 × 200 mm
+        sources:
+          - page-s3-2023
+    note: 'Both sources give the same size in inches: 9 × 7.4 × 7.9 in.'
+  bed:
+    value: Heated glass plate
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+      - page-s3-2023
+  bed_levelling:
+    value: 'Automatic: a capacitive sensor in the print head scans the bed'
+    confidence: sourced
+    sources:
+      - page-s3-2023
+      - press-s3
+  nozzle:
+    value: 0.4
+    display: 0.4 mm included; 0.25, 0.6 and 0.8 mm sold separately
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+      - page-s3-2023
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - press-s3
+      - page-s3-2023
+  extruder:
+    value: Two geared feeders with hardened steel wheels and flow sensors; dual print head
+    confidence: sourced
+    sources:
+      - press-s3
+      - page-s3-2023
+  hotend:
+    value: Two swappable print cores with automatic nozzle lifting
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+      - page-s3-2023
+  max_hotend_temp:
+    value: 280
+    display: 280 °C (range 180–280 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-s3-2023
+  max_bed_temp:
+    value: 140
+    display: 140 °C (range 20–140 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+      - page-s3-2023
+  max_speed:
+    confidence: needs-source
+    note: 'The specifications give material flow instead: up to 24 mm³/s. No head speed was found on the product page
+      or in the manual.'
+  layer_height:
+    value: 0.02–0.2 mm with the 0.4 mm nozzle; up to 0.6 mm with the 0.8 mm nozzle
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+      - page-s3-2023
+  connectivity:
+    value: Wi-Fi, Ethernet, USB port
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+  weight:
+    value: 14.4
+    display: 14.4 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+      - page-s3-2023
+  footprint:
+    value: 394 × 489 × 637 mm with Bowden tubes and spool holder
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+      - page-s3-2023
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named on the product page or in the user manual.
+  display:
+    value: 4.7 in colour touchscreen
+    confidence: sourced
+    sources:
+      - page-s3-2023
+  probe:
+    value: Capacitive sensor in the print head
+    confidence: sourced
+    sources:
+      - page-s3-2023
+  psu:
+    value: 350 W maximum, 100–240 V input
+    confidence: sourced
+    sources:
+      - manual-s3-s5
+      - page-s3-2023
+model:
+  status: wanted
+  note: No CAD files from the maker were found. A model would have to be drawn from measurements.
+sources:
+  - id: press-s3
+    title: 'Ultimaker press: Ultimaker S3 launch (archived 14 October 2019)'
+    url: https://web.archive.org/web/20191014104315/https://press.ultimaker.com/ultimaker-expands-s-line-product-family-with-ultimaker-s3/
+    kind: manufacturer
+    date: '2019-09-24'
+    note: Read 2026-12-24.
+  - id: manual-s3-s5
+    title: Ultimaker S3 and S5 installation and user manual v2.4, January 2020 (archived 2 March 2022)
+    url: https://web.archive.org/web/20220302120344/https://support.ultimaker.com/hc/en-us/article_attachments/360010642079/User-manual-Ultimaker-S3-S5-v2.4.pdf
+    kind: manufacturer
+    date: '2020-01'
+    note: Read 2026-12-24.
+  - id: page-s3-2023
+    title: 'ultimaker.com: UltiMaker S3 (archived 13 May 2023)'
+    url: https://web.archive.org/web/20230513103803/https://ultimaker.com/3d-printers/s-series/ultimaker-s3/
+    kind: manufacturer
+    date: '2023-05-13'
+    note: Read 2026-12-24.

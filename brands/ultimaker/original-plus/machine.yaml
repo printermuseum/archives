@@ -1,0 +1,281 @@
+id: original-plus
+brand: ultimaker
+name: Original+
+aliases:
+  - Ultimaker Original Plus
+  - UMO+
+tagline: The wooden kit with a heated bed and new electronics, 2014
+summary: 'The 2014 update of the wooden Ultimaker kit. It keeps the birch plywood frame and adds a heated glass bed,
+  a new main board and a 24 V supply. It has the same six panels as the Original, by part number. It was Ultimaker''s
+  last kit: the notice that ended it says the company no longer offers any DIY kits.'
+released:
+  value: 2014
+  display: '2014'
+  confidence: sourced
+  sources:
+    - eos-plus-page
+    - assembly-v2
+  note: The month was not found.
+discontinued:
+  confidence: disputed
+  values:
+    - value: '2021-04-01'
+      display: 1 April 2021
+      sources:
+        - eos-plus-pdf
+      note: The date printed on the notice.
+    - value: '2022-04'
+      display: April 2022
+      sources:
+        - eos-plus-page
+      note: The page was updated on 5 April 2022 and gives the end of service as 1 April 2025.
+  note: The notice is dated April 2021 but speaks of October 2021 as past, and says service runs 3 years, to April
+    2025. The printed year may be a typing error.
+price:
+  value: 1195
+  display: €1,195 excluding VAT (January 2015)
+  unit: EUR
+  confidence: sourced
+  sources:
+    - page-2015
+  note: The price in the earliest page read. The launch price in 2014 was not found. It was €995 excluding VAT in
+    July 2017.
+predecessor: original
+kinematics: cartesian-bed-z
+kinematics_note: The print head moves in X and Y on two crossed shafts. The bed moves in Z on a lead screw.
+frame: laser-cut birch plywood, 6 mm panels
+key_facts:
+  - value: 100 °C
+    label: heated glass bed
+  - value: '662'
+    label: parts in the parts list
+  - value: €1,195
+    label: kit, 2015
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Ultimaker published the parts, drawings and parts list on GitHub for non-commercial use. The
+    LICENSE file says: "All files are released according to the following license unless specified differently in
+    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". The electronics folders are
+    marked GPLv2 instead. Many of the drawing sheets also carry a printed line reading "All rights are reserved",
+    which does not match the LICENSE file.'
+specs:
+  build_volume:
+    value:
+      x: 210
+      y: 210
+      z: 205
+    display: 210 × 210 × 205 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - assembly-v2
+      - page-2015
+      - spec-2017
+  bed:
+    value: Heated glass plate on an aluminium base plate
+    confidence: sourced
+    sources:
+      - spec-2017
+      - umop-bom
+      - draw-plate
+  bed_levelling:
+    value: Manual, by screws, guided by the Cura wizard
+    confidence: sourced
+    sources:
+      - spec-2017
+      - user-manual
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2015
+      - umop-bom
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2015
+      - spec-2017
+  extruder:
+    value: Geared feeder on the frame with a Bowden tube to the print head
+    confidence: sourced
+    sources:
+      - umop-bom
+  hotend:
+    value: Brass nozzle, aluminium heater block, PEEK isolator, 24 V 40 W heater cartridge, PT100 sensor
+    confidence: sourced
+    sources:
+      - umop-bom
+      - draw-pt100
+  max_hotend_temp:
+    value: 260
+    display: 260 °C (range 180–260 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-2015
+      - spec-2017
+  max_bed_temp:
+    value: 100
+    display: 100 °C (range 50–100 °C)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-2015
+      - spec-2017
+  max_speed:
+    value: 300
+    display: 30–300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - assembly-v2
+      - page-2015
+  layer_height:
+    value: 0.02–0.2 mm
+    confidence: sourced
+    sources:
+      - spec-2017
+  connectivity:
+    value: SD card; USB cable in the box
+    confidence: sourced
+    sources:
+      - page-2015
+      - umop-bom
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 9
+        display: 9 kg
+        sources:
+          - assembly-v2
+      - value: 10.5
+        display: 10.5 kg
+        sources:
+          - spec-2017
+  footprint:
+    value: 342 × 357 × 388 mm; 342 × 560 × 650 mm with Bowden tube and spool holder
+    confidence: sourced
+    sources:
+      - spec-2017
+      - assembly-v2
+electronics:
+  mainboard:
+    value: UltiMainboard v2.1.1
+    confidence: sourced
+    sources:
+      - umop-bom
+      - umop-repo
+    note: Its readme says the design is based on Ultimaker's v1.5.7 board and the Arduino Mega 2560.
+  mcu:
+    confidence: needs-source
+    note: The board readme only says the design is based on the Arduino Mega 2560. The board's own design files are
+      GPLv2 and were not opened.
+  drivers:
+    confidence: needs-source
+    note: The parts list has no separate driver boards. No source read names the driver chip.
+  display:
+    value: UltiController with knob and SD card slot
+    confidence: sourced
+    sources:
+      - page-2015
+      - umop-bom
+  motion:
+    value: Z motor with built-in TR 8×8 (P2) lead screw; MXL belts
+    confidence: sourced
+    sources:
+      - draw-zmotor
+      - umop-bom
+  motor_current:
+    value: 1.68
+    display: 1.68 A rated
+    unit: A
+    confidence: sourced
+    sources:
+      - draw-zmotor
+      - draw-motor
+    note: The rating of the motors, not the current the board was set to.
+  psu:
+    value: 24 V DC, 9.2 A (221 W), 100–240 V input
+    confidence: sourced
+    sources:
+      - spec-2017
+      - umop-bom
+model:
+  status: wanted
+  note: 'Ultimaker''s own CAD exists: a STEP file and a drawing for most parts, laser-cut files for every panel and
+    a numbered parts list. No STEP file of the whole machine was found; the one of the Original in the Ultimaker 2
+    repository is the nearest. Licence, quoted from the repository: "All files are released according to the following
+    license unless specified differently in the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/".
+    That is CC BY-NC 3.0: a model made from these files must credit Ultimaker and stay non-commercial.'
+sources:
+  - id: eos-plus-page
+    title: 'Ultimaker support: Product Discontinuance Notice, Ultimaker Original+ (archived 16 June 2022)'
+    url: https://web.archive.org/web/20220616070436/https://support.ultimaker.com/hc/en-us/articles/4626321592476-Product-Discontinuance-Notice-Ultimaker-Original-
+    kind: manufacturer
+    date: '2022-04-05'
+    note: Read 2026-12-24.
+  - id: assembly-v2
+    title: Ultimaker Original+ assembly manual, English version 2.0 (GitHub)
+    url: https://github.com/Ultimaker/Ultimaker-Original-Plus/blob/c73bdd2e8ec295966ecd3ed69c7c476434579040/Buildmanual%20UM%20Original%20%2B%20v2.pdf
+    kind: manufacturer
+    date: 2014
+    note: Read 2026-12-24.
+  - id: eos-plus-pdf
+    title: 'Ultimaker: Product discontinuance notice, Ultimaker Original+ (PDF, archived 16 June 2022)'
+    url: https://web.archive.org/web/20220616071124/https://support.ultimaker.com/hc/en-us/article_attachments/4626346197916/Product_discontinuance_notice_-_Ultimaker_OriginalPlus.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: page-2015
+    title: 'ultimaker.com: Ultimaker Original family (archived 15 January 2015)'
+    url: https://web.archive.org/web/20150115070154/http://ultimaker.com:80/en/products/ultimaker-original
+    kind: manufacturer
+    date: '2015-01-15'
+    note: Read 2026-12-24.
+  - id: spec-2017
+    title: 'ultimaker.com: Ultimaker Original and Original+ specifications (archived 10 July 2017)'
+    url: https://web.archive.org/web/20170710074416/https://ultimaker.com/en/products/ultimaker-original/specifications
+    kind: manufacturer
+    date: '2017-07-10'
+    note: Read 2026-12-24.
+  - id: umop-bom
+    title: 'GitHub: Ultimaker Original+ parts list (BOM)'
+    url: https://github.com/Ultimaker/Ultimaker-Original-Plus/blob/c73bdd2e8ec295966ecd3ed69c7c476434579040/BOM/BOM%20Ultimaker%20Original%2B.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: draw-plate
+    title: 'GitHub: Ultimaker Original+ drawing, print table base plate 1818'
+    url: https://github.com/Ultimaker/Ultimaker-Original-Plus/blob/c73bdd2e8ec295966ecd3ed69c7c476434579040/1818%20Print%20Table%20Base%20Plate/B1818-B.PDF
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: user-manual
+    title: Ultimaker Original User Manual, English version 1.1 (archived 16 March 2015)
+    url: https://web.archive.org/web/20150316105632/https://ultimaker.com/download/172/Ultimaker_Original_User_Manual.pdf
+    kind: manufacturer
+    date: '2015-03-16'
+    note: Read 2026-12-24.
+  - id: draw-pt100
+    title: 'GitHub: Ultimaker Original+ drawing, PT100 B sensor 1185'
+    url: https://github.com/Ultimaker/Ultimaker-Original-Plus/blob/c73bdd2e8ec295966ecd3ed69c7c476434579040/1185_PT100_B_sensor_%28x1%29/B1185-B2P-A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: umop-repo
+    title: 'GitHub: Ultimaker/Ultimaker-Original-Plus (c73bdd2): Ultimaker Original+ hardware files, README and LICENSE'
+    url: https://github.com/Ultimaker/Ultimaker-Original-Plus/tree/c73bdd2e8ec295966ecd3ed69c7c476434579040
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: draw-zmotor
+    title: 'GitHub: Ultimaker Original+ drawing, Z motor with lead screw 1159'
+    url: https://github.com/Ultimaker/Ultimaker-Original-Plus/blob/c73bdd2e8ec295966ecd3ed69c7c476434579040/1159_Z-Motor_with_Trapezoidal_Lead_Srew_%28x1%29/B1159-B2P-A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: draw-motor
+    title: 'GitHub: Ultimaker Original drawing, X and Y motor 1082'
+    url: https://github.com/Ultimaker/UltimakerOriginal/blob/d72cd54202f0661c90d9c63fb5d4a42622985606/1082_X%2CY-Motor/B1082-Z1P-A.PDF
+    kind: manufacturer
+    note: Read 2026-12-24.
