@@ -109,7 +109,7 @@ function rows(group, labels, sources) {
   }
   return { html, missing };
 }
-const sourceList = (S) => (S.length ? `<section id="sources"><h2>Sources</h2><ol class="sources">${S.map((s, i) => `<li id="s${i + 1}">${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}${s.archived_url ? ` <a class="quiet" href="${esc(s.archived_url)}">archived copy</a>` : ''}${s.date ? ` <span class="quiet">read ${esc(s.date)}</span>` : ''}</li>`).join('')}</ol></section>` : '');
+const sourceList = (S) => (S.length ? `<section id="sources"><h2>Sources</h2><ol class="sources">${S.map((s, i) => `<li id="s${i + 1}">${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}${s.archived_url ? ` <a class="quiet" href="${esc(s.archived_url)}">archived copy</a>` : ''}${s.date ? ` <span class="quiet">${esc(s.date)}</span>` : ''}</li>`).join('')}</ol></section>` : '');
 
 // ---- Page frame
 const NAV = [['', 'Timeline'], ['brands/', 'Brands'], ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['about/', 'About']];
@@ -200,21 +200,22 @@ const fileUrl = (f) => (f.download ? apiUrl(f.download) : f.download_url || f.or
 async function machine(key) {
   const m = read(`machines/${key}.json`);
   const S = m.sources;
-  const stock = m.photos.filter((p) => p.stock);
+  const clean = m.photos.filter((p) => p.stock && p.background === 'plain');
+  const stock = clean.length ? clean : m.photos.filter((p) => p.stock);
   const src = (p) => p.src || `assets/brands/${key}/photos/${p.file}`;
   const shots = [];
   for (const p of stock) if (fs.existsSync(path.join(api, src(p)))) shots.push([p, await picture(src(p), 1100)]);
   const main = shots.find(([p]) => src(p) === m.picture?.src) || shots[0];
   const v = m.build_volume?.value;
-  const chips = [m.flags.maker_closed, m.flags.cloud_dead ? 'Cloud service is offline' : '', m.flags.open_hardware_note || (m.flags.open_hardware ? 'Open hardware' : '')].filter((x) => typeof x === 'string' && x);
+  const chips = [m.flags.maker_closed, m.flags.cloud_dead ? 'Cloud service is offline' : '', m.flags.open_hardware || m.flags.open_hardware_note ? 'Open hardware' : ''].filter((x) => typeof x === 'string' && x);
   const id = rows({ released: m.released, discontinued: m.discontinued, price: m.price }, F.identity, S);
   const { build_volume: bv, ...specs } = m.specs || {};
   const sp = rows(v && !bv?.note && bv?.confidence === 'sourced' ? specs : m.specs, F.specs, S);
   const el = rows(m.electronics, F.electronics, S);
   const shape = `<div class="fact"><dt>Motion</dt><dd>${esc(F.kinematics[m.kinematics] || m.kinematics)}</dd></div>${m.frame ? `<div class="fact"><dt>Frame</dt><dd>${esc(m.frame)}</dd></div>` : ''}`;
   let body = `<header class="hero"><div class="plinth">${main ? `<img src="${main[1].url}" width="${main[1].w}" height="${main[1].h}" alt="${esc(main[0].alt || main[0].caption)}">` : '<span class="nopic">No picture yet. <a href="' + REPO + '/issues/new/choose">Have one?</a></span>'}</div>
-  <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.2)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div></header>`;
-  body += `<div class="columns"><div class="main"><section class="prose">${paras(m.summary)}</section>`;
+  <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.15)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div></header>`;
+  const top = body; body = `<section class="prose">${paras(m.summary)}</section>`; const start = body.length;
   const vs = m.model.versions || [];
   if (vs.length) {
     body += `<section><h2>3D model</h2>${m.model.note ? `<p>${esc(m.model.note)}</p>` : ''}<div class="models">`;
@@ -232,6 +233,9 @@ async function machine(key) {
   if (m.variants.length) body += `<section class="prose"><h2>Versions sold</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
   if (m.mods.length) body += `<section><h2>Changes people made</h2><p>Everything above is stock. These are not.</p><dl class="facts wide">${m.mods.map((x) => `<div class="fact"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}</dd></div>`).join('')}</dl></section>`;
   if (shots.length > 1) body += `<section><h2>Pictures</h2><div class="shots">${shots.filter((x) => x !== main).map(([p, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(p.alt || p.caption)}"><figcaption>${esc(p.caption)}${p.licence ? `. ${esc(p.credit || 'Unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
+  if (m.flags.open_hardware_note) body += `<section class="prose"><h2>Open hardware</h2><p>${inline(m.flags.open_hardware_note)}</p></section>`;
+  const thin = body.length - start < 1500 && shots.length < 2; // too little for a column of its own
+  body = `${top}<div class="columns${thin ? ' thin' : ''}"><div class="main">${body}`;
   const gaps = [...id.missing, ...sp.missing, ...el.missing];
   body += `</div><aside class="sheet"><h2>As sold</h2><dl class="facts">${sp.html}${shape}</dl>${el.html ? `<h2>Electronics</h2><dl class="facts">${el.html}</dl>` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${esc(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
   if (main?.[0].licence) body += `<p class="quiet">Main picture: ${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
