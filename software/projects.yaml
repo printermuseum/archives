@@ -14,11 +14,45 @@ groups:
     name: Slicers
   - id: control
     name: Control, monitoring and print farms
+  - id: voron
+    name: Voron and other build-it-yourself designs
   - id: hardware
-    name: Printer and board designs
+    name: Complete printer designs
+  - id: boards
+    name: Control boards
+  - id: parts
+    name: Extruders, hotends and other parts
+  - id: resin
+    name: Resin printers
   - id: tools
     name: G-code tools, simulators and guides
 projects:
+  - name: 3dprintwikipage
+    group: tools
+    url: https://github.com/printermuseum/3dprintwikipage
+    source: vidschofelix/3dprintwikipage
+    source_url: https://github.com/vidschofelix/3dprintwikipage
+    licence: the project's own licence file
+  - name: 5DPrint
+    group: maker-firmware
+    url: https://github.com/printermuseum/5DPrint
+    source: Makible/5DPrint
+    source_url: https://github.com/Makible/5DPrint
+    description: Tailor-made host software for the MakiBox A6 and modern 3D printing.
+    licence: BSD-2-CLAUSE
+  - name: AD5M_Series_Klipper
+    group: maker-firmware
+    url: https://github.com/printermuseum/AD5M_Series_Klipper
+    source: FlashForge/AD5M_Series_Klipper
+    source_url: https://github.com/FlashForge/AD5M_Series_Klipper
+    licence: GPL-3.0
+  - name: admesh
+    group: tools
+    url: https://github.com/printermuseum/admesh
+    source: admesh/admesh
+    source_url: https://github.com/admesh/admesh
+    description: CLI and C library for processing triangulated solid meshes
+    licence: GPL-2.0
   - name: ADVi3pp
     group: custom-firmware
     url: https://github.com/printermuseum/ADVi3pp
@@ -33,17 +67,65 @@ projects:
     source_url: https://github.com/AFCProject/AFC-Klipper-Add-On
     description: Automated Filament Changer Software
     licence: GPL-3.0
+  - name: alephobjects-Cura
+    group: slicers
+    url: https://github.com/printermuseum/alephobjects-Cura
+    source: alephobjects/Cura
+    source_url: https://github.com/alephobjects/Cura
+    description: Copy of alephobjects/Cura, kept up to date. We've moved to code.alephobjects.com
+    licence: AGPL-3.0
+  - name: alephobjects-CuraEngine
+    group: slicers
+    url: https://github.com/printermuseum/alephobjects-CuraEngine
+    source: alephobjects/CuraEngine
+    source_url: https://github.com/alephobjects/CuraEngine
+    description: Copy of alephobjects/CuraEngine, kept up to date. We've moved to code.alephobjects.com
+    licence: AGPL-3.0
+  - name: alephobjects-Marlin
+    group: maker-firmware
+    url: https://github.com/printermuseum/alephobjects-Marlin
+    source: alephobjects/Marlin
+    source_url: https://github.com/alephobjects/Marlin
+    description: Copy of alephobjects/Marlin, kept up to date. We've moved to code.alephobjects.com
+    licence: GPL-3.0
   - name: amsbr-OctoPrint-EEPROM-Marlin
     group: octoprint
     url: https://github.com/printermuseum/amsbr-OctoPrint-EEPROM-Marlin
     source: amsbr/OctoPrint-EEPROM-Marlin
     source_url: https://github.com/amsbr/OctoPrint-EEPROM-Marlin
     description: OctoPrint-EEPROM-Marlin
+  - name: ankermake-m5-protocol
+    group: control
+    url: https://github.com/printermuseum/ankermake-m5-protocol
+    source: Ankermgmt/ankermake-m5-protocol
+    source_url: https://github.com/Ankermgmt/ankermake-m5-protocol
+    description: Ankermake M5 protocol specifications and libraries *NOT AFFILIATED WITH ANKER*
+    licence: GPL-3.0
+  - name: ANYCUBIC_Kossel_Source_Code
+    group: maker-firmware
+    url: https://github.com/printermuseum/ANYCUBIC_Kossel_Source_Code
+    source: ANYCUBIC-3D/ANYCUBIC_Kossel_Source_Code
+    source_url: https://github.com/ANYCUBIC-3D/ANYCUBIC_Kossel_Source_Code
+    description: DELTA 3D printer
+    licence: MIT
   - name: AnycubicSlicer
     group: slicers
     url: https://github.com/printermuseum/AnycubicSlicer
     source: ANYCUBIC-3D/AnycubicSlicer
     source_url: https://github.com/ANYCUBIC-3D/AnycubicSlicer
+    licence: AGPL-3.0
+  - name: AnycubicSlicer_Prusa
+    group: slicers
+    url: https://github.com/printermuseum/AnycubicSlicer_Prusa
+    source: ANYCUBIC-3D/AnycubicSlicer_Prusa
+    source_url: https://github.com/ANYCUBIC-3D/AnycubicSlicer_Prusa
+    description: AnycubicSlicer is based on PrusaSlicer by Prusa Research, which is based on Slic3r by Alessandro Ranellucci and the RepRap community.
+    licence: AGPL-3.0
+  - name: AnycubicSlicerNext
+    group: slicers
+    url: https://github.com/printermuseum/AnycubicSlicerNext
+    source: ANYCUBIC-3D/AnycubicSlicerNext
+    source_url: https://github.com/ANYCUBIC-3D/AnycubicSlicerNext
     licence: AGPL-3.0
   - name: arc-overhang
     group: slicers
@@ -53,11 +135,17 @@ projects:
     description: A 3D printer slicing algorithm that lets you print 90° overhangs without support material.
     licence: GPL-3.0
   - name: Archim
-    group: hardware
+    group: boards
     url: https://github.com/printermuseum/Archim
     source: ultimachine/Archim
     source_url: https://github.com/ultimachine/Archim
     description: The 32-bit next generation of RAMBo
+  - name: Archimajor
+    group: boards
+    url: https://github.com/printermuseum/Archimajor
+    source: ultimachine/Archimajor
+    source_url: https://github.com/ultimachine/Archimajor
+    description: High Power.
   - name: ArcWelderLib
     group: tools
     url: https://github.com/printermuseum/ArcWelderLib
@@ -77,6 +165,27 @@ projects:
     source: ultimachine/ArduinoAddons
     source_url: https://github.com/ultimachine/ArduinoAddons
     description: For the Arduino IDE 1.64+ Board Manager
+  - name: Artemis
+    group: hardware
+    url: https://github.com/printermuseum/Artemis
+    source: seemecnc/Artemis
+    source_url: https://github.com/seemecnc/Artemis
+    description: Artemis files and information
+    licence: the project's own licence file
+  - name: Artisan-Controller
+    group: boards
+    url: https://github.com/printermuseum/Artisan-Controller
+    source: Snapmaker/Artisan-Controller
+    source_url: https://github.com/Snapmaker/Artisan-Controller
+    description: Artisan main controller firmware base on Marlin
+    licence: GPL-3.0
+  - name: AstroBox
+    group: control
+    url: https://github.com/printermuseum/AstroBox
+    source: AstroPrint/AstroBox
+    source_url: https://github.com/AstroPrint/AstroBox
+    description: AstroBox allows you to control your 3D Printer wirelessly
+    licence: AGPL-3.0
   - name: AutoBuildMarlin
     group: firmware
     url: https://github.com/printermuseum/AutoBuildMarlin
@@ -84,6 +193,20 @@ projects:
     source_url: https://github.com/MarlinFirmware/AutoBuildMarlin
     description: Visual Studio Code extension to more easily build Marlin Firmware
     licence: GPL-3.0
+  - name: B9Creator
+    group: resin
+    url: https://github.com/printermuseum/B9Creator
+    source: B9Creations/B9Creator
+    source_url: https://github.com/B9Creations/B9Creator
+    description: B9Creator (tm) 3D Printer Software Utility Source Code
+    licence: the project's own licence file
+  - name: bambuddy
+    group: control
+    url: https://github.com/printermuseum/bambuddy
+    source: maziggy/bambuddy
+    source_url: https://github.com/maziggy/bambuddy
+    description: Your Bambu Lab. No Cloud. Your Rules. Self-hosted command center for Bambu Lab — from one A1 to an entire print farm.
+    licence: AGPL-3.0
   - name: BambuStudio
     group: slicers
     url: https://github.com/printermuseum/BambuStudio
@@ -91,12 +214,26 @@ projects:
     source_url: https://github.com/bambulab/BambuStudio
     description: PC Software for BambuLab and other 3D printers
     licence: AGPL-3.0
+  - name: BCN3DPlus-Firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/BCN3DPlus-Firmware
+    source: BCN3D/BCN3DPlus-Firmware
+    source_url: https://github.com/BCN3D/BCN3DPlus-Firmware
+    description: All the code you need to get your BCN3D+ up and running
+    licence: MIT
   - name: BCN3DSigma-Firmware
     group: maker-firmware
     url: https://github.com/printermuseum/BCN3DSigma-Firmware
     source: BCN3D/BCN3DSigma-Firmware
     source_url: https://github.com/BCN3D/BCN3DSigma-Firmware
     description: Custom Marlin version for the brand new BCN3D Sigma from BCN3D Technologies
+    licence: GPL-3.0
+  - name: BCN3DSigmax-Firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/BCN3DSigmax-Firmware
+    source: BCN3D/BCN3DSigmax-Firmware
+    source_url: https://github.com/BCN3D/BCN3DSigmax-Firmware
+    description: Custom Marlin version for the brand new BCN3D Sigmax from BCN3D Technologies
     licence: GPL-3.0
   - name: beagleg
     group: firmware
@@ -105,12 +242,38 @@ projects:
     source_url: https://github.com/hzeller/beagleg
     description: G-code interpreter and stepmotor controller for crazy fast coordinated moves of up to 8 steppers. Uses the Programmable Realtime Unit (PRU) of the Beaglebone.
     licence: GPL-3.0
+  - name: bigtreetech-klipper
+    group: maker-firmware
+    url: https://github.com/printermuseum/bigtreetech-klipper
+    source: bigtreetech/klipper
+    source_url: https://github.com/bigtreetech/klipper
+    description: Copy of bigtreetech/klipper, kept up to date. Klipper is a 3d-printer firmware
+    licence: GPL-3.0
+  - name: bigtreetech-KlipperScreen
+    group: klipper
+    url: https://github.com/printermuseum/bigtreetech-KlipperScreen
+    source: bigtreetech/KlipperScreen
+    source_url: https://github.com/bigtreetech/KlipperScreen
+    description: Copy of bigtreetech/KlipperScreen, kept up to date. GUI for Klipper
+    licence: AGPL-3.0
+  - name: BIGTREETECH-OCTOPUS-V1.0
+    group: boards
+    url: https://github.com/printermuseum/BIGTREETECH-OCTOPUS-V1.0
+    source: bigtreetech/BIGTREETECH-OCTOPUS-V1.0
+    source_url: https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-V1.0
+    description: This is Octopus open source material
   - name: BIGTREETECH-SKR-mini-E3
-    group: hardware
+    group: boards
     url: https://github.com/printermuseum/BIGTREETECH-SKR-mini-E3
     source: bigtreetech/BIGTREETECH-SKR-mini-E3
     source_url: https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3
     description: BIGTREETECH SKR-mini-E3 motherboard is a ultra-quiet, low-power, high-quality 3D printing machine control board. It is launched by the 3D printing team of Shenzhen BIGTREE technology co., LTD. This board is specially tailored for Ender 3 printer, perfectly replacing the original Ender3 printer motherboard.
+  - name: BIGTREETECH-SKR-V1.3
+    group: boards
+    url: https://github.com/printermuseum/BIGTREETECH-SKR-V1.3
+    source: bigtreetech/BIGTREETECH-SKR-V1.3
+    source_url: https://github.com/bigtreetech/BIGTREETECH-SKR-V1.3
+    description: 32bit board with LPC1768, support marlin2.0 and smoothieware, support lcd2004/12864, On-board TMC2130 SPI interface and TMC2208 UART interface no additional wiring is required
   - name: BIGTREETECH-TFT35-V1.2
     group: control
     url: https://github.com/printermuseum/BIGTREETECH-TFT35-V1.2
@@ -124,13 +287,52 @@ projects:
     source_url: https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware
     description: support TFT35 V1.0/V1.1/V1.2/V2.0/V3.0, TFT28, TFT24 V1.1, TFT43, TFT50, TFT70
     licence: GPL-3.0
-  - name: BoxTurtle
+  - name: Birdwing-Qt
+    group: maker-firmware
+    url: https://github.com/printermuseum/Birdwing-Qt
+    source: makerbot/Birdwing-Qt
+    source_url: https://github.com/makerbot/Birdwing-Qt
+    description: Qt source modifications for the Birdwing Machine
+    licence: GFDL-1.3
+  - name: bkubicek-Marlin
+    group: firmware
+    url: https://github.com/printermuseum/bkubicek-Marlin
+    source: bkubicek/Marlin
+    source_url: https://github.com/bkubicek/Marlin
+    description: Copy of bkubicek/Marlin, kept up to date. Reprap FW optimized for gen6
+  - name: BOSSdelta
     group: hardware
+    url: https://github.com/printermuseum/BOSSdelta
+    source: seemecnc/BOSSdelta
+    source_url: https://github.com/seemecnc/BOSSdelta
+    description: Half Meter Delta by SeeMeCNC
+    licence: the project's own licence file
+  - name: BOSSdelta-300
+    group: hardware
+    url: https://github.com/printermuseum/BOSSdelta-300
+    source: seemecnc/BOSSdelta-300
+    source_url: https://github.com/seemecnc/BOSSdelta-300
+    licence: the project's own licence file
+  - name: BoxTurtle
+    group: voron
     url: https://github.com/printermuseum/BoxTurtle
     source: ArmoredTurtle/BoxTurtle
     source_url: https://github.com/ArmoredTurtle/BoxTurtle
     description: Modular compact automated filament changer for klipper 3d printers
     licence: GPL-3.0
+  - name: bq-Marlin
+    group: maker-firmware
+    url: https://github.com/printermuseum/bq-Marlin
+    source: bq/Marlin
+    source_url: https://github.com/bq/Marlin
+    description: Copy of bq/Marlin, kept up to date. A fork of Marlin firmware specifically suited for BQ printers.
+  - name: CANlib
+    group: firmware
+    url: https://github.com/printermuseum/CANlib
+    source: Duet3D/CANlib
+    source_url: https://github.com/Duet3D/CANlib
+    description: CAN message buffer and protocol library for Duet 3
+    licence: the project's own licence file
   - name: cartographer-klipper
     group: klipper
     url: https://github.com/printermuseum/cartographer-klipper
@@ -138,11 +340,32 @@ projects:
     source_url: https://github.com/Cartographer3D/cartographer-klipper
     licence: GPL-3.0
   - name: CB1
-    group: hardware
+    group: boards
     url: https://github.com/printermuseum/CB1
     source: bigtreetech/CB1
     source_url: https://github.com/bigtreetech/CB1
     description: OS System image for CB1
+  - name: cc-fw-tools
+    group: custom-firmware
+    url: https://github.com/printermuseum/cc-fw-tools
+    source: OpenCentauri/cc-fw-tools
+    source_url: https://github.com/OpenCentauri/cc-fw-tools
+    description: Firmware Tools for the Elegoo Centauri Carbon
+    licence: GPL-3.0
+  - name: CentauriCarbon
+    group: maker-firmware
+    url: https://github.com/printermuseum/CentauriCarbon
+    source: elegooofficial/CentauriCarbon
+    source_url: https://github.com/elegooofficial/CentauriCarbon
+    description: "Learn more about ELEGOO Centauri Carbon 3D printer: https://www.elegoo.com/products/centauri-carbon"
+    licence: GPL-3.0
+  - name: CentauriCarbon2
+    group: maker-firmware
+    url: https://github.com/printermuseum/CentauriCarbon2
+    source: elegooofficial/CentauriCarbon2
+    source_url: https://github.com/elegooofficial/CentauriCarbon2
+    description: "Learn more about ELEGOO Centauri Carbon 2 Combo 3D printer: https://www.elegoo.com/pages/elegoo-centauri-carbon-2-combo"
+    licence: GPL-3.0
   - name: Configurations
     group: firmware
     url: https://github.com/printermuseum/Configurations
@@ -157,11 +380,51 @@ projects:
     source_url: https://github.com/makerbot/conveyor
     description: A printing dispatch engine for 3D objects and their friends
     licence: AGPL-3.0
+  - name: CoreN2G
+    group: firmware
+    url: https://github.com/printermuseum/CoreN2G
+    source: Duet3D/CoreN2G
+    source_url: https://github.com/Duet3D/CoreN2G
+    description: Hardware abstraction layer for SAM4E, SAME70, SAME5x, SAMC21 and RP2040 processors
+    licence: the project's own licence file
+  - name: cosmos
+    group: custom-firmware
+    url: https://github.com/printermuseum/cosmos
+    source: OpenCentauri/cosmos
+    source_url: https://github.com/OpenCentauri/cosmos
+    description: Yocto Linux project to build a complete mainline Linux-based firmware for the Centauri Carbon printer
+    licence: GPL-3.0
+  - name: CR-10
+    group: hardware
+    url: https://github.com/printermuseum/CR-10
+    source: Creality3DPrinting/CR-10
+    source_url: https://github.com/Creality3DPrinting/CR-10
+    description: Now fully Open-Source- the original, large build area, all-metal 3D printer from Creality3D
+    licence: GPL-3.0
   - name: CR-10-Smart-Pro
     group: maker-firmware
     url: https://github.com/printermuseum/CR-10-Smart-Pro
     source: CrealityOfficial/CR-10-Smart-Pro
     source_url: https://github.com/CrealityOfficial/CR-10-Smart-Pro
+    licence: GPL-3.0
+  - name: CR-10S
+    group: hardware
+    url: https://github.com/printermuseum/CR-10S
+    source: Creality3DPrinting/CR-10S
+    source_url: https://github.com/Creality3DPrinting/CR-10S
+    description: The famous, large build area, all-metal 3D printer from Creality3D
+  - name: CR-10SE_Klipper
+    group: maker-firmware
+    url: https://github.com/printermuseum/CR-10SE_Klipper
+    source: CrealityOfficial/CR-10SE_Klipper
+    source_url: https://github.com/CrealityOfficial/CR-10SE_Klipper
+    licence: GPL-3.0
+  - name: CR-6-SE---MAX
+    group: hardware
+    url: https://github.com/printermuseum/CR-6-SE---MAX
+    source: Creality3DPrinting/CR-6-SE---MAX
+    source_url: https://github.com/Creality3DPrinting/CR-6-SE---MAX
+    description: Strain gauge 16 point auto-bed leveling and unique touchscreen interface.
     licence: GPL-3.0
   - name: CR-6-touchscreen
     group: custom-firmware
@@ -169,12 +432,45 @@ projects:
     source: CR6Community/CR-6-touchscreen
     source_url: https://github.com/CR6Community/CR-6-touchscreen
     description: CR-6 SE touchscreen software extended with more functionality and pages than the stock CR-6 touchscreen software. Now works with Marlin 2.1.3 and higher.
+  - name: CR10-Melzi-1.1.2
+    group: maker-firmware
+    url: https://github.com/printermuseum/CR10-Melzi-1.1.2
+    source: Creality3DPrinting/CR10-Melzi-1.1.2
+    source_url: https://github.com/Creality3DPrinting/CR10-Melzi-1.1.2
+    description: The CR10 Melzi 1.1.2 Motherboard is now fully Open Source
+    licence: GPL-3.0
+  - name: CR6Community-Marlin
+    group: custom-firmware
+    url: https://github.com/printermuseum/CR6Community-Marlin
+    source: CR6Community/Marlin
+    source_url: https://github.com/CR6Community/Marlin
+    description: Copy of CR6Community/Marlin, kept up to date. This Marlin fork has the goal of cleaning-up the source code changes for the CR-6 so it can be merged upstream. We also want to extend the functionality to make it fully functional
+    licence: GPL-3.0
+  - name: creality
+    group: custom-firmware
+    url: https://github.com/printermuseum/creality
+    source: pellcorp/creality
+    source_url: https://github.com/pellcorp/creality
+    description: Simple AF for Creality OS and RPis
   - name: Creality-Helper-Script
     group: custom-firmware
     url: https://github.com/printermuseum/Creality-Helper-Script
     source: Guilouz/Creality-Helper-Script
     source_url: https://github.com/Guilouz/Creality-Helper-Script
     description: Helper Script for Creality K1 / KE / Ender-3 V3 Series
+    licence: GPL-3.0
+  - name: Creality-K1-Extracted-Firmwares
+    group: maker-firmware
+    url: https://github.com/printermuseum/Creality-K1-Extracted-Firmwares
+    source: Guilouz/Creality-K1-Extracted-Firmwares
+    source_url: https://github.com/Guilouz/Creality-K1-Extracted-Firmwares
+    description: Creality K1 Series extracted firmwares by version
+  - name: Creality3DPrinting-Ender-3
+    group: hardware
+    url: https://github.com/printermuseum/Creality3DPrinting-Ender-3
+    source: Creality3DPrinting/Ender-3
+    source_url: https://github.com/Creality3DPrinting/Ender-3
+    description: The Creality3D Ender-3, a fully Open Source 3D printer perfect for new users on a budget.
     licence: GPL-3.0
   - name: CrealityPrint
     group: slicers
@@ -189,6 +485,12 @@ projects:
     source_url: https://github.com/mainsail-crew/crowsnest
     description: Webcam Service for multiple Cams
     licence: GPL-3.0
+  - name: cupcake
+    group: hardware
+    url: https://github.com/printermuseum/cupcake
+    source: justjoheinz/cupcake
+    source_url: https://github.com/justjoheinz/cupcake
+    description: Clone of the Makerbot Cupcake repository
   - name: Cura
     group: slicers
     url: https://github.com/printermuseum/Cura
@@ -196,6 +498,13 @@ projects:
     source_url: https://github.com/Ultimaker/Cura
     description: 3D printer / slicing GUI built on top of the Uranium framework
     licence: LGPL-3.0
+  - name: cura-binary-data
+    group: slicers
+    url: https://github.com/printermuseum/cura-binary-data
+    source: Ultimaker/cura-binary-data
+    source_url: https://github.com/Ultimaker/cura-binary-data
+    description: Contains binary data for Cura releases, like compiled translations and firmware.
+    licence: AGPL-3.0
   - name: cura-build
     group: slicers
     url: https://github.com/printermuseum/cura-build
@@ -217,6 +526,13 @@ projects:
     source_url: https://github.com/fieldOfView/Cura-OctoPrintPlugin
     description: Cura plugin which enables printing directly to OctoPrint and monitoring the process
     licence: AGPL-3.0
+  - name: Cura2
+    group: slicers
+    url: https://github.com/printermuseum/Cura2
+    source: alephobjects/Cura2
+    source_url: https://github.com/alephobjects/Cura2
+    description: Copy of alephobjects/Cura2, kept up to date. 3D printer / slicing GUI built on top of the Uranium framework
+    licence: LGPL-3.0
   - name: Cura2MoonrakerPlugin
     group: slicers
     url: https://github.com/printermuseum/Cura2MoonrakerPlugin
@@ -224,6 +540,12 @@ projects:
     source_url: https://github.com/emtrax-ltd/Cura2MoonrakerPlugin
     description: Ultimaker Cura 2 Mooraker Upload Plugin
     licence: GPL-3.0
+  - name: CuraByDagoma
+    group: slicers
+    url: https://github.com/printermuseum/CuraByDagoma
+    source: dagoma3d/CuraByDagoma
+    source_url: https://github.com/dagoma3d/CuraByDagoma
+    description: Cura by Dagoma was originally forked from Legacy Cura. It is a UI to generate gcodes from 3d objects.
   - name: CuraEngine
     group: slicers
     url: https://github.com/printermuseum/CuraEngine
@@ -245,6 +567,13 @@ projects:
     source_url: https://github.com/lulzbot3d/CuraLE
     description: LulzBot Fork of UltiMaker Cura
     licence: LGPL-3.0
+  - name: CustomPiOS
+    group: octoprint
+    url: https://github.com/printermuseum/CustomPiOS
+    source: guysoft/CustomPiOS
+    source_url: https://github.com/guysoft/CustomPiOS
+    description: A Raspberry Pi and other ARM devices distribution builder
+    licence: GPL-3.0
   - name: CYD-Klipper
     group: klipper
     url: https://github.com/printermuseum/CYD-Klipper
@@ -252,6 +581,45 @@ projects:
     source_url: https://github.com/suchmememanyskill/CYD-Klipper
     description: An implementation of a wireless Klipper, Bambu and Octoprint status display on an ESP32 + screen
     licence: GPL-3.0
+  - name: d-e-rosalind
+    group: hardware
+    url: https://github.com/printermuseum/d-e-rosalind
+    source: gitlab.com/d-e/rosalind
+    source_url: https://gitlab.com/d-e/rosalind
+    description: Copy of gitlab.com/d-e/rosalind, kept up to date.
+    licence: GPL-3.0
+  - name: D300VS
+    group: hardware
+    url: https://github.com/printermuseum/D300VS
+    source: Verohomie/D300VS
+    source_url: https://github.com/Verohomie/D300VS
+    licence: GPL-3.0
+  - name: D300VS-PLUS
+    group: hardware
+    url: https://github.com/printermuseum/D300VS-PLUS
+    source: Verohomie/D300VS-PLUS
+    source_url: https://github.com/Verohomie/D300VS-PLUS
+    licence: GPL-3.0
+  - name: daid-Cura
+    group: slicers
+    url: https://github.com/printermuseum/daid-Cura
+    source: daid/Cura
+    source_url: https://github.com/daid/Cura
+    description: Copy of daid/Cura, kept up to date. 3D printer / slicing GUI built on top of the Uranium framework
+    licence: AGPL-3.0
+  - name: danger-klipper
+    group: firmware
+    url: https://github.com/printermuseum/danger-klipper
+    source: DangerKlippers/danger-klipper
+    source_url: https://github.com/DangerKlippers/danger-klipper
+    description: Copy of DangerKlippers/danger-klipper, kept up to date. Klipper but... Dangerous
+    licence: GPL-3.0
+  - name: darwin
+    group: hardware
+    url: https://github.com/printermuseum/darwin
+    source: reprap/darwin
+    source_url: https://github.com/reprap/darwin
+    description: Darwin mechanical files
   - name: Demon_Klipper_Essentials_Unified
     group: klipper
     url: https://github.com/printermuseum/Demon_Klipper_Essentials_Unified
@@ -266,6 +634,13 @@ projects:
     source_url: https://github.com/Desuuuu/klipper-macros
     description: A collection of my Klipper G-code macros.
     licence: MIT
+  - name: dmbutyugin-klipper
+    group: firmware
+    url: https://github.com/printermuseum/dmbutyugin-klipper
+    source: dmbutyugin/klipper
+    source_url: https://github.com/dmbutyugin/klipper
+    description: Copy of dmbutyugin/klipper, kept up to date. Klipper is a 3d-printer firmware
+    licence: GPL-3.0
   - name: docs
     group: control
     url: https://github.com/printermuseum/docs
@@ -279,8 +654,58 @@ projects:
     source: OctoPrint/docs.octoprint.org
     source_url: https://github.com/OctoPrint/docs.octoprint.org
     description: Source & deployment files of docs.octoprint.org
-  - name: Duet-2-Hardware
+  - name: documents
     group: hardware
+    url: https://github.com/printermuseum/documents
+    source: seemecnc/documents
+    source_url: https://github.com/seemecnc/documents
+    description: documentation
+  - name: doodle3d-firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/doodle3d-firmware
+    source: Doodle3D/doodle3d-firmware
+    source_url: https://github.com/Doodle3D/doodle3d-firmware
+    description: The API of the Doodle3D WiFi box. This can for example talk to print3d, save settings, update the firmware etc.
+    licence: GPL-2.0
+  - name: Double-Mendel
+    group: hardware
+    url: https://github.com/printermuseum/Double-Mendel
+    source: reprappro/Double-Mendel
+    source_url: https://github.com/reprappro/Double-Mendel
+    description: Double sized Mendel
+  - name: dremel-digilab-3d-slicer-1.2.3
+    group: slicers
+    url: https://github.com/printermuseum/dremel-digilab-3d-slicer-1.2.3
+    source: gitlab.com/number-g/dremel-digilab-3d-slicer-1.2.3
+    source_url: https://gitlab.com/number-g/dremel-digilab-3d-slicer-1.2.3
+    description: Copy of gitlab.com/number-g/dremel-digilab-3d-slicer-1.2.3, kept up to date.
+    licence: AGPL-3.0
+  - name: Droplit
+    group: hardware
+    url: https://github.com/printermuseum/Droplit
+    source: seemecnc/Droplit
+    source_url: https://github.com/seemecnc/Droplit
+    description: Droplit 3D Printer by SeeMeCNC
+  - name: droplitv2
+    group: hardware
+    url: https://github.com/printermuseum/droplitv2
+    source: seemecnc/droplitv2
+    source_url: https://github.com/seemecnc/droplitv2
+    description: The DropLit V2 - Open Source Resin Based 3D Printer Kit
+  - name: Drude
+    group: hardware
+    url: https://github.com/printermuseum/Drude
+    source: ultimachine/Drude
+    source_url: https://github.com/ultimachine/Drude
+  - name: drunken-octopus-marlin
+    group: custom-firmware
+    url: https://github.com/printermuseum/drunken-octopus-marlin
+    source: drunken-octopus/drunken-octopus-marlin
+    source_url: https://github.com/drunken-octopus/drunken-octopus-marlin
+    description: Copy of drunken-octopus/drunken-octopus-marlin, kept up to date. An Alternative (Unofficial) Marlin Firmware for AlephObjects Printers
+    licence: GPL-3.0
+  - name: Duet-2-Hardware
+    group: boards
     url: https://github.com/printermuseum/Duet-2-Hardware
     source: Duet3D/Duet-2-Hardware
     source_url: https://github.com/Duet3D/Duet-2-Hardware
@@ -312,6 +737,13 @@ projects:
     source: Duet3D/DuetWiFiSocketServer
     source_url: https://github.com/Duet3D/DuetWiFiSocketServer
     description: TCP/IP socket server for ESP8266 module in Duet WiFi motion control electronics
+  - name: Duplicator-i3-Plus-firmware-collection
+    group: custom-firmware
+    url: https://github.com/printermuseum/Duplicator-i3-Plus-firmware-collection
+    source: andrivet/Duplicator-i3-Plus-firmware-collection
+    source_url: https://github.com/andrivet/Duplicator-i3-Plus-firmware-collection
+    description: A collection of original firmwares for Wanhao Duplicator i3 Plus and its clones
+    licence: LGPL-3.0
   - name: dwc2-for-klipper-socket
     group: klipper
     url: https://github.com/printermuseum/dwc2-for-klipper-socket
@@ -319,21 +751,33 @@ projects:
     source_url: https://github.com/Stephan3/dwc2-for-klipper-socket
     description: dwc2-for-klipper using klippers unixsocket
   - name: EBB
-    group: hardware
+    group: boards
     url: https://github.com/printermuseum/EBB
     source: bigtreetech/EBB
     source_url: https://github.com/bigtreetech/EBB
-  - name: Einsy-Rambo
+  - name: Ecksbot
     group: hardware
+    url: https://github.com/printermuseum/Ecksbot
+    source: jivetronix/Ecksbot
+    source_url: https://github.com/jivetronix/Ecksbot
+    description: Source Repo for the Eckertech Ecksbot prusa 2 / Sell's mendel derivative
+  - name: Einsy-Rambo
+    group: boards
     url: https://github.com/printermuseum/Einsy-Rambo
     source: ultimachine/Einsy-Rambo
     source_url: https://github.com/ultimachine/Einsy-Rambo
   - name: EinsyRetro
-    group: hardware
+    group: boards
     url: https://github.com/printermuseum/EinsyRetro
     source: ultimachine/EinsyRetro
     source_url: https://github.com/ultimachine/EinsyRetro
     description: Einsy with Max Endstops and 12-24V FANS
+  - name: electronics
+    group: boards
+    url: https://github.com/printermuseum/electronics
+    source: reprap/electronics
+    source_url: https://github.com/reprap/electronics
+    description: RepRap Electronics
   - name: elegoo-link
     group: control
     url: https://github.com/printermuseum/elegoo-link
@@ -347,6 +791,18 @@ projects:
     source_url: https://github.com/elegooofficial/ElegooSlicer
     description: ElegooSlicer is an open-source slicer compatible with most FDM printers. Currently, ElegooSlicer is undergoing rapid iteration, with more features to be released soon. Please stay tuned for updates.
     licence: AGPL-3.0
+  - name: emaker-Huxley
+    group: hardware
+    url: https://github.com/printermuseum/emaker-Huxley
+    source: emaker/Huxley
+    source_url: https://github.com/emaker/Huxley
+    description: eMAKER Huxley RepRap 3D printer
+  - name: ember-firmware
+    group: resin
+    url: https://github.com/printermuseum/ember-firmware
+    source: spark3dp/ember-firmware
+    source_url: https://github.com/spark3dp/ember-firmware
+    description: Firmware for Autodesk Ember 3D printer
   - name: Ender-3
     group: maker-firmware
     url: https://github.com/printermuseum/Ender-3
@@ -359,6 +815,13 @@ projects:
     source: CrealityOfficial/Ender-3_V3_KE_Annex
     source_url: https://github.com/CrealityOfficial/Ender-3_V3_KE_Annex
     licence: GPL-2.0
+  - name: Ender-3_V3_KE_Klipper
+    group: maker-firmware
+    url: https://github.com/printermuseum/Ender-3_V3_KE_Klipper
+    source: CrealityOfficial/Ender-3_V3_KE_Klipper
+    source_url: https://github.com/CrealityOfficial/Ender-3_V3_KE_Klipper
+    description: clone from https://github.com/Klipper3d/klipper/
+    licence: GPL-3.0
   - name: Ender-3S1
     group: maker-firmware
     url: https://github.com/printermuseum/Ender-3S1
@@ -380,6 +843,12 @@ projects:
     source_url: https://github.com/CrealityOfficial/Ender-3V3-SE
     description: Open source for Ender-3V3 SE
     licence: GPL-3.0
+  - name: Ender-5-Pro
+    group: maker-firmware
+    url: https://github.com/printermuseum/Ender-5-Pro
+    source: Creality3DPrinting/Ender-5-Pro
+    source_url: https://github.com/Creality3DPrinting/Ender-5-Pro
+    description: The Creality Ender 5 Pro 3D printer is an upgraded version of the popular Ender 5
   - name: Ender-5S1
     group: maker-firmware
     url: https://github.com/printermuseum/Ender-5S1
@@ -394,12 +863,37 @@ projects:
     source_url: https://github.com/mriscoc/Ender3V2S1
     description: This is optimized firmware for Ender3 V2/S1 3D printers.
     licence: the project's own licence file
-  - name: EnragedRabbitProject
+  - name: Engineering
     group: hardware
+    url: https://github.com/printermuseum/Engineering
+    source: reprappro/Engineering
+    source_url: https://github.com/reprappro/Engineering
+    description: RepRapPro Engineering Data
+  - name: EnragedRabbitProject
+    group: voron
     url: https://github.com/printermuseum/EnragedRabbitProject
     source: EtteGit/EnragedRabbitProject
     source_url: https://github.com/EtteGit/EnragedRabbitProject
     licence: GPL-3.0
+  - name: ErikZalm-Marlin
+    group: firmware
+    url: https://github.com/printermuseum/ErikZalm-Marlin
+    source: ErikZalm/Marlin
+    source_url: https://github.com/ErikZalm/Marlin
+    description: Copy of ErikZalm/Marlin, kept up to date. Reprap FW with look ahead. SDcard and LCD support. It works on Gen6, Ultimaker, RAMPS and Sanguinololu
+  - name: eris_delta
+    group: hardware
+    url: https://github.com/printermuseum/eris_delta
+    source: seemecnc/eris_delta
+    source_url: https://github.com/seemecnc/eris_delta
+    description: Project Eris, a super affordable entry into delta 3D printing
+    licence: the project's own licence file
+  - name: ERIS-KIT
+    group: hardware
+    url: https://github.com/printermuseum/ERIS-KIT
+    source: seemecnc/ERIS-KIT
+    source_url: https://github.com/seemecnc/ERIS-KIT
+    description: Parts kit for building the ERIS 3D printer
   - name: ESP3D
     group: control
     url: https://github.com/printermuseum/ESP3D
@@ -413,6 +907,45 @@ projects:
     source: luc-github/ESP3D-WEBUI
     source_url: https://github.com/luc-github/ESP3D-WEBUI
     description: A Web UI for ESP8266 or ESP32 based boards connected to 3D printers / CNC
+    licence: GPL-3.0
+  - name: eufyMake-Marlin
+    group: firmware
+    url: https://github.com/printermuseum/eufyMake-Marlin
+    source: eufymake/eufyMake-Marlin
+    source_url: https://github.com/eufymake/eufyMake-Marlin
+    description: eufyMake M5 Firmware for Anker's 3D printers
+    licence: GPL-3.0
+  - name: eufyMake-Marlin-M5C
+    group: firmware
+    url: https://github.com/printermuseum/eufyMake-Marlin-M5C
+    source: eufymake/eufyMake-Marlin-M5C
+    source_url: https://github.com/eufymake/eufyMake-Marlin-M5C
+    description: eufyMake marlin release for m5c
+    licence: GPL-3.0
+  - name: eufyMake-PrusaSlicer-Release
+    group: slicers
+    url: https://github.com/printermuseum/eufyMake-PrusaSlicer-Release
+    source: eufymake/eufyMake-PrusaSlicer-Release
+    source_url: https://github.com/eufymake/eufyMake-PrusaSlicer-Release
+    licence: AGPL-3.0
+  - name: Extruder-drive
+    group: parts
+    url: https://github.com/printermuseum/Extruder-drive
+    source: reprappro/Extruder-drive
+    source_url: https://github.com/reprappro/Extruder-drive
+    description: RepRapPro extruder drive for Huxley and Mendel
+  - name: EZStruder
+    group: parts
+    url: https://github.com/printermuseum/EZStruder
+    source: seemecnc/EZStruder
+    source_url: https://github.com/seemecnc/EZStruder
+    description: The EZStruder by SeeMeCNC
+  - name: F4xx-SIM480x320
+    group: boards
+    url: https://github.com/printermuseum/F4xx-SIM480x320
+    source: tronxy3d/F4xx-SIM480x320
+    source_url: https://github.com/tronxy3d/F4xx-SIM480x320
+    description: STM32F446 or GD32F4xx [V2.18.0] {XY2-PRO, XY2_PRO_2E, XY2_PRO_3E, X5SA, X5SA_g, X5SA_MINI, X5SA_PRO, X5SA_2E, X5SA_PRO_3E, X5SA400, X5SA400_PRO, X5SA400_2E, X5SA500_2E, VEHO500, VEHO500_2E, XY3-PRO, XY3_PB, XY3-PRO-V2, XY3SE, XY3SE_2E, XY3SE_V2, D01, D01_PLUS, VEHO600, VEHO600_2E, C2}
     licence: GPL-3.0
   - name: fdm_materials
     group: slicers
@@ -441,6 +974,20 @@ projects:
     source: reprap/firmware
     source_url: https://github.com/reprap/firmware
     description: Firmware used to drive RepRaps
+  - name: firmware-updater
+    group: maker-firmware
+    url: https://github.com/printermuseum/firmware-updater
+    source: Printrbot/firmware-updater
+    source_url: https://github.com/Printrbot/firmware-updater
+    description: Crossplatform 3d Printer and CNC machine firmware updater
+    licence: MIT
+  - name: Fisher
+    group: hardware
+    url: https://github.com/printermuseum/Fisher
+    source: reprappro/Fisher
+    source_url: https://github.com/reprappro/Fisher
+    description: RepRapPro Fisher 3D printer design files
+    licence: GPL-2.0
   - name: flashforge_ad5m_klipper_mod
     group: custom-firmware
     url: https://github.com/printermuseum/flashforge_ad5m_klipper_mod
@@ -448,6 +995,29 @@ projects:
     source_url: https://github.com/xblax/flashforge_ad5m_klipper_mod
     description: Unoffical mod for Flashforge Adventurer 5M (Pro) 3D printers to run Moonraker, custom Klipper, Mainsail & Fluidd
     licence: GPL-3.0
+  - name: FlashForge_Marlin
+    group: custom-firmware
+    url: https://github.com/printermuseum/FlashForge_Marlin
+    source: moonglow/FlashForge_Marlin
+    source_url: https://github.com/moonglow/FlashForge_Marlin
+    description: Marlin firmware for FlashForge Dreamer/Dreamer NX/Inventor, Bosch Dremel 3D20 3D, PowerSpec Ultra 3D and Monoprice Inventor 1
+  - name: FLSUN-S1-Open-Source-Edition
+    group: hardware
+    url: https://github.com/printermuseum/FLSUN-S1-Open-Source-Edition
+    source: Guilouz/FLSUN-S1-Open-Source-Edition
+    source_url: https://github.com/Guilouz/FLSUN-S1-Open-Source-Edition
+    description: FLSUN S1 Open Source Edition
+  - name: Flsun-V400
+    group: hardware
+    url: https://github.com/printermuseum/Flsun-V400
+    source: Flsun3d/Flsun-V400
+    source_url: https://github.com/Flsun3d/Flsun-V400
+  - name: FlsunSlicer
+    group: slicers
+    url: https://github.com/printermuseum/FlsunSlicer
+    source: Flsun3d/FlsunSlicer
+    source_url: https://github.com/Flsun3d/FlsunSlicer
+    licence: AGPL-3.0
   - name: fluidd
     group: control
     url: https://github.com/printermuseum/fluidd
@@ -476,6 +1046,19 @@ projects:
     source_url: https://github.com/bdring/FluidNC
     description: The next generation of motion control firmware
     licence: the project's own licence file
+  - name: franklin
+    group: firmware
+    url: https://github.com/printermuseum/franklin
+    source: mtu-most/franklin
+    source_url: https://github.com/mtu-most/franklin
+    description: 3D printer controlling software
+    licence: AGPL-3.0
+  - name: FreeRTOS
+    group: firmware
+    url: https://github.com/printermuseum/FreeRTOS
+    source: Duet3D/FreeRTOS
+    source_url: https://github.com/Duet3D/FreeRTOS
+    description: FreeRTOS library for building RepRapFirmware
   - name: fullcontrol
     group: tools
     url: https://github.com/printermuseum/fullcontrol
@@ -483,6 +1066,18 @@ projects:
     source_url: https://github.com/FullControlXYZ/fullcontrol
     description: Python version of FullControl for toolpath design (and more) - the readme below is best source of information
     licence: GPL-3.0
+  - name: FYSETC-F6
+    group: boards
+    url: https://github.com/printermuseum/FYSETC-F6
+    source: FYSETC/FYSETC-F6
+    source_url: https://github.com/FYSETC/FYSETC-F6
+    description: FYSETC Board - F6 board sch and PCB GERBER
+  - name: FYSETC-SPIDER
+    group: boards
+    url: https://github.com/printermuseum/FYSETC-SPIDER
+    source: FYSETC/FYSETC-SPIDER
+    source_url: https://github.com/FYSETC/FYSETC-SPIDER
+    description: FYSETC Board - 3d printer motherboard for VORON and other open source project.
   - name: g2
     group: firmware
     url: https://github.com/printermuseum/g2
@@ -517,6 +1112,44 @@ projects:
     source_url: https://github.com/hudbrog/gCodeViewer
     description: a visual web based gcode analyzer
     licence: the project's own licence file
+  - name: geared-extruder-drive
+    group: parts
+    url: https://github.com/printermuseum/geared-extruder-drive
+    source: reprappro/geared-extruder-drive
+    source_url: https://github.com/reprappro/geared-extruder-drive
+    description: Geared extruder drive for our RepRap 3D printers.
+  - name: Geeetech-board_gt2560
+    group: boards
+    url: https://github.com/printermuseum/Geeetech-board_gt2560
+    source: gitlab.com/Marlin-Firmware/board_gt2560
+    source_url: https://gitlab.com/Marlin-Firmware/board_gt2560
+    description: Copy of gitlab.com/Marlin-Firmware/board_gt2560, kept up to date.
+  - name: Generation_7_Electronics
+    group: boards
+    url: https://github.com/printermuseum/Generation_7_Electronics
+    source: Traumflug/Generation_7_Electronics
+    source_url: https://github.com/Traumflug/Generation_7_Electronics
+    description: This is part of the RepRap project, see http://www.reprap.org. Gen7 is the next generation of electronics meant to drive a RepRap machine. Focus on this generation is to allow for better replicatability while not standing back behind industry products.
+  - name: genius-firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/genius-firmware
+    source: artillery3d/genius-firmware
+    source_url: https://github.com/artillery3d/genius-firmware
+    licence: GPL-3.0
+  - name: ghent360-RepRapFirmware
+    group: firmware
+    url: https://github.com/printermuseum/ghent360-RepRapFirmware
+    source: ghent360/RepRapFirmware
+    source_url: https://github.com/ghent360/RepRapFirmware
+    description: Copy of ghent360/RepRapFirmware, kept up to date. OO C++ RepRap Firmware
+    licence: GPL-3.0
+  - name: giles.bathgate-rapcad
+    group: tools
+    url: https://github.com/printermuseum/giles.bathgate-rapcad
+    source: gitlab.com/giles.bathgate/rapcad
+    source_url: https://gitlab.com/giles.bathgate/rapcad
+    description: Copy of gitlab.com/giles.bathgate/rapcad, kept up to date.
+    licence: GPL-3.0
   - name: gnea-grbl
     group: firmware
     url: https://github.com/printermuseum/gnea-grbl
@@ -524,6 +1157,13 @@ projects:
     source_url: https://github.com/gnea/grbl
     description: An open source, embedded, high performance g-code-parser and CNC milling controller written in optimized C that will run on a straight Arduino
     licence: the project's own licence file
+  - name: GPX
+    group: tools
+    url: https://github.com/printermuseum/GPX
+    source: markwal/GPX
+    source_url: https://github.com/markwal/GPX
+    description: Gcode to x3g conversion post processor
+    licence: GPL-2.0
   - name: grbl
     group: firmware
     url: https://github.com/printermuseum/grbl
@@ -538,6 +1178,33 @@ projects:
     source_url: https://github.com/GridSpace/grid-apps
     description: Browser-based Slicer for 3D Printing, CAM, Laser (Kiri:Moto) and mesh editor (Mesh:Tool)
     licence: MIT
+  - name: gsSlicer
+    group: slicers
+    url: https://github.com/printermuseum/gsSlicer
+    source: gradientspace/gsSlicer
+    source_url: https://github.com/gradientspace/gsSlicer
+    description: Open-source 3D printing slicer written in C# (MIT License)
+    licence: MIT
+  - name: guppyscreen
+    group: custom-firmware
+    url: https://github.com/printermuseum/guppyscreen
+    source: ballaswag/guppyscreen
+    source_url: https://github.com/ballaswag/guppyscreen
+    description: A native Touch UI for 3D Printers running Klipper/Moonraker.
+    licence: GPL-3.0
+  - name: H-225
+    group: hardware
+    url: https://github.com/printermuseum/H-225
+    source: seemecnc/H-225
+    source_url: https://github.com/seemecnc/H-225
+    description: 225mm FPV racing multirotor frame
+  - name: H2
+    group: hardware
+    url: https://github.com/printermuseum/H2
+    source: seemecnc/H2
+    source_url: https://github.com/seemecnc/H2
+    description: Our first "Hacker Series" budget kit build delta 3D printer
+    licence: GPL-3.0
   - name: ha-bambulab
     group: control
     url: https://github.com/printermuseum/ha-bambulab
@@ -552,12 +1219,44 @@ projects:
     source_url: https://github.com/moggieuk/Happy-Hare
     description: MMU software driver for Klipper (ERCF, Tradrack, Box Turtle, Night Owl, QuattroBox, Angry Beaver, 3MS, VVD, KMS, EMU...)
     licence: GPL-3.0
+  - name: HE280PCB
+    group: boards
+    url: https://github.com/printermuseum/HE280PCB
+    source: ultimachine/HE280PCB
+    source_url: https://github.com/ultimachine/HE280PCB
+  - name: Heatbed
+    group: boards
+    url: https://github.com/printermuseum/Heatbed
+    source: reprappro/Heatbed
+    source_url: https://github.com/reprappro/Heatbed
+    description: PCB heatbed for Huxley sized RepRap 3D printer
+  - name: HeatedBedUpgrade
+    group: boards
+    url: https://github.com/printermuseum/HeatedBedUpgrade
+    source: Ultimaker/HeatedBedUpgrade
+    source_url: https://github.com/Ultimaker/HeatedBedUpgrade
+    description: Bill of Materials and all parts for Ultimaker Original Heated Bed Upgrade
+    licence: the project's own licence file
+  - name: HextrudORT
+    group: hardware
+    url: https://github.com/printermuseum/HextrudORT
+    source: MirageC79/HextrudORT
+    source_url: https://github.com/MirageC79/HextrudORT
+    description: Light, small and efficient extruder based on the popular Bondtech BMG.
+    licence: GPL-3.0
   - name: Hi_Klipper
     group: maker-firmware
     url: https://github.com/printermuseum/Hi_Klipper
     source: CrealityOfficial/Hi_Klipper
     source_url: https://github.com/CrealityOfficial/Hi_Klipper
     description: open source for CrealityHi
+    licence: GPL-3.0
+  - name: hornet-firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/hornet-firmware
+    source: artillery3d/hornet-firmware
+    source_url: https://github.com/artillery3d/hornet-firmware
+    description: Artillery Hornet Firmware
     licence: GPL-3.0
   - name: host
     group: control
@@ -566,6 +1265,57 @@ projects:
     source_url: https://github.com/reprap/host
     description: RepRap Host software
     licence: LGPL-2.1
+  - name: HSlice
+    group: slicers
+    url: https://github.com/printermuseum/HSlice
+    source: Haskell-Things/HSlice
+    source_url: https://github.com/Haskell-Things/HSlice
+    description: HSlice - A Haskell based slicer for 3D printing.
+    licence: AGPL-3.0
+  - name: huxley
+    group: hardware
+    url: https://github.com/printermuseum/huxley
+    source: reprap/huxley
+    source_url: https://github.com/reprap/huxley
+    description: 2010 replicating machine design, based on the earlier mini-Mendel
+  - name: huxley-duo
+    group: hardware
+    url: https://github.com/printermuseum/huxley-duo
+    source: reprappro/huxley-duo
+    source_url: https://github.com/reprappro/huxley-duo
+    description: RepRap Huxley Duo mechanical design files
+  - name: Hydra
+    group: voron
+    url: https://github.com/printermuseum/Hydra
+    source: ZeroGDesign/Hydra
+    source_url: https://github.com/ZeroGDesign/Hydra
+    description: The home of ZeroG Hydra
+    licence: the project's own licence file
+  - name: I3-MEGA
+    group: maker-firmware
+    url: https://github.com/printermuseum/I3-MEGA
+    source: ANYCUBIC-3D/I3-MEGA
+    source_url: https://github.com/ANYCUBIC-3D/I3-MEGA
+  - name: iMe
+    group: custom-firmware
+    url: https://github.com/printermuseum/iMe
+    source: donovan6000/iMe
+    source_url: https://github.com/donovan6000/iMe
+    description: Third-party compatible firmware for the Micro 3D printer
+    licence: GPL-3.0
+  - name: jcrocholl-Marlin
+    group: firmware
+    url: https://github.com/printermuseum/jcrocholl-Marlin
+    source: jcrocholl/Marlin
+    source_url: https://github.com/jcrocholl/Marlin
+    description: Copy of jcrocholl/Marlin, kept up to date. Reprap FW with look ahead. SDcard and LCD support. It works on Gen6, Ultimaker, RAMPS and Sanguinololu
+  - name: Jetpack-Extruder
+    group: parts
+    url: https://github.com/printermuseum/Jetpack-Extruder
+    source: VoronDesign/Jetpack-Extruder
+    source_url: https://github.com/VoronDesign/Jetpack-Extruder
+    description: Extruder for the Voron Printers
+    licence: GPL-3.0
   - name: jetty840-ReplicatorG
     group: control
     url: https://github.com/printermuseum/jetty840-ReplicatorG
@@ -573,6 +1323,13 @@ projects:
     source_url: https://github.com/jetty840/ReplicatorG
     description: ReplicatorG
     licence: GPL-2.0
+  - name: Jyers-Marlin
+    group: custom-firmware
+    url: https://github.com/printermuseum/Jyers-Marlin
+    source: Jyers/Marlin
+    source_url: https://github.com/Jyers/Marlin
+    description: Copy of Jyers/Marlin, kept up to date. Marlin is an optimized firmware for RepRap 3D printers based on the Arduino platform. | Many commercial 3D printers come with Marlin installed. Check with your vendor if you need source code for your specific machine.
+    licence: GPL-3.0
   - name: K1_Series_Annex
     group: maker-firmware
     url: https://github.com/printermuseum/K1_Series_Annex
@@ -641,6 +1398,12 @@ projects:
     source: Annex-Engineering/klipper_estimator
     source_url: https://github.com/Annex-Engineering/klipper_estimator
     licence: MIT
+  - name: klipper_fs
+    group: klipper
+    url: https://github.com/printermuseum/klipper_fs
+    source: Flsun3d/klipper_fs
+    source_url: https://github.com/Flsun3d/klipper_fs
+    licence: GPL-3.0
   - name: klipper_linear_movement_analysis
     group: klipper
     url: https://github.com/printermuseum/klipper_linear_movement_analysis
@@ -687,6 +1450,13 @@ projects:
     source: makerbase-mks/Klipper-for-MKS-Boards
     source_url: https://github.com/makerbase-mks/Klipper-for-MKS-Boards
     licence: GPL-3.0
+  - name: Klipper-go
+    group: klipper
+    url: https://github.com/printermuseum/Klipper-go
+    source: ANYCUBIC-3D/Klipper-go
+    source_url: https://github.com/ANYCUBIC-3D/Klipper-go
+    description: Klipper-go is a Golang porting of klippy (python code of Klipper firmware), dedicated by Anycubic to the community. The firmware is compatible with Kobra 3, Kobra 3V2, Kobra 3 Max and Kobra S1 models from Anycubic.
+    licence: GPL-3.0
   - name: klipper-led_effect
     group: klipper
     url: https://github.com/printermuseum/klipper-led_effect
@@ -701,6 +1471,12 @@ projects:
     source_url: https://github.com/jschuh/klipper-macros
     description: A collection of useful macros for the Klipper 3D printer firmware
     licence: GPL-3.0
+  - name: Klipper-Raise3D-Pro3-Series
+    group: maker-firmware
+    url: https://github.com/printermuseum/Klipper-Raise3D-Pro3-Series
+    source: Raise3D/Klipper-Raise3D-Pro3-Series
+    source_url: https://github.com/Raise3D/Klipper-Raise3D-Pro3-Series
+    description: Modified Klipper firmware for Raise3D Pro3 Series Printers
   - name: klipper-toolchanger
     group: klipper
     url: https://github.com/printermuseum/klipper-toolchanger
@@ -722,11 +1498,42 @@ projects:
     source_url: https://github.com/KlipperScreen/KlipperScreen
     description: GUI for Klipper
     licence: AGPL-3.0
+  - name: KlipperScreen-Happy-Hare-Edition
+    group: klipper
+    url: https://github.com/printermuseum/KlipperScreen-Happy-Hare-Edition
+    source: moggieuk/KlipperScreen-Happy-Hare-Edition
+    source_url: https://github.com/moggieuk/KlipperScreen-Happy-Hare-Edition
+    description: Copy of moggieuk/KlipperScreen-Happy-Hare-Edition, kept up to date. Customized KlipperScreen for ERCF - Happy Hare
+    licence: AGPL-3.0
   - name: Kobra
     group: maker-firmware
     url: https://github.com/printermuseum/Kobra
     source: ANYCUBIC-3D/Kobra
     source_url: https://github.com/ANYCUBIC-3D/Kobra
+    licence: GPL-3.0
+  - name: Kobra_Max
+    group: maker-firmware
+    url: https://github.com/printermuseum/Kobra_Max
+    source: ANYCUBIC-3D/Kobra_Max
+    source_url: https://github.com/ANYCUBIC-3D/Kobra_Max
+    licence: GPL-3.0
+  - name: Kobra2
+    group: maker-firmware
+    url: https://github.com/printermuseum/Kobra2
+    source: ANYCUBIC-3D/Kobra2
+    source_url: https://github.com/ANYCUBIC-3D/Kobra2
+    licence: the project's own licence file
+  - name: Kobra2_Neo
+    group: maker-firmware
+    url: https://github.com/printermuseum/Kobra2_Neo
+    source: ANYCUBIC-3D/Kobra2_Neo
+    source_url: https://github.com/ANYCUBIC-3D/Kobra2_Neo
+    licence: GPL-3.0
+  - name: Kobra3
+    group: maker-firmware
+    url: https://github.com/printermuseum/Kobra3
+    source: ANYCUBIC-3D/Kobra3
+    source_url: https://github.com/ANYCUBIC-3D/Kobra3
     licence: GPL-3.0
   - name: kossel
     group: hardware
@@ -735,12 +1542,25 @@ projects:
     source_url: https://github.com/jcrocholl/kossel
     description: Mini Kossel portable delta robot 3D printer.
     licence: GPL-3.0
+  - name: LDOPowerSupply
+    group: voron
+    url: https://github.com/printermuseum/LDOPowerSupply
+    source: MotorDynamicsLab/LDOPowerSupply
+    source_url: https://github.com/MotorDynamicsLab/LDOPowerSupply
+    description: Repository for LDO Power Supply documentation and files
   - name: LegacyCura
     group: slicers
     url: https://github.com/printermuseum/LegacyCura
     source: daid/LegacyCura
     source_url: https://github.com/daid/LegacyCura
     description: Read this, it's important! NEW CURA DEVELOPMENT IS HAPPENING AT https://github.com/Ultimaker/Cura, this is the Cura 15.04 archive. Cura 2.1 and newer is on the Ultimaker github.
+  - name: Leviathan
+    group: voron
+    url: https://github.com/printermuseum/Leviathan
+    source: MotorDynamicsLab/Leviathan
+    source_url: https://github.com/MotorDynamicsLab/Leviathan
+    description: Leviathan Main Controller for Voron 2 / Trident 3D Printers
+    licence: GPL-3.0
   - name: libArcus
     group: slicers
     url: https://github.com/printermuseum/libArcus
@@ -755,6 +1575,13 @@ projects:
     source_url: https://github.com/prusa3d/libbgcode
     description: Prusa Block & Binary G-code reader / writer / converter
     licence: AGPL-3.0
+  - name: libCharon
+    group: slicers
+    url: https://github.com/printermuseum/libCharon
+    source: Ultimaker/libCharon
+    source_url: https://github.com/Ultimaker/libCharon
+    description: File metadata and streaming library
+    licence: LGPL-3.0
   - name: libnest2d
     group: slicers
     url: https://github.com/printermuseum/libnest2d
@@ -762,6 +1589,12 @@ projects:
     source_url: https://github.com/tamasmeszaros/libnest2d
     description: 2D irregular bin packaging and nesting library written in modern C++
     licence: LGPL-3.0
+  - name: Library
+    group: hardware
+    url: https://github.com/printermuseum/Library
+    source: reprappro/Library
+    source_url: https://github.com/reprappro/Library
+    description: Common parts library.
   - name: libSavitar
     group: slicers
     url: https://github.com/printermuseum/libSavitar
@@ -769,12 +1602,32 @@ projects:
     source_url: https://github.com/Ultimaker/libSavitar
     description: libSavitar is a c++ implementation of 3mf loading with SIP python bindings.
     licence: LGPL-3.0
+  - name: lincomatic-Marlin
+    group: firmware
+    url: https://github.com/printermuseum/lincomatic-Marlin
+    source: lincomatic/Marlin
+    source_url: https://github.com/lincomatic/Marlin
+    description: Copy of lincomatic/Marlin, kept up to date. Reprap FW with look ahead. SDcard and LCD support. It works on Gen6, Ultimaker, RAMPS and Sanguinololu
+  - name: linux-Birdwing
+    group: maker-firmware
+    url: https://github.com/printermuseum/linux-Birdwing
+    source: makerbot/linux-Birdwing
+    source_url: https://github.com/makerbot/linux-Birdwing
+    description: linux kernel for the birdwing project
+    licence: the project's own licence file
   - name: LiquidTWI2
     group: firmware
     url: https://github.com/printermuseum/LiquidTWI2
     source: lincomatic/LiquidTWI2
     source_url: https://github.com/lincomatic/LiquidTWI2
     description: A lean, high speed I2C LCD Library for Arduino, which supports MCP23008 and MCP23017
+  - name: LKxPro-Marlin1.1.9
+    group: firmware
+    url: https://github.com/printermuseum/LKxPro-Marlin1.1.9
+    source: LONGER3D/LKxPro-Marlin1.1.9
+    source_url: https://github.com/LONGER3D/LKxPro-Marlin1.1.9
+    description: LK1 Pro, LK4 Pro, LK5 Pro firmware source code based on marlin firmware
+    licence: GPL-3.0
   - name: Luban
     group: slicers
     url: https://github.com/printermuseum/Luban
@@ -782,11 +1635,188 @@ projects:
     source_url: https://github.com/Snapmaker/Luban
     description: An easy-to-use 3-in-1 software tailor-made for Snapmaker machines.
     licence: AGPL-3.0
+  - name: LulzBot-cura-binary-data
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-cura-binary-data
+    source: gitlab.com/lulzbot3d/cura-le/cura-binary-data
+    source_url: https://gitlab.com/lulzbot3d/cura-le/cura-binary-data
+    description: Copy of gitlab.com/lulzbot3d/cura-le/cura-binary-data, kept up to date.
+    licence: AGPL-3.0
+  - name: LulzBot-cura-engine-le
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-cura-engine-le
+    source: gitlab.com/lulzbot3d/cura-le/cura-engine-le
+    source_url: https://gitlab.com/lulzbot3d/cura-le/cura-engine-le
+    description: Copy of gitlab.com/lulzbot3d/cura-le/cura-engine-le, kept up to date.
+    licence: AGPL-3.0
+  - name: LulzBot-cura-le-build-environment
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-cura-le-build-environment
+    source: gitlab.com/lulzbot3d/cura-le/cura-le-build-environment
+    source_url: https://gitlab.com/lulzbot3d/cura-le/cura-le-build-environment
+    description: Copy of gitlab.com/lulzbot3d/cura-le/cura-le-build-environment, kept up to date.
+    licence: AGPL-3.0
+  - name: LulzBot-cura-lulzbot
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-cura-lulzbot
+    source: gitlab.com/lulzbot3d/cura-le/cura-lulzbot
+    source_url: https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot
+    description: Copy of gitlab.com/lulzbot3d/cura-le/cura-lulzbot, kept up to date.
+    licence: LGPL-3.0
+  - name: LulzBot-cura-old
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-cura-old
+    source: gitlab.com/lulzbot3d/cura
+    source_url: https://gitlab.com/lulzbot3d/cura
+    description: Copy of gitlab.com/lulzbot3d/cura, kept up to date.
+    licence: AGPL-3.0
+  - name: LulzBot-curabuild-lulzbot
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-curabuild-lulzbot
+    source: gitlab.com/lulzbot3d/cura-le/curabuild-lulzbot
+    source_url: https://gitlab.com/lulzbot3d/cura-le/curabuild-lulzbot
+    description: Copy of gitlab.com/lulzbot3d/cura-le/curabuild-lulzbot, kept up to date.
+    licence: LGPL-3.0
+  - name: LulzBot-curaengine-old
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-curaengine-old
+    source: gitlab.com/lulzbot3d/cura-le/curaengine
+    source_url: https://gitlab.com/lulzbot3d/cura-le/curaengine
+    description: Copy of gitlab.com/lulzbot3d/cura-le/curaengine, kept up to date.
+    licence: AGPL-3.0
+  - name: LulzBot-foxglove
+    group: hardware
+    url: https://github.com/printermuseum/LulzBot-foxglove
+    source: gitlab.com/lulzbot3d/printers/foxglove
+    source_url: https://gitlab.com/lulzbot3d/printers/foxglove
+    description: Copy of gitlab.com/lulzbot3d/printers/foxglove, kept up to date.
+  - name: LulzBot-gladiola
+    group: hardware
+    url: https://github.com/printermuseum/LulzBot-gladiola
+    source: gitlab.com/lulzbot3d/printers/gladiola
+    source_url: https://gitlab.com/lulzbot3d/printers/gladiola
+    description: Copy of gitlab.com/lulzbot3d/printers/gladiola, kept up to date.
+  - name: LulzBot-klipper
+    group: maker-firmware
+    url: https://github.com/printermuseum/LulzBot-klipper
+    source: gitlab.com/lulzbot3d/klipper-le/klipper
+    source_url: https://gitlab.com/lulzbot3d/klipper-le/klipper
+    description: Copy of gitlab.com/lulzbot3d/klipper-le/klipper, kept up to date.
+    licence: GPL-3.0
+  - name: LulzBot-KlipperScreen
+    group: maker-firmware
+    url: https://github.com/printermuseum/LulzBot-KlipperScreen
+    source: gitlab.com/lulzbot3d/klipper-le/KlipperScreen
+    source_url: https://gitlab.com/lulzbot3d/klipper-le/KlipperScreen
+    description: Copy of gitlab.com/lulzbot3d/klipper-le/KlipperScreen, kept up to date.
+    licence: AGPL-3.0
+  - name: LulzBot-libarcus
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-libarcus
+    source: gitlab.com/lulzbot3d/cura-le/libarcus
+    source_url: https://gitlab.com/lulzbot3d/cura-le/libarcus
+    description: Copy of gitlab.com/lulzbot3d/cura-le/libarcus, kept up to date.
+    licence: LGPL-3.0
+  - name: LulzBot-libcharon
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-libcharon
+    source: gitlab.com/lulzbot3d/cura-le/libcharon
+    source_url: https://gitlab.com/lulzbot3d/cura-le/libcharon
+    description: Copy of gitlab.com/lulzbot3d/cura-le/libcharon, kept up to date.
+    licence: LGPL-3.0
+  - name: LulzBot-libsavitar
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-libsavitar
+    source: gitlab.com/lulzbot3d/cura-le/libsavitar
+    source_url: https://gitlab.com/lulzbot3d/cura-le/libsavitar
+    description: Copy of gitlab.com/lulzbot3d/cura-le/libsavitar, kept up to date.
+    licence: LGPL-3.0
+  - name: LulzBot-mainsail
+    group: maker-firmware
+    url: https://github.com/printermuseum/LulzBot-mainsail
+    source: gitlab.com/lulzbot3d/klipper-le/mainsail
+    source_url: https://gitlab.com/lulzbot3d/klipper-le/mainsail
+    description: Copy of gitlab.com/lulzbot3d/klipper-le/mainsail, kept up to date.
+    licence: GPL-3.0
+  - name: LulzBot-marlin
+    group: maker-firmware
+    url: https://github.com/printermuseum/LulzBot-marlin
+    source: gitlab.com/lulzbot3d/marlin
+    source_url: https://gitlab.com/lulzbot3d/marlin
+    description: Copy of gitlab.com/lulzbot3d/marlin, kept up to date.
+    licence: GPL-3.0
+  - name: LulzBot-moonraker
+    group: maker-firmware
+    url: https://github.com/printermuseum/LulzBot-moonraker
+    source: gitlab.com/lulzbot3d/klipper-le/moonraker
+    source_url: https://gitlab.com/lulzbot3d/klipper-le/moonraker
+    description: Copy of gitlab.com/lulzbot3d/klipper-le/moonraker, kept up to date.
+    licence: GPL-3.0
+  - name: LulzBot-redgum
+    group: maker-firmware
+    url: https://github.com/printermuseum/LulzBot-redgum
+    source: gitlab.com/lulzbot3d/printers/redgum
+    source_url: https://gitlab.com/lulzbot3d/printers/redgum
+    description: Copy of gitlab.com/lulzbot3d/printers/redgum, kept up to date.
+    licence: the project's own licence file
+  - name: LulzBot-SideKick
+    group: hardware
+    url: https://github.com/printermuseum/LulzBot-SideKick
+    source: gitlab.com/lulzbot3d/printers/taz-sidekick
+    source_url: https://gitlab.com/lulzbot3d/printers/taz-sidekick
+    description: Copy of gitlab.com/lulzbot3d/printers/taz-sidekick, kept up to date.
+    licence: the project's own licence file
+  - name: LulzBot-TAZ-Pro
+    group: hardware
+    url: https://github.com/printermuseum/LulzBot-TAZ-Pro
+    source: gitlab.com/lulzbot3d/printers/quiver
+    source_url: https://gitlab.com/lulzbot3d/printers/quiver
+    description: Copy of gitlab.com/lulzbot3d/printers/quiver, kept up to date.
+  - name: LulzBot-uranium
+    group: slicers
+    url: https://github.com/printermuseum/LulzBot-uranium
+    source: gitlab.com/lulzbot3d/cura-le/uranium
+    source_url: https://gitlab.com/lulzbot3d/cura-le/uranium
+    description: Copy of gitlab.com/lulzbot3d/cura-le/uranium, kept up to date.
+    licence: LGPL-3.0
+  - name: lulzbot3d-Marlin
+    group: maker-firmware
+    url: https://github.com/printermuseum/lulzbot3d-Marlin
+    source: lulzbot3d/Marlin
+    source_url: https://github.com/lulzbot3d/Marlin
+    description: Copy of lulzbot3d/Marlin, kept up to date. Marlin is an optimized firmware for RepRap 3D printers based on the Arduino platform. Many commercial 3D printers come with Marlin installed. Check with your vendor if you need source code for your specific machine.
+    licence: GPL-3.0
   - name: M2
     group: maker-firmware
     url: https://github.com/printermuseum/M2
     source: MakerGear/M2
     source_url: https://github.com/MakerGear/M2
+  - name: M3
+    group: hardware
+    url: https://github.com/printermuseum/M3
+    source: MakerGear/M3
+    source_url: https://github.com/MakerGear/M3
+    description: Published design files for the MakerGear M3 printer.
+  - name: M33-Fio
+    group: octoprint
+    url: https://github.com/printermuseum/M33-Fio
+    source: donovan6000/M33-Fio
+    source_url: https://github.com/donovan6000/M33-Fio
+    description: The ultimate OctoPrint plugin
+    licence: GPL-3.0
+  - name: m3firmware
+    group: custom-firmware
+    url: https://github.com/printermuseum/m3firmware
+    source: MakerGear/m3firmware
+    source_url: https://github.com/MakerGear/m3firmware
+    licence: GPL-3.0
+  - name: Machine_Elements
+    group: hardware
+    url: https://github.com/printermuseum/Machine_Elements
+    source: seemecnc/Machine_Elements
+    source_url: https://github.com/seemecnc/Machine_Elements
+    description: Parts and assemblies used on our machines.
+    licence: the project's own licence file
   - name: mainsail
     group: control
     url: https://github.com/printermuseum/mainsail
@@ -808,6 +1838,12 @@ projects:
     source_url: https://github.com/mainsail-crew/MainsailOS
     description: This Raspberry Pi distribution for managing Klipper 3D printers with Mainsail provides all you need.
     licence: GPL-3.0
+  - name: MakerGear-Prusa-Mendel
+    group: hardware
+    url: https://github.com/printermuseum/MakerGear-Prusa-Mendel
+    source: MakerGear/MakerGear-Prusa-Mendel
+    source_url: https://github.com/MakerGear/MakerGear-Prusa-Mendel
+    description: The MakerGear Prusa Mendel files
   - name: mandoline-py
     group: slicers
     url: https://github.com/printermuseum/mandoline-py
@@ -815,12 +1851,31 @@ projects:
     source_url: https://github.com/revarbat/mandoline-py
     description: A 3D printing STL-to-GCode slicer based on the Clipper library.
     licence: BSD-2-CLAUSE
+  - name: Manta-M8P
+    group: boards
+    url: https://github.com/printermuseum/Manta-M8P
+    source: bigtreetech/Manta-M8P
+    source_url: https://github.com/bigtreetech/Manta-M8P
+  - name: manyfold
+    group: control
+    url: https://github.com/printermuseum/manyfold
+    source: manyfold3d/manyfold
+    source_url: https://github.com/manyfold3d/manyfold
+    description: A self-hosted digital asset manager for 3d print files.
+    licence: AGPL-3.0
   - name: Marlin
     group: firmware
     url: https://github.com/printermuseum/Marlin
     source: MarlinFirmware/Marlin
     source_url: https://github.com/MarlinFirmware/Marlin
     description: Marlin is a firmware for RepRap 3D printers optimized for both 8 and 32 bit microcontrollers. Marlin supports all common platforms. Many commercial 3D printers come with Marlin installed. Check with your vendor if you need source code for your specific machine.
+    licence: GPL-3.0
+  - name: Marlin-2-0-x-Anycubic-i3-MEGA-S
+    group: custom-firmware
+    url: https://github.com/printermuseum/Marlin-2-0-x-Anycubic-i3-MEGA-S
+    source: knutwurst/Marlin-2-0-x-Anycubic-i3-MEGA-S
+    source_url: https://github.com/knutwurst/Marlin-2-0-x-Anycubic-i3-MEGA-S
+    description: Marlin 2.x Version for Anycubic i3 MEGA M/S/P/X/CHIRON and 4MAX with Anycubic TFT or the "new" DGUS Clone TFT - Now also with BLTouch!
     licence: GPL-3.0
   - name: Marlin-Ai3M
     group: custom-firmware
@@ -829,12 +1884,32 @@ projects:
     source_url: https://github.com/davidramiro/Marlin-Ai3M
     description: Marlin firmware optimized for the Anycubic i3 Mega 3D printer
     licence: GPL-3.0
+  - name: Marlin-By-Dagoma
+    group: maker-firmware
+    url: https://github.com/printermuseum/Marlin-By-Dagoma
+    source: dagoma3d/Marlin-By-Dagoma
+    source_url: https://github.com/dagoma3d/Marlin-By-Dagoma
+    description: Marlin 1.1.0 RC6 customized by Dagoma
+    licence: GPL-3.0
   - name: marlin-config
     group: firmware
     url: https://github.com/printermuseum/marlin-config
     source: akaJes/marlin-config
     source_url: https://github.com/akaJes/marlin-config
     description: Marlin firmware instant configurator
+    licence: GPL-3.0
+  - name: Marlin-Raise3D-N-Series
+    group: maker-firmware
+    url: https://github.com/printermuseum/Marlin-Raise3D-N-Series
+    source: Raise3D/Marlin-Raise3D-N-Series
+    source_url: https://github.com/Raise3D/Marlin-Raise3D-N-Series
+    description: Modified Marlin firmware for Raise3D N Series Printers.
+  - name: Marlin2.0-lgt
+    group: maker-firmware
+    url: https://github.com/printermuseum/Marlin2.0-lgt
+    source: LONGER3D/Marlin2.0-lgt
+    source_url: https://github.com/LONGER3D/Marlin2.0-lgt
+    description: Longer LKx(Alfawise Ux0) and LKx Pro(Alfawise Ux0 Pro) 3D Pinter firmware based on Marlin 2.0
     licence: GPL-3.0
   - name: MarlinDocumentation
     group: firmware
@@ -849,6 +1924,13 @@ projects:
     source: ThomasToka/MarlinFirmware
     source_url: https://github.com/ThomasToka/MarlinFirmware
     description: This is [MARLIN-E3S1PROFORK-BYTT]. A Fork of Marlin 2.1.x-bugfix with the Creality Ender 3 S1 Pro source code included. Personal tweaks, fixes and enhancements included. This firmware is for the Ender 3 S1 Pro (touchscreen) and Ender 3 S1 Plus (touchscreen).
+  - name: Mars3
+    group: resin
+    url: https://github.com/printermuseum/Mars3
+    source: elegooofficial/Mars3
+    source_url: https://github.com/elegooofficial/Mars3
+    description: Opensource files for ELEGOO Mars 3 ultra 4k mono LCD 3D printer
+    licence: GPL-3.0
   - name: MatterControl
     group: slicers
     url: https://github.com/printermuseum/MatterControl
@@ -862,26 +1944,69 @@ projects:
     source: MatterHackers/MatterSlice
     source_url: https://github.com/MatterHackers/MatterSlice
     description: MatterSlice is a C# console application that generates GCode (hardware control) for 3D printing. It was originally ported from CuraEngine (another great open source 3D printing engine). It is the primary slicing engine for MatterSlice and under constant development.
+  - name: melzi
+    group: boards
+    url: https://github.com/printermuseum/melzi
+    source: reprappro/melzi
+    source_url: https://github.com/reprappro/melzi
+    description: Melzi Ardentissimo
   - name: mendel
     group: hardware
     url: https://github.com/printermuseum/mendel
     source: reprap/mendel
     source_url: https://github.com/reprap/mendel
     description: Mechanical files for Mendel
+  - name: Mendel-3
+    group: hardware
+    url: https://github.com/printermuseum/Mendel-3
+    source: reprappro/Mendel-3
+    source_url: https://github.com/reprappro/Mendel-3
+    description: RepRap Mendel 3D printer design files
+  - name: mendel-II
+    group: hardware
+    url: https://github.com/printermuseum/mendel-II
+    source: reprap/mendel-II
+    source_url: https://github.com/reprap/mendel-II
+    description: 'DEPRECATED: RepRap Version II "Mendel" mechanical files.'
   - name: Mendel90
     group: hardware
     url: https://github.com/printermuseum/Mendel90
     source: nophead/Mendel90
     source_url: https://github.com/nophead/Mendel90
     description: A RepRap Mendel variant using sheets for the frame instead of rods
+  - name: meshlab
+    group: tools
+    url: https://github.com/printermuseum/meshlab
+    source: cnr-isti-vclab/meshlab
+    source_url: https://github.com/cnr-isti-vclab/meshlab
+    description: The open source mesh processing system
+    licence: GPL-3.0
+  - name: Micron
+    group: voron
+    url: https://github.com/printermuseum/Micron
+    source: PrintersForAnts/Micron
+    source_url: https://github.com/PrintersForAnts/Micron
+    licence: GPL-3.0
   - name: MightyBoardFirmware
     group: maker-firmware
     url: https://github.com/printermuseum/MightyBoardFirmware
     source: makerbot/MightyBoardFirmware
     source_url: https://github.com/makerbot/MightyBoardFirmware
     description: G3 Firmware for the Mighty Board motherboard used in The Replicator.
+  - name: Miku4040-anycubic-kobra-3-cfw
+    group: custom-firmware
+    url: https://github.com/printermuseum/Miku4040-anycubic-kobra-3-cfw
+    source: gitlab.com/Miku4040/anycubic-kobra-3-cfw
+    source_url: https://gitlab.com/Miku4040/anycubic-kobra-3-cfw
+    description: Copy of gitlab.com/Miku4040/anycubic-kobra-3-cfw, kept up to date.
+    licence: MPL-2.0
+  - name: Mini-Rambo
+    group: boards
+    url: https://github.com/printermuseum/Mini-Rambo
+    source: ultimachine/Mini-Rambo
+    source_url: https://github.com/ultimachine/Mini-Rambo
   - name: MINI404
-    group: tools
+    group: hardware
     url: https://github.com/printermuseum/MINI404
     source: vintagepc/MINI404
     source_url: https://github.com/vintagepc/MINI404
@@ -895,18 +2020,31 @@ projects:
     description: Workspace for new Toolpathing software.
     licence: AGPL-3.0
   - name: MK404
-    group: tools
+    group: hardware
     url: https://github.com/printermuseum/MK404
     source: vintagepc/MK404
     source_url: https://github.com/vintagepc/MK404
     description: A functional Simulator for Prusa (Mini/Einsy) Rambo based printers
     licence: GPL-3.0
+  - name: MKS-GEN_L
+    group: boards
+    url: https://github.com/printermuseum/MKS-GEN_L
+    source: makerbase-mks/MKS-GEN_L
+    source_url: https://github.com/makerbase-mks/MKS-GEN_L
+    description: MKS GEN_L is a powerful 3D printer control board with ATMEGA2560 and compatible with RAMPS. V2.1 version the motherboard integrates SPI / UART interface and works with MKS TMC2130/TMC2208 V2.0/TMC2209. It can be used after plugged in. No soldering or flying lead is required ...
   - name: Mks-Robin-Nano-Marlin2.0-Firmware
     group: maker-firmware
     url: https://github.com/printermuseum/Mks-Robin-Nano-Marlin2.0-Firmware
     source: makerbase-mks/Mks-Robin-Nano-Marlin2.0-Firmware
     source_url: https://github.com/makerbase-mks/Mks-Robin-Nano-Marlin2.0-Firmware
     description: The firmware of Mks Robin Nano, based on Marlin-2.0.x, adding the color GUI.
+    licence: GPL-3.0
+  - name: MKS-Robin-Nano-V3.X
+    group: boards
+    url: https://github.com/printermuseum/MKS-Robin-Nano-V3.X
+    source: makerbase-mks/MKS-Robin-Nano-V3.X
+    source_url: https://github.com/makerbase-mks/MKS-Robin-Nano-V3.X
+    description: Robin nano V3 is an upgraded version of Robin Nano V2.0. The upgrade changes are quite large, including upgrading the MCU to the M4 core, and adding support for USB disk.
     licence: GPL-3.0
   - name: MKS-TFT
     group: control
@@ -920,6 +2058,20 @@ projects:
     source: makerbase-mks/MKS-WIFI
     source_url: https://github.com/makerbase-mks/MKS-WIFI
     description: MKS TFT WIFI and MKS ROBIN WIFI , share the same firmware. Support MKS Robin series board and MKS TFT series board, for cloud printing and LAN printer controling……
+  - name: MM-control-01
+    group: maker-firmware
+    url: https://github.com/printermuseum/MM-control-01
+    source: prusa3d/MM-control-01
+    source_url: https://github.com/prusa3d/MM-control-01
+    description: MMU 3-axis stepper control
+    licence: GPL-3.0
+  - name: mmone-OctoprintKlipperPlugin
+    group: octoprint
+    url: https://github.com/printermuseum/mmone-OctoprintKlipperPlugin
+    source: mmone/OctoprintKlipperPlugin
+    source_url: https://github.com/mmone/OctoprintKlipperPlugin
+    description: Copy of mmone/OctoprintKlipperPlugin, kept up to date. A plugin for a better integration of Klipper into OctoPrint.
+    licence: GPL-3.0
   - name: mobileraker
     group: control
     url: https://github.com/printermuseum/mobileraker
@@ -934,6 +2086,20 @@ projects:
     source_url: https://github.com/Clon1998/mobileraker_companion
     description: Companion for mobileraker, enabling push notification.
     licence: MIT
+  - name: Mobius-Extruder
+    group: parts
+    url: https://github.com/printermuseum/Mobius-Extruder
+    source: VoronDesign/Mobius-Extruder
+    source_url: https://github.com/VoronDesign/Mobius-Extruder
+    description: Extruder for the Voron line of Printers
+    licence: GPL-3.0
+  - name: monkeyprint
+    group: resin
+    url: https://github.com/printermuseum/monkeyprint
+    source: robotsinthesun/monkeyprint
+    source_url: https://github.com/robotsinthesun/monkeyprint
+    description: A simple tool for pre-processing 3d models and controlling 3d DLP printers
+    licence: GPL-2.0
   - name: mooncord
     group: control
     url: https://github.com/printermuseum/mooncord
@@ -975,6 +2141,65 @@ projects:
     source: Arksine/moontest
     source_url: https://github.com/Arksine/moontest
     description: A (very) basic test client for Moonraker's API
+  - name: morepork-ui
+    group: maker-firmware
+    url: https://github.com/printermuseum/morepork-ui
+    source: makerbot/morepork-ui
+    source_url: https://github.com/makerbot/morepork-ui
+    description: The shiny new UI for sombrero
+    licence: GPL-3.0
+  - name: Mosaic-canvas-plugin
+    group: octoprint
+    url: https://github.com/printermuseum/Mosaic-canvas-plugin
+    source: gitlab.com/mosaic-mfg/canvas-plugin
+    source_url: https://gitlab.com/mosaic-mfg/canvas-plugin
+    description: Copy of gitlab.com/mosaic-mfg/canvas-plugin, kept up to date.
+    licence: the project's own licence file
+  - name: Mosaic-palette-2-plugin
+    group: octoprint
+    url: https://github.com/printermuseum/Mosaic-palette-2-plugin
+    source: gitlab.com/mosaic-mfg/palette-2-plugin
+    source_url: https://gitlab.com/mosaic-mfg/palette-2-plugin
+    description: Copy of gitlab.com/mosaic-mfg/palette-2-plugin, kept up to date.
+    licence: the project's own licence file
+  - name: mslicer
+    group: resin
+    url: https://github.com/printermuseum/mslicer
+    source: connorslade/mslicer
+    source_url: https://github.com/connorslade/mslicer
+    description: A high-performance, open-source slicer for MSLA resin printers.
+    licence: GPL-3.0
+  - name: Neptune-2
+    group: maker-firmware
+    url: https://github.com/printermuseum/Neptune-2
+    source: elegooofficial/Neptune-2
+    source_url: https://github.com/elegooofficial/Neptune-2
+    description: Neptune-2
+  - name: neptune3max
+    group: maker-firmware
+    url: https://github.com/printermuseum/neptune3max
+    source: elegooofficial/neptune3max
+    source_url: https://github.com/elegooofficial/neptune3max
+    licence: GPL-3.0
+  - name: neptune3pro
+    group: maker-firmware
+    url: https://github.com/printermuseum/neptune3pro
+    source: elegooofficial/neptune3pro
+    source_url: https://github.com/elegooofficial/neptune3pro
+    description: Opensource files for ELEGOO Neptune 3 Pro FDM 3D printer
+    licence: GPL-3.0
+  - name: Nitehawk-36
+    group: voron
+    url: https://github.com/printermuseum/Nitehawk-36
+    source: MotorDynamicsLab/Nitehawk-36
+    source_url: https://github.com/MotorDynamicsLab/Nitehawk-36
+    description: A USB toolboard for the Toolheads with 36mm Pancake Motors
+  - name: Nitehawk-SB
+    group: voron
+    url: https://github.com/printermuseum/Nitehawk-SB
+    source: MotorDynamicsLab/Nitehawk-SB
+    source_url: https://github.com/MotorDynamicsLab/Nitehawk-SB
+    description: A USB toolboard for the Voron Stealthburner Toolhead
   - name: NopSCADlib
     group: hardware
     url: https://github.com/printermuseum/NopSCADlib
@@ -1030,6 +2255,13 @@ projects:
     source: guysoft/OctoPi
     source_url: https://github.com/guysoft/OctoPi
     description: Scripts to build OctoPi, a Raspberry PI distro for controlling 3D printers over the web
+    licence: GPL-3.0
+  - name: OctoPi-UpToDate
+    group: octoprint
+    url: https://github.com/printermuseum/OctoPi-UpToDate
+    source: OctoPrint/OctoPi-UpToDate
+    source_url: https://github.com/OctoPrint/OctoPi-UpToDate
+    description: Latest OctoPi image with OctoPrint already updated to the latest release
     licence: GPL-3.0
   - name: OctoPrint
     group: octoprint
@@ -1115,6 +2347,13 @@ projects:
     source: jneilliii/OctoPrint-GoogleDriveBackup
     source_url: https://github.com/jneilliii/OctoPrint-GoogleDriveBackup
     licence: MIT
+  - name: OctoPrint-GPX
+    group: octoprint
+    url: https://github.com/printermuseum/OctoPrint-GPX
+    source: markwal/OctoPrint-GPX
+    source_url: https://github.com/markwal/OctoPrint-GPX
+    description: An OctoPrint plug-in to use GPX as the protocol layer underneath rather than replacing g-code to talk to s3g/x3g machines, for example, a FlashForge.
+    licence: AGPL-3.0
   - name: OctoPrint-HeaterTimeout
     group: octoprint
     url: https://github.com/printermuseum/OctoPrint-HeaterTimeout
@@ -1264,6 +2503,12 @@ projects:
     source_url: https://github.com/fraschetti/Octoslack
     description: OctoPrint plugin for Slack, Mattermost, Pushbullet, Pushover, Rocket.Chat, Discord, Riot/Matrix, & Microsoft Teams
     licence: MIT
+  - name: Onyx
+    group: hardware
+    url: https://github.com/printermuseum/Onyx
+    source: seemecnc/Onyx
+    source_url: https://github.com/seemecnc/Onyx
+    description: The ONYX Heated Bed by SeeMeCNC
   - name: OpenBambuAPI
     group: control
     url: https://github.com/printermuseum/OpenBambuAPI
@@ -1271,6 +2516,20 @@ projects:
     source_url: https://github.com/Doridian/OpenBambuAPI
     description: Bambu API docs
     licence: GFDL-1.3
+  - name: OpenCentauri
+    group: custom-firmware
+    url: https://github.com/printermuseum/OpenCentauri
+    source: OpenCentauri/OpenCentauri
+    source_url: https://github.com/OpenCentauri/OpenCentauri
+    description: Exploration, Research and Development of extensions to the Centauri Carbon printer from Elegoo
+    licence: MIT
+  - name: OpenFL
+    group: resin
+    url: https://github.com/printermuseum/OpenFL
+    source: Formlabs/OpenFL
+    source_url: https://github.com/Formlabs/OpenFL
+    description: API for the Form 1 / 1+
+    licence: APACHE-2.0
   - name: OpenNept4une
     group: custom-firmware
     url: https://github.com/printermuseum/OpenNept4une
@@ -1278,8 +2537,15 @@ projects:
     source_url: https://github.com/OpenNeptune3D/OpenNept4une
     description: Transform your Neptune 4 3D printer with OpenNept4une, a collection of scripts designed to replace the manufacturer's software, reverting to the original open-source projects for enhanced performance, reliability, and features.
     licence: GPL-3.0
+  - name: openscad
+    group: tools
+    url: https://github.com/printermuseum/openscad
+    source: openscad/openscad
+    source_url: https://github.com/openscad/openscad
+    description: OpenSCAD - The Programmers Solid 3D CAD Modeller
+    licence: the project's own licence file
   - name: OpenSpool
-    group: hardware
+    group: parts
     url: https://github.com/printermuseum/OpenSpool
     source: spuder/OpenSpool
     source_url: https://github.com/spuder/OpenSpool
@@ -1298,12 +2564,143 @@ projects:
     source_url: https://github.com/OrcaSlicer/OrcaSlicer
     description: G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)
     licence: AGPL-3.0
+  - name: OrcaSlicer-bambulab
+    group: slicers
+    url: https://github.com/printermuseum/OrcaSlicer-bambulab
+    source: FULU-Foundation/OrcaSlicer-bambulab
+    source_url: https://github.com/FULU-Foundation/OrcaSlicer-bambulab
+    licence: AGPL-3.0
+  - name: Original-Prusa-i3
+    group: hardware
+    url: https://github.com/printermuseum/Original-Prusa-i3
+    source: prusa3d/Original-Prusa-i3
+    source_url: https://github.com/prusa3d/Original-Prusa-i3
+    description: Original Prusa i3 MK2 3D printer printed parts
+    licence: GPL-2.0
+  - name: Orion_Delta
+    group: hardware
+    url: https://github.com/printermuseum/Orion_Delta
+    source: seemecnc/Orion_Delta
+    source_url: https://github.com/seemecnc/Orion_Delta
+    description: SeeMeCNC Orion Delta 3D Printer
+  - name: Ormerod
+    group: hardware
+    url: https://github.com/printermuseum/Ormerod
+    source: reprappro/Ormerod
+    source_url: https://github.com/reprappro/Ormerod
+    description: RepRap Ormerod 3D printer design files
+  - name: PanelDueFirmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/PanelDueFirmware
+    source: Duet3D/PanelDueFirmware
+    source_url: https://github.com/Duet3D/PanelDueFirmware
+    description: Firmware for the PanelDue touch screen for 3D printers
+    licence: the project's own licence file
+  - name: Pantheon-klipper
+    group: maker-firmware
+    url: https://github.com/printermuseum/Pantheon-klipper
+    source: gitlab.com/pantheondesign-public/klipper
+    source_url: https://gitlab.com/pantheondesign-public/klipper
+    description: Copy of gitlab.com/pantheondesign-public/klipper, kept up to date.
+    licence: GPL-3.0
+  - name: Pantheon-klipperscreen
+    group: maker-firmware
+    url: https://github.com/printermuseum/Pantheon-klipperscreen
+    source: gitlab.com/pantheondesign-public/klipperscreen
+    source_url: https://gitlab.com/pantheondesign-public/klipperscreen
+    description: Copy of gitlab.com/pantheondesign-public/klipperscreen, kept up to date.
+    licence: AGPL-3.0
+  - name: Pantheon-mainsail
+    group: maker-firmware
+    url: https://github.com/printermuseum/Pantheon-mainsail
+    source: gitlab.com/pantheondesign-public/mainsail
+    source_url: https://gitlab.com/pantheondesign-public/mainsail
+    description: Copy of gitlab.com/pantheondesign-public/mainsail, kept up to date.
+    licence: GPL-3.0
+  - name: Pantheon-moonraker
+    group: maker-firmware
+    url: https://github.com/printermuseum/Pantheon-moonraker
+    source: gitlab.com/pantheondesign-public/moonraker
+    source_url: https://gitlab.com/pantheondesign-public/moonraker
+    description: Copy of gitlab.com/pantheondesign-public/moonraker, kept up to date.
+    licence: GPL-3.0
+  - name: Pantheon-slicer-profiles
+    group: slicers
+    url: https://github.com/printermuseum/Pantheon-slicer-profiles
+    source: gitlab.com/pantheondesign-public/slicer-profiles
+    source_url: https://gitlab.com/pantheondesign-public/slicer-profiles
+    description: Copy of gitlab.com/pantheondesign-public/slicer-profiles, kept up to date.
+  - name: pantheonslicer
+    group: slicers
+    url: https://github.com/printermuseum/pantheonslicer
+    source: gitlab.com/pantheondesign-public/pantheonslicer
+    source_url: https://gitlab.com/pantheondesign-public/pantheonslicer
+    description: Copy of gitlab.com/pantheondesign-public/pantheonslicer, kept up to date.
+    licence: AGPL-3.0
+  - name: parallel-7-FlashForgeUI-Electron
+    group: control
+    url: https://github.com/printermuseum/parallel-7-FlashForgeUI-Electron
+    source: gitlab.com/parallel-7/FlashForgeUI-Electron
+    source_url: https://gitlab.com/parallel-7/FlashForgeUI-Electron
+    description: Copy of gitlab.com/parallel-7/FlashForgeUI-Electron, kept up to date.
+  - name: Partdaddy
+    group: hardware
+    url: https://github.com/printermuseum/Partdaddy
+    source: seemecnc/Partdaddy
+    source_url: https://github.com/seemecnc/Partdaddy
+    description: The PartDaddy Delta
+  - name: Paste-extruder
+    group: parts
+    url: https://github.com/printermuseum/Paste-extruder
+    source: reprappro/Paste-extruder
+    source_url: https://github.com/reprappro/Paste-extruder
+    description: The RepRapPro Paste Extruder
+  - name: peachyprinter
+    group: resin
+    url: https://github.com/printermuseum/peachyprinter
+    source: PeachyPrinter/peachyprinter
+    source_url: https://github.com/PeachyPrinter/peachyprinter
+    description: KivyUI for peachy printer
+    licence: the project's own licence file
+  - name: PhotonFileValidator
+    group: resin
+    url: https://github.com/printermuseum/PhotonFileValidator
+    source: Photonsters/PhotonFileValidator
+    source_url: https://github.com/Photonsters/PhotonFileValidator
+    description: A file viewer application for AnyCubic Photon sliced files (*.photon and *.cbddlp). The viewer can show you preview images, print information and all layers with information on overhang and islands issues.
+    licence: MIT
+  - name: phrozen3d-klipper
+    group: resin
+    url: https://github.com/printermuseum/phrozen3d-klipper
+    source: phrozen3d/klipper
+    source_url: https://github.com/phrozen3d/klipper
+    description: Official Phrozen-maintained fork of Klipper firmware, optimized for Phrozen 3D printers.
+    licence: GPL-3.0
+  - name: PhrozenOrca
+    group: resin
+    url: https://github.com/printermuseum/PhrozenOrca
+    source: phrozen3d/PhrozenOrca
+    source_url: https://github.com/phrozen3d/PhrozenOrca
+    description: Official Phrozen OrcaSlicer fork — Optimized slicing for Phrozen FDM printers
+    licence: AGPL-3.0
   - name: plugins.octoprint.org
     group: octoprint
     url: https://github.com/printermuseum/plugins.octoprint.org
     source: OctoPrint/plugins.octoprint.org
     source_url: https://github.com/OctoPrint/plugins.octoprint.org
     description: Sources of the OctoPrint Plugin Repository
+  - name: Pocket-Watch
+    group: hardware
+    url: https://github.com/printermuseum/Pocket-Watch
+    source: VoronDesign/Pocket-Watch
+    source_url: https://github.com/VoronDesign/Pocket-Watch
+    licence: GPL-3.0
+  - name: PositronHardware
+    group: voron
+    url: https://github.com/printermuseum/PositronHardware
+    source: MotorDynamicsLab/PositronHardware
+    source_url: https://github.com/MotorDynamicsLab/PositronHardware
+    description: Contains information and drawings for PCBs used in the LDO Positrons
   - name: prind
     group: klipper
     url: https://github.com/printermuseum/prind
@@ -1316,6 +2713,13 @@ projects:
     url: https://github.com/printermuseum/Print-Tuning-Guide
     source: AndrewEllis93/Print-Tuning-Guide
     source_url: https://github.com/AndrewEllis93/Print-Tuning-Guide
+  - name: print3d
+    group: control
+    url: https://github.com/printermuseum/print3d
+    source: Doodle3D/print3d
+    source_url: https://github.com/Doodle3D/print3d
+    description: The application that runs on a Doodle3D WiFi box that communicates with printers.
+    licence: GPL-2.0
   - name: printer-monitor
     group: control
     url: https://github.com/printermuseum/printer-monitor
@@ -1323,12 +2727,36 @@ projects:
     source_url: https://github.com/Qrome/printer-monitor
     description: OctoPrint 3D Printer Monitor using Wemos D1 Mini ESP8266
     licence: MIT
-  - name: printrboard
+  - name: Printr-Configs
     group: maker-firmware
+    url: https://github.com/printermuseum/Printr-Configs
+    source: Printrbot/Printr-Configs
+    source_url: https://github.com/Printrbot/Printr-Configs
+    description: Configurations for all the Printrbot models
+  - name: printrboard
+    group: boards
     url: https://github.com/printermuseum/printrboard
     source: Printrbot/printrboard
     source_url: https://github.com/Printrbot/printrboard
     description: Reprap Electronics for the Printrbot
+  - name: PrintrboardG2
+    group: boards
+    url: https://github.com/printermuseum/PrintrboardG2
+    source: Printrbot/PrintrboardG2
+    source_url: https://github.com/Printrbot/PrintrboardG2
+    description: Printrboard G2 32bit motion controller
+  - name: printrboardmodernmarlin
+    group: maker-firmware
+    url: https://github.com/printermuseum/printrboardmodernmarlin
+    source: Printrbot/printrboardmodernmarlin
+    source_url: https://github.com/Printrbot/printrboardmodernmarlin
+    description: Printrboard and Modern Marlin
+  - name: Printrbot-Marlin
+    group: maker-firmware
+    url: https://github.com/printermuseum/Printrbot-Marlin
+    source: Printrbot/Marlin
+    source_url: https://github.com/Printrbot/Marlin
+    description: Copy of Printrbot/Marlin, kept up to date. Fork of Marlin for the Printrbot
   - name: printrbotdesigns
     group: hardware
     url: https://github.com/printermuseum/printrbotdesigns
@@ -1347,6 +2775,32 @@ projects:
     source_url: https://github.com/kliment/Printrun
     description: Pronterface, Pronsole, and Printcore - Pure Python 3d printing host software
     licence: GPL-3.0
+  - name: PrintSpool
+    group: control
+    url: https://github.com/printermuseum/PrintSpool
+    source: PrintSpool/PrintSpool
+    source_url: https://github.com/PrintSpool/PrintSpool
+    description: A bold new way to 3D print over WiFi.
+    licence: AGPL-3.0
+  - name: profiles
+    group: slicers
+    url: https://github.com/printermuseum/profiles
+    source: reprappro/profiles
+    source_url: https://github.com/reprappro/profiles
+    description: Slic3r profiles
+  - name: prusa_mendel_visual_instructions
+    group: hardware
+    url: https://github.com/printermuseum/prusa_mendel_visual_instructions
+    source: garyhodgson/prusa_mendel_visual_instructions
+    source_url: https://github.com/garyhodgson/prusa_mendel_visual_instructions
+    description: Prusa Mendel Visual Instructions
+  - name: prusa-connect
+    group: control
+    url: https://github.com/printermuseum/prusa-connect
+    source: prusa3d/prusa-connect
+    source_url: https://github.com/prusa3d/prusa-connect
+    description: "Prusa Connect: a local server for your printers"
+    licence: the project's own licence file
   - name: Prusa-Connect-SDK-Printer
     group: control
     url: https://github.com/printermuseum/Prusa-Connect-SDK-Printer
@@ -1368,12 +2822,26 @@ projects:
     source_url: https://github.com/prusa3d/Prusa-Firmware-Buddy
     description: Firmware for the Original Prusa MINI, Original Prusa MK4, Original Prusa XL and Prusa CORE One 3D printers by Prusa Research.
     licence: the project's own licence file
+  - name: Prusa-Firmware-ESP32-Cam
+    group: maker-firmware
+    url: https://github.com/printermuseum/Prusa-Firmware-ESP32-Cam
+    source: prusa3d/Prusa-Firmware-ESP32-Cam
+    source_url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+    description: Firmware for ESP32 Cam modules to be used in Prusa Connect
+    licence: GPL-3.0
   - name: Prusa-Firmware-MMU
     group: maker-firmware
     url: https://github.com/printermuseum/Prusa-Firmware-MMU
     source: prusa3d/Prusa-Firmware-MMU
     source_url: https://github.com/prusa3d/Prusa-Firmware-MMU
     licence: the project's own licence file
+  - name: Prusa-Firmware-SL1
+    group: resin
+    url: https://github.com/printermuseum/Prusa-Firmware-SL1
+    source: prusa3d/Prusa-Firmware-SL1
+    source_url: https://github.com/prusa3d/Prusa-Firmware-SL1
+    description: Original Prusa SL1 3D printer firmware
+    licence: GPL-3.0
   - name: prusa-i3-hephestos
     group: hardware
     url: https://github.com/printermuseum/prusa-i3-hephestos
@@ -1386,6 +2854,46 @@ projects:
     source: prusa3d/Prusa-Link
     source_url: https://github.com/prusa3d/Prusa-Link
     licence: GPL-3.0
+  - name: Prusa-Link-Web
+    group: control
+    url: https://github.com/printermuseum/Prusa-Link-Web
+    source: prusa3d/Prusa-Link-Web
+    source_url: https://github.com/prusa3d/Prusa-Link-Web
+    description: Prusa Web interface resources
+    licence: GPL-3.0
+  - name: Prusa3
+    group: hardware
+    url: https://github.com/printermuseum/Prusa3
+    source: josefprusa/Prusa3
+    source_url: https://github.com/josefprusa/Prusa3
+    description: Prusa iteration3
+    licence: the project's own licence file
+  - name: Prusa3-vanilla
+    group: hardware
+    url: https://github.com/printermuseum/Prusa3-vanilla
+    source: josefprusa/Prusa3-vanilla
+    source_url: https://github.com/josefprusa/Prusa3-vanilla
+    description: Prusa3 vanilla
+  - name: prusa64-sl1
+    group: resin
+    url: https://github.com/printermuseum/prusa64-sl1
+    source: gitlab.com/prusa3d/sl1/hw/prusa64-sl1
+    source_url: https://gitlab.com/prusa3d/sl1/hw/prusa64-sl1
+    description: Copy of gitlab.com/prusa3d/sl1/hw/prusa64-sl1, kept up to date.
+    licence: the project's own licence file
+  - name: PrusaControl
+    group: slicers
+    url: https://github.com/printermuseum/PrusaControl
+    source: prusa3d/PrusaControl
+    source_url: https://github.com/prusa3d/PrusaControl
+    description: PrusaControl is an alternative user interface for Slic3r Prusa Edition
+    licence: GPL-3.0
+  - name: PrusaMendel
+    group: hardware
+    url: https://github.com/printermuseum/PrusaMendel
+    source: josefprusa/PrusaMendel
+    source_url: https://github.com/josefprusa/PrusaMendel
+    description: My own RepRap Mendel redesign
   - name: prusaowners
     group: hardware
     url: https://github.com/printermuseum/prusaowners
@@ -1413,6 +2921,44 @@ projects:
     source_url: https://github.com/Ultimaker/pynest2d
     description: Python bindings for libnest2d
     licence: LGPL-3.0
+  - name: pySavitar
+    group: slicers
+    url: https://github.com/printermuseum/pySavitar
+    source: Ultimaker/pySavitar
+    source_url: https://github.com/Ultimaker/pySavitar
+    description: pySavitar is a Python module implementing 3mf loading with SIP python bindings to libSavitar.
+    licence: LGPL-3.0
+  - name: QIDI_MAX3
+    group: maker-firmware
+    url: https://github.com/printermuseum/QIDI_MAX3
+    source: QIDITECH/QIDI_MAX3
+    source_url: https://github.com/QIDITECH/QIDI_MAX3
+    licence: GPL-3.0
+  - name: QIDI_PLUS4
+    group: maker-firmware
+    url: https://github.com/printermuseum/QIDI_PLUS4
+    source: QIDITECH/QIDI_PLUS4
+    source_url: https://github.com/QIDITECH/QIDI_PLUS4
+    description: QIDI TECH X-Plus 4
+    licence: AGPL-3.0
+  - name: QIDI_Q1_Pro
+    group: maker-firmware
+    url: https://github.com/printermuseum/QIDI_Q1_Pro
+    source: QIDITECH/QIDI_Q1_Pro
+    source_url: https://github.com/QIDITECH/QIDI_Q1_Pro
+    licence: AGPL-3.0
+  - name: QIDI_Q2
+    group: maker-firmware
+    url: https://github.com/printermuseum/QIDI_Q2
+    source: QIDITECH/QIDI_Q2
+    source_url: https://github.com/QIDITECH/QIDI_Q2
+    licence: GPL-3.0
+  - name: Qidi-Print
+    group: slicers
+    url: https://github.com/printermuseum/Qidi-Print
+    source: QIDITECH/Qidi-Print
+    source_url: https://github.com/QIDITECH/Qidi-Print
+    licence: LGPL-3.0
   - name: QIDISlicer
     group: slicers
     url: https://github.com/printermuseum/QIDISlicer
@@ -1439,20 +2985,32 @@ projects:
     source: QIDITECH/moonraker
     source_url: https://github.com/QIDITECH/moonraker
     licence: GPL-3.0
+  - name: Quick-set-hot-end
+    group: parts
+    url: https://github.com/printermuseum/Quick-set-hot-end
+    source: reprappro/Quick-set-hot-end
+    source_url: https://github.com/reprappro/Quick-set-hot-end
+    description: Quick set hot end for dual nozzle 3D printers
   - name: Quickdraw_Probe
-    group: hardware
+    group: voron
     url: https://github.com/printermuseum/Quickdraw_Probe
     source: Annex-Engineering/Quickdraw_Probe
     source_url: https://github.com/Annex-Engineering/Quickdraw_Probe
     description: A Magnetically Coupled, Removable, Z Probe and Dock System
     licence: the project's own licence file
   - name: RAMBo
-    group: hardware
+    group: boards
     url: https://github.com/printermuseum/RAMBo
     source: ultimachine/RAMBo
     source_url: https://github.com/ultimachine/RAMBo
     description: 3D Printer electronics
     licence: the project's own licence file
+  - name: RAMBo-1.4
+    group: boards
+    url: https://github.com/printermuseum/RAMBo-1.4
+    source: ultimachine/RAMBo-1.4
+    source_url: https://github.com/ultimachine/RAMBo-1.4
+    description: RAMBo 1.3, but ported to Altium and added filters to more IO,
   - name: redeem
     group: firmware
     url: https://github.com/printermuseum/redeem
@@ -1467,6 +3025,24 @@ projects:
     source_url: https://github.com/intelligent-agent/Refactor
     description: Linux distro for 3D-printers
     licence: AGPL-3.0
+  - name: release
+    group: control
+    url: https://github.com/printermuseum/release
+    source: reprap/release
+    source_url: https://github.com/reprap/release
+    description: Releases of the RepRap Java host software
+  - name: Repetier-091-ROSTOCKMAX
+    group: maker-firmware
+    url: https://github.com/printermuseum/Repetier-091-ROSTOCKMAX
+    source: seemecnc/Repetier-091-ROSTOCKMAX
+    source_url: https://github.com/seemecnc/Repetier-091-ROSTOCKMAX
+    description: Repetier 091 pre-configured for the Rostock MAX from SeeMeCNC
+  - name: Repetier-Firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/Repetier-Firmware
+    source: seemecnc/Repetier-Firmware
+    source_url: https://github.com/seemecnc/Repetier-Firmware
+    description: Copy of seemecnc/Repetier-Firmware, kept up to date. Firmware for Arduino based RepRap 3D printer.
   - name: Repetier-Firmware-4-Davinci
     group: custom-firmware
     url: https://github.com/printermuseum/Repetier-Firmware-4-Davinci
@@ -1474,12 +3050,25 @@ projects:
     source_url: https://github.com/luc-github/Repetier-Firmware-4-Davinci
     description: Repetier-Firmware-0.92 based for DaVinci printer (Beta - so far so good)
     licence: GPL-3.0
+  - name: Repetier-Host
+    group: control
+    url: https://github.com/printermuseum/Repetier-Host
+    source: InlineTwin/Repetier-Host
+    source_url: https://github.com/InlineTwin/Repetier-Host
+    description: Host controller for RepRap style 3D printer like mendel, prusa and huxley.
   - name: RepetierFirmware
     group: firmware
     url: https://github.com/printermuseum/RepetierFirmware
     source: repetier/RepetierFirmware
     source_url: https://github.com/repetier/RepetierFirmware
     description: Firmware for Arduino based RepRap 3D printer.
+  - name: replicape
+    group: boards
+    url: https://github.com/printermuseum/replicape
+    source: intelligent-agent/replicape
+    source_url: https://github.com/intelligent-agent/replicape
+    description: 3D-printer cape for BeagleBone
+    licence: the project's own licence file
   - name: ReplicatorG
     group: control
     url: https://github.com/printermuseum/ReplicatorG
@@ -1487,6 +3076,18 @@ projects:
     source_url: https://github.com/makerbot/ReplicatorG
     description: An open-source gcode interpreter for driving RepRaps, Makerbots, and other similar CNC beasties
     licence: GPL-2.0
+  - name: Reprap-Raise3D-E2-Series
+    group: maker-firmware
+    url: https://github.com/printermuseum/Reprap-Raise3D-E2-Series
+    source: Raise3D/Reprap-Raise3D-E2-Series
+    source_url: https://github.com/Raise3D/Reprap-Raise3D-E2-Series
+    description: Modified Reprap firmware for Raise3D E2 Series Printers
+  - name: RepRap-Wallace
+    group: hardware
+    url: https://github.com/printermuseum/RepRap-Wallace
+    source: whosawhatsis/RepRap-Wallace
+    source_url: https://github.com/whosawhatsis/RepRap-Wallace
+    description: A parametric Reprap printer based loosely on the Printrbot design
   - name: RepRapFirmware
     group: firmware
     url: https://github.com/printermuseum/RepRapFirmware
@@ -1494,12 +3095,50 @@ projects:
     source_url: https://github.com/Duet3D/RepRapFirmware
     description: OO C++ RepRap Firmware
     licence: GPL-3.0
+  - name: RepRapFirmware-SD
+    group: firmware
+    url: https://github.com/printermuseum/RepRapFirmware-SD
+    source: e3donline/RepRapFirmware-SD
+    source_url: https://github.com/e3donline/RepRapFirmware-SD
+    description: The standard configuration files for the Motion System & ToolChanger.
+    licence: GPL-3.0
+  - name: reprappro-Archives
+    group: hardware
+    url: https://github.com/printermuseum/reprappro-Archives
+    source: reprappro/Archives
+    source_url: https://github.com/reprappro/Archives
+    description: Document archives
   - name: reprappro-Firmware
     group: maker-firmware
     url: https://github.com/printermuseum/reprappro-Firmware
     source: reprappro/Firmware
     source_url: https://github.com/reprappro/Firmware
     description: Firmware for Melzi and Sanguinololu RepRap electronics
+  - name: RepRapPro-Fisher
+    group: hardware
+    url: https://github.com/printermuseum/RepRapPro-Fisher
+    source: gitlab.com/reprappro/Fisher
+    source_url: https://gitlab.com/reprappro/Fisher
+    description: Copy of gitlab.com/reprappro/Fisher, kept up to date.
+    licence: GPL-2.0
+  - name: reprappro-Marlin
+    group: maker-firmware
+    url: https://github.com/printermuseum/reprappro-Marlin
+    source: reprappro/Marlin
+    source_url: https://github.com/reprappro/Marlin
+    description: Copy of reprappro/Marlin, kept up to date. Reprap FW with look ahead. SDcard and LCD support. It works on Gen6, Ultimaker, RAMPS and Sanguinololu
+  - name: reprappro-Mendel
+    group: hardware
+    url: https://github.com/printermuseum/reprappro-Mendel
+    source: reprappro/Mendel
+    source_url: https://github.com/reprappro/Mendel
+    description: RepRapPro's version of Prusa Mendel
+  - name: repsnapper
+    group: control
+    url: https://github.com/printermuseum/repsnapper
+    source: timschmidt/repsnapper
+    source_url: https://github.com/timschmidt/repsnapper
+    description: RepSnapper RepRap control software
   - name: RichCattell-Marlin
     group: firmware
     url: https://github.com/printermuseum/RichCattell-Marlin
@@ -1514,6 +3153,20 @@ projects:
     source_url: https://github.com/jbatonnet/Rinkhals
     description: Custom firmware for the Anycubic Kobra series of 3D printers (Kobra 2 Pro, Kobra 3, Kobra 3 V2, Kobra S1, Kobra 3 Max and Kobra S1 Max)
     licence: the project's own licence file
+  - name: rinkhals-community-Rinkhals
+    group: custom-firmware
+    url: https://github.com/printermuseum/rinkhals-community-Rinkhals
+    source: rinkhals-community/Rinkhals
+    source_url: https://github.com/rinkhals-community/Rinkhals
+    description: Rinkhals custom firmware for Anycubic Kobra 3D printers
+    licence: MIT
+  - name: rinkhals-community-Rinkhals.Apps
+    group: custom-firmware
+    url: https://github.com/printermuseum/rinkhals-community-Rinkhals.Apps
+    source: rinkhals-community/Rinkhals.Apps
+    source_url: https://github.com/rinkhals-community/Rinkhals.Apps
+    description: Copy of rinkhals-community/Rinkhals.Apps, kept up to date. 3rd party apps for Rinkhals custom firmware for the Anycubic Kobra series of 3D printers
+    licence: the project's own licence file
   - name: Rinkhals.Apps
     group: custom-firmware
     url: https://github.com/printermuseum/Rinkhals.Apps
@@ -1521,6 +3174,51 @@ projects:
     source_url: https://github.com/jbatonnet/Rinkhals.Apps
     description: 3rd party apps for Rinkhals custom firmware for the Anycubic Kobra series of 3D printers
     licence: the project's own licence file
+  - name: rostock
+    group: hardware
+    url: https://github.com/printermuseum/rostock
+    source: jcrocholl/rostock
+    source_url: https://github.com/jcrocholl/rostock
+    description: Delta robot 3D printer.
+  - name: Rostock-MAX-v3
+    group: hardware
+    url: https://github.com/printermuseum/Rostock-MAX-v3
+    source: seemecnc/Rostock-MAX-v3
+    source_url: https://github.com/seemecnc/Rostock-MAX-v3
+    description: The Rostock MAX v3 3D Printer - Relesed September 2016
+    licence: GPL-3.0
+  - name: RostockMAX
+    group: hardware
+    url: https://github.com/printermuseum/RostockMAX
+    source: seemecnc/RostockMAX
+    source_url: https://github.com/seemecnc/RostockMAX
+    description: Source files for the Rostock MAX Delta 3D Printer by SeeMeCNC
+  - name: RostockMAX-v4
+    group: hardware
+    url: https://github.com/printermuseum/RostockMAX-v4
+    source: seemecnc/RostockMAX-v4
+    source_url: https://github.com/seemecnc/RostockMAX-v4
+    licence: the project's own licence file
+  - name: RostockMAXv2
+    group: hardware
+    url: https://github.com/printermuseum/RostockMAXv2
+    source: seemecnc/RostockMAXv2
+    source_url: https://github.com/seemecnc/RostockMAXv2
+    description: R3 Delta 3D Printer by SeeMeCNC
+  - name: RostockMaxV3.2
+    group: hardware
+    url: https://github.com/printermuseum/RostockMaxV3.2
+    source: seemecnc/RostockMaxV3.2
+    source_url: https://github.com/seemecnc/RostockMaxV3.2
+    description: Files for the SeeMeCNC Rostock Max V3.2
+    licence: the project's own licence file
+  - name: RRFLibraries
+    group: firmware
+    url: https://github.com/printermuseum/RRFLibraries
+    source: Duet3D/RRFLibraries
+    source_url: https://github.com/Duet3D/RRFLibraries
+    description: Libraries used by multiple RepRapFirmware projects
+    licence: GPL-3.0
   - name: s3g
     group: control
     url: https://github.com/printermuseum/s3g
@@ -1528,12 +3226,36 @@ projects:
     source_url: https://github.com/makerbot/s3g
     description: A python implementation of the s3g protocol, to speak to MakerBots.
     licence: AGPL-3.0
+  - name: Sailfish-G3Firmware
+    group: custom-firmware
+    url: https://github.com/printermuseum/Sailfish-G3Firmware
+    source: jetty840/Sailfish-G3Firmware
+    source_url: https://github.com/jetty840/Sailfish-G3Firmware
+    description: Sailfish, faster than a Marlin
   - name: Sailfish-MightyBoardFirmware
     group: custom-firmware
     url: https://github.com/printermuseum/Sailfish-MightyBoardFirmware
     source: jetty840/Sailfish-MightyBoardFirmware
     source_url: https://github.com/jetty840/Sailfish-MightyBoardFirmware
     description: Sailfish, faster than a Marlin
+  - name: Salad_Fork
+    group: voron
+    url: https://github.com/printermuseum/Salad_Fork
+    source: PrintersForAnts/Salad_Fork
+    source_url: https://github.com/PrintersForAnts/Salad_Fork
+    licence: GPL-3.0
+  - name: Sanguinololu
+    group: boards
+    url: https://github.com/printermuseum/Sanguinololu
+    source: kliment/Sanguinololu
+    source_url: https://github.com/kliment/Sanguinololu
+    description: Control for Reprap
+  - name: seemecnc-Firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/seemecnc-Firmware
+    source: seemecnc/Firmware
+    source_url: https://github.com/seemecnc/Firmware
+    description: One Repetier firmware for all SeeMeCNC RAMBo controll 3D printers.
   - name: SFACT
     group: slicers
     url: https://github.com/printermuseum/SFACT
@@ -1541,14 +3263,44 @@ projects:
     source_url: https://github.com/ahmetcemturan/SFACT
     description: SFACT the New Skeinforge
     licence: AGPL-3.0
+  - name: shivajiva101-KlipperWrt
+    group: klipper
+    url: https://github.com/printermuseum/shivajiva101-KlipperWrt
+    source: gitlab.com/shivajiva101/KlipperWrt
+    source_url: https://gitlab.com/shivajiva101/KlipperWrt
+    description: Copy of gitlab.com/shivajiva101/KlipperWrt, kept up to date.
+  - name: sidekar-orbit
+    group: hardware
+    url: https://github.com/printermuseum/sidekar-orbit
+    source: gitlab.com/sidekar/orbit
+    source_url: https://gitlab.com/sidekar/orbit
+    description: Copy of gitlab.com/sidekar/orbit, kept up to date.
+    licence: GPL-3.0
+  - name: sidewinder-x1-firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/sidewinder-x1-firmware
+    source: artillery3d/sidewinder-x1-firmware
+    source_url: https://github.com/artillery3d/sidewinder-x1-firmware
+    licence: GPL-3.0
+  - name: sidewinder-x2-firmware
+    group: maker-firmware
+    url: https://github.com/printermuseum/sidewinder-x2-firmware
+    source: artillery3d/sidewinder-x2-firmware
+    source_url: https://github.com/artillery3d/sidewinder-x2-firmware
+    licence: GPL-3.0
   - name: skeinforge
     group: slicers
     url: https://github.com/printermuseum/skeinforge
     source: bmander/skeinforge
     source_url: https://github.com/bmander/skeinforge
     description: Skeinforge converts STL files into gcode files
+  - name: SKR-2
+    group: boards
+    url: https://github.com/printermuseum/SKR-2
+    source: bigtreetech/SKR-2
+    source_url: https://github.com/bigtreetech/SKR-2
   - name: SKR-3
-    group: hardware
+    group: boards
     url: https://github.com/printermuseum/SKR-3
     source: bigtreetech/SKR-3
     source_url: https://github.com/bigtreetech/SKR-3
@@ -1566,6 +3318,24 @@ projects:
     source_url: https://github.com/slic3r/slic3r-profiles
     description: Contributed profiles for Slic3r; compatible with PrusaSlicer.
     licence: AGPL-3.0
+  - name: slicing-profiles
+    group: slicers
+    url: https://github.com/printermuseum/slicing-profiles
+    source: seemecnc/slicing-profiles
+    source_url: https://github.com/seemecnc/slicing-profiles
+    description: Default Slicing profiles for various slicing softwares
+  - name: smartavionics-Cura
+    group: slicers
+    url: https://github.com/printermuseum/smartavionics-Cura
+    source: smartavionics/Cura
+    source_url: https://github.com/smartavionics/Cura
+    description: Copy of smartavionics/Cura, kept up to date. 3D printer / slicing GUI built on top of the Uranium framework
+    licence: LGPL-3.0
+  - name: Smoothieboard
+    group: firmware
+    url: https://github.com/printermuseum/Smoothieboard
+    source: Smoothieware/Smoothieboard
+    source_url: https://github.com/Smoothieware/Smoothieboard
   - name: SmoothieV2
     group: firmware
     url: https://github.com/printermuseum/SmoothieV2
@@ -1580,6 +3350,13 @@ projects:
     source_url: https://github.com/Smoothieware/Smoothieware
     description: Modular, opensource, high performance G-code interpreter and CNC controller written in Object-Oriented C++
     licence: GPL-3.0
+  - name: Snapmaker-OrcaSlicer
+    group: slicers
+    url: https://github.com/printermuseum/Snapmaker-OrcaSlicer
+    source: Snapmaker/OrcaSlicer
+    source_url: https://github.com/Snapmaker/OrcaSlicer
+    description: Copy of Snapmaker/OrcaSlicer, kept up to date. G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)
+    licence: AGPL-3.0
   - name: Snapmaker2-Controller
     group: maker-firmware
     url: https://github.com/printermuseum/Snapmaker2-Controller
@@ -1587,12 +3364,44 @@ projects:
     source_url: https://github.com/Snapmaker/Snapmaker2-Controller
     description: Snapmaker2-Controller is the firmware for Snapmaker 2.0 3-in-1 3D Printers.
     licence: GPL-3.0
+  - name: Snapmaker2-Modules
+    group: maker-firmware
+    url: https://github.com/printermuseum/Snapmaker2-Modules
+    source: Snapmaker/Snapmaker2-Modules
+    source_url: https://github.com/Snapmaker/Snapmaker2-Modules
+    licence: GPL-3.0
+  - name: SnapmakerController-IDEX
+    group: maker-firmware
+    url: https://github.com/printermuseum/SnapmakerController-IDEX
+    source: Snapmaker/SnapmakerController-IDEX
+    source_url: https://github.com/Snapmaker/SnapmakerController-IDEX
+    description: Controller firmware for Snapmaker IDEX machines
+    licence: GPL-3.0
+  - name: SnapmakerU1-Extended-Firmware
+    group: custom-firmware
+    url: https://github.com/printermuseum/SnapmakerU1-Extended-Firmware
+    source: paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware
+    source_url: https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware
+    description: Custom and repackaged Snapmaker U1 firmware
+    licence: GPL-3.0
+  - name: Software
+    group: control
+    url: https://github.com/printermuseum/Software
+    source: reprappro/Software
+    source_url: https://github.com/reprappro/Software
+    description: RepRapPro Software to run our 3D printers
   - name: sonar
     group: klipper
     url: https://github.com/printermuseum/sonar
     source: mainsail-crew/sonar
     source_url: https://github.com/mainsail-crew/sonar
     description: Sonar is a small Keepalive daemon for MainsailOS.
+    licence: GPL-3.0
+  - name: SOVOL_KLIPAD50_SYSTEM
+    group: maker-firmware
+    url: https://github.com/printermuseum/SOVOL_KLIPAD50_SYSTEM
+    source: Sovol3d/SOVOL_KLIPAD50_SYSTEM
+    source_url: https://github.com/Sovol3d/SOVOL_KLIPAD50_SYSTEM
     licence: GPL-3.0
   - name: Sovol-SV06-firmware
     group: custom-firmware
@@ -1601,6 +3410,18 @@ projects:
     source_url: https://github.com/bassamanator/Sovol-SV06-firmware
     description: A comprehensive Klipper configuration for a variety of 3D printers
     licence: AGPL-3.0
+  - name: SOVOL-ZERO
+    group: hardware
+    url: https://github.com/printermuseum/SOVOL-ZERO
+    source: Sovol3d/SOVOL-ZERO
+    source_url: https://github.com/Sovol3d/SOVOL-ZERO
+  - name: Sovol3d-klipper
+    group: maker-firmware
+    url: https://github.com/printermuseum/Sovol3d-klipper
+    source: Sovol3d/klipper
+    source_url: https://github.com/Sovol3d/klipper
+    description: sovol klipper
+    licence: GPL-3.0
   - name: Spoolman
     group: control
     url: https://github.com/printermuseum/Spoolman
@@ -1628,6 +3449,20 @@ projects:
     source_url: https://github.com/CNCKitchen/stlTexturizer
     description: Add a phyiscal texture to your 3D Print.
     licence: the project's own licence file
+  - name: Stratos
+    group: slicers
+    url: https://github.com/printermuseum/Stratos
+    source: BCN3D/Stratos
+    source_url: https://github.com/BCN3D/Stratos
+    description: 3D printer / slicing GUI built on top of the Uranium framework, customized for the BCN3D machines
+    licence: LGPL-3.0
+  - name: SuperSlicer
+    group: slicers
+    url: https://github.com/printermuseum/SuperSlicer
+    source: supermerill/SuperSlicer
+    source_url: https://github.com/supermerill/SuperSlicer
+    description: Copy of supermerill/SuperSlicer, kept up to date. G-code generator for 3D printers (Prusa, Voron, Creality, etc.)
+    licence: AGPL-3.0
   - name: SuperSlicer_to_Orca_scripts
     group: slicers
     url: https://github.com/printermuseum/SuperSlicer_to_Orca_scripts
@@ -1635,6 +3470,25 @@ projects:
     source_url: https://github.com/theophile/SuperSlicer_to_Orca_scripts
     description: Script(s) to convert SuperSlicer data for use in Orca Slicer
     licence: GPL-3.0
+  - name: SV04-IDEX-3D-Printer-Mainboard-Source-code
+    group: maker-firmware
+    url: https://github.com/printermuseum/SV04-IDEX-3D-Printer-Mainboard-Source-code
+    source: Sovol3d/SV04-IDEX-3D-Printer-Mainboard-Source-code
+    source_url: https://github.com/Sovol3d/SV04-IDEX-3D-Printer-Mainboard-Source-code
+    description: "(Printing size: 300*300*400) Sovol SV04 IDEX is with Dual Independent Direct Drive Extruders, supporting printing more materials including TPU, PETG, PVA, PLA, etc. With Dual Color mode, Duplication& Mirror modes, dual color print and printing with different material at the same time is available which is very interstesting."
+    licence: GPL-3.0
+  - name: SV06-Fully-Open-Source
+    group: hardware
+    url: https://github.com/printermuseum/SV06-Fully-Open-Source
+    source: Sovol3d/SV06-Fully-Open-Source
+    source_url: https://github.com/Sovol3d/SV06-Fully-Open-Source
+    description: The fully open source for the SV06 Includes the stl file and step files for the SV06. The firmware souce code is in another link, please check sovol3d repository here
+  - name: SV06-PLUS
+    group: hardware
+    url: https://github.com/printermuseum/SV06-PLUS
+    source: Sovol3d/SV06-PLUS
+    source_url: https://github.com/Sovol3d/SV06-PLUS
+    description: The fully open source for the SV06 Plus Includes the stl file，step files, firmware source code, icon image for the SV06 Plus. please check sovol3d repository here
   - name: SV08
     group: maker-firmware
     url: https://github.com/printermuseum/SV08
@@ -1647,6 +3501,20 @@ projects:
     url: https://github.com/printermuseum/SV08MAX
     source: Sovol3d/SV08MAX
     source_url: https://github.com/Sovol3d/SV08MAX
+  - name: synthread-Klippventurer
+    group: klipper
+    url: https://github.com/printermuseum/synthread-Klippventurer
+    source: gitlab.com/synthread/proj/Klippventurer
+    source_url: https://gitlab.com/synthread/proj/Klippventurer
+    description: Copy of gitlab.com/synthread/proj/Klippventurer, kept up to date.
+    licence: AGPL-3.0
+  - name: tapchanger
+    group: voron
+    url: https://github.com/printermuseum/tapchanger
+    source: viesturz/tapchanger
+    source_url: https://github.com/viesturz/tapchanger
+    description: Voron TapChanger
+    licence: GPL-3.0
   - name: teachingtechYT.github.io
     group: tools
     url: https://github.com/printermuseum/teachingtechYT.github.io
@@ -1679,12 +3547,105 @@ projects:
     source: tonokip/Tonokip-Firmware
     source_url: https://github.com/tonokip/Tonokip-Firmware
     description: Tonokip RepRap firmware rewrite based off of Hydra-mmm firmware.
+  - name: ToolChanger
+    group: voron
+    url: https://github.com/printermuseum/ToolChanger
+    source: e3donline/ToolChanger
+    source_url: https://github.com/e3donline/ToolChanger
+    description: STPs / STLs / DXFs / PDFs
+    licence: GPL-3.0
+  - name: triffid-Teacup_Firmware
+    group: firmware
+    url: https://github.com/printermuseum/triffid-Teacup_Firmware
+    source: triffid/Teacup_Firmware
+    source_url: https://github.com/triffid/Teacup_Firmware
+    description: Copy of triffid/Teacup_Firmware, kept up to date. Teacup FiveD Firmware for RepRap and other 3D printers
+    licence: GPL-2.0
+  - name: turbo-resin
+    group: resin
+    url: https://github.com/printermuseum/turbo-resin
+    source: nviennot/turbo-resin
+    source_url: https://github.com/nviennot/turbo-resin
+    description: Open-source firmware for resin printers
+    licence: GPL-3.0
+  - name: u1-klipper
+    group: maker-firmware
+    url: https://github.com/printermuseum/u1-klipper
+    source: Snapmaker/u1-klipper
+    source_url: https://github.com/Snapmaker/u1-klipper
+    description: klipper firmware for Snapmaker U1
+    licence: GPL-3.0
+  - name: u1-moonraker
+    group: maker-firmware
+    url: https://github.com/printermuseum/u1-moonraker
+    source: Snapmaker/u1-moonraker
+    source_url: https://github.com/Snapmaker/u1-moonraker
+    description: Moonraker for Snapmaker U1
+    licence: GPL-3.0
+  - name: ultimachine-Marlin
+    group: maker-firmware
+    url: https://github.com/printermuseum/ultimachine-Marlin
+    source: ultimachine/Marlin
+    source_url: https://github.com/ultimachine/Marlin
+    description: Copy of ultimachine/Marlin, kept up to date. Reprap FW with look ahead. SDcard and LCD support. It works on Gen6, Ultimaker, RAMPS and Sanguinololu
+  - name: Ultimaker-Original-Plus
+    group: hardware
+    url: https://github.com/printermuseum/Ultimaker-Original-Plus
+    source: Ultimaker/Ultimaker-Original-Plus
+    source_url: https://github.com/Ultimaker/Ultimaker-Original-Plus
+    description: Bill of Materials and parts for UM-original +
+    licence: the project's own licence file
+  - name: Ultimaker2
+    group: hardware
+    url: https://github.com/printermuseum/Ultimaker2
+    source: Ultimaker/Ultimaker2
+    source_url: https://github.com/Ultimaker/Ultimaker2
+    description: BOM and parts for UM2
+    licence: the project's own licence file
+  - name: Ultimaker2Extended
+    group: hardware
+    url: https://github.com/printermuseum/Ultimaker2Extended
+    source: Ultimaker/Ultimaker2Extended
+    source_url: https://github.com/Ultimaker/Ultimaker2Extended
+    licence: the project's own licence file
+  - name: Ultimaker2ExtendedPlus
+    group: hardware
+    url: https://github.com/printermuseum/Ultimaker2ExtendedPlus
+    source: Ultimaker/Ultimaker2ExtendedPlus
+    source_url: https://github.com/Ultimaker/Ultimaker2ExtendedPlus
+    licence: the project's own licence file
+  - name: Ultimaker2Go
+    group: hardware
+    url: https://github.com/printermuseum/Ultimaker2Go
+    source: Ultimaker/Ultimaker2Go
+    source_url: https://github.com/Ultimaker/Ultimaker2Go
+    licence: the project's own licence file
   - name: Ultimaker2Marlin
     group: maker-firmware
     url: https://github.com/printermuseum/Ultimaker2Marlin
     source: Ultimaker/Ultimaker2Marlin
     source_url: https://github.com/Ultimaker/Ultimaker2Marlin
     licence: GPL-3.0
+  - name: Ultimaker2Plus
+    group: hardware
+    url: https://github.com/printermuseum/Ultimaker2Plus
+    source: Ultimaker/Ultimaker2Plus
+    source_url: https://github.com/Ultimaker/Ultimaker2Plus
+    licence: the project's own licence file
+  - name: Ultimaker3
+    group: hardware
+    url: https://github.com/printermuseum/Ultimaker3
+    source: Ultimaker/Ultimaker3
+    source_url: https://github.com/Ultimaker/Ultimaker3
+    description: Ultimaker 3 hardware source files
+    licence: the project's own licence file
+  - name: Ultimaker3Extended
+    group: hardware
+    url: https://github.com/printermuseum/Ultimaker3Extended
+    source: Ultimaker/Ultimaker3Extended
+    source_url: https://github.com/Ultimaker/Ultimaker3Extended
+    description: Ultimaker 3 extended hardware source files
+    licence: the project's own licence file
   - name: UltimakerMarlin
     group: maker-firmware
     url: https://github.com/printermuseum/UltimakerMarlin
@@ -1692,6 +3653,27 @@ projects:
     source_url: https://github.com/Ultimaker/UltimakerMarlin
     description: "This repo contains the versions of Marlin powering Ultimaker printers. In case of questions please drop us a line: support@ultimaker.com"
     licence: GPL-3.0
+  - name: UltimakerOriginal
+    group: hardware
+    url: https://github.com/printermuseum/UltimakerOriginal
+    source: Ultimaker/UltimakerOriginal
+    source_url: https://github.com/Ultimaker/UltimakerOriginal
+    description: BOM and parts for UM-original
+    licence: the project's own licence file
+  - name: um-kernel
+    group: maker-firmware
+    url: https://github.com/printermuseum/um-kernel
+    source: Ultimaker/um-kernel
+    source_url: https://github.com/Ultimaker/um-kernel
+    description: Ultimaker linux kernel config files and build scripts
+    licence: LGPL-3.0
+  - name: UP3D
+    group: tools
+    url: https://github.com/printermuseum/UP3D
+    source: MaikStohn/UP3D
+    source_url: https://github.com/MaikStohn/UP3D
+    description: UP 3D Printer Tools
+    licence: GPL-2.0
   - name: Uranium
     group: slicers
     url: https://github.com/printermuseum/Uranium
@@ -1706,19 +3688,97 @@ projects:
     source_url: https://github.com/lulzbot3d/UraniumLE
     description: LulzBot fork of UltiMaker's Uranium framework
     licence: LGPL-3.0
+  - name: UVDLPSlicerController
+    group: resin
+    url: https://github.com/printermuseum/UVDLPSlicerController
+    source: Jaszuk/UVDLPSlicerController
+    source_url: https://github.com/Jaszuk/UVDLPSlicerController
+    description: A slicer and print controller for UV DLP based 3d printers
+  - name: UVtools
+    group: resin
+    url: https://github.com/printermuseum/UVtools
+    source: sn4k3/UVtools
+    source_url: https://github.com/sn4k3/UVtools
+    description: MSLA/DLP, file analysis, calibration, repair, conversion and manipulation
+    licence: AGPL-3.0
+  - name: V-core-3
+    group: voron
+    url: https://github.com/printermuseum/V-core-3
+    source: Rat-Rig/V-core-3
+    source_url: https://github.com/Rat-Rig/V-core-3
+    licence: the project's own licence file
+  - name: voron
+    group: voron
+    url: https://github.com/printermuseum/voron
+    source: chirpy2605/voron
+    source_url: https://github.com/chirpy2605/voron
+    description: Voron mods
+    licence: GPL-3.0
   - name: Voron-0
-    group: hardware
+    group: voron
     url: https://github.com/printermuseum/Voron-0
     source: VoronDesign/Voron-0
     source_url: https://github.com/VoronDesign/Voron-0
     description: Voron 0 CoreXY 3D Printer design
     licence: GPL-3.0
+  - name: Voron-1
+    group: voron
+    url: https://github.com/printermuseum/Voron-1
+    source: VoronDesign/Voron-1
+    source_url: https://github.com/VoronDesign/Voron-1
+    description: Voron 1 CoreXY 3D Printer design
+    licence: GPL-3.0
   - name: Voron-2
-    group: hardware
+    group: voron
     url: https://github.com/printermuseum/Voron-2
     source: VoronDesign/Voron-2
     source_url: https://github.com/VoronDesign/Voron-2
     description: Voron 2 CoreXY 3D Printer design
+    licence: GPL-3.0
+  - name: Voron-Afterburner
+    group: voron
+    url: https://github.com/printermuseum/Voron-Afterburner
+    source: VoronDesign/Voron-Afterburner
+    source_url: https://github.com/VoronDesign/Voron-Afterburner
+    description: VORON Afterburner Upgrade
+    licence: GPL-3.0
+  - name: Voron-Cascade
+    group: voron
+    url: https://github.com/printermuseum/Voron-Cascade
+    source: VoronDesign/Voron-Cascade
+    source_url: https://github.com/VoronDesign/Voron-Cascade
+    licence: GPL-3.0
+  - name: voron-chariot
+    group: voron
+    url: https://github.com/printermuseum/voron-chariot
+    source: VoronDesign/voron-chariot
+    source_url: https://github.com/VoronDesign/voron-chariot
+    licence: GPL-3.0
+  - name: Voron-Documentation
+    group: voron
+    url: https://github.com/printermuseum/Voron-Documentation
+    source: VoronDesign/Voron-Documentation
+    source_url: https://github.com/VoronDesign/Voron-Documentation
+    description: Sources of the documentation website for all Voron 3D printers
+    licence: GPL-3.0
+  - name: voron-downdraft
+    group: voron
+    url: https://github.com/printermuseum/voron-downdraft
+    source: VoronDesign/voron-downdraft
+    source_url: https://github.com/VoronDesign/voron-downdraft
+    licence: GPL-3.0
+  - name: Voron-Extras
+    group: voron
+    url: https://github.com/printermuseum/Voron-Extras
+    source: VoronDesign/Voron-Extras
+    source_url: https://github.com/VoronDesign/Voron-Extras
+    licence: GPL-3.0
+  - name: Voron-Hardware
+    group: voron
+    url: https://github.com/printermuseum/Voron-Hardware
+    source: VoronDesign/Voron-Hardware
+    source_url: https://github.com/VoronDesign/Voron-Hardware
+    description: Cool Hardware designed by the Voron Design group
     licence: GPL-3.0
   - name: voron-klipper-extensions
     group: klipper
@@ -1727,38 +3787,77 @@ projects:
     source_url: https://github.com/voidtrance/voron-klipper-extensions
     description: A set of Klipper extensions designed to improve operation of Voron printers.
     licence: GPL-3.0
+  - name: Voron-Legacy
+    group: voron
+    url: https://github.com/printermuseum/Voron-Legacy
+    source: VoronDesign/Voron-Legacy
+    source_url: https://github.com/VoronDesign/Voron-Legacy
+    description: A throwback 3D printer designed as an homage to VORON1.0
+    licence: GPL-3.0
+  - name: Voron-Parts
+    group: voron
+    url: https://github.com/printermuseum/Voron-Parts
+    source: VoronDesign/Voron-Parts
+    source_url: https://github.com/VoronDesign/Voron-Parts
+    licence: GPL-3.0
   - name: Voron-Stealthburner
-    group: hardware
+    group: voron
     url: https://github.com/printermuseum/Voron-Stealthburner
     source: VoronDesign/Voron-Stealthburner
     source_url: https://github.com/VoronDesign/Voron-Stealthburner
     licence: GPL-3.0
   - name: Voron-Switchwire
-    group: hardware
+    group: voron
     url: https://github.com/printermuseum/Voron-Switchwire
     source: VoronDesign/Voron-Switchwire
     source_url: https://github.com/VoronDesign/Voron-Switchwire
     description: VORON Switchwire
     licence: GPL-3.0
   - name: Voron-Tap
-    group: hardware
+    group: voron
     url: https://github.com/printermuseum/Voron-Tap
     source: VoronDesign/Voron-Tap
     source_url: https://github.com/VoronDesign/Voron-Tap
     licence: GPL-3.0
   - name: Voron-Trident
-    group: hardware
+    group: voron
     url: https://github.com/printermuseum/Voron-Trident
     source: VoronDesign/Voron-Trident
     source_url: https://github.com/VoronDesign/Voron-Trident
     description: Voron Trident CoreXY 3D Printer design
+  - name: VoronToolkit
+    group: voron
+    url: https://github.com/printermuseum/VoronToolkit
+    source: VoronDesign/VoronToolkit
+    source_url: https://github.com/VoronDesign/VoronToolkit
+    description: "VoronToolkit: scripts and tools to run CI pipelines within the VoronDesign organization"
+    licence: GPL-3.0
   - name: VoronUsers
-    group: hardware
+    group: voron
     url: https://github.com/printermuseum/VoronUsers
     source: VoronDesign/VoronUsers
     source_url: https://github.com/VoronDesign/VoronUsers
     description: Voron Community mods
     licence: GPL-3.0
+  - name: Vyper
+    group: maker-firmware
+    url: https://github.com/printermuseum/Vyper
+    source: ANYCUBIC-3D/Vyper
+    source_url: https://github.com/ANYCUBIC-3D/Vyper
+    description: Firmware of Anycubic 3D printer Vyper
+    licence: GPL-3.0
+  - name: VzBoT-Vz235
+    group: voron
+    url: https://github.com/printermuseum/VzBoT-Vz235
+    source: VzBoT3D/VzBoT-Vz235
+    source_url: https://github.com/VzBoT3D/VzBoT-Vz235
+    description: The VzBot AWD 3D-printer
+  - name: VzBoT-Vz330
+    group: voron
+    url: https://github.com/printermuseum/VzBoT-Vz330
+    source: VzBoT3D/VzBoT-Vz330
+    source_url: https://github.com/VzBoT3D/VzBoT-Vz330
+    description: The VzBot 3D-printer
   - name: X1Plus
     group: custom-firmware
     url: https://github.com/printermuseum/X1Plus
@@ -1766,6 +3865,12 @@ projects:
     source_url: https://github.com/X1Plus/X1Plus
     description: Custom firmware for Bambu Lab X1 and X1 Carbon 3D printers
     licence: the project's own licence file
+  - name: zcode2gcode
+    group: tools
+    url: https://github.com/printermuseum/zcode2gcode
+    source: bonafid3/zcode2gcode
+    source_url: https://github.com/bonafid3/zcode2gcode
+    description: Zortrax Z-Suite zcode to gcode (toolpath) converter.
   - name: zmod
     group: custom-firmware
     url: https://github.com/printermuseum/zmod
