@@ -73,7 +73,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('ARCHIVES_SITE_URL'
           ...f,
           machine: key,
           download,
-          download_url: download ? absolute(download) : (f.storage || []).find((s) => s.type === 'release' || s.type === 'ia')?.url || null,
+          download_url: download ? absolute(download) : (f.storage || []).find((s) => s.type === 'release' || s.type === 'ia' || (s.type === 'git-mirror' && s.url?.includes('/raw/')))?.url || null,
         };
         allFiles.push(file);
         return file;

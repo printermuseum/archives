@@ -99,16 +99,23 @@ const cite = (f, sources) => {
 };
 const MARK = { measured: 'measured on a real one', disputed: 'sources disagree' };
 function rows(group, labels, sources) {
+  noteSources = sources;
   let html = ''; const missing = [];
   for (const [k, l] of Object.entries(labels)) {
     const f = group?.[k];
     if (!f) continue;
     const t = text(f);
     if (!t) { missing.push([l.label, f.note]); continue; }
-    html += `<div class="fact"><dt>${esc(l.label)}</dt><dd>${t}${MARK[f.confidence] ? ` <span class="mark">${MARK[f.confidence]}</span>` : ''}${cite(f, sources)}${f.note ? `<small>${inline(f.note)}</small>` : ''}</dd></div>`;
+    html += `<div class="fact"><dt>${esc(l.label)}</dt><dd>${t}${MARK[f.confidence] ? ` <span class="mark">${MARK[f.confidence]}</span>` : ''}${cite(f, sources)}${f.note ? `<small>${note(f.note)}</small>` : ''}</dd></div>`;
   }
   return { html, missing };
 }
+// Notes sometimes name a source by its id, as "(id)": show it as a citation instead.
+let noteSources = [];
+const note = (s) => inline(s).replace(/\s*\(([a-z0-9][a-z0-9-]*(?:, [a-z0-9-]+)*)\)/g, (all, ids) => {
+  const list = ids.split(', ');
+  return list.every((id) => noteSources.some((x) => x.id === id)) ? cite({ sources: list }, noteSources) : all;
+});
 const sourceList = (S) => (S.length ? `<section id="sources"><h2>Sources</h2><ol class="sources">${S.map((s, i) => `<li id="s${i + 1}">${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}${s.archived_url ? ` <a class="quiet" href="${esc(s.archived_url)}">archived copy</a>` : ''}${s.date ? ` <span class="quiet">${esc(s.date)}</span>` : ''}</li>`).join('')}</ol></section>` : '');
 
 // ---- Page frame
@@ -195,7 +202,7 @@ async function brand(id) {
 }
 
 const KIND = { factory: 'Factory CAD, untouched', constrained: 'Factory CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
-const FILEKIND = { firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
+const FILEKIND = { hardware: 'Hardware', source: 'Firmware source', profile: 'Slicer profiles', drawing: 'Drawings', firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
 const fileUrl = (f) => (f.download ? apiUrl(f.download) : f.download_url || f.origin_url);
 async function machine(key) {
   const m = read(`machines/${key}.json`);
@@ -233,11 +240,13 @@ async function machine(key) {
   if (m.variants.length) body += `<section class="prose"><h2>Versions sold</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
   if (m.mods.length) body += `<section><h2>Changes people made</h2><p>Everything above is stock. These are not.</p><dl class="facts wide">${m.mods.map((x) => `<div class="fact"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}</dd></div>`).join('')}</dl></section>`;
   if (shots.length > 1) body += `<section><h2>Pictures</h2><div class="shots">${shots.filter((x) => x !== main).map(([p, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(p.alt || p.caption)}"><figcaption>${esc(p.caption)}${p.licence ? `. ${esc(p.credit || 'Unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
-  if (m.flags.open_hardware_note) body += `<section class="prose"><h2>Open hardware</h2><p>${inline(m.flags.open_hardware_note)}</p></section>`;
+  noteSources = S;
+  if (m.flags.open_hardware_note) body += `<section class="prose"><h2>Open hardware</h2><p>${note(m.flags.open_hardware_note)}</p></section>`;
   const thin = body.length - start < 1500 && shots.length < 2; // too little for a column of its own
   body = `${top}<div class="columns${thin ? ' thin' : ''}"><div class="main">${body}`;
+  noteSources = S;
   const gaps = [...id.missing, ...sp.missing, ...el.missing];
-  body += `</div><aside class="sheet"><h2>As sold</h2><dl class="facts">${sp.html}${shape}</dl>${el.html ? `<h2>Electronics</h2><dl class="facts">${el.html}</dl>` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${esc(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
+  body += `</div><aside class="sheet"><h2>As sold</h2><dl class="facts">${sp.html}${shape}</dl>${el.html ? `<h2>Electronics</h2><dl class="facts">${el.html}</dl>` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
   if (main?.[0].licence) body += `<p class="quiet">Main picture: ${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
   const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
   body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${m.edit_url ? `<p class="quiet"><a href="${esc(m.edit_url)}">Edit this page's data</a></p>` : ''}`;
