@@ -1,0 +1,204 @@
+id: mendel90
+brand: reprap
+name: Mendel90
+tagline: Flat sheets at 90 degrees, December 2011
+summary: >-
+  A design by Chris Palmer, known as nophead, first shown on 25 December 2011. It is based on the Prusa Mendel but
+  drops the triangle of threaded rod for two flat sheets set at right angles, with braces behind. That keeps the
+  axes square and lets the machine grow taller without getting wider. The whole design is one set of OpenSCAD files
+  that also writes the parts list and cutting files. Palmer sold it as a kit in aluminium composite sheet from
+  December 2012 to October 2015.
+variants:
+  - id: dibond
+    name: Dibond
+    differences: >-
+      The version sold as a kit. 3 mm aluminium composite sheet, 8 mm bars and a 200 mm build height.
+    sources: [github-mendel90, blog-updates]
+  - id: sturdy
+    name: Sturdy
+    differences: 12 mm MDF sheet and 10 mm bars, held with wood screws. It can be built without a CNC machine.
+    sources: [github-mendel90]
+  - id: mendel
+    name: Mendel
+    differences: 6 mm acrylic sheet on a 10 mm base, with 8 mm bars. The readme file no longer advises building it.
+    sources: [github-mendel90]
+  - id: huxley
+    name: Huxley
+    differences: Small version with 6 mm bars and NEMA 14 motors. The readme file says its final form is untested.
+    sources: [github-mendel90]
+released:
+  value: "2011-12"
+  display: December 2011
+  confidence: sourced
+  sources:
+    - blog-mendel90
+    - blog-files
+  note: >-
+    The first machine was shown on 25 December 2011. The design files were published on 12 March 2012. Complete kits were
+    announced in December 2012.
+discontinued:
+  value: "2015-10-02"
+  display: Kits ended 2 October 2015
+  confidence: sourced
+  sources:
+    - blog-no-more-kits
+  note: Palmer stopped because he could not get sheet without scratches. The design files are still online.
+price:
+  value: 499
+  display: £499 plus EU VAT, complete kit
+  confidence: sourced
+  sources:
+    - blog-updates
+  note: The price in December 2012, before shipping.
+predecessor: prusa-mendel
+kinematics: cartesian-bed-y
+kinematics_note: Belts drive X and Y. Two motors at the bottom turn the two Z rods.
+frame: Two flat sheets at right angles with braces; 3 mm aluminium composite in the kit
+key_facts:
+  - value: 200 × 200 × 200
+    label: build volume of the kit, mm
+  - value: 25 December 2011
+    label: first shown
+  - value: "90°"
+    label: between the two main sheets
+flags:
+  open_hardware: full
+  open_hardware_note: The RepRap wiki gives the licence as GPL.
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 200 }
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - blog-updates
+    note: The kit. The kit post says the build height was raised to 200 mm. The sizes can be changed in the design files.
+  bed:
+    value: Heated circuit board with 2 mm glass
+    display: Prusa Mk 2 heated board with 2 mm glass
+    confidence: sourced
+    sources:
+      - blog-updates
+      - github-mendel90
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - blog-updates
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - blog-updates
+  extruder:
+    value: Geared, Wade type with a hobbed bolt
+    confidence: sourced
+    sources:
+      - blog-extruder
+      - blog-updates
+    note: Palmer's own version of Wade's extruder, starting from the one in the Prusa Mendel files.
+  hotend:
+    value: J-Head Mk 5B, 0.4 mm
+    confidence: sourced
+    sources:
+      - blog-updates
+    note: The first five kits had a J-Head Mk 4B. Later design files also have settings for E3D hot ends.
+  homing:
+    value: Three microswitches
+    confidence: sourced
+    sources:
+      - github-mendel90
+  footprint:
+    value: { width: 465, depth: 419, height: 400 }
+    display: 465 × 419 mm, 400 mm high (609 mm with the spool)
+    unit: mm
+    confidence: sourced
+    sources:
+      - blog-updates
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources:
+      - blog-updates
+      - github-mendel90
+electronics:
+  mainboard:
+    value: Melzi
+    confidence: sourced
+    sources:
+      - blog-updates
+    note: The kit's board. The first machine of 2011 used boards Palmer designed himself.
+  mcu:
+    value: ATmega1284P
+    confidence: sourced
+    sources:
+      - blog-updates
+  motion:
+    value: Five NEMA 17 motors, two of them for Z
+    confidence: sourced
+    sources:
+      - github-mendel90
+  psu:
+    value: ATX500 computer power supply
+    confidence: sourced
+    sources:
+      - blog-updates
+firmware:
+  mainboard:
+    name: Marlin
+    config: Set up for the Mendel90 by the kit maker
+    confidence: sourced
+    sources:
+      - blog-updates
+model:
+  status: wanted
+  note: >-
+    Original CAD: github.com/nophead/Mendel90, in OpenSCAD. The whole machine is scad/main.scad, and the kit's settings are
+    scad/conf/dibond_config.scad. The sheet outlines are in dibond/sheets as DXF. The parts list is dibond/bom/bom.txt.
+sources:
+  - id: blog-mendel90
+    title: "HydraRaptor: Mendel90"
+    url: https://hydraraptor.blogspot.com/2011/12/mendel90.html
+    archived_url: https://web.archive.org/web/20120113070200/http://hydraraptor.blogspot.com:80/2011/12/mendel90.html
+    kind: manufacturer
+    date: "2011-12-25"
+    note: Chris Palmer's blog. Read 23 December 2026.
+  - id: blog-extruder
+    title: "HydraRaptor: Mendel90 extruder"
+    url: https://hydraraptor.blogspot.com/2011/12/mendel90-extruder.html
+    kind: manufacturer
+    date: "2011-12"
+    note: Read 24 December 2026.
+  - id: blog-files
+    title: "HydraRaptor: Mendel90 files"
+    url: https://hydraraptor.blogspot.com/2012/03/mendel90-files.html
+    archived_url: https://web.archive.org/web/20120612134216/http://hydraraptor.blogspot.com/2012/03/mendel90-files.html
+    kind: manufacturer
+    date: "2012-03-12"
+    note: Read 23 December 2026.
+  - id: blog-updates
+    title: "HydraRaptor: Mendel90 updates"
+    url: https://hydraraptor.blogspot.com/2012/12/mendel90-updates.html
+    kind: manufacturer
+    date: "2012-12"
+    note: Gives the kit's contents, sizes and price. Read 24 December 2026.
+  - id: blog-no-more-kits
+    title: "HydraRaptor: No More Mendel90 kits"
+    url: https://hydraraptor.blogspot.com/2015/10/no-more-mendel90-kits.html
+    kind: manufacturer
+    date: "2015-10-02"
+    note: Read 24 December 2026.
+  - id: wiki-mendel90
+    title: "RepRap wiki: Mendel90"
+    url: https://reprap.org/wiki/Mendel90
+    kind: community
+    note: Says the design is based on the Prusa Mendel. Read 23 December 2026.
+  - id: github-mendel90
+    title: "GitHub: nophead/Mendel90"
+    url: https://github.com/nophead/Mendel90
+    kind: source-code
+    note: The readme, parts list, build manual and change log were read, at commit 20b6455. Read 23 December 2026.

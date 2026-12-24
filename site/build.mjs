@@ -33,7 +33,7 @@ async function picture(src, size) {
   const file = path.join(api, src);
   const name = `img/${src.replace(/^assets\/brands\//, '').replace(/\/photos\//, '-').replace(/\//g, '-').replace(/\.\w+$/, '')}-${size}.webp`;
   fs.mkdirSync(path.join(out, 'img'), { recursive: true });
-  const kept = path.join(here, '..', '.cache', 'img', `${crypto.createHash('sha256').update(`1:${size}:`).update(fs.readFileSync(file)).digest('hex').slice(0, 24)}.webp`);
+  const kept = path.join(here, '..', '.cache', 'img', `${crypto.createHash('sha256').update(`2:${size}:`).update(fs.readFileSync(file)).digest('hex').slice(0, 24)}.webp`);
   if (fs.existsSync(kept)) {
     fs.copyFileSync(kept, path.join(out, name));
     const d = await sharp(kept).metadata();
@@ -41,7 +41,8 @@ async function picture(src, size) {
     cut.set(key, p);
     return p;
   }
-  let img = sharp(file).rotate().flatten({ background: '#fff' });
+  // Flattened first: sharp trims before it flattens, and a clear margin would stay.
+  let img = sharp(await sharp(file).rotate().flatten({ background: '#fff' }).toBuffer());
   try {
     // A light, even studio background becomes plain white; anything else is left alone.
     const { data, info } = await sharp(file).rotate().flatten({ background: '#fff' }).resize(60, 60, { fit: 'fill' }).toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
@@ -167,11 +168,11 @@ const years = [...new Set(machines.map((m) => m.year))];
 const known = years.filter(Boolean);
 
 async function home() {
-  let body = `<section class="intro"><h1>${machines.length} printers, ${known[0]} to ${known.at(-1)}, as they were sold.</h1><p>Specs with their sources, manuals, firmware and CAD, kept so these machines can be run, repaired and rebuilt.</p>
+  let body = `<section class="intro"><h1>${machines.length} printers, ${known[0]} to ${known.at(-1)}, as they were made.</h1><p>Specs with their sources, manuals, firmware and CAD, kept so these machines can be run, repaired and rebuilt.</p>
   <div class="filter" role="group" aria-label="Show one brand"><button type="button" data-filter="" aria-pressed="true">All brands</button>${idx.brands.filter((b) => machines.some((m) => m.brand === b.id)).map((b) => `<button type="button" data-filter="${b.id}" aria-pressed="false">${esc(b.name)}</button>`).join('')}</div></section>`;
   body += `<section class="wall time" aria-label="Printers by year">${(await Promise.all(machines.map((m, i) => exhibit(m, 'brand', m.year !== machines[i - 1]?.year)))).join('')}</section>`;
   body += `<p class="key">${volume({ x: 200, y: 200, z: 200 }, 0.1)}<span>The box beside each name is what it can print, all drawn to one scale. This one is 200 mm on each side.</span></p>`;
-  page('', { title: '', desc: `${machines.length} desktop 3D printers as they were sold: sourced specs, manuals, firmware and CAD.`, body, cls: 'home' });
+  page('', { title: '', desc: `${machines.length} desktop 3D printers as they were made: sourced specs, manuals, firmware and CAD.`, body, cls: 'home' });
 }
 
 async function brands() {
@@ -222,6 +223,7 @@ async function machine(key) {
   const src = (p) => p.src || `assets/brands/${key}/photos/${p.file}`;
   const shots = [];
   for (const p of stock) if (fs.existsSync(path.join(api, src(p)))) shots.push([p, await picture(src(p), 1100)]);
+  if (!shots.length && m.picture && fs.existsSync(path.join(api, m.picture.src))) shots.push([m.picture, await picture(m.picture.src, 1100)]);
   const main = shots.find(([p]) => src(p) === m.picture?.src) || shots[0];
   const v = m.build_volume?.value;
   const chips = [m.flags.maker_closed, m.flags.cloud_dead ? 'Cloud service is offline' : '', m.flags.open_hardware || m.flags.open_hardware_note ? 'Open hardware' : ''].filter((x) => typeof x === 'string' && x);
@@ -256,8 +258,8 @@ async function machine(key) {
   body = `${top}<div class="columns${thin ? ' thin' : ''}"><div class="main">${body}`;
   noteSources = S;
   const gaps = [...id.missing, ...sp.missing, ...el.missing];
-  body += `</div><aside class="sheet"><h2>As sold</h2><dl class="facts">${sp.html}${shape}</dl>${el.html ? `<h2>Electronics</h2><dl class="facts">${el.html}</dl>` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
-  if (main?.[0].licence) body += `<p class="quiet">Main picture: ${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
+  body += `</div><aside class="sheet"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'As designed' : 'As sold'}</h2><dl class="facts">${sp.html}${shape}</dl>${el.html ? `<h2>Electronics</h2><dl class="facts">${el.html}</dl>` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
+  if (main?.[0].licence) body += `<p class="quiet">Main picture: ${main[0].caption === 'CAD model' ? 'CAD model, ' : ''}${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
   const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
   body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${m.edit_url ? `<p class="quiet"><a href="${esc(m.edit_url)}">Edit this page's data</a></p>` : ''}`;
   page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main?.[1].url });

@@ -1,0 +1,283 @@
+id: darwin
+brand: reprap
+name: Darwin
+aliases:
+  - RepRap I
+  - RepRap Version I
+tagline: The first RepRap, May 2007
+summary: >-
+  The first RepRap machine, finished in Bath in May 2007. Ed Sells designed the frame and motion, and Adrian Bowyer
+  the plastic extruder. It is a cube of steel rods held by printed corner parts, with a bed that moves down as the
+  part grows. The first one's plastic parts were made on a commercial printer. By 29 May 2008 a Darwin had made the
+  plastic parts for a second one, which printed a good part for a third within minutes. The plans were free for anyone to use.
+released:
+  value: "2007-05"
+  display: May 2007
+  confidence: sourced
+  sources:
+    - paper-2011
+    - blog-catwalk
+    - blog-day
+  note: >-
+    The project's paper says the first Darwin was built in May 2007. A blog post of 22 April 2007 says the frame and
+    motion were assembled for the first time at the end of the week before. A post of 10 May 2007 shows the finished
+    machine and its first test. The parts list and assembly instructions went on the wiki on 9 April 2007.
+price:
+  value: 500
+  display: about €500 in materials
+  confidence: sourced
+  sources:
+    - paper-2011
+  note: The project's estimate of what the materials cost a builder. It is not a sale price.
+successor: mendel
+kinematics: cartesian-bed-z
+kinematics_note: >-
+  The heads move in X and Y at the top of the cube, on toothed belts driven by two stepper motors. The bed moves down
+  on screwed rods turned by a third stepper motor.
+frame: A cube of steel rods, joined and braced by printed parts
+key_facts:
+  - value: May 2007
+    label: first machine built
+  - value: "48%"
+    label: of its parts self-made, fasteners not counted
+  - value: 29 May 2008
+    label: first copy of itself
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    The project's licence page of January 2007 gives the GNU Library General Public Licence, version 2 or later. The
+    page today gives the GNU General Public Licence, version 2 or later.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value: { x: 200, y: 150, z: 100 }
+        display: 200 × 150 × 100 mm
+        sources: [paper-2011]
+        note: Table 1 of the project's paper, published in 2011.
+      - value: { x: 230, y: 230, z: 100 }
+        display: 230 × 230 × 100 mm
+        sources: [wiki-darwin-2010, wiki-darwin]
+        note: The design page as it read in 2010 and reads today. It calls this nominal.
+      - value: { x: 300, y: 300, z: 300 }
+        display: 300 × 300 × 300 mm
+        sources: [wiki-darwin-2007]
+        note: The design page in February 2007, before the first machine was finished.
+    note: The design lets the builder change the size by cutting the rods to other lengths.
+  bed:
+    value: MDF board, not heated
+    display: MDF board
+    confidence: sourced
+    sources:
+      - blog-parts
+    note: The parts count of 25 May 2007 lists the bed as MDF. No heater is listed.
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - paper-2011
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - paper-2011
+      - blog-bendy
+    note: The first machines ran polycaprolactone, sold as Polymorph and CAPA.
+  extruder:
+    value: Screw-driven, geared DC motor
+    display: Screw drive with a geared DC motor (Mk 2)
+    confidence: sourced
+    sources:
+      - wiki-extruder
+    note: >-
+      A threaded rod turned by a small geared DC motor pushes the filament down to the nozzle. A pinch-wheel design,
+      version 2.0, was released for Darwin on 21 March 2009. The design leaves room for a second head for support
+      material. The first machine was shown with one head.
+  hotend:
+    value: Heated barrel with nichrome wire and a PTFE holder
+    confidence: sourced
+    sources:
+      - wiki-extruder
+    note: The heater is 0.2 mm nichrome wire. A thermistor reads the temperature.
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - wiki-extruder
+    note: The extruder page says not to go above this. It gives 140 °C for printing Polymorph.
+  homing:
+    value: Optical endstops
+    confidence: sourced
+    sources:
+      - blog-opto
+  layer_height:
+    value: 0.3
+    display: 0.3 mm, nominal
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-darwin-2010
+  weight:
+    value: 14
+    display: about 14 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - paper-2011
+  footprint:
+    value: { width: 600, depth: 520, height: 650 }
+    display: 600 × 520 × 650 mm (W × D × H)
+    unit: mm
+    confidence: sourced
+    sources:
+      - paper-2011
+  connectivity:
+    value: Serial, RS-232 or USB through an adapter
+    confidence: sourced
+    sources:
+      - wiki-darwin-2007
+    note: The 2007 design page gives 19200 baud. A host computer runs the print.
+electronics:
+  mainboard:
+    value: RepRap Generation 1 electronics
+    confidence: sourced
+    sources:
+      - wiki-gen1
+      - blog-ring
+    note: >-
+      Separate small boards, one for each motor and extruder, joined in a ring. Many builders used the later
+      Generation 2 boards, which are based on the Arduino.
+  mcu:
+    value: PIC microcontroller on each board
+    confidence: sourced
+    sources:
+      - wiki-gen1
+  psu:
+    confidence: disputed
+    values:
+      - value: 12 V, 8 A
+        sources: [wiki-darwin-2007, paper-2011]
+      - value: 12 V, 6 A peak and 3 A continuous
+        sources: [wiki-darwin-2010]
+    note: These are what the machine needs. Early builders used a converted computer power supply.
+model:
+  status: in-progress
+  note: >-
+    The whole machine survives as one STEP file, with the Solid Edge parts and assembly, in the project's Cartesian Bot
+    release 1.0.6. The SolidCraft model is being made from it.
+sources:
+  - id: paper-2011
+    title: "Jones and others, RepRap - the replicating rapid prototyper, Robotica 29, pages 177-191"
+    url: https://reprap.org/mediawiki/images/d/da/Jones-et-al-paper.pdf
+    kind: manufacturer
+    date: 2011
+    note: Written by the project team. This is the proof copy on the RepRap wiki. Read 23 December 2026.
+  - id: blog-catwalk
+    title: "RepRap blog: Catwalk"
+    url: http://blog.reprap.org/2007/05/catwalk.html
+    kind: manufacturer
+    date: "2007-05-10"
+    note: Read 23 December 2026.
+  - id: blog-day
+    title: "RepRap blog: RepRap wasn't built in a day"
+    url: http://blog.reprap.org/2007/04/reprap-wasnt-built-in-day.html
+    kind: manufacturer
+    date: "2007-04-22"
+    note: Read 23 December 2026.
+  - id: blog-instructions
+    title: "RepRap blog: Darwin assembly instructions"
+    url: http://blog.reprap.org/2007/04/darwin-assembly-instructions.html
+    kind: manufacturer
+    date: "2007-04-09"
+    note: Read 23 December 2026.
+  - id: blog-replication
+    title: "RepRap blog: RepRap achieves replication"
+    url: http://blog.reprap.org/2008/06/reprap-achieves-replication.html
+    kind: manufacturer
+    date: "2008-06-03"
+    note: Read 23 December 2026.
+  - id: wiki-darwin-2007
+    title: "RepRap wiki: RepRapOneDarwin, February 2007"
+    url: https://web.archive.org/web/20070206072812/http://reprap.org:80/bin/view/Main/RepRapOneDarwin
+    kind: manufacturer
+    date: "2007-02"
+    note: Written before the first machine was finished. Read 23 December 2026.
+  - id: wiki-darwin-2010
+    title: "RepRap wiki: RepRapOneDarwin, March 2010"
+    url: https://web.archive.org/web/20100329155949/http://reprap.org:80/wiki/RepRapOneDarwin
+    kind: manufacturer
+    date: "2010-03"
+    note: Read 23 December 2026.
+  - id: wiki-darwin
+    title: "RepRap wiki: RepRapOneDarwin"
+    url: https://reprap.org/wiki/RepRapOneDarwin
+    kind: manufacturer
+    note: Read 23 December 2026.
+  - id: wiki-extruder
+    title: "RepRap wiki: ThermoplastExtruder"
+    url: https://reprap.org/wiki/ThermoplastExtruder
+    kind: manufacturer
+    note: Read 24 December 2026.
+  - id: blog-extruder-2
+    title: "RepRap blog: Thermoplast Extruder Version 2.0"
+    url: http://blog.reprap.org/2009/03/thermoplast-extruder-version-20.html
+    kind: manufacturer
+    date: "2009-03-21"
+    note: Read 23 December 2026.
+  - id: blog-parts
+    title: "RepRap blog: Darwin parts analysis"
+    url: http://blog.reprap.org/2007/05/darwin-parts-analysis.html
+    kind: manufacturer
+    date: "2007-05-25"
+    note: Read 23 December 2026.
+  - id: blog-bendy
+    title: "RepRap blog: Bendy extruder gets things straight"
+    url: http://blog.reprap.org/2007/03/bendy-extruder-gets-things-straight.html
+    kind: manufacturer
+    date: "2007-03"
+    note: Read 23 December 2026.
+  - id: blog-opto
+    title: "RepRap blog: Opto-endstop cutie pie'd"
+    url: http://blog.reprap.org/2007/05/opto-endstop-cutie-pied.html
+    kind: manufacturer
+    date: "2007-05-01"
+    note: Read 23 December 2026.
+  - id: blog-ring
+    title: "RepRap blog: Token ring gold"
+    url: http://blog.reprap.org/2007/06/token-ring-gold.html
+    kind: manufacturer
+    date: "2007-06"
+    note: Read 24 December 2026.
+  - id: wiki-gen1
+    title: "RepRap wiki: Generation 1 Electronics"
+    url: https://reprap.org/wiki/Generation_1_Electronics
+    kind: manufacturer
+    note: Read 24 December 2026.
+  - id: licence-2007
+    title: "RepRap wiki: RepRapGPLLicence, 2007"
+    url: https://web.archive.org/web/20070505082105/http://www.reprap.org:80/bin/view/Main/RepRapGPLLicence
+    kind: manufacturer
+    date: "2007-01-26"
+    note: Read 23 December 2026.
+  - id: licence-now
+    title: "RepRap wiki: RepRapGPLLicence"
+    url: https://reprap.org/wiki/RepRapGPLLicence
+    kind: manufacturer
+    note: Read 23 December 2026.
+  - id: github-darwin
+    title: "GitHub: reprap/darwin"
+    url: https://github.com/reprap/darwin
+    kind: source-code
+    note: The file list and the readme files were read, at commit cd536f1. Read 23 December 2026.
+  - id: blog-solid-model
+    title: "RepRap blog: Solid Model files for Darwin's Cartesian Bot"
+    url: http://blog.reprap.org/2008/12/solid-model-files-for-darwins-cartesian.html
+    kind: manufacturer
+    date: "2008-12-04"
+    note: Read 23 December 2026.

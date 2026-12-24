@@ -1,0 +1,172 @@
+id: huxley-duo
+brand: reprap
+name: RepRapPro Huxley Duo
+aliases:
+  - Huxley Duo
+tagline: The last RepRapPro Huxley, November 2014
+summary: >-
+  The second RepRapPro Huxley, on sale from 17 November 2014. It keeps the small triangular frame and the moving
+  bed. New parts are the 32-bit Duet board with Ethernet, a sensor that finds the bed, and an all-metal hot end that
+  can be swapped quickly. The hot end is ready for a second nozzle, but the kit has one.
+released:
+  value: "2014-11-17"
+  display: "17 November 2014"
+  confidence: sourced
+  sources: [blog-launch]
+discontinued:
+  value: "2016-01-15"
+  display: By 15 January 2016
+  confidence: sourced
+  sources: [closing]
+  note: >-
+    The day RepRapPro stopped trading. No source was found for the day this kit left the shop.
+price:
+  value: 290
+  display: £290 plus VAT, full kit
+  confidence: sourced
+  sources: [blog-launch]
+  note: >-
+    The hardware without printed parts was £237.50 plus VAT.
+predecessor: reprappro-huxley
+kinematics: cartesian-bed-y
+frame: Triangular prism of M6 threaded rod with printed corners
+key_facts:
+  - value: "138 × 140 × 95"
+    label: build volume, mm
+  - value: "17 November 2014"
+    label: on sale
+  - value: "32-bit"
+    label: Duet board with Ethernet
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    The readme file in the design files gives GPL 3.
+  maker_closed: Maker closed January 2016
+specs:
+  build_volume:
+    value: { x: 138, y: 140, z: 95 }
+    display: "138 × 140 × 95 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-kit]
+  bed:
+    value: Heated circuit board
+    confidence: sourced
+    sources: [page-kit]
+  bed_levelling:
+    value: Infrared sensor finds the bed height
+    confidence: sourced
+    sources: [page-kit]
+  nozzle:
+    value: 0.5
+    display: "0.5 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-kit, bom]
+    note: >-
+      Stainless steel in the parts list.
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-kit]
+    note: >-
+      ABS and PLA.
+  extruder:
+    value: Geared Bowden drive with a NEMA 17 motor
+    confidence: sourced
+    sources: [doc-extruder]
+  hotend:
+    value: All-metal, quick to swap
+    confidence: sourced
+    sources: [page-kit]
+    note: >-
+      The carriage is ready for a second nozzle.
+  max_speed:
+    value: 200
+    display: "200 mm/s moving, 30 mm/s building"
+    unit: mm/s
+    confidence: sourced
+    sources: [page-kit]
+    note: >-
+      The maker gives 12,000 and 1,800 mm a minute.
+  weight:
+    confidence: needs-source
+    note: >-
+      The shop page gives 4.5 kg next to a size of 300 × 300 × 80 mm. That is smaller than the built machine, so
+      it looks like the packed kit.
+  footprint:
+    value: { width: 260, depth: 280, height: 280 }
+    display: "260 × 280 × 280 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-kit]
+  connectivity:
+    value: USB, Ethernet and micro SD card
+    confidence: sourced
+    sources: [page-kit]
+electronics:
+  mainboard:
+    value: Duet
+    confidence: sourced
+    sources: [page-kit]
+  mcu:
+    value: "32-bit ARM"
+    confidence: sourced
+    sources: [page-kit]
+  probe:
+    value: Infrared sensor
+    confidence: sourced
+    sources: [page-kit]
+  motion:
+    value: NEMA 14 motors on the axes, NEMA 17 on the extruder
+    confidence: sourced
+    sources: [bom, doc-extruder]
+  psu:
+    value: "19 V"
+    display: "19 V power supply"
+    confidence: sourced
+    sources: [doc-wiring]
+model:
+  status: wanted
+  note: >-
+    Original CAD: github.com/reprappro/huxley-duo. The whole machine is 840.SLDASM in SolidWorks format, with a 3D
+    PDF beside it (Huxley DUO 3D PDF.PDF). The parts list is BOM.xlsx and the flat parts are in DXF. No STEP file
+    of the whole machine was found.
+sources:
+  - id: blog-launch
+    title: "RepRapPro blog: Huxley Duo"
+    url: "https://web.archive.org/web/20150317160552/https://reprappro.com/2014/11/17/huxley-duo/"
+    kind: manufacturer
+    date: "2014-11-17"
+    note: Read 23 December 2026.
+  - id: page-kit
+    title: "RepRapPro Huxley Duo product page"
+    url: "https://web.archive.org/web/20150215225147/https://reprappro.com/shop/reprap-kits/huxley-duo-kit/"
+    kind: manufacturer
+    date: "2015-02"
+    note: Read 23 December 2026.
+  - id: doc-wiring
+    title: "RepRapPro Huxley Duo build guide: wiring"
+    url: "https://web.archive.org/web/20150323095555/https://reprappro.com/documentation/huxley-duo/wiring/"
+    kind: manufacturer
+    date: "2015-03"
+    note: Read 23 December 2026.
+  - id: doc-extruder
+    title: "RepRapPro Huxley Duo build guide: extruder drive"
+    url: "https://web.archive.org/web/20150415014712/https://reprappro.com/documentation/huxley-duo/extruder-drive-assembly/"
+    kind: manufacturer
+    date: "2015-04"
+    note: Read 23 December 2026.
+  - id: bom
+    title: "GitHub: reprappro/huxley-duo, parts list and readme"
+    url: "https://github.com/reprappro/huxley-duo"
+    kind: source-code
+    note: BOM.xlsx, the readme and the file list were read, at commit 4862059. Read 23 December 2026.
+  - id: closing
+    title: "RepRapPro home page: closing notice"
+    url: "https://web.archive.org/web/20160106151717/https://reprappro.com/"
+    kind: manufacturer
+    date: "2016-01"
+    note: Read 24 December 2026.

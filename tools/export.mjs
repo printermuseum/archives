@@ -44,6 +44,10 @@ export function buildApi({ brands = loadAll(), siteUrl = env('ARCHIVES_SITE_URL'
 
   // A card picture: the photo and everything needed to credit it.
   // Manufacturer photos publish no credit or source (Ray, 2026-12-21); the repo keeps origin_url for takedowns.
+  const cadPicture = (model, name, photos) => {
+    const v = photos.some((p) => p.stock) ? null : [...(model.versions || [])].filter((x) => x.preview).sort((x, y) => (y.kind === 'factory') - (x.kind === 'factory'))[0];
+    return v ? picture({ src: v.preview, alt: `${name}, CAD model`, caption: 'CAD model', licence: v.licence, credit: v.credit }) : null;
+  };
   const picture = (ph) => (ph ? { src: ph.src, alt: ph.alt || ph.caption, caption: ph.caption, licence: ph.licence ?? null, licence_url: ph.licence_url ?? null, credit: ph.credit ?? null, origin_url: ph.origin_url ?? null } : null);
   const photoList = (photosDoc, dir) =>
     (photosDoc?.data.photos || []).map((ph) => {
@@ -128,7 +132,8 @@ export function buildApi({ brands = loadAll(), siteUrl = env('ARCHIVES_SITE_URL'
         flags: md.flags || {},
         model_status: model.status,
         drawing,
-        picture: picture(photos.find((p) => p.stock && p.background === 'plain')),
+        // No clean photo: the CAD render stands in, and says so.
+        picture: picture(photos.find((p) => p.stock && p.background === 'plain')) || cadPicture(model, `${b.data?.name || b.id} ${md.name}`, photos),
         thumbnail: photos.find((p) => p.stock && p.background === 'plain')?.src || model.preview || drawing,
         health,
         url: `machines/${key}.json`,

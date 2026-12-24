@@ -1,0 +1,136 @@
+id: prusa-i3
+brand: reprap
+name: Prusa i3
+aliases:
+  - Prusa Mendel iteration 3
+  - Prusa iteration 3
+tagline: The RepRap design of 2012, not the later Prusa Research kits
+summary: >-
+  Josef Prusa's third RepRap design, first published in May 2012. An upright flat frame takes the place of the triangle of
+  threaded rod, and the bed runs on a light threaded-rod base in front of and behind it. There are two frames: a single
+  6 mm sheet, and a box of 12 mm wood that builders can cut by hand. This page covers the free design that people built
+  themselves. The Original Prusa i3 kits, sold by Prusa Research from May 2015, are a separate line.
+variants:
+  - id: single-sheet
+    name: Single sheet frame
+    differences: A 6 mm aluminium or wood sheet, normally cut by machine. Build volume 200 × 200 × 200 mm.
+    sources: [wiki-i3]
+  - id: box
+    name: Box frame
+    differences: >-
+      A box of 12 mm wood that can be cut with hand tools, worked up by Václav Hůla. Build volume 200 × 200 × 270 mm.
+    sources: [wiki-i3, github-prusa3]
+released:
+  value: "2012-05"
+  display: May 2012
+  confidence: sourced
+  sources:
+    - wiki-i3
+    - github-prusa3
+  note: >-
+    The first design files were published on 21 May 2012, and the wiki dates the design to May 2012. Prusa marked the
+    files as finally tidied up on 3 September 2012. No announcement was found, and no date for the first machine built.
+price:
+  value: 300 to 1000
+  display: US$300 to US$1,000 in materials
+  confidence: sourced
+  sources:
+    - wiki-i3
+  note: The wiki's estimate of what the parts cost a builder. It is not a sale price.
+predecessor: prusa-mendel-iteration-2
+successor_note: The Original Prusa i3 kit of May 2015, from Prusa Research, came from this design.
+kinematics: cartesian-bed-y
+kinematics_note: Belts drive X and Y. Two motors on one driver turn two M5 threaded rods for Z.
+frame: Upright 6 mm sheet, or a 12 mm wood box, on a threaded-rod base
+key_facts:
+  - value: 200 × 200 × 200
+    label: build volume with the single sheet frame, mm
+  - value: 200 × 200 × 270
+    label: build volume with the box frame, mm
+  - value: May 2012
+    label: first design files
+flags:
+  open_hardware: full
+  open_hardware_note: The design files carry the GNU General Public Licence, version 3.
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 200 }
+    display: 200 × 200 × 200 mm (box frame 200 × 200 × 270 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-i3
+  bed:
+    value: Heated bed
+    confidence: sourced
+    sources:
+      - wiki-i3
+  nozzle:
+    confidence: needs-source
+    note: Builder's choice. The wiki page and the two repositories' readme files set no size.
+  filament:
+    confidence: needs-source
+    note: Builder's choice. The wiki page and the two repositories' readme files set no size.
+  extruder:
+    value: Greg's version of Wade's geared extruder, or a compact extruder
+    confidence: sourced
+    sources:
+      - github-prusa3
+      - github-vanilla
+    note: These are the ones in the design files. Builders fitted many others.
+  hotend:
+    confidence: needs-source
+    note: Builder's choice. The wiki page and the two repositories' readme files do not set one.
+  layer_height:
+    value: 0.3
+    display: 0.3 mm suggested
+    unit: mm
+    confidence: sourced
+    sources:
+      - github-prusa3
+    note: The readme file suggests this for printing the machine's own parts.
+electronics:
+  mainboard:
+    value: Builder's choice
+    confidence: sourced
+    sources:
+      - wiki-i3
+    note: The wiki says almost any RepRap controller works.
+  motion:
+    value: Five NEMA 17 motors, two of them for Z on one driver
+    confidence: sourced
+    sources:
+      - wiki-i3
+model:
+  status: wanted
+  note: >-
+    Original CAD: github.com/josefprusa/Prusa3, in OpenSCAD. The box frame parts are in box_frame, with the whole machine in
+    box_frame/doc/complete-printer-plus.scad. The outline of the 6 mm sheet frame is a DXF in
+    old_single_plate/src/frame/6mm. Prusa's own later files are in github.com/josefprusa/Prusa3-vanilla.
+sources:
+  - id: wiki-i3
+    title: "RepRap wiki: Prusa i3"
+    url: https://reprap.org/wiki/Prusa_i3
+    kind: manufacturer
+    note: Read 23 December 2026.
+  - id: wiki-i3-2013
+    title: "RepRap wiki: Prusa i3, January 2013"
+    url: https://web.archive.org/web/20130101044522/http://reprap.org:80/wiki/Prusa_i3
+    kind: manufacturer
+    date: "2013-01"
+    note: Read 23 December 2026.
+  - id: github-prusa3
+    title: "GitHub: josefprusa/Prusa3"
+    url: https://github.com/josefprusa/Prusa3
+    kind: source-code
+    note: The readme, licence, sizes document and change log were read, at commit 7ab0186. Read 24 December 2026.
+  - id: github-vanilla
+    title: "GitHub: josefprusa/Prusa3-vanilla"
+    url: https://github.com/josefprusa/Prusa3-vanilla
+    kind: source-code
+    note: The readme, file list and change log were read, at commit dafeba7. Its first files are from 19 May 2013. Read 23 December 2026.
+  - id: wp-i3
+    title: "Wikipedia: Prusa i3"
+    url: https://en.wikipedia.org/wiki/Prusa_i3
+    kind: community
+    note: Read 24 December 2026.

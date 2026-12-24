@@ -1,0 +1,146 @@
+id: tricolour-mendel
+brand: reprap
+name: RepRapPro Tricolour Mendel
+aliases:
+  - Tricolour Mendel
+tagline: Three heads, three colours, February 2013
+summary: >-
+  A RepRapPro Mendel with three print heads, for three colours or three plastics in one part. It was released on 15
+  February 2013. Three smaller filament drives feed the heads. Two Melzi boards share the work: a master, and a
+  slave that runs the extra drives through a changed version of the Marlin firmware.
+released:
+  value: "2013-02-15"
+  display: "15 February 2013"
+  confidence: sourced
+  sources: [blog-released]
+discontinued:
+  value: "2015-10"
+  display: By October 2015
+  confidence: sourced
+  sources: [page-2015]
+  note: >-
+    The shop page was marked as no longer active by 27 October 2015. No source was found for the exact day.
+price:
+  value: 734.8
+  display: £734.80 with UK VAT, full kit
+  confidence: sourced
+  sources: [page-2013]
+  note: >-
+    Price in July 2013. Also €899.80, and US$999.80 outside the EU. The hardware without printed parts was £659.
+predecessor: reprappro-mendel
+successor: mendel-3
+kinematics: cartesian-bed-y
+frame: Triangular prism of M8 threaded rod with printed corners
+key_facts:
+  - value: "3"
+    label: print heads
+  - value: "210 × 190 × 140"
+    label: build volume, mm
+  - value: "US$999.80"
+    label: full kit in 2013
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    The readme file in the design files gives GPL 3.
+  maker_closed: Maker closed January 2016
+specs:
+  build_volume:
+    value: { x: 210, y: 190, z: 140 }
+    display: "210 × 190 × 140 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-2015]
+  bed:
+    value: Heated circuit board
+    confidence: sourced
+    sources: [page-2015]
+  nozzle:
+    value: 0.5
+    display: "0.5 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-2015]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-2015]
+    note: >-
+      ABS and PLA.
+  extruder:
+    value: Three separate drives, one for each head
+    confidence: sourced
+    sources: [blog-released, page-2015]
+    note: >-
+      Each head can be set to its own height.
+  max_speed:
+    value: 200
+    display: "200 mm/s moving, 30 mm/s building"
+    unit: mm/s
+    confidence: sourced
+    sources: [page-2015]
+    note: >-
+      The maker gives 12,000 and 1,800 mm a minute.
+  footprint:
+    value: { width: 500, depth: 460, height: 410 }
+    display: "500 × 460 × 410 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-2015]
+  connectivity:
+    value: USB and micro SD card
+    confidence: sourced
+    sources: [page-2015]
+electronics:
+  mainboard:
+    value: Two Melzi boards, master and slave
+    confidence: sourced
+    sources: [blog-released]
+  psu:
+    value: "12 V"
+    display: "12 V power supply"
+    confidence: sourced
+    sources: [wiki-wiring]
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources: [blog-released]
+    note: >-
+      Changed by RepRapPro so that one board can control a second one.
+model:
+  status: wanted
+  note: >-
+    Original CAD: github.com/reprappro/Mendel. The files cover this kit and the single-head RepRapPro Mendel
+    together. Assemblies are in SW in SolidWorks format and SW/Step has STEP files. Which assembly holds the
+    three-head machine was not checked.
+sources:
+  - id: blog-released
+    title: "RepRapPro blog: Tricolour Mendel released"
+    url: "https://web.archive.org/web/20140812214643/https://reprappro.com/2013/02/15/reprappro-tricolour-mendel-released/"
+    kind: manufacturer
+    date: "2013-02-15"
+    note: Read 23 December 2026.
+  - id: page-2013
+    title: "RepRapPro Tricolour Mendel product page, 2013"
+    url: "https://web.archive.org/web/20130718145831/http://reprappro.com:80/products/tricolour-mendel/"
+    kind: manufacturer
+    date: "2013-07"
+    note: Read 24 December 2026.
+  - id: page-2015
+    title: "RepRapPro Tricolour Mendel product page, 2015"
+    url: "https://web.archive.org/web/20151027115306/https://reprappro.com/shop/reprap-kits/tricolour-mendel/"
+    kind: manufacturer
+    date: "2015-10"
+    note: The listing is marked as no longer active. Read 24 December 2026.
+  - id: wiki-wiring
+    title: "RepRap wiki: RepRapPro Tricolour wiring"
+    url: "https://reprap.org/wiki/RepRapPro_Tricolour_wiring"
+    kind: manufacturer
+    note: The maker's build guide. Read 23 December 2026.
+  - id: github-rrp-mendel
+    title: "GitHub: reprappro/Mendel"
+    url: "https://github.com/reprappro/Mendel"
+    kind: source-code
+    note: The readme and file list were read, at commit 764c79b. Read 24 December 2026.

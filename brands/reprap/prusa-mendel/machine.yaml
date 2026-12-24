@@ -1,0 +1,125 @@
+id: prusa-mendel
+brand: reprap
+name: Prusa Mendel (iteration 1)
+aliases:
+  - Prusa
+  - PrusaMendel
+  - Simpler Mendel
+tagline: Josef Prusa's simpler Mendel, October 2010
+summary: >-
+  A simpler Mendel by Josef Prusa, then a student in Prague, shown on the RepRap blog in October 2010. It keeps
+  the triangular threaded-rod frame but needs fewer parts. Printed PLA bushings that snap onto the rods replace most of
+  the ball bearings, and two motors lift the X axis in place of one motor and a belt. Its parts
+  are drawn in OpenSCAD, so builders could change them.
+released:
+  value: "2010-10"
+  display: October 2010
+  confidence: sourced
+  sources:
+    - blog-bushings
+    - blog-yz
+    - github-prusamendel
+  note: >-
+    The first files were published on 12 September 2010. On 4 October 2010 Prusa showed the design on the RepRap blog and
+    said it was still in development. On 13 October 2010 he wrote that he had a fully working prototype.
+predecessor: mendel
+successor: prusa-mendel-iteration-2
+successor_note: >-
+  The Mendel90 of December 2011 also started from this design. The RepRapPro Mendel of 2012 is based partly on it.
+kinematics: cartesian-bed-y
+kinematics_note: Belts drive X and Y. Two motors on one driver turn the two Z rods.
+frame: Triangular prism of M8 threaded rod with printed corners
+key_facts:
+  - value: 200 × 200 × 100
+    label: build volume, mm
+  - value: "45"
+    label: printed parts
+  - value: October 2010
+    label: first working prototype
+flags:
+  open_hardware: full
+  open_hardware_note: The RepRap wiki gives the licence as GPL.
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 100 }
+    display: 200 × 200 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-iteration-1
+  bed:
+    value: Two plates, 225 × 225 mm on top and 140 × 225 mm below
+    confidence: sourced
+    sources:
+      - wiki-iteration-1
+    note: The top plate is held on the lower one, which rides on the Y bars. The builder chose the material and heater.
+  nozzle:
+    confidence: needs-source
+    note: Builder's choice. The wiki page for iteration 1 and the 2010 blog posts give no size.
+  filament:
+    confidence: needs-source
+    note: Builder's choice. The wiki page for iteration 1 and the 2010 blog posts give no size.
+  extruder:
+    value: Wade's geared extruder
+    confidence: sourced
+    sources:
+      - github-emaker
+    note: Named in the parts list of December 2010. Builders could fit others.
+  hotend:
+    confidence: needs-source
+    note: Builder's choice. No hot end is named in the pages that were read.
+  max_speed:
+    value: 50
+    display: 50 mm/s when printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - wiki-iteration-1
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Builder's choice. The design does not set a board.
+  motion:
+    value: Five NEMA 17 motors, two of them for Z
+    confidence: sourced
+    sources:
+      - wiki-iteration-1
+model:
+  status: wanted
+  note: >-
+    Original CAD: github.com/josefprusa/PrusaMendel, in OpenSCAD. The main branch now holds iteration 2. Iteration 1 is in
+    the history before 11 November 2011, and in the branch oldmaster.
+sources:
+  - id: blog-bushings
+    title: "RepRap blog: Story of simpler Mendel: PLA bushings and X-axis"
+    url: http://blog.reprap.org/2010/10/story-of-simpler-mendel-pla-bushings.html
+    kind: manufacturer
+    date: "2010-10-04"
+    note: By Josef Prusa. Read 23 December 2026.
+  - id: blog-yz
+    title: "RepRap blog: Story of simpler Mendel: Y and Z axes"
+    url: http://blog.reprap.org/2010/10/story-of-simpler-mendel-y-and-z-axes.html
+    kind: manufacturer
+    date: "2010-10-13"
+    note: By Josef Prusa. Read 23 December 2026.
+  - id: wiki-iteration-1
+    title: "RepRap wiki: Prusa Mendel (iteration 1)"
+    url: "https://reprap.org/wiki/Prusa_Mendel_(iteration_1)"
+    kind: manufacturer
+    note: Credits Prusa, Kliment Yanev, Spacexula and Greg Frost. Read 23 December 2026.
+  - id: wiki-2010
+    title: "RepRap wiki: Prusa Mendel, November 2010"
+    url: https://web.archive.org/web/20101129003720/http://reprap.org/wiki/Prusa_Mendel
+    kind: manufacturer
+    date: "2010-11"
+    note: Read 23 December 2026.
+  - id: github-prusamendel
+    title: "GitHub: josefprusa/PrusaMendel"
+    url: https://github.com/josefprusa/PrusaMendel
+    kind: source-code
+    note: The readme, file list and change log were read, at commit a1499a9. Read 23 December 2026.
+  - id: github-emaker
+    title: "GitHub: emaker/Huxley, readme and parts list"
+    url: https://github.com/emaker/Huxley
+    kind: source-code
+    note: A copy of the Prusa Mendel files whose readme of December 2010 keeps the parts list. Read 23 December 2026.

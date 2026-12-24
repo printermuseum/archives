@@ -1,0 +1,246 @@
+id: mendel
+brand: reprap
+name: Mendel
+aliases:
+  - Sells Mendel
+  - RepRap II
+tagline: The second RepRap, October 2009
+summary: >-
+  The second RepRap design, by Ed Sells, released in October 2009. It replaced Darwin's cube with a triangular frame of
+  M8 threaded rod and printed corners. It is smaller and half the weight of Darwin, and prints a larger part. The bed
+  rolls front to back and the head moves left and right on a bar that climbs. The Huxley and the Prusa Mendel both
+  grew from it. It is also called the Sells Mendel, to tell it from the Prusa Mendel.
+released:
+  value: "2009-10"
+  display: October 2009
+  confidence: sourced
+  sources:
+    - blog-first-print
+    - blog-uploaded
+  note: >-
+    It printed its first part on 2 October 2009, and the design files were released on 13 October 2009. The idea was
+    first shown on 24 November 2008. In a history written in 2011 Adrian Bowyer placed the introduction in summer 2009.
+price:
+  confidence: disputed
+  values:
+    - value: 395
+      display: £395 in materials
+      sources: [blog-costing]
+      note: Ed Sells' own costing on 14 October 2009, with electronics and motors.
+    - value: 350
+      display: €350 in materials
+      sources: [paper-2011, wiki-mendel-2010]
+      note: The wiki page of March 2010 also gives US$520.
+    - value: 400
+      display: €400 in materials
+      sources: [wiki-mendel]
+      note: The wiki page as it reads now.
+  note: What the parts cost a builder. None of these is a sale price.
+predecessor: darwin
+successor: prusa-mendel
+successor_note: >-
+  Mendel led to two designs. Huxley is a smaller Mendel by the same designer, from February 2010. The Prusa Mendel, from
+  October 2010, is a simpler Mendel by Josef Prusa.
+kinematics: cartesian-bed-y
+kinematics_note: >-
+  Belts drive X and Y. The X axis is raised on two M8 screwed rods, which one belt links together. The axes roll on small
+  ball bearings that run along the steel bars.
+frame: Triangular prism of M8 threaded rod with printed corners
+key_facts:
+  - value: 200 × 200 × 140
+    label: build volume, mm
+  - value: 7 kg
+    label: weight, half of Darwin's
+  - value: 13 October 2009
+    label: design released
+flags:
+  open_hardware: full
+  open_hardware_note: The Mendel wiki page gives the licence as GPL 2.
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 140 }
+    display: 200 × 200 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-mendel-2010
+      - paper-2011
+  bed:
+    value: Flat sheet, 4 to 6 mm thick, MDF advised
+    confidence: sourced
+    sources:
+      - wiki-materials
+    note: The parts guide says MDF is best because it is flat, cheap and easy to cut. The guide lists no heater.
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-mendel-2010
+      - paper-2011
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-mendel-2010
+      - paper-2011
+    note: The wiki lists PLA, HDPE and ABS.
+  extruder:
+    value: Pinch wheel, direct drive
+    display: Pinch wheel, direct drive from a NEMA 17 motor
+    confidence: sourced
+    sources:
+      - wiki-mendel-extruder
+      - paper-2011
+    note: >-
+      The motor shaft is cut with teeth and presses the filament against a ball bearing. Many builders fitted Wade's
+      geared extruder instead, and the wiki came to recommend it.
+  hotend:
+    value: Brass nozzle with a PTFE thermal break and a nichrome wire heater
+    confidence: sourced
+    sources:
+      - wiki-mendel-extruder
+  homing:
+    value: Three optical endstops
+    confidence: sourced
+    sources:
+      - wiki-gen3
+  layer_height:
+    value: 0.3
+    display: 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-mendel-2010
+  weight:
+    value: 7
+    display: 7 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - wiki-mendel-2010
+      - paper-2011
+  footprint:
+    value: { width: 500, depth: 400, height: 360 }
+    display: 500 × 400 × 360 mm (W × D × H)
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-mendel-2010
+      - paper-2011
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - wiki-mendel-2010
+    note: The computer sends the print as G-code.
+electronics:
+  mainboard:
+    value: RepRap Generation 3 electronics
+    confidence: sourced
+    sources:
+      - wiki-gen3
+      - blog-costing
+    note: >-
+      A motherboard, three stepper driver boards and a separate extruder board. Builders later used many other
+      controllers.
+  mcu:
+    value: ATmega644P, with an ATmega168 on the extruder board
+    confidence: sourced
+    sources:
+      - wiki-gen3
+  drivers:
+    value: external
+    display: Separate driver boards, one for each axis
+    confidence: sourced
+    sources:
+      - wiki-gen3
+  psu:
+    value: 12 V, 5 A
+    confidence: sourced
+    sources:
+      - wiki-mendel-2010
+      - paper-2011
+model:
+  status: in-progress
+  note: The factory CAD is ready. A version with working axes is next, then a complete one.
+  versions:
+    - id: factory
+      kind: factory
+      name: Factory CAD
+      file: model/mendel-factory.sc
+      summary: The RepRap project's own CAD of the whole Mendel, imported as published and stood upright. All 776 bodies came in as closed solids.
+      based_on: general-assembly-step
+      licence: GPL-2.0-or-later
+      credit: Ed Sells and the RepRap project (original CAD)
+sources:
+  - id: blog-first-print
+    title: "RepRap blog: Mendel's first print"
+    url: http://blog.reprap.org/2009/10/mendels-first-print.html
+    kind: manufacturer
+    date: "2009-10-02"
+    note: Read 23 December 2026.
+  - id: blog-uploaded
+    title: "RepRap blog: Mendel uploaded"
+    url: http://blog.reprap.org/2009/10/mendel-uploaded.html
+    kind: manufacturer
+    date: "2009-10-13"
+    note: Read 23 December 2026.
+  - id: blog-idea
+    title: "RepRap blog: Idea for reduced cartesian structure"
+    url: http://blog.reprap.org/2008/11/idea-for-reduced-cartesian-structure.html
+    kind: manufacturer
+    date: "2008-11-24"
+    note: Read 23 December 2026.
+  - id: blog-history
+    title: "RepRap blog: Rewriting history"
+    url: http://blog.reprap.org/2011/04/rewriting-history.html
+    kind: manufacturer
+    date: "2011-04-18"
+    note: By Adrian Bowyer. Read 23 December 2026.
+  - id: blog-costing
+    title: "RepRap blog: Costing Mendel"
+    url: http://blog.reprap.org/2009/10/costing-mendel.html
+    kind: manufacturer
+    date: "2009-10-14"
+    note: Read 23 December 2026.
+  - id: paper-2011
+    title: "Jones and others, RepRap - the replicating rapid prototyper, Robotica 29, pages 177-191"
+    url: https://reprap.org/mediawiki/images/d/da/Jones-et-al-paper.pdf
+    kind: manufacturer
+    date: 2011
+    note: Written by the project team. This is the proof copy on the RepRap wiki. Read 23 December 2026.
+  - id: wiki-mendel-2010
+    title: "RepRap wiki: Mendel, March 2010"
+    url: https://web.archive.org/web/20100322230837/http://www.reprap.org:80/wiki/Mendel
+    kind: manufacturer
+    date: "2010-03"
+    note: Read 23 December 2026.
+  - id: wiki-mendel
+    title: "RepRap wiki: Mendel"
+    url: https://reprap.org/wiki/Mendel
+    kind: manufacturer
+    note: Names Ed Sells as the designer. Read 23 December 2026.
+  - id: wiki-materials
+    title: "RepRap wiki: Mendel materials procurement"
+    url: https://reprap.org/wiki/Mendel_materials_procurement
+    kind: manufacturer
+    note: Read 23 December 2026.
+  - id: wiki-mendel-extruder
+    title: "RepRap wiki: Extruder/Mendel"
+    url: https://reprap.org/wiki/Extruder/Mendel
+    kind: manufacturer
+    note: Read 23 December 2026.
+  - id: wiki-gen3
+    title: "RepRap wiki: Generation 3 Electronics"
+    url: https://reprap.org/wiki/Generation_3_Electronics
+    kind: manufacturer
+    note: Read 23 December 2026.
+  - id: github-mendel
+    title: "GitHub: reprap/mendel"
+    url: https://github.com/reprap/mendel
+    kind: source-code
+    note: The file list, the readme files and the change log were read, at commit 61b4cef. Read 23 December 2026.

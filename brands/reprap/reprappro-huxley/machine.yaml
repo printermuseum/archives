@@ -1,0 +1,147 @@
+id: reprappro-huxley
+brand: reprap
+name: RepRapPro Huxley
+aliases:
+  - eMAKER 2
+tagline: The first RepRapPro kit, November 2011
+summary: >-
+  A small desktop kit and the first printer sold by RepRapPro, on sale from 10 November 2011. It continues the
+  eMAKER Huxley by Jean-Marc Giacalone, which sold more than 300 kits through Indiegogo in June 2011. It takes the
+  size and shape of the RepRap Huxley and adds a heated bed, ball bearings on X and Y, and 1.75 mm filament fed
+  through a tube. Buyers could have a full kit or, later, the hardware without the printed parts.
+released:
+  value: "2011-11"
+  display: November 2011
+  confidence: sourced
+  sources: [page-2011]
+  note: >-
+    The product page says sales start on 10 November 2011. Orders were taken before that.
+discontinued:
+  confidence: needs-source
+  note: >-
+    The Huxley Duo replaced it in November 2014. Later shop pages for it exist, and no source was found for the
+    day it left the shop.
+price:
+  value: 399
+  display: £399 at launch, then £414
+  confidence: sourced
+  sources: [page-2011]
+  note: >-
+    The page also gives €472 and US$657 at launch, then €490 and US$677.
+predecessor: huxley
+successor: huxley-duo
+kinematics: cartesian-bed-y
+frame: Triangular prism of M6 threaded rod with printed corners
+key_facts:
+  - value: "140 × 140 × 110"
+    label: build volume, mm
+  - value: "1.75 mm"
+    label: filament
+  - value: "10 November 2011"
+    label: on sale
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    The readme file in the design files says GPL.
+  maker_closed: Maker closed January 2016
+specs:
+  build_volume:
+    value: { x: 140, y: 140, z: 110 }
+    display: "140 × 140 × 110 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-2011, page-2013]
+  bed:
+    value: Heated circuit board
+    confidence: sourced
+    sources: [page-2011, page-2013]
+  nozzle:
+    value: 0.5
+    display: "0.5 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-2013]
+    note: >-
+      From the 2013 product page. The 2011 page gives no size.
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-2011, page-2013]
+    note: >-
+      ABS and PLA.
+  extruder:
+    value: Bowden drive
+    confidence: sourced
+    sources: [wiki-wiring]
+    note: >-
+      The filament runs from the drive to the hot end in a PTFE tube.
+  max_speed:
+    value: 200
+    display: "200 mm/s moving, 30 mm/s building"
+    unit: mm/s
+    confidence: sourced
+    sources: [page-2011, page-2013]
+    note: >-
+      The maker gives 12,000 and 1,800 mm a minute.
+  footprint:
+    value: { width: 260, depth: 280, height: 280 }
+    display: "260 × 280 × 280 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-2011, page-2013]
+  connectivity:
+    value: USB and micro SD card
+    confidence: sourced
+    sources: [page-2013]
+electronics:
+  mainboard:
+    value: Melzi
+    confidence: sourced
+    sources: [wiki-huxley]
+    note: >-
+      The build guide shows the Melzi. The earlier eMAKER Huxley is listed with a Sanguinololu.
+  psu:
+    value: "19 V"
+    display: "19 V power supply"
+    confidence: sourced
+    sources: [wiki-wiring]
+model:
+  status: wanted
+  note: >-
+    Original CAD: github.com/reprappro/Huxley. The whole machine is SW/eMAKER huxley.SLDASM in SolidWorks format,
+    single parts are in step as STEP, and OpenSCAD parts are in Openscad.
+sources:
+  - id: page-2011
+    title: "RepRapPro Huxley product page, 2011"
+    url: "https://web.archive.org/web/20111102014425/http://reprappro.com:80/Huxley"
+    kind: manufacturer
+    date: "2011-11"
+    note: Read 23 December 2026.
+  - id: page-2013
+    title: "RepRapPro Huxley product page, 2013"
+    url: "https://web.archive.org/web/20130718145821/http://reprappro.com:80/products/huxley/"
+    kind: manufacturer
+    date: "2013-07"
+    note: Read 24 December 2026.
+  - id: wiki-huxley
+    title: "RepRap wiki: RepRapPro Huxley"
+    url: "https://reprap.org/wiki/RepRapPro_Huxley"
+    kind: manufacturer
+    note: The maker's build guide. Read 23 December 2026.
+  - id: wiki-wiring
+    title: "RepRap wiki: RepRapPro Huxley wiring"
+    url: "https://reprap.org/wiki/RepRapPro_Huxley_wiring"
+    kind: manufacturer
+    note: The maker's build guide. Read 24 December 2026.
+  - id: wiki-emaker
+    title: "RepRap wiki: EMAKER Huxley"
+    url: "https://reprap.org/wiki/EMAKER_Huxley"
+    kind: community
+    note: Read 23 December 2026.
+  - id: github-rrp-huxley
+    title: "GitHub: reprappro/Huxley"
+    url: "https://github.com/reprappro/Huxley"
+    kind: source-code
+    note: The readme and file list were read, at commit 277e715. Read 23 December 2026.

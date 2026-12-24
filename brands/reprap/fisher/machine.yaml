@@ -1,0 +1,191 @@
+id: fisher
+brand: reprap
+name: RepRapPro Fisher
+aliases:
+  - Fisher
+  - Fisher Delta
+tagline: A small delta for £199, 2015
+summary: >-
+  A small delta kit, and RepRapPro's last new printer. It was shown at the 3D Printshow in London in May 2015 and
+  sold first as a beta kit. The finished version, Fisher 1.0, followed on 2 October 2015. The head hangs from arms
+  on three columns. The round build plate stays still and is not heated. The printer probes the plate to set itself
+  up. It is named after Ronald Fisher.
+variants:
+  - id: beta
+    name: Fisher beta
+    differences: >-
+      Sold from May 2015 at £199 plus VAT. The extruder motor drives the filament directly.
+    sources: [blog-launch, blog-one]
+  - id: fisher-1
+    name: Fisher 1.0
+    differences: >-
+      Sold from 2 October 2015 at £249 plus VAT. It has a 2:1 geared extruder and a simpler head mount.
+    sources: [blog-one, page-kit]
+released:
+  value: "2015-05"
+  display: May 2015, as a beta kit
+  confidence: sourced
+  sources: [blog-launch]
+  note: >-
+    The launch post is dated 25 May 2015 and says the first batch would ship about four weeks later. Fisher 1.0 is
+    dated 2 October 2015.
+discontinued:
+  value: "2016-01-15"
+  display: By 15 January 2016
+  confidence: sourced
+  sources: [closing]
+  note: >-
+    The day RepRapPro stopped trading. No source was found for the day this kit left the shop.
+price:
+  value: 199
+  display: £199 plus VAT, beta kit
+  confidence: sourced
+  sources: [blog-launch]
+  note: >-
+    Fisher 1.0 was £249 plus VAT.
+kinematics: delta
+key_facts:
+  - value: "ø150 × 150"
+    label: build volume, mm
+  - value: "£199"
+    label: beta kit, plus VAT
+  - value: "2 October 2015"
+    label: version 1.0
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    The licence file in the design files is the GNU General Public Licence, version 2.
+  maker_closed: Maker closed January 2016
+specs:
+  build_volume:
+    value: { x: 150, y: 150, z: 150 }
+    display: ø150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [page-kit]
+    note: >-
+      A round area 150 mm across and 150 mm high.
+  bed:
+    value: Acrylic plate with a BuildTak surface, not heated
+    confidence: sourced
+    sources: [page-kit]
+  bed_levelling:
+    value: Automatic, by probing the bed
+    confidence: sourced
+    sources: [page-kit, blog-one]
+    note: >-
+      The print surface comes off and sits on springs.
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-kit]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-kit]
+    note: >-
+      PLA, PETG and PCL.
+  extruder:
+    value: Bowden drive, 2:1 geared in version 1.0
+    confidence: sourced
+    sources: [blog-one]
+    note: >-
+      The beta kit had a direct drive from a NEMA 17 motor.
+  max_speed:
+    value: 120
+    display: "120 mm/s"
+    unit: mm/s
+    confidence: sourced
+    sources: [page-kit]
+  layer_height:
+    value: "0.05 to 0.4"
+    display: "0.05 to 0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-kit]
+  weight:
+    confidence: needs-source
+    note: >-
+      The product page gives 6 kg on the line below the shipping box size. It does not say if that is the
+      machine or the packed kit.
+  footprint:
+    value: { width: 260, depth: 260, height: 435 }
+    display: "260 × 260 × 435 mm"
+    unit: mm
+    confidence: sourced
+    sources: [page-kit]
+  connectivity:
+    value: Ethernet, USB and micro SD card
+    confidence: sourced
+    sources: [page-kit]
+electronics:
+  mainboard:
+    value: Duet
+    confidence: sourced
+    sources: [page-kit]
+  mcu:
+    value: "32-bit ARM"
+    confidence: sourced
+    sources: [blog-one]
+  psu:
+    value: "19 V"
+    display: "19 V power supply"
+    confidence: sourced
+    sources: [doc-electronics]
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    confidence: sourced
+    sources: [blog-one]
+    note: >-
+      With delta movement code by dc42.
+model:
+  status: wanted
+  note: >-
+    Original CAD: github.com/reprappro/Fisher. The whole machine is step/1178.STEP as STEP and sw/1178.SLDASM in
+    SolidWorks format. The flat parts are in dxf.
+sources:
+  - id: blog-launch
+    title: "RepRapPro blog: Brand new delta-style 3D printer from RepRapPro"
+    url: "https://web.archive.org/web/20160206053004/https://reprappro.com/2015/05/25/brand-new-delta-style-3d-printer-from-reprappro/"
+    kind: manufacturer
+    date: "2015-05-25"
+    note: Read 23 December 2026.
+  - id: blog-one
+    title: "RepRapPro blog: Fisher Delta 1.0"
+    url: "https://web.archive.org/web/20160318211636/https://reprappro.com/2015/10/02/fisher-delta-1-0/"
+    kind: manufacturer
+    date: "2015-10-02"
+    note: Read 23 December 2026.
+  - id: page-kit
+    title: "RepRapPro Fisher 1.0 product page"
+    url: "https://web.archive.org/web/20160214173245/https://reprappro.com/shop/reprap-kits/fisher-delta-full-kit/"
+    kind: manufacturer
+    date: "2016-02"
+    note: Read 23 December 2026.
+  - id: doc-electronics
+    title: "RepRapPro Fisher 1.0 build guide: electronics"
+    url: "https://web.archive.org/web/20161108034131/https://reprappro.com/documentation/fisher-1/electronics/"
+    kind: manufacturer
+    date: "2016-11"
+    note: Read 23 December 2026.
+  - id: wiki-fisher
+    title: "RepRap wiki: Fisher"
+    url: "https://reprap.org/wiki/Fisher"
+    kind: manufacturer
+    note: Read 23 December 2026.
+  - id: github-fisher
+    title: "GitHub: reprappro/Fisher"
+    url: "https://github.com/reprappro/Fisher"
+    kind: source-code
+    note: The licence and file list were read, at commit 388813a. Read 23 December 2026.
+  - id: closing
+    title: "RepRapPro home page: closing notice"
+    url: "https://web.archive.org/web/20160106151717/https://reprappro.com/"
+    kind: manufacturer
+    date: "2016-01"
+    note: Read 24 December 2026.

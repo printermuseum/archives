@@ -1,6 +1,6 @@
 # Printer Museum Archives
 
-Desktop 3D printers as they were sold: specs with their sources, manuals, firmware and CAD, kept so the machines can
+Desktop 3D printers as they were made: specs with their sources, manuals, firmware and CAD, kept so the machines can
 be run, repaired and rebuilt.
 
 **Browse it: https://printermuseum.github.io/archives/**

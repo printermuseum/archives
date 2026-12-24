@@ -1,0 +1,157 @@
+id: huxley
+brand: reprap
+name: Huxley
+aliases:
+  - Mini-Mendel
+  - Mini Mendel
+  - RepRap III
+tagline: The small Mendel, February 2010
+summary: >-
+  A small Mendel by Ed Sells, first published as Mini-Mendel in February 2010 and named Huxley that August. It keeps the
+  triangular frame and moving bed but uses M6 rod, M3 screws and smaller NEMA 14 motors. Its printed parts take about a
+  third of the plastic of a Mendel, so a printer can copy it faster. The design was released unfinished and without
+  support. Others in the project finished it, and the kits sold as eMAKER Huxley and RepRapPro Huxley came from it.
+released:
+  value: "2010-02"
+  display: February 2010, as Mini-Mendel
+  confidence: sourced
+  sources:
+    - blog-mini-me
+    - github-mendel
+    - blog-huxley
+  note: >-
+    The files went into the project's store on 1 February 2010 and were announced on 3 February, with a working prototype
+    shown. The project took the name Huxley on 31 August 2010. No source was found for the day the first one was built.
+price:
+  value: 350
+  display: under €350 in materials
+  confidence: sourced
+  sources:
+    - wiki-huxley-2010
+  note: An estimate on the project wiki of what the parts cost a builder. It is not a sale price.
+predecessor: mendel
+successor: reprappro-huxley
+successor_note: The eMAKER Huxley of 2011, by Jean-Marc Giacalone, came between this design and the RepRapPro Huxley.
+kinematics: cartesian-bed-y
+frame: Triangular prism of M6 threaded rod with printed corners
+key_facts:
+  - value: "33%"
+    label: of a Mendel's printed plastic
+  - value: M6
+    label: threaded rod frame
+  - value: 26 × 27 cm
+    label: footprint
+flags:
+  open_hardware: full
+  open_hardware_note: Published by the RepRap project, whose licence is the GNU General Public Licence.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value: { x: 140, y: 110, z: 100 }
+        display: 140 × 110 × 100 mm
+        sources: [chassis-doc]
+        note: From Ed Sells' own notes on the design, which give 14 × 11 cm and a height of 10 cm.
+      - value: 100 × 100 mm area
+        display: about 100 × 100 mm, height not given
+        sources: [github-huxley]
+        note: From the readme file in the project's Huxley repository.
+  bed:
+    confidence: needs-source
+    note: Looked at the Huxley wiki page of October 2010, the designer's notes and the repository. None gives the bed.
+  nozzle:
+    confidence: needs-source
+    note: Looked at the Huxley wiki page, the designer's notes and the repository readme. None gives a size.
+  filament:
+    confidence: needs-source
+    note: >-
+      The design release gives no size. Adrian Bowyer showed a 1.75 mm extruder on 22 April 2011, and the kits sold from
+      2011 used 1.75 mm.
+  extruder:
+    value: Bowden drive planned, not finished
+    confidence: sourced
+    sources:
+      - chassis-doc
+      - github-huxley
+    note: >-
+      The readme file says the filament feed in the release does not work and that a Bowden extruder is needed. Builders
+      fitted their own.
+  hotend:
+    confidence: needs-source
+    note: No hot end was found in the design release. Builders chose their own.
+  footprint:
+    value: { width: 260, depth: 270 }
+    display: 26 × 27 cm
+    unit: mm
+    confidence: sourced
+    sources:
+      - chassis-doc
+electronics:
+  mainboard:
+    value: Builder's choice
+    confidence: sourced
+    sources:
+      - wiki-huxley-2010
+    note: The wiki accepts any electronics that meet the project's interface standard.
+  motion:
+    value: Three NEMA 14 motors for the axes and a NEMA 17 for the extruder
+    confidence: sourced
+    sources:
+      - wiki-huxley-2010
+model:
+  status: in-progress
+  note: The factory CAD is ready. A version with working axes is next, then a complete one.
+  versions:
+    - id: factory
+      kind: factory
+      name: Factory CAD
+      file: model/huxley-factory.sc
+      summary: The RepRap project's own CAD of the whole Huxley, imported as published. Its file is called MiniMendel, the machine's first name. All 841 bodies came in as closed solids.
+      based_on: minimendel-step
+      licence: GPL-2.0-or-later
+      credit: Ed Sells and the RepRap project (original CAD)
+sources:
+  - id: blog-mini-me
+    title: "RepRap blog: Mini me"
+    url: http://blog.reprap.org/2010/02/mini-me.html
+    kind: manufacturer
+    date: "2010-02-03"
+    note: Read 23 December 2026.
+  - id: blog-huxley
+    title: "RepRap blog: RepRap Version III, Huxley"
+    url: http://blog.reprap.org/2010/08/reprap-version-ii-huxley.html
+    kind: manufacturer
+    date: "2010-08-31"
+    note: Read 23 December 2026.
+  - id: wiki-huxley-2010
+    title: "RepRap wiki: Huxley, October 2010"
+    url: https://web.archive.org/web/20101014233345/http://reprap.org/wiki/Huxley
+    kind: manufacturer
+    date: "2010-10"
+    note: Read 23 December 2026.
+  - id: chassis-doc
+    title: "Ed Sells, Developing the RepRap chassis towards a product"
+    url: https://github.com/reprap/huxley/tree/master/Documentation
+    kind: manufacturer
+    note: A Word file in the Documentation folder of reprap/huxley. Read 23 December 2026.
+  - id: github-huxley
+    title: "GitHub: reprap/huxley"
+    url: https://github.com/reprap/huxley
+    kind: source-code
+    note: The file list and readme.txt were read, at commit 8a0fa63. Read 23 December 2026.
+  - id: github-mendel
+    title: "GitHub: reprap/mendel, change log"
+    url: https://github.com/reprap/mendel
+    kind: source-code
+    note: Commits 109ed14 and 55768d4 added the Mini-Mendel files on 1 February 2010. Read 23 December 2026.
+  - id: blog-extruder-175
+    title: "RepRap blog: New extruder design"
+    url: http://blog.reprap.org/2011/04/new-extruder-design.html
+    kind: manufacturer
+    date: "2011-04-22"
+    note: Read 23 December 2026.
+  - id: wiki-emaker
+    title: "RepRap wiki: EMAKER Huxley"
+    url: https://reprap.org/wiki/EMAKER_Huxley
+    kind: community
+    note: Read 23 December 2026.
