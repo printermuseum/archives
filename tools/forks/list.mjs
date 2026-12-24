@@ -24,7 +24,7 @@ const rules = [
   ['maker-firmware', /^(CR-10-Smart|Ender-|K1_|K2_|Hi_|Kobra$|SV08|BCN3DS|Ultimaker2?Marlin|QIDITECH|Snapmaker2|Prusa-Firmware|Printrhub|Printrbot-Marlin|bq-Marlin|ultimachine-Marlin|alephobjects-Marlin|lulzbot3d-Marlin|Repetier-Firmware$|G3Firmware|MightyBoardF|M2$|bigtreetech-klipper|Klipper-for-MKS|Mks-Robin|printrboard|reprappro-Firm|reprappro-Marlin)/],
   ['custom-firmware', /^(ADVi3pp|Creality-Helper|Ender3V2S1|ff5m|flashforge_|zmod|X1Plus|OpenNept|Rinkhals|Marlin-Ai3M|Klipper-Flsun|Sovol-SV06|MarlinFirmware|Jyers|CR6Comm|CR-6-t|Repetier-Firmware-4|Sailfish|drunken-)/],
   ['slicers', /(Slicer|slicer)(?!.*OctoPrint)|^(Bambu|Creality[PC]|Cura|cura|QIDIS|Orca|Luban|LegacyCura|daid-Cura|alephobjects-Cura|Slic3r|slic3r|MatterSlice|MatterControl|Miracle|SFACT|skeinforge|mandoline|Uranium|lib|pynest|fdm_mat|grid-apps|arc-overhang)/],
-  ['hardware', /^(Voron(?!.*klipper)|BoxTurtle|Enraged|Quickdraw|RAMBo|Archim|Einsy|Duet-2-H|EBB|SKR|BIGTREETECH-SKR|CB1|printrbotdesigns|prusa-i3-heph|kossel|mendel|Mendel90|NopSCAD|OpenSpool|prusaowners)/],
+  ['hardware', /^(LulzBot-|Voron(?!.*klipper)|BoxTurtle|Enraged|Quickdraw|RAMBo|Archim|Einsy|Duet-2-H|EBB|SKR|BIGTREETECH-SKR|CB1|printrbotdesigns|prusa-i3-heph|kossel|mendel|Mendel90|NopSCAD|OpenSpool|prusaowners)/],
   ['firmware', /^(Marlin$|Configurations|MarlinDoc|AutoBuild|marlin-config|.*-Marlin|klipper$|kalico|danger-klipper|dmbutyugin|RepRapF|ghent360|RepetierF|Smoothie|Sprinter|Teacup|triffid|Tonokip|firmware$|redeem|Refactor|FluidNC|g2$|TinyG|grbl|gnea|beagleg|Duet3E|step-daemon|LiquidTWI2|ArduinoAddons)/],
   ['klipper', /[Kk]lipp|^(moonraker-timelapse|AFC|cartographer|Demon|Desuuuu|Happy-Hare|katapult|kiauh|prind|mainsail-config|fluidd-config|sonar|crowsnest|moonraker$|moontest)/],
   ['control', /^(mainsail|MainsailOS|docs$|fluidd|Fluidd|mooncord|moonraker|mobileraker|obico|Duet(?!-2)|dwc2|ESP3D|MKS-|BIGTREETECH-T|fdm-monster|OctoFarm|Printrun|ReplicatorG|jetty840|host$|conveyor|s3g|Prusa-(Link|Connect)|ha-bambulab|OpenBambu|Spoolman|printer-monitor|toggle|elegoo-link|step)/],
@@ -38,7 +38,8 @@ const projects = [];
 for (const r of repos) {
   const source = r.isFork ? `${r.parent.owner.login}/${r.parent.name}` : copies.get(r.name);
   if (!source) continue;
-  const p = { name: r.name, group: old.get(r.name)?.group || wanted(r.name), url: `https://github.com/printermuseum/${r.name}`, source, source_url: `https://github.com/${source}` };
+  const p = { name: r.name, group: old.get(r.name)?.group || wanted(r.name), url: `https://github.com/printermuseum/${r.name}`, source, source_url: source.includes('://') ? source : `https://github.com/${source}` };
+  if (source.includes('://')) p.source = source.replace('https://', '');
   const d = (r.description || '').replace(/\s+/g, ' ').replace(/:[a-z_]+:|\p{Extended_Pictographic}\uFE0F?/gu, '').trim();
   if (d) p.description = d;
   if (r.licenseInfo?.key && r.licenseInfo.key !== 'other') p.licence = r.licenseInfo.key === 'other' ? 'other' : r.licenseInfo.key.toUpperCase();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keeps plain copies of projects that can't be GitHub forks: an account gets one fork per family, so once we hold
 Marlin, another project's Marlin has to be a copy.   copies.py <copies.tsv> <ssh host:dir> [--only NAME]
-copies.tsv: source, name here, family. A git mirror on the storage host fetches the source; what GitHub lacks is
+copies.tsv: source (owner/name on GitHub, or a full https address without .git), name here, family. A git mirror on the storage host fetches the source; what GitHub lacks is
 streamed from there, with nothing written on this machine. Nothing is ever lost: deleted branches stay, moved tags stay
 as they were, and a rewritten branch is first kept as archive/<date>/<branch>."""
 import base64, http.client, json, os, subprocess, sys, time
@@ -38,17 +38,22 @@ def push(name, cmds, have):
     a = c.getresponse(); t = a.read(); c.close()
     if a.status != 200 or b'unpack ok' not in t: raise RuntimeError(f'{a.status} {t[:300]!r}')
     return [x[:160].decode('utf8', 'replace') for x in t.split(b'\n') if b'ng refs' in x]
+def about(src, d):
+    """(description, default branch) of the source."""
+    if '://' in src:
+        head = far(f'git -C {d} ls-remote --symref origin HEAD').split()
+        return '', head[1].replace('refs/heads/', '') if head[:1] == ['ref:'] else 'main'
+    i = json.loads(subprocess.run(['gh', 'api', f'repos/{src}'], capture_output=True, text=True, check=True).stdout)
+    return i['description'] or '', i['default_branch']
 def one(src, name):
-    url = f'https://github.com/{src}.git'; d = f'{base}/{name}.git'
+    url = f'{src}.git' if '://' in src else f'https://github.com/{src}.git'; d = f'{base}/{name}.git'
     far(f"test -d {d} || {{ git init -q --bare {d} && git -C {d} config remote.origin.url {url} && git -C {d} config gc.auto 0; }}; git -C {d} fetch -q --no-tags origin '+refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*' 2>/dev/null || git -C {d} fetch -q --no-tags origin '+refs/heads/*:refs/heads/*'")
     theirs = refs(far(f"git -C {d} for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags"))
     if subprocess.run(['gh', 'repo', 'view', f'{ORG}/{name}'], capture_output=True).returncode:
-        i = json.loads(subprocess.run(['gh', 'api', f'repos/{src}'], capture_output=True, text=True, check=True).stdout)
-        subprocess.run(['gh', 'repo', 'create', f'{ORG}/{name}', '--public', '--description', (f'Copy of {src}, kept up to date. ' + (i['description'] or ''))[:340]], check=True, capture_output=True)
+        subprocess.run(['gh', 'repo', 'create', f'{ORG}/{name}', '--public', '--description', (f'Copy of {src.split("://")[-1]}, kept up to date. ' + about(src, d)[0])[:340]], check=True, capture_output=True)
         subprocess.run(['gh', 'api', '-X', 'PUT', f'repos/{ORG}/{name}/actions/permissions', '-F', 'enabled=false'], capture_output=True); time.sleep(3)
-    else: i = None
     have = ours(name); cmds, n = [], [0, 0, 0]
-    main = json.loads(subprocess.run(['gh', 'api', f'repos/{src}'], capture_output=True, text=True, check=True).stdout)['default_branch'] if not have else None
+    main = about(src, d)[1] if not have else None
     for r, s in theirs.items():
         o = have.get(r)
         if o == s or (o and r.startswith('refs/tags/')): continue
