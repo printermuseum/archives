@@ -1,0 +1,113 @@
+id: da-vinci-mini-w-plus
+brand: xyzprinting
+name: da Vinci mini w+
+tagline: Later Wi-Fi da Vinci mini
+summary: The later da Vinci mini, with Wi-Fi, a 150 mm build cube and an aluminium bed.
+released:
+  confidence: needs-source
+  note: The maker's product data gives no launch date.
+predecessor: da-vinci-mini
+kinematics: other
+kinematics_note: No page read says how the axes move, so the type is left as "other".
+key_facts:
+  - value: 150 mm
+    label: cube build
+  - value: 120 mm/s
+    label: top speed
+flags:
+  open_hardware: none
+  open_hardware_note: Prints only encrypted .3w files sent over the maker's own USB protocol, according to a 2026 community project
+    that tested it. No design files or firmware source from the maker were found on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 5.9 × 5.9 × 5.9 in (150 mm cube)
+    unit: mm
+    confidence: sourced
+    sources:
+      - us-list
+  bed:
+    value: Aluminium
+    confidence: sourced
+    sources:
+      - us-list
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - us-list
+  max_speed:
+    value: 120
+    display: 120 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - us-list
+  layer_height:
+    value: 0.1–0.4 mm
+    confidence: sourced
+    sources:
+      - us-list
+  weight:
+    value: Under 18 lb (8.2 kg)
+    confidence: sourced
+    sources:
+      - us-list
+  connectivity:
+    value: Wi-Fi and USB
+    confidence: sourced
+    sources:
+      - us-list
+      - xyzprint
+firmware:
+  mainboard:
+    name: XYZprinting firmware (closed)
+    confidence: sourced
+    sources:
+      - cura-news
+      - xyzprint
+    note: From January 2020 a firmware update let Cura print to it over USB. The xyzprint project was tested with firmware 1.2.6.
+workflow:
+  - step: Slicer
+    text: The maker's XYZprint. The maker's site is gone from its old address, and its downloads went with it.
+    alive: false
+  - step: Other slicers
+    text: The community programs miniMover and xyzprint turn G-code into .3w and send it over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: us-list
+    title: 'XYZprinting: US product list (archived 2024-03-10)'
+    url: https://web.archive.org/web/20240310152154/https://www.xyzprinting.com/api/website/Api/Pd/en-US/
+    kind: manufacturer
+    date: '2024-03-10'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: xyzprint
+    title: 'GitHub: taylorolsen-vogt/xyzprint'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.
+  - id: cura-news
+    title: 'XYZprinting news: Printing with Cura (archived 2023-11-06)'
+    url: https://web.archive.org/web/20231106163014/https://www.xyzprinting.com/api/website/Api/News/en-US/printing-with-cura
+    kind: manufacturer
+    date: '2020-01-20'
+    note: Read 2026-12-24.
+  - id: minimover
+    title: 'GitHub: reality-boy/miniMover'
+    url: https://github.com/reality-boy/miniMover
+    kind: community
+    date: 2018
+    note: Read 2026-12-24. README only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.

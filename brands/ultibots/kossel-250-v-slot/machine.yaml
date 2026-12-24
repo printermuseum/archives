@@ -1,0 +1,226 @@
+id: kossel-250-v-slot
+brand: ultibots
+name: Kossel 250 V-Slot
+aliases:
+  - K250
+  - K250VS
+tagline: A 240 mm Kossel kit, 2014 to 2017
+summary: The larger UltiBots Kossel, with a round bed of about 240 mm. It began as a beta kit in 2014. The BSE version replaced the
+  electronics, the hot end and the arms, and sets itself up with force sensors under the bed.
+variants:
+  - id: v-slot
+    name: V-Slot (2014)
+    differences: RAMPS 1.4 with A4988 drivers and an Ultipanel LCD. US$649.95 as an early kit, US$724.95 in January 2016.
+    sources:
+      - k250-beta
+      - delta-2016
+  - id: bse
+    name: V-Slot BSE
+    differences: Azteeg X5 Mini V3 board with Smoothie firmware, ViKi 2 display, E3D v6 hot end, 288 mm magnetic-ball arms, force sensors
+      under the bed. US$899.95 in August 2016.
+    sources:
+      - bse-page
+released:
+  value: 2014
+  display: 2014 (beta kit)
+  confidence: sourced
+  sources:
+    - k250-beta
+    - k250-repo
+price:
+  value: 899.95
+  display: US$899.95 (BSE kit, August 2016)
+  unit: USD
+  confidence: sourced
+  sources:
+    - bse-page
+  note: US$895.95 in January 2016 and US$925.95 in June 2017.
+predecessor: mini-kossel-v-slot
+successor: d300vs
+kinematics: delta
+built_on:
+  relation: derived
+  name: Kossel (Johann C. Rocholl)
+  machine: kossel/mini-kossel
+  note: UltiBots says its kits are derived from the Kossel.
+  sources:
+    - about
+    - k250-beta
+frame: '2020 V-Slot aluminium extrusion: three uprights of 700 mm and nine cross pieces of 360 mm'
+key_facts:
+  - value: 240 mm
+    label: print diameter
+  - value: US$899.95
+    label: BSE kit, 2016
+flags:
+  open_hardware: full
+  open_hardware_note: The files are on GitHub under GPL-3.0.
+  maker_closed: Web store gone by January 2021
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 240
+          y: 240
+          z: 255
+        display: 240 mm diameter × about 255 mm
+        sources:
+          - k250-beta
+        note: V-Slot, 2014.
+      - value:
+          x: 240
+          y: 240
+          z: 235
+        display: 240 mm diameter × 235 mm at the centre, 180 mm at the edge
+        sources:
+          - bse-page
+        note: BSE.
+    note: Two versions of the machine. The bed is round. x and y hold its diameter.
+  bed:
+    value: Heated, 250 mm borosilicate glass on an aluminium plate, 200 W heater
+    confidence: sourced
+    sources:
+      - k250-beta
+  bed_levelling:
+    value: 'BSE: automatic, with force sensors'
+    confidence: sourced
+    sources:
+      - bse-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - bse-page
+    note: BSE.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - bse-page
+  hotend:
+    value: 'BSE: E3D v6'
+    confidence: sourced
+    sources:
+      - bse-page
+  max_hotend_temp:
+    value: 295
+    display: 295 °C (BSE)
+    unit: °C
+    confidence: sourced
+    sources:
+      - bse-page
+    note: 240 °C on the 2014 version.
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - bse-page
+      - k250-beta
+  max_speed:
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - k250-beta
+  weight:
+    value: 9
+    display: 9 kg (BSE)
+    unit: kg
+    confidence: sourced
+    sources:
+      - bse-page
+    note: 8 kg for the 2014 version.
+  footprint:
+    value: 400 × 400 × 915 mm
+    confidence: sourced
+    sources:
+      - bse-page
+      - k250-beta
+electronics:
+  mainboard:
+    value: 'BSE: Azteeg X5 Mini V3'
+    confidence: sourced
+    sources:
+      - bse-page
+    note: RAMPS 1.4 on the 2014 version.
+  display:
+    value: 'BSE: ViKi 2'
+    confidence: sourced
+    sources:
+      - bse-page
+    note: Ultipanel LCD on the 2014 version.
+  motion:
+    value: 'BSE: 0.9° NEMA 17 motors'
+    confidence: sourced
+    sources:
+      - bse-page
+  psu:
+    value: 24 V, 16 A
+    confidence: sourced
+    sources:
+      - k250-beta
+    note: 2014 version.
+firmware:
+  mainboard:
+    name: Smoothie (BSE)
+    confidence: sourced
+    sources:
+      - bse-page
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: k250-beta
+    title: 'ultibots.com: Kossel 250 V-Slot kit, beta (archived 2014-11-03)'
+    url: https://web.archive.org/web/20141103051840/http://www.ultibots.com:80/kossel-250-v-slot-3d-printer-diy-kit-beta
+    kind: manufacturer
+    date: '2014-11-03'
+    note: Read 2026-12-24.
+  - id: delta-2016
+    title: 'ultibots.com: Delta printers (archived 2016-01-14)'
+    url: https://web.archive.org/web/20160114174442/http://www.ultibots.com:80/delta
+    kind: manufacturer
+    date: '2016-01-14'
+    note: Read 2026-12-24.
+  - id: bse-page
+    title: 'ultibots.com: Kossel 250 V-Slot BSE kit (archived 2016-08-19)'
+    url: https://web.archive.org/web/20160819061900/http://www.ultibots.com:80/kossel-250-v-slot-bse-3d-printer-diy-kit/
+    kind: manufacturer
+    date: '2016-08-19'
+    note: Read 2026-12-24.
+  - id: k250-repo
+    title: 'GitHub: Verohomie/K250VS'
+    url: https://github.com/Verohomie/K250VS/tree/bf4254757c36e21462a800d21388bdbd97a4ccc3
+    kind: source-code
+    date: 2014
+    note: Read 2026-12-24. README and file list only.
+  - id: about
+    title: 'ultibots.com: About Us (archived 2013-11-26)'
+    url: https://web.archive.org/web/20131126161859/http://www.ultibots.com:80/about-us/
+    kind: manufacturer
+    date: '2013-11-26'
+    note: Read 2026-12-24.
+  - id: home-2017
+    title: 'ultibots.com: home page (archived 2017-06-03)'
+    url: https://web.archive.org/web/20170603215520/https://www.ultibots.com/
+    kind: manufacturer
+    date: '2017-06-03'
+    note: Read 2026-12-24.
+  - id: home-2021
+    title: 'ultibots.com: expired domain page (archived 2021-01-22)'
+    url: https://web.archive.org/web/20210122153121/http://www.ultibots.com/
+    kind: archive
+    date: '2021-01-22'
+    note: Read 2026-12-24.

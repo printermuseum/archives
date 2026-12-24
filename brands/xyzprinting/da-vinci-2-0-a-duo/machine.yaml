@@ -1,0 +1,120 @@
+id: da-vinci-2-0-a-duo
+brand: xyzprinting
+name: da Vinci 2.0 A Duo
+aliases:
+  - da Vinci 2.0A Duo
+tagline: Revised two-nozzle da Vinci with soluble support
+summary: A revised 2.0 Duo. The maker added a water-soluble filament to the list, for supports that wash away. It takes XYZprinting's
+  chipped cartridges.
+released:
+  confidence: needs-source
+  note: The maker's product data and the archived US pages give no launch date.
+predecessor: da-vinci-2-0-duo
+kinematics: cartesian-bed-z
+kinematics_note: Not confirmed. No page read for this model says how the axes move. The type is taken from a 2022 review of the later
+  Pro EVO. It describes a head that moves in X and Y over a bed that moves in Z, "in line with its predecessors".
+frame: enclosed case
+key_facts:
+  - value: '2'
+    label: nozzles
+flags:
+  open_hardware: none
+  open_hardware_note: Locked to XYZprinting cartridges. Each one holds a small memory chip that records the filament left. No design
+    files or firmware source from the maker were found on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 150
+    display: 7.9 × 7.9 × 5.9 in (200 × 200 × 150 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - us-list
+  extruder:
+    value: Two
+    confidence: sourced
+    sources:
+      - us-list
+  layer_height:
+    value: 0.1–0.4 mm
+    confidence: sourced
+    sources:
+      - us-list
+  filament:
+    confidence: needs-source
+    note: The product data names the materials (PLA, ABS, water-soluble) but not the diameter.
+electronics:
+  mainboard:
+    value: XYZprinting's own board, of the Arduino Due type
+    confidence: sourced
+    sources:
+      - repetier
+      - njsurf
+    note: The maker does not name the board. The community firmware treats it as an Arduino Due type (Atmel SAM3X8E chip).
+  mcu:
+    value: Atmel SAM3X8E
+    confidence: sourced
+    sources:
+      - njsurf
+firmware:
+  mainboard:
+    name: XYZprinting firmware (closed)
+    confidence: sourced
+    sources:
+      - repetier
+    note: Community firmware built on Repetier runs on this model and needs no chipped cartridges. Fitting it means opening the back
+      panel and bridging a jumper, which wipes the maker's firmware. The project says there is no way back to the maker's firmware on
+      this model.
+workflow:
+  - step: Slicer
+    text: XYZware, the maker's own program, writes .3w files. Early .3w files were G-code in a simple text wrapper (base64). Later versions
+      encrypt them. The maker's site is gone from its old address, and its downloads went with it.
+    alive: false
+  - step: Filament
+    text: Chipped XYZprinting cartridges, 300 g net. The maker has ended its 3D printing sales. People reset the chip's counter to refill
+      a cartridge.
+    alive: false
+  - step: Printing
+    text: A .3w file sent over USB.
+    alive: true
+workflow_note: A 2019 guide says this model has the same cartridge limits as the 1.1 Plus, where the chip fixes the temperatures.
+model:
+  status: wanted
+sources:
+  - id: us-list
+    title: 'XYZprinting: US product list (archived 2024-03-10)'
+    url: https://web.archive.org/web/20240310152154/https://www.xyzprinting.com/api/website/Api/Pd/en-US/
+    kind: manufacturer
+    date: '2024-03-10'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: repetier
+    title: 'GitHub: luc-github/Repetier-Firmware-0.92'
+    url: https://github.com/luc-github/Repetier-Firmware-0.92
+    kind: community
+    note: Read 2026-12-24. README only.
+  - id: njsurf
+    title: 'GitHub: njsurf73/XYZ-Printing-Davinci-Klipper-config-example'
+    url: https://github.com/njsurf73/XYZ-Printing-Davinci-Klipper-config-example
+    kind: community
+    note: Read 2026-12-24. README only.
+  - id: janrinze
+    title: 'GitHub: janrinze/DaVinciPrinters'
+    url: https://github.com/janrinze/DaVinciPrinters
+    kind: community
+    date: 2019
+    note: Read 2026-12-24. README only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.
+  - id: xyzprint
+    title: 'GitHub: taylorolsen-vogt/xyzprint'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.

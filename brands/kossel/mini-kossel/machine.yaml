@@ -1,0 +1,166 @@
+id: mini-kossel
+brand: kossel
+name: Mini Kossel
+tagline: The small open delta that many kits copied, 2013
+summary: Johann Rocholl's second delta design, first printing in June 2013. It is built from 15 mm aluminium extrusion with printed
+  corners, and its carriages ride on linear rails. A probe on the head measures the bed, so the printer levels itself. Named after the
+  scientist Albrecht Kossel.
+released:
+  value: '2013-06-08'
+  display: June 2013 (first prints)
+  confidence: sourced
+  sources:
+    - blog
+price:
+  value: 600
+  display: under US$600 in parts
+  unit: USD
+  confidence: sourced
+  sources:
+    - wiki-kossel
+  note: The wiki's figure for the hardware.
+predecessor: rostock
+kinematics: delta
+frame: '15 × 15 mm aluminium extrusion: three uprights of 600 mm and nine cross pieces of 240 mm, with printed corners'
+key_facts:
+  - value: 170 mm
+    label: print diameter
+  - value: Under US$600
+    label: in parts
+  - value: Automatic
+    label: bed levelling
+flags:
+  open_hardware: full
+  open_hardware_note: OpenSCAD source and STL files are on GitHub under GPL-3.0.
+specs:
+  build_volume:
+    value:
+      x: 170
+      y: 170
+      z: 240
+    display: 170 mm diameter × 240 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-kossel
+    note: The bed is round. x and y hold its diameter.
+  bed:
+    value: Round glass, 170 mm, not heated
+    confidence: sourced
+    sources:
+      - wiki-kossel
+  bed_levelling:
+    value: Automatic, with a probe on the head
+    confidence: sourced
+    sources:
+      - wiki-kossel
+      - blog
+    note: Rocholl replaced the fold-down probe with force sensors under the bed on 27 February 2014.
+  nozzle:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.5
+        display: 0.5 mm
+        sources:
+          - wiki-kossel
+        note: The wiki's parts list.
+      - value: 0.35
+        display: 0.35 mm
+        sources:
+          - blog
+        note: Rocholl's own first build.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-kossel
+      - blog
+  hotend:
+    value: J-Head
+    confidence: sourced
+    sources:
+      - wiki-kossel
+      - blog
+  extruder:
+    value: One, Bowden
+    confidence: sourced
+    sources:
+      - wiki-kossel
+      - blog
+    note: The first prints used a direct drive on the head. Rocholl went back to Bowden on 17 June 2013.
+  homing:
+    value: Omron SS-5 switches
+    confidence: sourced
+    sources:
+      - wiki-kossel
+  max_speed:
+    value: 320
+    display: 320 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - wiki-kossel
+  footprint:
+    value: 300 mm triangle, 600 mm tall
+    confidence: sourced
+    sources:
+      - wiki-kossel
+electronics:
+  mainboard:
+    value: Builder's choice
+    confidence: sourced
+    sources:
+      - wiki-kossel
+    note: Rocholl's own first build used a Printrboard.
+  motion:
+    value: Three HIWIN MGN12H rails of 400 mm; GT2 belts 6 mm wide; 180 mm carbon arms with Traxxas 5347 ball joints; 100 steps/mm
+    confidence: sourced
+    sources:
+      - wiki-kossel
+  psu:
+    value: 60
+    display: 12 V, 5 A (60 W)
+    unit: W
+    confidence: sourced
+    sources:
+      - wiki-kossel
+firmware:
+  mainboard:
+    name: Marlin, Rocholl's "kossel" branch
+    confidence: sourced
+    sources:
+      - blog
+      - marlin-repo
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: The design is OpenSCAD source and STL files in GitHub jcrocholl/kossel, commit 83b80e560b434d5352b9de0fbc87174bd02c059c. No
+    STEP file is listed.
+sources:
+  - id: blog
+    title: 'Johann Rocholl''s blog: Deltabot'
+    url: https://deltabot.tumblr.com/
+    kind: community
+    note: Read 2026-12-24. Posts from 2012 to 2014.
+  - id: wiki-kossel
+    title: 'RepRap wiki: Kossel'
+    url: https://reprap.org/wiki/Kossel
+    kind: community
+    note: Read 2026-12-24.
+  - id: marlin-repo
+    title: 'GitHub: jcrocholl/Marlin'
+    url: https://github.com/jcrocholl/Marlin
+    kind: source-code
+    note: Read 2026-12-24. List of branches only.
+  - id: kossel-repo
+    title: 'GitHub: jcrocholl/kossel'
+    url: https://github.com/jcrocholl/kossel/tree/83b80e560b434d5352b9de0fbc87174bd02c059c
+    kind: source-code
+    date: '2018-01-10'
+    note: Read 2026-12-24. README and file list only.

@@ -1,0 +1,143 @@
+id: q5
+brand: flsun
+name: Q5
+tagline: The small, low-cost FLSUN delta
+summary: A small delta with a print area 200 mm across and 200 mm high. It has a 32-bit board and automatic levelling. It cost US$249
+  in February 2021.
+released:
+  confidence: needs-source
+  note: On the maker's site by February 2021. No page read gives a launch date.
+price:
+  value: 249
+  display: US$249 (February 2021)
+  unit: USD
+  confidence: sourced
+  sources:
+    - q5-2021
+  note: US$252.99 in October 2021.
+kinematics: delta
+key_facts:
+  - value: 200 mm
+    label: print diameter
+  - value: US$249
+    label: price, 2021
+flags:
+  open_hardware: unknown
+  open_hardware_note: Design files were not looked for.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 mm diameter × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - q5-2021
+    note: The bed is round. x and y hold its diameter.
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - q5-2021
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - q5-2021
+  extruder:
+    value: Titan type
+    confidence: sourced
+    sources:
+      - q5-store
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - q5-wiki
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - q5-wiki
+  max_speed:
+    value: 100
+    display: 30–100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - q5-2021
+  weight:
+    value: 8
+    display: 8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - q5-2021
+  footprint:
+    value: 290 × 300 × 563 mm
+    confidence: sourced
+    sources:
+      - q5-2021
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+      - q5-2021
+electronics:
+  drivers:
+    value: TMC2208 on the towers, 4988 on the extruder
+    confidence: sourced
+    sources:
+      - q5-store
+      - q5-wiki
+  display:
+    confidence: disputed
+    values:
+      - value: 3.2 inch touchscreen
+        sources:
+          - q5-2021
+        note: February 2021 page.
+      - value: 2.4 inch touchscreen
+        sources:
+          - q5-store
+          - q5-wiki
+        note: October 2021 page and the wiki.
+  motion:
+    value: V-wheels on the towers; 210 mm arms
+    confidence: sourced
+    sources:
+      - q5-store
+      - q5-wiki
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: q5-2021
+    title: 'flsun3d.com: Q5 (archived 2021-02-10)'
+    url: https://web.archive.org/web/20210210184341/https://www.flsun3d.com/product/5.html
+    kind: manufacturer
+    date: '2021-02-10'
+    note: Read 2026-12-24.
+  - id: q5-store
+    title: 'flsun3d.com: FLSUN Q5 (archived 2021-10-26)'
+    url: https://web.archive.org/web/20211026024536/https://flsun3d.com/products/flsun-q5
+    kind: manufacturer
+    date: '2021-10-26'
+    note: Read 2026-12-24.
+  - id: q5-wiki
+    title: 'FLSUN wiki: Q5 introduction (archived 2024-04-24)'
+    url: https://web.archive.org/web/20240424063708/http://wiki.flsun3d.com/en/Q5Manual/Q5Introduction
+    kind: manufacturer
+    date: '2024-04-24'
+    note: Read 2026-12-24.

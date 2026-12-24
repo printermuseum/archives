@@ -1,0 +1,104 @@
+id: da-vinci-minimaker
+brand: xyzprinting
+name: da Vinci miniMaker
+tagline: The USB-only small da Vinci
+summary: An entry-level printer the size of the da Vinci Mini, with USB only. The maker's page lists only its own PLA.
+released:
+  confidence: needs-source
+  note: On the maker's US site by 10 July 2016. No page read gives a launch date.
+kinematics: other
+kinematics_note: No page read says how the axes move, so the type is left as "other".
+key_facts:
+  - value: 150 mm
+    label: cube build
+flags:
+  open_hardware: none
+  open_hardware_note: The maker's 2016 page lists only XYZprinting PLA. No design files or firmware source from the maker were found
+    on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 150 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-mm
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-mm
+  weight:
+    value: Under 7 kg
+    confidence: sourced
+    sources:
+      - us-list
+  footprint:
+    value: 400 × 336 × 362 mm
+    confidence: sourced
+    sources:
+      - page-mm
+  connectivity:
+    value: USB 2.0
+    confidence: sourced
+    sources:
+      - page-mm
+firmware:
+  mainboard:
+    name: XYZprinting firmware (closed)
+    confidence: sourced
+    sources:
+      - cura-news
+    note: From January 2020 a firmware update let Cura print to it over USB.
+workflow:
+  - step: Slicer
+    text: The maker's own programs. The maker's site is gone from its old address, and its downloads went with it.
+    alive: false
+  - step: Other slicers
+    text: With the 2020 firmware, Cura prints over USB. The miniMover program also sends G-code to it.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: page-mm
+    title: 'us.xyzprinting.com: da Vinci miniMaker (archived 2016-07-10)'
+    url: https://web.archive.org/web/20160710051725/http://us.xyzprinting.com:80/us_en/Product/da-Vinci-Mini-Maker
+    kind: manufacturer
+    date: '2016-07-10'
+    note: Read 2026-12-24.
+  - id: us-list
+    title: 'XYZprinting: US product list (archived 2024-03-10)'
+    url: https://web.archive.org/web/20240310152154/https://www.xyzprinting.com/api/website/Api/Pd/en-US/
+    kind: manufacturer
+    date: '2024-03-10'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: cura-news
+    title: 'XYZprinting news: Printing with Cura (archived 2023-11-06)'
+    url: https://web.archive.org/web/20231106163014/https://www.xyzprinting.com/api/website/Api/News/en-US/printing-with-cura
+    kind: manufacturer
+    date: '2020-01-20'
+    note: Read 2026-12-24.
+  - id: minimover
+    title: 'GitHub: reality-boy/miniMover'
+    url: https://github.com/reality-boy/miniMover
+    kind: community
+    date: 2018
+    note: Read 2026-12-24. README only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.
+  - id: xyzprint
+    title: 'GitHub: taylorolsen-vogt/xyzprint'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.

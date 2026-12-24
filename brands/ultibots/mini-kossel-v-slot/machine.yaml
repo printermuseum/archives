@@ -1,0 +1,184 @@
+id: mini-kossel-v-slot
+brand: ultibots
+name: Mini Kossel V-Slot
+aliases:
+  - MKVS
+tagline: Mini Kossel kit on V-Slot extrusion, 2014
+summary: A kit version of Johann Rocholl's Mini Kossel, sold by UltiBots from 2014. The carriages roll on V-Slot extrusion instead of
+  riding on rails. It has a heated glass bed and a small direct-drive extruder on the head.
+released:
+  value: 2014
+  display: '2014'
+  confidence: sourced
+  sources:
+    - mk-page
+    - mkvs-repo
+  note: A beta kit page was archived on 13 June 2014.
+price:
+  value: 624.95
+  display: US$624.95 (late 2014)
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-page
+    - k250-beta
+  note: US$674.95 in January 2016.
+successor: kossel-250-v-slot
+kinematics: delta
+built_on:
+  relation: derived
+  name: Mini Kossel (Johann C. Rocholl)
+  machine: kossel/mini-kossel
+  note: The README thanks Rocholl and says the kit was derived from his work.
+  sources:
+    - mkvs-repo
+    - about
+frame: V-Slot aluminium extrusion
+key_facts:
+  - value: 160 mm
+    label: print diameter
+  - value: US$624.95
+    label: kit, 2014
+flags:
+  open_hardware: partial
+  open_hardware_note: The files are on GitHub, but the repository names no licence.
+  maker_closed: Web store gone by January 2021
+specs:
+  build_volume:
+    value:
+      x: 160
+      y: 160
+      z: 180
+    display: 160 mm diameter × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-page
+    note: The maker gives 180 mm at full width. The bed is round. x and y hold its diameter.
+  bed:
+    value: Heated borosilicate glass, 200 W heater
+    confidence: sourced
+    sources:
+      - mk-page
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-page
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-page
+  nozzle:
+    value: 0.35 or 0.5 mm
+    confidence: sourced
+    sources:
+      - mk-page
+  filament:
+    value: 1.75 or 3 mm
+    confidence: sourced
+    sources:
+      - mk-page
+  extruder:
+    value: One, direct drive on the head, with a PG35L motor
+    confidence: sourced
+    sources:
+      - mk-page
+  hotend:
+    value: J-Head Mk V-BV
+    confidence: sourced
+    sources:
+      - mk-page
+  max_speed:
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - mk-page
+  layer_height:
+    value: 0.1–0.4 mm
+    confidence: sourced
+    sources:
+      - mk-page
+  weight:
+    value: 5
+    display: 5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - mk-page
+  footprint:
+    value: 320 × 360 × 615 mm
+    confidence: sourced
+    sources:
+      - mk-page
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS 1.4
+    confidence: sourced
+    sources:
+      - mk-page
+  drivers:
+    value: A4988
+    confidence: sourced
+    sources:
+      - mk-page
+  display:
+    value: Ultipanel LCD
+    confidence: sourced
+    sources:
+      - mk-page
+  psu:
+    value: 12 V, 29 A
+    confidence: sourced
+    sources:
+      - mk-page
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-page
+    title: 'ultibots.com: Mini Kossel V-Slot (archived 2014-10-13)'
+    url: https://web.archive.org/web/20141013023346/http://www.ultibots.com:80/mini-kossel-v-slot-3d-printer/
+    kind: manufacturer
+    date: '2014-10-13'
+    note: Read 2026-12-24.
+  - id: mkvs-repo
+    title: 'GitHub: Verohomie/MKVS'
+    url: https://github.com/Verohomie/MKVS/tree/e1bb8806e06877b6c3b105316b5eeef8338204e2
+    kind: source-code
+    date: 2014
+    note: Read 2026-12-24. README and file list only.
+  - id: k250-beta
+    title: 'ultibots.com: Kossel 250 V-Slot kit, beta (archived 2014-11-03)'
+    url: https://web.archive.org/web/20141103051840/http://www.ultibots.com:80/kossel-250-v-slot-3d-printer-diy-kit-beta
+    kind: manufacturer
+    date: '2014-11-03'
+    note: Read 2026-12-24.
+  - id: about
+    title: 'ultibots.com: About Us (archived 2013-11-26)'
+    url: https://web.archive.org/web/20131126161859/http://www.ultibots.com:80/about-us/
+    kind: manufacturer
+    date: '2013-11-26'
+    note: Read 2026-12-24.
+  - id: delta-2016
+    title: 'ultibots.com: Delta printers (archived 2016-01-14)'
+    url: https://web.archive.org/web/20160114174442/http://www.ultibots.com:80/delta
+    kind: manufacturer
+    date: '2016-01-14'
+    note: Read 2026-12-24.
+  - id: home-2021
+    title: 'ultibots.com: expired domain page (archived 2021-01-22)'
+    url: https://web.archive.org/web/20210122153121/http://www.ultibots.com/
+    kind: archive
+    date: '2021-01-22'
+    note: Read 2026-12-24.

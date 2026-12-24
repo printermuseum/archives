@@ -1,0 +1,108 @@
+id: da-vinci-jr-2-0-mix
+brand: xyzprinting
+name: da Vinci Jr. 2.0 Mix
+aliases:
+  - da Vinci 2.0 Mix
+tagline: Two filaments blended through one nozzle, 2016
+summary: A da Vinci Jr. that feeds two PLA filaments into one nozzle, to switch between colours or blend them. Shown at CES in January
+  2016 at US$499.
+released:
+  value: 2016
+  display: 2016 (shown in January)
+  confidence: sourced
+  sources:
+    - ces-2016
+price:
+  value: 499
+  display: US$499 when announced
+  unit: USD
+  confidence: sourced
+  sources:
+    - ces-2016
+  note: US$449.95 on the maker's page in January 2017.
+kinematics: other
+kinematics_note: No page read says how the axes move, so the type is left as "other".
+frame: enclosed case
+key_facts:
+  - value: 2 into 1
+    label: filaments, one nozzle
+  - value: US$499
+    label: announced price
+flags:
+  open_hardware: none
+  open_hardware_note: No page read says how its spools are locked. The maker lists only its own PLA. No design files or firmware source
+    from the maker were found on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 5.9 × 5.9 × 5.9 in (150 mm cube)
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-mix
+  extruder:
+    value: Two feeds into one nozzle
+    confidence: sourced
+    sources:
+      - gb-list
+      - page-mix
+  bed_levelling:
+    value: Automatic, 9 points
+    confidence: sourced
+    sources:
+      - gb-list
+  connectivity:
+    value: Wi-Fi
+    confidence: sourced
+    sources:
+      - gb-list
+workflow:
+  - step: Slicer
+    text: XYZware. The maker's site is gone from its old address, and its downloads went with it.
+    alive: false
+  - step: Other slicers
+    text: The miniMover program lists this model among those it can send G-code to over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ces-2016
+    title: '3D Printing Industry: XYZprinting Brings Arsenal of New 3D Printers to CES 2016'
+    url: https://3dprintingindustry.com/news/64101-64101
+    kind: review
+    date: '2016-01'
+    note: Read 2026-12-24.
+  - id: page-mix
+    title: 'us.xyzprinting.com: da Vinci Jr. 2.0 Mix (archived 2017-01-20)'
+    url: https://web.archive.org/web/20170120021836/http://us.xyzprinting.com:80/us_en/Product/da-Vinci-2.0-Mix
+    kind: manufacturer
+    date: '2017-01-20'
+    note: Read 2026-12-24.
+  - id: gb-list
+    title: 'XYZprinting: UK product list (archived 2023-03-20)'
+    url: https://web.archive.org/web/20230320074717/https://www.xyzprinting.com/api/website/Api/Pd/en-GB/
+    kind: manufacturer
+    date: '2023-03-20'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: minimover
+    title: 'GitHub: reality-boy/miniMover'
+    url: https://github.com/reality-boy/miniMover
+    kind: community
+    date: 2018
+    note: Read 2026-12-24. README only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.
+  - id: xyzprint
+    title: 'GitHub: taylorolsen-vogt/xyzprint'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.

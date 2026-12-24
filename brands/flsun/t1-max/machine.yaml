@@ -1,0 +1,63 @@
+id: t1-max
+brand: flsun
+name: T1 Max
+tagline: An open-frame delta for print farms, 2025
+summary: An open-frame delta announced in June 2025, aimed at print farms. The early price was US$479. The maker claims 1,000 mm/s and
+  an acceleration of 30,000 mm/s².
+released:
+  value: '2025-06'
+  display: June 2025 (announced)
+  confidence: sourced
+  sources:
+    - t1max-news
+price:
+  value: 479
+  display: US$479 (early price)
+  unit: USD
+  confidence: sourced
+  sources:
+    - t1max-news
+predecessor: t1
+kinematics: delta
+frame: open frame
+key_facts:
+  - value: 300 mm
+    label: print diameter
+  - value: US$479
+    label: early price
+flags:
+  open_hardware: unknown
+  open_hardware_note: The maker says it has "adopted open source", reports Tom's Hardware. What that covers was not found.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 297
+    display: 300 mm diameter × 297 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - t1max-news
+    note: The bed is round. x and y hold its diameter.
+  max_speed:
+    value: 1000
+    display: 1,000 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - t1max-news
+    note: The maker's claim.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: t1max-news
+    title: 'Tom''s Hardware: FLSun launches delta-style T1 Max'
+    url: https://www.tomshardware.com/3d-printing/flsun-launches-delta-style-t1-max-3d-printer-for-affordable-usd479-specialized-model-geared-for-print-farms
+    kind: review
+    date: '2025-06-29'
+    note: Read 2026-12-24.

@@ -1,0 +1,165 @@
+id: qq-s-pro
+brand: flsun
+name: QQ-S Pro
+tagline: QQ-S with a 32-bit board and automatic levelling
+summary: An upgraded QQ-S with a 32-bit board and automatic levelling. It has a metal shell, a glass bed and a colour touchscreen, and
+  runs on 24 V. It cost US$329 in March 2021.
+released:
+  value: 2019
+  display: '2019'
+  confidence: sourced
+  sources:
+    - qqs-wiki
+price:
+  value: 329
+  display: US$329 (March 2021)
+  unit: USD
+  confidence: sourced
+  sources:
+    - qqs-2021
+  note: US$339 in October 2021.
+predecessor: qq-s
+successor: super-racer
+kinematics: delta
+frame: metal side panels
+key_facts:
+  - value: 255 mm
+    label: print diameter
+  - value: US$329
+    label: price, 2021
+flags:
+  open_hardware: unknown
+  open_hardware_note: Design files were not looked for.
+specs:
+  build_volume:
+    value:
+      x: 255
+      y: 255
+      z: 365
+    display: 255 mm diameter × 365 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - qqs-2021
+    note: The bed is round. x and y hold its diameter.
+  bed:
+    value: Heated glass with a lattice coating
+    confidence: sourced
+    sources:
+      - qqs-2021
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - qqs-store
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - qqs-2021
+  extruder:
+    value: One, Titan type, Bowden
+    confidence: sourced
+    sources:
+      - qqs-store
+      - qqs-wiki
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - qqs-wiki
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - qqs-wiki
+  max_speed:
+    value: 120
+    display: 30–120 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - qqs-2021
+    note: 60 mm/s by default, according to the October 2021 page.
+  layer_height:
+    value: 0.05–0.4 mm
+    confidence: sourced
+    sources:
+      - qqs-2021
+  weight:
+    value: 13
+    display: 13 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - qqs-2021
+  footprint:
+    value: 286 × 348 × 780 mm
+    confidence: sourced
+    sources:
+      - qqs-2021
+  connectivity:
+    value: SD card, USB and Wi-Fi
+    confidence: sourced
+    sources:
+      - qqs-2021
+electronics:
+  mainboard:
+    value: 32-bit, MKS Robin Mini
+    confidence: sourced
+    sources:
+      - qqs-2021
+      - qqs-store
+    note: The maker's store sold this board as a spare for the QQ-S Pro.
+  drivers:
+    value: Four A4988
+    confidence: sourced
+    sources:
+      - qqs-wiki
+  display:
+    value: 3.2 inch colour touchscreen
+    confidence: sourced
+    sources:
+      - qqs-2021
+  motion:
+    value: Round rods with graphite bearings; 280 mm carbon arms
+    confidence: sourced
+    sources:
+      - qqs-store
+      - qqs-wiki
+  psu:
+    value: 24 V
+    confidence: sourced
+    sources:
+      - qqs-2021
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: qqs-wiki
+    title: 'FLSUN wiki: Introduction to QQ-S PRO (archived 2024-10-09)'
+    url: https://web.archive.org/web/20241009044038/https://wiki.flsun3d.com/en/qqspromanual/IntroductiontoQQ-SPRO
+    kind: manufacturer
+    date: '2024-10-09'
+    note: Read 2026-12-24.
+  - id: qqs-2021
+    title: 'flsun3d.com: QQ-S Pro (archived 2021-03-08)'
+    url: https://web.archive.org/web/20210308095319/https://www.flsun3d.com/product/4.html
+    kind: manufacturer
+    date: '2021-03-08'
+    note: Read 2026-12-24.
+  - id: qqs-store
+    title: 'flsun3d.com: FLSUN QQ-S Pro (archived 2021-10-26)'
+    url: https://web.archive.org/web/20211026023525/https://flsun3d.com/products/flsun-qq-s-pro
+    kind: manufacturer
+    date: '2021-10-26'
+    note: Read 2026-12-24.

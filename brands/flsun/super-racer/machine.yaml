@@ -1,0 +1,163 @@
+id: super-racer
+brand: flsun
+name: Super Racer
+aliases:
+  - FLSUN SR
+  - SR
+tagline: A fast delta on linear rails, 2021
+summary: A delta built for speed, sold from mid-2021 for US$449. The arms ride on linear rails and are pulled by 10 mm belts. The maker
+  gives 150 mm/s as the default speed.
+released:
+  value: '2021-06'
+  display: June 2021 (shipping from 30 June)
+  confidence: sourced
+  sources:
+    - sr-2021
+price:
+  value: 449
+  display: US$449 (2021)
+  unit: USD
+  confidence: sourced
+  sources:
+    - sr-2021
+    - sr-store
+predecessor: qq-s-pro
+successor: v400
+kinematics: delta
+key_facts:
+  - value: 260 mm
+    label: print diameter
+  - value: 150 mm/s
+    label: default speed
+  - value: US$449
+    label: price, 2021
+flags:
+  open_hardware: unknown
+  open_hardware_note: Design files were not looked for.
+specs:
+  build_volume:
+    value:
+      x: 260
+      y: 260
+      z: 330
+    display: 260 mm diameter × 330 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sr-review
+    note: The bed is round. x and y hold its diameter.
+  bed:
+    value: Heated glass with a lattice coating
+    confidence: sourced
+    sources:
+      - sr-wiki
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sr-wiki
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sr-wiki
+      - sr-review
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sr-review
+  extruder:
+    value: One, BMG type, Bowden
+    confidence: sourced
+    sources:
+      - sr-wiki
+  hotend:
+    value: V6 type with a Volcano block
+    confidence: sourced
+    sources:
+      - sr-review
+  max_speed:
+    value: 200
+    display: 100–200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - sr-2021
+    note: 150 mm/s by default.
+  layer_height:
+    value: 0.05–0.3 mm
+    confidence: sourced
+    sources:
+      - sr-review
+  weight:
+    confidence: needs-source
+    note: The maker's page gives 17 kg in a field that may be the shipping weight.
+electronics:
+  mainboard:
+    value: 32-bit, a copy of the SKR 1.3
+    confidence: sourced
+    sources:
+      - sr-review
+      - sr-store
+  drivers:
+    value: Four TMC2209
+    confidence: sourced
+    sources:
+      - sr-store
+  motion:
+    value: Linear rails; 10 mm belts; 315 mm arms
+    confidence: sourced
+    sources:
+      - sr-review
+      - sr-wiki
+  psu:
+    value: 360
+    display: 24 V, 360 W
+    unit: W
+    confidence: sourced
+    sources:
+      - sr-review
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - sr-review
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sr-2021
+    title: 'flsun3d.com: Super Racer (archived 2021-05-18)'
+    url: https://web.archive.org/web/20210518103813/https://www.flsun3d.com/product/3.html
+    kind: manufacturer
+    date: '2021-05-18'
+    note: Read 2026-12-24.
+  - id: sr-store
+    title: 'flsun3d.com: Super Racer (SR) (archived 2021-09-16)'
+    url: https://web.archive.org/web/20210916161330/https://flsun3d.com/products/super-racer-sr
+    kind: manufacturer
+    date: '2021-09-16'
+    note: Read 2026-12-24.
+  - id: sr-review
+    title: '3DPrintBeginner: FLSUN Super Racer review'
+    url: https://3dprintbeginner.com/flsun-super-racer-review/
+    kind: review
+    date: '2021-05-10'
+    note: Read 2026-12-24.
+  - id: sr-wiki
+    title: 'FLSUN wiki: SR introduction (archived 2024-09-08)'
+    url: https://web.archive.org/web/20240908110414/http://wiki.flsun3d.com/en/home/SR/manual/FLSUNSRIntroduction
+    kind: manufacturer
+    date: '2024-09-08'
+    note: Read 2026-12-24.

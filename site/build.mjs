@@ -20,7 +20,19 @@ const REPO = idx.repo_url || 'https://github.com/printermuseum/archives';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const apiUrl = (p) => (/^https?:/.test(p) ? p : `${BASE}api/v1/${p}`);
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
-const paras = (s) => (s || '').split(/\n\s*\n/).filter((p) => p.trim()).map((p) => `<p>${inline(p.trim())}</p>`).join('');
+// A small part of Markdown: paragraphs, ### headings, numbered and dashed lists.
+const block = (p) => {
+  const h = p.match(/^#{2,4} +(.+)$/);
+  if (h) return `<h3>${inline(h[1])}</h3>`;
+  for (const [tag, mark] of [['ol', /^\d+\. +/], ['ul', /^[-*] +/]]) {
+    if (!mark.test(p)) continue;
+    const items = p.split('\n').reduce((all, l) => { if (mark.test(l)) all.push(l.replace(mark, '')); else all.push(`${all.pop()} ${l.trim()}`); return all; }, []);
+    return `<${tag}>${items.map((l) => `<li>${inline(l)}</li>`).join('')}</${tag}>`;
+  }
+  return `<p>${inline(p)}</p>`;
+};
+const paras = (s) => (s || '').split(/\n\s*\n/).filter((p) => p.trim()).map((p) => block(p.trim())).join('');
+const OPENHW = { full: 'Open hardware', partial: 'Partly open hardware', board: 'Open mainboard' }; // none and unknown get no label
 const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 const kb = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
 
@@ -214,7 +226,7 @@ async function brand(id) {
   body += `<section class="prose"><h2>Story</h2>${paras(b.story)}</section>`;
   if (b.mirror?.note && b.mirror.status === 'complete') body += `<section class="prose"><h2>Complete file archive</h2><p>${esc(b.mirror.note)}${/^https?:/.test(b.mirror.manifest || '') ? ` <a href="${esc(b.mirror.manifest)}">Browse the files</a>.` : ''}</p></section>`;
   const links = [...b.links, ...(b.community_repos || [])];
-  if (links.length) body += `<section class="prose"><h2>Links</h2><ul>${links.map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`).join('')}</ul></section>`;
+  if (links.length) body += `<section class="prose"><h2>Links</h2><ul>${links.map((l) => `<li><a href="${esc(l.alive === false && l.archived_url ? l.archived_url : l.url)}">${esc(l.title)}</a>${l.alive === false && l.archived_url ? ' (saved copy)' : ''}</li>`).join('')}</ul></section>`;
   page(`${id}/`, { title: b.name, desc: b.summary, body: body + sourceList(b.sources) });
 }
 
@@ -232,7 +244,7 @@ async function machine(key) {
   if (!shots.length && m.picture && fs.existsSync(path.join(api, m.picture.src))) shots.push([m.picture, await picture(m.picture.src, 1100)]);
   const main = shots.find(([p]) => src(p) === m.picture?.src) || shots[0];
   const v = m.build_volume?.value;
-  const chips = [m.flags.maker_closed, m.flags.cloud_dead ? 'Cloud service is offline' : '', m.flags.open_hardware || m.flags.open_hardware_note ? 'Open hardware' : ''].filter((x) => typeof x === 'string' && x);
+  const chips = [m.flags.maker_closed, m.flags.cloud_dead ? 'Cloud service is offline' : '', OPENHW[m.flags.open_hardware] || ''].filter((x) => typeof x === 'string' && x);
   const id = rows({ released: m.released, discontinued: m.discontinued, price: m.price }, F.identity, S);
   const { build_volume: bv, ...specs } = m.specs || {};
   const sp = rows(v && !bv?.note && bv?.confidence === 'sourced' ? specs : m.specs, F.specs, S);
@@ -264,7 +276,7 @@ async function machine(key) {
   if (m.mods.length) body += `<section><h2>Changes people made</h2><p>Everything above is stock. These are not.</p><dl class="facts wide">${m.mods.map((x) => `<div class="fact"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}</dd></div>`).join('')}</dl></section>`;
   if (shots.length > 1) body += `<section><h2>Pictures</h2><div class="shots">${shots.filter((x) => x !== main).map(([p, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(p.alt || p.caption)}"><figcaption>${esc(p.caption)}${p.licence ? `. ${esc(p.credit || 'Unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
   noteSources = S;
-  if (m.flags.open_hardware_note) body += `<section class="prose"><h2>Open hardware</h2><p>${note(m.flags.open_hardware_note)}</p></section>`;
+  if (m.flags.open_hardware_note) body += `<section class="prose"><h2>${OPENHW[m.flags.open_hardware] || (m.flags.open_hardware === 'none' ? 'Closed hardware' : 'Design files')}</h2><p>${note(m.flags.open_hardware_note)}</p></section>`;
   const thin = body.length - start < 1500 && shots.length < 2; // too little for a column of its own
   body = `${top}<div class="columns${thin ? ' thin' : ''}"><div class="main">${body}`;
   noteSources = S;

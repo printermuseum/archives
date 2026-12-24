@@ -15,8 +15,8 @@ export const LIMITS = {
 };
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|avif)$/i;
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
-// Private infrastructure that must never be published: tailnet hosts and local home paths.
-const PRIVATE = /\b[\w-]+\.ts\.net\b|\/(?:var\/)?home\/[\w.-]+|\b(?:127|10|192\.168|172\.(?:1[6-9]|2\d|3[01])|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))(?:\.\d{1,3}){2,3}\b(?!\.\d)/; // private ranges only: firmware versions look like 1.0.2.22
+// Private infrastructure that must never be published: tailnet hosts and local home paths (not a /home/ inside a web address).
+const PRIVATE = /\b[\w-]+\.ts\.net\b|(?<!https?:\/\/[^\s\"']*)\/(?:var\/)?home\/[\w.-]+|\b(?:127|10|192\.168|172\.(?:1[6-9]|2\d|3[01])|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))(?:\.\d{1,3}){2,3}\b(?!\.\d)/; // private ranges only: firmware versions look like 1.0.2.22
 const TEXT_EXT = /\.(ya?ml|json|txt|cfg|md|csv|tsv|gcode|ini|h)$/i;
 
 export function makeAjv() {

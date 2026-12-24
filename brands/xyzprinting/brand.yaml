@@ -1,0 +1,407 @@
+id: xyzprinting
+name: XYZprinting
+aliases:
+  - XYZ Printing
+summary: Taiwanese maker of the low-cost da Vinci printers, best known for filament cartridges with a chip that locked out other brands.
+  It announced the end of its 3D printing business in 2023.
+accent: '#e8590c'
+accent_dark: '#ff9a5c'
+kind: company
+status: closed
+country:
+  value: Taiwan
+  confidence: sourced
+  sources:
+    - kinpo
+city:
+  confidence: needs-source
+  note: No page read gives the city. Looked at the maker's archived pages, its closing notice and 3D Printing Industry.
+founded:
+  value: 2013
+  display: '2013'
+  confidence: sourced
+  sources:
+    - evo-review
+    - kinpo
+  note: From a 2022 review. In March 2014 the firm was reported as a new subsidiary of Kinpo Electronics.
+closed:
+  value: 2023
+  display: 2023 (end of worldwide 3D printing sales announced)
+  confidence: sourced
+  sources:
+    - closing
+  note: 'Read in the notice of 1 December 2024, which refers back to the 2023 announcement. The 2023 announcement itself was not found.
+    Paid support ran on: see the story.'
+founders:
+  confidence: needs-source
+  note: The articles read name Kinpo Electronics as the parent and Simon Shen as CEO, but no founder.
+story: |-
+  XYZprinting was set up by **Kinpo Electronics** of Taiwan. Its first printer, the **da Vinci 1.0**, cost US$499 in early 2014, enclosed and ready to use. In the first half of 2015 the company sold over 22% of all 3D printers, according to the analyst firm Canalys. Simon Shen was CEO.
+
+  ### How the printers were locked
+
+  1. **The cartridge chip.** The da Vinci 1.0, 1.0 A, 1.1 Plus, 2.0 Duo, 2.0 A Duo and AiO take filament in plastic cartridges of 300 g. Inside is a Microchip 11LC010 memory chip. It holds the filament left, the total length and the nozzle and bed temperatures. A refilled cartridge still reads as used up.
+  2. **The spool chip.** The Jr. (2015) and Mini (2016) use open spools with a contactless NFC chip. The spool holder reads it. When the reader came loose on a reviewer's Jr., the printer reported "No Spool Detected".
+  3. **The file format.** The maker's XYZware program writes .3w files. At first these were G-code in base64, a plain text wrapper. Later versions of XYZware encrypt them with AES.
+  4. **The firmware.** It is closed. No source code from the maker was found.
+
+  ### How they were opened
+
+  - **April 2014:** Oliver of the filament maker Voltivo found that writing FFFF hex to two bytes of the cartridge chip makes it read as full. Hackaday published it.
+  - **April 2014:** The sample prints stored inside the da Vinci 1.0 turned out to be plain G-code, so they could be swapped for other files.
+  - **May 2015:** A tool to decrypt .3w files was published, tested with XYZware 1.1.29.4.
+  - **January 2016:** The Mini's NFC chip turned out to store its values unencrypted, so old values can be written back.
+  - **Replacement firmware:** A Repetier version runs on the 1.0, 1.0 A, 2.0 Duo, 2.0 A Duo and AiO and ignores the chips. Installing it wipes the maker's firmware for good on some models. It is not for the Pro, Jr. or Mini.
+  - **Other programs:** miniMover turns G-code into .3w and sends it to the newer models over USB.
+
+  The maker opened up in steps too. The **da Vinci 1.0 Pro**, announced in September 2015, was the first to take other makers' filament. In January 2020 a firmware update let Cura print over USB on the nano, miniMaker, mini and Jr. models. The original 1.0, 1.1, 2.0 and AiO are not on that list.
+
+  In the US, a 2018 rule widened the legal exemption for getting round filament locks.
+
+  ### How it ended
+
+  The company announced in 2023 that it would stop selling 3D printers worldwide. A notice of 1 December 2024 gives the last day of support, repairs and spare parts by region:
+
+  - **United States:** 31 December 2024
+  - **Europe:** 30 June 2025
+  - **Taiwan:** 31 December 2025
+  - **Japan:** 31 December 2026
+
+  No page read gives a last date for filament cartridges. In June 2023 the company was still announcing a new filament partner. By June 2026 its web address showed an unrelated betting site, so do not download software from there.
+links:
+  - title: XYZprinting (the old address now belongs to someone else)
+    url: https://www.xyzprinting.com/
+    kind: official
+    alive: false
+    archived_url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+  - title: Fabistron, the maker's European service partner
+    url: https://support.fabistron.com/xyzprinting/
+    kind: official
+    archived_url: https://web.archive.org/web/20260206175523/https://support.fabistron.com/xyzprinting/
+community_repos:
+  - title: Repetier firmware for da Vinci 1.0, 2.0 and AiO
+    url: https://github.com/luc-github/Repetier-Firmware-0.92
+    kind: repo
+  - title: 'miniMover: print G-code on newer da Vincis'
+    url: https://github.com/reality-boy/miniMover
+    kind: repo
+  - title: 'xyzprint: print over USB without the maker''s software'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: repo
+  - title: 'decrypt-xyz3w: turn .3w files back into G-code'
+    url: https://github.com/tai/decrypt-xyz3w
+    kind: repo
+  - title: Cartridge chip reset for the da Vinci 1.1 Plus
+    url: https://github.com/muammeringec-tech/mega2560-davinci-unio-utility
+    kind: repo
+  - title: NFC spool tags for the da Vinci Jr.
+    url: https://github.com/datafx/XYZprinting-Da-Vinci-Jr-NFC-Creation
+    kind: repo
+  - title: Offline firmware update for the da Vinci AiO
+    url: https://github.com/OD-cpu/davinci-aio-offline-update
+    kind: repo
+  - title: Klipper settings for da Vinci printers
+    url: https://github.com/njsurf73/XYZ-Printing-Davinci-Klipper-config-example
+    kind: repo
+series:
+  - id: original
+    name: da Vinci 1.0 and 2.0
+    group: da Vinci
+    summary: Enclosed printers with chipped 300 g cartridges.
+  - id: jr
+    name: da Vinci Jr.
+    group: da Vinci
+    summary: Smaller printers with open spools. The first ones need spools with an NFC chip. The Pro ones take any filament.
+  - id: mini
+    name: da Vinci Mini and nano
+    group: da Vinci
+  - id: pro
+    name: da Vinci Pro and Super
+    group: da Vinci
+    summary: Printers that take other makers' filament.
+  - id: color
+    name: da Vinci Color
+    group: da Vinci
+    summary: Full-colour printers that spray ink onto PLA.
+  - id: nobel
+    name: Nobel
+    summary: Resin printers.
+family:
+  - name: da Vinci 1.0
+    machine: da-vinci-1-0
+    years: '2014'
+    series: original
+  - name: da Vinci 2.0 Duo
+    machine: da-vinci-2-0-duo
+    years: '2014'
+    series: original
+  - name: da Vinci 1.0 AiO
+    machine: da-vinci-1-0-aio
+    years: '2014'
+    series: original
+  - name: da Vinci 1.1 Plus
+    machine: da-vinci-1-1-plus
+    years: '2015'
+    series: original
+  - name: da Vinci 1.0 A
+    machine: da-vinci-1-0-a
+    series: original
+  - name: da Vinci 2.0 A Duo
+    machine: da-vinci-2-0-a-duo
+    series: original
+  - name: da Vinci Jr. 1.0
+    machine: da-vinci-jr-1-0
+    years: '2015'
+    series: jr
+  - name: da Vinci Jr. 1.0w
+    machine: da-vinci-jr-1-0-w
+    series: jr
+  - name: da Vinci Jr. 1.0 3-in-1
+    machine: da-vinci-jr-1-0-3-in-1
+    years: '2016'
+    series: jr
+  - name: da Vinci Jr. 2.0 Mix
+    machine: da-vinci-jr-2-0-mix
+    years: '2016'
+    series: jr
+  - name: da Vinci Jr. 1.0 A
+    note: Named by the maker as the model before the Jr. 1.0 A Pro. No page about it was read.
+    series: jr
+  - name: da Vinci Jr. 1.0 Pro
+    machine: da-vinci-jr-1-0-pro
+    series: jr
+  - name: da Vinci Jr. WiFi Pro
+    machine: da-vinci-jr-wifi-pro
+    series: jr
+  - name: da Vinci Jr. 1.0 A Pro
+    machine: da-vinci-jr-1-0-a-pro
+    series: jr
+  - name: da Vinci Jr. Pro X+
+    machine: da-vinci-jr-pro-x-plus
+    series: jr
+  - name: da Vinci Mini
+    machine: da-vinci-mini
+    years: '2016'
+    series: mini
+  - name: da Vinci miniMaker
+    machine: da-vinci-minimaker
+    series: mini
+  - name: da Vinci mini w+
+    machine: da-vinci-mini-w-plus
+    series: mini
+  - name: da Vinci nano
+    machine: da-vinci-nano
+    series: mini
+  - name: da Vinci nano w
+    machine: da-vinci-nano-w
+    series: mini
+  - name: da Vinci 1.0 Pro
+    machine: da-vinci-1-0-pro
+    years: '2015'
+    series: pro
+  - name: da Vinci 1.0 Pro 3-in-1
+    machine: da-vinci-1-0-pro-3-in-1
+    years: '2016'
+    series: pro
+  - name: da Vinci Pro EVO
+    machine: da-vinci-pro-evo
+    series: pro
+  - name: da Vinci Super
+    machine: da-vinci-super
+    series: pro
+    larger: true
+  - name: da Vinci Color
+    machine: da-vinci-color
+    years: '2017'
+    series: color
+  - name: da Vinci Color mini
+    machine: da-vinci-color-mini
+    years: '2018'
+    series: color
+  - name: da Vinci Color AiO
+    machine: da-vinci-color-aio
+    years: '2018'
+    series: color
+  - name: da Vinci Color 5D
+    years: '2020'
+    note: Shown at CES in January 2020. No page read shows it on sale.
+    series: color
+  - name: Nobel 1.0
+    machine: nobel-1-0
+    years: '2015'
+    series: nobel
+  - name: Nobel 1.0 A
+    machine: nobel-1-0-a
+    years: '2016'
+    series: nobel
+  - name: Nobel Superfine
+    machine: nobel-superfine
+    series: nobel
+maintainers:
+  - ray
+sources:
+  - id: kinpo
+    title: '3D Printing Industry: Kinpo Electronics: Paving The Way For Broad Consumer Adoption Of 3D Printing'
+    url: https://3dprintingindustry.com/news/kinpo-electronics-consumer-3d-printing-25104
+    kind: review
+    date: '2014-03-20'
+    note: Read 2026-12-24.
+  - id: evo-review
+    title: '3D Printing Industry: Review: XYZprinting da Vinci Pro EVO - premium FDM 3D printer to upgrade your workshop'
+    url: https://3dprintingindustry.com/news/review-xyzprinting-da-vinci-pro-evo-premium-fdm-3d-printer-to-enjoy-upgrade-your-workshop-215881
+    kind: review
+    date: '2022-10-14'
+    note: Read 2026-12-24.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.
+  - id: shen
+    title: '3D Printing Industry: Executive Interview: Simon Shen, CEO of XYZprinting’s New Kinpo Group'
+    url: https://3dprintingindustry.com/news/executive-interview-simon-shen-ceo-of-xyzprintings-new-kinpo-group-46530
+    kind: review
+    date: '2015-04-13'
+    note: Read 2026-12-24.
+  - id: aio-review
+    title: '3D Printing Industry: XYZprinting AiO 3D Printer-Scanner Review: A Very, Very Interesting Machine'
+    url: https://3dprintingindustry.com/news/xyzprinting-aio-3d-printer-scanner-review-a-very-very-interesting-machine-61921
+    kind: review
+    date: '2015-11-17'
+    note: Read 2026-12-24.
+  - id: unboxing
+    title: '3D Printing Industry: Unboxing to Printing — the Da Vinci 1.0 3D Printer'
+    url: https://3dprintingindustry.com/news/unboxing-printing-da-vinci-1-0-3d-printer-23175
+    kind: review
+    date: '2014-02-05'
+    note: Read 2026-12-24.
+  - id: range-2014
+    title: 'us.xyzprinting.com: products (archived 2014-01-30)'
+    url: https://web.archive.org/web/20140130051218/http://us.xyzprinting.com:80/Product
+    kind: manufacturer
+    date: '2014-01-30'
+    note: Read 2026-12-24.
+  - id: hack-eeprom
+    title: 'Hackaday: Resetting DRM On 3D Printer Filament'
+    url: https://hackaday.com/2014/04/10/resetting-drm-on-3d-printer-filament/
+    kind: review
+    date: '2014-04-10'
+    note: Read 2026-12-24.
+  - id: chip-hack
+    title: 'GitHub: firedom/DaVinci-chip-hack'
+    url: https://github.com/firedom/DaVinci-chip-hack
+    kind: community
+    note: Read 2026-12-24. README only.
+  - id: hack-nfc
+    title: 'Hackaday: Hacking Chipped 3D Printer Filament On The Da Vinci Printer'
+    url: https://hackaday.com/2016/01/12/hacking-chipped-3d-printer-filament-on-the-da-vinci-printer/
+    kind: review
+    date: '2016-01-12'
+    note: Read 2026-12-24.
+  - id: jr-review
+    title: '3D Printing Industry: A Review of the Low-Price, High-Res da Vinci Jr. 3D Printer'
+    url: https://3dprintingindustry.com/news/3d-printer-review-the-just-released-da-vinci-jr-from-xyzprinting-46449
+    kind: review
+    date: '2015-04-15'
+    note: Read 2026-12-24.
+  - id: hack-3w
+    title: 'Hackaday: Using Non-Crappy Software With The Da Vinci Printer'
+    url: https://hackaday.com/2014/04/17/using-non-crappy-software-with-the-da-vinci-printer/
+    kind: review
+    date: '2014-04-17'
+    note: Read 2026-12-24.
+  - id: decrypt
+    title: 'GitHub: tai/decrypt-xyz3w'
+    url: https://github.com/tai/decrypt-xyz3w
+    kind: community
+    date: '2015-05-12'
+    note: Read 2026-12-24. README only.
+  - id: repetier
+    title: 'GitHub: luc-github/Repetier-Firmware-0.92'
+    url: https://github.com/luc-github/Repetier-Firmware-0.92
+    kind: community
+    note: Read 2026-12-24. README only.
+  - id: minimover
+    title: 'GitHub: reality-boy/miniMover'
+    url: https://github.com/reality-boy/miniMover
+    kind: community
+    date: 2018
+    note: Read 2026-12-24. README only.
+  - id: pro-news
+    title: '3D Printing Industry: XYZprinting Announces da Vinci Pro 3D Printer with 3rd Party Filament Support'
+    url: https://3dprintingindustry.com/news/xyzprinting-announces-da-vinci-pro-3d-printer-with-3rd-party-filament-support-58221
+    kind: review
+    date: '2015-09-24'
+    note: Read 2026-12-24.
+  - id: cura-news
+    title: 'XYZprinting news: Printing with Cura (archived 2023-11-06)'
+    url: https://web.archive.org/web/20231106163014/https://www.xyzprinting.com/api/website/Api/News/en-US/printing-with-cura
+    kind: manufacturer
+    date: '2020-01-20'
+    note: Read 2026-12-24.
+  - id: hack-dmca
+    title: 'Hackaday: DMCA Review: Big Win For Right To Repair, Zero For Right To Tinker'
+    url: https://hackaday.com/2018/10/26/dmca-review-big-win-for-right-to-repair-zero-for-right-to-tinker/
+    kind: review
+    date: '2018-10-26'
+    note: Read 2026-12-24.
+  - id: unio
+    title: 'GitHub: muammeringec-tech/mega2560-davinci-unio-utility'
+    url: https://github.com/muammeringec-tech/mega2560-davinci-unio-utility
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.
+  - id: nfc-tags
+    title: 'GitHub: datafx/XYZprinting-Da-Vinci-Jr-NFC-Creation'
+    url: https://github.com/datafx/XYZprinting-Da-Vinci-Jr-NFC-Creation
+    kind: community
+    date: 2023
+    note: Read 2026-12-24. README only.
+  - id: aio-offline
+    title: 'GitHub: OD-cpu/davinci-aio-offline-update'
+    url: https://github.com/OD-cpu/davinci-aio-offline-update
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.
+  - id: njsurf
+    title: 'GitHub: njsurf73/XYZ-Printing-Davinci-Klipper-config-example'
+    url: https://github.com/njsurf73/XYZ-Printing-Davinci-Klipper-config-example
+    kind: community
+    note: Read 2026-12-24. README only.
+  - id: xyzprint
+    title: 'GitHub: taylorolsen-vogt/xyzprint'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.
+  - id: news-2023
+    title: 'XYZprinting: news list (archived 2023-09-16)'
+    url: https://web.archive.org/web/20230916213507/https://www.xyzprinting.com/api/website/Api/News/en
+    kind: manufacturer
+    date: '2023-06-27'
+    note: Read 2026-12-24. The item on the filament maker Minima is dated 27 June 2023.
+  - id: domain-2026
+    title: xyzprinting.com, another site on the old domain (archived 2026-06-23)
+    url: https://web.archive.org/web/20260623150038/https://www.xyzprinting.com/
+    kind: archive
+    date: '2026-06-23'
+    note: Read 2026-12-24. It has nothing to do with the maker.
+  - id: us-list
+    title: 'XYZprinting: US product list (archived 2024-03-10)'
+    url: https://web.archive.org/web/20240310152154/https://www.xyzprinting.com/api/website/Api/Pd/en-US/
+    kind: manufacturer
+    date: '2024-03-10'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: gb-list
+    title: 'XYZprinting: UK product list (archived 2023-03-20)'
+    url: https://web.archive.org/web/20230320074717/https://www.xyzprinting.com/api/website/Api/Pd/en-GB/
+    kind: manufacturer
+    date: '2023-03-20'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: c5d-news
+    title: '3D Printing Industry: da Vinci Color 5D at CES 2020'
+    url: https://3dprintingindustry.com/news/xyzprinting-introduce-da-vinci-color-5d-3d-printer-at-ces-2020-166916
+    kind: review
+    date: '2020-01-07'
+    note: Read 2026-12-24.

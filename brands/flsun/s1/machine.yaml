@@ -1,0 +1,143 @@
+id: s1
+brand: flsun
+name: S1
+tagline: A large enclosed delta for US$1,499, 2024
+summary: FLSUN's large enclosed delta, launched in June 2024. The maker gives 1,200 mm/s as its speed. Tom's Hardware found it the fastest
+  printer it had tested, but not accurate with the maker's own slicer. The bed is heated in zones.
+released:
+  value: '2024-06-03'
+  display: 3 June 2024
+  confidence: sourced
+  sources:
+    - s1-news
+price:
+  value: 1499
+  display: US$1,499 (2024)
+  unit: USD
+  confidence: sourced
+  sources:
+    - s1-review
+kinematics: delta
+frame: fully enclosed
+key_facts:
+  - value: 320 mm
+    label: print diameter
+  - value: 1,200 mm/s
+    label: claimed speed
+  - value: 41 kg
+    label: weight
+flags:
+  open_hardware: unknown
+  open_hardware_note: Design files were not looked for.
+specs:
+  build_volume:
+    value:
+      x: 320
+      y: 320
+      z: 430
+    display: 320 mm diameter × 430 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - s1-review
+    note: The bed is round. x and y hold its diameter.
+  bed:
+    value: Heated in zones, spring steel with PEI
+    confidence: sourced
+    sources:
+      - s1-review
+      - s1-wiki
+  bed_levelling:
+    value: Automatic, with LIDAR
+    confidence: sourced
+    sources:
+      - s1-review
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, hardened steel
+    unit: mm
+    confidence: sourced
+    sources:
+      - s1-review
+  extruder:
+    value: One, direct drive
+    confidence: sourced
+    sources:
+      - s1-review
+  max_hotend_temp:
+    value: 350
+    display: 350 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - s1-review
+  max_speed:
+    value: 1200
+    display: 1,200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - s1-wiki
+      - s1-review
+    note: The maker's claim.
+  weight:
+    value: 41
+    display: 41 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - s1-review
+  footprint:
+    value: 550 × 595 × 1030 mm
+    confidence: sourced
+    sources:
+      - s1-review
+    note: The review also gives inches, and the two do not match.
+  connectivity:
+    value: USB and Wi-Fi
+    confidence: sourced
+    sources:
+      - s1-review
+electronics:
+  display:
+    value: Colour touchscreen
+    confidence: sourced
+    sources:
+      - s1-review
+  motion:
+    value: Closed-loop stepper motors
+    confidence: sourced
+    sources:
+      - s1-review
+electronics_note: A small energy store lets the head return home if the power fails.
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - s1-review
+workflow:
+  - step: Slicer
+    text: The maker's own slicer, or OrcaSlicer with a profile for this printer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: s1-news
+    title: 'flsun3d.com: S1 live launch (archived 2024-07-15)'
+    url: https://web.archive.org/web/20240715145404/https://flsun3d.com/blogs/news/flsun-s1-live-launch
+    kind: manufacturer
+    date: '2024-06-03'
+    note: Read 2026-12-24.
+  - id: s1-review
+    title: 'Tom''s Hardware: FLSun S1 Review: Wonky Delta with Warp Speed'
+    url: https://www.tomshardware.com/3d-printing/flsun-s1-review
+    kind: review
+    date: '2024-07-27'
+    note: Read 2026-12-24.
+  - id: s1-wiki
+    title: 'FLSUN wiki: About the S1 (archived 2024-12-06)'
+    url: https://web.archive.org/web/20241206111126/https://wiki.flsun3d.com/en/AboutthePrinterS1
+    kind: manufacturer
+    date: '2024-12-06'
+    note: Read 2026-12-24.

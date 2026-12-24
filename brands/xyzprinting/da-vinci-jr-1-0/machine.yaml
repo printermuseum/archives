@@ -1,0 +1,200 @@
+id: da-vinci-jr-1-0
+brand: xyzprinting
+name: da Vinci Jr. 1.0
+aliases:
+  - da Vinci Junior
+tagline: Small PLA printer with chipped spools, US$349, 2015
+summary: 'A smaller, cheaper da Vinci for PLA only, launched in April 2015 for US$349. It has an unheated glass bed. The cartridge became
+  an open spool, but the lock stayed: a contactless chip on the spool is read by the holder.'
+released:
+  value: '2015-04-15'
+  display: April 2015
+  confidence: sourced
+  sources:
+    - jr-review
+price:
+  value: 349
+  display: US$349 at launch
+  unit: USD
+  confidence: sourced
+  sources:
+    - jr-review
+kinematics: other
+kinematics_note: No page read says how the axes move, so the type is left as "other".
+frame: enclosed case
+key_facts:
+  - value: US$349
+    label: launch price
+  - value: 150 mm
+    label: cube build
+  - value: NFC
+    label: chip on each spool
+flags:
+  open_hardware: none
+  open_hardware_note: Locked to XYZprinting spools, which carry a contactless (NFC) chip that the printer reads. No design files or
+    firmware source from the maker were found on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 150 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-jr
+  bed:
+    value: Glass, not heated
+    confidence: sourced
+    sources:
+      - page-jr
+      - jr-review
+  bed_levelling:
+    value: The maker says none is needed
+    confidence: sourced
+    sources:
+      - page-jr
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-jr
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-jr
+  layer_height:
+    value: 0.1–0.4 mm
+    confidence: sourced
+    sources:
+      - page-jr
+  weight:
+    value: 12
+    display: 12 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-jr
+  footprint:
+    value: 420 × 430 × 380 mm
+    confidence: sourced
+    sources:
+      - page-jr
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources:
+      - page-jr
+electronics:
+  display:
+    value: 2.6 inch LCD
+    confidence: sourced
+    sources:
+      - page-jr
+  psu:
+    value: 75
+    display: 75 W
+    unit: W
+    confidence: sourced
+    sources:
+      - page-jr
+electronics_note: The spool's chip stores its values without encryption. In January 2016 a hacker showed that the old values can be
+  written back, which makes the spool read as full. Tools for making new tags have been published since.
+firmware:
+  mainboard:
+    name: XYZprinting firmware (closed)
+    confidence: sourced
+    sources:
+      - cura-news
+      - repetier
+      - rrf-jr
+    note: From January 2020 a firmware update let Cura print to it over USB. The community Repetier firmware must not be used on the
+      Jr. A separate RepRapFirmware version exists for it.
+workflow:
+  - step: Slicer
+    text: XYZware, the maker's own program, writes .3w files, which are encrypted. The maker's site is gone from its old address, and
+      its downloads went with it.
+    alive: false
+  - step: Filament
+    text: XYZprinting PLA spools with an NFC chip. The maker has ended its 3D printing sales.
+    alive: false
+  - step: Printing
+    text: SD card or USB.
+    alive: true
+  - step: Other slicers
+    text: With the 2020 firmware, Cura prints over USB. The miniMover program also sends G-code to it.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: jr-review
+    title: '3D Printing Industry: A Review of the Low-Price, High-Res da Vinci Jr. 3D Printer'
+    url: https://3dprintingindustry.com/news/3d-printer-review-the-just-released-da-vinci-jr-from-xyzprinting-46449
+    kind: review
+    date: '2015-04-15'
+    note: Read 2026-12-24.
+  - id: page-jr
+    title: 'us.xyzprinting.com: da Vinci Jr. 1.0 (archived 2015-03-19)'
+    url: https://web.archive.org/web/20150319044432/http://us.xyzprinting.com:80/us_en/Product/da-Vinci-1.0-Junior
+    kind: manufacturer
+    date: '2015-03-19'
+    note: Read 2026-12-24.
+  - id: cura-news
+    title: 'XYZprinting news: Printing with Cura (archived 2023-11-06)'
+    url: https://web.archive.org/web/20231106163014/https://www.xyzprinting.com/api/website/Api/News/en-US/printing-with-cura
+    kind: manufacturer
+    date: '2020-01-20'
+    note: Read 2026-12-24.
+  - id: repetier
+    title: 'GitHub: luc-github/Repetier-Firmware-0.92'
+    url: https://github.com/luc-github/Repetier-Firmware-0.92
+    kind: community
+    note: Read 2026-12-24. README only.
+  - id: rrf-jr
+    title: 'GitHub: itsyumiki/RepRapFirmware-for-da-vinci-jr-1.0'
+    url: https://github.com/itsyumiki/RepRapFirmware-for-da-vinci-jr-1.0
+    kind: community
+    note: Read 2026-12-24. Repository description only.
+  - id: hack-nfc
+    title: 'Hackaday: Hacking Chipped 3D Printer Filament On The Da Vinci Printer'
+    url: https://hackaday.com/2016/01/12/hacking-chipped-3d-printer-filament-on-the-da-vinci-printer/
+    kind: review
+    date: '2016-01-12'
+    note: Read 2026-12-24.
+  - id: nfc-tags
+    title: 'GitHub: datafx/XYZprinting-Da-Vinci-Jr-NFC-Creation'
+    url: https://github.com/datafx/XYZprinting-Da-Vinci-Jr-NFC-Creation
+    kind: community
+    date: 2023
+    note: Read 2026-12-24. README only.
+  - id: minimover
+    title: 'GitHub: reality-boy/miniMover'
+    url: https://github.com/reality-boy/miniMover
+    kind: community
+    date: 2018
+    note: Read 2026-12-24. README only.
+  - id: decrypt
+    title: 'GitHub: tai/decrypt-xyz3w'
+    url: https://github.com/tai/decrypt-xyz3w
+    kind: community
+    date: '2015-05-12'
+    note: Read 2026-12-24. README only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.
+  - id: xyzprint
+    title: 'GitHub: taylorolsen-vogt/xyzprint'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.

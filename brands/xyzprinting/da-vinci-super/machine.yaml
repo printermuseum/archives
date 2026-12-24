@@ -1,0 +1,119 @@
+id: da-vinci-super
+brand: xyzprinting
+name: da Vinci Super
+tagline: The large da Vinci, 300 mm cube
+summary: The largest da Vinci, with a 300 mm build cube, a 260 °C nozzle and a glass bed heated to 100 °C. It takes other makers' filament
+  and can feed from the front or the back.
+released:
+  confidence: needs-source
+  note: The maker's product data gives no launch date.
+price:
+  value: 2199.95
+  display: US$2,199.95 (product data archived March 2024)
+  unit: USD
+  confidence: sourced
+  sources:
+    - super-page
+    - us-list
+kinematics: other
+kinematics_note: No page read says how the axes move, so the type is left as "other".
+key_facts:
+  - value: 300 mm
+    label: cube build
+  - value: 180 mm/s
+    label: top speed
+flags:
+  open_hardware: none
+  open_hardware_note: Takes other makers' filament. No design files or firmware source from the maker were found on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 300
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - super-page
+  bed:
+    value: Heated glass
+    confidence: sourced
+    sources:
+      - super-page
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - super-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - super-page
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - super-page
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - super-page
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - super-page
+  layer_height:
+    value: 0.02–0.4 mm
+    confidence: sourced
+    sources:
+      - super-page
+workflow:
+  - step: Slicer
+    text: The maker's XYZware Pro. The miniMover program also sends G-code to it over USB.
+    alive: true
+  - step: Filament
+    text: Any maker's 1.75 mm filament of a supported type.
+    alive: true
+  - step: Printing
+    text: A computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: super-page
+    title: 'XYZprinting: da Vinci Super product data (archived 2024-03-10)'
+    url: https://web.archive.org/web/20240310152210/https://www.xyzprinting.com/api/website/Api/Pd/en-US/da-vinci-super
+    kind: manufacturer
+    date: '2024-03-10'
+    note: Read 2026-12-24.
+  - id: us-list
+    title: 'XYZprinting: US product list (archived 2024-03-10)'
+    url: https://web.archive.org/web/20240310152154/https://www.xyzprinting.com/api/website/Api/Pd/en-US/
+    kind: manufacturer
+    date: '2024-03-10'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: minimover
+    title: 'GitHub: reality-boy/miniMover'
+    url: https://github.com/reality-boy/miniMover
+    kind: community
+    date: 2018
+    note: Read 2026-12-24. README only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.

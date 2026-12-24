@@ -1,0 +1,143 @@
+id: da-vinci-mini
+brand: xyzprinting
+name: da Vinci Mini
+aliases:
+  - da Vinci mini w
+tagline: Small Wi-Fi printer under US$300, 2016
+summary: A small printer for home and school, shown at CES in January 2016 at US$269 and on sale from September 2016. It has one button
+  and a coloured light instead of a screen. It uses XYZprinting's PLA spools, which carry a chip.
+released:
+  value: '2016-09-16'
+  display: September 2016 (shown in January 2016)
+  confidence: sourced
+  sources:
+    - mini-news
+price:
+  value: 269
+  display: US$269 when announced
+  unit: USD
+  confidence: sourced
+  sources:
+    - hack-nfc
+    - ces-2016
+  note: The September 2016 report says "under $300".
+successor: da-vinci-mini-w-plus
+kinematics: other
+kinematics_note: No page read says how the axes move, so the type is left as "other".
+key_facts:
+  - value: US$269
+    label: announced price
+  - value: 150 mm
+    label: cube build
+flags:
+  open_hardware: none
+  open_hardware_note: Locked to XYZprinting spools, which carry a contactless (NFC) chip that the printer reads. No design files or
+    firmware source from the maker were found on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 5.9 × 5.9 × 5.9 in (150 mm cube)
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-mini
+      - hack-nfc
+  bed:
+    value: Aluminium
+    confidence: sourced
+    sources:
+      - page-mini
+    note: The page does not say whether it is heated.
+  bed_levelling:
+    value: Automatic calibration
+    confidence: sourced
+    sources:
+      - page-mini
+  connectivity:
+    value: Wi-Fi
+    confidence: sourced
+    sources:
+      - page-mini
+electronics:
+  display:
+    value: None. One button and a coloured status light
+    confidence: sourced
+    sources:
+      - page-mini
+electronics_note: The spool's chip stores its values without encryption, so the old values can be written back.
+firmware:
+  mainboard:
+    name: XYZprinting firmware (closed)
+    confidence: sourced
+    sources:
+      - cura-news
+    note: From January 2020 a firmware update let Cura print to it over USB.
+workflow:
+  - step: Slicer
+    text: XYZware, the maker's own program, writes .3w files, which are encrypted. The maker's site is gone from its old address, and
+      its downloads went with it.
+    alive: false
+  - step: Filament
+    text: XYZprinting PLA spools with an NFC chip. The maker has ended its 3D printing sales.
+    alive: false
+  - step: Printing
+    text: Wi-Fi from XYZware.
+    alive: true
+  - step: Other slicers
+    text: With the 2020 firmware, Cura prints over USB. The miniMover program also sends G-code to it.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mini-news
+    title: '3D Printing Industry: Award Winning da Vinci Mini Out Today'
+    url: https://3dprintingindustry.com/news/award-winning-da-vinci-mini-out-today-95867
+    kind: review
+    date: '2016-09-16'
+    note: Read 2026-12-24.
+  - id: hack-nfc
+    title: 'Hackaday: Hacking Chipped 3D Printer Filament On The Da Vinci Printer'
+    url: https://hackaday.com/2016/01/12/hacking-chipped-3d-printer-filament-on-the-da-vinci-printer/
+    kind: review
+    date: '2016-01-12'
+    note: Read 2026-12-24.
+  - id: ces-2016
+    title: '3D Printing Industry: XYZprinting Brings Arsenal of New 3D Printers to CES 2016'
+    url: https://3dprintingindustry.com/news/64101-64101
+    kind: review
+    date: '2016-01'
+    note: Read 2026-12-24.
+  - id: page-mini
+    title: 'us.xyzprinting.com: da Vinci Mini (archived 2016-09-18)'
+    url: https://web.archive.org/web/20160918212254/http://us.xyzprinting.com:80/us_en/Product/da-Vinci-Mini
+    kind: manufacturer
+    date: '2016-09-18'
+    note: Read 2026-12-24.
+  - id: cura-news
+    title: 'XYZprinting news: Printing with Cura (archived 2023-11-06)'
+    url: https://web.archive.org/web/20231106163014/https://www.xyzprinting.com/api/website/Api/News/en-US/printing-with-cura
+    kind: manufacturer
+    date: '2020-01-20'
+    note: Read 2026-12-24.
+  - id: minimover
+    title: 'GitHub: reality-boy/miniMover'
+    url: https://github.com/reality-boy/miniMover
+    kind: community
+    date: 2018
+    note: Read 2026-12-24. README only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.
+  - id: xyzprint
+    title: 'GitHub: taylorolsen-vogt/xyzprint'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.

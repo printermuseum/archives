@@ -1,0 +1,183 @@
+id: v400
+brand: flsun
+name: V400
+tagline: A 300 mm delta with Klipper from the factory, 2022
+summary: A larger delta, 300 mm across, that came with Klipper firmware and a separate 7-inch control screen, the Speeder Pad. The maker
+  claims 400 mm/s. It was sold early in July 2022 for US$699 and shipped from August.
+released:
+  value: '2022-07'
+  display: July 2022 (pre-sale; shipping from 15 August 2022)
+  confidence: sourced
+  sources:
+    - v4-store
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 849
+      display: US$849 (US$699 in the July 2022 pre-sale)
+      sources:
+        - v4-store
+      note: The maker's store.
+    - value: 899
+      display: US$899
+      sources:
+        - v4-review
+      note: The retail price in the review of 18 July 2022.
+predecessor: super-racer
+kinematics: delta
+key_facts:
+  - value: 300 mm
+    label: print diameter
+  - value: 400 mm/s
+    label: claimed speed
+  - value: Klipper
+    label: from the factory
+flags:
+  open_hardware: unknown
+  open_hardware_note: Design files were not looked for.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 300
+          y: 300
+          z: 410
+        display: 300 mm diameter × 410 mm
+        sources:
+          - v4-specs
+        note: The maker's figure.
+      - value:
+          x: 300
+          y: 300
+          z: 390
+        display: about 390 mm of usable height
+        sources:
+          - v4-review
+        note: What the reviewer could use.
+    note: The bed is round. x and y hold its diameter.
+  bed:
+    value: Heated, removable spring steel with PEI
+    confidence: sourced
+    sources:
+      - v4-specs
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v4-wiki
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v4-wiki
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v4-review
+  hotend:
+    value: Volcano type with a bi-metal heat break
+    confidence: sourced
+    sources:
+      - v4-review
+  extruder:
+    value: One, direct drive, dual gear
+    confidence: sourced
+    sources:
+      - v4-review
+  max_speed:
+    value: 400
+    display: 400 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - v4-store
+    note: The maker's claim.
+  connectivity:
+    value: Wi-Fi
+    confidence: sourced
+    sources:
+      - v4-specs
+electronics:
+  mainboard:
+    confidence: disputed
+    values:
+      - value: MKS Robin Nano 2.0
+        sources:
+          - v4-review
+      - value: MKS Nano v2.1
+        sources:
+          - v4-wiki
+  mcu:
+    value: GD32F103
+    confidence: sourced
+    sources:
+      - v4-review
+  drivers:
+    value: TMC2226
+    confidence: sourced
+    sources:
+      - v4-review
+      - v4-wiki
+  motor_current:
+    value: 1.5–2 A
+    confidence: sourced
+    sources:
+      - v4-wiki
+  display:
+    value: FLSUN Speeder Pad, 7 inch touchscreen
+    confidence: sourced
+    sources:
+      - v4-specs
+      - v4-review
+  motion:
+    value: GT2 belts, 10 mm wide
+    confidence: sourced
+    sources:
+      - v4-wiki
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - v4-store
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: v4-store
+    title: 'flsun3d.com: FLSUN V400 (archived 2022-07-01)'
+    url: https://web.archive.org/web/20220701122155/https://flsun3d.com/products/flsun-v400
+    kind: manufacturer
+    date: '2022-07-01'
+    note: Read 2026-12-24.
+  - id: v4-review
+    title: '3DPrintBeginner: FLSUN V400 review'
+    url: https://3dprintbeginner.com/flsun-v400-review/
+    kind: review
+    date: '2022-07-18'
+    note: Read 2026-12-24.
+  - id: v4-specs
+    title: 'flsun3d.com: V400 more detailed specifications (archived 2022-08-12)'
+    url: https://web.archive.org/web/20220812045849/https://flsun3d.com/blogs/news/flusn-v400-more-detailed-specifications
+    kind: manufacturer
+    date: '2022-07-26'
+    note: Read 2026-12-24.
+  - id: v4-wiki
+    title: 'FLSUN wiki: V400 questions (archived 2024-09-08)'
+    url: https://web.archive.org/web/20240908105654/http://wiki.flsun3d.com/en/home/FAQ/FLSUNV400
+    kind: manufacturer
+    date: '2024-09-08'
+    note: Read 2026-12-24.

@@ -1,0 +1,96 @@
+id: t1
+brand: flsun
+name: T1
+tagline: An enclosed delta with a claimed 1,000 mm/s, 2024
+summary: An enclosed delta launched in July 2024 at US$499. The maker claims 1,000 mm/s and an acceleration of 30,000 mm/s². It has
+  a camera and a high-pressure fan to cool the plastic.
+released:
+  value: '2024-07-21'
+  display: 21 July 2024
+  confidence: sourced
+  sources:
+    - t1-news
+price:
+  value: 599
+  display: US$599 (US$499 until 31 July 2024)
+  unit: USD
+  confidence: sourced
+  sources:
+    - t1-news
+  note: The announcement gives US$499 as US$100 off the normal price.
+kinematics: delta
+frame: enclosed
+key_facts:
+  - value: 1,000 mm/s
+    label: claimed speed
+  - value: US$499
+    label: launch price
+flags:
+  open_hardware: unknown
+  open_hardware_note: Design files were not looked for.
+specs:
+  build_volume:
+    value:
+      x: 260
+      y: 260
+      z: 330
+    display: 260 mm diameter × 330 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - t1-news
+    note: The announcement writes it as 260 × 260 × 330 mm. The bed is round. x and y hold its diameter.
+  bed_levelling:
+    value: Automatic, with two sensors
+    confidence: sourced
+    sources:
+      - t1-news
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - t1-news
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - t1-news
+  extruder:
+    value: One, direct drive, dual gear
+    confidence: sourced
+    sources:
+      - t1-news
+  max_speed:
+    value: 1000
+    display: 1,000 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - t1-news
+    note: The maker's claim.
+  nozzle:
+    confidence: needs-source
+    note: Not in the launch announcement.
+electronics:
+  display:
+    value: 4.3 inch touchscreen
+    confidence: sourced
+    sources:
+      - t1-news
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: t1-news
+    title: '3DPrintBeginner: FLSUN unveils the T1 (sponsored)'
+    url: https://3dprintbeginner.com/flsun-unveils-flsun-t1-the-top-choice-for-beginners
+    kind: listing
+    date: 2024
+    note: Read 2026-12-24. The maker's own announcement, marked as sponsored.

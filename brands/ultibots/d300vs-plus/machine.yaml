@@ -1,0 +1,76 @@
+id: d300vs-plus
+brand: ultibots
+name: D300VS+
+aliases:
+  - D300VS-PLUS
+tagline: The last UltiBots delta
+summary: A revised D300VS, on sale by December 2018. UltiBots also sold an upgrade from the older version. The files on GitHub show
+  stiffer lower corners for 2040 extrusion, a plate for the E3D Aero extruder and mounts for a PanelDue screen.
+released:
+  value: 2018
+  display: on sale by December 2018
+  confidence: sourced
+  sources:
+    - home-2018
+  note: The GitHub repository was made on 6 November 2017.
+price:
+  confidence: needs-source
+  note: The home page of 17 December 2018 lists it without a readable price.
+predecessor: d300vs
+kinematics: delta
+frame: V-Slot aluminium extrusion, 2040 at the lower corners
+flags:
+  open_hardware: full
+  open_hardware_note: The files, with STEP, are on GitHub under GPL-3.0.
+  maker_closed: Web store gone by January 2021
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The product page is not in the Wayback Machine in a readable form. The store home pages, the GitHub file list and the README
+      do not give it. Copies of the product page from 2025 show only a robot check.
+  extruder:
+    value: E3D Aero on the head
+    confidence: sourced
+    sources:
+      - d300p-repo
+    note: From the file names. The repository also may hold other options.
+electronics:
+  display:
+    value: PanelDue 5i or 7i
+    confidence: sourced
+    sources:
+      - d300p-repo
+    note: From the file names of the mounts.
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    version: 1.19.2
+    confidence: sourced
+    sources:
+      - d300p-repo
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: Maker CAD is in GitHub Verohomie/D300VS-PLUS, commit afd24963ac5b079092922d80f7c8ae78d3274d67. It has a STEP folder.
+sources:
+  - id: home-2018
+    title: 'ultibots.com: home page (archived 2018-12-17)'
+    url: https://web.archive.org/web/20181217182354/https://www.ultibots.com/
+    kind: manufacturer
+    date: '2018-12-17'
+    note: Read 2026-12-24.
+  - id: d300p-repo
+    title: 'GitHub: Verohomie/D300VS-PLUS'
+    url: https://github.com/Verohomie/D300VS-PLUS/tree/afd24963ac5b079092922d80f7c8ae78d3274d67
+    kind: source-code
+    date: '2018-11-08'
+    note: Read 2026-12-24. README and file list only.
+  - id: home-2021
+    title: 'ultibots.com: expired domain page (archived 2021-01-22)'
+    url: https://web.archive.org/web/20210122153121/http://www.ultibots.com/
+    kind: archive
+    date: '2021-01-22'
+    note: Read 2026-12-24.

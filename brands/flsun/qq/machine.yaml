@@ -1,0 +1,64 @@
+id: qq
+brand: flsun
+name: QQ
+tagline: FLSUN's mostly pre-built delta, on sale in 2018
+summary: A delta printer that FLSUN sold mostly put together, with a touchscreen. It was on the maker's site in August 2018 with a print
+  area of 260 mm across and 370 mm high.
+released:
+  confidence: needs-source
+  note: On the maker's site by August 2018. No page read gives a launch date.
+successor: qq-s
+kinematics: delta
+key_facts:
+  - value: 260 mm
+    label: print diameter
+  - value: 370 mm
+    label: print height
+flags:
+  open_hardware: unknown
+  open_hardware_note: Design files were not looked for.
+specs:
+  build_volume:
+    value:
+      x: 260
+      y: 260
+      z: 370
+    display: 260 mm diameter × 370 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - qq-page
+    note: The bed is round. x and y hold its diameter.
+  layer_height:
+    value: 0.05 mm at the finest
+    confidence: sourced
+    sources:
+      - qq-page
+  nozzle:
+    confidence: needs-source
+    note: Not on the maker's 2018 page, which has only four lines.
+electronics:
+  display:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - qq-page
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: qq-page
+    title: 'flsun3d.com: FLSUN-QQ (archived 2018-08-26)'
+    url: https://web.archive.org/web/20180826042120/http://flsun3d.com/prd-2.html
+    kind: manufacturer
+    date: '2018-08-26'
+    note: Read 2026-12-24.
+  - id: products-2018
+    title: 'flsun3d.com: products (archived 2018-08-25)'
+    url: https://web.archive.org/web/20180825232857/http://flsun3d.com/products.html
+    kind: manufacturer
+    date: '2018-08-25'
+    note: Read 2026-12-24.

@@ -1,0 +1,201 @@
+id: rostock
+brand: kossel
+name: Rostock
+tagline: Johann Rocholl's delta RepRap, 2012
+summary: A delta 3D printer that Johann Rocholl designed and built in Seattle in early 2012 and shared as an open design. Three carriages
+  run up and down fixed towers and carry the print head on six arms. The bed never moves. The Rostock MAX and the Kossel both come from
+  it.
+released:
+  value: '2012-02-06'
+  display: 6 February 2012 (posted on Thingiverse)
+  confidence: sourced
+  sources:
+    - thing
+    - blog
+  note: The files went on GitHub on 10 February 2012.
+price:
+  value: 500
+  display: under US$500 in parts (design goal)
+  unit: USD
+  confidence: sourced
+  sources:
+    - thing
+    - rostock-repo
+successor: mini-kossel
+kinematics: delta
+built_on:
+  relation: derived
+  name: Helium Frog Delta
+  note: Rocholl calls it the closest ancestor.
+  sources:
+    - thing
+    - rostock-repo
+    - wiki-rostock
+frame: plywood top and bottom plates, 12 × 12 in, joined by six smooth rods that form three towers
+key_facts:
+  - value: '2012'
+    label: first shared
+  - value: '3'
+    label: fixed towers
+  - value: 800 mm/s
+    label: travel speed goal
+flags:
+  open_hardware: full
+  open_hardware_note: The OpenSCAD source is on GitHub. Thingiverse and the RepRap wiki give the licence as GPL. The GitHub repository
+    itself has no licence file that GitHub recognises.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 200
+          y: 200
+          z: 200
+        display: 200 × 200 × 200 mm (design goal)
+        sources:
+          - thing
+        note: April 2012. The page says the height can be doubled with longer belts.
+      - value:
+          x: 200
+          y: 200
+          z: 400
+        display: 200 × 200 × 400 mm (design goal)
+        sources:
+          - rostock-repo
+          - wiki-rostock
+      - value:
+          x: 228.6
+          y: 228.6
+          z: 400
+        display: about 9 in (228.6 mm) diameter
+        sources:
+          - wiki-rostock
+        note: The circle the wiki says it prints within. The height is the design goal.
+    note: These are goals for a self-built design, given as a square bed and as a circle. For the circle, x and y hold the diameter.
+  bed:
+    value: Heated glass, 200 × 200 mm
+    confidence: sourced
+    sources:
+      - thing
+      - wiki-rostock
+    note: On Rocholl's own prototype the heater wires were not connected, according to the wiki.
+  hotend:
+    value: MakerGear, for 1.75 mm filament
+    confidence: sourced
+    sources:
+      - thing
+      - rostock-repo
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - thing
+      - rostock-repo
+  nozzle:
+    confidence: needs-source
+    note: Not given on Thingiverse, in the repository's README or on the RepRap wiki.
+  extruder:
+    value: One, Bowden
+    confidence: sourced
+    sources:
+      - thing
+      - wiki-rostock
+  homing:
+    value: Mechanical endstops, three at the top. The prototype also had three at the bottom.
+    confidence: sourced
+    sources:
+      - thing
+  max_speed:
+    value: 800
+    display: 800 mm/s travel (design goal)
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - thing
+      - rostock-repo
+    note: A video of July 2012 gives 50 mm/s for walls, 100 mm/s for infill and 600 mm/s for travel.
+  footprint:
+    confidence: disputed
+    values:
+      - value: 12 × 12 in (305 × 305 mm)
+        sources:
+          - thing
+      - value: 300 × 350 mm
+        sources:
+          - wiki-rostock
+electronics:
+  mainboard:
+    value: Builder's choice; RAMPS 1.4 on the wiki's build
+    confidence: sourced
+    sources:
+      - wiki-rostock
+  motion:
+    confidence: disputed
+    values:
+      - value: 40 steps/mm (design goal)
+        sources:
+          - thing
+        note: April 2012.
+      - value: 100 steps/mm (design goal)
+        sources:
+          - rostock-repo
+        note: README, October 2012.
+      - value: at least 30 steps/mm
+        sources:
+          - wiki-rostock
+    note: All agree on three NEMA 17 motors, closed GT2 belt loops, LM8UU bearings and 8 mm rods 762 mm long.
+electronics_note: The diagonal arms are 250 mm long on the wiki's build.
+firmware:
+  mainboard:
+    name: Marlin, changed for delta motion
+    confidence: sourced
+    sources:
+      - blog
+      - marlin-repo
+    note: The first tests used a Python script to work out the moves. Rocholl's changed Marlin followed on 2 September 2012.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: The design is OpenSCAD source and STL files in GitHub jcrocholl/rostock, commit 27bc4869d3e270699748a0a9c76230de57524253. No
+    STEP file is listed.
+sources:
+  - id: thing
+    title: 'Thingiverse: Rostock (delta robot 3D printer) by Johann (archived 2012-04-28)'
+    url: https://web.archive.org/web/20120428200803/http://www.thingiverse.com:80/thing:17175
+    kind: community
+    date: '2012-02-06'
+    note: Read 2026-12-24. The page is dated 6 February 2012; the archived copy is from 28 April 2012.
+  - id: blog
+    title: 'Johann Rocholl''s blog: Deltabot'
+    url: https://deltabot.tumblr.com/
+    kind: community
+    note: Read 2026-12-24. Posts from 2012 to 2014.
+  - id: rostock-repo
+    title: 'GitHub: jcrocholl/rostock'
+    url: https://github.com/jcrocholl/rostock/tree/27bc4869d3e270699748a0a9c76230de57524253
+    kind: source-code
+    date: '2012-10-10'
+    note: Read 2026-12-24. README and file list only.
+  - id: wiki-rostock
+    title: 'RepRap wiki: Rostock'
+    url: https://reprap.org/wiki/Rostock
+    kind: community
+    date: '2016-10-21'
+    note: Read 2026-12-24. Last edited 21 October 2016.
+  - id: marlin-repo
+    title: 'GitHub: jcrocholl/Marlin'
+    url: https://github.com/jcrocholl/Marlin
+    kind: source-code
+    note: Read 2026-12-24. List of branches only.
+  - id: video-klein
+    title: 'YouTube, Johann Rocholl: Klein Bottle printed on Rostock'
+    url: https://www.youtube.com/watch?v=nkAwOxA0lq8
+    kind: community
+    date: '2012-07-17'
+    note: Read 2026-12-24. Description only.

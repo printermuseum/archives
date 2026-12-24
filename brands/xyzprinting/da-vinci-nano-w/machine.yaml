@@ -1,0 +1,113 @@
+id: da-vinci-nano-w
+brand: xyzprinting
+name: da Vinci nano w
+tagline: The nano with Wi-Fi
+summary: A da Vinci nano with Wi-Fi, for printing from a tablet. The bed and weight are the same.
+released:
+  confidence: needs-source
+  note: The maker's product data gives no launch date.
+predecessor: da-vinci-nano
+kinematics: other
+kinematics_note: No page read says how the axes move, so the type is left as "other".
+key_facts:
+  - value: 120 mm
+    label: cube build
+  - value: 10 lb
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: No page read says whether its spools carry a chip. No design files or firmware source from the maker were found
+    on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: 4.7 × 4.7 × 4.7 in (120 mm cube)
+    unit: mm
+    confidence: sourced
+    sources:
+      - us-list
+  bed:
+    value: Removable
+    confidence: sourced
+    sources:
+      - us-list
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - us-list
+  max_speed:
+    value: 70
+    display: 70 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - us-list
+  layer_height:
+    value: 0.1–0.4 mm
+    confidence: sourced
+    sources:
+      - us-list
+  weight:
+    value: 4.5
+    display: 10 lb (4.5 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - us-list
+  connectivity:
+    value: Wi-Fi
+    confidence: sourced
+    sources:
+      - us-list
+firmware:
+  mainboard:
+    name: XYZprinting firmware (closed)
+    confidence: sourced
+    sources:
+      - cura-news
+    note: From January 2020 a firmware update let Cura print to it over USB.
+workflow:
+  - step: Slicer
+    text: The maker's XYZprint. The maker's site is gone from its old address, and its downloads went with it.
+    alive: false
+  - step: Other slicers
+    text: With the 2020 firmware, Cura prints over USB. The miniMover program also sends G-code to it.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: us-list
+    title: 'XYZprinting: US product list (archived 2024-03-10)'
+    url: https://web.archive.org/web/20240310152154/https://www.xyzprinting.com/api/website/Api/Pd/en-US/
+    kind: manufacturer
+    date: '2024-03-10'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: cura-news
+    title: 'XYZprinting news: Printing with Cura (archived 2023-11-06)'
+    url: https://web.archive.org/web/20231106163014/https://www.xyzprinting.com/api/website/Api/News/en-US/printing-with-cura
+    kind: manufacturer
+    date: '2020-01-20'
+    note: Read 2026-12-24.
+  - id: minimover
+    title: 'GitHub: reality-boy/miniMover'
+    url: https://github.com/reality-boy/miniMover
+    kind: community
+    date: 2018
+    note: Read 2026-12-24. README only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.
+  - id: xyzprint
+    title: 'GitHub: taylorolsen-vogt/xyzprint'
+    url: https://github.com/taylorolsen-vogt/xyzprint
+    kind: community
+    date: 2026
+    note: Read 2026-12-24. README only.

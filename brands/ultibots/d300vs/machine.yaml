@@ -1,0 +1,74 @@
+id: d300vs
+brand: ultibots
+name: D300VS
+aliases:
+  - D300VS
+tagline: A larger UltiBots delta kit, US$999.95 in 2017
+summary: UltiBots' larger delta kit, on sale for US$999.95 in June 2017. The files are on GitHub, with a STEP folder and firmware for
+  Duet boards. Most of its sizes could not be found in a page that still opens.
+released:
+  confidence: needs-source
+  note: On sale by 3 June 2017. The GitHub repository was made on 24 November 2016. No page read gives a launch date.
+price:
+  value: 999.95
+  display: US$999.95 (kit, June 2017)
+  unit: USD
+  confidence: sourced
+  sources:
+    - home-2017
+predecessor: kossel-250-v-slot
+successor: d300vs-plus
+kinematics: delta
+frame: V-Slot aluminium extrusion
+key_facts:
+  - value: US$999.95
+    label: kit, 2017
+flags:
+  open_hardware: full
+  open_hardware_note: The files, with STEP, are on GitHub under GPL-3.0.
+  maker_closed: Web store gone by January 2021
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The product page is not in the Wayback Machine in a readable form. The store home pages, the GitHub file list and the README
+      do not give it. The name suggests 300 mm but that is not a source.
+electronics:
+  mainboard:
+    value: Duet
+    confidence: sourced
+    sources:
+      - d300-repo
+    note: The repository holds Duet firmware. The store sold the Duet Ethernet at the time.
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    version: 1.18.1 and 1.19.2
+    confidence: sourced
+    sources:
+      - d300-repo
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: Maker CAD is in GitHub Verohomie/D300VS, commit 573548fa3d556d27b4ada9188b288374261ba7c7. It has a STEP folder.
+sources:
+  - id: home-2017
+    title: 'ultibots.com: home page (archived 2017-06-03)'
+    url: https://web.archive.org/web/20170603215520/https://www.ultibots.com/
+    kind: manufacturer
+    date: '2017-06-03'
+    note: Read 2026-12-24.
+  - id: d300-repo
+    title: 'GitHub: Verohomie/D300VS'
+    url: https://github.com/Verohomie/D300VS/tree/573548fa3d556d27b4ada9188b288374261ba7c7
+    kind: source-code
+    date: '2017-11-06'
+    note: Read 2026-12-24. README and file list only.
+  - id: home-2021
+    title: 'ultibots.com: expired domain page (archived 2021-01-22)'
+    url: https://web.archive.org/web/20210122153121/http://www.ultibots.com/
+    kind: archive
+    date: '2021-01-22'
+    note: Read 2026-12-24.

@@ -1,0 +1,126 @@
+id: da-vinci-1-0-pro
+brand: xyzprinting
+name: da Vinci 1.0 Pro
+aliases:
+  - da Vinci Pro
+  - da Vinci Professional
+tagline: The first da Vinci to take other makers' filament
+summary: Announced in September 2015 as XYZprinting's first printer for other makers' filament. It keeps the 200 mm build cube and adds
+  an aluminium heated bed and Wi-Fi. It accepts G-code from other slicers.
+released:
+  value: '2015-09-24'
+  display: September 2015 (announced)
+  confidence: sourced
+  sources:
+    - pro-news
+price:
+  value: 699
+  display: US$699 (March 2016)
+  unit: USD
+  confidence: sourced
+  sources:
+    - pro-review
+  note: US$449.95 in the product data archived in March 2024.
+kinematics: cartesian-bed-z
+kinematics_note: Not confirmed. No page read for this model says how the axes move. The type is taken from a 2022 review of the later
+  Pro EVO. It describes a head that moves in X and Y over a bed that moves in Z, "in line with its predecessors".
+frame: enclosed case
+key_facts:
+  - value: First
+    label: open-filament da Vinci
+  - value: US$699
+    label: price, 2016
+flags:
+  open_hardware: none
+  open_hardware_note: Takes other makers' filament. No design files or firmware source from the maker were found on the pages read.
+  maker_closed: Maker left 3D printing in 2023
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - pro-news
+      - us-list
+  bed:
+    value: Heated aluminium
+    confidence: sourced
+    sources:
+      - us-list
+      - pro-review
+  layer_height:
+    value: 0.02–0.4 mm
+    confidence: sourced
+    sources:
+      - us-list
+    note: The September 2015 announcement gives 0.1 mm layers.
+  extruder:
+    value: One
+    confidence: sourced
+    sources:
+      - pro-news
+  connectivity:
+    value: Wi-Fi
+    confidence: sourced
+    sources:
+      - pro-news
+      - us-list
+firmware:
+  mainboard:
+    name: XYZprinting firmware (closed)
+    confidence: sourced
+    sources:
+      - repetier
+      - klipper-pro
+    note: The community Repetier firmware must not be used on this model. A Klipper setup for it has been published.
+workflow:
+  - step: Slicer
+    text: Cura and Slic3r. The printer accepts plain G-code.
+    alive: true
+  - step: Filament
+    text: Any maker's 1.75 mm filament of a supported type.
+    alive: true
+  - step: Printing
+    text: Wi-Fi from a computer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: pro-news
+    title: '3D Printing Industry: XYZprinting Announces da Vinci Pro 3D Printer with 3rd Party Filament Support'
+    url: https://3dprintingindustry.com/news/xyzprinting-announces-da-vinci-pro-3d-printer-with-3rd-party-filament-support-58221
+    kind: review
+    date: '2015-09-24'
+    note: Read 2026-12-24.
+  - id: pro-review
+    title: '3D Printing Industry: 3D Printer Review: Are 3rd-Party Filaments a Party with the da Vinci 1.0 Pro?'
+    url: https://3dprintingindustry.com/news/review-xyzprinting-da-vinci-pro-67618
+    kind: review
+    date: '2016-03-02'
+    note: Read 2026-12-24.
+  - id: us-list
+    title: 'XYZprinting: US product list (archived 2024-03-10)'
+    url: https://web.archive.org/web/20240310152154/https://www.xyzprinting.com/api/website/Api/Pd/en-US/
+    kind: manufacturer
+    date: '2024-03-10'
+    note: Read 2026-12-24. The data behind the maker's product pages.
+  - id: repetier
+    title: 'GitHub: luc-github/Repetier-Firmware-0.92'
+    url: https://github.com/luc-github/Repetier-Firmware-0.92
+    kind: community
+    note: Read 2026-12-24. README only.
+  - id: klipper-pro
+    title: 'GitHub: RenanEspinar/Klipper---XYZ-Davinci-Pro-V1.0'
+    url: https://github.com/RenanEspinar/Klipper---XYZ-Davinci-Pro-V1.0
+    kind: community
+    note: Read 2026-12-24. Repository description only.
+  - id: closing
+    title: 'xyzprinting.com: home page with the closing notice (archived 2025-02-06)'
+    url: https://web.archive.org/web/20250206205216/https://www.xyzprinting.com/
+    kind: manufacturer
+    date: '2024-12-01'
+    note: Read 2026-12-24. The notice is dated 1 December 2024.
