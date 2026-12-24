@@ -163,7 +163,7 @@ function page(url, { title, desc, body, image, cls = '' }) {
 <body class="${cls}" data-base="${BASE}"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="name" href="${BASE}">Printer Museum <span>Archives</span></a>
 <nav aria-label="Main">${NAV.map(([u, l]) => `<a href="${BASE}${u}"${at === u ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-<form action="${BASE}search/" role="search"><input type="search" name="q" placeholder="Find a printer" aria-label="Find a printer, brand or file"></form></header>
+<form action="${BASE}search/" role="search"><input type="search" name="q" placeholder="Search" aria-label="Find a printer, brand or file"></form></header>
 <main id="main">${body}</main>
 <footer><p>Printer Museum Archives. Data under <a href="${REPO}/blob/main/LICENSE-DATA.md">CC BY-SA 4.0</a>; archived files keep their makers' licences.</p><p><a href="${REPO}">Source on GitHub</a> <a href="${REPO}/issues/new/choose">Add or correct something</a> <a href="${BASE}api/v1/index.json">JSON API</a></p></footer></body></html>`;
   const dir = path.join(out, url);
@@ -258,8 +258,8 @@ async function machine(key) {
   const el = rows(m.electronics, F.electronics, S), soft = rows(fw, { mainboard: { label: 'Firmware' }, display: { label: 'Screen firmware' } }, S);
   el.html += soft.html; el.missing.push(...soft.missing);
   const shape = `${m.kinematics === 'other' ? '' : `<div class="fact"><dt>Motion</dt><dd>${esc(F.kinematics[m.kinematics] || m.kinematics)}</dd></div>`}${m.frame ? `<div class="fact"><dt>Frame</dt><dd>${esc(m.frame)}</dd></div>` : ''}${relatives(m, S)}`;
-  let body = `<header class="hero"><div class="plinth">${main ? `<img src="${main[1].url}" width="${main[1].w}" height="${main[1].h}" alt="${esc(main[0].alt || main[0].caption)}">` : '<span class="nopic">No picture yet. <a href="' + REPO + '/issues/new/choose">Have one?</a></span>'}</div>
-  <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.15)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div></header>`;
+  let body = `<header class="hero${main ? '' : ' bare'}">${main ? `<div class="plinth"><img src="${main[1].url}" width="${main[1].w}" height="${main[1].h}" alt="${esc(main[0].alt || main[0].caption)}"></div>` : ''}
+  <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.15)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${main ? '' : `<p class="nopic">No picture yet. <a href="${REPO}/issues/new/choose">Have one?</a></p>`}</div></header>`;
   const top = body; body = `<section class="prose">${paras(m.summary)}</section>${m.safety.length ? `<section class="safety"><h2>Safety</h2><ul>${m.safety.map((x) => `<li>${inline(x.text)}${cite(x, S)}</li>`).join('')}</ul></section>` : ''}`; const start = body.length;
   const vs = m.model.versions || [];
   if (vs.length) {
