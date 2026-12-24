@@ -1,0 +1,73 @@
+id: v1
+brand: positron
+name: V1
+aliases: [Positron V1]
+tagline: A folding printer that prints upside down, 2021
+summary: The first Positron, by Kralyn. The hotend sits below a clear glass bed and prints upward, and the part hangs from
+  the glass. The gantry lies flat on an aluminium base, set at an angle to use the space. The Z axis comes off and lies
+  on top, so the printer fits in the box of a filament spool. Hackaday showed it in August 2021. A second version was drawn
+  but not brought out; the V3 came next.
+released:
+  value: '2021-08-03'
+  display: By 3 August 2021
+  confidence: sourced
+  sources: [had21]
+  note: The date of the Hackaday article.
+price:
+  confidence: needs-source
+  note: Hackaday gives no price.
+successor: v3
+successor_note: 'The V2 was left out: it did not make the cut.'
+kinematics: hbot
+kinematics_note: Hackaday called it an H-bot style gantry in 2021 and a CoreXY-style drive in 2022.
+frame: Thick aluminium base plate
+key_facts:
+- value: 175 × 176
+  label: mm print area
+- value: '1'
+  label: filament box holds it
+- value: '2021'
+  label: shown
+flags:
+  open_hardware: full
+  open_hardware_note: Creative Commons BY-NC.
+specs:
+  build_volume:
+    value: {x: 175, y: 176, z: 125}
+    display: 175 × 176 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources: [had21]
+  bed:
+    value: Clear glass with a heating film, above the hotend
+    confidence: sourced
+    sources: [had21]
+  hotend:
+    value: Own design; the filament turns 90 degrees before the nozzle
+    confidence: sourced
+    sources: [had21]
+electronics:
+  motion:
+    value: Synchromesh timing cables; linear rails
+    confidence: sourced
+    sources: [had21]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: Hackaday says the files were linked under the video. The link was not followed.
+sources:
+- id: had21
+  title: 'Hackaday: Strangest Upside-Down 3D Printer Fits In A Filament Box'
+  url: https://hackaday.com/2021/08/03/strangest-upside-down-3d-printer-fits-in-a-filament-box/
+  kind: review
+  date: '2021-08-03'
+  note: Read 24 December 2026.
+- id: had22
+  title: 'Hackaday: Portable 3D Printer Gets Even Smaller, Faster, Better'
+  url: https://hackaday.com/2022/05/20/portable-3d-printer-gets-even-smaller-faster-better/
+  kind: review
+  date: '2022-05-20'
+  note: Read 24 December 2026.

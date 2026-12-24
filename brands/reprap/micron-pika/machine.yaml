@@ -1,0 +1,130 @@
+id: micron-pika
+brand: reprap
+name: RepRapMicron PIKA
+aliases: [μRepRap PIKA]
+tagline: The micron printer whose table prints in one piece, 2026
+summary: 'The version of μRepRap that Vik Olliver now recommends. The name stands for Print In-place Kinematic Assembly:
+  the table that moves in X and Y comes off a normal 3D printer in one piece. It was shown on 9 February 2026 and first
+  built on 23 February. With a fine probe it has put down drops of UV resin 4 μm wide. It was still changing at the end
+  of 2026.'
+process: other
+variants:
+- id: v0-01
+  name: V0.01
+  differences: 10 March 2026. Stiffer and simpler to put together.
+  sources: [blog-pika-001]
+- id: v0-02
+  name: V0.02
+  differences: April 2026. 24 parts fewer. This is the version with full instructions.
+  sources: [blog-pika-002, github-micron-wiki]
+- id: v0-03
+  name: V0.03
+  differences: In progress since 1 November 2026. The axis drivers no longer fit Maus.
+  sources: [blog-pika-003]
+released:
+  value: '2026-03-10'
+  display: 10 March 2026 (V0.01)
+  confidence: sourced
+  sources: [blog-pika-001]
+  note: Files were on GitHub from 9 February 2026.
+price:
+  confidence: needs-source
+  note: Self-sourced. No parts list with prices was found.
+predecessor: micron-maus
+kinematics: other
+kinematics_note: A printed-in-place flexure table for X and Y and a Z tower, each pushed by a printed axis driver.
+frame: Printed parts on a 10 mm grid with M3 screws
+key_facts:
+- value: 8 mm
+  label: movement on each axis
+- value: 1 μm
+  label: repeatable positioning, about
+- value: 4 μm
+  label: smallest resin drops
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL-3.0 licence file. Designer: Vik Olliver. Source: github.com/VikOlliver/RepRapMicron, folder pika.'
+specs:
+  build_volume:
+    value: {x: 8, y: 8, z: 8}
+    display: About 8 × 8 × 8 mm
+    unit: mm
+    confidence: sourced
+    sources: [github-micron, github-micron-wiki]
+  resin:
+    value: UV nail gel by probe, or standard resin cured through an optical fibre
+    confidence: sourced
+    sources: [github-micron]
+  xy_resolution:
+    value: 1
+    display: About 1 μm repeatable, 10 μm or better accuracy
+    unit: μm
+    confidence: sourced
+    sources: [github-micron-wiki]
+  layer_height:
+    value: 0.004
+    display: 4 μm on a 0.5 mm test boat
+    unit: mm
+    confidence: sourced
+    sources: [github-micron-wiki]
+electronics:
+  motion:
+    value: NEMA 17 motors
+    confidence: sourced
+    sources: [github-micron]
+firmware:
+  mainboard:
+    name: GRBL
+    confidence: sourced
+    sources: [github-micron]
+workflow:
+- step: Slicer
+  text: PrusaSlicer or a similar program. A Python script then cuts the lines into dots for the probe.
+  alive: true
+model:
+  status: wanted
+  note: OpenSCAD source in the pika folder of github.com/VikOlliver/RepRapMicron, commit b8e00b3408d36e5b24e5c5c0c51ccab95eee705e.
+    V0.02 is tag PIKA_V0.02, commit 70ad585ea8424484e87e5d9d834b692cff774e01. No separate parts list was found in the folder.
+    Ready STL files are on Printables, model 1692745.
+sources:
+- id: blog-pika-001
+  title: 'RepRap blog: PIKA V0.01'
+  url: http://blog.reprap.org/2026/03/pika-v001-more-rigid-and-simpler.html
+  kind: manufacturer
+  date: '2026-03-10'
+  note: Read 24 December 2026.
+- id: blog-pika-002
+  title: 'RepRap blog: PIKA V0.02 improvements'
+  url: http://blog.reprap.org/2026/04/pika-v002-improvements.html
+  kind: manufacturer
+  date: '2026-04-08'
+  note: Read 24 December 2026.
+- id: github-micron-wiki
+  title: 'GitHub wiki: RepRapMicron'
+  url: https://github.com/VikOlliver/RepRapMicron/wiki
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: blog-pika-003
+  title: 'RepRap blog: PIKA entering V0.03'
+  url: http://blog.reprap.org/2026/11/pika-entering-v003.html
+  kind: manufacturer
+  date: '2026-11-01'
+  note: Read 24 December 2026.
+- id: github-micron
+  title: 'GitHub: VikOlliver/RepRapMicron'
+  url: https://github.com/VikOlliver/RepRapMicron/tree/b8e00b3408d36e5b24e5c5c0c51ccab95eee705e
+  kind: source-code
+  date: '2026-12-07'
+  note: The readme and maus/Maus_C_V003_BOM.csv, at commit b8e00b3. Read 24 December 2026.
+- id: blog-pika
+  title: 'RepRap blog: Introducing PIKA'
+  url: http://blog.reprap.org/2026/02/introducing-pika-print-in-place.html
+  kind: manufacturer
+  date: '2026-02-09'
+  note: Read 24 December 2026.
+- id: blog-pika-build
+  title: 'RepRap blog: PIKA, first build'
+  url: http://blog.reprap.org/2026/02/pika-first-build.html
+  kind: manufacturer
+  date: '2026-02-23'
+  note: Read 24 December 2026.

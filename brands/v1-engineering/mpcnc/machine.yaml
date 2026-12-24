@@ -1,0 +1,102 @@
+id: mpcnc
+brand: v1-engineering
+name: MPCNC
+aliases: [Mostly Printed CNC]
+tagline: A CNC machine of tubes and printed parts that can also print
+summary: 'The Mostly Printed CNC by Ryan Zellars. Electrical conduit or other steel tube is the frame and the rails; most
+  other parts are printed. It is made to move any tool: a router, a laser, a knife, a pen or an extruder. With an extruder
+  it is a 3D printer. The table stays still and the tool moves in all three directions. The builder picks the size. The
+  Burly version is from 2016; the Primo version followed it.'
+variants:
+- id: burly
+  name: Burly
+  differences: From 2016.
+  sources: [intro, burly]
+- id: primo
+  name: Primo
+  differences: The present version. Files on GitHub since August 2020.
+  sources: [intro, gh]
+released:
+  value: '2016'
+  display: 2016 (Burly version)
+  confidence: sourced
+  sources: [intro]
+  note: Earlier versions are not dated on the pages that were read.
+price:
+  value: 450
+  display: Under US$450
+  confidence: sourced
+  sources: [intro]
+  note: With a tool, and printed parts made at home. US$577 with bought printed parts. The Burly version was under US$370,
+    with US$53 counted for a tool such as an extruder.
+kinematics: other
+kinematics_note: The table stays still. Two motors each move X and Y, and one moves Z.
+frame: Steel conduit or stainless tube, with printed corners
+key_facts:
+- value: '5'
+  label: NEMA 17 motors
+- value: US$450
+  label: or less in parts
+- value: '2016'
+  label: Burly version
+flags:
+  open_hardware: partial
+  open_hardware_note: The documentation is Creative Commons BY-SA. The design files have a licence of their own on the V1
+    Engineering shop, which could not be opened. Tom Sanladerer wrote in 2019 that the designer called the MPCNC parts Creative
+    Commons Attribution Non-Commercial.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Set by the builder. The kit has belt for 780 mm of X and Y together, such as 390 × 390 mm.
+  bed:
+    confidence: needs-source
+    note: None is listed. The machine stands on a table.
+  extruder:
+    value: One of the tools it can carry; none is included
+    confidence: sourced
+    sources: [burly]
+electronics:
+  mainboard:
+    value: Any board with at least three drivers; the kit has the Jackpot CNC board
+    confidence: sourced
+    sources: [intro]
+  motion:
+    value: Ball bearings on steel tube; belts on X and Y
+    confidence: sourced
+    sources: [intro, burly]
+electronics_note: The Burly page suggests UltiMachine boards or a RAMPS 1.4. Tom Sanladerer used a Duet 2 WiFi in 2019.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STL files of the Primo are on GitHub, one set for each tube size.
+sources:
+- id: intro
+  title: 'V1 Engineering documentation: introduction to the MPCNC'
+  url: https://docs.v1e.com/mpcnc/intro/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: burly
+  title: 'V1 Engineering documentation: MPCNC, previous version (Burly)'
+  url: https://docs.v1e.com/mpcnc/burly/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: gh
+  title: 'GitHub: V1EngineeringInc/MPCNC_Primo'
+  url: https://github.com/V1EngineeringInc/MPCNC_Primo
+  kind: source-code
+  date: '2022-02-21'
+  note: List of files. Started on 29 August 2020. Read 24 December 2026.
+- id: toms
+  title: 'Tom''s 3D: The MPCNC Build List'
+  url: https://toms3d.org/2019/08/24/the-mpcnc-build-list/
+  kind: review
+  date: '2019-08-24'
+  note: Read 24 December 2026.
+- id: dhome
+  title: 'V1 Engineering documentation: home page'
+  url: https://docs.v1e.com/
+  kind: manufacturer
+  note: The contributors section names the designer. Read 24 December 2026.

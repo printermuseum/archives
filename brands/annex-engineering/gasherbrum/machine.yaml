@@ -1,0 +1,101 @@
+id: gasherbrum
+brand: annex-engineering
+name: Gasherbrum (K3)
+aliases: [K3]
+tagline: 'The small one: a 180 mm printer with four XY motors'
+summary: 'The small printer of the K series, with a print space of about 180 mm. Like the larger ones it has two motors
+  for X and two for Y, with belts as short as possible. The belts are 9 mm wide here. It can be open or closed. Few parts
+  are printed, in ABS or ASA. It was still being worked on in 2026: the read me file is for release 1.1, and release 1.2
+  is in the repository.'
+variants:
+- id: r1
+  name: Release 1
+  differences: 11 July 2022.
+  sources: [k3]
+- id: r1-1
+  name: Release 1.1
+  differences: 14 November 2022.
+  sources: [k3]
+- id: r1-2
+  name: Release 1.2
+  differences: Beta on 12 July 2023.
+  sources: [k3]
+released:
+  value: '2022-07-11'
+  display: 11 July 2022 (release 1)
+  confidence: sourced
+  sources: [k3]
+  note: The first beta is from 23 September 2021.
+price:
+  confidence: needs-source
+  note: No price is given in the read me file. The parts list is a spreadsheet that did not open without a sign-in.
+kinematics: other
+kinematics_note: Two motors pull the X axis and two pull the Y axis, each with a short belt. The page calls it a new design
+  after the Hypercube Overkill project. The bed moves in Z.
+frame: 2020 aluminium extrusion, open or closed
+key_facts:
+- value: 180 mm
+  label: cube
+- value: '4'
+  label: XY motors
+- value: 9 mm
+  label: belts
+flags:
+  open_hardware: partial
+  open_hardware_note: Its own licence. You may build, change and share the design for no money. You may not sell it.
+specs:
+  build_volume:
+    value: {x: 180, y: 180, z: 180}
+    display: About 180 × 180 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [k3]
+  bed:
+    value: Mains heater under a MIC6 aluminium plate; magnetic sheet or glass
+    confidence: sourced
+    sources: [k3]
+  extruder:
+    value: 'Direct drive: Sherpa Mini, Sherpa Micro or Folded Ascender'
+    confidence: sourced
+    sources: [k3]
+  hotend:
+    confidence: needs-source
+    note: The read me file names many hotends and does not set one.
+electronics:
+  mainboard:
+    value: FYSETC Spider, or S6 with an expander
+    confidence: sourced
+    sources: [k3]
+  psu:
+    value: 24 V, or 48 V by choice
+    confidence: sourced
+    sources: [k3]
+  motion:
+    value: 9 mm belts on X, Y and Z; MGN9C linear rails
+    confidence: sourced
+    sources: [k3]
+electronics_note: The closed version is made for about 65 °C inside, not for high-temperature materials.
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [k3]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD, STL files, drawings and a build manual are in the repository.
+sources:
+- id: k3
+  title: 'GitHub: Annex-Engineering/Gasherbrum-K3'
+  url: https://github.com/Annex-Engineering/Gasherbrum-K3
+  kind: source-code
+  date: '2026-05-04'
+  note: Read me file, releases and list of files. Read 24 December 2026.
+- id: lic
+  title: 'GitHub: Annex-Engineering/ANNEX-Engineering-License-Agreement'
+  url: https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement
+  kind: source-code
+  note: The licence text. Read 24 December 2026.

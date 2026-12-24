@@ -1,0 +1,78 @@
+id: sli3dr
+brand: reprap
+name: RichRap Sli3DR
+tagline: Cable-driven box printer, November 2014. Say "slider"
+summary: A box-shaped printer by Richard Horne, known as RichRap. The files are dated March 2014 and were published on 6
+  November 2014. Fishing line moves the head in a way first used in an old pen plotter, which David Moorhouse had shown
+  on a cable bot in 2013. The printed parts were made to work at larger or smaller sizes. The arms that hold the bed borrow
+  the style of the Ingentis, a design by Tim Rastall.
+released:
+  value: '2014-11-06'
+  display: 6 November 2014, files published
+  confidence: sourced
+  sources: [blog-sli3dr]
+price:
+  confidence: needs-source
+  note: Self-sourced. No total is given in the blog post or on YouMagine.
+kinematics: other
+kinematics_note: Fishing line moves the head in X and Y by what the designer calls the "unnamed mechanism". The bed moves
+  on Z.
+frame: 20 mm aluminium extrusion with printed parts
+key_facts:
+- value: 0.2 mm
+  label: layers in the first photos
+- value: 20 mm
+  label: aluminium extrusion
+- value: M3 and M4
+  label: most screws
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-SA 3.0 by the designer''s own text; the RepRap wiki says GPL. Designer: Richard Horne (RichRap).
+    Source: github.com/RichRap/Sli3DR.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not given in the blog post, the readme or on YouMagine. The prototype is built from 290, 300, 500 and 650 mm lengths.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [youmagine-sli3dr]
+    note: The list of lengths has a frame for a heated bed.
+  hotend:
+    value: E3D V5 or V6
+    confidence: sourced
+    sources: [blog-sli3dr]
+electronics:
+  mainboard:
+    value: RAMPS 1.4
+    confidence: sourced
+    sources: [blog-sli3dr]
+    note: The published firmware is set up for it.
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    config: Set up by the designer for RAMPS 1.4
+    confidence: sourced
+    sources: [blog-sli3dr]
+model:
+  status: wanted
+  note: SketchUp model of the whole machine and STL files at github.com/RichRap/Sli3DR, commit 3e13f6cffafebc837963c8818e4ab99ebe58d4c9,
+    and on YouMagine. YouMagine gives the extrusion lengths. No full parts list was found.
+sources:
+- id: blog-sli3dr
+  title: 'RichRap: Sli3DR design files up on YouMagine'
+  url: https://richrap.blogspot.com/2014/11/sli3dr-3d-printer-design-files-up-on.html
+  kind: manufacturer
+  date: '2014-11-06'
+  note: The designer's blog. Read 24 December 2026.
+- id: youmagine-sli3dr
+  title: 'YouMagine: Sli3DR'
+  url: https://www.youmagine.com/designs/sli3dr-pronounced-slider-3d-printer
+  kind: manufacturer
+  note: Has the lengths of extrusion for the prototype. Read 24 December 2026.
+- id: github-sli3dr
+  title: 'GitHub: RichRap/Sli3DR'
+  url: https://github.com/RichRap/Sli3DR/tree/3e13f6cffafebc837963c8818e4ab99ebe58d4c9
+  kind: source-code
+  date: '2014-11-06'
+  note: The readme and file list, at commit 3e13f6c. Read 24 December 2026.

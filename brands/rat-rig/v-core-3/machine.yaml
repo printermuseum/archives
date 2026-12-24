@@ -1,0 +1,131 @@
+id: v-core-3
+brand: rat-rig
+name: V-Core 3
+tagline: 30 mm profiles and a bed on three points, 2021
+summary: A CoreXY kit built on heavier 30 mm profiles. The bed rests on three steel balls and is levelled by three motors.
+  Rat Rig designed it with Paweł Kucmus, whose open EVA carriage holds the print head. The files came out in April 2021.
+  A full kit cost €1,199.99 in July 2021, and builders could also buy just the mechanical parts. In February 2022 Rat Rig
+  closed the licence to commercial use, after trouble over its name in China.
+released:
+  value: '2021-04-23'
+  display: 23 April 2021, first release of the files
+  confidence: sourced
+  sources: [gh-vc3-rel]
+price:
+  value: 1199.99
+  display: €1,199.99 for the full 300 mm kit, July 2021
+  confidence: sourced
+  sources: [shop-vc3]
+  note: The 400 mm size was €140 more and the 500 mm size €300 more.
+predecessor: v-core-pro
+successor: v-core-3-1
+kinematics: corexy
+frame: Black 3030 T-slot aluminium, with 4 mm aluminium plates
+key_facts:
+- value: '3'
+  label: Z motors
+- value: '3030'
+  label: aluminium frame
+- value: €1,199.99
+  label: full kit, 2021
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-SA 4.0 up to release 1.0.2. CC BY-NC-SA 4.0 since release 1.0.3 of 7 February 2022; Rat Rig
+    grants licences for commercial use on request. Designed by Rat Rig with Paweł Kucmus. Source: github.com/Rat-Rig/V-core-3.'
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 300}
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-vc3]
+    note: Also 400 mm and 500 mm cubes. The shop warned that not every print head reaches the full 300 × 300 mm.
+  bed:
+    value: Cast tooling plate, 6 mm, with a heater mat and a PEI steel sheet
+    confidence: sourced
+    sources: [shop-vc3]
+  bed_levelling:
+    value: By three Z motors, with a BLTouch
+    confidence: sourced
+    sources: [shop-vc3, gh-vc3]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-vc3]
+  extruder:
+    value: Bondtech BMG
+    confidence: sourced
+    sources: [shop-vc3]
+    note: In the default kit.
+  hotend:
+    value: E3D V6, 24 V
+    confidence: sourced
+    sources: [shop-vc3]
+    note: In the default kit.
+  footprint:
+    value: {width: 518, depth: 583, height: 560}
+    display: 518 × 583 × 560 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-vc3]
+    note: For the 300 mm size. The height is that of the frame.
+electronics:
+  mainboard:
+    value: Duet 3 Mini 5+ with a Mini 2+ expansion board
+    confidence: sourced
+    sources: [shop-vc3]
+    note: In the default kit. Other boards could be chosen.
+  motion:
+    value: Five NEMA 17 motors, and a flat one for the extruder
+    confidence: sourced
+    sources: [shop-vc3]
+  probe:
+    value: BLTouch v3.1
+    confidence: sourced
+    sources: [shop-vc3]
+  psu:
+    value: 24 V, 250 W
+    confidence: sourced
+    sources: [shop-vc3]
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    config: For the Duet board of the default kit. Rat Rig also gave settings for Klipper
+    confidence: sourced
+    sources: [gh-vc3, shop-vc3]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and STL files of the printed parts are in the repository at release 1.0.4. The parts lists are in docs/src/bom.
+    The whole model was shared on Fusion 360.
+sources:
+- id: gh-vc3-rel
+  title: 'GitHub: Rat-Rig/V-core-3, releases'
+  url: https://github.com/Rat-Rig/V-core-3/releases
+  kind: manufacturer
+  date: '2022-07-01'
+  note: Release notes 1.0.0 (23 April 2021) to 1.0.4 (1 July 2022). Read 24 December 2026.
+- id: shop-vc3
+  title: 'Rat Rig shop: V-Core 3, default configuration'
+  url: https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/complete-kits/v-core3default.html
+  archived_url: https://web.archive.org/web/20210704174646/https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/complete-kits/v-core3default.html
+  kind: manufacturer
+  date: '2021-07-04'
+  note: Prices, sizes, contents of the kit. Read 24 December 2026.
+- id: gh-vc3
+  title: 'GitHub: Rat-Rig/V-core-3, documentation and parts lists'
+  url: https://github.com/Rat-Rig/V-core-3
+  kind: source-code
+  date: '2023-07-25'
+  note: Read 24 December 2026.
+- id: tt-vc3
+  title: 'Teaching Tech: Rat Rig V-core 3 part 1'
+  url: https://www.youtube.com/watch?v=XoTxFs3BGuk
+  kind: review
+  date: '2021-05-07'
+  note: Title and date only. The video was not watched. Read 24 December 2026.

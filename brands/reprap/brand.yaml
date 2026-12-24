@@ -56,6 +56,11 @@ story: |
   **Ormerod** and the **Fisher**. The company stopped trading on 15 January 2016. It said the market for low-cost printers
   had become too crowded for a small firm to grow, and that it had no debts. It left its designs online.
 
+  Other people drew their own RepRaps in the same open way. Maxbots put the Mendel on aluminium extrusion as the
+  **MendelMax**. Quentin Harley's **Morgan** moves its head with two jointed arms and won the interim Gada prize in 2013.
+  Nicholas Seward's **Simpson** printers came second. Revar Desmera's **Snappy** snaps together from printed pieces. Since
+  2024 Vik Olliver has worked on **RepRapMicron**, a printed machine that works a few microns at a time.
+
   The RepRap wiki and blog are still online. The Original Prusa i3 kits of Prusa Research and the printers of MakerBot,
   where Zach Smith of the RepRap team went, are other companies' products and are not covered here.
 links:
@@ -72,6 +77,10 @@ community_repos:
   - { title: "Prusa i3 files", url: "https://github.com/josefprusa/Prusa3", kind: repo }
   - { title: "Mendel90 files", url: "https://github.com/nophead/Mendel90", kind: repo }
   - { title: "RepRapPro files", url: "https://github.com/reprappro", kind: repo }
+  - { title: "Morgan files", url: "https://github.com/qharley/Morgan", kind: repo }
+  - { title: "ConceptFORGE: GUS and LISA Simpson files", url: "https://github.com/NicholasSeward/ConceptFORGE", kind: repo }
+  - { title: "Snappy files", url: "https://github.com/revarbat/snappy-reprap", kind: repo }
+  - { title: "RepRapMicron files", url: "https://github.com/VikOlliver/RepRapMicron", kind: repo }
 series:
   - id: originals
     name: RepRap originals
@@ -86,6 +95,28 @@ series:
     summary: >-
       Kits sold from 2011 to January 2016 by RepRap Professional Ltd, the company of Adrian Bowyer and Jean-Marc
       Giacalone.
+  - id: mendelmax
+    name: MendelMax
+    summary: >-
+      Maxbots' designs on aluminium extrusion. The first grew out of the Prusa Mendel. Maker's Tool Works, the designer's
+      company, sold the later ones as kits.
+  - id: richrap
+    name: RichRap
+    summary: Richard Horne's free designs, which move the head with fishing line.
+  - id: seward
+    name: Nicholas Seward designs
+    summary: Printers with jointed arms, drawn in Hot Springs, Arkansas. ConceptFORGE is the project's name.
+  - id: community
+    name: Other RepRap designs
+    summary: Free designs by other people who worked in the open and called their machines RepRaps.
+  - id: folger-tech
+    name: Folger Tech
+    summary: Low-cost kits from Folger Technologies, the first of them a RepRap Prusa i3 on aluminium extrusion.
+  - id: micron
+    name: RepRapMicron
+    summary: >-
+      Vik Olliver's project, also written μRepRap, to do at the scale of microns what the RepRap does at the scale of
+      millimetres.
 family:
   - { name: Darwin, machine: darwin, years: "2007", note: The first RepRap, series: originals }
   - { name: Mendel, machine: mendel, years: "2009", note: Also called the Sells Mendel, series: originals }
@@ -102,6 +133,27 @@ family:
   - { name: RepRapPro Huxley Duo, machine: huxley-duo, years: "2014", series: reprappro }
   - { name: RepRapPro Mendel 3, machine: mendel-3, years: "2015", note: One head or three, series: reprappro }
   - { name: RepRapPro Fisher, machine: fisher, years: "2015", note: Delta, series: reprappro }
+  - { name: MendelMax, machine: mendelmax, years: "2011–2012", note: "Versions 1.0, 1.5 and 1.5+", series: mendelmax }
+  - { name: Mini MendelMax, years: "2012", note: "A smaller 1.5 built by RichRap, shown in June 2012. One person's build, with no files of its own, so no page", series: mendelmax }
+  - { name: MendelMax 2, machine: mendelmax-2, years: "2012", series: mendelmax }
+  - { name: MendelMax 3, machine: mendelmax-3, years: "2014", note: Sheet metal kit, series: mendelmax }
+  - { name: 3DR, machine: 3dr, years: "2013", note: Delta, series: richrap }
+  - { name: Sli3DR, machine: sli3dr, years: "2014", series: richrap }
+  - { name: GUS Simpson, machine: gus-simpson, years: "2013", note: Delta with arms on the ground, series: seward }
+  - { name: LISA Simpson, machine: lisa-simpson, years: "2013", note: Arms driven by three screws, series: seward }
+  - { name: Helios, machine: helios, years: "2017", note: "SCARA; prototype files only", series: seward }
+  - { name: Wallace, machine: wallace, years: "2011", note: Loosely based on the Printrbot, series: community }
+  - { name: Morgan, machine: morgan, years: "2013", note: "SCARA; won the interim Gada prize", series: community }
+  - { name: Prusa i3 Rework, machine: prusa-i3-rework, years: "2013", note: By eMotion Tech, series: community }
+  - { name: Theta Printer, machine: theta, years: "2014", note: Turntable and four print heads, series: community }
+  - { name: Snappy, machine: snappy, years: "2015", note: Snaps together, series: community }
+  - { name: Snappy 3, machine: snappy-3, years: "2018", series: community }
+  - { name: Quantum Delta, note: "No source found yet, so no page", series: community }
+  - { name: 2020 i3, machine: folger-tech-2020-i3, years: "2015", series: folger-tech }
+  - { name: FT-5, machine: folger-tech-ft-5, series: folger-tech }
+  - { name: FT-6, machine: folger-tech-ft-6, note: 720 mm wide, series: folger-tech, larger: true }
+  - { name: Maus, machine: micron-maus, years: "2024", series: micron }
+  - { name: PIKA, machine: micron-pika, years: "2026", series: micron }
 maintainers:
   - ray
 sources:
@@ -149,4 +201,16 @@ sources:
     url: https://web.archive.org/web/20160215200544/https://reprappro.com/
     kind: manufacturer
     date: "2016-02"
+    note: Read 24 December 2026.
+  - id: gada-2013
+    title: "RepRap blog: RepRap Morgan by Quentin Harley wins the Gada Prize"
+    url: http://blog.reprap.org/2013/07/reprap-morgan-by-quentin-harley-wins.html
+    kind: manufacturer
+    date: "2013-07-04"
+    note: Names Simpson as second. Read 24 December 2026.
+  - id: richrap-mini-mendelmax
+    title: "RichRap: Mini MendelMAX, 30 days of creativity 11, 12 and 13"
+    url: https://richrap.blogspot.com/2012/06/mini-mendelmax-30doc-days-1112-13.html
+    kind: community
+    date: "2012-06-13"
     note: Read 24 December 2026.

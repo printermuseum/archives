@@ -1,0 +1,87 @@
+id: masherbrum
+brand: annex-engineering
+name: Masherbrum (K1)
+aliases: [K1]
+tagline: A closed printer with a fixed bed and a gantry that climbs, 2020
+summary: A closed printer with four motors for X and Y and 20 mm wide belts. The bed stays still and the whole gantry moves
+  up and down. Laser-cut and machined metal carries the load; few parts are printed. The builder picks a size from about
+  200 mm to 500 mm. The parts list is for a 250 mm cube. Work ended in April 2024 and the files are kept as they are.
+released:
+  value: '2020-10-14'
+  display: 14 October 2020 (release 1)
+  confidence: sourced
+  sources: [k1]
+  note: The first test version is from 11 February 2020.
+price:
+  confidence: needs-source
+  note: No price is given in the read me file. The parts list is a spreadsheet that did not open without a sign-in.
+kinematics: other
+kinematics_note: Two motors pull the X axis and two pull the Y axis, each with a short belt. The page calls it a new design
+  after the Hypercube Overkill project. The gantry moves in Z.
+frame: 2020, 2040 and 4040 aluminium extrusion, closed, not heated
+key_facts:
+- value: '4'
+  label: XY motors
+- value: 20 mm
+  label: belts
+- value: 200–500
+  label: mm cube sizes
+flags:
+  open_hardware: partial
+  open_hardware_note: Its own licence. You may build, change and share the design for no money. You may not sell it.
+specs:
+  build_volume:
+    value: {x: 250, y: 250, z: 250}
+    display: 250 × 250 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources: [k1]
+    note: The size in the parts list. About 200 to 500 mm is possible.
+  bed:
+    value: Mains heater
+    confidence: sourced
+    sources: [k1]
+  extruder:
+    value: Direct drive, Sherpa Mini
+    confidence: sourced
+    sources: [k1]
+  hotend:
+    confidence: needs-source
+    note: The read me file names many hotends and does not set one.
+electronics:
+  mainboard:
+    value: FYSETC Spider or S6, with a BigTreeTech expander board
+    confidence: sourced
+    sources: [k1]
+  psu:
+    value: 24 V, or 48 V by choice
+    confidence: sourced
+    sources: [k1]
+  motion:
+    value: 20 mm 2GT belts; MGN12H and MGN15H linear rails; belts with 20:1 worm drives on Z
+    confidence: sourced
+    sources: [k1]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [k1]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD, STL files and drawings are in the repository.
+sources:
+- id: k1
+  title: 'GitHub: Annex-Engineering/Masherbrum-K1'
+  url: https://github.com/Annex-Engineering/Masherbrum-K1
+  kind: source-code
+  date: '2024-04-17'
+  note: Read me file and releases. Read 24 December 2026.
+- id: lic
+  title: 'GitHub: Annex-Engineering/ANNEX-Engineering-License-Agreement'
+  url: https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement
+  kind: source-code
+  note: The licence text. Read 24 December 2026.

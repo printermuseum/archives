@@ -1,0 +1,117 @@
+id: mendelmax
+brand: reprap
+name: MendelMax
+aliases: [MendelMax 1.0, MendelMax 1.5]
+tagline: The Prusa Mendel on aluminium extrusion, 2011
+summary: A free design by Maxbots, who also signs as kludgineer. It keeps the axes of the Prusa Mendel and swaps the threaded-rod
+  frame for aluminium extrusion held by printed brackets. That made the frame much stiffer for about US$50 to 80 more, and
+  quicker to build. Version 1.5 of March 2012 moved the Z motors to the bottom. Maker's Tool Works, the designer's company,
+  came out of the kit sales.
+variants:
+- id: v1-0
+  name: '1.0'
+  differences: Z motors at the top. The bed rides on smooth rods.
+  sources: [wiki-mendelmax]
+- id: v1-5
+  name: '1.5'
+  differences: 30 March 2012. Z motors at the bottom, a laser-cut bed carriage and nearly every printed part redrawn.
+  sources: [thing-mm15, wiki-mendelmax]
+- id: v1-5-plus
+  name: 1.5+
+  differences: The kit sold in July 2012. The bed rides on a linear rail.
+  sources: [wiki-mendelmax]
+released:
+  confidence: disputed
+  values:
+  - value: 2011-12
+    display: December 2011
+    sources: [wiki-mendelmax]
+  - value: 2011-10
+    display: On Thingiverse by 20 October 2011
+    sources: [thing-mm1-first]
+  note: The wiki says it was designed in December 2011. The archive already held the Thingiverse page in October.
+price:
+  value: 1300
+  display: US$1,300, complete 1.5+ kit
+  confidence: sourced
+  sources: [wiki-mendelmax]
+predecessor: prusa-mendel
+successor: mendelmax-2
+kinematics: cartesian-bed-y
+kinematics_note: The axes of the Prusa Mendel. Any X axis made for that machine fits.
+frame: Aluminium extrusion with printed brackets
+key_facts:
+- value: 215 × 235 × 190
+  label: build volume of 1.0, mm
+- value: About 25
+  label: different printed parts
+- value: US$1,300
+  label: 1.5+ kit
+flags:
+  open_hardware: full
+  open_hardware_note: 'The two Thingiverse pages and the RepRap wiki do not agree: 1.5 is Creative Commons Attribution on
+    Thingiverse and the wiki says GPL. Designer: Maxbots. Source: github.com/maxbots/MendelMax.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value: {x: 215, y: 235, z: 190}
+      display: About 215 × 235 × 190 mm
+      sources: [thing-mm1]
+      note: Version 1.0 at the standard sizes.
+    - value: {x: 230, y: 250, z: 175}
+      display: About 230 × 250 × 175 mm
+      sources: [wiki-mendelmax]
+      note: Version 1.5+; also written 9 × 10 × 7 in.
+    note: These are two versions of the machine.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Left to the builder. The Thingiverse pages and the wiki page name no board.
+model:
+  status: wanted
+  note: The whole machine is one STEP file, MendelMax.stp, with STL files and FreeCAD scripts at github.com/maxbots/MendelMax,
+    commit fb90034768fc609448590c5ff41c85857e044a12. The readme calls the scripts very incomplete. The parts lists for 1.0
+    and 1.5 are Google spreadsheets linked from the RepRap wiki; they were not opened.
+built_on:
+  relation: derived
+  name: Prusa Mendel
+  machine: reprap/prusa-mendel
+  note: Keeps its X, Y and Z axes and changes the frame.
+  sources: [wiki-mendelmax]
+sources:
+- id: wiki-mendelmax
+  title: 'RepRap wiki: MendelMax'
+  url: https://reprap.org/wiki/MendelMax
+  kind: community
+  note: Versions, parts lists and the sizes of the 1.5+. Read 24 December 2026.
+- id: thing-mm15
+  title: 'Thingiverse: MendelMax 1.5 by kludgineer (archived 7 April 2012)'
+  url: https://web.archive.org/web/20120407133119/http://www.thingiverse.com:80/thing:20355
+  kind: manufacturer
+  date: '2012-04-07'
+  note: Read 24 December 2026.
+- id: thing-mm1-first
+  title: 'Thingiverse: MendelMax (earliest capture, 20 October 2011)'
+  url: https://web.archive.org/web/20111020140431/http://www.thingiverse.com:80/thing:12645
+  kind: archive
+  date: '2011-10-20'
+  note: Only the date of this capture was used, from the archive's own index. Read 24 December 2026.
+- id: thing-mm1
+  title: 'Thingiverse: MendelMax by kludgineer (archived 8 January 2012)'
+  url: https://web.archive.org/web/20120108220433/http://www.thingiverse.com/thing:12645
+  kind: manufacturer
+  date: '2012-01-08'
+  note: The designer's own page; kludgineer is Maxbots. Read 24 December 2026.
+- id: github-mm1
+  title: 'GitHub: maxbots/MendelMax'
+  url: https://github.com/maxbots/MendelMax/tree/fb90034768fc609448590c5ff41c85857e044a12
+  kind: source-code
+  date: '2011-12-09'
+  note: The readme and file list, at commit fb90034. The scripts were not opened. Read 24 December 2026.
+- id: mm2-announce
+  title: 'MendelMax.com: Announcing the new MendelMax 2.0 (archived 29 December 2012)'
+  url: https://web.archive.org/web/20121229150142/http://www.mendelmax.com:80/
+  kind: manufacturer
+  date: '2012-12-27'
+  note: Read 24 December 2026.

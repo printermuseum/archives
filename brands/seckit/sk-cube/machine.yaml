@@ -1,0 +1,112 @@
+id: sk-cube
+brand: seckit
+name: SK-Cube
+tagline: A small steel printer with a heated chamber, May 2022
+summary: A small CoreXY kit with the stainless steel frame of the SK-Tank. With the closed case it has a heater for the
+  chamber, a filter and magnetic panels. Three belt drives level the bed. For US$300 more, later US$400, SecKit put it together
+  and tested it.
+released:
+  value: 2022-05
+  display: May 2022
+  confidence: sourced
+  sources: [home]
+price:
+  confidence: needs-source
+  note: The page works out the price in the browser and shows none in the saved text.
+kinematics: corexy
+frame: Folded 304 stainless steel sheet, with polycarbonate panels
+key_facts:
+- value: 200 mm
+  label: cube
+- value: 20 kg
+  label: weight
+- value: '3'
+  label: belt-driven Z axes
+flags:
+  open_hardware: partial
+  open_hardware_note: SecKit shares files for the printed parts, manuals and firmware settings at github.com/SecKit/SK-Cube.
+    No licence is given.
+specs:
+  build_volume:
+    value: {x: 200, y: 200, z: 200}
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [home, pcube, wiki]
+  bed:
+    value: MIC-6 cast aluminium, 1/4 inch, with a 350 W mains heater
+    confidence: sourced
+    sources: [pcube]
+  extruder:
+    value: Clone of the Bondtech BMG
+    confidence: sourced
+    sources: [pcube]
+  hotend:
+    value: V6 heatsink with a Volcano heat block
+    confidence: sourced
+    sources: [pcube]
+  weight:
+    value: 20
+    display: About 20 kg
+    unit: kg
+    confidence: sourced
+    sources: [pcube]
+  footprint:
+    value: {width: 405, depth: 400, height: 470}
+    display: 405 × 400 × 470 mm
+    unit: mm
+    confidence: sourced
+    sources: [pcube]
+electronics:
+  mainboard:
+    value: BigTreeTech Octopus Pro or Mellow Fly CDY v3, by choice
+    confidence: sourced
+    sources: [pcube]
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2225
+    confidence: sourced
+    sources: [pcube]
+  probe:
+    value: Inductive
+    confidence: sourced
+    sources: [pcube]
+  psu:
+    value: Mean Well
+    confidence: sourced
+    sources: [pcube]
+firmware:
+  mainboard:
+    name: Klipper
+    config: RepRapFirmware works too
+    confidence: sourced
+    sources: [pcube]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP files of the printed parts, and of the frame, gantry and bed for reference, are in the repository.
+sources:
+- id: home
+  title: 'SecKit: home page'
+  url: https://seckit3dp.design/
+  kind: manufacturer
+  note: Sizes, frames and launch months of the printers on sale. Read 24 December 2026.
+- id: pcube
+  title: 'SecKit shop: SK-Cube'
+  url: https://seckit3dp.design/price/sk-cube
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: wiki
+  title: SecKit wiki
+  url: https://sites.google.com/view/seckit-wiki/
+  kind: manufacturer
+  note: The list of manuals and printers. Read 24 December 2026.
+- id: ghcube
+  title: 'GitHub: SecKit/SK-Cube'
+  url: https://github.com/SecKit/SK-Cube
+  kind: source-code
+  date: '2024-10-20'
+  note: Read me file and list of folders. Read 24 December 2026.

@@ -1,0 +1,104 @@
+id: 3dr
+brand: reprap
+name: RichRap 3DR
+tagline: A delta moved by fishing line, July 2013
+summary: 'A small delta printer by Richard Horne, known as RichRap. The files came out on 29 July 2013. Printed parts make
+  up most of the machine: three aluminium bars only stiffen it, and wood or bamboo would do. Fishing line moves the carriages
+  in place of belts. The ideas came from the Rostock, Kossel and Tantillus printers. The builder picks the height by cutting
+  the rods.'
+released:
+  value: '2013-07-29'
+  display: 29 July 2013, files published
+  confidence: sourced
+  sources: [blog-3dr]
+  note: The designer had been using it since May 2013.
+price:
+  confidence: needs-source
+  note: Self-sourced. The release post and the readme give no total.
+kinematics: delta
+frame: Printed parts, stiffened by three 20 mm aluminium bars
+key_facts:
+- value: 170 mm
+  label: round build plate
+- value: 6 mm
+  label: smooth rods
+- value: 6 m
+  label: of fishing line
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-SA 3.0. Designer: Richard Horne (RichRap). Source: github.com/RichRap/3DR-Delta-Printer, tag
+    V2_001.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: No tested volume is given. The plate is a circle of about 170 mm, and the height is about half the length of the
+      smooth rods, so about 225 mm with the standard 450 mm rods.
+  bed:
+    value: Round plate, about 170 mm across and 3 mm thick
+    confidence: sourced
+    sources: [blog-3dr]
+    note: Aluminium, composite sheet or Tufnol. No heater is in the parts list.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [blog-3dr]
+  extruder:
+    value: One or more on the frame, feeding through a tube
+    confidence: sourced
+    sources: [blog-3dr]
+    note: The parts list has a hobbed bolt and printed gears.
+  hotend:
+    value: J-Head Mk V 1.75 mm or similar
+    confidence: sourced
+    sources: [blog-3dr]
+  homing:
+    value: Three Hall sensors
+    confidence: sourced
+    sources: [blog-3dr]
+electronics:
+  mainboard:
+    value: RUMBA
+    confidence: sourced
+    sources: [blog-3dr]
+    note: The mounts are spaced for it. Other boards can be used.
+  motion:
+    value: Four NEMA 17 motors
+    confidence: sourced
+    sources: [blog-3dr]
+  drivers:
+    value: stepstick
+    display: Plug-in Pololu type
+    confidence: sourced
+    sources: [blog-3dr]
+  display:
+    value: LCD XXL with SD card
+    confidence: sourced
+    sources: [blog-3dr]
+  psu:
+    value: 12 V, 60 W or more
+    confidence: sourced
+    sources: [blog-3dr]
+model:
+  status: wanted
+  note: SketchUp source and STL files at github.com/RichRap/3DR-Delta-Printer, commit fc52d9b66b1161c0f6994ff11af141e57e6d48df.
+    The parts list is in the release post, which calls it a guide and not exact.
+sources:
+- id: blog-3dr
+  title: 'RichRap: 3DR RepRap delta printer, part 1, release'
+  url: https://richrap.blogspot.com/2013/07/3dr-reprap-delta-printer-part-1-release.html
+  kind: manufacturer
+  date: '2013-07-29'
+  note: The designer's blog. Has the parts list. Read 24 December 2026.
+- id: github-3dr
+  title: 'GitHub: RichRap/3DR-Delta-Printer'
+  url: https://github.com/RichRap/3DR-Delta-Printer/tree/fc52d9b66b1161c0f6994ff11af141e57e6d48df
+  kind: source-code
+  date: '2013-08-02'
+  note: The readme and file list, at commit fc52d9b. Read 24 December 2026.
+- id: wiki-3dr
+  title: 'RepRap wiki: 3DR'
+  url: https://reprap.org/wiki/3DR
+  kind: community
+  note: Read 24 December 2026.

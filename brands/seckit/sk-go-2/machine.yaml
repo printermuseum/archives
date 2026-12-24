@@ -1,0 +1,91 @@
+id: sk-go-2
+brand: seckit
+name: SK-Go²
+aliases: [SK-Go2]
+tagline: The SK-Go with a nine-point bed, 2020
+summary: 'The second SK-Go. It could be bought as an Essential Kit: the metal plates, joints and heated bed that only SecKit
+  makes, for US$124. Builders bought the rest from a public list. The bed plate is screwed down at nine points. Add-ons
+  drove the Z axis with belts. The files have firmware settings for Marlin, Klipper and RepRapFirmware.'
+variants:
+- id: essential
+  name: Essential Kit
+  differences: Only the parts made for this printer.
+  sources: [pgo2]
+released:
+  value: '2020'
+  confidence: needs-source
+  note: No launch date found. In September 2020 the shop sold it in place of the SK-Go.
+price:
+  value: 124
+  display: US$124 for the Essential Kit, April 2021
+  confidence: sourced
+  sources: [pgo2]
+predecessor: sk-go
+successor: sk-go-3
+kinematics: corexy
+frame: 2020 aluminium extrusion with metal brackets
+key_facts:
+- value: US$124
+  label: Essential Kit
+- value: '9'
+  label: screws level the bed
+- value: 310 × 310
+  label: mm bed
+flags:
+  open_hardware: partial
+  open_hardware_note: SecKit shares files for the printed parts, manuals and firmware settings at github.com/SecKit/SK-Go_SK-Mini.
+    No licence is given.
+specs:
+  build_volume:
+    value: {x: 310, y: 310, z: 350}
+    display: 310 × 310 × 350 mm
+    unit: mm
+    confidence: sourced
+    sources: [pgo2]
+  bed:
+    value: Aluminium, 328 × 328 mm, with a 400 W mains heater and a thermal fuse
+    confidence: sourced
+    sources: [pgo2]
+  bed_levelling:
+    value: By hand at nine points
+    confidence: sourced
+    sources: [pgo2]
+firmware:
+  mainboard:
+    name: Marlin
+    config: Settings for Klipper and RepRapFirmware are there too
+    confidence: sourced
+    sources: [ghgo]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STL files of the printed parts and a STEP file of the extruder carriage are in the repository.
+sources:
+- id: pgo2
+  title: 'SecKit shop: SK-Go² Essential Kit'
+  url: https://seckit3dp.design/kit/sk-go2-essential
+  archived_url: https://web.archive.org/web/20210421173339/https://seckit3dp.design/kit/sk-go2-essential
+  kind: manufacturer
+  date: '2021-04-21'
+  note: Read 24 December 2026.
+- id: ghgo
+  title: 'GitHub: SecKit/SK-Go_SK-Mini'
+  url: https://github.com/SecKit/SK-Go_SK-Mini
+  kind: source-code
+  date: '2024-07-28'
+  note: Read me file and list of folders. Read 24 December 2026.
+- id: pgo1
+  title: 'SecKit shop: SK-Go, no longer sold'
+  url: https://seckit3dp.design/price/sk-go1
+  archived_url: https://web.archive.org/web/20200922150049/https://seckit3dp.design/price/sk-go1
+  kind: manufacturer
+  date: '2020-09-22'
+  note: Says the SK-Go was inspired by core[X,Y] and the BLV mgn Cube. Read 24 December 2026.
+- id: wiki
+  title: SecKit wiki
+  url: https://sites.google.com/view/seckit-wiki/
+  kind: manufacturer
+  note: The list of manuals and printers. Read 24 December 2026.

@@ -1,0 +1,111 @@
+id: snappy-3
+brand: reprap
+name: Snappy 3
+aliases: [Snappy v3.0]
+tagline: No metal screws on Z, January 2018
+summary: The third Snappy by Revar Desmera, released on 10 January 2018. The two metal lead screws are gone, the build height
+  grew to 220 mm and it cost less to make. About 79 percent of the parts are printed. Everything else still snaps together,
+  apart from six small screws. The last release is 3.0.3 of February 2018.
+released:
+  value: '2018-01-10'
+  display: 10 January 2018 (3.0)
+  confidence: sourced
+  sources: [github-snappy]
+price:
+  confidence: disputed
+  values:
+  - value: 225
+    display: About US$225, US$241 with a heated bed
+    sources: [bom-snappy3]
+  - value: 216
+    display: US$216
+    sources: [wiki-snappy3]
+  note: Both count parts only. There was no kit.
+predecessor: snappy
+kinematics: cartesian-bed-y
+kinematics_note: The bed moving on Y is read from the pictures and is not stated in words.
+frame: Printed pieces that snap together
+key_facts:
+- value: 198 × 198 × 220
+  label: build volume, mm
+- value: 79%
+  label: printed, by number of parts
+- value: '6'
+  label: screws
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL-2.0 licence file. Designer: Revar Desmera (RevarBat). Source: github.com/revarbat/snappy-reprap,
+    release 3.0.3.'
+specs:
+  build_volume:
+    value: {x: 198, y: 198, z: 220}
+    display: 198 × 198 × 220 mm
+    unit: mm
+    confidence: sourced
+    sources: [wiki-snappy3]
+  bed:
+    value: Glass, 214 × 200 mm; heater optional
+    confidence: sourced
+    sources: [bom-snappy3]
+  hotend:
+    value: J-Head Mk V
+    confidence: sourced
+    sources: [wiki-snappy3, bom-snappy3]
+  max_speed:
+    value: 60
+    display: 60 mm/s printing, 100 mm/s moving
+    unit: mm/s
+    confidence: sourced
+    sources: [wiki-snappy3]
+  homing:
+    confidence: disputed
+    values:
+    - value: Four microswitches
+      sources: [wiki-snappy3]
+    - value: Three microswitches
+      sources: [bom-snappy3]
+  footprint:
+    value: 480 × 680 × 640 mm
+    confidence: sourced
+    sources: [wiki-snappy3]
+electronics:
+  mainboard:
+    value: RAMPS 1.6 with an Arduino Mega 2560
+    confidence: sourced
+    sources: [bom-snappy3]
+    note: Recommended. The builder can use another.
+  drivers:
+    value: stepstick
+    display: Plug-in Pololu type
+    confidence: sourced
+    sources: [bom-snappy3]
+  motion:
+    value: Five NEMA 17 motors, 40 mm long
+    confidence: sourced
+    sources: [bom-snappy3]
+  psu:
+    value: 12 V, 120 W; 300 W with a heated bed
+    confidence: sourced
+    sources: [bom-snappy3, wiki-snappy3]
+model:
+  status: wanted
+  note: OpenSCAD source and STL files at github.com/revarbat/snappy-reprap, release snappy_3.0.3, commit f3d1c35130bb69f62ec62bdbcd110cdf4b962ce4.
+    The bill of materials is on the project wiki.
+sources:
+- id: github-snappy
+  title: 'GitHub: revarbat/snappy-reprap'
+  url: https://github.com/revarbat/snappy-reprap/tree/6f06297fe2cdeaf7bfb595e402420ff1bcab714d
+  kind: source-code
+  date: '2019-02-23'
+  note: The readme, licence and release dates, at commit 6f06297. Read 24 December 2026.
+- id: bom-snappy3
+  title: 'GitHub wiki: Bill of materials v3.0'
+  url: https://github.com/revarbat/snappy-reprap/wiki/v3.0-BOM
+  kind: manufacturer
+  date: '2019-02-24'
+  note: The designer's own list. Read 24 December 2026.
+- id: wiki-snappy3
+  title: 'RepRap wiki: Snappy 3'
+  url: https://reprap.org/wiki/Snappy_3
+  kind: community
+  note: Read 24 December 2026.

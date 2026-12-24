@@ -1,0 +1,130 @@
+id: theta
+brand: reprap
+name: Theta Printer
+aliases: [Quadricator]
+tagline: A turntable and four print heads, 2014
+summary: A polar printer by Tyler Anderson. The round bed turns like a record player and four arms each swing an extruder
+  across it, so four materials can go onto one object. It was a semifinalist in the 2014 Hackaday Prize. The project log
+  shows single and dual printing working, and firmware for four heads written but not yet tested. The designer lists it
+  as a shelved project.
+variants:
+- id: lasercut
+  name: Lasercut edition
+  differences: Laser-cut plywood parts and acrylic gears.
+  sources: [github-theta, io-theta]
+- id: reprap
+  name: RepRap edition
+  differences: Printed parts and threaded rods.
+  sources: [github-theta]
+released:
+  confidence: disputed
+  values:
+  - value: 2013
+    display: January 2013, repository begun
+    sources: [github-theta]
+  - value: '2014-04-15'
+    display: 15 April 2014, shown on Hackaday.io
+    sources: [io-theta]
+  note: There was never a finished release. These are the first public dates of each page.
+price:
+  confidence: needs-source
+  note: Not given on the pages read.
+kinematics: polar
+kinematics_note: The bed turns (theta), the arms swing (R), and four threaded rods joined by a belt lift Z.
+frame: Laser-cut plywood, or printed parts and threaded rod
+key_facts:
+- value: '4'
+  label: extruders
+- value: '10'
+  label: stepper motors
+- value: 320 mm
+  label: platter
+flags:
+  open_hardware: full
+  open_hardware_note: '"Whatever license the RepRap project uses", in the designer''s words. No licence file. Designer:
+    Tyler Anderson. Source: github.com/unlimitedbacon/Theta-Printer.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value: Ø320 mm
+      display: 320 mm round platter
+      sources: [github-theta]
+    - value: Ø305 × 150 mm
+      display: 12 inch round platter, 150 mm high
+      sources: [io-theta]
+  bed:
+    value: Heated aluminium platter
+    confidence: sourced
+    sources: [io-theta]
+    note: The log says it stayed near 60 °C on 12 V.
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources: [io-theta]
+  nozzle:
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources: [io-theta]
+  extruder:
+    value: Four Greg's Wade Reloaded
+    confidence: sourced
+    sources: [io-theta]
+  hotend:
+    value: Budaschnozzle 2.0
+    confidence: sourced
+    sources: [io-theta]
+electronics:
+  mainboard:
+    confidence: disputed
+    values:
+    - value: Decapede, for ten motors
+      sources: [io-theta]
+      note: The planned board.
+    - value: RAMPS, with two heads and arms wired in parallel
+      sources: [had-theta]
+      note: What the machine was running in August 2014.
+  motion:
+    value: 10 stepper motors
+    display: '10 motors: four extruders, four arms, the turntable and Z'
+    confidence: sourced
+    sources: [had-theta]
+firmware:
+  mainboard:
+    name: Marlin
+    config: The designer's own version for polar movement
+    confidence: sourced
+    sources: [github-theta]
+model:
+  status: wanted
+  note: SolidWorks and STEP files at github.com/unlimitedbacon/Theta-Printer, commit a99081daf9b33f76658d12945531dfda1ff3e26b,
+    branch lasercut. The bill of materials is Materials/Parts List.ods, with a count of the CAD parts in Materials/CAD Parts.csv.
+sources:
+- id: github-theta
+  title: 'GitHub: unlimitedbacon/Theta-Printer'
+  url: https://github.com/unlimitedbacon/Theta-Printer/tree/a99081daf9b33f76658d12945531dfda1ff3e26b
+  kind: source-code
+  date: '2014-11-29'
+  note: The readme and Materials/CAD Parts.csv, at commit a99081d. Read 24 December 2026.
+- id: io-theta
+  title: 'Hackaday.io: Theta Printer'
+  url: https://hackaday.io/project/812-theta-printer
+  kind: manufacturer
+  date: '2014-09-29'
+  note: The designer's project page, begun 15 April 2014. Read 24 December 2026.
+- id: had-theta
+  title: 'Hackaday: THP semifinalist, Theta Printer'
+  url: https://hackaday.com/2014/08/28/thp-semifinalist-theta-printer/
+  kind: review
+  date: '2014-08-28'
+  note: Read 24 December 2026.
+- id: make-theta
+  title: 'Make: The Theta 3D Printer, 4 extruders on a polar coordinate system'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/the-theta-3d-printer-4-extruders-on-a-polar-coordinate-system/
+  kind: review
+  date: '2014-11-11'
+  note: Read 24 December 2026.

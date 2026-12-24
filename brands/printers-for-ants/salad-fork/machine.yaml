@@ -1,0 +1,61 @@
+id: salad-fork
+brand: printers-for-ants
+name: Salad Fork
+tagline: The Voron Trident, scaled down to 15 mm extrusion
+summary: A small closed CoreXY printer based on the Voron Trident. The frame is 15 mm extrusion in place of 20 mm. It comes
+  in sizes of 120, 160 and 180 mm. The gantry stays at the top and the bed moves. The makers say it heats up faster than
+  a full-size printer. Version 1.1 changed almost every part, added the 180 mm size and has a manual of more than 230 pages.
+released:
+  value: '2021-09-10'
+  display: September 2021 (repository started)
+  confidence: sourced
+  sources: [gs]
+price:
+  confidence: needs-source
+  note: No price is given. The parts list is a shared spreadsheet that was not opened.
+kinematics: corexy
+frame: 1515 aluminium extrusion
+key_facts:
+- value: 120–180
+  label: mm sizes
+- value: '1515'
+  label: extrusion
+- value: 230+
+  label: page manual
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 3.0.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The page names the sizes 120, 160 and 180 mm. It gives no height.
+electronics:
+  probe:
+    value: Klicky; Boop by choice
+    confidence: sourced
+    sources: [gs]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron Trident
+  machine: voron/trident
+  note: The page says it is the Trident scaled down to 1515 extrusion.
+  sources: [gs, site]
+sources:
+- id: gs
+  title: 'GitHub: PrintersForAnts/Salad_Fork'
+  url: https://github.com/PrintersForAnts/Salad_Fork
+  kind: source-code
+  date: '2025-11-02'
+  note: Read me file. Started on 10 September 2021. Read 24 December 2026.
+- id: site
+  title: Printers for Ants
+  url: https://printersforants.com/
+  kind: manufacturer
+  note: Read 24 December 2026.

@@ -1,0 +1,180 @@
+id: v3-2
+brand: positron
+name: V3.2
+aliases: [Positron V3.2]
+tagline: The folding upside-down printer as a kit, with LDO, 2024
+summary: The Positron as a kit, made by the Positron team with LDO Motors. It took two years to make the V3 easier to put
+  together. Belts took the place of the timing cables, the hinge folds in a guided part, and the electronics are boards
+  made for this printer. The bed is clear glass with a heating film, above the hotend. Folded, it fits in a filament box.
+  The team thinks a build takes about 10 hours. It has had two updates.
+variants:
+- id: v3-2-0
+  name: V3.2.0 (batch 1)
+  differences: June 2024. The first kit.
+  sources: [chg]
+- id: v3-2-1
+  name: V3.2.1 (batch 2)
+  differences: September 2024. Z end stop on the extruder and a new fan duct.
+  sources: [chg]
+- id: v3-2-2
+  name: V3.2.2 (batch 3)
+  differences: New extruder with more torque, new latch and belt block on the Z axis.
+  sources: [chg]
+released:
+  value: 2024-06
+  display: June 2024
+  confidence: sourced
+  sources: [chg]
+price:
+  value: 699
+  display: US$699 for the kit
+  confidence: sourced
+  sources: [had24, lem]
+  note: As given by Hackaday in November 2024 and by the Lemontron site.
+predecessor: v3
+kinematics: corexy
+frame: Aluminium base plate with a folding Z column
+key_facts:
+- value: 180 × 180
+  label: mm print area
+- value: 3 kg
+  label: weight
+- value: 90 s
+  label: to set up
+flags:
+  open_hardware: partial
+  open_hardware_note: Creative Commons BY-SA 4.0. The circuit boards by LDO are not covered. Makers are asked to show the
+    Positron logo.
+specs:
+  build_volume:
+    value: {x: 180, y: 180, z: 165}
+    display: 180 × 180 × 165 mm
+    unit: mm
+    confidence: sourced
+    sources: [jake, lem]
+  bed:
+    value: Clear glass with a heating film, above the hotend
+    confidence: sourced
+    sources: [chg, start]
+  nozzle:
+    confidence: needs-source
+    note: The shop table gives 1.75 mm, which is the filament size.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [jake]
+  extruder:
+    value: Bowden, made for this printer
+    confidence: sourced
+    sources: [chg]
+  hotend:
+    value: Made by LDO and Positron; takes V6 nozzles; 72 W heater
+    confidence: sourced
+    sources: [chg]
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources: [jake]
+  max_bed_temp:
+    confidence: disputed
+    values:
+    - value: 85
+      display: 85 °C
+      sources: [jake]
+      note: Shop.
+    - value: 90
+      display: 90 °C
+      sources: [chg]
+      note: Positron wiki.
+  max_speed:
+    value: 250
+    display: 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [jake]
+    note: From a shop.
+  weight:
+    value: 3
+    display: About 3 kg
+    unit: kg
+    confidence: sourced
+    sources: [jake]
+  footprint:
+    value: {width: 200, depth: 200, height: 270}
+    display: 200 × 200 × 270 mm
+    unit: mm
+    confidence: sourced
+    sources: [jake]
+    note: Set up. Folded it is 200 × 200 × 70 mm.
+electronics:
+  mainboard:
+    value: LDO Positron mainboard
+    confidence: sourced
+    sources: [jake, chg]
+  drivers:
+    value: soldered
+    display: Part of the mainboard
+    confidence: sourced
+    sources: [chg]
+  display:
+    value: External touchscreen that holds the Raspberry Pi CM4
+    confidence: sourced
+    sources: [chg]
+  motion:
+    value: 3 mm belts; metal idlers
+    confidence: sourced
+    sources: [chg]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [jake, start]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+sources:
+- id: chg
+  title: 'Positron wiki: hardware changelog'
+  url: https://wiki.positron3d.com/Printers/Positron/Hardware/Changelog/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: had24
+  title: 'Hackaday: If Life Gives You Lemons, Build This Lemontron'
+  url: https://hackaday.com/2024/11/20/if-life-gives-you-lemons-build-this-lemontron/
+  kind: review
+  date: '2024-11-20'
+  note: Read 24 December 2026.
+- id: lem
+  title: 'Lemontron: home page'
+  url: https://lemontron.com/
+  kind: community
+  note: Has a table that compares it with the Positron V3.2 and the JourneyMaker. Read 24 December 2026.
+- id: jake
+  title: '3DJake shop: LDO Motors Positron V3.2 Kit'
+  url: https://www.3djake.com/ldo-motors/positron-v32-kit
+  kind: listing
+  note: Specification table. Read 24 December 2026.
+- id: start
+  title: 'Positron wiki: getting started'
+  url: https://wiki.positron3d.com/Printers/Positron/Getting-Started/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: site
+  title: 'Positron 3D: Positron v3.2'
+  url: https://positron3d.com/positron
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: gh
+  title: 'GitHub: Positron3D/Positron'
+  url: https://github.com/Positron3D/Positron
+  kind: source-code
+  date: '2026-09-19'
+  note: Read me file and list of files. Read 24 December 2026.

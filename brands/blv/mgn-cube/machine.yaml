@@ -1,0 +1,121 @@
+id: mgn-cube
+brand: blv
+name: mgn Cube
+tagline: Open-front CoreXY on linear rails, 2019
+summary: A CoreXY printer by Ben Levi. The front of the frame is open so the bed is easy to reach. All axes run on MGN12
+  linear rails; Levi says fitting them is most of the work. Apart from the printed parts, everything can be bought in shops,
+  with no special machining. The bed is 300 mm square and the height can be 365 to 665 mm. SecKit says it was one of the
+  ideas behind the SK-Go.
+variants:
+- id: metal-kit
+  name: Metal Kit
+  differences: Most printed parts replaced by machined aluminium. No longer sold; the drawings are in the project files.
+  sources: [cube, bom]
+- id: blind-joints
+  name: Blind Joints frame
+  differences: A frame that goes together without brackets. No longer sold.
+  sources: [cube, bom]
+released:
+  value: '2019-01-29'
+  display: 29 January 2019
+  confidence: sourced
+  sources: [thing]
+price:
+  confidence: needs-source
+  note: The parts list gives shop links and no total.
+kinematics: corexy
+frame: 2040 and 2020 aluminium extrusion
+key_facts:
+- value: 300 × 300
+  label: mm bed
+- value: 365–665
+  label: mm height
+- value: MGN12H
+  label: rails on all axes
+flags:
+  open_hardware: full
+  open_hardware_note: Creative Commons BY-NC-SA.
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 365}
+    display: 300 × 300 × 365 mm
+    unit: mm
+    confidence: sourced
+    sources: [cube, bom]
+    note: Up to 665 mm high with longer parts. A 350 mm bed is given as a custom size.
+  bed:
+    value: Heated, on an 8 mm plate
+    confidence: sourced
+    sources: [bom]
+  bed_levelling:
+    value: Automatic mesh
+    confidence: sourced
+    sources: [cube]
+  extruder:
+    value: Bowden or direct drive
+    confidence: sourced
+    sources: [cube]
+  max_speed:
+    value: 500
+    display: 500 mm/s with Klipper
+    unit: mm/s
+    confidence: sourced
+    sources: [cube]
+    note: The designer's figure, at 9,000 mm/s².
+electronics:
+  mainboard:
+    value: Duet WiFi or Duet 3, or FYSETC Spider or BigTreeTech Octopus with Klipper
+    confidence: sourced
+    sources: [bom]
+  drivers:
+    value: stepstick
+    display: Plug-in TMC5160 on the Klipper boards, 24 V or 48 V
+    confidence: sourced
+    sources: [bom]
+  display:
+    value: PanelDue 5 inch, optional
+    confidence: sourced
+    sources: [cube, bom]
+  motion:
+    value: MGN12H rails on all axes; 6 mm GT2 belts over flanged ball bearings; two 8 mm lead screws
+    confidence: sourced
+    sources: [cube, bom]
+electronics_note: This is the last parts list on the BLV Projects site. The parts list of March 2019 named the DuetWifi
+  board.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP files are part of the project download.
+sources:
+- id: cube
+  title: 'BLV Projects: BLV mgn Cube'
+  url: https://www.blvprojects.com/mgn-cube/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: bom
+  title: 'BLV Projects: BLV mgn Cube bill of materials'
+  url: https://www.blvprojects.com/mgn-cube/bom/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: thing
+  title: 'Thingiverse: BLV mgn Cube'
+  url: https://www.thingiverse.com/thing:3382718
+  archived_url: https://web.archive.org/web/20190331073827/https://www.thingiverse.com/thing:3382718
+  kind: manufacturer
+  date: '2019-01-29'
+  note: Page as saved in March 2019, with a change list. Read 24 December 2026.
+- id: blic
+  title: 'BLV Projects: licence and thanks'
+  url: https://www.blvprojects.com/license/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: skgo
+  title: 'SecKit shop: SK-Go, no longer sold'
+  url: https://seckit3dp.design/price/sk-go1
+  archived_url: https://web.archive.org/web/20200922150049/https://seckit3dp.design/price/sk-go1
+  kind: community
+  date: '2020-09-22'
+  note: Names the BLV mgn Cube as an inspiration for the SK-Go. Read 24 December 2026.

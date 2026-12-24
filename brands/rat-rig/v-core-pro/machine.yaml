@@ -1,0 +1,126 @@
+id: v-core-pro
+brand: rat-rig
+name: V-Core Pro
+tagline: The CoreXY kit on MGN15 rails, on sale by 2020
+summary: A CoreXY kit from Portugal with linear rails on every axis. It followed the V-Core 1 and 2. It prints a 300 mm
+  cube, or 400 or 500 mm for more money. The kit has the frame, aluminium plates and moving parts. Electronics, motors and
+  printed parts were extras. Version 1.3, the last, was sold as an upgrade kit and gave the machine the three-point bed
+  of the V-Core 3.
+variants:
+- id: v1-1
+  name: V-Core Pro 1.1
+  differences: The standard version. Two leadscrews, with a third as an extra.
+  sources: [shop-pro, shop-pro12]
+- id: v1-2
+  name: V-Core Pro 1.2 (Easy Mod)
+  differences: Offered beside 1.1. The shop had CAD files only and promised a manual later.
+  sources: [shop-pro12]
+- id: v1-3
+  name: V-Core Pro 1.3
+  differences: A new Z axis with a kinematic bed on three points. Sold as an upgrade kit from 1.1 and 1.2.
+  sources: [site-pro, gh-pro]
+released:
+  confidence: needs-source
+  note: No release date found. It was on sale by 20 March 2020, the oldest page of it in the Internet Archive that was opened.
+price:
+  value: 449.99
+  display: €449.99 for the 300 mm mechanical kit
+  confidence: sourced
+  sources: [shop-pro]
+  note: The 400 mm size was €90 more and the 500 mm size €150 more. No electronics, motors or printed parts.
+successor: v-core-3
+kinematics: corexy
+frame: Black V-Slot aluminium, 2020 and 2040
+key_facts:
+- value: MGN15
+  label: linear rails
+- value: 9 mm
+  label: belts
+- value: €449.99
+  label: mechanical kit
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL-3.0 for the files of version 1.3. The shop called the earlier versions open source; no licence
+    was found for them. Designer: Rat Rig.'
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 300}
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-pro]
+    note: Also sold as 400 mm and 500 mm cubes. By January 2021 only the 300 was in stock.
+  bed:
+    value: Anodized aluminium plate, 4 mm
+    confidence: sourced
+    sources: [shop-pro]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-pro12]
+    note: The size of the hotends and extruders on offer.
+  hotend:
+    value: Not in the kit; the mount fits an E3D v6
+    confidence: sourced
+    sources: [shop-pro]
+  footprint:
+    value: {width: 570, depth: 506, height: 550}
+    display: 570 × 506 × 550 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-pro]
+    note: For the 300 mm size.
+electronics:
+  mainboard:
+    value: Not in the kit; Duet 2 or Duet 3 offered as an extra
+    confidence: sourced
+    sources: [shop-pro]
+    note: By January 2021 also BigTreeTech SKR V1.4 and SKR Pro V1.2.
+  motion:
+    value: Five NEMA 17 motors, an extra; six with the third Z motor
+    confidence: sourced
+    sources: [shop-pro]
+    note: The shop sold motor sets of five and cable sets of five or six.
+  probe:
+    value: Mount for an inductive probe
+    confidence: sourced
+    sources: [shop-pro]
+model:
+  status: wanted
+  note: STEP and STL files of the printed parts for version 1.3 are in the repository, commit b69e19f1a268fd91e5d7cd4c459e40f9f358d250.
+    The whole model was shared on Fusion 360.
+sources:
+- id: shop-pro
+  title: 'Rat Rig shop: V-Core Pro printer kit'
+  url: https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/all-3d-printer-kits/rat-rig-v-core-pro-linear-rail-701.html
+  archived_url: https://web.archive.org/web/20200320095713/https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/all-3d-printer-kits/rat-rig-v-core-pro-linear-rail-701.html
+  kind: manufacturer
+  date: '2020-03-20'
+  note: Read 24 December 2026.
+- id: shop-pro12
+  title: 'Rat Rig shop: V-Core Pro printer kit, versions 1.1 and 1.2'
+  url: https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/all-3d-printer-kits/rat-rig-v-core-pro-linear-rail-702.html
+  archived_url: https://web.archive.org/web/20210117103710/https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/all-3d-printer-kits/rat-rig-v-core-pro-linear-rail-702.html
+  kind: manufacturer
+  date: '2021-01-17'
+  note: Read 24 December 2026.
+- id: site-pro
+  title: 'v-core.ratrig.com: V-Core Pro 1.3'
+  url: https://v-core.ratrig.com/V-Core-Pro/
+  archived_url: https://web.archive.org/web/20210729110444/https://v-core.ratrig.com/V-Core-Pro/
+  kind: manufacturer
+  date: '2021-07-29'
+  note: The list of versions, from V-Core 1 to V-Core 3, is on this page. Read 24 December 2026.
+- id: gh-pro
+  title: 'GitHub: Rat-Rig/V-Core-Pro-1.3'
+  url: https://github.com/Rat-Rig/V-Core-Pro-1.3
+  kind: source-code
+  date: '2021-03-31'
+  note: Read 24 December 2026.
+- id: wiki-rr
+  title: Rat Rig wiki
+  url: https://wiki.ratrig.com/
+  kind: manufacturer
+  note: The home page and its licence. The old project addresses now lead here. Read 24 December 2026.

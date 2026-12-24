@@ -1,0 +1,125 @@
+id: v1
+brand: hangprinter
+name: v1
+aliases: [Clerck]
+tagline: The first one that printed, November 2015
+summary: 'The first Hangprinter to lay down plastic. Torbjørn Ludvigsen built it in Umeå, Sweden, to find out whether the
+  idea worked at all. Everything but the power supply hangs in one unit: motors, spools, board and extruder. It made its
+  first print on 22 November 2015 and was then named Clerck, after a Swedish student of spiders. A week later it finished
+  a print 950 mm tall.'
+released:
+  value: '2015-11-22'
+  display: 22 November 2015, first print
+  confidence: sourced
+  sources: [blog-2015]
+  note: The files were in an open repository from December 2014. There was no dated release.
+price:
+  value: 250
+  display: About US$250 in parts
+  confidence: sourced
+  sources: [clerck, had-2017]
+  note: The designer's list, now marked as outdated. Hackaday gives the same figure in 2017.
+successor: v2
+kinematics: other
+kinematics_note: 'Lines wound on four motor-driven spools hold the head: three sets pull to the sides (A, B, C) and one
+  lifts (D). Doubled parallel lines keep it from turning.'
+frame: 'None: the room is the frame'
+key_facts:
+- value: 950 mm
+  label: tall, the second finished print
+- value: US$250
+  label: in parts
+- value: '5'
+  label: motors
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPLv2 for the design, by the project''s FAQ and the licence file. Designer: Torbjørn Ludvigsen (tobben).
+    Source: gitlab.com/tobben/hangprinter, with a copy at github.com/tobbelobb/hangprinter.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: There is no fixed size. It follows from the room and from where the anchors go. The tallest print shown was 950
+      mm.
+  nozzle:
+    value: 0.8
+    display: 0.8 mm
+    unit: mm
+    confidence: sourced
+    sources: [blog-2015]
+    note: As used for the first print.
+  extruder:
+    value: Printed, on the hanging unit, geared 1:3
+    confidence: sourced
+    sources: [blog-2015]
+    note: The designer calls it the Tble-extruder.
+  hotend:
+    value: E3D Volcano
+    confidence: sourced
+    sources: [clerck]
+    note: A gift from E3D for the prototype.
+  homing:
+    value: 'None: moved by hand'
+    confidence: sourced
+    sources: [clerck]
+    note: The page lists finding the home position among the open problems.
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega
+    confidence: sourced
+    sources: [clerck]
+  drivers:
+    value: stepstick
+    display: Plug-in DRV8825
+    confidence: sourced
+    sources: [clerck, blog-2015]
+  motion:
+    value: Five NEMA 17 motors
+    confidence: sourced
+    sources: [clerck]
+    note: 17HS4401N. Four for the lines and one for the extruder.
+  psu:
+    value: 12 V, about 15 A
+    confidence: sourced
+    sources: [clerck]
+firmware:
+  mainboard:
+    name: Marlin
+    config: The designer's own version for line-driven movement
+    confidence: sourced
+    sources: [blog-2015]
+model:
+  status: wanted
+  note: OpenSCAD source in the same repository. Version 1 has no branch of its own. The state of 2 March 2016, before version
+    2 was begun in November, is commit 83874878a5deb18c7d90b8da2134e596b9bd3947. The parts list is on Appropedia.
+sources:
+- id: blog-2015
+  title: tobben's blog, 2015
+  url: https://torbjornludvigsen.com/blog/2015
+  kind: manufacturer
+  date: 2015-11
+  note: The Slideprinter, the first prints and the naming of Clerck. Read 24 December 2026.
+- id: clerck
+  title: 'Appropedia: Clerck, a RepRap 3D printer hanging from the ceiling'
+  url: https://www.appropedia.org/Clerck,_a_RepRap_3D_printer_hanging_from_the_ceiling
+  kind: community
+  note: Written by the designer. Its price list is marked as outdated and mixes versions 1 and 2. Read 24 December 2026.
+- id: had-2017
+  title: 'Hackaday: Hanging 3D printer uses entire room as print bed'
+  url: https://hackaday.com/2017/03/20/hanging-3d-printer-uses-entire-room-as-print-bed/
+  kind: review
+  date: '2017-03-20'
+  note: Read 24 December 2026.
+- id: blog-goals
+  title: 'tobben''s blog: Design goals and electronics (1 July 2018)'
+  url: https://torbjornludvigsen.com/blog/2018
+  kind: manufacturer
+  date: '2018-07-01'
+  note: A history of the goals from v0 to v4. The post on the first v4 prototype, of 17 October 2018, is on the same page.
+    Read 24 December 2026.
+- id: github-hp
+  title: 'GitHub: tobbelobb/hangprinter'
+  url: https://github.com/tobbelobb/hangprinter
+  kind: source-code
+  date: '2025-01-14'
+  note: The readme files and dates of the branches Version_2, Openscad_version_3, version_4 and version_5. The source files
+    were not opened. Read 24 December 2026.

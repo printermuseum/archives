@@ -1,0 +1,106 @@
+id: v2
+brand: hangprinter
+name: v2
+tagline: A worm drive for the lifting lines, late 2016
+summary: The second single-unit Hangprinter. A worm drive took over the lines that lift the machine, and the bottom plate
+  became rounder. In December 2016 the firmware learned to allow for line building up on the spools, which let it reach
+  further than version 1. The designer printed a Tower of Babel in a staircase with a Hangprinter in early 2017. Ludvigsen
+  later wrote that versions 1 and 2 had been hard to calibrate and quite unreliable.
+released:
+  value: 2016-11
+  display: November 2016
+  confidence: sourced
+  sources: [blog-2016]
+  note: The worm drive was first shown on 18 November 2016. There was no dated release.
+price:
+  value: 250
+  display: About US$250 in parts
+  confidence: sourced
+  sources: [clerck, had-2017]
+predecessor: v1
+successor: v3
+kinematics: other
+kinematics_note: 'Lines wound on four motor-driven spools hold the head: three sets pull to the sides (A, B, C) and one
+  lifts (D). Doubled parallel lines keep it from turning.'
+frame: 'None: the room is the frame'
+key_facts:
+- value: US$250
+  label: in parts
+- value: 1 unit
+  label: with every motor on board
+- value: '9'
+  label: anchor hooks
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPLv2 for the design, by the project''s FAQ and the licence file. Designer: Torbjørn Ludvigsen (tobben).
+    Source: gitlab.com/tobben/hangprinter, with a copy at github.com/tobbelobb/hangprinter.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: There is no fixed size. It follows from the room and from where the anchors go. A test in December 2016 reached
+      600 mm to the side at a height of 600 mm.
+  hotend:
+    value: E3D Volcano
+    confidence: sourced
+    sources: [clerck]
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega
+    confidence: sourced
+    sources: [clerck]
+  motion:
+    value: Five NEMA 17 motors
+    confidence: sourced
+    sources: [clerck]
+  psu:
+    value: 12 V, about 15 A
+    confidence: sourced
+    sources: [clerck]
+firmware:
+  mainboard:
+    name: Marlin
+    config: Corrects for line that builds up on the spools
+    confidence: sourced
+    sources: [blog-2016, github-hp]
+model:
+  status: wanted
+  note: OpenSCAD source and STL files in the branch Version_2, commit c9295eceff474d44da9f7ad971b1a9f0303fea45. The readme,
+    up to date in April 2017, links the parts list on Appropedia.
+sources:
+- id: blog-2016
+  title: tobben's blog, 2016
+  url: https://torbjornludvigsen.com/blog/2016
+  kind: manufacturer
+  date: 2016-11
+  note: The worm drive, the calibration manual and version 2. Read 24 December 2026.
+- id: clerck
+  title: 'Appropedia: Clerck, a RepRap 3D printer hanging from the ceiling'
+  url: https://www.appropedia.org/Clerck,_a_RepRap_3D_printer_hanging_from_the_ceiling
+  kind: community
+  note: Written by the designer. Its price list is marked as outdated and mixes versions 1 and 2. Read 24 December 2026.
+- id: had-2017
+  title: 'Hackaday: Hanging 3D printer uses entire room as print bed'
+  url: https://hackaday.com/2017/03/20/hanging-3d-printer-uses-entire-room-as-print-bed/
+  kind: review
+  date: '2017-03-20'
+  note: Read 24 December 2026.
+- id: github-hp
+  title: 'GitHub: tobbelobb/hangprinter'
+  url: https://github.com/tobbelobb/hangprinter
+  kind: source-code
+  date: '2025-01-14'
+  note: The readme files and dates of the branches Version_2, Openscad_version_3, version_4 and version_5. The source files
+    were not opened. Read 24 December 2026.
+- id: blog-goals
+  title: 'tobben''s blog: Design goals and electronics (1 July 2018)'
+  url: https://torbjornludvigsen.com/blog/2018
+  kind: manufacturer
+  date: '2018-07-01'
+  note: A history of the goals from v0 to v4. The post on the first v4 prototype, of 17 October 2018, is on the same page.
+    Read 24 December 2026.
+- id: blog-2017
+  title: tobben's blog, 2017
+  url: https://torbjornludvigsen.com/blog/2017
+  kind: manufacturer
+  date: '2017-08-07'
+  note: Versions 3.2 and 3.3. Read 24 December 2026.

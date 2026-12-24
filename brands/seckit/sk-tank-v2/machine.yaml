@@ -1,0 +1,112 @@
+id: sk-tank-v2
+brand: seckit
+name: SK-Tank v2
+tagline: A 400 mm cube with ball screws and a warm chamber
+summary: The larger second SK-Tank. Three ball screws replace the belt drives on Z, and stacked bearings guide the belts.
+  All motors sit outside the frame. The kit can have clear panels and a 500 W heater for the chamber. An extra carriage
+  uses the nozzle itself as the probe. SecKit still calls it a beta in the address of the page.
+released:
+  value: '2023'
+  confidence: needs-source
+  note: No launch date found. The shop page was in the Internet Archive by 24 September 2023.
+price:
+  confidence: needs-source
+  note: The page gives the price of the options but not of the base kit in the text that was read.
+predecessor: sk-tank
+kinematics: corexy
+frame: Folded 304 stainless steel sheet, with polycarbonate panels by choice
+key_facts:
+- value: 400 mm
+  label: cube
+- value: '3'
+  label: ball screws
+- value: 500 W
+  label: chamber heater
+flags:
+  open_hardware: partial
+  open_hardware_note: SecKit shares files for the printed parts, manuals and firmware settings at github.com/SecKit/SK-Tank.
+    No licence is given.
+specs:
+  build_volume:
+    value: {x: 400, y: 400, z: 400}
+    display: 400 × 400 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [wiki]
+  bed:
+    value: MIC-6 cast aluminium, 1/4 inch, with a 400 W mains heater
+    confidence: sourced
+    sources: [ptank2]
+  extruder:
+    value: TriangleLab TBG AIR
+    confidence: sourced
+    sources: [ptank2]
+  hotend:
+    value: CHC with a ceramic heater
+    confidence: sourced
+    sources: [ptank2]
+  weight:
+    value: 25 to 30 kg
+    confidence: sourced
+    sources: [ptank2]
+  footprint:
+    value: {width: 680, depth: 610, height: 760}
+    display: 680 × 610 × 760 mm
+    unit: mm
+    confidence: sourced
+    sources: [ptank2]
+    note: Marked alpha on the page.
+electronics:
+  mainboard:
+    value: BigTreeTech Octopus Pro or Manta M8P, by choice
+    confidence: sourced
+    sources: [ptank2]
+    note: With an EBB36 board on the print head.
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2225
+    confidence: sourced
+    sources: [ptank2]
+  probe:
+    value: Inductive, or the nozzle itself with the DAB carriage
+    confidence: sourced
+    sources: [ptank2]
+  motion:
+    value: Two LDO-42STH48-2504AC motors, 9 mm belts, SFU1204 ball screws
+    confidence: sourced
+    sources: [ptank2]
+  psu:
+    value: Mean Well
+    confidence: sourced
+    sources: [ptank2]
+firmware:
+  mainboard:
+    name: Klipper
+    config: RepRapFirmware works too
+    confidence: sourced
+    sources: [ptank2]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and STL files of the printed parts are in the repository, in the folder v2. The shop page speaks of a CAD file
+    of the whole machine.
+sources:
+- id: wiki
+  title: SecKit wiki
+  url: https://sites.google.com/view/seckit-wiki/
+  kind: manufacturer
+  note: The list of manuals and printers. Read 24 December 2026.
+- id: ptank2
+  title: 'SecKit shop: SK-Tank v2'
+  url: https://seckit3dp.design/price/tank-v2-beta
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: ghtank
+  title: 'GitHub: SecKit/SK-Tank'
+  url: https://github.com/SecKit/SK-Tank
+  kind: source-code
+  date: '2025-03-25'
+  note: Read me file and list of folders. Read 24 December 2026.

@@ -1,0 +1,137 @@
+id: morgan
+brand: reprap
+name: Morgan
+aliases: [RepRap Morgan, Morgan Classic]
+tagline: 'Two arms on one shaft: the SCARA RepRap, May 2013'
+summary: A free design by Quentin Harley of South Africa. Two pairs of arms on concentric pipes swing the print head, and
+  the motors stay still in the base. The bed goes up and down. The frame is PVC pipe and the shafts are copper or brass
+  pipe, so the parts come from a hardware shop. It made its first print in February 2013, its files came out in May 2013,
+  and it won the Uplift interim prize, paid for by Kartik Gada, in July.
+variants:
+- id: lilian
+  name: Lilian
+  differences: The later open version, November 2015, with fewer printed hours and standard bearings. It has its own repository.
+  sources: [github-lilian]
+- id: pro
+  name: Morgan Pro
+  differences: A finished machine built and sold by the designer. 380 × 220 × 200 mm, 1.75 mm PLA, hot end to 245 °C. Its
+    specifications page was online by November 2015.
+  sources: [morgan-pro]
+released:
+  value: 2013-05
+  display: May 2013, files published
+  confidence: sourced
+  sources: [3ders-morgan, wiki-morgan, morgan-birthday]
+  note: The wiki says 14 May. 3ders, dated 14 May, says "yesterday". The first print was on 24 February 2013.
+price:
+  confidence: needs-source
+  note: 'The designer aimed for a very cheap machine. No sourced total was found: the ZDNet article with a cost in its title
+    is gone.'
+kinematics: scara
+kinematics_note: Two concentric drive shafts turn a five-lever arm for X and Y. The bed moves on Z.
+frame: PVC pipe between two flat platforms
+key_facts:
+- value: 200 × 200
+  label: heated bed, mm
+- value: US$20,000
+  label: Gada prize money, July 2013
+- value: '0'
+  label: moving motors on the arm
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPLv2 by the repository readme, 2013. Designer: Quentin Harley. Source: github.com/qharley/Morgan.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: No size is given for the first design. Its heated bed is 200 × 200 mm. The later Morgan Pro is 380 × 220 × 200
+      mm.
+  bed:
+    value: 200 × 200 mm Mk2a heated board under an aluminium plate
+    confidence: sourced
+    sources: [wiki-morgan, github-morgan]
+  extruder:
+    value: Eckstruder geared extruder, printed, with a PTFE feed tube
+    confidence: sourced
+    sources: [github-morgan]
+  hotend:
+    value: J-Head type
+    confidence: sourced
+    sources: [github-morgan]
+    note: The parts list names a J-Head for 1.75 mm filament as one case.
+electronics:
+  mainboard:
+    value: RAMPS 1.4 on the prototype
+    confidence: sourced
+    sources: [wiki-morgan]
+    note: The parts list only says "electronics". Later machines used a board of the maker's own, the Speedyboard.
+  motion:
+    value: Two 1.8° and two 0.9° stepper motors
+    confidence: sourced
+    sources: [github-morgan]
+  psu:
+    value: ATX, at least 400 W
+    confidence: sourced
+    sources: [github-morgan]
+  probe:
+    value: Three Hall sensors as end stops
+    confidence: sourced
+    sources: [github-morgan]
+firmware:
+  mainboard:
+    name: Marlin
+    config: The designer's own version with SCARA movement
+    confidence: sourced
+    sources: [wiki-morgan]
+model:
+  status: wanted
+  note: OpenSCAD source, STL and DXF files at github.com/qharley/Morgan, commit 919da66c8985fefe72be3516e3f076099b067cce.
+    The parts list is source/BOM.ods there. The later version is github.com/RepRapMorgan/lilian, commit 303b7ee624fcbefedc1778529a221b1034b10e8b,
+    GPL-2.0.
+sources:
+- id: github-lilian
+  title: 'GitHub: RepRapMorgan/lilian'
+  url: https://github.com/RepRapMorgan/lilian/tree/303b7ee624fcbefedc1778529a221b1034b10e8b
+  kind: source-code
+  date: '2017-10-16'
+  note: The readme, at commit 303b7ee. Read 24 December 2026.
+- id: morgan-pro
+  title: 'Morgan 3D Printers: Technical specifications, Morgan Pro (archived 15 November 2015)'
+  url: https://web.archive.org/web/20151115010421/http://www.morgan3dp.com/support/technical-specifications-morgan-pro/
+  kind: manufacturer
+  date: '2015-11-15'
+  note: Read 24 December 2026.
+- id: 3ders-morgan
+  title: '3ders.org: Quentin Harley released RepRap Morgan'
+  url: http://www.3ders.org/articles/20130514-quentin-harley-released-scara-based-reprap-morgan-3d-printer-and-its-design.html
+  kind: review
+  date: '2013-05-14'
+  note: Read 24 December 2026.
+- id: wiki-morgan
+  title: 'RepRap wiki: RepRap Morgan'
+  url: https://reprap.org/wiki/RepRap_Morgan
+  kind: community
+  note: Partly written by the designer. Read 24 December 2026.
+- id: morgan-birthday
+  title: 'Morgan 3D Printers: Happy Morgan day (archived 4 March 2016)'
+  url: https://web.archive.org/web/20160304004626/http://www.morgan3dp.com:80/
+  kind: manufacturer
+  date: '2016-02-24'
+  note: Read 24 December 2026.
+- id: github-morgan
+  title: 'GitHub: qharley/Morgan'
+  url: https://github.com/qharley/Morgan/tree/919da66c8985fefe72be3516e3f076099b067cce
+  kind: source-code
+  date: '2017-02-19'
+  note: The readme and source/BOM.ods, at commit 919da66. The source files were not opened. Read 24 December 2026.
+- id: blog-gada
+  title: 'RepRap blog: RepRap Morgan wins the Gada Prize'
+  url: http://blog.reprap.org/2013/07/reprap-morgan-by-quentin-harley-wins.html
+  kind: manufacturer
+  date: '2013-07-04'
+  note: Read 24 December 2026.
+- id: had-morgan
+  title: 'Hackaday: SCARA arm finally prints plastic parts'
+  url: https://hackaday.com/2013/02/25/scara-arm-finally-prints-plastic-parts/
+  kind: review
+  date: '2013-02-25'
+  note: Read 24 December 2026.

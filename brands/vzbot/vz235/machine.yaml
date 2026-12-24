@@ -1,0 +1,96 @@
+id: vz235
+brand: vzbot
+name: Vz235
+tagline: The smaller VzBot, with a bed the size of an Ender 3
+summary: A smaller VzBot by Guillaume, with a 235 mm bed so that parts for the Creality Ender 3 fit. Its belts are shorter
+  than on the Vz330. It can be built with two motors for X and Y, or with four, which the team calls AWD. They say four
+  motors give about 1.5 times the usable acceleration. It can be built with printed parts or from a kit by Mellow.
+variants:
+- id: 2wd
+  name: 2WD
+  differences: Two motors for X and Y.
+  sources: [faq, which]
+- id: awd
+  name: AWD
+  differences: Four motors for X and Y.
+  sources: [faq]
+- id: mellow
+  name: Mellow kit
+  differences: A kit with machined aluminium parts.
+  sources: [which]
+released:
+  value: '2022-03-04'
+  display: 4 March 2022 (beta 1.0 on GitHub)
+  confidence: sourced
+  sources: [g235]
+price:
+  confidence: needs-source
+  note: The team says only that it costs less than the Vz330.
+kinematics: corexy
+frame: Aluminium extrusion
+key_facts:
+- value: 235 × 235
+  label: mm bed
+- value: '4'
+  label: XY motors as AWD
+- value: '2022'
+  label: first beta
+flags:
+  open_hardware: partial
+  open_hardware_note: Creative Commons BY-NC 4.0 for the design. The footer of the documentation site says BY-NC-SA 4.0.
+    The aluminium parts are not open source.
+specs:
+  build_volume:
+    value: {x: 235, y: 235, z: 200}
+    display: 235 × 235 × 200–225 mm
+    unit: mm
+    confidence: sourced
+    sources: [g235]
+    note: The height depends on the hotend.
+  bed:
+    value: 235 × 235 mm, the size of an Ender 3 bed
+    confidence: sourced
+    sources: [faq, p235]
+electronics:
+  display:
+    value: BigTreeTech Pi TFT50
+    confidence: sourced
+    sources: [e235]
+  psu:
+    value: 24 V and 48 V supplies
+    confidence: sourced
+    sources: [e235]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD and STL files of the printed parts are in the repository.
+sources:
+- id: faq
+  title: 'VzBot documentation: frequently asked questions'
+  url: https://docs.vzbot.org/faq
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: which
+  title: 'VzBot documentation: which VzBot do I want?'
+  url: https://docs.vzbot.org/general/misc-info/which-vzbot
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: g235
+  title: 'GitHub: VzBoT3D/VzBoT-Vz235'
+  url: https://github.com/VzBoT3D/VzBoT-Vz235
+  kind: source-code
+  note: Read me file, releases and list of files. Beta 1.0 on 4 March 2022, version 2 on 13 February 2023. Read 24 December
+    2026.
+- id: p235
+  title: 'VzBot documentation: Vz235 printed version'
+  url: https://docs.vzbot.org/vz235_printed
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: e235
+  title: 'VzBot documentation: Vz235 electronics'
+  url: https://docs.vzbot.org/vz235_printed/electronics
+  kind: manufacturer
+  note: Read 24 December 2026.

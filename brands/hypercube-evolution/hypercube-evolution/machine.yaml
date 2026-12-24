@@ -1,0 +1,90 @@
+id: hypercube-evolution
+brand: hypercube-evolution
+name: HyperCube Evolution
+tagline: The HyperCube idea on a stiffer 30 mm frame, 2017
+summary: A CoreXY printer by SCOTT_3D, inspired by the HyperCube of Tech2C. The frame is 30 mm aluminium extrusion and the
+  head runs on smooth rods. The first one printed a 300 mm cube. A spreadsheet works out the parts for other sizes. The
+  bed can hang from one or two lead screws. By October 2018 the files had been downloaded more than 140,000 times. The HevORT
+  was started from it.
+variants:
+- id: single-z
+  name: Single Z
+  differences: One lead screw lifts the bed.
+  sources: [hevo]
+- id: double-z
+  name: Double Z
+  differences: Two lead screws lift the bed.
+  sources: [hevo]
+released:
+  value: '2017-04-18'
+  display: 18 April 2017
+  confidence: sourced
+  sources: [hevo]
+price:
+  confidence: needs-source
+  note: The parts list gives shop links and no total.
+kinematics: corexy
+frame: 3030 aluminium extrusion, with 2020 for the bed
+key_facts:
+- value: 300 mm
+  label: cube
+- value: '3030'
+  label: frame
+- value: 140,000
+  label: downloads by 2018
+flags:
+  open_hardware: full
+  open_hardware_note: Creative Commons BY.
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 300}
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [hevo]
+    note: The first one. A spreadsheet gives the parts for other sizes.
+  bed:
+    value: Heated, 300 × 300 mm
+    confidence: sourced
+    sources: [hevo]
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega 2560
+    confidence: sourced
+    sources: [hevo]
+  probe:
+    value: Inductive sensor, M12, 5 V
+    confidence: sourced
+    sources: [hevo]
+  motion:
+    value: 'Smooth rods: 8 mm on X, 10 mm on Y, 12 mm on Z; 6 mm GT2 belts'
+    confidence: sourced
+    sources: [hevo]
+  psu:
+    value: 24 V, 400 W
+    confidence: sourced
+    sources: [hevo]
+safety:
+- text: The parts list runs a RAMPS 1.4 board on 24 V. The page says the board must be changed for this first, or the Arduino
+    Mega will be destroyed.
+  sources: [hevo]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STL files and Autodesk Inventor files are on Thingiverse.
+sources:
+- id: hevo
+  title: 'Thingiverse: HyperCube Evolution, by SCOTT_3D'
+  url: https://www.thingiverse.com/thing:2254103
+  archived_url: https://web.archive.org/web/20181020194546/https://www.thingiverse.com/thing:2254103
+  kind: manufacturer
+  date: '2017-04-18'
+  note: Page as saved in October 2018. Read 24 December 2026.
+- id: intro
+  title: 'HevORT documentation: introduction'
+  url: https://github.com/MirageC79/HevORT/blob/c17c4e8344f55450bd1ffb4825a4d5f7f6487a2d/docs/pages/intro.md
+  kind: community
+  note: The designer of the HevORT built one first. Read 24 December 2026.

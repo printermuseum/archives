@@ -1,0 +1,80 @@
+id: mp3dp-v5
+brand: v1-engineering
+name: MP3DP v5
+aliases: [Mostly Printed 3D Printer v5]
+tagline: CoreXY with aluminium plates cut on your own CNC machine
+summary: The fifth printer design by Ryan Zellars. The parts that carry load are flat aluminium plates that owners can cut
+  on an MPCNC or a LowRider; the rest is printed. Three belts lift the bed, which floats so that it can be tilted level.
+  Electronic brakes keep it from dropping when the power goes. The first one printed 300 × 300 × 200 mm and cost about US$800.
+  The page calls it a build for experts.
+released:
+  confidence: needs-source
+  note: The page has no date.
+price:
+  value: 800
+  display: About US$800 in parts
+  confidence: sourced
+  sources: [v5]
+  note: The first one built.
+predecessor: mp3dp-v4
+kinematics: corexy
+frame: 2020 aluminium extrusion with aluminium plates, 4.7 to 5 mm
+key_facts:
+- value: 300 × 300
+  label: mm bed
+- value: US$800
+  label: in parts
+- value: '6'
+  label: motor drivers
+flags:
+  open_hardware: partial
+  open_hardware_note: The documentation is Creative Commons BY-SA. The design files have a licence of their own on the V1
+    Engineering shop, which could not be opened. Tom Sanladerer wrote in 2019 that the designer called the MPCNC parts Creative
+    Commons Attribution Non-Commercial.
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 200}
+    display: 300 × 300 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [v5]
+    note: The first one. The CAD model can be set to other sizes.
+  bed_levelling:
+    value: 'Automatic: the bed is tilted level, then measured'
+    confidence: sourced
+    sources: [v5]
+electronics:
+  mainboard:
+    value: Any board with six motor channels, such as the BigTreeTech SKR Pro 1.2, Octopus or Manta
+    confidence: sourced
+    sources: [v5]
+  probe:
+    value: BLTouch or CR Touch
+    confidence: sourced
+    sources: [v5]
+  motion:
+    value: 10 mm GT2 belts, MGN12H linear rails on all axes
+    confidence: sourced
+    sources: [v5]
+safety:
+- text: A heavy bed can fall when the power is off and turn the motors into generators, which feeds the electronics. The
+    page lists a brake board against this.
+  sources: [v5]
+firmware:
+  mainboard:
+    name: Klipper or Marlin
+    confidence: sourced
+    sources: [v5]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: The Fusion 360 model is linked from the page. The link was not followed.
+sources:
+- id: v5
+  title: 'V1 Engineering documentation: MP3DP v5'
+  url: https://docs.v1e.com/mp3dp/
+  kind: manufacturer
+  note: Read 24 December 2026.

@@ -1,0 +1,101 @@
+id: prusa-i3-rework
+brand: reprap
+name: Prusa i3 Rework
+tagline: eMotion Tech's version of the aluminium i3, July 2013
+summary: A version of the Prusa i3 by the French firm eMotion Tech, first published on 30 July 2013. It starts from the
+  EiNSTeiN variant, which has one cut aluminium sheet as its frame. The changes are to the extruder body, the fan duct,
+  the belt tensioner and the mounts for the end stops. The assembly guide is on the RepRap wiki. A version 1.5 followed.
+released:
+  value: '2013-07-30'
+  display: 30 July 2013, files published
+  confidence: sourced
+  sources: [github-rework]
+price:
+  confidence: needs-source
+  note: The wiki page and the readme give no price. eMotion Tech's shop pages were not searched.
+predecessor: prusa-i3
+kinematics: cartesian-bed-y
+frame: One 6 mm aluminium sheet with threaded rods
+key_facts:
+- value: 6 mm
+  label: aluminium frame
+- value: M10
+  label: threaded rods for the base
+- value: 30 July 2013
+  label: first files
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL, for the design files and the guide. Maker: eMotion Tech. Source: github.com/eMotion-Tech/Prusai3_EINSTEIN_Reworked.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not given on the wiki pages read or in the readme.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [wiki-rework-bom]
+  filament:
+    value: 3
+    confidence: needs-source
+    note: The repository has an extruder body named "3mm". The parts list does not state the filament.
+  extruder:
+    value: Wade type, geared
+    confidence: sourced
+    sources: [github-rework]
+  hotend:
+    value: Trinity Labs Magma
+    confidence: sourced
+    sources: [wiki-rework-bom, github-rework]
+    note: Out of production. The wiki advises an E3D v6 or a J-Head in its place.
+electronics:
+  mainboard:
+    value: RAMPS with an Arduino Mega 2560
+    confidence: sourced
+    sources: [wiki-rework-elec]
+  drivers:
+    value: stepstick
+    display: Four plug-in StepSticks (A4988)
+    confidence: sourced
+    sources: [wiki-rework-elec]
+  motion:
+    value: NEMA 17 motors
+    confidence: sourced
+    sources: [wiki-rework]
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources: [wiki-rework]
+model:
+  status: wanted
+  note: STEP files of the printed parts at github.com/eMotion-Tech/Prusai3_EINSTEIN_Reworked, commit a22f00b1ea36b0c81ba73b62a3dfb91863582fdc,
+    folder "Pieces en STEP". The frame is a DXF in the EiNSTeiN fork of the Prusa i3. The bill of materials is on the RepRap
+    wiki.
+built_on:
+  relation: derived
+  name: Prusa i3, EiNSTeiN variant
+  machine: reprap/prusa-i3
+  note: The maker names the EiNSTeiN variant as the parent.
+  sources: [wiki-rework, github-rework]
+sources:
+- id: github-rework
+  title: 'GitHub: eMotion-Tech/Prusai3_EINSTEIN_Reworked'
+  url: https://github.com/eMotion-Tech/Prusai3_EINSTEIN_Reworked/tree/a22f00b1ea36b0c81ba73b62a3dfb91863582fdc
+  kind: source-code
+  date: '2015-04-21'
+  note: The readme, in French, and the file list, at commit a22f00b. First commit 30 July 2013. Read 24 December 2026.
+- id: wiki-rework-bom
+  title: 'RepRap wiki: Prusa i3 Rework, bill of materials'
+  url: https://reprap.org/wiki/Prusa_i3_Rework_Bill_of_materials
+  kind: community
+  note: Read 24 December 2026.
+- id: wiki-rework-elec
+  title: 'RepRap wiki: Prusa i3 Rework, electronics and wiring'
+  url: https://reprap.org/wiki/Prusa_i3_Rework_Electronics_and_wiring
+  kind: community
+  note: Read 24 December 2026.
+- id: wiki-rework
+  title: 'RepRap wiki: Prusa i3 Rework'
+  url: https://reprap.org/wiki/Prusa_i3_Rework_Introduction
+  kind: community
+  note: Written by the maker, eMotion Tech. Read 24 December 2026.

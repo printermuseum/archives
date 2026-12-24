@@ -1,0 +1,76 @@
+id: mp3dp-v4
+brand: v1-engineering
+name: MP3DP v4
+aliases: [Mostly Printed 3D Printer v4]
+tagline: CoreXY with a belt-lifted bed, by the maker of the MPCNC
+summary: The fourth printer design by Ryan Zellars, and the second one that is a CoreXY. Belts lift the bed at three points, so the printer
+  can level it. Linear rails guide all axes. The builder picks the size on all axes. The frame can be extrusion alone, or
+  extrusion with panels cut on a CNC machine. The page says it costs about US$750 with all new parts, and that a printer
+  is harder to build than a large CNC machine.
+released:
+  confidence: needs-source
+  note: The page has no date.
+price:
+  value: 750
+  display: About US$750 in parts
+  confidence: sourced
+  sources: [v4]
+  note: All new parts.
+successor: mp3dp-v5
+kinematics: corexy
+frame: Aluminium extrusion, panels by choice
+key_facts:
+- value: '6'
+  label: motor drivers
+- value: US$750
+  label: in parts
+- value: '3'
+  label: belts lift the bed
+flags:
+  open_hardware: partial
+  open_hardware_note: The documentation is Creative Commons BY-SA. The design files have a licence of their own on the V1
+    Engineering shop, which could not be opened. Tom Sanladerer wrote in 2019 that the designer called the MPCNC parts Creative
+    Commons Attribution Non-Commercial.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Set by the builder.
+  bed_levelling:
+    value: 'Automatic: the bed is tilted level, then measured'
+    confidence: sourced
+    sources: [v4]
+  extruder:
+    value: E3D Hemera on the first one
+    confidence: sourced
+    sources: [v4]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Pro on the first one
+    confidence: sourced
+    sources: [v4]
+  probe:
+    value: BLTouch on the first one
+    confidence: sourced
+    sources: [v4]
+  motion:
+    value: 10 mm GT2 belts, linear rails on all axes
+    confidence: sourced
+    sources: [v4]
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources: [v4]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD and STL files are linked from the page. The links were not followed.
+sources:
+- id: v4
+  title: 'V1 Engineering documentation: MP3DP v4'
+  url: https://docs.v1e.com/mp3dp/mp3dpv4/
+  kind: manufacturer
+  note: Read 24 December 2026.

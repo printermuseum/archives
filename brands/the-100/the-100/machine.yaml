@@ -1,0 +1,138 @@
+id: the-100
+brand: the-100
+name: The 100
+tagline: A very fast CoreXY with a frame that is printed, 2023
+summary: A small CoreXY printer by MattThePrintingNerd whose frame is printed in plastic. The bed frame is printed too.
+  The parts are common and cheap. The designer says it was the fastest printer with a printed frame when it came out. Print
+  it in PLA on a printer with a bed of at least 230 mm. Smooth rods guide the head, and two lead screws lift the bed.
+variants:
+- id: v1-0
+  name: v1.0
+  differences: The first version, March 2023.
+  sources: [io]
+- id: v1-1
+  name: v1.1
+  differences: Beta on 12 June 2023. New toolhead with more cooling air, feet that absorb more shaking and two rods fewer.
+  sources: [io]
+released:
+  value: 2023-03
+  display: March 2023
+  confidence: sourced
+  sources: [gh, io]
+price:
+  confidence: needs-source
+  note: The parts list gives a price for each part. The total was not copied.
+kinematics: corexy
+frame: Printed in PLA
+key_facts:
+- value: 165 × 165
+  label: mm print area
+- value: 400 mm/s
+  label: by the designer
+- value: PLA
+  label: frame
+flags:
+  open_hardware: full
+  open_hardware_note: Creative Commons BY-NC-SA 4.0.
+specs:
+  build_volume:
+    value: {x: 165, y: 165, z: 150}
+    display: 165 × 165 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [gh, io]
+  bed:
+    value: Heated bed of the Creality Ender 2 Pro, with a PEI steel sheet
+    confidence: sourced
+    sources: [bom]
+  bed_levelling:
+    value: By hand
+    confidence: sourced
+    sources: [gh, io]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [gh, io]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [gh, io]
+  extruder:
+    value: Bowden, BMG clone
+    confidence: sourced
+    sources: [gh, bom]
+  hotend:
+    value: CHC Pro, Volcano size
+    confidence: sourced
+    sources: [bom]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [gh, io]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [gh, io]
+  max_speed:
+    value: 400
+    display: 400 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [gh, io]
+    note: The designer's figure, at up to 100,000 mm/s².
+  layer_height:
+    value: 0.1–0.35 mm
+    confidence: sourced
+    sources: [gh, io]
+  connectivity:
+    value: USB drive and Wi-Fi
+    confidence: sourced
+    sources: [gh, io]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Pico, with a Banana Pi M2 Zero
+    confidence: sourced
+    sources: [bom]
+  motion:
+    value: Smooth 8 mm rods; 6 mm GT2 belts over ball bearings; two lead screws
+    confidence: sourced
+    sources: [bom]
+  psu:
+    value: 24 V, 15 A
+    confidence: sourced
+    sources: [bom]
+electronics_note: The parts are from the V1.1 list of 26 October 2023.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and STL files are in the repository.
+sources:
+- id: io
+  title: 'Hackaday.io: THE 100, by MattThePrintingNerd'
+  url: https://hackaday.io/project/190348-the-100-the-fastest-3d-printer
+  kind: manufacturer
+  date: '2023-07-09'
+  note: Project page and logs. Started on 31 March 2023. Read 24 December 2026.
+- id: gh
+  title: 'GitHub: MSzturc/the100'
+  url: https://github.com/MSzturc/the100
+  kind: source-code
+  date: '2023-09-30'
+  note: Read me file, licence and list of folders. Started on 14 March 2023. Read 24 December 2026.
+- id: bom
+  title: The 100 V1.1 bill of materials
+  url: https://docs.google.com/spreadsheets/d/1e5dhm4ck-dtci_GDkMuuwxgp788YJ5hdL6JvRKvF1Zc/edit
+  kind: manufacturer
+  date: '2023-10-26'
+  note: Read 24 December 2026.
