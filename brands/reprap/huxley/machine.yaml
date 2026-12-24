@@ -100,8 +100,21 @@ electronics:
       - wiki-huxley-2010
 model:
   status: in-progress
-  note: The factory CAD is ready. A version with working axes is next, then a complete one.
+  note: The axes work. A complete version, with the parts the project's file leaves out, is next.
   versions:
+    - id: constrained
+      kind: constrained
+      name: Working axes
+      file: model/huxley-constrained.sc
+      summary: The project's CAD with joints added, so X, Y and Z move. X travels 130.0 mm, Y 152.9 mm and Z 87.7 mm before parts meet. All 841 bodies start where the project's file has them, and none were added. That file leaves out the belt idler bearings on X and Z, the Y corner idlers, and the X and Z end switches.
+      based_on: minimendel-step
+      assumed:
+        - The joints are ours. The project's STEP file has none.
+        - Y's plus end is taken from the one opto switch in the file. The plus ends of X and Z are assumed.
+        - Z moves 1 mm per turn, the pitch of M6 rod. The rod is taken as right-handed.
+      note: The belts do not move. The hot end and its Bowden tube are one solid in the file, so the far end of the tube moves with X. The frame narrows near the top, so X has 108 mm of travel from 70 mm above the bed.
+      licence: GPL-2.0-or-later
+      credit: Ed Sells and the RepRap project (original CAD)
     - id: factory
       kind: factory
       name: Factory CAD
