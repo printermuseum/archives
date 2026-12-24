@@ -18,7 +18,7 @@ const groups = [
   { id: 'control', name: 'Control, monitoring and print farms' },
   { id: 'voron', name: 'Voron and other build-it-yourself designs' },
   { id: 'hardware', name: 'Complete printer designs' },
-  { id: 'boards', name: 'Control boards' },
+  { id: 'boards', name: 'Control boards and electronics' },
   { id: 'parts', name: 'Extruders, hotends and other parts' },
   { id: 'resin', name: 'Resin printers' },
   { id: 'tools', name: 'G-code tools, simulators and guides' },
@@ -38,11 +38,15 @@ const rules = [
 // A printer maker's own account holds its firmware and files, unless the name says slicer, board or parts.
 const makers = /^(ANYCUBIC-3D|Geeetech3D|elegooofficial|Snapmaker|bambulab|CrealityOfficial|garychen99|FlashForge|WEEDO3DTECH|weedo3d|Raise3D|QIDITECH|Sovol3d|ArtilleryDD|ANKER)\//i;
 const byMaker = [['slicers', /slic|luban(?!-)|PhotonWorkshop|cura|orca|BambuStudio/i], ['boards', /Spark-E3|Diagram/], ['resin', /^(Jupiter|Mars\d*|GOO)$/]];
-const wanted = (r, source) => (makers.test(source) ? byMaker.find(([, re]) => re.test(r))?.[0] || 'maker-firmware' : rules.find(([, re]) => re.test(r))?.[0] || 'tools');
+// A board maker's own account holds boards, unless the name says firmware, hotend or slicer.
+const boardMakers = /^(bigtreetech|FYSETC|makerbase-mks|Duet3D|ultimachine|MotorDynamicsLab|synthetos|Smoothieware|Traumflug|unrepentantgeek|Creality3DPrinting|intelligent-agent|Panucatt|StephS)\//i;
+const byBoard = [['klipper', /klipp/i], ['slicers', /slic|cura/i], ['firmware', /^(RepRapFirmware|Smoothieware|TinyG|g2|redeem|Marlin)$/i], ['maker-firmware', /marlin|firmware|fw\b/i], ['parts', /extruder|hot-?end|H2V|filament|smart-?effector|probe|sensor/i]];
+const placed = (list, r) => list.find(([, re]) => re.test(r))?.[0];
+const wanted = (r, source) => (boardMakers.test(source) ? placed(byBoard, r) || 'boards' : /^(reprappro|Aus3D)\//i.test(source) ? placed(rules, r) || 'hardware' : makers.test(source) ? byMaker.find(([, re]) => re.test(r))?.[0] || 'maker-firmware' : rules.find(([, re]) => re.test(r))?.[0] || 'tools');
 
 const old = fs.existsSync(file) ? new Map(YAML.parse(fs.readFileSync(file, 'utf8')).projects.map((p) => [p.name, p])) : new Map();
 const copies = new Map(fs.readFileSync(path.join(root, 'mirrors/forks/copies.tsv'), 'utf8').split('\n').slice(1).filter(Boolean).map((l) => l.split('\t')).map(([source, name]) => [name, source]));
-const repos = JSON.parse(execFileSync('gh', ['repo', 'list', 'printermuseum', '--limit', '1000', '--visibility', 'public', '--json', 'name,isFork,description,licenseInfo,parent'], { encoding: 'utf8', maxBuffer: 1 << 26 }));
+const repos = JSON.parse(execFileSync('gh', ['repo', 'list', 'printermuseum', '--limit', '5000', '--visibility', 'public', '--json', 'name,isFork,description,licenseInfo,parent'], { encoding: 'utf8', maxBuffer: 1 << 26 }));
 const projects = [];
 for (const r of repos) {
   const source = r.isFork ? `${r.parent.owner.login}/${r.parent.name}` : copies.get(r.name);
