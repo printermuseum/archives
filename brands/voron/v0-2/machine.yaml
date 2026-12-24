@@ -4,13 +4,21 @@ name: V0.2
 tagline: The small Voron with a hinged top, 2023
 summary: The current small Voron. Most printed parts are new, but the frame stayed the same, so a 0.1 can be upgraded.
   It has a lighter print head, a top box on a hinge, and finds X and Y without switches.
-released:
-  value: 2023-01
-  display: January 2023
-  confidence: sourced
+variants:
+- id: r1
+  name: V0.2 r1
+  differences: June 2023. A filament sensor in a rear foot, 2 mm taller feet and skirts, better fan ducts, a stiffer Z
+    switch mount and simpler locks for the top box.
   sources:
   - v0-read
-  note: The r1 update of June 2023 added a filament sensor and taller feet.
+released:
+  value: '2023-01-07'
+  display: 7 January 2023
+  confidence: sourced
+  sources:
+  - v0-log
+  - v0-read
+  note: The date of the change named "V0.2 Release". The readme says January 2023.
 price:
   value: 400
   display: About US$400 to 600 to build
@@ -26,7 +34,7 @@ key_facts:
   label: print area, mm
 - value: 'No'
   label: end switches on X and Y
-- value: January 2023
+- value: 7 January 2023
   label: released
 flags:
   open_hardware: full
@@ -124,6 +132,9 @@ electronics:
     confidence: sourced
     sources:
     - v02-bom
+electronics_note: There is no factory. The parts here are the ones in the official parts list and manual. Kits differ.
+  LDO's kit has a Revo hot end, its own Picobilical cable boards, a different bed holder, a 100 W bed and a 200 W power
+  supply.
 firmware:
   mainboard:
     name: Klipper
@@ -131,11 +142,15 @@ firmware:
     sources:
     - v0-cfg
     - v0-read
-    note: Ready settings for each board, run from a Raspberry Pi.
+    - about
+    note: 'Ready settings for each board, run from a Raspberry Pi. The team uses Klipper on all its printers: the Raspberry
+      Pi does the heavy calculations, almost any control board or set of boards will do, and the settings are one text
+      file.'
 model:
   status: wanted
-  note: 'Original CAD: ''CAD/V0.2R1_Master_Assembly.f3d'' in Voron-0, the whole machine as a Fusion file (51 MB). It has
-    to be exported to STEP first.'
+  note: 'Original CAD: ''CAD/V0.2R1_Master_Assembly_STEP.zip'' in Voron-0 on the branch Voron0.2r1, the whole machine
+    as STEP (32 MB zip). The Fusion file ''CAD/V0.2R1_Master_Assembly.f3d'' (51 MB) is next to it. The first V0.2 is ''CAD/V0.2
+    Master Assembly RC2.zip'' (30 MB) on the branch Voron0.2.'
 sources:
 - id: v0-read
   title: 'GitHub: Voron-0 readme with its release history'
@@ -156,4 +171,19 @@ sources:
   title: 'GitHub: Voron-0, Klipper settings'
   url: https://github.com/VoronDesign/Voron-0/tree/Voron0.2r1/Firmware
   kind: source-code
+  note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v0-log
+  title: 'GitHub: Voron-0, branches and commit history'
+  url: https://github.com/VoronDesign/Voron-0/branches
+  kind: source-code
+  note: Read 24 December 2026.
+- id: ldo-v0
+  title: 'LDO documentation: Voron 0.2 kit'
+  url: https://docs.ldomotors.com/en/voron/voron02
+  kind: manufacturer
   note: Read 24 December 2026.

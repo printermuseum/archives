@@ -1,18 +1,57 @@
 id: v2-1
 brand: voron
 name: V2.1
-tagline: The first released Voron with a flying gantry, 2019
+tagline: The first released Voron with a flying gantry, 2018
 summary: The bed stands still and the whole gantry climbs on four belts. The printer moves each corner by itself to line
-  the gantry up with the bed. Zolin first built the idea as a 24-inch machine for a company. The 2.0 was never released,
-  so this is the first one people could build.
-released:
-  value: '2019-01-27'
-  display: 27 January 2019 (on GitHub)
-  confidence: sourced
+  the gantry up with the bed. The idea came from a 24-inch machine made for a company. The 2.0 was never released, so
+  this is the first one people could build.
+variants:
+- id: s250
+  name: '250'
+  differences: 250 × 250 × 250 mm print area.
   sources:
   - v21-rel
-  note: The date the release was put on GitHub. The design is older.
-successor: v2-4
+  - v21-2018
+- id: s300
+  name: '300'
+  differences: 300 × 300 × 300 mm print area.
+  sources:
+  - v21-rel
+  - v21-2018
+- id: s350
+  name: '350'
+  differences: 350 × 350 × 350 mm print area.
+  sources:
+  - v21-rel
+  - v21-2018
+- id: v2-1-1
+  name: V2.1.1
+  differences: 8 April 2019. More room round the front idlers, a power inlet with a filter, better fan ducts and mounts
+    for the Duet and SKR boards.
+  sources:
+  - v211-rel
+- id: v2-1-2
+  name: V2.1.2
+  differences: 18 May 2019. A mount for the Mosquito hot end.
+  sources:
+  - v21-log
+released:
+  confidence: disputed
+  values:
+  - value: '2018-11-05'
+    display: 5 November 2018
+    sources:
+    - ab-man
+    note: The history note in the Afterburner manual.
+  - value: '2019-01-27'
+    display: 27 January 2019
+    sources:
+    - v21-rel
+    note: The date the release was put on GitHub.
+  note: 'The first files came earlier: the release parts on 8 September 2018, and the page on vorondesign.com was up a
+    day later. The list of serial numbers for the Voron 2 starts at V2.001; no date was found for it.'
+predecessor: v2-0
+successor: v2-2
 kinematics: corexy
 frame: 20 mm aluminium extrusion, enclosed
 key_facts:
@@ -37,6 +76,25 @@ specs:
     sources:
     - v21-rel
     note: The release notes say that other sizes are not supported.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v21-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v21-cfg
+  extruder:
+    value: Voron Mobius 2, Bowden
+    confidence: sourced
+    sources:
+    - v21-2018
   max_hotend_temp:
     value: 300
     display: 300 °C
@@ -58,20 +116,18 @@ specs:
     confidence: sourced
     sources:
     - v21-cfg
-  nozzle:
-    value: 0.4
-    display: 0.4 mm
+  footprint:
+    value:
+      width: 510
+      depth: 510
+      height: 530
+    display: 510 × 510 × 530 mm for the 350
     unit: mm
     confidence: sourced
     sources:
-    - v21-cfg
-  filament:
-    value: 1.75
-    display: 1.75 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - v21-cfg
+    - v22-bom
+    note: 'The frame. The figures are from the 2.2 configurator. The one of the 2.1 gives the same frame for the 250:
+      410 × 410 × 430 mm.'
 electronics:
   mainboard:
     value: Two Arduino Mega 2560 with RAMPS 1.4
@@ -104,11 +160,14 @@ firmware:
     confidence: sourced
     sources:
     - v21-cfg
-    note: Two sets of settings from team members.
+    - about
+    note: 'Two sets of settings from team members. The team uses Klipper on all its printers: the Raspberry Pi does the
+      heavy calculations, almost any control board or set of boards will do, and the settings are one text file.'
 model:
   status: wanted
-  note: 'Original CAD: ''CAD/voron2.2_assembly.f3d'' in Voron-2 under the tag V2.2. It is a Fusion file; no STEP of the
-    whole machine was found.'
+  note: >-
+    Original CAD: 'CAD/VORON 2.1 Assembly.step.zip' in Voron-2 on the branch Voron2.1, the whole machine as STEP
+    (24 MB zip), added on 4 July 2020.
 sources:
 - id: v21-rel
   title: 'GitHub: Voron 2.1 release notes'
@@ -126,3 +185,38 @@ sources:
   url: https://vorondesign.com/voron2.2
   kind: manufacturer
   note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: ab-man
+  title: Voron Afterburner assembly manual
+  url: https://github.com/VoronDesign/Voron-Afterburner/blob/afterburner/Manual/Afterburner.pdf
+  kind: manufacturer
+  note: The history notes between the chapters. Read 24 December 2026.
+- id: v21-2018
+  title: Voron 2.1 configurator, as it was in September 2018
+  url: https://vorondesign.com/voron2.1
+  archived_url: https://web.archive.org/web/20180909101513/http://vorondesign.com:80/voron2.1
+  kind: manufacturer
+  date: '2018-09-09'
+  note: Read 24 December 2026.
+- id: v211-rel
+  title: 'GitHub: Voron 2.1.1 release notes'
+  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.1.1
+  kind: manufacturer
+  date: '2019-04-08'
+  note: Read 24 December 2026.
+- id: v21-log
+  title: 'GitHub: Voron-2, commit history'
+  url: https://github.com/VoronDesign/Voron-2/commits/V2.2
+  kind: source-code
+  note: The dates of the first release parts and the 2.1.2. Read 24 December 2026.
+- id: reddit-2020
+  title: 'Reddit: r/voroncorexy, as it was in March 2020'
+  url: https://www.reddit.com/r/voroncorexy/
+  archived_url: https://web.archive.org/web/20200320003803/https://www.reddit.com/r/voroncorexy/
+  kind: community
+  date: '2020-03-20'
+  note: The lists of serial numbers at the side. Read 24 December 2026.

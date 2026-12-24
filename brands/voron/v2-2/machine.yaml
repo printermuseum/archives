@@ -1,0 +1,176 @@
+id: v2-2
+brand: voron
+name: V2.2
+tagline: The stronger Voron 2, September 2019
+summary: The 2.1 made sturdier and easier to look after. The Z drives tie the bottom of the frame together, the gantry
+  hangs on ball joints, the panels come off with a quarter turn, and the cable chains are printed. It is the last Voron
+  2 on 12 V and on two Arduino boards.
+variants:
+- id: s250
+  name: '250'
+  differences: 250 × 250 × 250 mm print area; frame 410 × 410 × 430 mm.
+  sources:
+  - v22-bom
+- id: s300
+  name: '300'
+  differences: 300 × 300 × 300 mm print area; frame 460 × 460 × 480 mm.
+  sources:
+  - v22-bom
+- id: s350
+  name: '350'
+  differences: 350 × 350 × 350 mm print area; frame 510 × 510 × 530 mm.
+  sources:
+  - v22-bom
+released:
+  value: '2019-09-23'
+  display: 23 September 2019
+  confidence: sourced
+  sources:
+  - v22-log
+  note: 'The date of the change named "release 2.2 to world" and of the manual. The release on GitHub is dated 11 April
+    2020, but it was put up a second time then: the page on vorondesign.com already linked to it on 14 October 2019.'
+predecessor: v2-1
+successor: v2-4
+kinematics: corexy
+frame: 20 mm aluminium extrusion, enclosed
+key_facts:
+- value: Four
+  label: motors lift and level the gantry
+- value: 350 mm
+  label: largest design size
+- value: 23 September 2019
+  label: released
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0 since 14 January 2020. When the 2.2 came out, the licence file allowed only personal, non-commercial
+    use. CAD, printed parts and the manual are on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 350
+      y: 350
+      z: 350
+    display: 250, 300 or 350 mm cube
+    unit: mm
+    confidence: sourced
+    sources:
+    - v22-bom
+    note: The configurator also takes other sizes.
+  bed:
+    value: MIC6 aluminium, 5/16 inch, with a PEI sheet and a Keenovo mains heater
+    confidence: sourced
+    sources:
+    - v22-bom
+  bed_levelling:
+    value: The four Z motors line the gantry up with the bed
+    confidence: sourced
+    sources:
+    - v22-rel
+  extruder:
+    value: Voron Mobius 3.1, Bowden
+    confidence: sourced
+    sources:
+    - v22-bom
+  hotend:
+    value: E3D v6, Bowden, 12 V
+    confidence: sourced
+    sources:
+    - v22-bom
+  homing:
+    value: A switch for Z
+    confidence: sourced
+    sources:
+    - v22-rel
+    note: It took the place of the force sensor of the 2.1.
+  footprint:
+    value:
+      width: 510
+      depth: 510
+      height: 530
+    display: 510 × 510 × 530 mm for the 350
+    unit: mm
+    confidence: sourced
+    sources:
+    - v22-bom
+    note: The frame, as the configurator gives it.
+electronics:
+  mainboard:
+    value: Two Arduino Mega 2560 with RAMPS 1.4
+    confidence: sourced
+    sources:
+    - v22-bom
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - v22-bom
+  drivers:
+    value: A4988
+    display: 7 × A4988
+    confidence: sourced
+    sources:
+    - v22-bom
+  display:
+    value: RepRap full graphics display
+    confidence: sourced
+    sources:
+    - v22-bom
+  probe:
+    value: Inductive, PL-08N
+    confidence: sourced
+    sources:
+    - v22-bom
+  motion:
+    value: MGN9H rails, one on X, two on Y and four on Z; belts on all axes
+    confidence: sourced
+    sources:
+    - v22-bom
+    note: The Z belts can be 9 mm wide.
+  psu:
+    value: 12 V, Mean Well LRS-200-12, and 5 V, Mean Well RS-25-5
+    confidence: sourced
+    sources:
+    - v22-bom
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+    - v22-files
+    - v22-bom
+    - about
+    note: There are ready settings for the 250, the 300 and the 350. The parts list has a Raspberry Pi 3 B+ and two control
+      boards. The team says that all its printers use Klipper, and that one reason is that it can use several boards at
+      once.
+model:
+  status: wanted
+  note: 'Original CAD: ''CAD/voron2.2_assembly.step.zip'' in Voron-2 under the tag V2.2, the whole machine as STEP (33
+    MB zip). It was put up on 30 December 2019. The Fusion file ''CAD/voron2.2_assembly.f3d'' is next to it.'
+sources:
+- id: v22-rel
+  title: 'GitHub: Voron 2.2 release notes'
+  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.2
+  kind: manufacturer
+  date: '2020-04-11'
+  note: Read 24 December 2026.
+- id: v22-files
+  title: 'GitHub: Voron-2, tag V2.2'
+  url: https://github.com/VoronDesign/Voron-2/tree/V2.2
+  kind: source-code
+  note: The file list and the readme. Read 24 December 2026.
+- id: v22-log
+  title: 'GitHub: Voron-2, commit history of the tag V2.2'
+  url: https://github.com/VoronDesign/Voron-2/commits/V2.2
+  kind: source-code
+  note: Read 24 December 2026.
+- id: v22-bom
+  title: Voron 2.2 configurator and parts list
+  url: https://vorondesign.com/voron2.2
+  archived_url: https://web.archive.org/web/20191014212056/http://vorondesign.com/voron2.2
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.

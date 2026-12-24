@@ -22,34 +22,61 @@ founded:
   sources:
   - about
   - make
+  - vt-man
+  - v1-log
+  note: The first design under the name, an extruder, is dated 28 January 2015. The first files went on GitHub on 9 October
+    2015.
 founders:
   value: Maksim (Maks) Zolin
   confidence: sourced
   sources:
   - make
-story: 'Maks Zolin wanted an **Ultimaker 2** and thought he could build a better printer himself. He showed a prototype
-  in 2015, started a small company called **MZBot**, and released the finished Voron 1 in 2016. He learned from Prusa''s
-  printers and from LulzBot, which published everything down to its part numbers.
+story: 'Maks Zolin wanted an **Ultimaker 2** and thought it was possible to build a better printer. The first design with
+  the Voron name was an extruder, in January 2015. A prototype of the printer was shown that year, and a small company
+  called **MZBot** was set up. The finished Voron 1 came out in 2016; the team''s manuals say 10 March. Prusa''s printers
+  were an influence, and so was LulzBot, which published everything down to its part numbers.
 
 
-  He bought parts for 20 kits and got 18 good ones out of them. He made every wire harness in his garage. They sold out
-  in about two days, and he thinks he lost money on all of them. Each had a **serial number**. That became a tradition:
-  anyone who finishes a Voron can post a video of it printing and get the next number.
+  **Serial numbers.** Zolin bought parts for 20 kits and got 18 good ones out of them. They were packed in a garage and
+  sold out in about two days. Each had a serial number. They are the only printers Zolin ever sold directly. The numbers
+  became a tradition: anyone who finishes a Voron can post a video of it printing on Reddit, with a handwritten note,
+  and get the next number. By February 2019 more than 100 Voron 2 had one, and a year later 350. Between the 2.4 of May
+  2020 and its second revision of February 2022 the count passed 2,500.
 
 
-  MZBot ended around 2017 or 2018. Its last big job was a machine with a 24-inch bed, built for a company. The ideas for
-  it became the **Voron 2**. Zolin chose to keep the project open rather than run a company. A group of engineers formed
-  round it as **Voron Design**. *Voron* is Russian for raven or crow; the first printers were all black.
+  **The team.** MZBot ended around 2017 or 2018. Its last big design was the **V24**, a machine with a 24-inch bed. Two
+  were built, and the **Voron 2** came out of it. Zolin chose to keep the project open rather than run a company. A group
+  of engineers formed round it as **Voron Design**. *Voron* is Russian for raven or crow; the first printers were all
+  black. V1 and V2 are not versions but two kinds of printer. To end the mix-up, the team named the next V1 *Trident*.
 
 
-  Voron sells nothing. You download the files, buy the parts from the published list or as a kit from another company,
-  and print the plastic parts yourself. All the printers run **Klipper**.
+  **The community.** It began on Reddit, on r/voroncorexy, which was already in the kit manual of September 2016. The
+  Discord server followed in June 2018, and most of the design work moved there. In October 2021 the talk on Reddit moved
+  to r/VORONDesign, and the old page was kept for serial numbers. Owners share their changes in **VoronUsers**, a collection
+  on GitHub that began in October 2019. **Print It Forward** (PIF), online since 2019 at the latest, lets a builder who
+  cannot print the parts buy a set of printed parts from checked volunteers, at a set price that covers costs and shipping.
 
 
-  **Print heads.** The team names its print heads and extruders too. *Mobius* was the first dual-gear Bowden extruder
-  and *Jetpack* a version that rode on the X axis. *Afterburner* with its *Clockwork* drive put the motor on the head.
-  *Stealthburner* and *Clockwork 2* followed in 2022. *Tap* turned the nozzle into the bed probe. *DownDraft* and the
-  *Chariot* carriage are the newest, from 2026. In April 2026 the team released *Cascade*, a desktop milling machine.'
+  **No factory.** Voron sells nothing. You download the files, buy the parts from the published list or as a kit, and
+  print the plastic parts yourself. Our pages describe each printer as designed, from its manual and its parts list. Kits
+  from LDO, Formbot, Fysetc, Siboor and others differ from it and from each other, for example in the control board, the
+  wiring of the print head, the hot end or the bed.
+
+
+  **Klipper.** All current printers run **Klipper**; the V1.0 and V1.5 ran Marlin. The team gives its reasons: a Raspberry
+  Pi does the heavy calculations, almost any control board or set of boards can be used, and the settings are one text
+  file that is quick to change.
+
+
+  **Print heads.** The team names its print heads and extruders too. *Mobius* was a dual-gear Bowden extruder and *Jetpack*
+  a version that rode on the X axis. *Afterburner* with its *Clockwork* drive put the motor on the head. *Stealthburner*
+  and *Clockwork 2* followed: a test version in December 2021, the release in 2022. *Tap* turned the nozzle into the bed
+  probe in 2022. *DownDraft* and the *Chariot* carriage are the newest, from October 2026. In April 2026 the team released
+  *Cascade*, a desktop milling machine.
+
+
+  **Licence.** The files are under the GPL 3.0. From July 2019 they were for personal, non-commercial use only; the GPL
+  came back in December 2019 for the Voron 1 and in January 2020 for the Voron 2.'
 links:
 - title: vorondesign.com
   url: https://vorondesign.com/
@@ -62,6 +89,15 @@ links:
   kind: repo
 - title: Voron forum
   url: https://forum.vorondesign.com/
+  kind: forum
+- title: Voron on Discord
+  url: https://discord.gg/voron
+  kind: community
+- title: Voron on Reddit
+  url: https://www.reddit.com/r/VORONDesign/
+  kind: community
+- title: 'Print It Forward: printed parts from volunteers'
+  url: https://pif.voron.dev/
   kind: community
 community_repos:
 - title: 'VoronUsers: changes and add-ons by owners'
@@ -70,16 +106,17 @@ community_repos:
 series:
 - id: v0
   name: Voron 0
-  summary: The small one, with a 120 mm bed.
+  summary: The small one, with a 120 mm bed on 15 mm bars. Three versions since April 2020.
 - id: v1
   name: Voron 1 and Trident
-  summary: The gantry stays put and the bed goes up and down.
+  summary: 'The gantry stays put and the bed goes up and down: on two screws up to the 1.8 and the Legacy, on three in
+    the Trident.'
 - id: v2
   name: Voron 2
-  summary: The bed stays put and the gantry goes up and down.
+  summary: The bed stays put and four motors lift the gantry.
 - id: switchwire
   name: Switchwire
-  summary: The bed moves back and forth, as on a Prusa i3.
+  summary: The bed moves back and forth, as on a Prusa i3. Belts, not a screw, lift the head.
 family:
 - name: V0
   machine: v0
@@ -98,10 +135,12 @@ family:
   years: '2016'
   series: v1
 - name: V1.5
-  note: Named in the Legacy release notes. No dated files were found.
+  machine: v1-5
+  years: '2016'
   series: v1
 - name: V1.6
-  note: A 230 mm cube on rods, moved from Marlin to Klipper. Its files went on GitHub in January 2019; it is older.
+  machine: v1-6
+  years: '2018'
   series: v1
 - name: V1.8
   machine: v1-8
@@ -116,19 +155,19 @@ family:
   years: '2021'
   series: v1
 - name: V24
-  note: A machine with a 24-inch bed, built for a company. It led to the Voron 2.
+  note: A machine with a 24-inch bed. Two were built. It led to the Voron 2. Its year was not found.
   series: v2
 - name: V2.0
-  note: Never released. Its files went on GitHub in January 2019.
+  machine: v2-0
+  years: '2017'
   series: v2
 - name: V2.1
   machine: v2-1
-  years: '2019'
+  years: '2018'
   series: v2
 - name: V2.2
-  years: '2020'
-  note: Stronger Z drives, printed cable chains and quarter-turn panel locks. Released on 11 April 2020, a month before
-    the 2.4.
+  machine: v2-2
+  years: '2019'
   series: v2
 - name: V2.4
   machine: v2-4
@@ -167,23 +206,6 @@ sources:
   url: https://docs.vorondesign.com/hardware.html
   kind: manufacturer
   note: Read 24 December 2026.
-- id: v16-files
-  title: 'GitHub: Voron-1, tag V1.6'
-  url: https://github.com/VoronDesign/Voron-1/tree/V1.6
-  kind: source-code
-  note: Read 24 December 2026.
-- id: v20-rel
-  title: 'GitHub: Voron 2.0 release notes'
-  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.0
-  kind: manufacturer
-  date: '2019-01-27'
-  note: Read 24 December 2026.
-- id: v22-rel
-  title: 'GitHub: Voron 2.2 release notes'
-  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.2
-  kind: manufacturer
-  date: '2020-04-11'
-  note: Read 24 December 2026.
 - id: vl-rel
   title: 'GitHub: Voron Legacy release notes'
   url: https://github.com/VoronDesign/Voron-Legacy/releases/tag/V1.0
@@ -220,4 +242,94 @@ sources:
   title: 'GitHub: Voron-Cascade releases'
   url: https://github.com/VoronDesign/Voron-Cascade/releases
   kind: manufacturer
+  note: Read 24 December 2026.
+- id: v24-man
+  title: Voron 2.4 r2 assembly manual
+  url: https://github.com/VoronDesign/Voron-2/blob/Voron2.4/Manual/Assembly_Manual_2.4r2.pdf
+  kind: manufacturer
+  date: '2023-07-04'
+  note: 'The history notes between the chapters: the first printer, the V24, the names and the serial number counts. Read
+    24 December 2026.'
+- id: vt-man
+  title: Voron Trident assembly manual
+  url: https://github.com/VoronDesign/Voron-Trident/blob/main/Manual/Assembly_Manual_Trident.pdf
+  kind: manufacturer
+  date: '2026-06-24'
+  note: 'The history notes: the first extruder and the first printer. Read 24 December 2026.'
+- id: v1-log
+  title: 'GitHub: Voron-1, commit history'
+  url: https://github.com/VoronDesign/Voron-1/commits/V1.0
+  kind: source-code
+  note: It keeps the history of the first repository, which was called mzbotreprap/VORON. The changes to the licence file
+    are on the later branches. Read 24 December 2026.
+- id: v2-lic
+  title: 'GitHub: Voron-2, changes to the licence'
+  url: https://github.com/VoronDesign/Voron-2/commit/0366fe4
+  kind: source-code
+  date: '2020-01-14'
+  note: Read 24 December 2026.
+- id: kit-man
+  title: 'GitHub: Voron-1, kit manual'
+  url: https://github.com/VoronDesign/Voron-1/blob/V1.0/Documentation/VORON%20Kit%20Manual.pdf
+  kind: manufacturer
+  date: '2016-09-08'
+  note: Read 24 December 2026.
+- id: reddit-old
+  title: 'Reddit: r/voroncorexy, as it was in March 2020'
+  url: https://www.reddit.com/r/voroncorexy/
+  archived_url: https://web.archive.org/web/20200320003803/https://www.reddit.com/r/voroncorexy/
+  kind: community
+  date: '2020-03-20'
+  note: The lists of serial numbers and the age of the page. Read 24 December 2026.
+- id: reddit-new
+  title: 'Reddit: "Welcome to our new home!" on r/VORONDesign'
+  url: https://www.reddit.com/r/VORONDesign/comments/q2cvxe/welcome_to_our_new_home/
+  archived_url: https://web.archive.org/web/20211006044721/https://www.reddit.com/r/VORONDesign/comments/q2cvxe/welcome_to_our_new_home/
+  kind: community
+  date: '2021-10-06'
+  note: Read 24 December 2026.
+- id: discord
+  title: 'Discord: the VORONDesign server'
+  url: https://discord.gg/voron
+  kind: community
+  note: The start, 23 June 2018, is worked out from the server's number, which holds the time it was made. Read 24 December
+    2026.
+- id: users
+  title: 'GitHub: VoronUsers'
+  url: https://github.com/VoronDesign/VoronUsers
+  kind: community
+  note: The first change is from 7 October 2019. Read 24 December 2026.
+- id: pif
+  title: Print It Forward
+  url: https://pif.voron.dev/
+  archived_url: https://web.archive.org/web/20191120043213/https://pif.voron.dev/
+  kind: community
+  note: Also read as it was on 20 November 2019. Read 24 December 2026.
+- id: sourcing
+  title: 'Voron documentation: sourcing parts'
+  url: https://docs.vorondesign.com/sourcing.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: ldo
+  title: 'LDO documentation: Voron 2.4 kit'
+  url: https://docs.ldomotors.com/en/voron/voron2
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: sb-beta
+  title: 'GitHub: Voron-Afterburner, tag sb-beta0'
+  url: https://github.com/VoronDesign/Voron-Afterburner/tree/sb-beta0
+  kind: source-code
+  date: '2021-12-23'
+  note: Read 24 December 2026.
+- id: downdraft
+  title: 'GitHub: voron-downdraft'
+  url: https://github.com/VoronDesign/voron-downdraft
+  kind: manufacturer
+  date: '2026-10-25'
+  note: Read 24 December 2026.
+- id: chariot
+  title: 'GitHub: voron-chariot'
+  url: https://github.com/VoronDesign/voron-chariot
+  kind: manufacturer
+  date: '2026-10-29'
   note: Read 24 December 2026.

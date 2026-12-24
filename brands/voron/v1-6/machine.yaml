@@ -1,0 +1,189 @@
+id: v1-6
+brand: voron
+name: V1.6
+tagline: The last Voron 1 with rods for X and Y, December 2018
+summary: The Voron 1 moved to Klipper, run from a Raspberry Pi, and left Marlin behind. One E3D v6 became the standard
+  hot end in place of the double head. The two gantry motors sit on dampers and drive through short belt loops, and the
+  nozzle finds Z itself by pressing a force sensor. Owners of a 1.5 got their own shorter parts list to upgrade.
+variants:
+- id: v1-6-1
+  name: V1.6.1
+  differences: 18 May 2019. A mount for the Mosquito hot end, a power inlet with a filter and more mounts for control
+    boards.
+  sources:
+  - v161-rel
+  - v16-log
+- id: v1-6-2
+  name: V1.6.2
+  differences: 19 September 2019. The switch for Z from the 2.2, and a holder for a brush that cleans the nozzle.
+  sources:
+  - v162-rel
+  - v16-log
+released:
+  value: '2018-12-20'
+  display: 20 December 2018
+  confidence: sourced
+  sources:
+  - v16-log
+  - v16-2018
+  note: The date of the change named "VORON1.6". The page on vorondesign.com was up by 24 December 2018. The tag on GitHub
+    is from 26 January 2019.
+predecessor: v1-5
+successor: v1-8
+kinematics: corexy
+frame: 20 mm aluminium extrusion, 410 × 410 × 430 mm outside
+key_facts:
+- value: 230 mm
+  label: bed
+- value: Klipper
+  label: in place of Marlin
+- value: December 2018
+  label: released
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. From 7 July to 20 December 2019 the licence file allowed only personal, non-commercial
+    use. CAD, printed parts and the manual are on GitHub.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 230
+        y: 230
+        z: 230
+      display: 230 × 230 × 230 mm
+      sources:
+      - v16-files
+      note: The readme gives this as the recommended size.
+    - value:
+        x: 230
+        y: 230
+        z: 240
+      display: 230 × 230 × 240 mm
+      sources:
+      - v16-bom
+      note: The configurator.
+  bed:
+    value: MIC6 aluminium, 1/4 inch, with a PEI sheet and a Keenovo mains heater
+    confidence: sourced
+    sources:
+    - v16-bom
+  bed_levelling:
+    value: Inductive probe
+    confidence: sourced
+    sources:
+    - v16-bom
+  extruder:
+    value: Voron Mobius, Bowden
+    confidence: sourced
+    sources:
+    - v16-2018
+    - v16-bom
+    note: The Mobius 2 in December 2018, later the Mobius 3.1.
+  hotend:
+    value: E3D v6, Bowden, 12 V
+    confidence: sourced
+    sources:
+    - v16-bom
+  homing:
+    value: The nozzle presses a force sensor to find Z
+    confidence: sourced
+    sources:
+    - v16-bom
+    note: A switch took its place in the 1.6.2.
+  footprint:
+    value:
+      width: 410
+      depth: 410
+      height: 430
+    display: 410 × 410 × 430 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v16-bom
+    note: The frame, as the configurator gives it.
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS 1.4
+    confidence: sourced
+    sources:
+    - v16-bom
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - v16-bom
+  drivers:
+    value: A4988
+    display: 5 × A4988
+    confidence: sourced
+    sources:
+    - v16-bom
+  display:
+    value: RepRap full graphics display
+    confidence: sourced
+    sources:
+    - v16-bom
+  probe:
+    value: Inductive, PL-08N
+    confidence: sourced
+    sources:
+    - v16-bom
+  motion:
+    value: 8 mm shafts with Misumi LMUW8 bearings; two motors with built-in TR8x8 screws lift the bed
+    confidence: sourced
+    sources:
+    - v16-bom
+  psu:
+    value: 12 V, Mean Well LRS-200-12
+    confidence: sourced
+    sources:
+    - v16-bom
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+    - v16-files
+    - v16-bom
+    note: Run from a Raspberry Pi 3 B+. The tag holds only Klipper settings.
+model:
+  status: wanted
+  note: 'Original CAD: ''CAD/voron1.6_assembly.step.zip'' in Voron-1 on the branch Voron1.6, the whole machine as STEP.
+    It was put up on 30 October 2019 and fixed on 30 December 2019. The Fusion file ''CAD/voron1.6_assembly.f3d'' is next
+    to it. The tag V1.6 is older and has no CAD.'
+sources:
+- id: v16-files
+  title: 'GitHub: Voron-1, tag V1.6'
+  url: https://github.com/VoronDesign/Voron-1/tree/V1.6
+  kind: source-code
+  note: The readme and the file list. Read 24 December 2026.
+- id: v16-log
+  title: 'GitHub: Voron-1, commit history of the branch Voron1.6'
+  url: https://github.com/VoronDesign/Voron-1/commits/Voron1.6
+  kind: source-code
+  note: The dates of the first version, the two updates and the CAD. Read 24 December 2026.
+- id: v161-rel
+  title: 'GitHub: Voron 1.6.1 release notes'
+  url: https://github.com/VoronDesign/Voron-1/releases/tag/V1.6.1
+  kind: manufacturer
+  date: '2020-03-06'
+  note: Published as a release ten months after the change itself. Read 24 December 2026.
+- id: v162-rel
+  title: 'GitHub: Voron 1.6.2 release notes'
+  url: https://github.com/VoronDesign/Voron-1/releases/tag/V1.6.2
+  kind: manufacturer
+  date: '2020-03-06'
+  note: Published as a release five months after the change itself. Read 24 December 2026.
+- id: v16-bom
+  title: Voron 1.6 configurator and parts list
+  url: https://vorondesign.com/voron1.6
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v16-2018
+  title: Voron 1.6 configurator, as it was in December 2018
+  url: https://vorondesign.com/voron1.6
+  archived_url: https://web.archive.org/web/20181224031051/http://vorondesign.com:80/voron1.6
+  kind: manufacturer
+  date: '2018-12-24'
+  note: Read 24 December 2026.

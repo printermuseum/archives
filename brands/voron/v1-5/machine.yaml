@@ -1,0 +1,123 @@
+id: v1-5
+brand: voron
+name: V1.5
+tagline: The first Voron with a new XY gantry, December 2016
+summary: A new XY gantry for the first Voron, shared as a test version in December 2016 and called final three weeks later.
+  It keeps the rods, the two Bowden extruders and the control board of the 1.0. New Z parts and a spool holder followed.
+  Voron never gave it a release of its own on GitHub.
+variants:
+- id: v1-55
+  name: V1.55 idlers
+  differences: 7 December 2017. Changed gantry idlers. In June 2018 the team moved them to a folder named "Don't Use"
+    and wrote that none of the tested ones worked.
+  sources:
+  - v15-log
+released:
+  value: '2016-12-27'
+  display: 27 December 2016 (final gantry parts)
+  confidence: sourced
+  sources:
+  - v15-log
+  note: The test version of the gantry was shared on 4 December 2016. The CAD of the whole machine was only added on 21
+    March 2021.
+predecessor: v1-0
+successor: v1-6
+kinematics: corexy
+frame: 20 mm aluminium extrusion, 370 mm long, as on the 1.0
+key_facts:
+- value: December 2016
+  label: new gantry shared
+- value: 8 mm rods
+  label: on all axes
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The V1.5 branch gives no size of its own. Its parts list is the one of the 1.0, which prints 230 × 230 × 230
+      mm. Looked at the readme, the parts list, the gantry parts list and the vorondesign.com page, which now holds only
+      the general text about the project.
+  bed:
+    value: MIC-6 aluminium plate, 9 × 9 × 0.25 inch, with a PEI sheet and a 250 W mains heater
+    confidence: sourced
+    sources:
+    - v15-bom
+    note: From the V1.5 branch's parts list, which is the same as the one of the 1.0.
+  hotend:
+    value: E3D Chimera with two nozzles, or E3D v6
+    confidence: sourced
+    sources:
+    - v15-files
+    note: The gantry has a printed mount for each.
+  extruder:
+    value: Voron belted extruder, Bowden
+    confidence: sourced
+    sources:
+    - v15-files
+    note: The branch holds the same extruder files as the 1.0.
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS 1.4
+    confidence: sourced
+    sources:
+    - v15-bom
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - v15-bom
+  drivers:
+    value: DRV8825
+    confidence: sourced
+    sources:
+    - v15-bom
+  display:
+    value: RepRap full graphics display
+    confidence: sourced
+    sources:
+    - v15-bom
+  probe:
+    value: Inductive, LJ12A3-4-Z/BX
+    confidence: sourced
+    sources:
+    - v15-bom
+  motion:
+    value: 8 mm shafts with LMU8 and LMUW8 bearings; two motors with built-in TR8x8 screws lift the bed
+    confidence: sourced
+    sources:
+    - v15-bom
+  psu:
+    value: 12 V, 16.7 A
+    confidence: sourced
+    sources:
+    - v15-bom
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - v15-log
+    - v15-files
+    note: Settings for Marlin 1.1.0 RC8 "with bits for V1.5 hardware" came on 7 December 2016. The branch also has settings
+      from an owner for the Duet WiFi. The team had not moved to Klipper yet.
+model:
+  status: wanted
+  note: 'Original CAD: ''CAD/VORON 1.5 Assembly.step'' in Voron-1 on the branch Voron1.5, the whole machine as STEP (31
+    MB), added on 21 March 2021. The Fusion file ''CAD/VORON 1.5 Assembly.f3d'' is next to it.'
+sources:
+- id: v15-files
+  title: 'GitHub: Voron-1, branch Voron1.5'
+  url: https://github.com/VoronDesign/Voron-1/tree/Voron1.5
+  kind: source-code
+  note: The file list and the readme. Read 24 December 2026.
+- id: v15-bom
+  title: 'GitHub: Voron-1, branch Voron1.5, parts list'
+  url: https://github.com/VoronDesign/Voron-1/blob/Voron1.5/BOM/voron.md
+  kind: source-code
+  note: Read 24 December 2026.
+- id: v15-log
+  title: 'GitHub: Voron-1, commit history of the branch Voron1.5'
+  url: https://github.com/VoronDesign/Voron-1/commits/Voron1.5
+  kind: source-code
+  note: The dates of the test gantry, the final gantry parts, the firmware settings and the CAD. Read 24 December 2026.

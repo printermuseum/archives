@@ -47,7 +47,7 @@ price:
   sources:
   - docs
   note: Voron's own estimate for parts, read in December 2026.
-predecessor: v2-1
+predecessor: v2-2
 kinematics: corexy
 frame: 20 mm aluminium extrusion, enclosed, with front doors
 key_facts:
@@ -62,17 +62,44 @@ flags:
   open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
 specs:
   build_volume:
-    value:
-      x: 350
-      y: 350
-      z: 330
-    display: 250 × 250 × 230, 300 × 300 × 280 or 350 × 350 × 330 mm
+    confidence: disputed
+    values:
+    - value:
+        x: 250
+        y: 250
+        z: 220
+      display: 250 × 250 × 220, 300 × 300 × 280 or 350 × 350 × 330 mm
+      sources:
+      - docs
+      note: The documentation.
+    - value:
+        x: 250
+        y: 250
+        z: 230
+      display: 250 × 250 × 230, 300 × 300 × 280 or 350 × 350 × 330 mm
+      sources:
+      - v24-bom
+      note: The configurator.
+    note: Only the height of the smallest one differs.
+  bed:
+    value: MIC6 aluminium, 5/16 inch, with a magnetic sheet, a spring steel sheet and a Keenovo mains heater
+    confidence: sourced
+    sources:
+    - v24-bom
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
     unit: mm
     confidence: sourced
     sources:
-    - docs
-    - v24-bom
-    note: The documentation gives the smallest one 220 mm of height; the configurator gives it 230.
+    - v24-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v24-cfg
   extruder:
     value: Afterburner print head with Clockwork drive, direct or Bowden
     confidence: sourced
@@ -102,6 +129,12 @@ specs:
     sources:
     - v24-cfg
     note: The limit in the firmware settings.
+  homing:
+    value: Quad gantry levelling; the nozzle touches a switch to find Z
+    confidence: sourced
+    sources:
+    - v24-rel
+    - docs
   max_speed:
     value: 300
     display: 300 mm/s
@@ -110,12 +143,6 @@ specs:
     sources:
     - v24-cfg
     note: The limit in the firmware settings.
-  homing:
-    value: Quad gantry levelling; the nozzle touches a switch to find Z
-    confidence: sourced
-    sources:
-    - v24-rel
-    - docs
   footprint:
     value:
       width: 510
@@ -127,20 +154,6 @@ specs:
     sources:
     - v24-bom
     note: The frame, without feet and spool. The other two are 410 and 460 mm wide.
-  nozzle:
-    value: 0.4
-    display: 0.4 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - v24-cfg
-  filament:
-    value: 1.75
-    display: 1.75 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - v24-cfg
 electronics:
   mainboard:
     value: Any board with 7 or more drivers
@@ -149,7 +162,9 @@ electronics:
     sources:
     - v24-bom
     - v24-rel
-    note: There are ready settings for the Octopus, Spider, SKR 1.3 and 1.4, M8P and Kraken.
+    - v24-man
+    note: There are ready settings for the Octopus, Spider, SKR 1.3 and 1.4, M8P and Kraken. The current manual shows
+      the wiring of the BIGTREETECH Octopus V1.1.
   drivers:
     value: TMC2209
     display: 7 × TMC2209
@@ -167,17 +182,27 @@ electronics:
     confidence: sourced
     sources:
     - v24-bom
-    note: Voron Tap, which uses the nozzle itself, came later as an upgrade.
+    - v24r2-rel
+    - tap
+    note: Voron Tap, which uses the nozzle itself, came out in late 2022 as an upgrade. The r2, with its wide X rail,
+      does not work with the older PL-08 probes.
   motion:
     value: Linear rails on all axes; belts on X, Y and Z
     confidence: sourced
     sources:
     - docs
+    - v24-bom
+    - v24r2-rel
+    note: One MGN12H rail on X since the r2, two MGN9H on Y and four MGN9H on Z.
   psu:
     value: 24 V, Mean Well LRS-200-24
     confidence: sourced
     sources:
     - v24-bom
+electronics_note: 'There is no factory. The parts here are the ones in the official parts list and manual. Kits differ.
+  LDO''s kit has its own Leviathan board, a small board on the print head, a carbon filter in place of the exhaust fan
+  and parts for a Klicky probe. The page name of Formbot''s kit lists an M8P board and CAN wiring. Siboor''s files show
+  the Fysetc Spider 2.3. Kits are not all sold with the printed parts: LDO''s is not.'
 firmware:
   mainboard:
     name: Klipper
@@ -185,11 +210,15 @@ firmware:
     sources:
     - v24-cfg
     - v24-bom
-    note: Ready settings for each board, run from a Raspberry Pi.
+    - about
+    note: 'Ready settings for each board, run from a Raspberry Pi. The team uses Klipper on all its printers: the Raspberry
+      Pi does the heavy calculations, almost any control board or set of boards will do, and the settings are one text
+      file.'
 model:
   status: wanted
-  note: 'Original CAD: ''CAD/Voron_2.4r2_Assembly.f3d'' in Voron-2, the whole machine as a Fusion file (61 MB). No STEP
-    of the whole machine is published; it has to be exported first.'
+  note: 'Original CAD: ''CAD/Voron_2.4r2_Assembly_STEP.zip'' in Voron-2 on the branch Voron2.4, the whole machine as STEP
+    (42 MB zip). The Fusion file ''CAD/Voron_2.4r2_Assembly.f3d'' (61 MB) is next to it. Older ones: ''CAD/VORON2.4_Assembly.step.zip''
+    under the tag V2.4r2 and ''CAD/VORON2_v2.4_Assembly_Step.zip'' under the tag V2.4r1.'
 sources:
 - id: docs
   title: 'Voron documentation: Choosing a Printer / Toolhead'
@@ -224,3 +253,39 @@ sources:
   url: https://github.com/VoronDesign/Voron-2/tree/Voron2.4/firmware/klipper_configurations
   kind: source-code
   note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v24-man
+  title: Voron 2.4 r2 assembly manual
+  url: https://github.com/VoronDesign/Voron-2/blob/Voron2.4/Manual/Assembly_Manual_2.4r2.pdf
+  kind: manufacturer
+  date: '2023-07-04'
+  note: The wiring chapter and the history notes. Read 24 December 2026.
+- id: tap
+  title: 'GitHub: Voron-Tap'
+  url: https://github.com/VoronDesign/Voron-Tap
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: ldo-v2
+  title: 'LDO documentation: Voron 2.4 kit'
+  url: https://docs.ldomotors.com/en/voron/voron2
+  kind: manufacturer
+  note: What the kit has and leaves out. Read 24 December 2026.
+- id: ldo-v2-build
+  title: 'LDO documentation: Voron 2.4 kit build notes'
+  url: https://docs.ldomotors.com/en/voron/voron2/build-faq
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: formbot-v2
+  title: 'GitHub: FORMBOT/Voron-2.4 readme'
+  url: https://github.com/FORMBOT/Voron-2.4
+  kind: manufacturer
+  note: Formbot's own shop pages could not be opened. Read 24 December 2026.
+- id: siboor-v2
+  title: 'GitHub: Lzhikai/SIBOOR-Voron-2.4 readme'
+  url: https://github.com/Lzhikai/SIBOOR-Voron-2.4
+  kind: community
+  note: Files for Siboor's kit. Siboor's own site could not be opened. Read 24 December 2026.

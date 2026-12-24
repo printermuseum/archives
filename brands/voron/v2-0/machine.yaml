@@ -1,0 +1,116 @@
+id: v2-0
+brand: voron
+name: V2.0
+tagline: The test version of the Voron 2, December 2017
+summary: 'The first Voron with a bed that stays still and a gantry that climbs. The parts were shared on the last day
+  of 2017 with a warning to print them at your own risk. The team never released it: its notes tell builders to use the
+  2.1 or later. The name Voron 2 comes after the V24, a 24-inch machine of which two were built.'
+released:
+  value: '2017-12-31'
+  display: Files shared 31 December 2017; never released
+  confidence: sourced
+  sources:
+  - v20-log
+  - v20-rel
+  note: The team wrote that the 2.0 design "was not released". The tag V2.0 points to 5 June 2018. It was put on GitHub
+    on 27 January 2019 as a pre-release.
+successor: v2-1
+kinematics: corexy
+kinematics_note: CoreXY on a gantry that four Z drives lift. The bed does not move.
+key_facts:
+- value: Never
+  label: officially released
+- value: Two
+  label: control boards
+- value: 31 December 2017
+  label: files shared
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. Printed parts, circuit boards and settings are on GitHub, with CAD of the bed and the extruder.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at the readmes, the release notes and the file list of the tag V2.0. None gives a size.
+  extruder:
+    value: Voron Mobius, Bowden
+    confidence: sourced
+    sources:
+    - v20-files
+  homing:
+    value: Gantry levelling with an inductive probe; a switch for Z
+    confidence: sourced
+    sources:
+    - v20-klip
+    note: From an owner's notes on running Klipper, kept with the design.
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS 1.4
+    display: RAMPS 1.4 with a Voron expansion board, or two Arduino Mega 2560 with RAMPS 1.4
+    confidence: sourced
+    sources:
+    - v20-pcb
+    - v20-klip
+    note: The team drew the expansion board. The version with two boards is from an owner's Klipper notes. There are also
+      settings for the Duet WiFi.
+  drivers:
+    value: A4988
+    display: 7 × A4988
+    confidence: sourced
+    sources:
+    - v20-klip
+    note: From an owner's Klipper notes, which call these the ones used.
+  probe:
+    value: Inductive
+    confidence: sourced
+    sources:
+    - v20-pcb
+    - v20-klip
+electronics_note: The team drew three circuit boards for it. One added three motor drivers, two fan outputs and a probe
+  socket to a RAMPS 1.4. One joined that board to the RAMPS. One held the magnetic end sensors for X and Y.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - v20-files
+    - v20-klip
+    note: The tag has settings for Marlin, for Klipper and for the Duet WiFi. The Klipper ones came on 29 May 2018.
+model:
+  status: wanted
+  note: No CAD of the whole machine was found under the tag V2.0 of Voron-2. It has two Fusion files, 'Fusion360/VORON2/VORON2
+    Bed (Parametric).f3d' and 'Fusion360/VORON2/VORON Mobius.f3d', STEP files of the three circuit boards, and the printed
+    parts as STL.
+sources:
+- id: v20-rel
+  title: 'GitHub: Voron 2.0 release notes'
+  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.0
+  kind: manufacturer
+  date: '2019-01-27'
+  note: Read 24 December 2026.
+- id: v20-files
+  title: 'GitHub: Voron-2, tag V2.0'
+  url: https://github.com/VoronDesign/Voron-2/tree/V2.0
+  kind: source-code
+  note: The file list and the readmes. Read 24 December 2026.
+- id: v20-log
+  title: 'GitHub: Voron-2, commit history of the tag V2.0'
+  url: https://github.com/VoronDesign/Voron-2/commits/V2.0
+  kind: source-code
+  note: The first parts came with the words "Majority of VORON2 parts. Enjoy." Read 24 December 2026.
+- id: v20-klip
+  title: 'GitHub: Voron-2, tag V2.0, notes on Klipper by an owner'
+  url: https://github.com/VoronDesign/Voron-2/blob/V2.0/Firmware/Klipper/Voron%202/ReadMe_BOM_Features
+  kind: community
+  date: '2018-05-29'
+  note: Read 24 December 2026.
+- id: v20-pcb
+  title: 'GitHub: Voron-2, tag V2.0, circuit boards'
+  url: https://github.com/VoronDesign/Voron-2/tree/V2.0/PCB
+  kind: source-code
+  note: Read 24 December 2026.
+- id: v24-man
+  title: Voron 2.4 r2 assembly manual
+  url: https://github.com/VoronDesign/Voron-2/blob/Voron2.4/Manual/Assembly_Manual_2.4r2.pdf
+  kind: manufacturer
+  date: '2023-07-04'
+  note: 'The history notes between the chapters: the V24 and the 2.0. Read 24 December 2026.'

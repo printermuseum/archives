@@ -361,7 +361,7 @@ function rest() {
 <h2>What is on a page</h2><p>Each printer is shown as it was sold. Changes people made later are listed apart. Every fact has a numbered source. Where sources disagree, both answers are shown, and where we found none, the page says so.</p>
 <h2>3D models</h2><p>Models open in SolidCraft in your browser, or download as STEP. Where a maker published its own CAD, that comes first, untouched.</p>
 <h2>Add something</h2><p>A missing printer, a better source, a manual from a drawer: <a href="${REPO}/issues/new/choose">open an issue</a>. No coding needed. To edit the data yourself, see <a href="${REPO}/blob/main/CONTRIBUTING.md">how to contribute</a>.</p>
-<h2>Files and licences</h2><p>Archived files belong to their makers and keep their own licences, shown beside each one. If something here shouldn't be, <a href="${REPO}/blob/main/TAKEDOWN.md">ask for it to be removed</a>.</p>
+<h2>Files and licences</h2><p>Archived files belong to their makers and keep their own licences, shown beside each one. Something here that shouldn't be? <a href="${REPO}/issues/new/choose">Open an issue</a> and we will review it.</p>
 <h2>Use the data</h2><p>Everything on this site comes from a <a href="${BASE}api/v1/index.json">JSON API</a> you can use too. <a href="${REPO}/blob/main/docs/API.md">How it works</a>.</p></article>` });
   page('404.html', { title: 'Page not found', desc: 'Page not found', body: `<h1>There is no page here</h1><p><a href="${BASE}">Go to the timeline</a>, or search for the printer above.</p>` });
 }

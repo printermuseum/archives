@@ -5,12 +5,13 @@ tagline: The Voron 0 with the extruder on the head, 2021
 summary: The second Voron 0. The extruder moved onto the print head, a motor with a built-in screw lifted the bed, and
   the bed heater dropped to safe 24 V. A clear top box came with the design.
 released:
-  value: 2021-04
-  display: April 2021
+  value: '2021-04-22'
+  display: 22 April 2021
   confidence: sourced
   sources:
+  - v0-log
   - v0-read
-  - v01-bom
+  note: The date of the tag V0.1. The readme says April 2021.
 predecessor: v0
 successor: v0-2
 kinematics: corexy
@@ -20,7 +21,7 @@ key_facts:
   label: print area, mm
 - value: 24 V
   label: bed, with no mains wiring to it
-- value: April 2021
+- value: 22 April 2021
   label: released
 flags:
   open_hardware: full
@@ -108,6 +109,8 @@ electronics:
     confidence: sourced
     sources:
     - v01-bom
+electronics_note: There is no factory. The parts here are the ones in the official parts list and manual. Kits differ.
+  Fysetc's kit has a flexible steel print sheet, a separate 5 V supply for the Raspberry Pi and its own Tornado hot end.
 firmware:
   mainboard:
     name: Klipper
@@ -115,11 +118,13 @@ firmware:
     sources:
     - v0-cfg
     - v01-bom
-    note: Run from a Raspberry Pi.
+    - about
+    note: 'Run from a Raspberry Pi. The team uses Klipper on all its printers: the Raspberry Pi does the heavy calculations,
+      almost any control board or set of boards will do, and the settings are one text file.'
 model:
   status: wanted
-  note: The V0.1 files are in our copy of VoronDesign/Voron-0 under the tag V0.1. No CAD of the whole machine was found
-    under that tag.
+  note: 'Original CAD: ''CAD/VORON_V0.1.zip'' (67 MB) and the Fusion file ''CAD/VORON_V0.1.f3d'' (38 MB) in Voron-0 on
+    the branch Voron0.1, added on 6 May 2021. The zip was not opened, so its format is not known.'
 sources:
 - id: v0-read
   title: 'GitHub: Voron-0 readme with its release history'
@@ -139,5 +144,20 @@ sources:
 - id: docs
   title: 'Voron documentation: Choosing a Printer / Toolhead'
   url: https://docs.vorondesign.com/hardware.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v0-log
+  title: 'GitHub: Voron-0, tags and commit history'
+  url: https://github.com/VoronDesign/Voron-0/tags
+  kind: source-code
+  note: Read 24 December 2026.
+- id: fysetc-v0
+  title: 'GitHub: FYSETC-Voron-0 readme'
+  url: https://github.com/FYSETC/FYSETC-Voron-0
   kind: manufacturer
   note: Read 24 December 2026.

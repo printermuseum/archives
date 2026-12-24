@@ -1,52 +1,202 @@
 maker: Voron Design
+about: 'Two Voron designs are not extruders but are often named with them. Tap (November 2022) is a bed probe for the
+  Voron 2 and Trident: the whole print head moves up a little when the nozzle touches the bed, and a light sensor sees
+  it. It needs an MGN12H rail on X. Cascade (21 April 2026) is not a print head at all: it is a desktop milling machine.'
 parts:
+- id: geared
+  name: Voron Geared Extruder
+  summary: The first design with the Voron name. It came a year before the first printer.
+  known_by: '2015-01-28'
+  released_note: The date in the history notes of the Trident manual. The files were not found.
+  open: unknown
+  sources:
+  - vtman
+- id: flex
+  name: Voron Flex Extruder
+  summary: An early Voron extruder with a printed latch, in versions for 1.75 and 3 mm filament.
+  known_by: '2016-03-14'
+  released_note: The date of the change that calls the files final.
+  facts:
+  - label: Filament
+    value: 1.75 or 3 mm
+    sources:
+    - v15files
+  open: partial
+  licence: GPL-3.0
+  files:
+  - title: Printed parts, in the Voron-1 repository
+    url: https://github.com/VoronDesign/Voron-1/tree/Voron1.5/STLs/VORON%20Flex%20Extruder
+    note: STL files.
+  sources:
+  - v1log
+  - v15files
+- id: belted
+  name: Voron Belted Extruder
+  summary: The extruder of the first Voron. A small belt loop joins the motor to the drive gear.
+  released: '2016-05-28'
+  released_note: The date its files were put on GitHub.
+  facts:
+  - label: Drive
+    value: One MK8 hobbed gear, turned by a 188 mm belt loop
+    sources:
+    - beltbom
+  - label: Filament
+    value: 1.75 or 3 mm
+    sources:
+    - v15files
+  - label: Use
+    value: Bowden or direct
+    sources:
+    - v15files
+  open: partial
+  licence: GPL-3.0
+  files:
+  - title: Printed parts and parts list, in the Voron-1 repository
+    url: https://github.com/VoronDesign/Voron-1/tree/V1.0
+    note: STL files under 'STLs/VORON Belted Extruder'. A STEP file of the direct version, 'STEP/VORON Belted Extruder
+      (direct feed).stp', is in Voron-2 under the tag V2.0.
+  used_in:
+  - voron/v1-0
+  - voron/v1-5
+  sources:
+  - v1log
+  - beltbom
+  - v15files
 - id: mobius
-  name: Mobius (M4)
-  summary: An open extruder with two driven gears turned by a belt, which keeps it quiet.
-  known_by: '2019-01-26'
-  released_note: Date its repository was started. The page says it uses the best parts of five years of Voron extruders.
+  name: Mobius
+  aliases:
+  - Mobius 2
+  - Mobius 3
+  - Mobius 3.1
+  - M4
+  summary: A Bowden extruder with two driven gears turned by a belt, which keeps it quiet. It sits on the frame. It was
+    the standard extruder of the Voron 1.6 and of the Voron 2 up to the 2.2. The last version is called M4.
+  known_by: '2017-12-31'
+  released_note: The day its parts were shared with those of the Voron 2.0. Mobius 2 had a page by 27 August 2018. Mobius
+    3 came on 20 February 2019, 3.1 on 21 September 2019 and M4 on 20 October 2020.
   facts:
   - label: Drive
     value: Two gears, 4:1 belt
     sources:
     - mob
+  - label: Gears
+    value: Bondtech gear kit, in the M4
+    sources:
+    - m4bom
+  - label: Belt
+    value: 188 mm loop, 6 mm wide
+    sources:
+    - m4bom
+  - label: Motor
+    value: NEMA 17
+    sources:
+    - m4bom
   open: full
   licence: GPL-3.0
   files:
   - title: GitHub repository
     url: https://github.com/VoronDesign/Mobius-Extruder
+    note: 'CAD: ''CAD/VORON_M4_Assembly.step''.'
+  used_in:
+  - voron/v1-6
+  - voron/v2-0
+  - voron/v2-1
+  - voron/v2-2
   sources:
   - mob
+  - m4bom
+  - v20log
+  - mob2
 - id: jetpack
   name: Jetpack
-  summary: A Mobius that rides on the X axis, so the Bowden tube to the print head is short. It bridged the gap until the
-    motor moved onto the head.
-  known_by: '2020-04-12'
-  released_note: Date its repository was started.
+  summary: A Mobius that rides on the X axis, so the Bowden tube to the print head is short. It bridged the gap until
+    the motor moved onto the head.
+  known_by: '2020-02-23'
+  released_note: The date of its manual. Its repository was started on 12 April 2020.
   based_on:
-  - name: Mobius (M4)
+  - name: Mobius
     part: voron/mobius
     sources:
     - vdocs
   facts:
+  - label: Gearing
+    value: 4:1 belt
+    sources:
+    - jpman
+  - label: Gears
+    value: Bondtech
+    sources:
+    - jpman
   - label: Motor
-    value: Pancake NEMA 17
+    value: Pancake NEMA 17, 20 mm long
     sources:
     - vdocs
+    - jpman
   open: full
   licence: GPL-3.0
   files:
   - title: GitHub repository
     url: https://github.com/VoronDesign/Jetpack-Extruder
+    note: 'CAD: ''CAD/voron_jetpack.step''.'
+  note: It came between the Mobius and the Afterburner. The M4 took its place.
   sources:
   - vdocs
   - vjet
+  - jpman
+- id: pocketwatch
+  name: Pocketwatch
+  aliases:
+  - Pocket Watch
+  summary: The small Bowden extruder of the first Voron 0. A second version followed a year later.
+  released: '2020-04-09'
+  released_note: It came with the first Voron 0. The repository of the second version was started on 18 April 2021.
+  based_on:
+  - name: Bondtech BMG
+    part: bondtech/bmg
+    note: It uses the BMG gears.
+    sources:
+    - v0bom
+  facts:
+  - label: Gears
+    value: BMG kit
+    sources:
+    - v0bom
+  - label: Motor
+    value: NEMA 14, 14HS10-0404S
+    sources:
+    - v0bom
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: Voron-0, tag V0.0r1
+    url: https://github.com/VoronDesign/Voron-0/tree/V0.0r1
+    note: 'CAD: ''VORON_Pocketwatch/CAD/VORON_Pocketwatch.STEP''.'
+  - title: Pocket-Watch repository
+    url: https://github.com/VoronDesign/Pocket-Watch
+    note: The second version, and now the Nightwatch.
+  used_in:
+  - voron/v0
+  sources:
+  - v0bom
+  - v0r1
+  - pw
 - id: afterburner
-  name: Afterburner and Clockwork
-  summary: Voron's first print head with the motor on it. Hot end holder, extruder and fan duct are separate parts, so you
-    print only the one you change. The 2.4, Trident and Switchwire came out with it.
-  known_by: '2019-12-23'
-  released_note: Date its repository was started, with the test version. The 1.0 is dated December 2021.
+  name: Afterburner and Clockwork 1
+  aliases:
+  - Clockwork
+  summary: Voron's first print head with the motor on it. Hot end holder, extruder and fan duct are separate parts, so
+    you print only the one you change. The extruder in it is called Clockwork. The 1.8, 2.4, Switchwire, Legacy and Trident
+    came out with it.
+  released: '2020-05-02'
+  released_note: It came out with the Voron 1.8, and eleven days later with the 2.4. A test version was shared on 23 December
+    2019. The files were called the release version on 1 August 2020, and 1.0 is dated 23 December 2021.
+  based_on:
+  - name: Bondtech BMG
+    part: bondtech/bmg
+    note: It uses the BMG gears.
+    sources:
+    - vdocs
+    - abman
   facts:
   - label: Drive
     value: Two gears, BMG parts
@@ -57,33 +207,88 @@ parts:
     value: Direct or Bowden
     sources:
     - v24rel
+  - label: Motor
+    value: NEMA 17
+    sources:
+    - abman
   open: full
   licence: GPL-3.0
   files:
   - title: GitHub repository
     url: https://github.com/VoronDesign/Voron-Afterburner
+    note: 'CAD: ''CAD/Afterburner_Assembly.step''.'
   used_in:
   - voron/v2-4
   - voron/trident
   - voron/switchwire
   - voron/legacy
   - voron/v1-8
-  note: The Voron 0.1 has a small version, the Mini Afterburner.
+  note: The Voron 0.1 has a small version, the Mini Afterburner. Galileo, by another designer, is an extruder that fits
+    in place of Clockwork.
   sources:
   - vdocs
   - vab
   - v24rel
   - swrel
   - vtrel
+  - abman
+  - v18rel
+- id: mini-afterburner
+  name: Mini Afterburner
+  summary: A small Afterburner for the Voron 0.1, with the extruder built in. It put the motor on the head of the smallest
+    Voron.
+  released: '2021-04-22'
+  released_note: It came with the Voron 0.1.
+  based_on:
+  - name: Afterburner and Clockwork 1
+    part: voron/afterburner
+    sources:
+    - vdocs
+  - name: Bondtech BMG
+    part: bondtech/bmg
+    note: It uses the BMG gears.
+    sources:
+    - v01man
+  facts:
+  - label: Drive
+    value: Two gears, BMG parts
+    sources:
+    - v01man
+  - label: Motor
+    value: NEMA 14 pancake, 36 mm wide, with a 10-tooth gear
+    sources:
+    - v01bom
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: Voron-0, branch Voron0.1
+    url: https://github.com/VoronDesign/Voron-0/tree/Voron0.1
+  used_in:
+  - voron/v0-1
+  sources:
+  - v01man
+  - v01bom
+  - vdocs
 - id: stealthburner
   name: Stealthburner and Clockwork 2
+  aliases:
+  - Clockwork 2
+  - Clockwork 2.5
+  - CW2
   summary: The next print head, with a better fan duct and lights in the logo. People often call the extruder "Stealthburner",
     but its name is Clockwork 2.
-  known_by: '2022-07-23'
-  released_note: Date its repository was started. A second revision came out in November 2026.
+  released: '2022-07-23'
+  released_note: The date its own repository was opened. Work began on 13 April 2021, and a test version was shared on
+    23 December 2021. Version 1.0 is tagged 11 July 2023. The second revision, with Clockwork 2.5, came on 9 November
+    2026.
   based_on:
-  - name: Afterburner and Clockwork
+  - name: Afterburner and Clockwork 1
     part: voron/afterburner
+    sources:
+    - vdocs
+  - name: Bondtech BMG
+    part: bondtech/bmg
+    note: It uses the BMG gears.
     sources:
     - vdocs
   facts:
@@ -95,17 +300,95 @@ parts:
     value: Pancake NEMA 14
     sources:
     - vdocs
+  - label: Filament sensor
+    value: Optional, built in since Clockwork 2.5
+    sources:
+    - vdocs
+    - sbman
   open: full
   licence: GPL-3.0
   files:
   - title: GitHub repository
     url: https://github.com/VoronDesign/Voron-Stealthburner
+    note: 'CAD: ''CAD/Stealthburner_CW2.5_Assembly.step''.'
   used_in:
-  - voron/v0-2
-  note: The Voron 0.2 has the Mini Stealthburner. Current files for the 2.4 and Trident are made for the Stealthburner.
+  - voron/v2-4
+  - voron/trident
+  note: The 2.4 and Trident came out with the Afterburner; their current files are made for the Stealthburner. The Voron
+    0.2 has the Mini Stealthburner.
   sources:
   - vdocs
   - vsb
+  - sbman
+  - sbbeta
+- id: mini-stealthburner
+  name: Mini Stealthburner
+  summary: The print head of the Voron 0.2, with the extruder built in. It took the place of the Mini Afterburner and
+    has better fan ducts.
+  released: '2023-01-07'
+  released_note: It came with the Voron 0.2. The r1 of June 2023 improved the ducts and the idler arm.
+  based_on:
+  - name: Mini Afterburner
+    part: voron/mini-afterburner
+    sources:
+    - vdocs
+  - name: Bondtech BMG
+    part: bondtech/bmg
+    note: It uses the BMG gears.
+    sources:
+    - v0read
+  facts:
+  - label: Drive
+    value: Two gears, BMG parts
+    sources:
+    - v0read
+  - label: Motor
+    value: Pancake, 20 mm thick, with a 10-tooth gear
+    sources:
+    - v0read
+  - label: Use
+    value: Direct; there is also a Bowden version
+    sources:
+    - v0read
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: Voron-0, branch Voron0.2r1
+    url: https://github.com/VoronDesign/Voron-0/tree/Voron0.2r1
+  used_in:
+  - voron/v0-2
+  sources:
+  - v0read
+  - vdocs
+- id: nightwatch
+  name: Nightwatch
+  summary: Clockwork 2 made smaller, as a Bowden extruder that sits on the frame.
+  released: '2023-01-23'
+  released_note: The date its files were put on GitHub.
+  based_on:
+  - name: Stealthburner and Clockwork 2
+    part: voron/stealthburner
+    sources:
+    - pw
+  - name: Bondtech BMG
+    part: bondtech/bmg
+    note: It uses the BMG gears.
+    sources:
+    - nwman
+  facts:
+  - label: Gearing
+    value: 10-tooth motor gear on a 50-tooth BMG gear
+    sources:
+    - nwman
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: Pocket-Watch repository
+    url: https://github.com/VoronDesign/Pocket-Watch
+    note: 'CAD: ''CAD/Nightwatch.step''.'
+  sources:
+  - pw
+  - nwman
 sources:
 - id: mob
   title: 'GitHub: VoronDesign/Mobius-Extruder'
@@ -149,4 +432,116 @@ sources:
   title: 'GitHub: Voron Stealthburner releases'
   url: https://github.com/VoronDesign/Voron-Stealthburner/releases
   kind: source-code
+  note: Read 2026-12-24.
+- id: vtman
+  title: Voron Trident assembly manual
+  url: https://github.com/VoronDesign/Voron-Trident/blob/main/Manual/Assembly_Manual_Trident.pdf
+  kind: manufacturer
+  date: '2026-06-24'
+  note: Read 2026-12-24.
+- id: v1log
+  title: 'GitHub: Voron-1, commit history'
+  url: https://github.com/VoronDesign/Voron-1/commits/V1.0
+  kind: source-code
+  note: Read 2026-12-24.
+- id: v15files
+  title: 'GitHub: Voron-1, branch Voron1.5, file list'
+  url: https://github.com/VoronDesign/Voron-1/tree/Voron1.5
+  kind: source-code
+  note: Read 2026-12-24.
+- id: beltbom
+  title: 'GitHub: Voron-1, parts list of the belted extruder'
+  url: https://github.com/VoronDesign/Voron-1/blob/V1.0/BOM/voron_belted_extuder_bom.md
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: v20log
+  title: 'GitHub: Voron-2, commit history of the tag V2.0'
+  url: https://github.com/VoronDesign/Voron-2/commits/V2.0
+  kind: source-code
+  note: Read 2026-12-24.
+- id: mob2
+  title: Voron Mobius 2 page, as it was in August 2018
+  url: https://vorondesign.com/voron_mobius2
+  archived_url: https://web.archive.org/web/20180827143834/http://vorondesign.com:80/voron_mobius2
+  kind: manufacturer
+  date: '2018-08-27'
+  note: Read 2026-12-24.
+- id: m4bom
+  title: Voron M4 parts list
+  url: https://vorondesign.com/voron_m4
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: jpman
+  title: Voron Jetpack manual
+  url: https://github.com/VoronDesign/Jetpack-Extruder
+  kind: manufacturer
+  date: '2020-02-23'
+  note: Read 2026-12-24.
+- id: v0bom
+  title: Voron 0 parts list
+  url: https://vorondesign.com/voron0
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: v0r1
+  title: 'GitHub: Voron-0, tags V0.0 and V0.0r1, file lists'
+  url: https://github.com/VoronDesign/Voron-0/tree/V0.0r1
+  kind: source-code
+  note: Read 2026-12-24.
+- id: pw
+  title: 'GitHub: Pocket-Watch, files and commit history'
+  url: https://github.com/VoronDesign/Pocket-Watch
+  kind: source-code
+  note: Read 2026-12-24.
+- id: abman
+  title: Voron Afterburner assembly manual
+  url: https://github.com/VoronDesign/Voron-Afterburner/blob/afterburner/Manual/Afterburner.pdf
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: v01man
+  title: Voron 0.1 assembly manual
+  url: https://github.com/VoronDesign/Voron-0/tree/Voron0.1
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: v01bom
+  title: Voron 0.1 parts list
+  url: https://vorondesign.com/voron0.1
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: sbman
+  title: Voron Stealthburner assembly manual
+  url: https://github.com/VoronDesign/Voron-Stealthburner
+  kind: manufacturer
+  date: '2026-11-07'
+  note: Read 2026-12-24.
+- id: sbbeta
+  title: 'GitHub: Voron-Afterburner, tag sb-beta0'
+  url: https://github.com/VoronDesign/Voron-Afterburner/tree/sb-beta0
+  kind: source-code
+  date: '2021-12-23'
+  note: Read 2026-12-24.
+- id: v0read
+  title: 'GitHub: Voron-0 readme with its release history'
+  url: https://github.com/VoronDesign/Voron-0
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: nwman
+  title: Voron Nightwatch assembly manual
+  url: https://github.com/VoronDesign/Pocket-Watch/blob/HEAD/Manuals/Assembly_Manual_Nightwatch.pdf
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: tap
+  title: 'GitHub: Voron-Tap'
+  url: https://github.com/VoronDesign/Voron-Tap
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: cascade
+  title: 'GitHub: Voron-Cascade releases'
+  url: https://github.com/VoronDesign/Voron-Cascade/releases
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: v18rel
+  title: 'GitHub: Voron 1.8 release notes'
+  url: https://github.com/VoronDesign/Voron-1/releases/tag/V1.8
+  kind: manufacturer
+  date: '2020-05-02'
   note: Read 2026-12-24.

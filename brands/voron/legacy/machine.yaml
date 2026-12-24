@@ -49,6 +49,25 @@ specs:
       sources:
       - vl-bom
       - vl-cfg
+  bed:
+    value: MIC6 aluminium, 1/4 inch, with a PEI sheet and a mains heater
+    confidence: sourced
+    sources:
+    - vl-bom
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - vl-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - vl-cfg
   extruder:
     value: Afterburner print head with BMG gears
     confidence: sourced
@@ -84,20 +103,6 @@ specs:
     sources:
     - vl-cfg
     note: The limit in the firmware settings.
-  nozzle:
-    value: 0.4
-    display: 0.4 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - vl-cfg
-  filament:
-    value: 1.75
-    display: 1.75 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - vl-cfg
 electronics:
   mainboard:
     value: BIGTREETECH SKR 1.4
@@ -132,6 +137,8 @@ electronics:
     confidence: sourced
     sources:
     - vl-bom
+electronics_note: There is no factory. The parts here are the ones in the official parts list and manual. It was also
+  meant for owners who have old rods and bearings left over.
 firmware:
   mainboard:
     name: Klipper
@@ -139,11 +146,14 @@ firmware:
     sources:
     - vl-cfg
     - vl-bom
-    note: Settings for the SKR 1.3, run from a Raspberry Pi Zero W.
+    - about
+    note: 'Settings for the SKR 1.3, run from a Raspberry Pi Zero W. The team uses Klipper on all its printers: the Raspberry
+      Pi does the heavy calculations, almost any control board or set of boards will do, and the settings are one text
+      file.'
 model:
   status: wanted
-  note: 'Original CAD: ''CAD/VORON_Legacy_Assembly.step'' in Voron-Legacy, the whole machine as STEP (69 MB). This is
-    the easiest Voron to rebuild as a model.'
+  note: 'Original CAD: ''CAD/VORON_Legacy_Assembly.step'' in Voron-Legacy, the whole machine as STEP (69 MB). It is a
+    plain STEP file, not a zip.'
 sources:
 - id: vl-rel
   title: 'GitHub: Voron Legacy release notes'
@@ -165,4 +175,9 @@ sources:
   title: 'GitHub: Voron-Legacy, Klipper settings'
   url: https://github.com/VoronDesign/Voron-Legacy/tree/main/Firmware
   kind: source-code
+  note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
   note: Read 24 December 2026.

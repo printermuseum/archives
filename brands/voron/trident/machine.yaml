@@ -31,12 +31,19 @@ variants:
   sources:
   - vt-r2
 released:
-  value: '2021-08-31'
-  display: 31 August 2021
-  confidence: sourced
-  sources:
-  - vt-rel
-  note: A pre-release came out on 16 August 2021.
+  confidence: disputed
+  values:
+  - value: '2021-08-16'
+    display: 16 August 2021
+    sources:
+    - vt-man
+    - vt-pre
+    note: The assembly manual gives this day. On GitHub it is the date of the pre-release.
+  - value: '2021-08-31'
+    display: 31 August 2021
+    sources:
+    - vt-rel
+    note: The date of the first full release on GitHub.
 price:
   value: 1000
   display: About US$1,000 to 1,300 to build
@@ -52,7 +59,7 @@ key_facts:
   label: screws level the bed
 - value: 250 mm
   label: height of every size
-- value: 31 August 2021
+- value: August 2021
   label: released
 flags:
   open_hardware: full
@@ -69,6 +76,31 @@ specs:
     sources:
     - vt-read
     - docs
+  bed:
+    value: MIC6 aluminium, 5/16 inch, with a PEI sheet and a Keenovo mains heater
+    confidence: sourced
+    sources:
+    - vt-bom
+  bed_levelling:
+    value: Three Z motors tilt the bed on ball joints
+    confidence: sourced
+    sources:
+    - vt-pre
+    - docs
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - vt-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - vt-cfg
   extruder:
     value: Afterburner print head with Clockwork drive
     confidence: sourced
@@ -117,27 +149,15 @@ specs:
     sources:
     - vt-bom
     note: The frame, without feet and spool. The other two are 410 and 460 mm wide.
-  nozzle:
-    value: 0.4
-    display: 0.4 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - vt-cfg
-  filament:
-    value: 1.75
-    display: 1.75 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - vt-cfg
 electronics:
   mainboard:
     value: Any board with 6 or more drivers
     confidence: sourced
     sources:
     - vt-bom
-    note: There are ready settings for the Octopus, SKR 1.3 and 1.4, M8P and Kraken.
+    - vt-man
+    note: There are ready settings for the Octopus, SKR 1.3 and 1.4, M8P and Kraken. The current manual shows the wiring
+      of the Fysetc Spider V2.2.
   drivers:
     value: TMC2209
     display: 6 × TMC2209
@@ -155,17 +175,25 @@ electronics:
     confidence: sourced
     sources:
     - vt-bom
+    - tap
+    note: Voron Tap, which uses the nozzle itself, came out in late 2022 as an upgrade.
   motion:
     value: Linear rails on all axes; belts on X and Y, three screws on Z
     confidence: sourced
     sources:
     - docs
     - vt-pre
+    - vt-bom
+    note: One MGN12H rail on X, two MGN9H on Y and three MGN9H on Z.
   psu:
     value: 24 V, Mean Well LRS-200-24
     confidence: sourced
     sources:
     - vt-bom
+electronics_note: There is no factory. The parts here are the ones in the official parts list and manual. Kits differ.
+  LDO's kit has an Octopus board that also powers the Raspberry Pi, a small board on the print head, a touchscreen and
+  a bed with the heater already on. Fysetc's kit has its Spider board and parts for a Klicky probe, and comes without
+  the printed parts.
 firmware:
   mainboard:
     name: Klipper
@@ -173,11 +201,15 @@ firmware:
     sources:
     - vt-cfg
     - vt-bom
-    note: Ready settings for each board, run from a Raspberry Pi.
+    - about
+    note: 'Ready settings for each board, run from a Raspberry Pi. The team uses Klipper on all its printers: the Raspberry
+      Pi does the heavy calculations, almost any control board or set of boards will do, and the settings are one text
+      file.'
 model:
   status: wanted
-  note: 'Original CAD: ''CAD/Trident_Assembly.f3d'' in Voron-Trident, the whole machine as a Fusion file (62 MB). It has
-    to be exported to STEP first.'
+  note: 'Original CAD: ''CAD/trident_assembly.step.zip'' in Voron-Trident under the tag VTr2, the whole machine as STEP
+    (30 MB zip). The Fusion file ''CAD/Trident_Assembly.f3d'' (62 MB) is next to it. Older ones: ''CAD/Trident_Assembly_STEP.zip''
+    under the tag VTr1 and ''CAD/Trident_Assembly.step.zip'' under the tag Trident.'
 sources:
 - id: vt-read
   title: 'GitHub: Voron-Trident readme'
@@ -222,4 +254,30 @@ sources:
   url: https://github.com/VoronDesign/Voron-Trident/releases/tag/Trident-prerelease
   kind: manufacturer
   date: '2021-08-16'
+  note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: vt-man
+  title: Voron Trident assembly manual
+  url: https://github.com/VoronDesign/Voron-Trident/blob/main/Manual/Assembly_Manual_Trident.pdf
+  kind: manufacturer
+  date: '2026-06-24'
+  note: The wiring chapter and the history notes. Read 24 December 2026.
+- id: tap
+  title: 'GitHub: Voron-Tap'
+  url: https://github.com/VoronDesign/Voron-Tap
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: ldo-vt
+  title: 'LDO documentation: Voron Trident kit build notes'
+  url: https://docs.ldomotors.com/en/voron/voron-trident/build-faq
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: fysetc-vt
+  title: 'GitHub: FYSETC-Voron-Trident readme'
+  url: https://github.com/FYSETC/FYSETC-Voron-Trident
+  kind: manufacturer
   note: Read 24 December 2026.

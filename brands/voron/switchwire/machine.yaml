@@ -2,14 +2,17 @@ id: switchwire
 brand: voron
 name: Switchwire
 tagline: A Prusa-sized Voron without a Z screw, August 2020
-summary: Voron's answer to the Prusa i3. The bed moves back and forth, but two crossed belts move the head both sideways
-  and up. No screw is needed for Z. It takes a Prusa bed, so parts of an old Prusa can be used.
+summary: Voron's own take on the classic printer with a moving bed. Two crossed belts move the head both sideways and
+  up, so no screw is needed for Z. The frame is sized round the 250 × 210 mm bed of a Prusa, and parts of an old Prusa
+  can be used. It is a new frame, not a changed Prusa.
 released:
   value: '2020-08-28'
   display: 28 August 2020
   confidence: sourced
   sources:
   - sw-rel
+  - sw-log
+  note: The first files came on 8 August 2020.
 price:
   value: 700
   display: About US$700 to 900 to build
@@ -18,7 +21,8 @@ price:
   - docs
   note: Voron's own estimate for parts, without a donor printer, read in December 2026.
 kinematics: corexz
-kinematics_note: CoreXZ. The bed moves in Y; two motors on the frame share the belts for X and Z.
+kinematics_note: CoreXZ. The bed moves in Y; two motors on the frame share the belts for X and Z. Zolin says the idea
+  came from an old forum post about a machine with pulleys and wires, which gave it the name.
 frame: 30 mm and 60 × 30 mm aluminium extrusion; the enclosure is optional
 key_facts:
 - value: CoreXZ
@@ -43,6 +47,28 @@ specs:
     - docs
     - sw-cfg
     note: The bed size is from the documentation, the Z travel from the firmware settings. A usable height was not found.
+  bed:
+    value: Prusa MK52, 24 V
+    confidence: sourced
+    sources:
+    - sw-rel
+    - sw-bom
+    note: The documentation says parts can come from an existing Prusa. It names no model, and gives a price for a build
+      without one.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - sw-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - sw-cfg
   extruder:
     value: Afterburner print head, direct drive with BMG gears
     confidence: sourced
@@ -53,12 +79,6 @@ specs:
     value: E3D v6
     confidence: sourced
     sources:
-    - sw-bom
-  bed:
-    value: Prusa MK52, 24 V
-    confidence: sourced
-    sources:
-    - sw-rel
     - sw-bom
   max_hotend_temp:
     value: 270
@@ -84,20 +104,6 @@ specs:
     sources:
     - sw-cfg
     note: The limit in the firmware settings.
-  nozzle:
-    value: 0.4
-    display: 0.4 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - sw-cfg
-  filament:
-    value: 1.75
-    display: 1.75 mm
-    unit: mm
-    confidence: sourced
-    sources:
-    - sw-cfg
 electronics:
   mainboard:
     value: BIGTREETECH SKR Mini E3 V2
@@ -126,6 +132,8 @@ electronics:
     confidence: sourced
     sources:
     - sw-bom
+electronics_note: There is no factory. The parts here are the ones in the official parts list and manual. A separate design
+  by an owner, Ender_SW, turns a Creality Ender 3 into a Switchwire. It is not part of this machine.
 firmware:
   mainboard:
     name: Klipper
@@ -133,11 +141,14 @@ firmware:
     sources:
     - sw-cfg
     - sw-bom
-    note: Settings for the SKR Mini E3 V2 and V3 and the Einsy, run from a Raspberry Pi.
+    - about
+    note: 'Settings for the SKR Mini E3 V2 and V3 and the Einsy, run from a Raspberry Pi. The team uses Klipper on all
+      its printers: the Raspberry Pi does the heavy calculations, almost any control board or set of boards will do, and
+      the settings are one text file.'
 model:
   status: wanted
-  note: 'Original CAD: ''CAD/Switchwire_Assembly_v1.f3d'' in Voron-Switchwire, the whole machine as a Fusion file (27
-    MB). It has to be exported to STEP first.'
+  note: 'Original CAD: ''CAD/Switchwire_Assembly_v1_STEP.zip'' in Voron-Switchwire, the whole machine as STEP (17 MB zip).
+    The Fusion file ''CAD/Switchwire_Assembly_v1.f3d'' (27 MB) is next to it.'
 sources:
 - id: sw-rel
   title: 'GitHub: Voron Switchwire release notes'
@@ -160,3 +171,23 @@ sources:
   url: https://vorondesign.com/voron_switchwire
   kind: manufacturer
   note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: make
+  title: 'Make: The Story of Voron Design, an interview with Maks Zolin'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/the-story-of-voron-design/
+  kind: review
+  note: Read 24 December 2026.
+- id: sw-log
+  title: 'GitHub: Voron-Switchwire, commit history'
+  url: https://github.com/VoronDesign/Voron-Switchwire/commits/master
+  kind: source-code
+  note: The date of the first files. Read 24 December 2026.
+- id: ender-sw
+  title: 'GitHub: boubounokefalos/Ender_SW'
+  url: https://github.com/boubounokefalos/Ender_SW
+  kind: community
+  note: First files 8 July 2021, version 1.0 on 16 December 2021. Read 24 December 2026.

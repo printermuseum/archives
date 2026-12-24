@@ -4,13 +4,21 @@ name: V0
 tagline: A Voron the size of a lunch box, April 2020
 summary: A complete CoreXY printer round a 120 mm bed, on rails from end to end. Its frame uses MakerBeam XL bars in the
   lengths they are sold in, so nothing has to be cut. The first version had a Bowden extruder called Pocketwatch.
+variants:
+- id: r1
+  name: V0.0 r1
+  differences: 25 August 2020. Fixes, and the CAD of the whole machine.
+  sources:
+  - v0-log
+  - v0r1-files
 released:
-  value: 2020-04
-  display: April 2020
+  value: '2020-04-09'
+  display: 9 April 2020
   confidence: sourced
   sources:
-  - v0-read
-  note: An update, r1, followed in September 2020.
+  - v0-log
+  note: The date of the tag V0.0. The first parts came on 6 April 2020. An update, r1, followed on 25 August 2020; the
+    readme calls it September.
 successor: v0-1
 kinematics: corexy
 frame: 15 mm MakerBeam XL extrusion, enclosed
@@ -19,7 +27,7 @@ key_facts:
   label: print area, mm
 - value: 200 mm
   label: longest frame bar
-- value: April 2020
+- value: 9 April 2020
   label: released
 flags:
   open_hardware: full
@@ -36,6 +44,11 @@ specs:
     sources:
     - v0-read
     - v0-bom
+  bed:
+    value: MIC6 aluminium, 5/16 inch, 120 × 120 mm, with a PEI sheet and a 100 W mains heater
+    confidence: sourced
+    sources:
+    - v0-bom
   extruder:
     value: Pocketwatch, Bowden, with BMG gears
     confidence: sourced
@@ -43,11 +56,6 @@ specs:
     - v0-bom
   hotend:
     value: Threaded v6 type
-    confidence: sourced
-    sources:
-    - v0-bom
-  bed:
-    value: 8 mm aluminium with a 100 W mains heater
     confidence: sourced
     sources:
     - v0-bom
@@ -74,11 +82,14 @@ firmware:
     sources:
     - v0-read
     - v0-bom
-    note: Run from a Raspberry Pi.
+    - about
+    note: 'Run from a Raspberry Pi. The team uses Klipper on all its printers: the Raspberry Pi does the heavy calculations,
+      almost any control board or set of boards will do, and the settings are one text file.'
 model:
   status: wanted
-  note: The V0.0 files are in our copy of VoronDesign/Voron-0 under the tag V0.0, as STL parts and drawings. No CAD of
-    the whole machine was found there.
+  note: 'Original CAD: ''VORON-0/CAD/V0_Assembly_Rev2.rar'' in Voron-0 under the tag V0.0r1 (33 MB). The archive was not
+    opened, so its format is not known. The extruder is there as ''VORON_Pocketwatch/CAD/VORON_Pocketwatch.STEP''. The
+    older tag V0.0 has no CAD of the whole machine.'
 sources:
 - id: v0-read
   title: 'GitHub: Voron-0 readme with its release history'
@@ -90,3 +101,18 @@ sources:
   url: https://vorondesign.com/voron0
   kind: manufacturer
   note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v0-log
+  title: 'GitHub: Voron-0, tags and commit history'
+  url: https://github.com/VoronDesign/Voron-0/tags
+  kind: source-code
+  note: Read 24 December 2026.
+- id: v0r1-files
+  title: 'GitHub: Voron-0, tag V0.0r1'
+  url: https://github.com/VoronDesign/Voron-0/tree/V0.0r1
+  kind: source-code
+  note: The file list. Read 24 December 2026.

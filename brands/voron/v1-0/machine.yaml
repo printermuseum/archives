@@ -2,19 +2,30 @@ id: v1-0
 brand: voron
 name: V1.0
 tagline: The first Voron, sold as 18 kits
-summary: The first Voron. Maks Zolin wanted an Ultimaker 2 and decided to build something better. He packed 18 kits in
-  his garage, each with a serial number, and published every file. It is an open black cube on 8 mm rods, with two print
-  heads' worth of Bowden extruders feeding one E3D Chimera.
+summary: The first Voron. Maks Zolin wanted an Ultimaker 2 and decided to build something better. The first 18 were packed
+  as kits in a garage, each with a serial number, and every file was published. It is an open black cube on 8 mm rods,
+  with two belted extruders that feed one E3D Chimera through tubes.
 released:
-  value: '2016'
-  display: '2016'
-  confidence: sourced
-  sources:
-  - make
-  - about
-  note: Zolin says he showed the prototype in 2015 and released the finished V1 in 2016. The Voron documentation puts
-    the 18 kits in 2015.
-successor: v1-8
+  confidence: disputed
+  values:
+  - value: '2015'
+    display: '2015'
+    sources:
+    - about
+    note: The Voron documentation says the first 18 kits were packed and shipped in 2015.
+  - value: '2016-03-10'
+    display: 10 March 2016
+    sources:
+    - v24-man
+    - vt-man
+    note: The assembly manuals of the 2.4 and the Trident give this day as the release of the first printer to the public.
+  - value: '2016'
+    display: '2016'
+    sources:
+    - make
+    note: Zolin says the prototype was shown in 2015 and the finished V1 came out in 2016.
+  note: The first files went on GitHub on 6 March 2016. No date was found for serial number 1.
+successor: v1-5
 kinematics: corexy
 frame: 20 mm aluminium extrusion, 370 mm long, joined with cube corners
 key_facts:
@@ -26,7 +37,8 @@ key_facts:
   label: released
 flags:
   open_hardware: full
-  open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
+  open_hardware_note: GPL-3.0 since 3 May 2016; the first files were under GPL-2.0. CAD, printed parts and manuals are
+    on GitHub.
 specs:
   build_volume:
     value:
@@ -39,6 +51,11 @@ specs:
     sources:
     - v10-files
     note: From the firmware settings.
+  bed:
+    value: MIC-6 aluminium plate, 9 × 9 × 0.25 inch, with a PEI sheet and a 250 W mains heater
+    confidence: sourced
+    sources:
+    - v10-files
   extruder:
     value: Two Voron belted extruders, Bowden
     confidence: sourced
@@ -57,11 +74,6 @@ specs:
     sources:
     - v10-files
     note: The limit in the firmware settings.
-  bed:
-    value: Heated by a 250 W mains pad
-    confidence: sourced
-    sources:
-    - v10-files
   max_speed:
     value: 300
     display: 300 mm/s for travel
@@ -115,8 +127,9 @@ firmware:
     note: Settings for 1.0 and 1.1.8, with a RAMPS pin file for the Voron.
 model:
   status: wanted
-  note: The V1.0 files are in our copy of VoronDesign/Voron-1 under the tag V1.0, with the kit manual. No CAD of the whole
-    machine was found there.
+  note: >-
+    Original CAD: 'CAD/VORON1.0 Assembly.step' in Voron-1 on the branch Voron1.0, the whole machine as STEP (91 MB),
+    added on 21 March 2021. An older one, 'STEP/VORON Assembly.stp', is in the history, in commit 28e58fe of 3 May 2016.
 sources:
 - id: make
   title: 'Make: The Story of Voron Design, an interview with Maks Zolin'
@@ -134,3 +147,26 @@ sources:
   kind: source-code
   note: The parts list, the Marlin settings and the readme. The files were first published by MZBot; this repository copies
     them. Read 24 December 2026.
+- id: v24-man
+  title: Voron 2.4 r2 assembly manual
+  url: https://github.com/VoronDesign/Voron-2/blob/Voron2.4/Manual/Assembly_Manual_2.4r2.pdf
+  kind: manufacturer
+  date: '2023-07-04'
+  note: The note on the first printer and its date. Read 24 December 2026.
+- id: vt-man
+  title: Voron Trident assembly manual
+  url: https://github.com/VoronDesign/Voron-Trident/blob/main/Manual/Assembly_Manual_Trident.pdf
+  kind: manufacturer
+  date: '2026-06-24'
+  note: The note on the first printer and its date. Read 24 December 2026.
+- id: v10-log
+  title: 'GitHub: Voron-1, commit history of 2016'
+  url: https://github.com/VoronDesign/Voron-1/commits/V1.0
+  kind: source-code
+  note: The dates of the first files, the CAD and the licence. Read 24 December 2026.
+- id: v10-step
+  title: 'GitHub: Voron-1, commit "Adding full assembly files in STL and STEP"'
+  url: https://github.com/VoronDesign/Voron-1/commit/28e58fe
+  kind: source-code
+  date: '2016-05-02'
+  note: Read 24 December 2026.
