@@ -1,0 +1,149 @@
+maker: Wade Bortz and Greg Frost
+about: The geared extruder that Wade Bortz began in Vancouver and Greg Frost redrew in Adelaide, with the versions that
+  followed.
+parts:
+- id: wade
+  name: Wade's Geared Extruder
+  designer: Wade Bortz
+  summary: The most used extruder of the RepRap years. A small printed gear turns a big one, whose axle is a bolt with teeth
+    cut into it. You could make it with a hand drill, and it pulled with 16 kg.
+  released: 2010-01
+  released_note: The wiki page was started on 22 January 2010, and the files are on Thingiverse from February.
+  based_on:
+  - name: Adrian's Geared Extruder
+    part: reprap/adrian-geared
+    sources:
+    - wade
+  - name: Nophead's extruder tweaks
+    note: Many ideas came from Nophead's research.
+    sources:
+    - wade
+    - nop
+  facts:
+  - label: Drive
+    value: Hobbed bolt with a spring-loaded bearing
+    sources:
+    - gen
+  - label: Pull
+    value: More than 16 kg
+    sources:
+    - wadet
+  - label: Motor
+    value: NEMA 17
+    sources:
+    - wade
+  open: full
+  licence: GPL
+  files:
+  - title: Thingiverse 1794
+    url: https://www.thingiverse.com/thing:1794
+  - title: RepRap wiki page
+    url: https://reprap.org/wiki/Wade%27s_Geared_Extruder
+  used_in:
+  - reprap/prusa-mendel
+  - reprap/mendel90
+  sources:
+  - wade
+  - wadet
+  - gen
+- id: greg
+  name: Greg's Accessible Extruder
+  designer: Greg Frost
+  summary: Greg Frost drew Wade's extruder again from nothing in OpenSCAD, so anyone could change it. Dozens of versions
+    grew from this file.
+  released: 2011-02
+  released_note: Published on Thingiverse in February 2011, with a second version a month later.
+  based_on:
+  - name: Wade's Geared Extruder
+    part: wade/wade
+    sources:
+    - gen
+  facts:
+  - label: Gears
+    value: Printed, 43:10
+    sources:
+    - gen
+  open: full
+  licence: GPL
+  files:
+  - title: Thingiverse 6713
+    url: https://www.thingiverse.com/thing:6713
+  used_in:
+  - reprap/prusa-mendel-iteration-2
+  sources:
+  - gen
+- id: greg-hinged
+  name: Greg's Hinged Extruder
+  designer: Greg Frost
+  summary: 'A hinge on the idler made changing filament easy: press the spring, pull the old one out, push the new one in.'
+  released: 2011-05
+  based_on:
+  - name: Greg's Accessible Extruder
+    part: wade/greg
+    sources:
+    - gen
+  open: full
+  files:
+  - title: Thingiverse 8252
+    url: https://www.thingiverse.com/thing:8252
+  used_in:
+  - reprap/prusa-i3
+  note: The fourth version of February 2012 has a "guidler", an idler that also guides the filament.
+  sources:
+  - gen
+- id: reloaded
+  name: Greg's Wade reloaded
+  designer: Jonas Kuehling
+  summary: Jonas Kuehling put the best changes into one extruder, with quiet herringbone gears. LulzBot fitted it to its
+    first printers.
+  released: 2012-03
+  based_on:
+  - name: Greg's Hinged Extruder
+    part: wade/greg-hinged
+    note: Through the "guidler" version.
+    sources:
+    - gen
+  facts:
+  - label: Gears
+    value: Herringbone, 47:9
+    sources:
+    - gen
+  open: full
+  files:
+  - title: Thingiverse 18379
+    url: https://www.thingiverse.com/thing:18379
+  used_in:
+  - lulzbot/ao-100
+  - lulzbot/ao-101
+  - lulzbot/taz-1
+  - lulzbot/taz-2
+  - lulzbot/taz-3
+  - lulzbot/taz-4
+  - lulzbot/taz-5
+  sources:
+  - gen
+sources:
+- id: wade
+  title: 'RepRap wiki: Wade''s Geared Extruder'
+  url: https://reprap.org/wiki/Wade%27s_Geared_Extruder
+  kind: community
+  date: '2016-11-05'
+  note: First written 2010-01-22. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: wadet
+  title: 'Thingiverse 1794: Wade''s Geared Nema 17 Extruder (archived 2010-12-23)'
+  url: https://web.archive.org/web/20101223101722/http://www.thingiverse.com:80/thing:1794
+  kind: community
+  date: '2010-12-23'
+  note: Read 2026-12-24.
+- id: gen
+  title: 'RepRap wiki: Genealogy / Archeology of the Greg''s Wade''s Geared Extruder'
+  url: https://reprap.org/wiki/Genealogy_/_Archeology_of_the_Greg%27s_Wade%27s_Geared_Extruder
+  kind: community
+  date: '2015-08-18'
+  note: First written 2015-03-03. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: nop
+  title: 'RepRap wiki: Nophead''s Extruder Tweaks'
+  url: https://reprap.org/wiki/Nophead%27s_Extruder_Tweaks
+  kind: community
+  date: '2014-11-28'
+  note: First written 2008-10-04. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.

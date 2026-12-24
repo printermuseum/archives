@@ -1,0 +1,77 @@
+maker: Prusa Research
+parts:
+- id: mmu1
+  name: Multi Material Upgrade
+  summary: Four Bowden drives fed one hot end through a Y-shaped joint. Prusa took it from an idea to something you could
+    order for an existing printer.
+  released: '2016-09-28'
+  released_note: Date of the announcement. Shipping was planned for the end of November 2016.
+  facts:
+  - label: Filaments
+    value: Two or four
+    sources:
+    - mmu1
+  - label: Price
+    value: US$249 for four
+    sources:
+    - mmu1
+  note: Prusa later called it "quite picky" about filament and prone to jams.
+  sources:
+  - mmu1
+  - mmu2
+- id: mmu2
+  name: Multi Material Upgrade 2.0
+  summary: One motorised selector took the place of the row of motors, with a sensor and a blade for stuck tips.
+  released: 2018-09
+  released_note: The first units shipped after a summer of testing, with almost 10,000 orders waiting.
+  based_on:
+  - name: Multi Material Upgrade
+    part: prusa/mmu1
+    sources:
+    - mmu2
+  facts:
+  - label: Drive
+    value: Direct feed with a moving selector
+    sources:
+    - mmu2
+  - label: Price
+    value: US$299
+    sources:
+    - mmu2
+  sources:
+  - mmu2
+- id: nextruder
+  name: Nextruder
+  summary: Prusa's own extruder with a planetary gearbox, on the XL, the MK4 and the CORE One.
+  known_by: '2023-03-13'
+  released_note: Date the first XL shipped.
+  facts:
+  - label: Gears
+    value: Planetary, 10:1
+    sources:
+    - nex
+  used_in:
+  - prusa/xl
+  - prusa/mk4
+  - prusa/mk4s
+  - prusa/core-one
+  sources:
+  - nex
+sources:
+- id: mmu1
+  title: 'Prusa: release of a 4 material upgrade for the Original Prusa i3 MK2'
+  url: https://www.prusa3d.com/article/josef-prusa-announced-the-release-of-a-4-material-upgrade-for-the-original-prusa-i3-mk2_1208/
+  kind: manufacturer
+  date: '2016-09-28'
+  note: Read 2026-12-24.
+- id: mmu2
+  title: 'Prusa blog: Multi Material Upgrade 2.0 is here'
+  url: https://blog.prusa3d.com/multi-material-upgrade-2-0-is-here_8700/
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: nex
+  title: 'Prusa: Original Prusa XL, assembled (archived 3 April 2024)'
+  url: https://web.archive.org/web/20240403141815/https://www.prusa3d.com/product/original-prusa-xl-assembled-single-toolhead-3d-printer/
+  kind: manufacturer
+  date: '2024-04-03'
+  note: Feature list and a table comparing the XL and the MK4. Read 2026-12-24.

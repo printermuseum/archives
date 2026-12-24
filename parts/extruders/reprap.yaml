@@ -1,0 +1,245 @@
+maker: RepRap project
+parts:
+- id: screw-drive
+  name: Screw-drive extruder
+  designer: Adrian Bowyer
+  summary: 'The first way RepRap pushed filament: a turning screw pressed against it. Darwin was built with one.'
+  released: 2005-12
+  released_note: The RepRap blog wrote about building version 1.0 on 14 December 2005.
+  facts:
+  - label: Drive
+    value: Screw pressed against the filament, geared DC motor
+    sources:
+    - thermo
+  - label: Filament
+    value: 3 mm
+    sources:
+    - darwinw
+  open: full
+  files:
+  - title: RepRap wiki page
+    url: https://reprap.org/wiki/ThermoplastExtruder
+  used_in:
+  - reprap/darwin
+  sources:
+  - thermo
+  - te1
+  - darwinw
+- id: pinch-wheel
+  name: Thermoplast Extruder 2.0 (pinch wheel)
+  designer: Adrian Bowyer
+  summary: A toothed wheel pinched the filament against a bearing. It was faster, simpler and could be reloaded in the middle
+    of a print. Extruders still work this way.
+  released: '2009-03-21'
+  released_note: Released on the RepRap blog. A prototype was shown on 12 January 2009.
+  based_on:
+  - name: Screw-drive extruder
+    part: reprap/screw-drive
+    sources:
+    - te2
+  facts:
+  - label: Drive
+    value: Pinch wheel, straight on the motor
+    sources:
+    - te2
+    - mendelx
+  open: full
+  files:
+  - title: 'RepRap wiki: the version for Mendel'
+    url: https://reprap.org/wiki/Extruder/Mendel
+  used_in:
+  - reprap/mendel
+  sources:
+  - te2
+  - pw
+  - mendelx
+- id: bowden
+  name: Bowden extruder
+  designer: Ed Sells, following an earlier attempt by Forrest
+  summary: The motor stays on the frame and pushes the filament through a slippery tube to a tiny print head. Ed Sells showed
+    that it worked after four months of trying, and won a Mars bar for it.
+  released: '2009-06-01'
+  released_note: The idea was posted on 18 April 2009 and the first success on 1 June 2009.
+  based_on:
+  - name: Thermoplast Extruder 2.0
+    part: reprap/pinch-wheel
+    note: The same project; only the drive moves off the head.
+    sources:
+    - bow1
+  facts:
+  - label: Tube
+    value: PTFE, 3.175 mm inside for 3 mm filament
+    sources:
+    - bow2
+  open: full
+  sources:
+  - bow1
+  - bow2
+  - erikw
+- id: adrian-geared
+  name: Adrian's Geared Extruder
+  designer: Adrian Bowyer
+  summary: Printed gears of 59 to 11 let a small motor push hard. It could sit on the head or drive a Bowden tube. Wade
+    Bortz started from it.
+  known_by: '2010-01-22'
+  released_note: Wade's page of 22 January 2010 builds on it. Its own wiki page was started on 21 March 2010.
+  based_on:
+  - name: Thermoplast Extruder 2.0
+    part: reprap/pinch-wheel
+    sources:
+    - adrian
+  facts:
+  - label: Gears
+    value: Printed, 59:11
+    sources:
+    - adrian
+  - label: Filament
+    value: 3 mm
+    sources:
+    - adrian
+  open: full
+  licence: GPL
+  files:
+  - title: RepRap wiki page
+    url: https://reprap.org/wiki/Adrian%27s_Geared_Extruder
+  sources:
+  - adrian
+  - wade
+- id: mini
+  name: RepRap Universal Mini Extruder
+  designer: Adrian Bowyer
+  summary: A light extruder for 1.75 mm filament. RepRapPro built its Bowden drives in the same way.
+  released: 2011-01
+  released_note: The wiki page was started on 13 January 2011.
+  based_on:
+  - name: Jstkatz's extruder
+    note: For the lever that presses the filament.
+    sources:
+    - miniw
+  - name: Wade's Geared Extruder
+    part: wade/wade
+    note: For the hobbed bolt.
+    sources:
+    - miniw
+  facts:
+  - label: Filament
+    value: 1.75 mm
+    sources:
+    - miniw
+  - label: Motor
+    value: NEMA 11
+    sources:
+    - miniw
+  - label: Weight
+    value: 330 g
+    sources:
+    - miniw
+  open: full
+  licence: GPL
+  files:
+  - title: OpenSCAD files
+    url: https://github.com/reprap/huxley/tree/master/OpenSCAD-huxley
+  sources:
+  - miniw
+- id: mixer
+  name: Mixer extruder
+  designer: Myles Corbett
+  summary: Research by Myles Corbett into melting several filaments together in one nozzle. RichRap's 3-way extruder and
+    later mixing hot ends follow it.
+  released: 2011-08
+  released_note: The wiki page was started on 25 August 2011.
+  facts:
+  - label: Drive
+    value: Bowden, one drive for each filament
+    sources:
+    - mix
+  open: full
+  licence: GPL
+  sources:
+  - mix
+  - r3
+sources:
+- id: thermo
+  title: 'RepRap wiki: ThermoplastExtruder'
+  url: https://reprap.org/wiki/ThermoplastExtruder
+  kind: community
+  date: '2015-01-05'
+  note: First written 2005-11-02. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: te1
+  title: 'RepRap project blog: Building the filament extruder version 1.0'
+  url: http://blog.reprap.org/2005/12/building-filament-extruder-version-10.html
+  kind: community
+  date: '2005-12-14'
+  note: Only the title and date were used.
+- id: darwinw
+  title: 'RepRap wiki: RepRapOneDarwinThermoplastExtruder'
+  url: https://reprap.org/wiki/RepRapOneDarwinThermoplastExtruder
+  kind: community
+  date: '2012-06-15'
+  note: First written 2007-05-06. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: te2
+  title: 'RepRap blog, 21 March 2009: Thermoplast Extruder Version 2.0 Released (archived 2011-10-18)'
+  url: https://web.archive.org/web/20111018173650/http://blog.reprap.org/2009/03/thermoplast-extruder-version-20.html
+  kind: community
+  date: '2011-10-18'
+  note: Read 2026-12-24.
+- id: pw
+  title: 'RepRap project blog: Pinch Wheel Extruder Prototype'
+  url: http://blog.reprap.org/2009/01/pinch-wheel-extruder-prototype.html
+  kind: community
+  date: '2009-01-12'
+  note: Only the title and date were used.
+- id: mendelx
+  title: 'RepRap wiki: Extruder/Mendel'
+  url: https://reprap.org/wiki/Extruder/Mendel
+  kind: community
+  date: '2014-03-18'
+  note: First written 2009-10-11. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: bow1
+  title: 'RepRap blog, 18 April 2009: Bowden extruder concept (archived 2010-12-09)'
+  url: https://web.archive.org/web/20101209022812/http://blog.reprap.org:80/2009/04/bowden-extruder-concept.html
+  kind: community
+  date: '2010-12-09'
+  note: Read 2026-12-24.
+- id: bow2
+  title: 'RepRap blog, 1 June 2009: Bowden extruder success!! (archived 2010-07-14)'
+  url: https://web.archive.org/web/20100714042730/http://blog.reprap.org:80/2009/06/bowden-extruder-success.html
+  kind: community
+  date: '2010-07-14'
+  note: Read 2026-12-24.
+- id: erikw
+  title: 'RepRap wiki: Erik''s Bowden Extruder'
+  url: https://reprap.org/wiki/Erik%27s_Bowden_Extruder
+  kind: community
+  date: '2015-11-20'
+  note: First written 2010-02-11. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: adrian
+  title: 'RepRap wiki: Adrian''s Geared Extruder'
+  url: https://reprap.org/wiki/Adrian%27s_Geared_Extruder
+  kind: community
+  date: '2024-02-05'
+  note: First written 2010-03-21. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: wade
+  title: 'RepRap wiki: Wade''s Geared Extruder'
+  url: https://reprap.org/wiki/Wade%27s_Geared_Extruder
+  kind: community
+  date: '2016-11-05'
+  note: First written 2010-01-22. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: miniw
+  title: 'RepRap wiki: RepRap Universal Mini Extruder'
+  url: https://reprap.org/wiki/RepRap_Universal_Mini_Extruder
+  kind: community
+  date: '2015-11-22'
+  note: First written 2011-01-13. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: mix
+  title: 'RepRap wiki: Mixer extruder'
+  url: https://reprap.org/wiki/Mixer_extruder
+  kind: community
+  date: '2014-12-28'
+  note: First written 2011-08-25. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: r3
+  title: 'Richard Horne (RichRap): 3-way Quick-fit Extruder and Colour Blending Nozzle'
+  url: https://richrap.blogspot.com/2012/08/3-way-quick-fit-extruder-and-colour.html
+  kind: community
+  date: '2012-08-23'
+  note: Read 2026-12-24.

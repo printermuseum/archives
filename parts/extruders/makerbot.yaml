@@ -1,0 +1,110 @@
+maker: MakerBot Industries
+parts:
+- id: plastruder
+  name: Plastruder MK3 and MK4
+  summary: 'The drive on the Cupcake: a DC motor with a wheel that pinched the filament. An idler wheel had to be set just
+    right.'
+  released: 2009-04
+  released_note: The kit was on pre-sale in March 2009, to ship by 15 April.
+  based_on:
+  - name: Thermoplast Extruder 2.0
+    part: reprap/pinch-wheel
+    note: MakerBot says it was developed as part of the RepRap project.
+    sources:
+    - mbpre
+  facts:
+  - label: Drive
+    value: Pinch wheel
+    sources:
+    - mbpre
+  - label: Motor
+    value: DC
+    sources:
+    - mb5w
+  open: full
+  sources:
+  - mbpre
+  - mb5w
+- id: mk5
+  name: Plastruder MK5 ("Paxtruder" drive)
+  summary: A plastic plunger with a thumbscrew replaced the idler wheel. Changing filament needed no tools, even during
+    a print.
+  known_by: '2010-09-17'
+  released_note: In the shop on 17 September 2010.
+  based_on:
+  - name: Plastruder MK3 and MK4
+    part: makerbot/plastruder
+    sources:
+    - mb5
+  facts:
+  - label: Drive
+    value: Stainless steel gear and a Delrin plunger
+    sources:
+    - mb5
+  - label: Motor
+    value: DC
+    sources:
+    - mb5w
+  used_in:
+  - makerbot/thing-o-matic
+  note: The MK5 drive gear was sold earlier in 2010. MakerBot gives it twice the push of the MK4 pulley.
+  sources:
+  - mb5
+  - mb5w
+- id: stepstruder
+  name: StepStruder MK6 and MK7
+  summary: A stepper motor took over from the DC motor, so the printer knew how much filament it pushed. The MK7 was made
+    for 1.75 mm filament.
+  known_by: '2011-04-10'
+  released_note: The MK6 is on a shop page of 10 April 2011. The MK7 came in September 2011.
+  based_on:
+  - name: Plastruder MK5
+    part: makerbot/mk5
+    sources:
+    - mb6
+  facts:
+  - label: Motor
+    value: Stepper, no gears
+    sources:
+    - mb7
+  - label: Filament
+    value: 1.75 mm on the MK7
+    sources:
+    - mb7
+  used_in:
+  - makerbot/thing-o-matic
+  note: Cheap printers still use drives called MK7, MK8 and MK10. Most have nothing to do with MakerBot but the name and
+    the layout.
+  sources:
+  - mb6
+  - mb7
+sources:
+- id: mbpre
+  title: 'MakerBot store: Plastruder Kit Presale (archived 2009-03-21)'
+  url: https://web.archive.org/web/20090321034035/http://store.makerbot.com:80/featured-products/plastruder-kit-presale.html
+  kind: manufacturer
+  date: '2009-03-21'
+  note: Read 2026-12-24.
+- id: mb5w
+  title: 'MakerBot wiki: Plastruder MK5 (archived 2012-01-06)'
+  url: https://web.archive.org/web/20120106034816/http://wiki.makerbot.com/plastruder-mk5
+  kind: manufacturer
+  date: '2012-01-06'
+  note: Read 2026-12-24.
+- id: mb5
+  title: 'MakerBot store: Plastruder MK5 Complete Kit (archived 2010-09-17)'
+  url: https://web.archive.org/web/20100917111712/http://store.makerbot.com:80/featured-products/plastruder-mk5.html
+  kind: manufacturer
+  date: '2010-09-17'
+  note: Read 2026-12-24.
+- id: mb6
+  title: 'MakerBot store: MK6 Nozzle (archived 2011-04-10)'
+  url: https://web.archive.org/web/20110410182522/http://store.makerbot.com:80/makerbot-mk6-nozzle-teflon-coated-0-40mm-width.html
+  kind: manufacturer
+  date: '2011-04-10'
+  note: Read 2026-12-24.
+- id: mb7
+  title: 'Make: MakerBot Releases MK7 Stepstruder'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/makerbot-releases-mk7-stepstruder
+  kind: review
+  note: Read 2026-12-24.

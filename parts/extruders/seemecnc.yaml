@@ -1,0 +1,104 @@
+maker: SeeMeCNC
+parts:
+- id: steves
+  name: Steve's Extruder
+  designer: Steve (PartDaddy)
+  summary: It drove the filament from both sides with two rollers, years before dual drive became a selling point. SeeMeCNC
+    designed it live on video with its backers.
+  released: 2011-12
+  released_note: Development began in October 2011. The wiki page was started on 10 December 2011.
+  facts:
+  - label: Drive
+    value: Two driven rollers
+    sources:
+    - steve
+  - label: Filament
+    value: 1.75 or 3 mm
+    sources:
+    - steve
+  - label: Body
+    value: Moulded nylon
+    sources:
+    - steve
+  open: full
+  licence: GPL
+  files:
+  - title: RepRap wiki page
+    url: https://reprap.org/wiki/StevesExtruder
+  used_in:
+  - seemecnc/rostock-max
+  sources:
+  - steve
+- id: ezstruder
+  name: EZStruder
+  summary: A simple moulded cold end. It replaced Steve's Extruder in every kit.
+  known_by: '2013-05-20'
+  released_note: In all Rostock MAX kits from about 20 May 2013.
+  based_on:
+  - name: Steve's Extruder
+    part: seemecnc/steves
+    note: It took its place; the drive is a new design.
+    sources:
+    - rmax
+  facts:
+  - label: Price
+    value: US$35 without motor, January 2015
+    sources:
+    - ez
+  used_in:
+  - seemecnc/rostock-max
+  - seemecnc/rostock-max-v2
+  sources:
+  - rmax
+  - ez
+- id: ezr
+  name: EZR Struder
+  summary: The next version, sold as an upgrade for other makers' printers too.
+  known_by: 2016-09
+  released_note: The Rostock MAX v3 of September 2016 has it. Teaching Tech tried one on an Ender 3 in November 2018.
+  based_on:
+  - name: EZStruder
+    part: seemecnc/ezstruder
+    sources:
+    - ezr
+  used_in:
+  - seemecnc/rostock-max-v3
+  - seemecnc/rostock-max-v3-2
+  - seemecnc/rostock-max-v4
+  - seemecnc/h2
+  - seemecnc/bossdelta-300
+  - seemecnc/bossdelta-500
+  sources:
+  - ezr
+  - ttezr
+sources:
+- id: steve
+  title: 'RepRap wiki: StevesExtruder'
+  url: https://reprap.org/wiki/StevesExtruder
+  kind: community
+  date: '2016-01-21'
+  note: First written 2011-12-10. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: rmax
+  title: 'SeeMeCNC store: Rostock MAX COMPLETE 3D Printer Kit (archived 21 May 2013)'
+  url: https://web.archive.org/web/20130521023020/http://shop.seemecnc.com/Rostock-MAX-COMPLETE-3D-Printer-Kit-68398.htm
+  kind: manufacturer
+  date: '2013-05-21'
+  note: Read 2026-12-24.
+- id: ez
+  title: 'SeeMeCNC: EZStruder Cold End Kit (archived 2015-01-01)'
+  url: https://web.archive.org/web/20150101194810/http://seemecnc.com:80/products/ezstruder-cold-end-kit
+  kind: manufacturer
+  date: '2015-01-01'
+  note: Read 2026-12-24.
+- id: ezr
+  title: 'seemecnc.com: Rostock MAX v3 Desktop 3D Printer RTP (archived 22 August 2025)'
+  url: https://web.archive.org/web/20250822154437/https://www.seemecnc.com/products/rostock-max-v3-desktop-3d-printer-rtp
+  kind: manufacturer
+  date: '2025-08-22'
+  note: Read 2026-12-24.
+- id: ttezr
+  title: 'Teaching Tech: EZR extruder tested on the Ender 3'
+  url: https://www.youtube.com/watch?v=VyDv0CnLWU0
+  kind: review
+  date: '2018-11-18'
+  note: Only the title and date were used.
