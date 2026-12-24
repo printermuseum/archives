@@ -59,8 +59,12 @@ specs:
     confidence: sourced
     sources: [ manual-2016, benefits-2016, faq-2018 ]
   nozzle:
-    confidence: needs-source
-    note: Not given in the January 2016 manual, the 2016 specifications or the 2017 product page.
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ slicer-profiles ]
+    note: From 3PI's 2025 slicer settings for the 3D40. The January 2016 manual, 2016 specifications and 2017 product page do not give it.
   filament:
     value: 1.75
     display: 1.75 mm PLA
@@ -136,15 +140,19 @@ firmware:
     note: >-
       The version it shipped with was not found. In 2019 Dremel sent updates over the internet or, for USB, on request
       from support. Dremel's 3D40 support page linked manuals but no firmware on 24 December 2026. 3PI's firmware R03.07.05 is
-      on a page headed 3D40/FLX.
+      on a page headed 3D40/FLX. The printer runs Linux. Dremel's 2016 licence document for its software lists Linux,
+      U-Boot and BusyBox.
 workflow:
   - step: Slicer
     text: >-
       It shipped with Autodesk Print Studio for Windows and Mac. Dremel DigiLab 3D Slicer, based on Cura, came later. Version
-      1.2.3 was still offered for download on 24 December 2026. Simplify3D was also supported.
+      1.2.3 was still offered for download on 24 December 2026. Simplify3D was also supported. 3PI's newer Dremel 3D Slicer 2,
+      based on Orca Slicer, has had a profile for this printer since version 2.3.2 of November 2025.
     alive: true
   - step: Print file
-    text: The 2016 manual names Dremel's own .G3Drem and .G4Drem files as the files the printer builds.
+    text: >-
+      The 2016 manual names Dremel's own .G3Drem and .G4Drem files as the files the printer builds. The makers of a Cura plugin
+      found that a .g3drem file is a short header and a small preview picture followed by plain G-code.
     alive: true
   - step: Cloud
     text: >-
@@ -246,3 +254,25 @@ sources:
     archived_url: https://web.archive.org/web/20251004164542/https://3pitech.com/pages/3d40-flx-support-firmware-documents
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: licences-2016
+    title: "Dremel: 3D40 EULA and open source software document (archived 15 November 2016)"
+    url: https://web.archive.org/web/20161115084820/https://3dprinter.dremel.com/sites/default/files/EULAandOSS.pdf
+    kind: manufacturer
+    date: "2016-02-25"
+    note: Only the terms and the list of software parts were read. Read 2026-12-24.
+  - id: slicer-profiles
+    title: "3PI Tech Solutions: Dremel Slicer profiles, machine settings"
+    url: https://github.com/dremel-digilab/Dremel-Slicer-Profiles/tree/36ef145dfe047147f527ff83a9cbbc95fdf4dd98/profiles/Dremel/machine
+    kind: manufacturer
+    date: "2025-11-19"
+    note: Slicer settings for the 3D40, 3D45 and 3D50. Read 2026-12-24.
+  - id: slicer-releases
+    title: "3PI Tech Solutions: Dremel 3D Slicer releases"
+    url: https://github.com/dremel-digilab/Dremel-Slicer/releases
+    kind: manufacturer
+    note: Release notes from 2.2.2 to 2.3.2. Read 2026-12-24.
+  - id: g3drem-format
+    title: "Cura-Dremel-Printer-Plugin: technical details of the .g3drem file format"
+    url: https://github.com/metalman3797/Cura-Dremel-Printer-Plugin#technical-details-of-the-g3drem-file-format
+    kind: community
+    note: The project's own description of the format, not Dremel's. Read 2026-12-24.

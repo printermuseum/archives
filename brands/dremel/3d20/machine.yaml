@@ -38,8 +38,8 @@ built_on:
   relation: derived
   name: FlashForge Dreamer
   machine: flashforge/dreamer
-  note: 3DPrint.com calls it a rebranded and revamped Dreamer, and Hackaday calls it a lightly customized one.
-  sources: [ threedprint-launch, tdpi-3d40, hackaday-3d20 ]
+  note: Dremel's version, conceived in partnership with FlashForge according to Make, leaves out the Dreamer's heated bed.
+  sources: [ make-launch, threedprint-launch, tdpi-3d40, hackaday-3d20 ]
 key_facts:
   - value: 230 × 150 × 140
     label: build volume, mm
@@ -55,26 +55,30 @@ specs:
   bed:
     value: Acrylic plate covered with build tape, not heated
     confidence: sourced
-    sources: [ page-2021, manual-2018, tdpi-3d40 ]
-    note: >-
-      Dremel gives the plate and the tape. The lack of heating is from 3D Printing Industry, which said in 2016 that
-      Dremel's printers still did not have the Dreamer's heated bed.
+    sources: [ page-2021, manual-2018, make-launch, make-review, tdpi-3d40 ]
+    note: Dremel gives the plate and the tape. Make and 3D Printing Industry say the bed is not heated.
   bed_levelling:
     value: Manual, three knobs under the platform and a levelling sheet, guided by the touchscreen
     confidence: sourced
     sources: [ manual-2018, page-2021 ]
   nozzle:
-    confidence: needs-source
-    note: Not given in the March 2018 manual, the 2014 specifications, the 2021 product page or Dremel's nozzle replacement page.
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ marlin-guide ]
+    note: >-
+      From a 3D20 owners' firmware guide. Dremel's March 2018 manual, 2014 specifications, 2021 product page and nozzle
+      replacement page do not give it.
   filament:
     value: 1.75
     display: 1.75 mm PLA
     unit: mm
     confidence: sourced
-    sources: [ specs-2014, manual-2018 ]
+    sources: [ specs-2014, manual-2018, make-review ]
     note: >-
-      The manual says it "ONLY works with Dremel PLA filament". Dremel's FAQ says other filament can void the warranty.
-      No source read says the printer checks the spool, and the manual shows no tag reader.
+      The manual says it "ONLY works with Dremel PLA filament". Dremel's FAQ says other filament can void the warranty, and
+      Make's 2015 review says it does. No source read says the printer checks the spool, and the manual shows no tag reader.
   extruder:
     value: Single, direct drive
     display: Single direct drive ("PTFE direct drive")
@@ -109,8 +113,17 @@ specs:
     sources: [ manual-2018, specs-2014 ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: Not named in Dremel's manual, product pages or support pages.
+    value: FlashForge Coreboard Rev D
+    confidence: sourced
+    sources: [ marlin-guide ]
+    note: >-
+      Seen in real 3D20 printers by the authors of an owners' firmware guide, who say other revisions may exist. Dremel does
+      not name the board.
+  mcu:
+    value: STM32F407ZG (ARM Cortex-M4)
+    confidence: sourced
+    sources: [ marlin-guide, make-launch ]
+    note: The guide names the chip. Make says the Dreamer that the 3D20 is based on uses a Cortex-M4.
   display:
     value: 3.5 in full colour IPS touchscreen
     confidence: sourced
@@ -125,11 +138,12 @@ firmware:
     name: Dremel 3D20 firmware
     version: "1.8.20210804"
     confidence: sourced
-    sources: [ support-3d20, firmware-3d20 ]
+    sources: [ support-3d20, firmware-3d20, tpi-3d20, firmware-tool ]
     note: >-
       The newest version found, not the one it shipped with. Dremel's 3D20 support page still linked it on 24 December
       2026. The package holds a Windows update program and the file dremel_1.8.20210804.bin. An older package,
-      20180611, was on files.dremel.com, which no longer resolves.
+      20180611, was on files.dremel.com, which no longer resolves. 3PI's 3D20 page still calls 20180611 the latest, but its
+      download link is for the 2021 file. The update files are encrypted, according to the author of a tool that opens them.
 workflow:
   - step: Slicer
     text: >-
@@ -140,7 +154,8 @@ workflow:
   - step: Print file
     text: >-
       The manual names two Dremel file types: .3dremel for models and .G3Drem for files ready to print. Dremel's 2021
-      page says the printer also takes .g and .gcode.
+      page says the printer also takes .g and .gcode. The makers of a Cura plugin found that a .g3drem file is a short
+      header and a small preview picture followed by plain G-code.
     alive: true
   - step: Printing
     text: Print from an SD card, the internal storage, or a computer over USB.
@@ -249,3 +264,35 @@ sources:
     archived_url: https://web.archive.org/web/20261127034757/https://www.dremel.com/us/en/digilab/3d-printers-faq
     kind: manufacturer
     note: Gives 1 November 2021 as the start of 3PI's sales. Read 2026-12-24.
+  - id: make-launch
+    title: "Make: The Idea Builder, Dremel Releases a Mass-Market 3D Printer"
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/dremel-3d-printer-idea-builder/
+    kind: review
+    date: "2014-09-17"
+    note: Says it was conceived in partnership with FlashForge and is based on the Dreamer. Read 2026-12-24.
+  - id: make-review
+    title: "Make: Reviewed, Dremel 3D Idea Builder 3D20"
+    url: https://makezine.com/products/3dprinters/dremel-3d-idea-builder/
+    kind: review
+    date: "2015-11-13"
+    note: Read 2026-12-24.
+  - id: marlin-guide
+    title: "Dremel 3D20 Marlin Guide: printer reference"
+    url: https://github.com/bturski/dremel-3d20-marlin/blob/main/docs/start-here/printer-reference.md
+    kind: community
+    note: Used only for what it says about the stock hardware. Read 2026-12-24.
+  - id: firmware-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the 3D20 among printers with encrypted firmware files. Read 2026-12-24.
+  - id: tpi-3d20
+    title: "3PI Tech Solutions: 3D20 firmware and documents"
+    url: https://3pitech.com/pages/3d20-support-firmware-documents
+    kind: manufacturer
+    note: Links the V1.8_20210804 firmware, manual and warranty. Read 2026-12-24.
+  - id: g3drem-format
+    title: "Cura-Dremel-Printer-Plugin: technical details of the .g3drem file format"
+    url: https://github.com/metalman3797/Cura-Dremel-Printer-Plugin#technical-details-of-the-g3drem-file-format
+    kind: community
+    note: The project's own description of the format, not Dremel's. Read 2026-12-24.

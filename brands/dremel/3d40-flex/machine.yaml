@@ -51,8 +51,14 @@ specs:
     confidence: sourced
     sources: [ manual-2018, page-2019 ]
   nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
     confidence: needs-source
-    note: Not given in the October 2018 manual, Dremel's 2019 product page or 3PI's 2022 product page.
+    sources: [ slicer-profiles ]
+    note: >-
+      From 3PI's 2025 slicer settings, which are for the 3D40 and do not name the FLEX. Not given in the October 2018 manual,
+      Dremel's 2019 product page or 3PI's 2022 product page.
   filament:
     value: 1.75
     display: 1.75 mm PLA
@@ -225,3 +231,9 @@ sources:
     archived_url: https://web.archive.org/web/20261127034757/https://www.dremel.com/us/en/digilab/3d-printers-faq
     kind: manufacturer
     note: Gives 1 November 2021 as the start of 3PI's sales. Read 2026-12-24.
+  - id: slicer-profiles
+    title: "3PI Tech Solutions: Dremel Slicer profiles, machine settings"
+    url: https://github.com/dremel-digilab/Dremel-Slicer-Profiles/tree/36ef145dfe047147f527ff83a9cbbc95fdf4dd98/profiles/Dremel/machine
+    kind: manufacturer
+    date: "2025-11-19"
+    note: Slicer settings for the 3D40, 3D45 and 3D50. Read 2026-12-24.

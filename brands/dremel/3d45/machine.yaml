@@ -56,8 +56,8 @@ specs:
     display: 0.4 mm
     unit: mm
     confidence: sourced
-    sources: [ page-2018 ]
-    note: The same line gives 0.014 in, which is 0.36 mm. 0.4 mm is 0.016 in.
+    sources: [ page-2018, slicer-profiles ]
+    note: Dremel's 2018 page also gives 0.014 in, which is 0.36 mm. 0.4 mm is 0.016 in.
   filament:
     value: 1.75
     display: 1.75 mm PLA, Eco-ABS, nylon and PETG
@@ -125,7 +125,9 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: Not named in Dremel's manual, product pages or support pages. 3PI says only that it has dual 1 GHz processors.
+    note: >-
+      Not named in Dremel's manual, product pages or support pages. 3PI says only that it has dual 1 GHz processors. 3PI
+      sells a replacement as part 1619PB2164, without naming the board.
   display:
     confidence: disputed
     values:
@@ -156,7 +158,8 @@ workflow:
   - step: Slicer
     text: >-
       Dremel DigiLab 3D Slicer, based on Cura, for Windows and Mac. Version 1.2.3 was still offered for download on 24
-      December 2026. Simplify3D was also supported.
+      December 2026. Simplify3D was also supported. 3PI's newer Dremel 3D Slicer 2, based on
+      Orca Slicer, also has a profile for this printer. Its release notes mention one from April 2025.
     alive: true
   - step: Print file
     text: The printer takes .gcode, .g and Dremel's own .g3drem files.
@@ -279,3 +282,19 @@ sources:
     archived_url: https://web.archive.org/web/20261127034757/https://www.dremel.com/us/en/digilab/3d-printers-faq
     kind: manufacturer
     note: Gives 1 November 2021 as the start of 3PI's sales. Read 2026-12-24.
+  - id: slicer-profiles
+    title: "3PI Tech Solutions: Dremel Slicer profiles, machine settings"
+    url: https://github.com/dremel-digilab/Dremel-Slicer-Profiles/tree/36ef145dfe047147f527ff83a9cbbc95fdf4dd98/profiles/Dremel/machine
+    kind: manufacturer
+    date: "2025-11-19"
+    note: Slicer settings for the 3D40, 3D45 and 3D50. Read 2026-12-24.
+  - id: slicer-releases
+    title: "3PI Tech Solutions: Dremel 3D Slicer releases"
+    url: https://github.com/dremel-digilab/Dremel-Slicer/releases
+    kind: manufacturer
+    note: Release notes from 2.2.2 to 2.3.2. Read 2026-12-24.
+  - id: tpi-board
+    title: "3PI Tech Solutions: Dremel 3D45 Main Board (1619PB2164)"
+    url: https://3pitech.com/products/dremel-3d45-main-board-1619pb2164
+    kind: listing
+    note: Read from the shop's product list. Read 2026-12-24.

@@ -15,7 +15,8 @@ founders: { value: Albert J. Dremel, confidence: sourced, sources: [ wiki-dremel
 story: |
   Dremel was founded in Racine, Wisconsin in 1932 and is known for its rotary tools. Bosch bought it in 1993.
   It announced its first 3D printer, the **3D Idea Builder** (model 3D20), on 17 September 2014. News that day
-  called it a rebranded and revamped FlashForge Dreamer.
+  called it a rebranded and revamped FlashForge Dreamer. Make wrote that it was conceived in partnership with
+  FlashForge.
 
   The **3D40** followed in 2016 with Wi-Fi and a larger build volume. The **3D45** came in 2017 with a heated bed,
   a camera and a reader for RFID tags on Dremel spools. It was sold under the new DigiLab name. The **3D40 FLEX**
@@ -23,14 +24,18 @@ story: |
   FLEX or 3D45. The manuals of the 3D40, 3D40 FLEX and 3D45 say only "Made in China". DigiLab also sold a laser
   cutter, the LC40, which is not covered here.
 
+  The **3D50** came from 3PI Tech Solutions, not from Dremel itself. 3PI had a support page for it by March 2025. It has
+  a 256 mm cube build volume and firmware based on Klipper. We found no source that says who builds it.
+
   **End of Dremel's own sales.** Bosch licensed the DigiLab name to 3PI Tech Solutions. Dremel's FAQ gives
   1 November 2021 as the start of 3PI's sales, and Dremel's site says the printers "will no longer be supplied by
   Dremel". The same FAQ says repair and service stay with Dremel. No end date for that support was found.
-  On 24 December 2026 3PI's site still listed the 3D45 and the 3D40-FLX.
+  3PI sends owners of printers made before 2022 to Bosch and Dremel. On 24 December 2026 3PI's shop still sold the 3D45
+  and the 3D40-FLX. It sold parts for the 3D50 but not the printer.
 
   **Files.** Dremel's printers read its own print file type, .g3drem. On 24 December 2026 Dremel's support pages still
-  linked the manuals for all four printers and the 3D20 firmware. 3PI linked the 3D40-FLX and 3D45 firmware and
-  version 1.2.3 of the desktop slicer.
+  linked the manuals for its four printers and the 3D20 firmware. 3PI linked firmware for the 3D20, 3D40-FLX, 3D45
+  and 3D50. There are two desktop slicers: version 1.2.3, based on Cura, and version 2.3.2, based on Orca Slicer.
 links:
   - title: Dremel DigiLab page (says 3PI now supplies the printers)
     url: "https://www.dremel.com/us/en/digilab"
@@ -60,6 +65,10 @@ links:
     kind: official
     alive: false
     archived_url: "https://web.archive.org/web/20140920005427/http://3dprinter.dremel.com:80/"
+  - title: Dremel 3D Slicer 2 downloads
+    url: "https://github.com/dremel-digilab/Dremel-Slicer/releases"
+    kind: repo
+    alive: true
 series:
   - id: idea-builder
     name: Idea Builder
@@ -67,11 +76,15 @@ series:
   - id: digilab-3d45
     name: DigiLab 3D45
     summary: Heated bed, 280 °C hotend, camera and RFID filament reader.
+  - id: dremel-3d50
+    name: 3D50
+    summary: From 3PI under licence. Larger build volume, 300 °C extruder and Klipper firmware.
 family:
   - { name: 3D20 Idea Builder, machine: 3d20, years: "2014", series: idea-builder }
   - { name: 3D40 Idea Builder, machine: 3d40, years: "2016", series: idea-builder }
   - { name: DigiLab 3D45, machine: 3d45, years: "2017", series: digilab-3d45 }
   - { name: DigiLab 3D40 FLEX, machine: 3d40-flex, years: "2019", series: idea-builder }
+  - { name: 3D50, machine: 3d50, series: dremel-3d50, note: Support page up by March 2025. Release date not found. }
 maintainers: [ ray ]
 sources:
   - id: wiki-dremel
@@ -96,3 +109,19 @@ sources:
     kind: review
     date: "2014-09-17"
     note: Says the printer is a rebranded and revamped Flashforge Dreamer. Read 2026-12-24.
+  - id: make-launch
+    title: "Make: The Idea Builder, Dremel Releases a Mass-Market 3D Printer"
+    url: "https://makezine.com/article/digital-fabrication/3d-printing-workshop/dremel-3d-printer-idea-builder/"
+    kind: review
+    date: "2014-09-17"
+    note: Says the Idea Builder was conceived in partnership with FlashForge. Read 2026-12-24.
+  - id: tpi-label
+    title: "3PI Tech Solutions: Manufacturing label"
+    url: "https://3pitech.com/pages/manufacturing-label"
+    kind: manufacturer
+    note: Says who supports printers made before and after 2022. Read 2026-12-24.
+  - id: tpi-3d50
+    title: "3PI Tech Solutions: 3D50 Firmware, Slicer & Documents"
+    url: "https://3pitech.com/pages/3d50-support-firmware-amp-documents"
+    kind: manufacturer
+    note: Links the 3D50 firmware, manual and desktop slicer 2. Read 2026-12-24.

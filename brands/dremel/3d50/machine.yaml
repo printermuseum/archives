@@ -1,0 +1,208 @@
+id: 3d50
+brand: dremel
+name: 3D50
+aliases:
+  - Dremel 3D50
+tagline: A 2025 Dremel printer from 3PI, with Klipper and a 256 mm cube build volume
+summary: >-
+  The 3D50 is a Dremel printer from 3PI Tech Solutions, which uses the Dremel name under licence. It is an enclosed
+  printer with a heated bed, a 300 °C extruder, a camera and automatic levelling. Its firmware is based on Klipper. It is
+  the first Dremel printer with a build volume larger than 255 × 155 × 170 mm.
+released:
+  confidence: needs-source
+  sources: [ support-2025, slicer-releases, manual-2025 ]
+  note: >-
+    No launch notice was found. 3PI's support page for it was up on 16 March 2025, its slicer named the 3D50 in a
+    release of 24 April 2025, and the English manual read was made on 4 September 2025.
+discontinued:
+  confidence: needs-source
+  note: >-
+    On 24 December 2026 3PI's product list had 3D50 parts but no 3D50 printer. 3PI's support pages for it were still up.
+    No notice was found that says whether sales have ended or go through resellers.
+price:
+  confidence: needs-source
+  note: Not found. 3PI's product list, support pages and manual give no price for the printer.
+kinematics: other
+kinematics_note: >-
+  Type not confirmed. The manual says the extruder moves left, right, front and back on linear rails and the build
+  platform moves up and down on Z screws. It labels two motors "A & B" but does not name the belt layout.
+frame: Enclosed, with a front door and a pivoting lid
+key_facts:
+  - value: 256 × 256 × 256
+    label: build volume, mm
+  - value: 300 °C
+    label: max extruder temperature
+  - value: 20.7 kg
+    label: weight
+specs:
+  build_volume:
+    value: { x: 256, y: 256, z: 256 }
+    display: 256 × 256 × 256 mm (10 × 10 × 10 in)
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2025, slicer-profiles ]
+    note: The manual gives both figures. 10 in is 254 mm.
+  bed:
+    value: Heated, with a removable flexible PEI sheet held by a magnet
+    confidence: sourced
+    sources: [ manual-2025, pei-sheet ]
+  bed_levelling:
+    value: Automatic. The printer scans the plate and levels at the start of every print
+    confidence: sourced
+    sources: [ manual-2025 ]
+    note: A separate Nozzle Gap Calibration on the touchscreen sets the distance from nozzle to plate.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2025, tpi-support, slicer-profiles ]
+    note: A spare nozzle comes with the printer. 3PI's slicer profile says stainless steel.
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA, Eco-ABS, PETG, nylon and TPU
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2025 ]
+    note: >-
+      The manual says it "Works with Dremel 1.75mm filament". It describes a filament run-out sensor but no RFID reader,
+      and gives a way to edit the filament settings by hand. The warranty does not cover damage from filament that Dremel
+      has not approved.
+  extruder:
+    value: Single extruder
+    confidence: sourced
+    sources: [ manual-2025 ]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [ manual-2025 ]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [ manual-2025 ]
+  max_speed:
+    value: 250
+    display: 250 mm/s, the highest print speed in the manual's table (PLA and Eco-ABS)
+    unit: mm/s
+    confidence: sourced
+    sources: [ manual-2025 ]
+    note: 3PI's slicer profile sets the X and Y speed limit at 400 mm/s.
+  layer_height:
+    value: 0.05
+    display: 0.05 mm finest (0.05 to 0.28 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2025 ]
+    note: 3PI's slicer profile sets the limits at 0.07 and 0.34 mm.
+  weight:
+    value: 20.7
+    display: 20.7 kg (45.6 lb)
+    unit: kg
+    confidence: sourced
+    sources: [ manual-2025 ]
+  footprint:
+    value: 400 × 430 × 535 mm
+    display: 400 × 430 × 535 mm (15.75 × 16.9 × 21.6 in in the manual)
+    confidence: sourced
+    sources: [ manual-2025 ]
+    note: The manual does not say which side is which. 535 mm is 21.1 in, not 21.6.
+  connectivity:
+    value: Wi-Fi, Ethernet and USB flash drive, 32 GB internal storage, camera
+    confidence: sourced
+    sources: [ manual-2025 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named in the manual or on 3PI's support pages. The firmware package holds a system file for an RK3328 processor.
+  display:
+    value: 5 in full colour IPS touchscreen
+    confidence: sourced
+    sources: [ manual-2025 ]
+  psu:
+    value: 100-240 V, 50-60 Hz, 4.5 A input
+    confidence: sourced
+    sources: [ manual-2025 ]
+electronics_note: >-
+  Who builds the 3D50 is not settled. 3PI is named only as the importer. The firmware package has a folder called
+  klipper_goofoo. Goofoo is also the name of a 3D printer maker in Xiamen, China, but no source read says it builds this
+  printer.
+firmware:
+  mainboard:
+    name: Dremel 3D50 firmware, based on Klipper
+    version: V1.0.2.28
+    confidence: sourced
+    sources: [ tpi-firmware, firmware-package ]
+    note: >-
+      The version 3PI linked on 24 December 2026, not the one it shipped with. The file name is dated 10 October 2025. The
+      package is called DremelKlipper-Client and holds Klipper and Moonraker files.
+workflow:
+  - step: Slicer
+    text: >-
+      Dremel 3D Slicer 2, 3PI's version of Orca Slicer, for Windows, Mac, Linux and Chromebook. Version 2.3.2 of 25 November
+      2025 was the newest on 24 December 2026. It is a different program from the older Cura-based Dremel DigiLab 3D Slicer 1.2.3.
+    alive: true
+  - step: Print file
+    text: The printer takes .g, .gcode and Dremel's own .g3drem files.
+    alive: true
+  - step: Camera
+    text: The manual describes viewing the camera in a browser on the same network.
+    alive: true
+  - step: Printing
+    text: Print over Wi-Fi or Ethernet, from a USB flash drive, or from the internal storage.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: manual-2025
+    title: "3PI Tech Solutions: Dremel 3D50 Operating/Safety Instructions"
+    url: https://cdn.shopify.com/s/files/1/0552/1797/9558/files/Dremel_3D50_User_Manual.pdf?v=1758825851
+    kind: manufacturer
+    date: "2025-09-04"
+    note: The date is the PDF's own creation date. Read 2026-12-24.
+  - id: tpi-support
+    title: "3PI Tech Solutions: 3D50 Support and Resources"
+    url: https://3pitech.com/pages/3d50-support
+    kind: manufacturer
+    note: Lists a 0.4 mm nozzle as a replacement part. Read 2026-12-24.
+  - id: support-2025
+    title: "3PI Tech Solutions: 3D50 Support (archived 16 March 2025)"
+    url: https://web.archive.org/web/20250316030402/https://3pitech.com/pages/3d50-support
+    kind: manufacturer
+    date: "2025-03-16"
+    note: The earliest page about the 3D50 that was found. Read 2026-12-24.
+  - id: tpi-firmware
+    title: "3PI Tech Solutions: 3D50 Firmware, Slicer & Documents"
+    url: https://3pitech.com/pages/3d50-support-firmware-amp-documents
+    kind: manufacturer
+    note: Links the firmware, manual, warranty and slicer. Its release notes link goes to the 3D45's notes. Read 2026-12-24.
+  - id: firmware-package
+    title: "3PI Tech Solutions: 3D50 firmware package KLP_SOC_DREMEL_V1.0.2.28_20251010.deb"
+    url: https://www.dropbox.com/scl/fi/3gee95af6s448skq9sw2b/KLP_SOC_DREMEL_V1.0.2.28_20251010.deb?rlkey=t5ktp51id37rfwf5arhcnp2sf&dl=1
+    kind: manufacturer
+    date: "2025-10-10"
+    note: Only the package description and the list of file names were read. It was not run. Read 2026-12-24.
+  - id: pei-sheet
+    title: "3PI Tech Solutions: Dremel 3D50 PEI sheet"
+    url: https://3pitech.com/products/dremel-3d50-pei-sheet
+    kind: listing
+    note: Read from the shop's product list. It fits only the 3D50. Read 2026-12-24.
+  - id: slicer-releases
+    title: "3PI Tech Solutions: Dremel 3D Slicer releases"
+    url: https://github.com/dremel-digilab/Dremel-Slicer/releases
+    kind: manufacturer
+    note: Release notes from 2.2.2 to 2.3.2. Read 2026-12-24.
+  - id: slicer-profiles
+    title: "3PI Tech Solutions: Dremel Slicer profiles, machine settings"
+    url: https://github.com/dremel-digilab/Dremel-Slicer-Profiles/tree/36ef145dfe047147f527ff83a9cbbc95fdf4dd98/profiles/Dremel/machine
+    kind: manufacturer
+    date: "2025-11-19"
+    note: Slicer settings for the 3D40, 3D45 and 3D50. Read 2026-12-24.
+  - id: goofoo
+    title: "Xiamen Goofoo Technology: 3D printers"
+    url: https://www.goofoo3d.com/
+    kind: manufacturer
+    note: Opened only to check who Goofoo is. The pages read do not mention Dremel. Read 2026-12-24.
