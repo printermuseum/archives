@@ -1,7 +1,8 @@
 # Takedown requests
 
 The archive only re-hosts files that are openly licensed or that their maker offered publicly. Some product
-photos are the maker's own catalog images (marked `manufacturer: true` in `photos.yaml`, with the page they came from). If you hold the
+photos are the maker's own catalog images (marked `manufacturer: true` in `photos.yaml`) or a magazine's or shop's (marked
+`publisher: true`, with the owner's name). Both keep the page they came from. If you hold the
 rights to a file we archive and want it removed:
 
 1. Open an issue with the [Something else](https://github.com/printermuseum/archives/issues/new?template=9-other.yml) form (or email the maintainers listed in `.github/CODEOWNERS` via their

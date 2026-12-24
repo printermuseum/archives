@@ -52,7 +52,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   const photoList = (photosDoc, dir) =>
     (photosDoc?.data.photos || []).map((ph) => {
       const out = { ...ph, src: addAsset(path.join(dir, 'photos', ph.file)), stock: ph.stock !== false, background: ph.background || 'scene' };
-      if (ph.manufacturer) for (const k of ['licence', 'licence_url', 'credit', 'origin_url', 'source', 'manufacturer']) delete out[k];
+      if (ph.manufacturer || ph.publisher) for (const k of ['publisher', 'licence', 'licence_url', 'credit', 'origin_url', 'source', 'manufacturer']) delete out[k];
       return out;
     });
 
