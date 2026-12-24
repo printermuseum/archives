@@ -17,8 +17,20 @@ The files themselves live in their own repos: [LulzBot](https://github.com/print
 
 ## Add or correct something
 
-[Open an issue](https://github.com/printermuseum/archives/issues/new/choose), no coding needed. To edit the data
-yourself, read [CONTRIBUTING.md](CONTRIBUTING.md).
+[Open an issue](https://github.com/printermuseum/archives/issues/new/choose) to report a mistake, request a printer or
+send files. No coding needed. To edit the data yourself, read [CONTRIBUTING.md](CONTRIBUTING.md): a rough pull request is
+a good start. CAD is welcome, [official or not](docs/cad.md).
+
+## Ask an AI about a printer
+
+Paste this into an assistant that can open web pages:
+
+```
+Read https://printermuseum.xyz/llms.txt and help me with my <printer>.
+```
+
+There is also a [skill and MCP server](https://github.com/printermuseum/agent). Agents that work on this repo read
+[AGENTS.md](AGENTS.md).
 
 ```
 npm ci && npm run validate && npm test && npm run serve   # http://127.0.0.1:18790/archives/

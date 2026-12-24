@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
+import { form, cadWords, machineMd, brandMd, partsMd, printersMd, llms } from './agents.mjs';
 
 const [api, out] = process.argv.slice(2);
 if (!api || !out) throw new Error('usage: build.mjs <api dir> <out dir>');
@@ -17,6 +18,10 @@ const readIf = (p) => (fs.existsSync(path.join(api, p)) ? read(p) : null);
 const idx = read('index.json');
 const F = idx.fields;
 const REPO = idx.repo_url || 'https://github.com/printermuseum/archives';
+const SITE = (idx.site_url || `http://127.0.0.1${BASE}`).replace(/\/$/, '');
+const AGENT = 'https://github.com/printermuseum/agent';
+const ask = (template, fields) => esc(form(REPO, template, fields));
+const write = (p, s) => { const f = path.join(out, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const apiUrl = (p) => (/^https?:/.test(p) ? p : `${BASE}api/v1/${p}`);
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:)]|$)/g, '$1<em>$2</em>');
@@ -151,21 +156,22 @@ const AUTHOR = new Map(COVER.authors.map((a) => [a.id, a]));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const day = (d, year) => { const [y, m, n] = d.split('-').map(Number); return [n, m && MONTHS[m - 1].slice(0, 3), year && y].filter(Boolean).join(' '); };
 const coverList = (list, year) => `<ul class="cover">${list.map((i) => `<li><time datetime="${esc(i.date)}">${day(i.date, year)}</time><span><a href="${esc(i.url)}">${esc(i.title)}</a><small>${esc(AUTHOR.get(i.author).name)}${i.kind === 'post' ? '' : `, ${i.kind}`}</small></span></li>`).join('')}</ul>`;
-const NAV = [['', 'Timeline'], ...(COVER.items.length ? [['years/', 'Years']] : []), ['brands/', 'Brands'], ...(PARTS.length ? [['parts/', 'Parts']] : []), ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['about/', 'About']];
+const NAV = [['', 'Timeline'], ...(COVER.items.length ? [['years/', 'Years']] : []), ['brands/', 'Brands'], ...(PARTS.length ? [['parts/', 'Parts']] : []), ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['help/', 'Help'], ['about/', 'About']];
 const pages = [];
-function page(url, { title, desc, body, image, cls = '' }) {
+function page(url, { title, desc, body, image, md, cls = '' }) {
   const at = NAV.find(([u]) => u && url.startsWith(u))?.[0] ?? (url === '' ? '' : null);
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title ? `${title} | Printer Museum Archives` : 'Printer Museum Archives')}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title || 'Printer Museum Archives')}"><meta property="og:description" content="${esc(desc)}">${image && idx.site_url ? `<meta property="og:image" content="${esc(new URL(image, idx.site_url).href)}">` : ''}
-<meta name="color-scheme" content="light"><link rel="icon" href="${BASE}icon.svg"><link rel="preload" href="${BASE}archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css"><script src="${BASE}site.js" defer></script></head>
+<meta name="color-scheme" content="light">${md ? `<link rel="alternate" type="text/markdown" href="${BASE}${url}index.md" title="This page as Markdown">` : ''}<link rel="describedby" type="text/plain" href="${BASE}llms.txt" title="For AI assistants"><link rel="icon" href="${BASE}icon.svg"><link rel="preload" href="${BASE}archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css"><script src="${BASE}site.js" defer></script></head>
 <body class="${cls}" data-base="${BASE}"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="name" href="${BASE}">Printer Museum <span>Archives</span></a>
 <nav aria-label="Main">${NAV.map(([u, l]) => `<a href="${BASE}${u}"${at === u ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
 <form action="${BASE}search/" role="search"><input type="search" name="q" placeholder="Search" aria-label="Find a printer, brand or file"></form></header>
 <main id="main">${body}</main>
-<footer><p>Printer Museum Archives. Data under <a href="${REPO}/blob/main/LICENSE-DATA.md">CC BY-SA 4.0</a>; archived files keep their makers' licences.</p><p><a href="${REPO}">Source on GitHub</a> <a href="${REPO}/issues/new/choose">Add or correct something</a> <a href="${BASE}api/v1/index.json">JSON API</a></p></footer></body></html>`;
+<footer><p>Printer Museum Archives. Data under <a href="${REPO}/blob/main/LICENSE-DATA.md">CC BY-SA 4.0</a>; archived files keep their makers' licences.</p><p><a href="${REPO}">Source on GitHub</a> <a href="${REPO}/issues/new/choose">Add or correct something</a> <a href="${BASE}llms.txt">For AI</a> <a href="${BASE}api/v1/index.json">JSON API</a></p></footer></body></html>`;
+  if (md) write(`${url}index.md`, md);
   const dir = path.join(out, url);
   if (url.endsWith('.html')) fs.writeFileSync(dir, html);
   else { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), html); }
@@ -225,7 +231,7 @@ async function brand(id) {
     for (const s of g.series) {
       const have = s.models.filter((x) => x.machine && byKey.has(x.machine)).map((x) => byKey.get(x.machine));
       const want = s.models.filter((x) => !x.machine);
-      body += `${s.name && s.name !== g.name ? `<h3>${esc(s.name)}</h3>` : ''}${s.summary ? `<p>${esc(s.summary)}</p>` : ''}${have.length ? await wall(have, 'year') : ''}${want.length ? `<p class="wanted"><b>No page yet:</b> ${want.map((x) => `${esc(x.name)}${x.year ? ` (${x.year})` : ''}`).join(', ')}</p>` : ''}`;
+      body += `${s.name && s.name !== g.name ? `<h3>${esc(s.name)}</h3>` : ''}${s.summary ? `<p>${esc(s.summary)}</p>` : ''}${have.length ? await wall(have, 'year') : ''}${want.length ? `<p class="wanted"><b>No page yet:</b> ${want.map((x) => `${esc(x.name)}${x.year ? ` (${x.year})` : ''}`).join(', ')}. <a href="${ask('2-request-machine.yml', { title: `[request] ${b.name} `, brand: b.name })}">Request one</a></p>` : ''}`;
     }
     body += '</section>';
   }
@@ -233,11 +239,12 @@ async function brand(id) {
   if (b.mirror?.note && b.mirror.status === 'complete') body += `<section class="prose"><h2>Complete file archive</h2><p>${esc(b.mirror.note)}${/^https?:/.test(b.mirror.manifest || '') ? ` <a href="${esc(b.mirror.manifest)}">Browse the files</a>.` : ''}</p></section>`;
   const links = [...b.links, ...(b.community_repos || [])];
   if (links.length) body += `<section class="prose"><h2>Links</h2><ul>${links.map((l) => `<li><a href="${esc(l.alive === false && l.archived_url ? l.archived_url : l.url)}">${esc(l.title)}</a>${l.alive === false && l.archived_url ? ' (saved copy)' : ''}</li>`).join('')}</ul></section>`;
-  page(`${id}/`, { title: b.name, desc: b.summary, body: body + sourceList(b.sources) });
+  page(`${id}/`, { title: b.name, desc: b.summary, body: body + sourceList(b.sources), md: brandMd(b, { site: SITE, repo: REPO, byKey }) });
 }
 
 const KIND = { factory: 'Original CAD, untouched', constrained: 'Original CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
 const FILEKIND = { docs: 'Guides and data sheets', image: 'System images', hardware: 'Hardware', source: 'Firmware source', profile: 'Slicer profiles', drawing: 'Drawings', firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
+const cadNote = (official, checked) => { const w = cadWords(official, checked); return w[0].toUpperCase() + w.slice(1); };
 const fileUrl = (f) => (f.download ? apiUrl(f.download) : f.download_url || f.origin_url);
 async function machine(key) {
   const m = read(`machines/${key}.json`);
@@ -259,7 +266,7 @@ async function machine(key) {
   el.html += soft.html; el.missing.push(...soft.missing);
   const shape = `${m.kinematics === 'other' ? '' : `<div class="fact"><dt>Motion</dt><dd>${esc(F.kinematics[m.kinematics] || m.kinematics)}</dd></div>`}${m.frame ? `<div class="fact"><dt>Frame</dt><dd>${esc(m.frame)}</dd></div>` : ''}${relatives(m, S)}`;
   let body = `<header class="hero${main ? '' : ' bare'}">${main ? `<div class="plinth"><img src="${main[1].url}" width="${main[1].w}" height="${main[1].h}" alt="${esc(main[0].alt || main[0].caption)}"></div>` : ''}
-  <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.15)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${main ? '' : `<p class="nopic">No picture yet. <a href="${REPO}/issues/new/choose">Have one?</a></p>`}</div></header>`;
+  <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.15)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${main ? '' : `<p class="nopic">No picture yet. <a href="${ask('6-add-photo.yml', { title: `[photo] ${m.full_name}`, machine: key })}">Have one?</a></p>`}</div></header>`;
   const top = body; body = `<section class="prose">${paras(m.summary)}</section>${m.safety.length ? `<section class="safety"><h2>Safety</h2><ul>${m.safety.map((x) => `<li>${inline(x.text)}${cite(x, S)}</li>`).join('')}</ul></section>` : ''}`; const start = body.length;
   const vs = m.model.versions || [];
   if (vs.length) {
@@ -271,13 +278,13 @@ async function machine(key) {
       const has = x.preview && fs.existsSync(path.join(api, x.preview));
       const pv = has && !seen.has(hash(x.preview)) ? await picture(x.preview, 700) : null;
       if (has) seen.add(hash(x.preview));
-      body += `<article>${pv ? `<img src="${pv.url}" width="${pv.w}" height="${pv.h}" loading="lazy" alt="${esc(`${m.full_name}, ${x.name}`)}">` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><p class="acts">${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a>` : ''}<a href="${apiUrl(x.download)}">Download .sc</a>${x.exports?.step ? `<a href="${apiUrl(x.exports.step)}">Download STEP</a>` : ''}</p>${x.assumed?.length || x.note ? `<details><summary>What we assumed</summary>${x.assumed?.length ? `<ul>${x.assumed.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}</details>` : ''}<p class="quiet">${esc(KIND[x.kind] || x.kind)}. ${esc(x.licence || '')}${x.credit ? `, ${esc(x.credit)}` : ''}</p></article>`;
+      body += `<article>${pv ? `<img src="${pv.url}" width="${pv.w}" height="${pv.h}" loading="lazy" alt="${esc(`${m.full_name}, ${x.name}`)}">` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><p class="acts">${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a>` : ''}<a href="${apiUrl(x.download)}">Download .sc</a>${x.exports?.step ? `<a href="${apiUrl(x.exports.step)}">Download STEP</a>` : ''}</p>${x.assumed?.length || x.note ? `<details><summary>What we assumed</summary>${x.assumed?.length ? `<ul>${x.assumed.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}</details>` : ''}<p class="quiet">${esc(x.official || x.kind === 'modelled' ? KIND[x.kind] : KIND[x.kind].replace('Original CAD', 'CAD'))}${x.official ? '' : `. ${esc(cadNote(false, x.checked))}`}. ${esc(x.licence || '')}${x.credit ? `, ${esc(x.credit)}` : ''}</p></article>`;
     }
     body += '</div></section>';
   }
   if (m.files.length) {
     const kinds = [...new Set(m.files.map((f) => f.kind))];
-    body += `<section><h2>Files</h2>${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => `<li>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`}<span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', /^(not|none) stated$/i.test(f.licence) ? 'licence not stated' : f.licence, f.status === 'archived' ? '' : (f.sha256 ? 'copy kept, not published here' : 'not archived yet')].filter(Boolean).map(esc).join(', ')}${f.sha256 ? ` <details><summary>checksum</summary><code>${f.sha256}</code></details>` : ''}</small></li>`).join('')}</ul>`).join('')}</section>`;
+    body += `<section><h2>Files</h2>${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => `<li>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`}<span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', /^(not|none) stated$/i.test(f.licence) ? 'licence not stated' : f.licence, f.status === 'archived' ? '' : (f.sha256 ? 'copy kept, not published here' : 'not archived yet'), f.cad_origin === 'unofficial' ? cadWords(false, f.cad_check) : ''].filter(Boolean).map(esc).join(', ')}${f.sha256 ? ` <details><summary>checksum</summary><code>${f.sha256}</code></details>` : ''}</small></li>`).join('')}</ul>`).join('')}</section>`;
   }
   if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
   if (m.variants.length) body += `<section class="prose"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'Versions' : 'Versions sold'}</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
@@ -291,12 +298,19 @@ async function machine(key) {
   body = `${top}<div class="columns${thin ? ' thin' : ''}"><div class="main">${body}`;
   noteSources = S;
   const gaps = [...id.missing, ...sp.missing, ...el.missing];
-  body += `</div><aside class="sheet"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'As designed' : 'As sold'}</h2><dl class="facts">${sp.html}${shape}</dl>${el.html || m.electronics_note ? `<h2>Electronics</h2>${el.html ? `<dl class="facts">${el.html}</dl>` : ''}${m.electronics_note ? `<p class="quiet">${note(m.electronics_note)}</p>` : ''}` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
+  body += `</div><aside class="sheet"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'As designed' : 'As sold'}</h2><dl class="facts">${sp.html}${shape}</dl>${el.html || m.electronics_note ? `<h2>Electronics</h2>${el.html ? `<dl class="facts">${el.html}</dl>` : ''}${m.electronics_note ? `<p class="quiet">${note(m.electronics_note)}</p>` : ''}` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${ask('1-fix-fact.yml', { title: `[fix] ${m.full_name}: `, page: `${SITE}/${key}/` })}">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
   if (main?.[0].licence) body += `<p class="quiet">Main picture: ${main[0].caption === 'CAD model' ? 'CAD model, ' : ''}${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
   const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
-  body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${m.edit_url ? `<p class="quiet"><a href="${esc(m.edit_url)}">Edit this page's data</a></p>` : ''}`;
-  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main?.[1].url });
+  body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${helpRow(m)}`;
+  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main?.[1].url, md: machineMd(m, { F, site: SITE, repo: REPO, fileUrl, abs: (p) => (/^https?:/.test(p) ? p : p.startsWith(BASE) ? `${SITE}/${p.slice(BASE.length)}` : `${SITE}/api/v1/${p}`), parts: PARTS.filter((p) => p.used_in.some((x) => x.machine === key)), press }) });
 }
+
+// Under every printer: what a visitor can do about the page, with the forms already filled in.
+function helpRow(m) {
+  const f = (template, tag, label) => `<a href="${ask(template, { title: `[${tag}] ${m.full_name}${tag === 'photo' ? '' : ': '}`, [tag === 'fix' ? 'page' : 'machine']: tag === 'fix' ? `${SITE}/${m.key}/` : m.key })}">${label}</a>`;
+  return `<section class="act"><h2>Know this printer?</h2><p>${f('1-fix-fact.yml', 'fix', 'Something is wrong')} ${f('4-add-files.yml', 'files', 'Add a file or manual')} ${f('5-add-cad.yml', 'cad', 'Add CAD')} ${f('6-add-photo.yml', 'photo', 'Add a photo')}${m.edit_url ? ` <a href="${esc(m.edit_url)}">Edit the data</a>` : ''}</p><p>Or ask your AI assistant about it:</p>${prompt(`Read ${SITE}/${m.key}/index.md and help me with my ${m.full_name}.`)}</section>`;
+}
+const prompt = (text) => `<div class="prompt"><code>${esc(text)}</code><button type="button" data-copy="${esc(text)}">Copy</button></div>`;
 
 function compare() {
   const row = (m) => { const v = m.build_volume?.value; const l = v ? (v.x * v.y * v.z) / 1e6 : null; const price = read(`machines/${m.key}.json`).price;
@@ -339,7 +353,7 @@ function parts() {
     const roots = under.get(undefined) || [];
     const alone = roots.filter((p) => !under.has(p.key));
     const tree = alone.length === list.length ? '' : `<section><h2>Family tree</h2><p>Each one sits under what it grew out of. Where it had two parents, the closer one is used.</p><div class="tree">${roots.filter((p) => under.has(p.key)).map((p) => `<ul>${branch(p)}</ul>`).join('')}</div>${alone.length ? `<h3>No parent found</h3><p>${alone.map((p) => partLink({ part: p.key, name: p.name }) + when(p)).join(', ')}</p>` : ''}</section>`;
-    page(`parts/${k}/`, { title: PARTKIND[k][1], desc: `${PARTKIND[k][1]} for desktop 3D printers, year by year.`, body: `<section class="intro small"><h1>${PARTKIND[k][1]}, year by year</h1></section>${tabs(k)}${tree}${years.map((y) => `<section class="partyear"><h2>${y ?? 'Year not known'}</h2><div>${list.filter((p) => p.year === y).map(item).join('')}</div></section>`).join('')}` });
+    page(`parts/${k}/`, { title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: `${PARTKIND[k][1]} for desktop 3D printers, year by year.`, body: `<section class="intro small"><h1>${PARTKIND[k][1]}, year by year</h1></section>${tabs(k)}${tree}${years.map((y) => `<section class="partyear"><h2>${y ?? 'Year not known'}</h2><div>${list.filter((p) => p.year === y).map(item).join('')}</div></section>`).join('')}` });
   }
 }
 // ---- One page for each year: what came out, and what people wrote and filmed at the time.
@@ -355,15 +369,34 @@ async function yearPages() {
     page(`years/${y}/`, { title: `${y}`, desc: `3D printers that came out in ${y}, and what people wrote and filmed about them.`, body: `<section class="intro small"><h1>${y}</h1></section>${x.out.length ? `<section><h2>New printers</h2>${await wall(x.out, 'brand')}</section>` : ''}${x.inside.length ? `<section><h2>New parts</h2><p>${x.inside.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.said.length ? `<section><h2>Written and filmed that year</h2>${months.map((k) => `<div class="month"><h3>${k ? MONTHS[Number(k) - 1] : 'Month not known'}</h3>${coverList(x.said.filter((i) => i.date.slice(5, 7) === k))}</div>`).join('')}</section>` : ''}<nav class="pager" aria-label="Other years">${n ? `<a rel="prev" href="${BASE}years/${all[n - 1]}/">${all[n - 1]}</a>` : '<span></span>'}${n < all.length - 1 ? `<a rel="next" href="${BASE}years/${all[n + 1]}/">${all[n + 1]}</a>` : ''}</nav>` });
   }
 }
+function help() {
+  const printer = 'Printrbot Simple Pro';
+  page('help/', { title: 'Help', desc: 'Get help with a 3D printer from your own AI assistant, report a mistake, or add a printer.', body: `<article class="prose"><h1>Help</h1>
+<h2>Ask your AI about a printer</h2><p>Paste this into any AI assistant that can open web pages, and change the printer to yours.</p>${prompt(`Read ${SITE}/llms.txt and help me with my ${printer}.`)}
+<p>It can look up the specs, board, firmware, manuals and CAD here, with their sources. It can also write a report or request for you to send. Every printer page has its own line to copy at the bottom.</p>
+<p>AI assistants make mistakes. Check what they say against the page before you flash firmware or touch wiring.</p>
+<h2>Something is wrong</h2><p>Use "Something is wrong" at the bottom of the printer's page, or <a href="${ask('1-fix-fact.yml')}">open the form</a>. A link or a measurement from a stock machine helps us fix it quickly.</p>
+<h2>Your printer is missing</h2><p><a href="${ask('2-request-machine.yml')}">Request it</a>: the name is enough. If you know its specs, <a href="${ask('3-new-machine.yml')}">fill in the longer form</a>, or send a <a href="${REPO}/blob/main/CONTRIBUTING.md">pull request</a>. A rough one is a good start, and we can finish it with you.</p>
+<h2>You have files or CAD</h2><p><a href="${ask('4-add-files.yml')}">Send firmware or a manual</a>, or <a href="${ask('5-add-cad.yml')}">send CAD</a>. The maker's own CAD goes in as it is. CAD that you or someone else drew is welcome too, and we <a href="${REPO}/blob/main/docs/cad.md">check it against a real machine</a> before we publish it.</p>
+<h2>Install it as a tool</h2><p>There is a <a href="${AGENT}">skill and an MCP server</a> for assistants that support them. In Claude Code:</p>${prompt('/plugin marketplace add printermuseum/agent')}${prompt('/plugin install printer-museum@printer-museum')}<p>For other apps, add an MCP server with this command (it needs Node.js and git):</p>${prompt('npx -y github:printermuseum/agent')}
+<p>Building something? Use the <a href="${BASE}llms.txt">llms.txt</a> or the <a href="${REPO}/blob/main/docs/API.md">JSON API</a>.</p>
+<h2>Anything else</h2><p><a href="${ask('9-other.yml')}">Ask a question, or tell us that the site is broken</a>. All reports are public on GitHub, and you need a free account there.</p></article>` });
+}
 function rest() {
   page('search/', { title: 'Search', desc: 'Search the archive.', body: '<h1>Search</h1><form class="bigsearch" role="search"><input type="search" name="q" aria-label="Search the archive" autofocus></form><div id="results" aria-live="polite"><noscript>Search needs JavaScript. The timeline and brand pages work without it.</noscript></div>' });
   page('about/', { title: 'About', desc: 'What the Printer Museum Archives keep, and how to help.', body: `<article class="prose"><h1>About</h1><p>Desktop 3D printers outlive the companies that made them. Then the manuals, firmware and cloud services go. The Printer Museum Archives keep what is needed to run, repair and rebuild them.</p>
 <h2>What is on a page</h2><p>Each printer is shown as it was sold. Changes people made later are listed apart. Every fact has a numbered source. Where sources disagree, both answers are shown, and where we found none, the page says so.</p>
 <h2>3D models</h2><p>Models open in SolidCraft in your browser, or download as STEP. Where a maker published its own CAD, that comes first, untouched.</p>
 <h2>Add something</h2><p>A missing printer, a better source, a manual from a drawer: <a href="${REPO}/issues/new/choose">open an issue</a>. No coding needed. To edit the data yourself, see <a href="${REPO}/blob/main/CONTRIBUTING.md">how to contribute</a>.</p>
-<h2>Files and licences</h2><p>Archived files belong to their makers and keep their own licences, shown beside each one. Something here that shouldn't be? <a href="${REPO}/issues/new/choose">Open an issue</a> and we will review it.</p>
+<h2>Files and licences</h2><p>Archived files belong to their makers and keep their own licences, shown beside each one. Something here that shouldn't be? <a href="${ask('9-other.yml', { page: '' })}">Open an issue</a> and we will review it.</p>
 <h2>Use the data</h2><p>Everything on this site comes from a <a href="${BASE}api/v1/index.json">JSON API</a> you can use too. <a href="${REPO}/blob/main/docs/API.md">How it works</a>.</p></article>` });
-  page('404.html', { title: 'Page not found', desc: 'Page not found', body: `<h1>There is no page here</h1><p><a href="${BASE}">Go to the timeline</a>, or search for the printer above.</p>` });
+  page('404.html', { title: 'Page not found', desc: 'Page not found', body: `<h1>There is no page here</h1><p><a href="${BASE}">Go to the timeline</a>, search for the printer above, or <a href="${ask('2-request-machine.yml')}">request it</a>.</p>` });
+}
+
+function forAgents() {
+  write('printers.md', printersMd(machines, { site: SITE }));
+  write('llms.txt', llms({ site: SITE, repo: REPO, brands: idx.brands, machines, agentRepo: AGENT, kinds: Object.entries(PARTKIND).map(([k, v]) => [k, v[1], PARTS.filter((p) => p.kind === k).length]).filter((x) => x[2]) }));
+  write('robots.txt', `User-agent: *\nAllow: /\n\n${idx.site_url ? `Sitemap: ${idx.site_url}/sitemap.txt\n` : ''}`);
 }
 
 fs.mkdirSync(out, { recursive: true });
@@ -371,7 +404,7 @@ for (const f of fs.readdirSync(path.join(here, 'static'))) fs.copyFileSync(path.
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); software(); parts(); await yearPages(); rest();
+compare(); files(); software(); parts(); await yearPages(); help(); rest(); forAgents();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);

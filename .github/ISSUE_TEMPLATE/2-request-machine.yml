@@ -1,0 +1,25 @@
+name: Request a printer
+description: A printer is missing and you would like us to add it. The name is enough.
+title: "[request] <Brand> <Model>"
+labels: [request]
+body:
+  - type: input
+    id: brand
+    attributes: { label: Brand, placeholder: Printrbot }
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes: { label: Model, placeholder: Simple Metal }
+    validations: { required: true }
+  - type: textarea
+    id: links
+    attributes: { label: Links, description: "Anything about it: the maker's page, a manual, a review, a video." }
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      multiple: true
+      options: ["I own one and can answer questions", "I can take photos of a stock one", "I have files or manuals", "I can help fill in the data"]
+  - type: textarea
+    id: notes
+    attributes: { label: Anything else }

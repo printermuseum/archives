@@ -161,10 +161,21 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["text", "sources"],
+        "required": [
+          "text",
+          "sources"
+        ],
         "properties": {
-          "text": { "type": "string" },
-          "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          "text": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -232,7 +243,8 @@
               "licence",
               "download",
               "open_url",
-              "embed_url"
+              "embed_url",
+              "official"
             ],
             "properties": {
               "id": {
@@ -296,6 +308,16 @@
               },
               "exports": {
                 "type": "object"
+              },
+              "official": {
+                "type": "boolean",
+                "description": "Made from the maker's own CAD."
+              },
+              "checked": {
+                "type": [
+                  "object",
+                  "null"
+                ]
               }
             }
           }

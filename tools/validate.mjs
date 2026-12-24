@@ -231,6 +231,8 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
       if (!src) err(m.file, `model version "${v.id}": based_on "${v.based_on}" is not in files.yaml`);
       else if (/^CC-BY-SA/.test(src.licence) && !/^CC-BY-SA/.test(v.licence || '')) err(m.file, `model version "${v.id}": made from ${src.licence} CAD, so its licence must be CC-BY-SA too, not ${v.licence}`);
     }
+    // Anything not made from the maker's own CAD needs a check against the real machine before it counts as done.
+    if (!isOfficial(v, m.files?.data.files) && !v.checked) (d.model.status === 'done' ? err : warn)(m.file, `model version "${v.id}" is not made from the maker's CAD and has no "checked" entry yet (docs/cad.md)`);
     if (v.kind === 'factory' && !v.based_on) err(m.file, `model version "${v.id}": a factory model needs based_on, the maker's CAD file in files.yaml`);
   }
   const modelDir = path.join(m.dir, 'model');
@@ -261,6 +263,7 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
           if (sum !== f.sha256) err(m.files.file, `file "${f.id}": sha256 is ${sum}, files.yaml says ${f.sha256}`);
         } else err(m.files.file, `file "${f.id}" is stored in the repo but has no sha256`);
       }
+      if (f.cad_origin === 'unofficial' && f.status === 'archived' && !f.cad_check) err(m.files.file, `file "${f.id}": unofficial CAD is published only after a check against the real machine; add cad_check, or use status "pending" (docs/cad.md)`);
       if (f.status === 'archived' && !(f.storage || []).some((s) => s.type !== 'origin')) err(m.files.file, `file "${f.id}" is "archived" but has no copy of ours (repo, release, ia or git-mirror)`);
     }
   }
@@ -283,6 +286,9 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
   const unsourced = countFacts(d).needs;
   if (unsourced) warn(m.file, `${unsourced} fact(s) need a source`);
 }
+
+/** True when a model version was made from CAD that the maker (or the open project) drew. */
+export const isOfficial = (v, files = []) => v.kind !== 'modelled' && files.some((f) => f.id === v.based_on && f.cad_origin === 'official');
 
 export function countFacts(d) {
   let total = 0;

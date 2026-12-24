@@ -1,0 +1,46 @@
+# Posts the report of a pull request's Data or CAD check as one comment that it keeps up to date.
+# It runs after those checks, from main, and never checks out or runs the contributor's code: the report is only text.
+name: PR comment
+on:
+  workflow_run:
+    workflows: [Data, CAD]
+    types: [completed]
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - id: report
+        continue-on-error: true # a cancelled run has no report
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ github.event.workflow_run.name == 'CAD' && 'cad-report' || 'pr-report' }}
+          path: ${{ runner.temp }}/report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - if: steps.report.outcome == 'success'
+        uses: actions/github-script@v7
+        env:
+          REPORT: ${{ runner.temp }}/report/${{ github.event.workflow_run.name == 'CAD' && 'cad-report.md' || 'report.md' }}
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const { owner, repo } = context.repo;
+            // The pull request is looked up from the run itself, never read from the report.
+            const { data: open } = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${run.head_repository.owner.login}:${run.head_branch}`, per_page: 100 });
+            const found = open.find((p) => p.head.sha === run.head_sha);
+            if (!found) return core.info('No open pull request at this commit.');
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: found.number });
+            let text = require('fs').readFileSync(process.env.REPORT, 'utf8').slice(0, 50000).replace(/@/g, '@\u200b').replace(/<!--/g, '&lt;!--');
+            const fork = pr.head.repo?.full_name !== `${owner}/${repo}`;
+            if (run.name === 'Data' && fork && !pr.maintainer_can_modify) text += '\n\n**Please tick "Allow edits by maintainers"** in the sidebar of this pull request, so we can finish it with you. If you don\'t see it, your fork belongs to an organisation; tell us here and we will copy your work to a branch of ours.';
+            const marker = `<!-- printer-archives-${run.name.toLowerCase()} -->`;
+            const body = `${marker}\n${text}`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number });
+            const mine = comments.find((c) => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });

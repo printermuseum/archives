@@ -29,6 +29,7 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | `software.json` | Firmware, software and open hardware projects copied into the printermuseum organisation, by group. |
 | `coverage.json` | Dated posts and videos about 3D printers by eight authors, oldest first, each linked to the printers it covers. |
 | `search.json` | A compact index (brands, machines, files, mods) for client-side search. |
+| `../../llms.txt`, `../../printers.md` | For AI assistants: how to use the archive, and a list of all printers. Every printer, brand and parts page also has a Markdown version at `index.md`. |
 | `schema/` | The data schemas and the API contract schemas. |
 | `assets/brands/...` | Copies of repo-stored files (firmware, manuals, drawings, CAD, photos). |
 
@@ -77,7 +78,9 @@ A machine can have several models. `model.versions[]` lists them, best first, ea
 `based_on` (an id in `files`), `variants` (ids in `variants` that the file holds as configurations) and `assumed`
 (what was not sourced or measured). `kind` is `factory` (the maker's CAD, untouched), `constrained` (the same, with
 joints so the axes move), `complete` (also fasteners, belts, wiring and official variants) or `modelled` (drawn from
-measurements). The links directly on `model` are those of the first version.
+measurements). `official` is true when the model was made from the maker's own CAD; otherwise `checked` says who compared
+it with a real machine, or is null. CAD entries in `files` carry `cad_origin` and `cad_check` the same way (`docs/cad.md`).
+The links directly on `model` are those of the first version.
 
 ## Versioning rules
 

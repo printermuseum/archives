@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { ROOT, loadAll, loadParts, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
-import { validate, makeAjv, countFacts } from './validate.mjs';
+import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
 
 export const API_VERSION = 1;
 const SOLIDCRAFT_APP = 'https://docs.solidcraft.io/app/';
@@ -95,7 +95,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
           const abs = path.join(m.dir, file);
           const download = addAsset(abs);
           const url = absolute(download);
-          const out = { ...v, download, open_url: url ? `${SOLIDCRAFT_APP}?open=${encodeURIComponent(url)}` : null, embed_url: url ? `${SOLIDCRAFT_APP}?embed&open=${encodeURIComponent(url)}` : null };
+          const out = { ...v, official: isOfficial(v, files), checked: v.checked || null, download, open_url: url ? `${SOLIDCRAFT_APP}?open=${encodeURIComponent(url)}` : null, embed_url: url ? `${SOLIDCRAFT_APP}?embed&open=${encodeURIComponent(url)}` : null };
           // Rendered next to the .sc by tools/render-cad.mjs.
           const made = (ext) => abs.replace(/\.sc$/, `.${ext}`);
           if (fs.existsSync(made('png'))) out.preview = addAsset(made('png'));
@@ -122,6 +122,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
         brand_name: bd.name,
         name: md.name,
         full_name: `${bd.name} ${md.name}`,
+        aliases: md.aliases || [],
         tagline: md.tagline || null,
         summary: md.summary,
         released: md.released || null,

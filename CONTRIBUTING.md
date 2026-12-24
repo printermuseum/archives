@@ -5,12 +5,20 @@ CI checks it, and the site is built from it.
 
 ## The flow
 
-1. **Open an issue** with the right form: New machine, New brand, Fix a fact, Add files, Add a mod, Add a photo.
-   A bot replies with what it parsed, what's missing and (for a machine) a draft `machine.yaml`.
-2. **Iterate in the issue** until the data is right.
-3. **Pull request** adding or changing files under `brands/`. CI validates the schema, sources, checksums,
-   licences, file and image sizes, and posts a table of what your PR changes in the archive.
-4. **Merge.** Pages rebuilds. Each page's history comes from git.
+**No git needed:** [open an issue](https://github.com/printermuseum/archives/issues/new/choose) with the form that fits.
+Just want a printer added? The name is enough. A bot replies with what is still missing.
+
+**With a pull request:**
+
+1. Fork this repo, or press the pencil on a file, and change the data under `brands/`. An issue first is optional.
+2. Send it, even when it's rough. Say what you are unsure of. Leave **Allow edits by maintainers** ticked: we finish it
+   with you by adding to your branch, and you keep the credit.
+3. CI checks the schema, sources, checksums, licences and sizes. A comment lists what to fix and what your pull request
+   changes in the archive.
+4. We merge it and the site rebuilds. Each page's history comes from git.
+
+**With an AI assistant:** it should read [AGENTS.md](AGENTS.md) first. You are responsible for what it sends in your
+name, so open the sources yourself.
 
 ## Files
 
@@ -72,6 +80,11 @@ node tools/add-photo.mjs brands/<brand>/<machine> <url or file> [--plain] --capt
 
 Both resize the photo, record its licence, author and source, and add it to `photos.yaml`. `add-photo` also strips
 metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lists its credit.
+
+## CAD
+
+The maker's own CAD is **official** and goes in untouched. Anyone else's is **unofficial**: welcome too, and published
+after a check against a real stock machine. What to send and what we check: [docs/cad.md](docs/cad.md).
 
 ## SolidCraft models
 

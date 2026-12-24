@@ -4,7 +4,7 @@ The archive only re-hosts files that are openly licensed or that their maker off
 photos are the maker's own catalog images (marked `manufacturer: true` in `photos.yaml`, with the page they came from). If you hold the
 rights to a file we archive and want it removed:
 
-1. Open an issue titled `[takedown] <file>` (or email the maintainers listed in `.github/CODEOWNERS` via their
+1. Open an issue with the [Something else](https://github.com/printermuseum/archives/issues/new?template=9-other.yml) form (or email the maintainers listed in `.github/CODEOWNERS` via their
    GitHub profiles if the matter is private). Say which file and the basis of your claim.
 2. We review every request. If the claim holds up, we remove the bytes: deleted from
    the repo, the release asset deleted, and the Internet Archive item's removal requested.

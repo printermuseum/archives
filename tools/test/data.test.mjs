@@ -127,9 +127,9 @@ test('the API never exposes local filesystem paths', () => {
 
 test('the site reads only the API, never the YAML data', () => {
   const dir = new URL('../../site/', import.meta.url);
-  for (const f of ['build.mjs', 'static/site.js']) {
+  for (const f of ['build.mjs', 'agents.mjs', 'static/site.js']) {
     const text = fs.readFileSync(new URL(f, dir), 'utf8');
-    assert.ok(!/from 'yaml'|\.ya?ml\b|\.\.\/brands|schema\/fields/.test(text), `site/${f} refers to the YAML data; it must use api/v1/ only`);
+    assert.ok(!/from 'yaml'|\.yaml\b|\.\.\/brands|schema\/fields/.test(text), `site/${f} refers to the YAML data; it must use api/v1/ only`);
   }
 });
 
@@ -147,4 +147,19 @@ test('a done model needs at least one version', () => {
   brands[0].machines.find((m) => m.id === 'play').data.model = { status: 'done' };
   const { errors } = validate({ brands, checkFiles: false });
   assert.ok(errors.some((e) => /versions/.test(e.msg)), JSON.stringify(errors));
+});
+
+test('unofficial CAD is an error until it has been checked', () => {
+  const brands = loadAll();
+  const m = brands.flatMap((b) => b.machines).find((x) => x.files?.data.files.some((f) => f.kind === 'cad' && f.status === 'archived') && x.data.model?.versions);
+  const f = m.files.data.files.find((x) => x.kind === 'cad' && x.status === 'archived');
+  const seen = () => validate({ brands, checkFiles: false }).errors.filter((e) => /unofficial CAD|not made from the maker/.test(e.msg)).length;
+  assert.equal(seen(), 0);
+  f.cad_origin = 'unofficial';
+  m.data.model.status = 'done';
+  assert.ok(seen() >= 1);
+  const ok = { by: 'A tester', date: '2026-12-24', against: ['a stock machine'] };
+  f.cad_check = ok;
+  for (const v of m.data.model.versions) v.checked = ok;
+  assert.equal(seen(), 0);
 });

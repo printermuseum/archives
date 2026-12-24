@@ -8,15 +8,23 @@ permissions:
   issues: write
 jobs:
   check:
-    if: contains(join(github.event.issue.labels.*.name, ','), 'new-') || contains(join(github.event.issue.labels.*.name, ','), 'add-') || contains(join(github.event.issue.labels.*.name, ','), 'fix-fact')
+    # Issues made from a form have "### Heading" answers. Those sent through the API by people or agents carry no labels,
+    # so the bot goes by the headings and adds the label itself.
+    if: contains(github.event.issue.body, '### ')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: node tools/issue-check.mjs "$GITHUB_EVENT_PATH" > reply.md
-      - uses: actions/github-script@v7
+      - id: check
+        run: node tools/issue-check.mjs "$GITHUB_EVENT_PATH" > reply.md
+      - if: steps.check.outputs.kind
+        uses: actions/github-script@v7
+        env:
+          KIND: ${{ steps.check.outputs.kind }}
+          READY: ${{ steps.check.outputs.ready }}
+          UNOFFICIAL: ${{ steps.check.outputs.unofficial }}
         with:
           script: |
             const body = require('fs').readFileSync('reply.md', 'utf8');
@@ -27,7 +35,12 @@ jobs:
             const mine = comments.find((c) => c.user.type === 'Bot' && c.body.includes(marker));
             if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
             else await github.rest.issues.createComment({ owner, repo, issue_number, body });
-            const ready = body.includes('Everything required is here');
+            const { KIND, READY, UNOFFICIAL } = process.env;
+            const ready = READY === 'true';
             const labels = (await github.rest.issues.listLabelsOnIssue({ owner, repo, issue_number })).data.map((l) => l.name);
-            if (ready && labels.includes('needs-data')) await github.rest.issues.removeLabel({ owner, repo, issue_number, name: 'needs-data' });
-            if (ready && !labels.includes('ready-for-pr')) await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ['ready-for-pr'] });
+            const want = [KIND, ...(UNOFFICIAL === 'true' ? ['needs-check'] : [])];
+            if (KIND.startsWith('new-') || KIND.startsWith('add-')) want.push(ready ? 'ready-for-pr' : 'needs-data');
+            const add = want.filter((l) => !labels.includes(l));
+            if (add.length) await github.rest.issues.addLabels({ owner, repo, issue_number, labels: add });
+            const drop = labels.filter((l) => l === (ready ? 'needs-data' : 'ready-for-pr'));
+            for (const name of drop) await github.rest.issues.removeLabel({ owner, repo, issue_number, name });

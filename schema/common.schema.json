@@ -241,6 +241,37 @@
       "not": {
         "pattern": "@[^\\s]+\\.[a-z]{2,}"
       }
+    },
+    "cadCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "date",
+        "against"
+      ],
+      "description": "Who compared unofficial CAD with the real machine, and with what. See docs/cad.md.",
+      "properties": {
+        "by": {
+          "$ref": "#/$defs/credit"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "against": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 3
+          },
+          "description": "What it was compared with: a real stock machine, a maker's drawing, a manual page."
+        },
+        "note": {
+          "type": "string",
+          "description": "What was measured, and anything that did not match."
+        }
+      }
     }
   }
 }

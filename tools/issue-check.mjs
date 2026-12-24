@@ -45,6 +45,7 @@ const KINEMATICS = {
   Polar: 'polar',
   SCARA: 'scara',
   'Belt (infinite Z)': 'belt',
+  'Resin vat': 'resin-vat',
   Other: 'other',
 };
 
@@ -57,11 +58,28 @@ export const RULES = {
     wanted: ['Released', 'Build volume (mm)', 'Other stock specs', 'Files you have', 'Photos'],
   },
   'new-brand': { required: ['Name', 'Kind', 'Status', 'Sources'], wanted: ['Country and city', 'Founded / closed', 'Founders', 'Models', 'Links'] },
-  'fix-fact': { required: ['Page', 'Field', 'Correct value', 'Source'], wanted: ['What the page says now'] },
+  'fix-fact': { required: ['Page', 'What is wrong', 'How do you know?'], wanted: ['What the page says now', 'Correct value'] },
+  request: { required: ['Brand', 'Model'], wanted: ['Links', 'Can you help?'] },
+  'add-cad': { required: ['Machine', 'Who drew it?', 'Files', 'What it covers', 'Licence', 'Where it came from'], wanted: ['Credit'] },
   'add-files': { required: ['Machine', 'Files', 'Licence', 'Where it came from'], wanted: ['Verified against'] },
   'add-photo': { required: ['Machine', 'Photo link', 'Licence', 'Credit'], wanted: ['Notes'] },
   'add-mod': { required: ['Machine', 'Mod name', 'Author', 'Type', 'Can it be undone?', 'What it does'], wanted: ['How to go back to stock', 'Steps', 'Links and files'] },
 };
+
+/** The form an issue came from. People and agents without write access can't set labels, so the headings decide. */
+export function kindOf(form, labels = []) {
+  const byLabel = Object.keys(RULES).find((k) => labels.includes(k));
+  if (byLabel) return byLabel;
+  const heads = Object.keys(form);
+  const fits = Object.entries(RULES).filter(([, x]) => x.required.every((h) => heads.includes(h)));
+  return fits.sort((a, b) => b[1].required.length - a[1].required.length)[0]?.[0];
+}
+
+// What people type is shown back inert: no pings, no HTML, no broken table cells.
+const inert = (s) => s.replace(/@/g, '@\u200b').replace(/</g, '&lt;').replace(/\|/g, '\\|');
+
+/** brand/printer from a page address or a plain key. */
+export const pageKey = (s) => (s || '').trim().replace(/^https?:\/\/[^/]+\//, '').replace(/^archives\//, '').replace(/(index\.md|#.*|\?.*)$/, '').replace(/\/$/, '').toLowerCase();
 
 export function draftMachine(f) {
   const brand = slug(f.Brand);
@@ -90,29 +108,31 @@ export function draftMachine(f) {
 
 export function report({ body, labels }) {
   const form = parseForm(body);
-  const kind = Object.keys(RULES).find((k) => labels.includes(k));
+  const kind = kindOf(form, labels);
   const lines = [MARKER];
   if (!kind) {
     lines.push('This issue was not made from one of the forms here, so there is nothing for the bot to check.');
     return { text: lines.join('\n'), ready: false };
   }
   const rule = RULES[kind];
-  const missing = rule.required.filter((k) => !form[k]);
+  const unofficial = kind === 'add-cad' && /unofficial/.test(form['Who drew it?'] || '');
+  const missing = [...rule.required, ...(unofficial ? ['How the sizes were found', 'Checked sizes'] : [])].filter((k) => !form[k]);
   const wanted = rule.wanted.filter((k) => !form[k]);
-  const sourcesText = form.Sources || form.Source || '';
+  const asked = form.Sources ?? form['How do you know?'];
+  const sourcesText = asked || '';
   const nUrls = (sourcesText.match(URL_RE) || []).length;
 
   lines.push(`**Archive bot** · form: \`${kind}\``, '');
   lines.push('| Field | Parsed |', '|---|---|');
   for (const [k, v] of Object.entries(form)) {
-    if (/^Checks$|^Stock\?$/.test(k)) continue;
-    const shown = v ? v.split('\n')[0].slice(0, 90).replace(/\|/g, '\\|') + (v.includes('\n') || v.length > 90 ? ' …' : '') : '—';
-    lines.push(`| ${k} | ${shown} |`);
+    if (/^Checks$|^Stock\??$/.test(k)) continue;
+    const shown = v ? inert(v.split('\n')[0].slice(0, 90)) + (v.includes('\n') || v.length > 90 ? ' …' : '') : '—';
+    lines.push(`| ${inert(k.slice(0, 60))} | ${shown} |`);
   }
   lines.push('');
   if (missing.length) lines.push(`**Still needed before a pull request:** ${missing.join(', ')}.`);
   if (wanted.length) lines.push(`**Would help:** ${wanted.join(', ')}.`);
-  if ((form.Sources !== undefined || form.Source !== undefined) && nUrls === 0 && !/measur|my unit|manual/i.test(sourcesText)) {
+  if (asked && nUrls === 0 && !/measur|my unit|manual/i.test(sourcesText)) {
     lines.push('**Sources:** no link found. A fact without a source is shown as "needs source".');
   }
 
@@ -127,14 +147,25 @@ export function report({ body, labels }) {
     const ok = v(draft.data);
     lines.push('', `<details><summary>Draft <code>${draft.path}</code> (${ok ? 'passes the schema' : 'schema problems: ' + v.errors.length})</summary>`, '', '```yaml', YAML.stringify(draft.data).trim(), '```', '', '</details>');
   }
-  if (kind === 'fix-fact' && form.Page) {
-    const key = form.Page.match(/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/);
-    const found = key && brands.find((b) => b.id === key[1])?.machines.find((m) => m.id === key[2]);
-    lines.push('', found ? `Data file: \`brands/${key[1]}/${key[2]}/machine.yaml\`.` : 'Could not match **Page** to a machine; use the form `brand/machine`, e.g. `printrbot/simple-pro`.');
+  if (kind === 'request' && form.Brand && form.Model) {
+    const id = slug(form.Model);
+    const brand = brands.find((b) => b.id === slug(form.Brand));
+    if (brand?.machines.some((m) => m.id === id)) lines.push('', `**Already here:** https://printermuseum.xyz/${brand.id}/${id}/. Is something missing on that page?`);
+    else lines.push('', brand ? `We have [other printers from this brand](https://printermuseum.xyz/${brand.id}/), but not this one yet.` : 'This brand is new to the archive.');
   }
+  const about = form.Page || form.Machine;
+  if (['fix-fact', 'add-cad', 'add-files', 'add-photo', 'add-mod'].includes(kind) && about) {
+    const [bid, mid] = pageKey(about).split('/');
+    const brand = brands.find((b) => b.id === bid);
+    if (brand?.machines.some((m) => m.id === mid)) lines.push('', `Data: \`brands/${bid}/${mid}/\`.`);
+    else if (brand && !mid) lines.push('', `Data: \`brands/${bid}/brand.yaml\`.`);
+    else if (!/^(parts|software|years|files|brands|compare)(\/|$)/.test(pageKey(about))) lines.push('', 'Could not match this to a printer; use the page address or `brand/printer`, e.g. `printrbot/simple-pro`.');
+  }
+  if (unofficial) lines.push('', 'This is unofficial CAD, so someone compares it with a real stock machine or the maker\'s drawings before we publish it. [What we check](https://github.com/printermuseum/archives/blob/main/docs/cad.md).');
   const ready = missing.length === 0;
-  lines.push('', ready ? '✅ Everything required is here. A maintainer (or you) can open the pull request.' : 'Edit the issue to fill these in; this comment updates itself.');
-  return { text: lines.join('\n'), ready, kind, missing };
+  const go = { request: '✅ Thanks, it is on the list.', 'fix-fact': '✅ Enough to check. A maintainer will compare it with the source.', 'add-cad': unofficial ? '✅ Enough to start the check.' : '✅ Everything required is here.' };
+  lines.push('', ready ? go[kind] || '✅ Everything required is here. A maintainer (or you) can open the pull request.' : 'Edit the issue to fill these in; this comment updates itself.');
+  return { text: lines.join('\n'), ready, kind, missing, unofficial };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -150,5 +181,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     labels = ev.issue.labels.map((l) => (typeof l === 'string' ? l : l.name));
   }
   const r = report({ body, labels });
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `kind=${r.kind || ''}\nready=${Boolean(r.ready)}\nunofficial=${Boolean(r.unofficial)}\n`);
   process.stdout.write(r.text + '\n');
 }

@@ -48,6 +48,13 @@ for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('cl
   }));
 });
 
+for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch {
+    getSelection().selectAllChildren(b.previousElementSibling); b.textContent = 'Selected'; // no clipboard access: ready for Ctrl+C
+  }
+  setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+});
+
 const results = document.getElementById('results');
 if (results) {
   const input = document.querySelector('.bigsearch input');
@@ -66,7 +73,7 @@ if (results) {
     const score = (h) => (terms.every((t) => h.title.toLowerCase().includes(t)) ? 0 : 1);
     const hits = terms.length ? all.filter((h) => terms.every((t) => `${h.title} ${h.text}`.toLowerCase().includes(t))).sort((a, b) => score(a) - score(b)) : [];
     results.replaceChildren();
-    if (terms.length && !hits.length) results.textContent = `Nothing matches “${input.value}”. Try a model name, such as Ender 3 or TAZ.`;
+    if (terms.length && !hits.length) results.textContent = `Nothing matches “${input.value}”. Try a model name, such as Ender 3 or TAZ. Missing a printer? The Help page says how to request it.`;
     for (const kind of ['Printers', 'Brands', 'Parts', 'Files', 'Software']) {
       const list = hits.filter((h) => h.kind === kind).slice(0, 40);
       if (!list.length) continue;

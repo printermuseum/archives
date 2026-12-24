@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseForm, report, draftMachine } from '../issue-check.mjs';
+import { parseForm, report, draftMachine, pageKey } from '../issue-check.mjs';
 
 const body = `### Brand
 
@@ -89,10 +89,14 @@ import { ROOT } from '../lib/data.mjs';
 test('issue forms are well-formed and match the bot rules', () => {
   const dir = path.join(ROOT, '.github', 'ISSUE_TEMPLATE');
   const forms = fs.readdirSync(dir).filter((n) => /^\d-.*\.yml$/.test(n)).map((n) => YAML.parse(fs.readFileSync(path.join(dir, n), 'utf8')));
-  const allowed = new Set(['label', 'description', 'placeholder', 'options', 'value']);
+  const allowed = new Set(['label', 'description', 'placeholder', 'options', 'value', 'multiple']);
   for (const f of forms) {
     for (const item of f.body) {
       for (const k of Object.keys(item.attributes || {})) assert.ok(allowed.has(k), `${f.name}: ${item.id} has a stray attribute "${k}" (an unquoted comma?)`);
+      // GitHub reads forms as YAML 1.1, where a bare Yes or No is a boolean, and rejects the whole form.
+      const options = item.type === 'dropdown' ? item.attributes.options : [];
+      for (const o of options) assert.ok(typeof o === 'string' && (o.match(/\(/g) || []).length === (o.match(/\)/g) || []).length, `${f.name}: broken option "${o}"`);
+      assert.equal(new Set(options).size, options.length, `${f.name}: ${item.id} lists an option twice`);
     }
   }
   for (const [label, rule] of Object.entries(RULES)) {
@@ -101,4 +105,31 @@ test('issue forms are well-formed and match the bot rules', () => {
     const labels = form.body.map((i) => i.attributes?.label).filter(Boolean);
     for (const k of [...rule.required, ...rule.wanted]) assert.ok(labels.includes(k), `${label}: the bot expects a field "${k}" the form lacks`);
   }
+});
+
+test('an issue without labels is recognised by its headings', () => {
+  const fix = report({ body: '### Page\n\nhttps://printermuseum.xyz/printrbot/simple-pro/\n\n### What is wrong\n\nBed\n\n### How do you know?\n\nhttps://example.com', labels: [] });
+  assert.equal(fix.kind, 'fix-fact');
+  assert.equal(fix.ready, true);
+  assert.match(fix.text, /brands\/printrbot\/simple-pro\//);
+  assert.equal(report({ body, labels: [] }).kind, 'new-machine');
+  const ask = report({ body: '### Brand\n\nPrintrbot\n\n### Model\n\nSimple Pro', labels: [] });
+  assert.equal(ask.kind, 'request');
+  assert.match(ask.text, /Already here/);
+  assert.equal(report({ body: 'hello', labels: [] }).kind, undefined);
+});
+
+test('unofficial CAD needs its basis and checked sizes', () => {
+  const cad = (who) => `### Machine\n\nprintrbot/play\n\n### Who drew it?\n\n${who}\n\n### Files\n\nx.step\n\n### What it covers\n\nall\n\n### Licence\n\nCC0-1.0\n\n### Where it came from\n\nmy own work`;
+  assert.deepEqual(report({ body: cad('I did (unofficial)'), labels: ['add-cad'] }).missing, ['How the sizes were found', 'Checked sizes']);
+  assert.equal(report({ body: cad('The maker (official)'), labels: ['add-cad'] }).ready, true);
+});
+
+test('the reply cannot ping people or inject HTML', () => {
+  const r = report({ body: '### Page\n\n@someone <img src=x>\n\n### What is wrong\n\nx\n\n### How do you know?\n\ny', labels: ['fix-fact'] });
+  assert.doesNotMatch(r.text, /@someone|<img/);
+});
+
+test('page addresses become keys', () => {
+  for (const s of ['https://printermuseum.xyz/voron/v2-4/', 'voron/v2-4', 'https://printermuseum.xyz/voron/v2-4/index.md', 'https://printermuseum.github.io/archives/voron/v2-4/#s3']) assert.equal(pageKey(s), 'voron/v2-4');
 });

@@ -1,14 +1,17 @@
-# A pull request that adds or changes a SolidCraft model: render it, so reviewers can see it before merge.
+# A pull request that adds or changes CAD: render the SolidCraft models and measure every .sc and STEP file, so
+# reviewers can compare sizes before merge. The report is posted by pr-comment.yml.
 name: CAD
 on:
   pull_request:
-    paths: ["brands/**/model/**"]
+    paths: ["brands/**/model/**", "brands/**/files/**.step", "brands/**/files/**.stp", "brands/**/files/**.STEP"]
 permissions: { contents: read }
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -18,8 +21,19 @@ jobs:
           path: .cache/cad
           key: cad-${{ hashFiles('brands/**/model/*.sc') }}
           restore-keys: cad-
+      - name: Measure the changed CAD
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mkdir -p build
+          node tools/cad-report.mjs --since "$BASE" > build/cad-report.md
+          cat build/cad-report.md >> "$GITHUB_STEP_SUMMARY"
       - run: node tools/render-cad.mjs
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: cad-report, path: build/cad-report.md, retention-days: 7 }
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: cad-renders
           path: |

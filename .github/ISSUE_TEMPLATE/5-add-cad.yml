@@ -1,0 +1,44 @@
+name: Add CAD
+description: A 3D model or drawings of a stock printer, from its maker or drawn by you.
+title: "[cad] <Printer>: <what>"
+labels: [add-cad]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Official CAD** comes from the maker, or from the project for an open design. We keep it untouched.
+        **Unofficial CAD** was drawn by anyone else. It is welcome too, and we publish it after someone has checked it
+        against a real stock machine or the maker's drawings. [What we check](https://github.com/printermuseum/archives/blob/main/docs/cad.md).
+  - type: input
+    id: machine
+    attributes: { label: Machine, placeholder: printrbot/simple-pro }
+    validations: { required: true }
+  - type: dropdown
+    id: origin
+    attributes: { label: Who drew it?, options: ["The maker (official)", "I did (unofficial)", "Someone else (unofficial)"] }
+    validations: { required: true }
+  - type: textarea
+    id: files
+    attributes: { label: Files, description: "Attach a zip here or link to it. STEP or the native CAD file is best; STL alone is hard to check." }
+    validations: { required: true }
+  - type: input
+    id: covers
+    attributes: { label: What it covers, placeholder: "The whole printer without wiring, or only the X carriage" }
+    validations: { required: true }
+  - type: input
+    id: licence
+    attributes: { label: Licence, description: "Of the CAD itself, e.g. CC-BY-SA-4.0. If you drew it from someone else's files, name their licence too." }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Where it came from, description: "The original address and date. For your own work, write \"my own work\"." }
+    validations: { required: true }
+  - type: textarea
+    id: basis
+    attributes: { label: How the sizes were found, description: "Unofficial CAD: calipers on a stock machine, a scan, the maker's drawings, photos. Say which parts are guesses." }
+  - type: textarea
+    id: checks
+    attributes: { label: Checked sizes, description: "Unofficial CAD: at least five sizes, one per line, on the real machine and in the model.", placeholder: "Base plate width: 254.0 real, 254.0 model" }
+  - type: input
+    id: credit
+    attributes: { label: Credit, description: "Who to name, as they want to be named. No email addresses." }

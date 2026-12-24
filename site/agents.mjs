@@ -1,0 +1,156 @@
+// What AI assistants read: a Markdown version of every printer, brand and parts page, llms.txt and robots.txt.
+// Made from the same API documents as the HTML pages.
+const val = (f) => {
+  if (!f) return '';
+  const one = (v) => v.display ?? (v.value !== null && typeof v.value === 'object' ? Object.values(v.value).join(' × ') : v.value) ?? '';
+  if (f.values) return f.values.map((v) => `${one(v)}${v.sources?.length ? ` [${v.sources.join(', ')}]` : ''}`).join(' or ');
+  const v = one(f);
+  return v === '' ? '' : `${v}${f.unit && !f.display && typeof f.value !== 'object' ? ` ${f.unit}` : ''}`;
+};
+const flat = (s) => String(s ?? '').replace(/\s*\n\s*/g, ' ').trim();
+const SURE = { measured: 'measured on a stock machine', disputed: 'sources disagree', 'needs-source': 'no source yet' };
+
+/** A prefilled GitHub form. No labels here: GitHub answers 404 to people who may not set them; the form adds its own. */
+export const form = (repo, template, fields = {}) => `${repo}/issues/new?${new URLSearchParams({ template, ...fields })}`;
+
+export const cadWords = (official, checked) => (official ? "maker's own CAD" : checked ? `unofficial CAD, checked by ${checked.by} on ${checked.date} against ${checked.against.join(', ')}` : 'unofficial CAD, not checked yet');
+
+function facts(group, labels) {
+  return Object.entries(labels).flatMap(([k, l]) => {
+    const f = group?.[k];
+    if (!f) return [];
+    const v = val(f);
+    const extra = [SURE[f.confidence], flat(f.note)].filter(Boolean).join('; ');
+    return [`- ${l.label}: ${v || 'not known'}${extra ? ` (${extra})` : ''}${!f.values && f.sources?.length ? ` [${f.sources.join(', ')}]` : ''}`];
+  });
+}
+
+export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press }) {
+  const url = `${site}/${m.key}/`;
+  const o = [`# ${m.full_name}`, '', `> ${flat(m.tagline || m.summary)}`, '', `Page: ${url}`, `Data (JSON): ${site}/api/v1/machines/${m.key}.json`, '', 'Everything here describes the machine as it was sold, except under "Changes people made". Codes in [brackets] name the sources at the end.', ''];
+  const h = (t, lines) => { if (lines.length) o.push(`## ${t}`, '', ...lines, ''); };
+  if (m.summary) o.push(m.summary.trim(), '');
+  h('Safety', m.safety.map((s) => `- ${flat(s.text)}${s.sources?.length ? ` [${s.sources.join(', ')}]` : ''}`));
+  const names = (list) => list.map((x) => (x.machine ? `[${x.name}](${site}/${x.machine}/index.md)` : x.name)).join(', ');
+  h('Facts', [
+    `- Brand: [${m.brand_name}](${site}/${m.brand}/index.md)`,
+    ...(m.aliases?.length ? [`- Also called: ${m.aliases.join(', ')}`] : []),
+    ...facts({ released: m.released, discontinued: m.discontinued, price: m.price }, { released: F.identity.released, discontinued: F.identity.discontinued, price: F.identity.price }),
+    ...(m.kinematics && m.kinematics !== 'other' ? [`- Motion: ${F.kinematics[m.kinematics] || m.kinematics}`] : []),
+    ...(m.frame ? [`- Frame: ${m.frame}`] : []),
+    ...facts(m.specs, F.specs),
+    ...(m.built_on ? [`- ${m.built_on.relation === 'rebrand' ? 'Same machine as' : 'Based on'}: ${names([m.built_on])}`] : []),
+    ...(m.sold_as?.length ? [`- Related machines: ${names(m.sold_as)}`] : []),
+    ...(parts.length ? [`- History of its parts: ${parts.map((p) => `[${p.name}](${site}/parts/${p.kind}/index.md)`).join(', ')}`] : []),
+  ]);
+  const fw = ['mainboard', 'display'].flatMap((k) => (m.firmware?.[k] ? [`- ${k === 'mainboard' ? 'Firmware' : 'Screen firmware'}: ${[m.firmware[k].name, m.firmware[k].version].filter(Boolean).join(' ')}${m.firmware[k].note ? ` (${flat(m.firmware[k].note)})` : ''}`] : []));
+  h('Electronics', [...facts(m.electronics, F.electronics), ...fw, ...(m.electronics_note ? ['', flat(m.electronics_note)] : [])]);
+  h('Versions', m.variants.map((v) => `- **${v.name}**: ${flat(v.differences)}`));
+  const link = (f) => { const u = fileUrl(f); return u ? `[${f.name}](${u.startsWith('http') ? u : abs(u)})` : f.name; };
+  const mirror = (f) => (f.storage || []).find((s) => s.type === 'git-mirror' && s.url !== fileUrl(f))?.url;
+  h('Files', m.files.map((f) => `- ${link(f)}: ${flat(f.description)} (${[f.kind, `licence: ${f.licence}`, f.kind === 'cad' && f.cad_origin ? cadWords(f.cad_origin === 'official', f.cad_check) : '', f.status !== 'archived' ? 'link to the original' : mirror(f) ? `our copy: ${mirror(f)}` : 'copy kept here'].filter(Boolean).join('; ')})`));
+  h('3D models', (m.model.versions || []).map((v) => `- [${v.name}](${abs(v.download)}): ${flat(v.summary)} (${cadWords(v.official, v.checked)}; licence: ${v.licence})${v.exports?.step ? ` [STEP](${abs(v.exports.step)})` : ''}`));
+  h('Running it today', [...m.workflow.map((s, i) => `${i + 1}. ${s.step}${s.alive ? '' : ' (offline now)'}: ${flat(s.text)}`), ...(m.workflow_note ? ['', flat(m.workflow_note)] : [])]);
+  h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}`));
+  if (m.flags.open_hardware_note) h('Design files', [flat(m.flags.open_hardware_note)]);
+  h('Reviews and reports', press.map((i) => `- ${i.date}: [${i.title}](${i.url})`));
+  h('Sources', m.sources.map((s) => `- [${s.id}] ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}${s.archived_url ? `, [archived copy](${s.archived_url})` : ''}`));
+  h('Report or add something', [
+    'These open a GitHub form. Show the text to the person you work for before anything is sent.', '',
+    `- [Something here is wrong](${form(repo, '1-fix-fact.yml', { title: `[fix] ${m.full_name}: `, page: url })})`,
+    `- [Add a file or manual](${form(repo, '4-add-files.yml', { title: `[files] ${m.full_name}: `, machine: m.key })})`,
+    `- [Add CAD](${form(repo, '5-add-cad.yml', { title: `[cad] ${m.full_name}: `, machine: m.key })})`,
+    `- [Add a photo](${form(repo, '6-add-photo.yml', { title: `[photo] ${m.full_name}`, machine: m.key })})`,
+    ...(m.edit_url ? [`- [Edit the data in a pull request](${m.edit_url})`] : []),
+  ]);
+  return o.join('\n');
+}
+
+export function brandMd(b, { site, repo, byKey }) {
+  const o = [`# ${b.name}`, '', `> ${flat(b.summary)}`, '', `Page: ${site}/${b.id}/`, ''];
+  o.push(...facts(b, { founded: { label: 'Founded' }, closed: { label: 'Closed' }, country: { label: 'Country' }, founders: { label: 'Founders' }, successor: { label: 'Successor' } }), '', '## Printers', '');
+  const list = b.series.length ? b.series.flatMap((s) => s.models) : b.family;
+  for (const x of list) { const m = x.machine && byKey.get(x.machine); o.push(m ? `- [${m.full_name}](${site}/${m.key}/index.md)${m.year ? ` (${m.year})` : ''}: ${flat(m.tagline || '')}`.replace(/: $/, '') : `- ${x.name}${x.year ? ` (${x.year})` : ''}: no page yet`); }
+  o.push('', `Missing one? [Request it](${form(repo, '2-request-machine.yml', { title: `[request] ${b.name} `, brand: b.name })}).`, '');
+  if (b.story) o.push('## Story', '', b.story.trim(), '');
+  if (b.sources.length) o.push('## Sources', '', ...b.sources.map((s) => `- [${s.id}] ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}`), '');
+  return o.join('\n');
+}
+
+export function partsMd(title, list, { site, byKey }) {
+  const o = [`# ${title} for desktop 3D printers, oldest first`, '', `Data (JSON): ${site}/api/v1/parts.json`, ''];
+  for (const p of list) {
+    o.push(`## ${p.name}${p.year ? ` (${p.year})` : ''}`, '', `${p.maker}. ${flat(p.summary)}`, '');
+    for (const f of p.facts || []) o.push(`- ${f.label}: ${flat(f.value)}`);
+    if (p.based_on?.length) o.push(`- Based on: ${p.based_on.map((b) => b.name || b.part).join(', ')}`);
+    const used = (p.used_in || []).map((u) => { const m = byKey.get(u.machine); return m ? `[${m.full_name}](${site}/${m.key}/index.md)` : u.name || u.machine; }).filter(Boolean);
+    if (used.length) o.push(`- Used in: ${used.join(', ')}`);
+    for (const f of p.files || []) o.push(`- File: [${f.title}](${f.url})`);
+    o.push('');
+  }
+  return o.join('\n');
+}
+
+export function printersMd(machines, { site }) {
+  return [`# All ${machines.length} printers, oldest first`, '', ...machines.map((m) => `- [${m.full_name}](${site}/${m.key}/index.md)${m.year ? ` (${m.year})` : ''}${m.aliases?.length ? `, also ${m.aliases.join(', ')}` : ''}`), ''].join('\n');
+}
+
+export function llms({ site, repo, brands, machines, kinds, agentRepo }) {
+  return `# Printer Museum Archives
+
+> Facts, sources, manuals, firmware and CAD for ${machines.length} desktop 3D printers from ${brands.length} makers, as they were sold. Free to use, no account and no key.
+
+Use this to answer questions about a 3D printer (what it is, its specs, board, firmware, parts and files), or to help someone report a mistake, ask for a missing printer, or add one.
+
+## Find a printer
+
+1. Look for its name in [printers.md](${site}/printers.md), or in [search.json](${site}/api/v1/search.json).
+2. Read its page as Markdown: \`${site}/<brand>/<printer>/index.md\`, for example ${site}/${machines.find((m) => m.key === 'printrbot/simple-pro')?.key || machines[0].key}/index.md. The same data as JSON: \`${site}/api/v1/machines/<brand>/<printer>.json\`.
+3. If you are not sure which version someone owns, ask about the label, the year, the board or the bed size. Many printers were sold in several versions.
+
+## How to answer
+
+- Pages describe the machine **as it was sold**. The one in front of the person may have been changed, so ask, and check the board before you talk about wiring or firmware.
+- "not known", "no source yet" and "sources disagree" mean exactly that. Say so. Don't fill the gap with a guess.
+- Give the page address with your answer, and the source when it matters.
+- Read the Safety section first and pass it on. Before anyone flashes firmware: match the exact board and version, and save the current settings and firmware if the board allows it. Mains wiring, heaters and thermal protection are where printers burn.
+- If the archive doesn't have the answer, say that. Anything you add from elsewhere, mark as not from the archive.
+
+## Report, request, contribute
+
+All of it goes to one place: ${repo}/issues. Make a link to the right form with the answers filled in, and let the person read and send it. **Never open an issue or a pull request without their yes:** both are public and carry their name. Leave out email addresses, serial numbers and home addresses. Look for an existing issue first.
+
+- [Something is wrong](${form(repo, '1-fix-fact.yml')}): fields \`page\`, \`field\`, \`current\`, \`value\`, \`source\`
+- [Request a printer](${form(repo, '2-request-machine.yml')}): fields \`brand\`, \`model\`, \`links\`, \`notes\`
+- [Add a printer](${form(repo, '3-new-machine.yml')}): fields \`brand\`, \`model\`, \`released\`, \`build_volume\`, \`specs\`, \`sources\`, \`files\`
+- [Add files or a manual](${form(repo, '4-add-files.yml')}): fields \`machine\`, \`files\`, \`licence\`, \`origin\`
+- [Add CAD](${form(repo, '5-add-cad.yml')}): fields \`machine\`, \`files\`, \`covers\`, \`licence\`, \`source\`, \`basis\`, \`checks\`. The maker's own CAD is official. Anyone else's is welcome too and is checked against a real machine before it is published.
+- [Something else](${form(repo, '9-other.yml')}): fields \`page\`, \`details\`
+
+Fill a field by adding \`&<field>=<text>\` to the link, URL-encoded, e.g. \`${form(repo, '2-request-machine.yml', { brand: 'Acme', model: 'One' })}\`. Drop-down answers are chosen by the person.
+
+A pull request is even better: read [AGENTS.md](${repo}/blob/main/AGENTS.md) and [CONTRIBUTING.md](${repo}/blob/main/CONTRIBUTING.md). A rough one is a fine start; the maintainers can finish it.
+
+## Data
+
+- [API guide](${repo}/blob/main/docs/API.md): facts, confidence and pictures explained
+- [index.json](${site}/api/v1/index.json): every printer and brand, with the field names
+- [compare.json](${site}/api/v1/compare.json): the specs of all printers side by side
+- [files.json](${site}/api/v1/files.json): every file, with licence and address
+- [software.json](${site}/api/v1/software.json): firmware and software projects, each with a copy that is updated daily
+- [Skill and MCP server](${agentRepo}): the same help as an installable tool
+
+## Parts
+
+${kinds.map(([k, t, n]) => `- [${t}](${site}/parts/${k}/index.md): ${n}, oldest first`).join('\n')}
+
+## Brands
+
+${brands.map((b) => `- [${b.name}](${site}/${b.id}/index.md)`).join('\n')}
+
+## Optional
+
+- [About](${site}/about/): what the archive keeps and why
+- Licence: the data is CC BY-SA 4.0. Archived files keep their makers' licences.
+`;
+}
