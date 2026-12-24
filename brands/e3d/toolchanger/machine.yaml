@@ -1,0 +1,164 @@
+id: toolchanger
+brand: e3d
+name: ToolChanger and Motion System
+aliases:
+  - E3D ToolChanger
+  - Motion System
+tagline: Picks up one of four parked tools, so each material has its own nozzle
+summary: A kit printer that parks up to four tools at the back and swaps between them during a print. The Motion System is the CoreXY machine, and the ToolChanger is the coupling that locks a tool to the carriage. E3D published its parts as open hardware and stopped selling it in August 2023.
+released:
+  value: 2019
+  display: 2019 (shown March 2018; first production kits planned for late July 2019)
+  confidence: sourced
+  sources: [ e3d-queue, e3d-research ]
+  note: Thirty beta testers had kits by early 2019.
+discontinued:
+  value: 2023-08
+  display: August 2023
+  confidence: sourced
+  sources: [ tct-end, all3dp-end ]
+price:
+  value: 2010
+  display: £2,010 (2021 review)
+  unit: GBP
+  confidence: sourced
+  sources: [ tdpi-review ]
+predecessor: bigbox
+kinematics: corexy
+frame: 30 × 60 mm aluminium extrusion between aluminium plates, with acrylic panels
+key_facts:
+  - value: 300 × 200 × 300
+    label: build volume, mm
+  - value: '4'
+    label: parked tools
+  - value: £2,010
+    label: price in 2021
+specs:
+  build_volume:
+    value: { x: 300, y: 200, z: 300 }
+    display: 300 × 200 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [ tdpi-review ]
+  bed:
+    value: Aluminium, with an 800 W mains heater bonded to it
+    confidence: sourced
+    sources: [ richrap-1 ]
+    note: As in the beta kit of January 2019.
+  max_hotend_temp:
+    value: 500
+    display: 500 °C
+    unit: °C
+    confidence: sourced
+    sources: [ tdpi-review ]
+    note: Depends on the tool fitted.
+  max_bed_temp:
+    value: 200
+    display: 200 °C
+    unit: °C
+    confidence: sourced
+    sources: [ tdpi-review ]
+  extruder:
+    value: E3D Titan on the back panel, one for each tool, feeding V6 hotends through PTFE tube
+    confidence: sourced
+    sources: [ richrap-2 ]
+    note: E3D later added tools with its Hemera extruder.
+  footprint:
+    value: 580 × 550 × 800 mm
+    confidence: sourced
+    sources: [ tdpi-review ]
+  weight:
+    value: 30
+    display: 30 kg
+    unit: kg
+    confidence: sourced
+    sources: [ tdpi-review ]
+  connectivity:
+    value: Wi-Fi or Ethernet, depending on the Duet board
+    confidence: sourced
+    sources: [ tdpi-review ]
+electronics:
+  mainboard:
+    value: Duet 2 WiFi or Ethernet, with a DueX5 expansion board
+    confidence: sourced
+    sources: [ richrap-1, tdpi-review ]
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    confidence: sourced
+    sources: [ e3d-sd ]
+    note: E3D published the settings for versions 2 and 3.
+workflow:
+  - step: Slicer
+    text: E3D published settings for Simplify3D and SuperSlicer.
+    alive: true
+  - step: Printing
+    text: Through the Duet's own web page, over Wi-Fi or Ethernet. The board runs the tool changes from scripts.
+    alive: true
+flags:
+  open_hardware: full
+  open_hardware_note: E3D published its own parts under GPL-3.0 or later. It never published an assembly of the whole machine.
+model:
+  status: in-progress
+  note: The axes and the tool lock work. A complete version, with belts, is next.
+  versions:
+    - id: constrained
+      kind: constrained
+      name: Working axes
+      file: model/toolchanger-constrained.sc
+      summary: The whole machine with joints added, so X, Y and Z move, the two CoreXY motors turn as they should and the tool lock turns with its motor. X travels 364 mm, Y 291 mm and Z 305 mm before parts meet. E3D published only separate parts, so this starts from the full assembly EdwardMakesThings made from them. All 1,509 bodies start where that file has them.
+      based_on: assembled-step
+      assumed:
+        - The joints are ours. The assembly file has none.
+        - The Z screw moves 2 mm per turn and the XY pulleys have 16 teeth, from E3D's drawings and settings. The assembly shows other pulleys.
+        - Fifteen parts touch nothing in the file. Each is joined to the nearest part of its group.
+      note: The belts are not in the file. The drag chain and the carriage cable stay still when the machine moves. With Y fully back, the carriage meets the Z upright over part of the X travel. 41 bodies, mostly pin headers on the Duet boards, came in as open surfaces.
+      licence: GPL-3.0-or-later
+      credit: E3D-Online Ltd (parts) and EdwardMakesThings (assembly)
+sources:
+  - id: tdpi-review
+    title: '3D Printing Industry: Review, E3D Motion System and ToolChanger'
+    url: https://3dprintingindustry.com/news/review-e3d-motion-system-and-toolchanger-multitool-and-multi-material-3d-printer-186182/
+    kind: review
+    date: '2021-03-15'
+    note: Read 2026-12-24.
+  - id: e3d-queue
+    title: 'E3D: ToolChanger and Motion System, join the queue'
+    url: https://e3d-online.com/tool-changer-join-the-queue
+    kind: manufacturer
+    date: '2019-04-18'
+    note: Says production parts were ordered and the first machines should ship in late July. Read 2026-12-24.
+  - id: e3d-research
+    title: 'E3D: Research and Development, Motion System and Tool-Changer'
+    url: https://e3d-online.com/blogs/news/research-and-development-motion-system-and-tool-changer
+    kind: manufacturer
+    date: '2018-03-21'
+    note: Read 2026-12-24.
+  - id: richrap-1
+    title: 'RichRap: The ToolChanger, part 1, E3D reference design'
+    url: https://richrap.blogspot.com/2019/01/the-toolchanger-part-1-e3d-reference.html
+    kind: community
+    date: '2019-01-31'
+    note: Building a beta kit. Read 2026-12-24.
+  - id: richrap-2
+    title: 'RichRap: The ToolChanger, part 2, assembly'
+    url: https://richrap.blogspot.com/2019/02/the-toolchanger-part-2-assembly-of.html
+    kind: community
+    date: '2019-02-28'
+    note: Building a beta kit. Read 2026-12-24.
+  - id: e3d-sd
+    title: 'GitHub: e3donline/RepRapFirmware-SD'
+    url: https://github.com/e3donline/RepRapFirmware-SD
+    kind: source-code
+    date: '2021-10-07'
+  - id: tct-end
+    title: 'TCT: E3D discontinues ToolChanger and Motion System'
+    url: https://www.tctmagazine.com/e3d-discontinues-toolchanger-and-motion-system/
+    kind: review
+    date: '2023-08-09'
+    note: Read 2026-12-24.
+  - id: all3dp-end
+    title: 'All3DP: E3D discontinues ToolChanger and Motion System'
+    url: https://all3dp.com/4/e3d-discontinues-toolchanger-and-motion-system/
+    kind: review
+    date: '2023-08-08'

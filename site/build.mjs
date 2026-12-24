@@ -235,7 +235,7 @@ async function brand(id) {
   page(`${id}/`, { title: b.name, desc: b.summary, body: body + sourceList(b.sources) });
 }
 
-const KIND = { factory: 'Factory CAD, untouched', constrained: 'Factory CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
+const KIND = { factory: 'Original CAD, untouched', constrained: 'Original CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
 const FILEKIND = { docs: 'Guides and data sheets', image: 'System images', hardware: 'Hardware', source: 'Firmware source', profile: 'Slicer profiles', drawing: 'Drawings', firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
 const fileUrl = (f) => (f.download ? apiUrl(f.download) : f.download_url || f.origin_url);
 async function machine(key) {
@@ -298,7 +298,7 @@ async function machine(key) {
 function compare() {
   const row = (m) => { const v = m.build_volume?.value; const l = v ? (v.x * v.y * v.z) / 1e6 : null; const price = read(`machines/${m.key}.json`).price;
     return `<tr><th scope="row"><a href="${BASE}${m.key}/">${esc(m.full_name)}</a></th><td data-v="${m.year ?? ''}">${m.year ?? ''}</td><td data-v="${price?.value ?? ''}">${typeof price?.value === 'number' ? `$${price.value.toLocaleString('en')}` : ''}</td><td data-v="${l ?? ''}">${v ? `${[v.x, v.y, v.z].map(Math.round).join(' × ')}` : ''}</td><td data-v="${l ?? ''}">${l ? l.toFixed(1) : ''}</td><td class="g">${v ? volume(v, 0.06) : ''}</td><td>${esc(F.kinematics[m.kinematics] || '')}</td></tr>`; };
-  page('compare/', { title: 'Compare', desc: 'Every printer in one table: year, price, build volume and motion.', body: `<h1>Compare</h1><p>Choose a column heading to sort. Blank means we have no source for it yet.</p><div class="scroll"><table class="compare"><thead><tr>${['Printer', 'Year', 'Launch price', 'Build volume, mm', 'Litres', 'To scale', 'Motion'].map((h, i) => `<th scope="col">${i === 5 ? h : `<button type="button" data-sort="${i}">${h}</button>`}</th>`).join('')}</tr></thead><tbody>${machines.map(row).join('')}</tbody></table></div>` });
+  page('compare/', { title: 'Compare', desc: 'Every printer in one table: year, price, build volume and motion.', body: `<h1>Compare</h1><p>Choose a column heading to sort. Blank means we have no source for it yet.</p><div class="scroll"><table class="compare"><thead><tr>${['Printer', 'Year', 'Price', 'Build volume, mm', 'Litres', 'To scale', 'Motion'].map((h, i) => `<th scope="col">${i === 5 ? h : `<button type="button" data-sort="${i}">${h}</button>`}</th>`).join('')}</tr></thead><tbody>${machines.map(row).join('')}</tbody></table></div>` });
 }
 function files() {
   const all = read('files.json').files;
