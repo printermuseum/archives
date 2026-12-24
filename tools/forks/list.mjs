@@ -35,7 +35,10 @@ const rules = [
   ['klipper', /[Kk]lipp|^(moonraker-timelapse|AFC|cartographer|Demon|Desuuuu|Happy-Hare|katapult|kiauh|prind|mainsail-config|fluidd-config|sonar|crowsnest|moonraker$|moontest)/],
   ['control', /^(mainsail|MainsailOS|docs$|fluidd|Fluidd|mooncord|moonraker|mobileraker|obico|Duet(?!-2)|dwc2|ESP3D|MKS-|BIGTREETECH-T|fdm-monster|OctoFarm|Printrun|ReplicatorG|jetty840|host$|conveyor|s3g|Prusa-(Link|Connect)|ha-bambulab|OpenBambu|Spoolman|printer-monitor|toggle|elegoo-link|step)/],
 ];
-const wanted = (r) => rules.find(([, re]) => re.test(r))?.[0] || 'tools';
+// A printer maker's own account holds its firmware and files, unless the name says slicer, board or parts.
+const makers = /^(ANYCUBIC-3D|Geeetech3D|elegooofficial|Snapmaker|bambulab|CrealityOfficial|garychen99|FlashForge|WEEDO3DTECH|weedo3d|Raise3D|QIDITECH|Sovol3d|ArtilleryDD|ANKER)\//i;
+const byMaker = [['slicers', /slic|luban(?!-)|PhotonWorkshop|cura|orca|BambuStudio/i], ['boards', /Spark-E3|Diagram/], ['resin', /^(Jupiter|Mars\d*|GOO)$/]];
+const wanted = (r, source) => (makers.test(source) ? byMaker.find(([, re]) => re.test(r))?.[0] || 'maker-firmware' : rules.find(([, re]) => re.test(r))?.[0] || 'tools');
 
 const old = fs.existsSync(file) ? new Map(YAML.parse(fs.readFileSync(file, 'utf8')).projects.map((p) => [p.name, p])) : new Map();
 const copies = new Map(fs.readFileSync(path.join(root, 'mirrors/forks/copies.tsv'), 'utf8').split('\n').slice(1).filter(Boolean).map((l) => l.split('\t')).map(([source, name]) => [name, source]));
@@ -44,7 +47,7 @@ const projects = [];
 for (const r of repos) {
   const source = r.isFork ? `${r.parent.owner.login}/${r.parent.name}` : copies.get(r.name);
   if (!source) continue;
-  const p = { name: r.name, group: old.get(r.name)?.group || wanted(r.name), url: `https://github.com/printermuseum/${r.name}`, source, source_url: source.includes('://') ? source : `https://github.com/${source}` };
+  const p = { name: r.name, group: old.get(r.name)?.group || wanted(r.name, source), url: `https://github.com/printermuseum/${r.name}`, source, source_url: source.includes('://') ? source : `https://github.com/${source}` };
   if (source.includes('://')) p.source = source.replace('https://', '');
   const d = (r.description || '').replace(/\s+/g, ' ').replace(/:[a-z_]+:|\p{Extended_Pictographic}\uFE0F?/gu, '').trim();
   if (d) p.description = d;
