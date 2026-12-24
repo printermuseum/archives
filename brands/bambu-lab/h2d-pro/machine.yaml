@@ -1,0 +1,165 @@
+id: h2d-pro
+brand: bambu-lab
+name: H2D Pro
+tagline: The H2D for companies, with a network port, 2025
+summary: A version of the H2D for companies. It adds a network port, a network part that can be taken out, a kill switch
+  and tungsten carbide nozzles. It came with two filament boxes.
+released:
+  value: 2025-08
+  display: August 2025
+  confidence: sourced
+  sources:
+    - tpi-h2dpro
+  note: Reported on 11 August 2025.
+price:
+  value: 3799
+  display: US$3,799
+  unit: USD
+  confidence: sourced
+  sources:
+    - tpi-h2dpro
+  note: With the AMS 2 Pro and AMS HT boxes.
+predecessor: h2d
+kinematics: corexy
+frame: Aluminium and steel, with plastic and glass panels
+key_facts:
+  - value: '2'
+    label: nozzles
+  - value: RJ45
+    label: network port
+  - value: US$3,799
+    label: launch price
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+specs:
+  build_volume:
+    value:
+      x: 325
+      y: 320
+      z: 325
+    display: 325 × 320 × 325 mm (one nozzle)
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+    note: Both nozzles together reach 300 × 320 × 320 mm.
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: 3D Printing Industry: Bambu Lab launches the H2D Pro; Bambu Lab: H2D Pro technical specifications.'
+  bed_levelling:
+    confidence: needs-source
+    note: 'Not on the pages read: 3D Printing Industry: Bambu Lab launches the H2D Pro; Bambu Lab: H2D Pro technical specifications.'
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+      - tpi-h2dpro
+    note: Tungsten carbide.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+  extruder:
+    value: Two nozzles, hardened steel gears
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+      - tpi-h2dpro
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - tpi-h2dpro
+  max_hotend_temp:
+    value: 350
+    display: 350 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+      - tpi-h2dpro
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+      - tpi-h2dpro
+  max_speed:
+    value: 1000
+    display: 1000 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+      - tpi-h2dpro
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 31
+    display: 31 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+      - tpi-h2dpro
+  footprint:
+    value: 492 × 514 × 626 mm
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+      - tpi-h2dpro
+  connectivity:
+    value: Network cable, Wi-Fi and USB port, with a kill switch
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+      - tpi-h2dpro
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: 3D Printing Industry: Bambu Lab launches the H2D Pro; Bambu Lab: H2D Pro technical specifications.'
+  mcu:
+    value: Dual-core Cortex-M4 and Cortex-M7 for motion, quad-core ARM A7 for the rest
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+  display:
+    value: 5 in touchscreen, 720 × 1280
+    confidence: sourced
+    sources:
+      - h2d-pro-specs
+  psu:
+    value: 2200 W at 220 V, 1320 W at 110 V, at most
+    confidence: sourced
+    sources:
+      - tpi-h2dpro
+workflow:
+  - step: Slicing
+    text: Bambu Studio. Other slicers that write G-code also work, but some functions may be missing, says Bambu Lab.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, the phone app or the computer program.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-h2dpro
+    title: '3D Printing Industry: Bambu Lab launches the H2D Pro'
+    url: https://3dprintingindustry.com/news/bambu-lab-launches-the-h2d-pro-with-new-network-security-features-technical-specifications-and-pricing-242974/
+    kind: review
+    date: '2025-08-11'
+    note: Read 2026-12-24.
+  - id: h2d-pro-specs
+    title: 'Bambu Lab: H2D Pro technical specifications'
+    url: https://bambulab.com/en/h2d-pro/tech-specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

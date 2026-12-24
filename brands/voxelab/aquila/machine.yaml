@@ -1,0 +1,209 @@
+id: aquila
+brand: voxelab
+name: Aquila
+tagline: A close copy of the Ender-3 V2 under another name, 2021
+summary: 'Voxelab''s first Aquila. Tom Sanladerer called it a near copy of the Ender-3 V2: same size, same kind of hot end,
+  good prints. The review also found faults in how the firmware handles a broken temperature sensor.'
+built_on:
+  relation: derived
+  name: Creality Ender-3 V2
+  machine: creality/ender-3-v2
+  note: Tom Sanladerer calls it "a near carbon copy of the Ender-3 v2". The parts were not compared.
+  sources:
+    - aq-tom
+released:
+  value: 2021-02
+  display: By February 2021
+  confidence: sourced
+  sources:
+    - aq-shop
+  note: In the shop on 8 February 2021.
+price:
+  value: 200
+  display: US$150 to 200
+  unit: USD
+  confidence: sourced
+  sources:
+    - aq-tom
+  note: Between US$150 and US$200, depending on the shop.
+successor: aquila-x2
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion
+key_facts:
+  - value: 220 × 220 × 250
+    label: build volume, mm
+  - value: US$150 to 200
+    label: price in 2021
+  - value: 32-bit
+    label: board
+flags:
+  open_hardware: partial
+  open_hardware_note: Voxelab publishes firmware files on GitHub. No drawings were found.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - aq-shop
+      - aq-tom
+  bed:
+    value: Heated, coated glass plate
+    confidence: sourced
+    sources:
+      - aq-shop
+      - aq-tom
+  bed_levelling:
+    value: Manual
+    confidence: sourced
+    sources:
+      - aq-tom
+      - pro-shop
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - aq-shop
+      - aq-tom
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: voxelab3dp.com: Aquila; Tom Sanladerer: the FlashForge Voxelab Aquila; voxelab3dp.com:
+      Aquila Pro; voxelab3dp.com: Aquila X2.'
+  extruder:
+    confidence: needs-source
+    note: 'Not on the pages read: voxelab3dp.com: Aquila; Tom Sanladerer: the FlashForge Voxelab Aquila; voxelab3dp.com:
+      Aquila Pro; voxelab3dp.com: Aquila X2.'
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - aq-shop
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - aq-shop
+      - x2-shop
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - aq-shop
+    note: 30 to 60 mm/s is normal.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - aq-shop
+  weight:
+    value: 8.2
+    display: 8.2 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - aq-shop
+  footprint:
+    value: 475 × 480 × 473 mm
+    confidence: sourced
+    sources:
+      - aq-shop
+  connectivity:
+    value: Memory card and USB
+    confidence: sourced
+    sources:
+      - aq-shop
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: voxelab3dp.com: Aquila; Tom Sanladerer: the FlashForge Voxelab Aquila; voxelab3dp.com:
+      Aquila Pro; voxelab3dp.com: Aquila X2.'
+  mcu:
+    value: 32-bit
+    confidence: sourced
+    sources:
+      - aq-tom
+  drivers:
+    value: Silent drivers
+    confidence: sourced
+    sources:
+      - aq-tom
+  display:
+    confidence: disputed
+    values:
+      - value: 4.3 in colour screen with a knob
+        sources:
+          - x2-shop
+        note: From the table that compares it with the X2.
+      - value: 3.5 in
+        sources:
+          - aq-shop
+  motion:
+    value: Rollers on V-slot rails
+    confidence: sourced
+    sources:
+      - aq-shop
+  psu:
+    value: 24 V, 350 W
+    confidence: sourced
+    sources:
+      - aq-shop
+safety:
+  - text: Tom Sanladerer tested the firmware in August 2021. With the wire of the temperature sensor broken or shorted,
+      the printer froze and kept heating, without an alarm. The hot end passed 330 °C within ten minutes and smoked.
+    sources:
+      - aq-tom
+  - text: Voxelab later fixed this in its firmware, MB Reviews wrote. A printer that still has its first firmware needs the update.
+    sources:
+      - mb-s2
+  - text: Sanladerer also warned that the wires to the bed bend at one spot and can wear out, and that the clips of the glass plate
+      can rub through to the traces under the bed.
+    sources:
+      - aq-tom
+workflow:
+  - step: Slicing
+    text: Cura, Simplify3D or VoxelMaker, the maker's own.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: aq-tom
+    title: 'Tom Sanladerer: the FlashForge Voxelab Aquila'
+    url: https://toms3d.org/2021/08/13/its-a-cheeseburger-the-flashforge-voxelab-aquila/
+    kind: review
+    date: '2021-08-13'
+    note: Read 2026-12-24.
+  - id: aq-shop
+    title: 'voxelab3dp.com: Aquila (archived)'
+    url: https://web.archive.org/web/20210415135151/https://www.voxelab3dp.com/product/aquila-diy-fdm-3d-printer
+    kind: manufacturer
+    date: '2021-04-15'
+    note: Read 2026-12-24.
+  - id: pro-shop
+    title: 'voxelab3dp.com: Aquila Pro (archived)'
+    url: https://web.archive.org/web/20220510012311/https://www.voxelab3dp.com/product/aquila-pro-larger-build-volume-3d-printer
+    kind: manufacturer
+    date: '2022-05-10'
+    note: Read 2026-12-24.
+  - id: x2-shop
+    title: 'voxelab3dp.com: Aquila X2 (archived)'
+    url: https://web.archive.org/web/20210703043913/https://voxelab3dp.com/product/aquila-x2-fdm-3d-printer
+    kind: manufacturer
+    date: '2021-07-03'
+    note: Read 2026-12-24.
+  - id: mb-s2
+    title: 'MB Reviews: Voxelab Aquila S2, on the fix for the first Aquila'
+    url: https://www.mbreviews.com/voxelab-aquila-s2-3d-printer-review/
+    kind: review
+    note: Read 2026-12-24.

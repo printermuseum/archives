@@ -1,0 +1,180 @@
+id: h2s
+brand: bambu-lab
+name: H2S
+tagline: One nozzle and the most space of the H2 series, 2025
+summary: The H2D with one nozzle. Without the second one it has more room, 340 × 320 × 340 mm. The case can be heated to
+  65 °C. A version with a 10 W laser was also sold.
+variants:
+  - id: laser
+    name: Laser Full Combo
+    differences: A 10 W laser and cutter, US$2,099. It weighs 30.5 kg.
+    sources:
+      - toms-h2s
+      - tpi-h2s
+released:
+  value: '2025-08-26'
+  display: 26 August 2025
+  confidence: sourced
+  sources:
+    - toms-h2s
+    - tpi-h2s
+  note: The combo came first. The printer alone followed in October 2025.
+price:
+  value: 1249
+  display: US$1,249
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-h2s
+  note: US$1,499 with the AMS 2 Pro box.
+kinematics: corexy
+frame: Aluminium, steel, plastic and glass
+key_facts:
+  - value: 340 × 320 × 340
+    label: build volume, mm
+  - value: 350 °C
+    label: nozzle limit
+  - value: US$1,249
+    label: launch price
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+specs:
+  build_volume:
+    value:
+      x: 340
+      y: 320
+      z: 340
+    display: 340 × 320 × 340 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - tpi-h2s
+      - toms-h2s
+  bed:
+    value: Heated, textured PEI spring steel
+    confidence: sourced
+    sources:
+      - toms-h2s
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - toms-h2s
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - tpi-h2s
+    note: 0.2, 0.6 and 0.8 mm also fit.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2s-specs
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - toms-h2s
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - tpi-h2s
+  max_hotend_temp:
+    value: 350
+    display: 350 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - tpi-h2s
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - tpi-h2s
+  max_speed:
+    value: 1000
+    display: 1000 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - tpi-h2s
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 30
+    display: 30 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - tpi-h2s
+  footprint:
+    value: 492 × 514 × 626 mm
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - tpi-h2s
+  connectivity:
+    value: Wi-Fi and USB port
+    confidence: sourced
+    sources:
+      - h2s-specs
+    note: The review also lists a network cable.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: Bambu Lab H2S review; 3D Printing Industry: Bambu Lab launches the new
+      H2S; Bambu Lab: H2S technical specifications.'
+  display:
+    value: 5 in touchscreen, 720 × 1280
+    confidence: sourced
+    sources:
+      - h2s-specs
+  psu:
+    value: 2050 W at 220 V, 1170 W at 110 V, at most
+    confidence: sourced
+    sources:
+      - h2s-specs
+      - tpi-h2s
+workflow:
+  - step: Slicing
+    text: Bambu Studio. Other slicers that write G-code also work, but some functions may be missing, says Bambu Lab.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, the phone app or the computer program.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-h2s
+    title: 'Tom''s Hardware: Bambu Lab H2S review'
+    url: https://www.tomshardware.com/3d-printing/bambu-lab-h2s-review-the-one-we-wanted
+    kind: review
+    date: '2025-08-26'
+    note: Read 2026-12-24.
+  - id: tpi-h2s
+    title: '3D Printing Industry: Bambu Lab launches the new H2S'
+    url: https://3dprintingindustry.com/news/bambu-lab-launches-the-new-h2s-technical-specifications-and-pricing-243603/
+    kind: review
+    date: '2025-08-27'
+    note: Read 2026-12-24.
+  - id: h2s-specs
+    title: 'Bambu Lab: H2S technical specifications'
+    url: https://bambulab.com/en/h2s/tech-specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

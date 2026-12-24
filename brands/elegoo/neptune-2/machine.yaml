@@ -1,0 +1,157 @@
+id: neptune-2
+brand: elegoo
+name: Neptune 2
+tagline: A low-cost kit much like the Ender-3, with a flexible bed sheet
+summary: Elegoo's 220 mm bed slinger kit. Tom Sanladerer found the print head, hot end and extruder almost the same as on
+  the Ender-3. Its own touches are a flexible sheet held by four clips and different firmware.
+released:
+  value: 2021-05
+  display: By May 2021
+  confidence: sourced
+  sources:
+    - n2-tom
+  note: Reviewed on 17 May 2021. The review says it came out about half a year earlier and was sold out since.
+price:
+  value: 200
+  display: US$200
+  unit: USD
+  confidence: sourced
+  sources:
+    - n2-shop
+  note: On sale for US$180 in August 2021.
+successor: neptune-3
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion
+key_facts:
+  - value: 220 × 220 × 250
+    label: build volume, mm
+  - value: US$200
+    label: list price
+  - value: 260 °C
+    label: hot end
+flags:
+  open_hardware: partial
+  open_hardware_note: Elegoo has a GitHub page for this printer. What is in it was not checked.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - n2-shop
+      - n2-tom
+  bed:
+    value: Heated, flexible sheet held by four clips
+    confidence: sourced
+    sources:
+      - n2-tom
+      - n2-shop
+  bed_levelling:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom Sanladerer: Elegoo Neptune 2 review; elegoo.com: Neptune 2.'
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - n2-shop
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - n2-shop
+  extruder:
+    value: Bowden
+    confidence: sourced
+    sources:
+      - n2-tom
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - n2-shop
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - n2-shop
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - n2-shop
+    note: 30 to 60 mm/s is the normal speed.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - n2-shop
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom Sanladerer: Elegoo Neptune 2 review; elegoo.com: Neptune 2.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom Sanladerer: Elegoo Neptune 2 review; elegoo.com: Neptune 2.'
+  connectivity:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom Sanladerer: Elegoo Neptune 2 review; elegoo.com: Neptune 2.'
+electronics:
+  mainboard:
+    value: ZNP Robin Nano, a version of the MKS Robin Nano
+    confidence: sourced
+    sources:
+      - n2-tom
+  mcu:
+    value: STM32 F103
+    confidence: sourced
+    sources:
+      - n2-shop
+  motion:
+    value: Rollers on V-slot rails
+    confidence: sourced
+    sources:
+      - n2-shop
+  psu:
+    value: 24 V, 17 A
+    confidence: sourced
+    sources:
+      - n2-shop
+firmware:
+  mainboard:
+    name: Factory firmware for the Robin Nano, closed
+    confidence: sourced
+    sources:
+      - n2-tom
+    note: Firmware for the MKS board also fits, says the review.
+workflow:
+  - step: Slicing
+    text: Elegoo's version of Cura, or Cura itself.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: n2-tom
+    title: 'Tom Sanladerer: Elegoo Neptune 2 review'
+    url: https://toms3d.org/2021/05/17/elegoo-neptune-2-review/
+    kind: review
+    date: '2021-05-17'
+    note: Read 2026-12-24.
+  - id: n2-shop
+    title: 'elegoo.com: Neptune 2 (archived)'
+    url: https://web.archive.org/web/20210918143732/https://www.elegoo.com/products/elegoo-neptune-2-fdm-3d-printer
+    kind: manufacturer
+    date: '2021-09-18'
+    note: Read 2026-12-24.

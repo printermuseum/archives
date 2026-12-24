@@ -1,0 +1,150 @@
+id: klp1
+brand: kingroon
+name: KLP1
+tagline: A 210 mm CoreXY printer with linear rails, 2023
+summary: The first CoreXY printer from Kingroon. It has linear rails, a hardened steel nozzle, a 300 °C hot end and Klipper
+  with the Fluidd web page. Fabbaloo printed at 350 mm/s with good results.
+released:
+  value: '2023'
+  display: By October 2023
+  confidence: sourced
+  sources:
+    - fab-klp1
+  note: Fabbaloo tested it on 12 October 2023. No launch date was read.
+price:
+  confidence: needs-source
+  note: 'Not on the pages read: Fabbaloo: Kingroon KLP1, hands on, part 1; Fabbaloo: Kingroon KLP1, hands on, part 3.'
+kinematics: corexy
+key_facts:
+  - value: 210 mm
+    label: build cube
+  - value: 300 °C
+    label: hot end
+  - value: Klipper
+    label: firmware
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
+specs:
+  build_volume:
+    value:
+      x: 210
+      y: 210
+      z: 210
+    display: 210 × 210 × 210 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-klp1
+  bed:
+    value: Heated, textured PEI plate, two sides, magnetic
+    confidence: sourced
+    sources:
+      - fab-klp1
+  bed_levelling:
+    value: Automatic, with a sensor
+    confidence: sourced
+    sources:
+      - fab-klp1
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-klp1
+    note: Hardened steel.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-klp1
+  extruder:
+    value: Direct drive, two gears, 5:1
+    confidence: sourced
+    sources:
+      - fab-klp1
+  hotend:
+    value: All metal, ceramic heater
+    confidence: sourced
+    sources:
+      - fab-klp1
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - fab-klp1
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Kingroon KLP1, hands on, part 1; Fabbaloo: Kingroon KLP1, hands on, part 3.'
+  max_speed:
+    value: 350
+    display: 350 mm/s in a test
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - fab-klp1-3
+    note: The speed used in the test. Kingroon's own limit was not on the pages read.
+  weight:
+    value: 15.72
+    display: 15.72 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - fab-klp1
+  footprint:
+    value: 400 × 420 × 420 mm
+    confidence: sourced
+    sources:
+      - fab-klp1
+  connectivity:
+    value: Wi-Fi
+    confidence: sourced
+    sources:
+      - fab-klp1-3
+    note: Other ways to send a file are not on the pages read.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Kingroon KLP1, hands on, part 1; Fabbaloo: Kingroon KLP1, hands on, part 3.'
+  display:
+    value: Touchscreen, 75 × 50 mm, an extra
+    confidence: sourced
+    sources:
+      - fab-klp1
+  motion:
+    value: Linear rails
+    confidence: sourced
+    sources:
+      - fab-klp1
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - fab-klp1
+      - fab-klp1-3
+    note: With the Fluidd web page.
+workflow:
+  - step: Slicing
+    text: Cura is named in the manual. Kingroon pointed Fabbaloo to OrcaSlicer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fab-klp1
+    title: 'Fabbaloo: Kingroon KLP1, hands on, part 1'
+    url: https://www.fabbaloo.com/news/hands-on-with-the-kingroon-klp1-high-speed-3d-printer-part-1
+    kind: review
+    date: '2023-10-12'
+    note: Read 2026-12-24.
+  - id: fab-klp1-3
+    title: 'Fabbaloo: Kingroon KLP1, hands on, part 3'
+    url: https://www.fabbaloo.com/news/hands-on-with-the-kingroon-klp1-high-speed-3d-printer-part-3
+    kind: review
+    date: '2023-10-12'
+    note: Read 2026-12-24.

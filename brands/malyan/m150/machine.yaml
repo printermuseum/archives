@@ -1,0 +1,185 @@
+id: m150
+brand: malyan
+name: M150
+tagline: An all-metal i3 sold by HobbyKing, much like a Wanhao, 2016
+summary: A low-cost metal printer with a separate box for the electronics. Tom Sanladerer found it practically identical
+  to the Wanhao Duplicator i3 with the steel frame. The review called it a surprisingly good printer at its core, but not one for
+  a beginner.
+built_on:
+  relation: derived
+  name: Wanhao Duplicator i3
+  machine: wanhao/duplicator-i3
+  note: Tom Sanladerer calls the two practically identical and says they use the same parts. Who built which first is not
+    known.
+  sources:
+    - m150-tom
+released:
+  value: 2016-06
+  display: By June 2016
+  confidence: sourced
+  sources:
+    - m150-tom
+  note: Reviewed on 3 June 2016. The maker put its firmware on GitHub on 18 April 2016.
+price:
+  value: 300
+  display: About US$300 to 350
+  unit: USD
+  confidence: sourced
+  sources:
+    - m150-tom
+  note: The review gives 300 to 350 euros or dollars, depending on the shop.
+kinematics: cartesian-bed-y
+frame: Steel plate
+key_facts:
+  - value: 200 × 200 × 180
+    label: build volume, mm
+  - value: About US$300
+    label: price in 2016
+  - value: Separate box
+    label: for the electronics
+flags:
+  open_hardware: none
+  open_hardware_note: The review says that Malyan published the firmware source, but not the files of the board or the rest.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 180
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m150-page
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+      - m150-page
+      - m150-tom
+  bed_levelling:
+    value: Manual, four thumb nuts
+    confidence: sourced
+    sources:
+      - m150-tom
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m150-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m150-page
+  extruder:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom Sanladerer: Malyan M150 review; malyansys.com: M150.'
+  max_hotend_temp:
+    value: 210
+    display: 210 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m150-page
+    note: The page gives this as the maximum, and also lists ABS and PETG, which usually need more heat.
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m150-page
+  max_speed:
+    value: 100
+    display: 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - m150-page
+    note: Called the maximum travel speed.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - m150-page
+  weight:
+    value: 8
+    display: 8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - m150-page
+    note: Called the package weight. The box weighs 10 kg.
+  footprint:
+    value: 400 × 410 × 400 mm
+    confidence: sourced
+    sources:
+      - m150-page
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources:
+      - m150-page
+    note: The page also lists Wi-Fi.
+electronics:
+  mainboard:
+    value: Malyan's own board, based on the Melzi
+    confidence: sourced
+    sources:
+      - m150-tom
+  mcu:
+    value: ATmega1284
+    confidence: sourced
+    sources:
+      - m150-tom
+  display:
+    value: Graphic screen with a knob
+    confidence: sourced
+    sources:
+      - m150-tom
+  motion:
+    value: LM8UU linear bearings on rods
+    confidence: sourced
+    sources:
+      - m150-tom
+  psu:
+    value: 240 W
+    confidence: sourced
+    sources:
+      - m150-tom
+      - m150-page
+safety:
+  - text: Tom Sanladerer reported in June 2016 that the firmware had the MINTEMP check turned off. Without it, the printer
+      keeps heating if the wire of the temperature sensor comes loose, which can melt the hot end and start a fire.
+    sources:
+      - m150-tom
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - m150-tom
+workflow:
+  - step: Slicing
+    text: Any slicer with a Prusa i3 profile. The review used Cura 2.1.1.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: m150-tom
+    title: 'Tom Sanladerer: Malyan M150 review'
+    url: https://toms3d.org/2016/06/03/review-malyan-m150-wanhao-duplicator-i3-lookalike/
+    kind: review
+    date: '2016-06-03'
+    note: Read 2026-12-24.
+  - id: m150-page
+    title: 'malyansys.com: M150 (archived)'
+    url: https://web.archive.org/web/20181124071539/https://malyansys.com/en/product/fdm-series/m150/
+    kind: manufacturer
+    date: '2018-11-24'
+    note: Read 2026-12-24.

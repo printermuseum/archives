@@ -1,0 +1,169 @@
+id: ender-3-v3-ke
+brand: creality
+name: Ender 3 V3 KE
+tagline: The V3 SE with Klipper, Wi-Fi and a 300 °C hot end
+summary: A faster V3 SE. It has a linear rail on X, a ceramic-heated hot end after the K1, a touchscreen and Creality's
+  version of Klipper. Creality claims 500 mm/s.
+released:
+  value: '2023'
+  confidence: sourced
+  sources:
+    - wiki-creality
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 299
+      display: US$299
+      sources:
+        - toms-v3ke
+      note: The normal price at the review. It was on sale for US$279.
+    - value: 279
+      display: US$279
+      sources:
+        - v3ke-page
+      note: Creality's page, read in December 2026.
+predecessor: ender-3-v3-se
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 500 mm/s
+    label: claimed top speed
+  - value: Klipper
+    label: firmware
+  - value: US$299
+    label: launch price
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality's GitHub pages were not searched for this model.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 240
+    display: 220 × 220 × 240 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  bed:
+    value: Heated, PEI-coated spring steel plate. The bed is fixed, with no knobs
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  bed_levelling:
+    value: Automatic, with a CR Touch and a pressure sensor for the nozzle height
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: Ender 3 V3 KE review; creality.com: Ender-3 V3 KE.'
+  extruder:
+    value: Direct drive (Sprite)
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  hotend:
+    value: Ceramic heater, copper and titanium heat break
+    confidence: sourced
+    sources:
+      - toms-v3ke
+      - v3ke-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - toms-v3ke
+      - v3ke-page
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: Ender 3 V3 KE review; creality.com: Ender-3 V3 KE.'
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - toms-v3ke
+      - v3ke-page
+    note: Acceleration up to 8,000 mm/s², says Tom's Hardware.
+  weight:
+    value: 7.8
+    display: 7.8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  footprint:
+    value: 433 × 366 × 490 mm
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  connectivity:
+    value: USB stick and Wi-Fi
+    confidence: sourced
+    sources:
+      - toms-v3ke
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: Ender 3 V3 KE review; creality.com: Ender-3 V3 KE.'
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  probe:
+    value: CR Touch, and a pressure sensor
+    confidence: sourced
+    sources:
+      - toms-v3ke
+  motion:
+    value: Linear rail on X, rods on Y
+    confidence: sourced
+    sources:
+      - v3ke-page
+      - toms-v3ke
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-v3ke
+    note: Creality's version.
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network, from a USB stick, or through Creality Cloud.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wiki-creality
+    title: 'Wikipedia: Creality'
+    url: https://en.wikipedia.org/wiki/Creality
+    kind: community
+    note: Used for model years. Read 2026-12-24.
+  - id: toms-v3ke
+    title: 'Tom''s Hardware: Ender 3 V3 KE review'
+    url: https://www.tomshardware.com/3d-printing/creality-ender-3-v3-ke-review
+    kind: review
+    date: '2024-02-20'
+    note: Read 2026-12-24.
+  - id: v3ke-page
+    title: 'creality.com: Ender-3 V3 KE'
+    url: https://www.creality.com/products/creality-ender-3-v3-ke
+    kind: manufacturer
+    note: Read 2026-12-24.

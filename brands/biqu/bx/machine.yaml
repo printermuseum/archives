@@ -1,0 +1,126 @@
+id: bx
+brand: biqu
+name: BX
+tagline: A printer that takes a Raspberry Pi behind its screen, 2020
+summary: The BX has a 7-inch touchscreen with room for a Raspberry Pi on its back, so it can run OctoPrint. It has a direct
+  drive extruder and a sensor that levels the bed. No text source for its build volume was found.
+released:
+  value: 2020-10
+  display: October 2020 (first files)
+  confidence: sourced
+  sources:
+    - bx-git
+  note: The maker opened its GitHub page on 22 October 2020. The shop page is from 2021.
+price:
+  value: 598.69
+  display: US$598.69
+  unit: USD
+  confidence: sourced
+  sources:
+    - bx-shop
+  note: On sale for US$521.56 in December 2021.
+kinematics: cartesian-bed-y
+kinematics_note: Seen in the pictures of the manual.
+key_facts:
+  - value: 7 in
+    label: touchscreen
+  - value: Raspberry Pi 3 or 4
+    label: can be added
+  - value: 400 MHz
+    label: processor
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker publishes firmware and board drawings on GitHub. No printer drawings were found.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: 'Not on the pages read: GitHub: BIQU-BX; biqu.equipment: BIQU BX; BIQU-BX manual.'
+  bed:
+    value: Heated, spring steel plate
+    confidence: sourced
+    sources:
+      - bx-manual
+  bed_levelling:
+    value: Automatic, with a proximity sensor
+    confidence: sourced
+    sources:
+      - bx-manual
+  nozzle:
+    confidence: needs-source
+    note: 'Not on the pages read: GitHub: BIQU-BX; biqu.equipment: BIQU BX; BIQU-BX manual.'
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: GitHub: BIQU-BX; biqu.equipment: BIQU BX; BIQU-BX manual.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - bx-manual
+  max_hotend_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: GitHub: BIQU-BX; biqu.equipment: BIQU BX; BIQU-BX manual.'
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: GitHub: BIQU-BX; biqu.equipment: BIQU BX; BIQU-BX manual.'
+  max_speed:
+    confidence: needs-source
+    note: 'Not on the pages read: GitHub: BIQU-BX; biqu.equipment: BIQU BX; BIQU-BX manual.'
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: GitHub: BIQU-BX; biqu.equipment: BIQU BX; BIQU-BX manual.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: GitHub: BIQU-BX; biqu.equipment: BIQU BX; BIQU-BX manual.'
+  connectivity:
+    value: SD card, USB stick, onboard storage
+    confidence: sourced
+    sources:
+      - bx-manual
+    note: Wi-Fi with a Raspberry Pi.
+electronics:
+  mainboard:
+    value: BIGTREETECH SKR SE-BX
+    confidence: sourced
+    sources:
+      - bx-git
+  mcu:
+    value: 32-bit, 400 MHz
+    confidence: sourced
+    sources:
+      - bx-shop
+  display:
+    value: BIGTREETECH TFT70-BX, 7 in touchscreen with a knob
+    confidence: sourced
+    sources:
+      - bx-manual
+      - bx-git
+  probe:
+    value: Proximity sensor
+    confidence: sourced
+    sources:
+      - bx-manual
+firmware:
+  mainboard:
+    name: Marlin 2.0.6
+    confidence: sourced
+    sources:
+      - bx-git
+model:
+  status: wanted
+sources:
+  - id: bx-git
+    title: 'GitHub: BIQU-BX'
+    url: https://github.com/bigtreetech/BIQU-BX
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: bx-shop
+    title: 'biqu.equipment: BIQU BX (archived)'
+    url: https://web.archive.org/web/20211218164446/https://biqu.equipment/products/biqu-bx-3d-printer-fdm-3d-printer-with-32-bit-400mhz-motherboard-integrated-octoprint
+    kind: manufacturer
+    date: '2021-12-18'
+    note: Read 2026-12-24.
+  - id: bx-manual
+    title: BIQU-BX manual
+    url: https://github.com/bigtreetech/BIQU-BX/blob/HEAD/BIQU-BX-manual.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

@@ -1,0 +1,176 @@
+id: sv01
+brand: sovol
+name: SV01
+tagline: A direct-drive 280 mm printer from 2019
+summary: The first printer from Sovol. The extruder sits on the print head. The bed is 280 mm wide and the X beam has a
+  lead screw on each side. A bed probe was an extra that owners fitted.
+released:
+  value: 2019-05
+  display: May 2019
+  confidence: sourced
+  sources:
+    - sv01-page
+  note: The publish date of the shop page. No launch notice was found.
+price:
+  value: 349
+  display: US$349
+  unit: USD
+  confidence: sourced
+  sources:
+    - sv01-page
+  note: The shop price in July 2019.
+kinematics: cartesian-bed-y
+frame: Aluminium
+key_facts:
+  - value: 280 × 240 × 300
+    label: build volume, mm
+  - value: US$349
+    label: shop price, July 2019
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol publishes files for this printer on GitHub. Each repository has its own licence, and some name
+    none.
+specs:
+  build_volume:
+    value:
+      x: 280
+      y: 240
+      z: 300
+    display: 280 × 240 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv01-page
+      - sv03-page
+  bed:
+    value: Heated, 24 V, 220 W
+    confidence: sourced
+    sources:
+      - sv01-page
+  bed_levelling:
+    value: By hand. A BLTouch probe was an optional extra
+    confidence: sourced
+    sources:
+      - sv01-page
+      - sv03-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv01-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv01-page
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - sv01-page
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv01-page
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 100
+        display: 100 °C
+        sources:
+          - sv01-page
+        note: In the table of parameters.
+      - value: 110
+        display: 110 °C
+        sources:
+          - sv01-page
+        note: In the text of the same page.
+  max_speed:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV01 shop page; Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03;
+      Sovol: SV01 Pro shop page; Sovol: list of repositories on GitHub.'
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - sv01-page
+  weight:
+    value: 9.8
+    display: 9.8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sv01-page
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV01 shop page; Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03;
+      Sovol: SV01 Pro shop page; Sovol: list of repositories on GitHub.'
+  connectivity:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV01 shop page; Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03;
+      Sovol: SV01 Pro shop page; Sovol: list of repositories on GitHub.'
+electronics:
+  mainboard:
+    value: Creality V2.2, 8-bit
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+      - sv01-page
+      - sv03-page
+  probe:
+    value: None
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  motion:
+    value: Two Z lead screws
+    confidence: sourced
+    sources:
+      - sv01-page
+  psu:
+    value: Meanwell, 24 V, 350 W
+    confidence: sourced
+    sources:
+      - sv01-page
+workflow:
+  - step: Slicing
+    text: Cura or Simplify3D, as Sovol lists. Any slicer that writes G-code can be set up for it.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sv01-page
+    title: 'Sovol: SV01 shop page (archived)'
+    url: https://web.archive.org/web/20190717002140/https://sovol3d.com/products/sovol-sv01-direct-drive-extrusion-3d-printers
+    kind: manufacturer
+    date: '2019-07-17'
+    note: The page data gives 5 May 2019 as its publish date. Read 2026-12-24.
+  - id: sv03-page
+    title: 'Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03 (archived)'
+    url: https://web.archive.org/web/20201126124639/https://sovol3d.com/products/sv03
+    kind: manufacturer
+    date: '2020-11-26'
+    note: The page data gives 24 November 2020 as its publish date. Read 2026-12-24.
+  - id: sv01pro-page
+    title: 'Sovol: SV01 Pro shop page (archived)'
+    url: https://web.archive.org/web/20220331092228/https://sovol3d.com/products/sv01-pro-direct-drive-3d-printer
+    kind: manufacturer
+    date: '2022-03-31'
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

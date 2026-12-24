@@ -1,0 +1,170 @@
+id: hurakan
+brand: biqu
+name: Hurakan
+tagline: A kit that came with Klipper installed, 2022
+summary: The Hurakan runs Klipper on BIGTREETECH's own Manta M4P board with a CB1 computer module. The bed can heat only
+  its middle to save power. A 6 g sensor levels it.
+released:
+  value: 2022-11
+  display: November 2022
+  confidence: sourced
+  sources:
+    - hur-shop
+  note: Deliveries were to start on 1 November 2022.
+price:
+  value: 409
+  display: US$409
+  unit: USD
+  confidence: sourced
+  sources:
+    - hur-shop
+  note: On sale from US$369.
+kinematics: cartesian-bed-y
+kinematics_note: Seen in the pictures of the manual.
+key_facts:
+  - value: Klipper
+    label: firmware from the factory
+  - value: '2'
+    label: bed heating zones
+  - value: US$369
+    label: sale price in 2022
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker publishes some files on GitHub. No printer drawings were found.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 235
+          y: 235
+          z: 270
+        display: 235 × 235 × 270 mm
+        sources:
+          - hur-manual
+      - value:
+          x: 220
+          y: 220
+          z: 270
+        display: 220 × 220 × 270 mm
+        sources:
+          - hur-shop
+  bed:
+    value: Heated, 100 W for the middle or 240 W for all of it
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+  bed_levelling:
+    value: Automatic or manual
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU Hurakan; Hurakan user manual, version 1.2.'
+  extruder:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU Hurakan; Hurakan user manual, version 1.2.'
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+    note: The limit in the firmware. The shop suggests 60 mm/s and the manual 120 mm/s.
+  layer_height:
+    value: 0.1 to 0.3 mm
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU Hurakan; Hurakan user manual, version 1.2.'
+  footprint:
+    value: 480 × 470 × 482 mm
+    confidence: sourced
+    sources:
+      - hur-shop
+  connectivity:
+    value: USB stick, Wi-Fi and network cable
+    confidence: sourced
+    sources:
+      - hur-shop
+electronics:
+  mainboard:
+    value: BIGTREETECH Manta M4P with CB1
+    confidence: sourced
+    sources:
+      - hur-shop
+  drivers:
+    value: TMC2209
+    confidence: sourced
+    sources:
+      - hur-shop
+  probe:
+    value: BIQU MicroProbe
+    confidence: sourced
+    sources:
+      - hur-shop
+  psu:
+    value: 24 V, 280 W
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - hur-shop
+      - hur-manual
+    note: The board also runs Marlin.
+workflow:
+  - step: Slicing
+    text: Cura, Repetier-Host or Simplify3D.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: hur-shop
+    title: 'biqu.equipment: BIQU Hurakan (archived)'
+    url: https://web.archive.org/web/20221026143739/https://biqu.equipment/products/biqu-hurakan-diy-3d-printer
+    kind: manufacturer
+    date: '2022-10-26'
+    note: Read 2026-12-24.
+  - id: hur-manual
+    title: Hurakan user manual, version 1.2
+    url: https://github.com/bigtreetech/BIQU-Hurakan/blob/HEAD/Hurakan%20V1.2%20User%20Manual.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

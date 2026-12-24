@@ -1,0 +1,176 @@
+id: k1-max
+brand: creality
+name: K1 Max
+tagline: The 300 mm K1 with a lidar and a camera, 2023
+summary: A larger K1 with a 300 mm cube of space. A laser scanner (lidar) and a camera check the first layer and watch the
+  print. It has a glass lid and a carbon filter. It runs Creality's version of Klipper.
+released:
+  value: 2023-07
+  display: July 2023
+  confidence: sourced
+  sources:
+    - 3dpi-k1max
+  note: 3D Printing Industry wrote on 11 July 2023 that it was on the market.
+price:
+  value: 899
+  display: US$899
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dpi-k1max
+    - toms-k1max
+    - k1max-page
+  note: First set at US$999, then cut before the sale began.
+predecessor: k1
+kinematics: corexy
+frame: Die-cast aluminium
+key_facts:
+  - value: 300 mm
+    label: build cube
+  - value: 600 mm/s
+    label: claimed top speed
+  - value: US$899
+    label: launch price
+flags:
+  open_hardware: partial
+  open_hardware_note: Creality released an open version of the firmware in 2023 after complaints, says Tom's Hardware.
+  cloud_dead: false
+  cloud_note: The printer had to log in to Creality's cloud once to link it, says Tom's Hardware. After that it prints from
+    a USB stick or the home network.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 300
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - k1max-page
+      - toms-k1max
+      - 3dpi-k1max
+  bed:
+    value: Heated, smooth PEI steel plate that bends
+    confidence: sourced
+    sources:
+      - toms-k1max
+  bed_levelling:
+    value: Automatic, with pressure sensors in the bed and a lidar
+    confidence: sourced
+    sources:
+      - k1max-page
+      - toms-k1max
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-k1max
+    note: Hardened steel, says Creality.
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: 3D Printing Industry: the K1 Max; Tom''s Hardware: K1 Max review; creality.com: K1 Max.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - toms-k1max
+  hotend:
+    value: Titanium alloy heat break
+    confidence: sourced
+    sources:
+      - k1max-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - k1max-page
+      - toms-k1max
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: 3D Printing Industry: the K1 Max; Tom''s Hardware: K1 Max review; creality.com: K1 Max.'
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - k1max-page
+      - 3dpi-k1max
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 18
+    display: 18 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - toms-k1max
+  footprint:
+    value: 435 × 462 × 526 mm
+    confidence: sourced
+    sources:
+      - toms-k1max
+  connectivity:
+    value: Network cable, Wi-Fi, Creality Cloud and USB stick
+    confidence: sourced
+    sources:
+      - k1max-page
+      - toms-k1max
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: 3D Printing Industry: the K1 Max; Tom''s Hardware: K1 Max review; creality.com: K1 Max.'
+  mcu:
+    value: Dual-core processor at 1.2 GHz
+    confidence: sourced
+    sources:
+      - k1max-page
+  display:
+    value: 4.3 in colour touchscreen
+    confidence: sourced
+    sources:
+      - toms-k1max
+  probe:
+    value: Pressure sensors in the bed, and a lidar
+    confidence: sourced
+    sources:
+      - k1max-page
+      - toms-k1max
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-k1max
+    note: Creality's version, with fewer functions.
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network, from a USB stick, or through Creality Cloud.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-k1max
+    title: '3D Printing Industry: the K1 Max'
+    url: https://3dprintingindustry.com/news/creality-k1-max-ultra-fast-3d-printer-hits-the-market-223287/
+    kind: review
+    date: '2023-07-11'
+    note: Read 2026-12-24.
+  - id: toms-k1max
+    title: 'Tom''s Hardware: K1 Max review'
+    url: https://www.tomshardware.com/reviews/creality-k1-max
+    kind: review
+    date: '2023-10-31'
+    note: Read 2026-12-24.
+  - id: k1max-page
+    title: 'creality.com: K1 Max'
+    url: https://www.creality.com/products/k1-max-3d-printer
+    kind: manufacturer
+    note: Read 2026-12-24.

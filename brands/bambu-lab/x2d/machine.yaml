@@ -1,0 +1,163 @@
+id: x2d
+brand: bambu-lab
+name: X2D
+tagline: Two nozzles in the X series size, 2026
+summary: The follow-up to the X1 series. It has a main nozzle with direct drive and a second one fed through a tube from
+  the back. The air in the case can be heated to 65 °C.
+released:
+  value: '2026-04-14'
+  display: 14 April 2026
+  confidence: sourced
+  sources:
+    - toms-x2d
+price:
+  value: 649
+  display: US$649
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-x2d
+    - tpi-x2d
+  note: US$899 with the AMS colour box.
+predecessor: x1-carbon
+kinematics: corexy
+frame: Plastic and steel, with plastic, glass and metal panels
+key_facts:
+  - value: '2'
+    label: nozzles
+  - value: 65 °C
+    label: heated case
+  - value: US$649
+    label: launch price
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+specs:
+  build_volume:
+    value:
+      x: 256
+      y: 256
+      z: 260
+    display: 256 × 256 × 260 mm (main nozzle)
+    unit: mm
+    confidence: sourced
+    sources:
+      - x2d-specs
+      - tpi-x2d
+    note: With both nozzles in use it is 235.5 × 256 × 256 mm.
+  bed:
+    value: Heated, textured PEI spring steel
+    confidence: sourced
+    sources:
+      - toms-x2d
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - toms-x2d
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - x2d-specs
+    note: 0.2, 0.6 and 0.8 mm also fit.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - x2d-specs
+  extruder:
+    value: 'Main nozzle: direct drive. Second nozzle: Bowden, with the motor at the back'
+    confidence: sourced
+    sources:
+      - toms-x2d
+      - tpi-x2d
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - x2d-specs
+      - tpi-x2d
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - x2d-specs
+  max_speed:
+    value: 1000
+    display: 1000 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - x2d-specs
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 16.25
+    display: 16.25 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - x2d-specs
+      - toms-x2d
+  footprint:
+    value: 392 × 406 × 478 mm
+    confidence: sourced
+    sources:
+      - x2d-specs
+      - toms-x2d
+  connectivity:
+    value: Wi-Fi and USB port. No network cable
+    confidence: sourced
+    sources:
+      - x2d-specs
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: Bambu Lab X2D review; 3D Printing Industry: Bambu Lab launches X2D; Bambu
+      Lab: X2D technical specifications.'
+  mcu:
+    value: Dual-core Cortex-M4 and Cortex-M7 for motion, quad-core ARM for the rest
+    confidence: sourced
+    sources:
+      - x2d-specs
+  display:
+    value: 5 in touchscreen, 1280 × 720
+    confidence: sourced
+    sources:
+      - x2d-specs
+workflow:
+  - step: Slicing
+    text: Bambu Studio. Other slicers that write G-code also work, but some functions may be missing, says Bambu Lab.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, the phone app or the computer program.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-x2d
+    title: 'Tom''s Hardware: Bambu Lab X2D review'
+    url: https://www.tomshardware.com/3d-printing/bambu-lab-x2d-review
+    kind: review
+    date: '2026-04-14'
+    note: Read 2026-12-24.
+  - id: tpi-x2d
+    title: '3D Printing Industry: Bambu Lab launches X2D'
+    url: https://3dprintingindustry.com/news/bambu-lab-launches-x2d-dual-nozzle-3d-printer-targeting-reduced-post-processing-and-material-waste-251005/
+    kind: review
+    date: '2026-04-28'
+    note: Read 2026-12-24.
+  - id: x2d-specs
+    title: 'Bambu Lab: X2D technical specifications'
+    url: https://bambulab.com/en/x2d/specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

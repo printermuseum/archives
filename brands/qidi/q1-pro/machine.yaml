@@ -1,0 +1,180 @@
+id: q1-pro
+brand: qidi
+name: Q1 Pro
+tagline: A 245 mm printer with a chamber heater, 2024
+summary: An enclosed CoreXY printer with its own heater for the chamber, up to 60 °C. The nozzle reaches 350 °C. It runs
+  Klipper with the normal web page open to the user. It has a camera and two Z motors. Tom's Hardware liked it and questioned
+  the heater.
+released:
+  value: 2024-03
+  display: By March 2024
+  confidence: sourced
+  sources:
+    - q1-pro-page
+  note: On sale in the shop on 20 March 2024. No launch notice was read.
+price:
+  value: 599
+  display: US$599
+  unit: USD
+  confidence: sourced
+  sources:
+    - q1-pro-page
+    - toms-q1
+    - fab-q1
+  note: The list price. It sold for US$469 from the start.
+successor: q2
+kinematics: corexy
+frame: Steel inside a plastic shell
+key_facts:
+  - value: 60 °C
+    label: heated chamber
+  - value: 350 °C
+    label: hot end
+  - value: US$599
+    label: list price
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 245
+          y: 245
+          z: 245
+        display: 245 × 245 × 245 mm
+        sources:
+          - q1-pro-page
+      - value:
+          x: 245
+          y: 245
+          z: 240
+        display: 245 × 245 × 240 mm
+        sources:
+          - toms-q1
+  bed:
+    value: Heated, coated steel plate that bends
+    confidence: sourced
+    sources:
+      - toms-q1
+  bed_levelling:
+    value: Automatic, with two sensors
+    confidence: sourced
+    sources:
+      - fab-q1
+      - toms-q1
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-q1
+      - fab-q1
+    note: Two metals.
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: qidi3d.com: Q1 Pro; Tom''s Hardware: QIDI Q1 Pro review; Fabbaloo: QIDI Tech Q1 Pro.'
+  extruder:
+    value: Direct drive, two gears, 9.5:1
+    confidence: sourced
+    sources:
+      - fab-q1
+      - toms-q1
+  max_hotend_temp:
+    value: 350
+    display: 350 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - q1-pro-page
+      - toms-q1
+      - fab-q1
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - fab-q1
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - fab-q1
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 17
+    display: 17 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - toms-q1
+  footprint:
+    value: 477 × 467 × 489 mm
+    confidence: sourced
+    sources:
+      - toms-q1
+  connectivity:
+    value: Network cable, Wi-Fi and USB stick
+    confidence: sourced
+    sources:
+      - toms-q1
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: qidi3d.com: Q1 Pro; Tom''s Hardware: QIDI Q1 Pro review; Fabbaloo: QIDI Tech Q1 Pro.'
+  display:
+    value: 4.3 in colour touchscreen
+    confidence: sourced
+    sources:
+      - toms-q1
+  motion:
+    value: Two Z motors
+    confidence: sourced
+    sources:
+      - fab-q1
+safety:
+  - text: Tom's Hardware wrote in April 2024 that the chamber heater is not marked as hot or hazardous, and that reaching into it
+      with a metal tool while it is on could give an electric shock. A grid covers it. Some users feel it is too dangerous.
+    sources:
+      - toms-q1
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-q1
+    note: With the Fluidd web page.
+workflow:
+  - step: Slicing
+    text: QIDI Slicer, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network from the Klipper web page (Fluidd), or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: q1-pro-page
+    title: 'qidi3d.com: Q1 Pro (archived)'
+    url: https://web.archive.org/web/20240320153116/https://qidi3d.com/products/q1-pro-3d-printer
+    kind: manufacturer
+    date: '2024-03-20'
+    note: Read 2026-12-24.
+  - id: toms-q1
+    title: 'Tom''s Hardware: QIDI Q1 Pro review'
+    url: https://www.tomshardware.com/3d-printing/qidi-tech-q1-pro-review
+    kind: review
+    date: '2024-04-23'
+    note: Read 2026-12-24.
+  - id: fab-q1
+    title: 'Fabbaloo: QIDI Tech Q1 Pro'
+    url: https://www.fabbaloo.com/news/qidi-techs-q1-pro-a-consumer-3d-printer-with-active-chamber-heating
+    kind: review
+    date: '2024-06-17'
+    note: Read 2026-12-24.

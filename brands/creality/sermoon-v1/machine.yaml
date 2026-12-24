@@ -1,0 +1,196 @@
+id: sermoon-v1
+brand: creality
+name: Sermoon V1
+tagline: A small closed printer for homes and schools, 2022
+summary: A small enclosed printer that comes assembled, with a direct extruder. A sensor stops the print when the door opens.
+  The Pro version adds Wi-Fi and a camera. There is no probe, so levelling is done with a sheet of paper.
+variants:
+  - id: sermoon-v1-pro
+    name: Sermoon V1 Pro
+    differences: US$539. Links to Creality Cloud over Wi-Fi, and has a camera.
+    sources:
+      - fab-four
+      - 3dpi-v1pro
+      - toms-v1pro
+released:
+  value: 2021-12
+  display: December 2021 (announced)
+  confidence: sourced
+  sources:
+    - fab-four
+  note: Announced in December 2021. It was on sale by April 2022.
+price:
+  value: 419
+  display: US$419
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dpi-v1pro
+  note: The plain V1. The V1 Pro cost US$539.
+kinematics: corexy
+kinematics_note: Tom's Hardware says CoreXY. 3D Printing Industry's review says it is a cartesian printer. The bed moves
+  up and down.
+key_facts:
+  - value: 175 × 175 × 165
+    label: build volume, mm
+  - value: US$419
+    label: launch price
+  - value: US$539
+    label: V1 Pro
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality's GitHub pages were not searched for this model.
+  cloud_note: The Wi-Fi link goes through Creality Cloud.
+specs:
+  build_volume:
+    value:
+      x: 175
+      y: 175
+      z: 165
+    display: 175 × 175 × 165 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-v1
+      - toms-v1pro
+      - 3dpi-v1pro
+  bed:
+    value: Heated, spring steel plate with a PC coating
+    confidence: sourced
+    sources:
+      - toms-v1pro
+  bed_levelling:
+    confidence: disputed
+    values:
+      - value: By hand, with a guided routine and a sheet of paper
+        sources:
+          - toms-v1pro
+          - 3dpi-v1pro
+      - value: Needs no levelling
+        sources:
+          - 3dpi-v1
+        note: Creality's claim at launch.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-v1pro
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-v1pro
+  extruder:
+    value: Direct drive, two gears (Sprite)
+    confidence: sourced
+    sources:
+      - 3dpi-v1
+      - toms-v1pro
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 250
+        display: 250 °C
+        sources:
+          - 3dpi-v1
+          - toms-v1pro
+      - value: 245
+        display: 245 °C
+        sources:
+          - 3dpi-v1pro
+  max_bed_temp:
+    value: 80
+    display: 80 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - 3dpi-v1
+      - toms-v1pro
+  max_speed:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Creality announces four new printers; 3D Printing Industry: Sermoon V1 Pro review;
+      3D Printing Industry: the Sermoon V1; Tom''s Hardware: Sermoon V1 Pro review.'
+  layer_height:
+    confidence: disputed
+    values:
+      - value: 0.1 to 0.4 mm
+        sources:
+          - 3dpi-v1
+      - value: 0.2 to 0.4 mm
+        sources:
+          - 3dpi-v1pro
+  weight:
+    value: 11.5
+    display: 11.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - 3dpi-v1pro
+  footprint:
+    confidence: disputed
+    values:
+      - value: 400 × 380 × 430 mm
+        sources:
+          - 3dpi-v1
+          - toms-v1pro
+      - value: 437 × 413 × 649 mm
+        sources:
+          - 3dpi-v1pro
+  connectivity:
+    value: SD card and Wi-Fi
+    confidence: sourced
+    sources:
+      - toms-v1pro
+      - 3dpi-v1pro
+    note: On the V1 Pro.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Creality announces four new printers; 3D Printing Industry: Sermoon V1 Pro review;
+      3D Printing Industry: the Sermoon V1; Tom''s Hardware: Sermoon V1 Pro review.'
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - 3dpi-v1
+  probe:
+    value: None
+    confidence: sourced
+    sources:
+      - toms-v1pro
+workflow:
+  - step: Slicing
+    text: Creality Slicer 4.8, a renamed Cura. It has a profile for this printer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fab-four
+    title: 'Fabbaloo: Creality announces four new printers'
+    url: https://www.fabbaloo.com/news/creality-announces-four-new-3d-printers
+    kind: review
+    date: '2021-12-03'
+    note: Read 2026-12-24.
+  - id: 3dpi-v1pro
+    title: '3D Printing Industry: Sermoon V1 Pro review'
+    url: https://3dprintingindustry.com/news/review-creality-sermoon-v1-pro-an-uncompromisingly-easy-to-use-printer-to-unlock-your-creativity-212728/
+    kind: review
+    date: '2022-07-25'
+    note: Read 2026-12-24.
+  - id: toms-v1pro
+    title: 'Tom''s Hardware: Sermoon V1 Pro review'
+    url: https://www.tomshardware.com/reviews/creality-sermoon-v1-pro
+    kind: review
+    date: '2022-07-30'
+    note: Read 2026-12-24.
+  - id: 3dpi-v1
+    title: '3D Printing Industry: the Sermoon V1'
+    url: https://3dprintingindustry.com/news/creality-targets-consumer-market-with-new-sermoon-v1-3d-printer-207867/
+    kind: review
+    date: '2022-04-18'
+    note: Read 2026-12-24.

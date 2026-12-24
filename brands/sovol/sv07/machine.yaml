@@ -1,0 +1,176 @@
+id: sv07
+brand: sovol
+name: SV07
+tagline: A small bed-slinger with Klipper on a tablet, 2023
+summary: A 220 mm printer that came with Klipper on a separate 5 in touchscreen. Tom's Hardware found it an easy way into
+  Klipper. It has a row of fans on the X beam for fast prints.
+released:
+  value: '2023-05-13'
+  display: 13 May 2023
+  confidence: sourced
+  sources:
+    - sv07-page
+  note: The release time Sovol gave a few days before.
+price:
+  value: 339
+  display: US$339
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-sv07
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 500 mm/s
+    label: claimed top speed
+  - value: Klipper
+    label: firmware, on a 5 in screen
+  - value: US$339
+    label: price, 2023
+flags:
+  open_hardware: unknown
+  open_hardware_note: The Klipper screen's system is on GitHub. No printer files were found in the list of repositories.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv07-page
+      - toms-sv07
+  bed:
+    value: Heated, textured PEI spring steel
+    confidence: sourced
+    sources:
+      - toms-sv07
+  bed_levelling:
+    value: Automatic, with a sensor, and knobs under the bed
+    confidence: sourced
+    sources:
+      - toms-sv07
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv07-page
+    note: Tom's Hardware says it takes Creality K1 nozzles.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv07-page
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - sv07-page
+      - toms-sv07
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - toms-sv07
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv07-page
+      - toms-sv07
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv07-page
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - toms-sv07
+    note: Sovol's page before release suggests 250 mm/s.
+  weight:
+    value: 9.7
+    display: 9.7 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - toms-sv07
+  footprint:
+    value: 460 × 457 × 625 mm
+    confidence: sourced
+    sources:
+      - sv07-page
+      - toms-sv07
+  connectivity:
+    value: USB stick, USB-C, network cable and Wi-Fi
+    confidence: sourced
+    sources:
+      - toms-sv07
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV07 page before release; Tom''s Hardware: Sovol SV07 review; Sovol: list of repositories
+      on GitHub.'
+  display:
+    value: 5 in touchscreen that also runs Klipper
+    confidence: sourced
+    sources:
+      - toms-sv07
+  motion:
+    value: Two Z screws
+    confidence: sourced
+    sources:
+      - toms-sv07
+  psu:
+    value: Meanwell, 24 V, 350 W
+    confidence: sourced
+    sources:
+      - sv07-page
+electronics_note: The review says the start and end G-code in the supplied slicer settings were for Marlin and stopped the
+  print from starting. START_PRINT and END_PRINT fixed it.
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-sv07
+    note: Unchanged Klipper, with full access to its settings, the review says.
+workflow:
+  - step: Slicing
+    text: Any slicer that writes G-code for Klipper.
+    alive: true
+  - step: Printing
+    text: Over Wi-Fi from the web page the printer serves, or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sv07-page
+    title: 'Sovol: SV07 page before release (archived)'
+    url: https://web.archive.org/web/20230508143704/https://sovol3d.com/products/sovol-sv07-klipper-direct-drive-3d-printer-print-speed-250mm-s
+    kind: manufacturer
+    date: '2023-05-08'
+    note: Read 2026-12-24.
+  - id: toms-sv07
+    title: 'Tom''s Hardware: Sovol SV07 review'
+    url: https://www.tomshardware.com/reviews/sovol-sv07
+    kind: review
+    date: '2023-07-30'
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

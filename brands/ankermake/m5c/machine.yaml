@@ -1,0 +1,160 @@
+id: m5c
+brand: ankermake
+name: M5C
+tagline: A US$399 printer with one button and no screen, 2023
+summary: 'A smaller and cheaper M5. It has no screen and no camera: one big button starts a print and a phone app does the
+  rest. It prints up to 500 mm/s with a 300 °C hot end. AnkerMake had taken it off its website by July 2025.'
+released:
+  value: 2023-08
+  display: By August 2023
+  confidence: sourced
+  sources:
+    - toms-m5c
+    - fab-m5c
+  note: Tom's Hardware reviewed it on 21 August 2023.
+discontinued:
+  value: 2025-07
+  display: By July 2025
+  confidence: sourced
+  sources:
+    - fab-end
+  note: Gone from the website when Fabbaloo looked on 28 July 2025. Spare parts and filament were still listed.
+price:
+  value: 399
+  display: US$399
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-m5c
+predecessor: m5
+kinematics: cartesian-bed-y
+key_facts:
+  - value: US$399
+    label: launch price
+  - value: 500 mm/s
+    label: claimed top speed
+  - value: '1'
+    label: button
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
+  cloud_note: The printer has no screen, so it needs the phone app or a computer. If the app still works in 2026 was not
+    checked.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-m5c
+  bed:
+    value: Heated, textured PEI spring steel plate
+    confidence: sourced
+    sources:
+      - toms-m5c
+  bed_levelling:
+    value: Automatic, 49 points, with a pressure sensor at the nozzle
+    confidence: sourced
+    sources:
+      - toms-m5c
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-m5c
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: AnkerMake M5C review; Fabbaloo: introducing the M5C; Fabbaloo: the AnkerMake
+      M5C disappears from the website.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - toms-m5c
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - toms-m5c
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - toms-m5c
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: AnkerMake M5C review; Fabbaloo: introducing the M5C; Fabbaloo: the AnkerMake
+      M5C disappears from the website.'
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - toms-m5c
+      - fab-m5c
+  weight:
+    value: 9.6
+    display: 9.6 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - toms-m5c
+  footprint:
+    value: 466 × 374 × 480 mm
+    confidence: sourced
+    sources:
+      - toms-m5c
+  connectivity:
+    value: Wi-Fi, Bluetooth and USB-C
+    confidence: sourced
+    sources:
+      - toms-m5c
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: AnkerMake M5C review; Fabbaloo: introducing the M5C; Fabbaloo: the AnkerMake
+      M5C disappears from the website.'
+  display:
+    value: None. One button
+    confidence: sourced
+    sources:
+      - toms-m5c
+  probe:
+    value: Pressure sensor at the hot end
+    confidence: sourced
+    sources:
+      - toms-m5c
+workflow:
+  - step: Slicing
+    text: AnkerMake's own slicer, or ready files in the phone app.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-m5c
+    title: 'Tom''s Hardware: AnkerMake M5C review'
+    url: https://www.tomshardware.com/reviews/ankermake-m5c
+    kind: review
+    date: '2023-08-21'
+    note: Read 2026-12-24.
+  - id: fab-m5c
+    title: 'Fabbaloo: introducing the M5C'
+    url: https://www.fabbaloo.com/news/introducing-the-m5c-ankermakes-affordable-high-speed-3d-printer
+    kind: review
+    date: '2023-08-31'
+    note: Read 2026-12-24.
+  - id: fab-end
+    title: 'Fabbaloo: the AnkerMake M5C disappears from the website'
+    url: https://www.fabbaloo.com/news/ankermake-m5c-disappears-from-website-signaling-end-of-ankers-3d-printing-venture
+    kind: review
+    date: '2025-07-28'
+    note: Read 2026-12-24.

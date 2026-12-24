@@ -1,0 +1,190 @@
+id: raptor-2
+brand: formbot
+name: Raptor 2.0
+tagline: A 400 mm printer with unsafe bed wiring, by 2019
+summary: 'A large printer with linear rails, ball screws and a mains-powered bed. On paper it has everything. Thomas Sanladerer
+  tested it in 2020 and advised against it: weak extruder, shifted layers on large prints, and dangerous mains wiring.'
+variants:
+  - id: '700'
+    name: Raptor 2.0 700 mm
+    differences: 400 × 400 × 700 mm, US$1,299.
+    sources:
+      - trex3-page
+released:
+  value: 2019-07
+  display: By July 2019
+  confidence: sourced
+  sources:
+    - trex3-page
+  note: Listed in the shop on 18 July 2019.
+price:
+  value: 999
+  display: US$999
+  unit: USD
+  confidence: sourced
+  sources:
+    - trex3-page
+  note: In July 2019. Thomas Sanladerer gives US$900 to €1,100.
+predecessor: raptor
+successor: raptor-2-plus
+kinematics: cartesian-bed-y
+kinematics_note: The review describes a moving bed, driven by one motor.
+frame: 40 mm aluminium extrusion
+key_facts:
+  - value: 400 × 400 × 500
+    label: build volume, mm
+  - value: US$999
+    label: price in 2019
+  - value: 230 V
+    label: bed heater
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
+specs:
+  build_volume:
+    value:
+      x: 400
+      y: 400
+      z: 500
+    display: 400 × 400 × 500 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+      - raptor2p-page
+  bed:
+    value: Mains-powered silicone heater, aluminium plate, glued PEI sheet
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+  bed_levelling:
+    value: Automatic, BLTouch
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+      - raptor2p-page
+  nozzle:
+    confidence: needs-source
+    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
+      Vivedino Raptor 2+.'
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
+      Vivedino Raptor 2+.'
+  extruder:
+    value: One
+    confidence: sourced
+    sources:
+      - raptor2p-page
+    note: The review could not go over 5 mm³ of filament per second.
+  hotend:
+    value: Copy of a v6, PTFE-lined
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+    note: The maker claimed 350 °C. The review says that the PTFE lining does not stand much over 250 °C.
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+    note: The maker claimed 150 °C. In the test the glue under the PEI sheet bubbled at that heat, and 120 °C worked.
+  max_speed:
+    confidence: needs-source
+    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
+      Vivedino Raptor 2+.'
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
+      Vivedino Raptor 2+.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
+      Vivedino Raptor 2+.'
+  connectivity:
+    confidence: needs-source
+    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
+      Vivedino Raptor 2+.'
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
+      Vivedino Raptor 2+.'
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+      - raptor2p-page
+  probe:
+    value: BLTouch and filament sensor
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+      - raptor2p-page
+  motion:
+    value: Linear rails, ball screws on Z
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+  psu:
+    value: Mean Well
+    confidence: sourced
+    sources:
+      - raptor2p-page
+safety:
+  - text: Thomas Sanladerer reported in February 2020 that the 230 V cable of the bed runs through a cable chain that it
+      is not made for, and was already wearing. On a printer owned by the channel Vector 3D it had rubbed through to bare
+      wire. The review calls this dangerous.
+    sources:
+      - raptor2-toms3d
+  - text: The same review found that the printed cover over the 230 V parts was not fixed, that one plug had no protective
+      earth connected, and that some safety functions of Marlin were switched off.
+    sources:
+      - raptor2-toms3d
+  - text: The review warns that the PTFE-lined hot end gives off poisonous fumes when it gets much hotter than 250 °C, although
+      it was sold as a 350 °C hot end.
+    sources:
+      - raptor2-toms3d
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - raptor2-toms3d
+    note: A beta of Marlin 2.0.
+model:
+  status: wanted
+sources:
+  - id: trex3-page
+    title: 'formbot3d.com: Vivedino T-Rex 3.0 (archived)'
+    url: https://web.archive.org/web/20190718233846/https://www.formbot3d.com/vivedino-t-rex-30-multi-function-big-size-3d-printer_p0062.html
+    kind: manufacturer
+    date: '2019-07-18'
+    note: Read 2026-12-24.
+  - id: raptor2-toms3d
+    title: 'Thomas Sanladerer: Vivedino Raptor 2 review'
+    url: https://toms3d.org/2020/02/12/vivedino-raptor-2-review/
+    kind: review
+    date: '2020-02-12'
+    note: Read 2026-12-24.
+  - id: raptor2p-page
+    title: 'formbot3d.com: Vivedino Raptor 2+ (archived)'
+    url: https://web.archive.org/web/20210623060514/https://www.formbot3d.com/vivedino-raptor-20-large-3d-printer-with-400x400x500mm-build-size-p0134.html
+    kind: manufacturer
+    date: '2021-06-23'
+    note: Read 2026-12-24.

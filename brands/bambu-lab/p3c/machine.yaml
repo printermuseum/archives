@@ -1,0 +1,192 @@
+id: p3c
+brand: bambu-lab
+name: P3C
+tagline: A smaller tool changer with room for seven tools, 2026
+summary: A smaller and cheaper H3C. It has slots for seven tools and comes with five. The case is not heated, and filament
+  is loaded by hand.
+variants:
+  - id: multi-material
+    name: Multi-Material Combo
+    differences: Adds a 1.75 mm tool, a 2.85 mm tool and a spool of TPU 75A, US$1,299.
+    sources:
+      - toms-p3c
+      - tpi-p3c
+  - id: multi-colorist
+    name: Multi-Colorist Combo
+    differences: Adds two 1.75 mm tools, US$1,269, or US$1,299 from 3 December 2026.
+    sources:
+      - tpi-p3c
+released:
+  value: '2026-11-24'
+  display: 24 November 2026
+  confidence: sourced
+  sources:
+    - toms-p3c
+    - fab-p3c
+price:
+  value: 1149
+  display: US$1,149
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-p3c
+    - tpi-p3c
+  note: With five tools and the AMS 3P filament box.
+kinematics: other
+kinematics_note: The pages read do not name the motion system in words.
+frame: Steel, with a plastic shell
+key_facts:
+  - value: 5 of 7
+    label: tools fitted
+  - value: 256 × 256 × 260
+    label: build volume, mm
+  - value: US$1,149
+    label: launch price
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+specs:
+  build_volume:
+    value:
+      x: 256
+      y: 256
+      z: 260
+    display: 256 × 256 × 260 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - p3c-specs
+      - tpi-p3c
+      - toms-p3c
+  bed:
+    value: Heated, textured PEI spring steel
+    confidence: sourced
+    sources:
+      - toms-p3c
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - toms-p3c
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - p3c-specs
+      - tpi-p3c
+    note: Hardened steel. 0.2, 0.6 and 0.8 mm also fit.
+  filament:
+    value: 1.75
+    display: 1.75 mm, and 2.85 mm with a special tool
+    unit: mm
+    confidence: sourced
+    sources:
+      - p3c-specs
+      - tpi-p3c
+    note: A special tool takes 2.85 mm.
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources:
+      - p3c-specs
+      - toms-p3c
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - p3c-specs
+      - tpi-p3c
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - p3c-specs
+      - tpi-p3c
+  max_speed:
+    value: 1400
+    display: 1400 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - p3c-specs
+    note: Acceleration up to 25,000 mm/s².
+  weight:
+    value: 26.5
+    display: 26.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - p3c-specs
+      - tpi-p3c
+    note: With the filament box.
+  footprint:
+    value: 413 × 538 × 540 mm; 925 mm high with the filament box
+    confidence: sourced
+    sources:
+      - p3c-specs
+      - tpi-p3c
+      - toms-p3c
+  connectivity:
+    confidence: disputed
+    values:
+      - value: Wi-Fi 6 and USB port. No network cable
+        sources:
+          - p3c-specs
+      - value: Wi-Fi, network cable and USB stick
+        sources:
+          - toms-p3c
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: Bambu Lab P3C review; Fabbaloo: Bambu Lab announces the P3C; 3D Printing
+      Industry: Bambu Lab P3C; Bambu Lab: P3C technical specifications.'
+  mcu:
+    value: Cortex-M4 and Cortex-M7 for motion, quad-core ARM for the rest
+    confidence: sourced
+    sources:
+      - p3c-specs
+  display:
+    value: 5 in touchscreen, 854 × 480
+    confidence: sourced
+    sources:
+      - p3c-specs
+workflow:
+  - step: Slicing
+    text: Bambu Studio. Other slicers that write G-code also work, but some functions may be missing, says Bambu Lab.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, the phone app or the computer program.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-p3c
+    title: 'Tom''s Hardware: Bambu Lab P3C review'
+    url: https://www.tomshardware.com/3d-printing/bambu-lab-p3c-review
+    kind: review
+    date: '2026-11-24'
+    note: Read 2026-12-24.
+  - id: tpi-p3c
+    title: '3D Printing Industry: Bambu Lab P3C'
+    url: https://3dprintingindustry.com/news/bambu-lab-p3c-technical-specifications-and-pricing-257229/
+    kind: review
+    date: '2026-11-25'
+    note: Read 2026-12-24.
+  - id: fab-p3c
+    title: 'Fabbaloo: Bambu Lab announces the P3C'
+    url: https://www.fabbaloo.com/news/bambu-lab-actually-announces-the-p3c-3d-printer
+    kind: review
+    date: '2026-11-25'
+    note: Read 2026-12-24.
+  - id: p3c-specs
+    title: 'Bambu Lab: P3C technical specifications'
+    url: https://bambulab.com/en/p3c/specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

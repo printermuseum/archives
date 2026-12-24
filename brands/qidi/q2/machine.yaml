@@ -1,0 +1,195 @@
+id: q2
+brand: qidi
+name: Q2
+tagline: A 270 mm printer with a heated chamber, 2025
+summary: An enclosed CoreXY printer that followed the Q1 Pro. It has more build space, a 65 °C chamber and a 370 °C nozzle.
+  The nozzle touches the bed to level it. A box for four filaments was sold with it as the Combo.
+variants:
+  - id: q2-combo
+    name: Q2 Combo
+    differences: Comes with the QIDI Box for four filaments, at US$649. The review had trouble with the box.
+    sources:
+      - toms-q2
+released:
+  value: 2025-08
+  display: August 2025
+  confidence: sourced
+  sources:
+    - q2-page
+  note: The shop page went up on 15 August 2025.
+price:
+  value: 499
+  display: US$499
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-q2
+  note: US$649 with the filament box.
+predecessor: q1-pro
+kinematics: corexy
+frame: Steel
+key_facts:
+  - value: 65 °C
+    label: heated chamber
+  - value: 370 °C
+    label: hot end
+  - value: US$499
+    label: price, 2025
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
+specs:
+  build_volume:
+    value:
+      x: 270
+      y: 270
+      z: 256
+    display: 270 × 270 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - q2-page
+      - toms-q2
+  bed:
+    value: Heated, double-sided PEI steel plate
+    confidence: sourced
+    sources:
+      - toms-q2
+  bed_levelling:
+    value: Automatic. The nozzle taps the bed and a load cell feels it
+    confidence: sourced
+    sources:
+      - toms-q2
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - q2-page
+      - toms-q2
+    note: 0.2, 0.6 and 0.8 mm nozzles were on sale too.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - q2-page
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources:
+      - q2-page
+      - toms-q2
+  max_hotend_temp:
+    value: 370
+    display: 370 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - q2-page
+      - toms-q2
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 120
+        display: 120 °C
+        sources:
+          - q2-page
+          - toms-q2
+      - value: 110
+        display: 110 °C
+        sources:
+          - wiki-q2
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - q2-page
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 18.1
+        display: 18.1 kg
+        sources:
+          - q2-page
+        note: Net weight. The page gives 23.5 kg as the weight in its box.
+      - value: 23.5
+        display: 23.5 kg
+        sources:
+          - toms-q2
+  footprint:
+    value: 402 × 438 × 494 mm
+    confidence: sourced
+    sources:
+      - q2-page
+      - toms-q2
+  connectivity:
+    value: Network cable, Wi-Fi and USB
+    confidence: sourced
+    sources:
+      - q2-page
+      - toms-q2
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: qidi3d.com: Q2; Tom''s Hardware: QIDI Q2 Combo review; QIDI wiki: introduction to the
+      Q2.'
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - q2-page
+  probe:
+    value: Load cell
+    confidence: sourced
+    sources:
+      - toms-q2
+  motion:
+    confidence: disputed
+    values:
+      - value: Linear rail on X, rods on Y. Two Z lead screws, each with a motor
+        sources:
+          - q2-page
+          - toms-q2
+      - value: Four Z lead screws on one motor and a belt
+        sources:
+          - wiki-q2
+  psu:
+    value: 350 W, and 280 W for the chamber heater
+    confidence: sourced
+    sources:
+      - q2-page
+workflow:
+  - step: Slicing
+    text: QIDI Studio, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network from QIDI Studio or the Fluidd web page, or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-q2
+    title: 'Tom''s Hardware: QIDI Q2 Combo review'
+    url: https://www.tomshardware.com/3d-printing/qidi-q2-combo-review
+    kind: review
+    date: '2025-11-07'
+    note: Read 2026-12-24.
+  - id: q2-page
+    title: 'qidi3d.com: Q2 (archived)'
+    url: https://web.archive.org/web/20250816162324/https://qidi3d.com/products/qidi-q2
+    kind: manufacturer
+    date: '2025-08-16'
+    note: The page data gives 15 August 2025 as its publish date. Read 2026-12-24.
+  - id: wiki-q2
+    title: 'QIDI wiki: introduction to the Q2'
+    url: https://wiki.qidi3d.com/en/Q2/intro-Q2
+    kind: manufacturer
+    note: Read 2026-12-24.

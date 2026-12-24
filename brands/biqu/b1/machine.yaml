@@ -1,0 +1,144 @@
+id: b1
+brand: biqu
+name: B1
+tagline: A purple Ender-3 rival with BIGTREETECH boards, 2020
+summary: An open kit printer with a BIGTREETECH SKR V1.4 board and a touchscreen that can also work as a classic screen
+  with a knob. It came in purple or black. A USB-C cable carries the wires to the print head.
+released:
+  value: 2020-09
+  display: By September 2020
+  confidence: sourced
+  sources:
+    - b1-shop
+    - b1-manual
+  note: In the shop on 26 September 2020. The manual is from 7 September.
+price:
+  value: 320.42
+  display: US$320.42
+  unit: USD
+  confidence: sourced
+  sources:
+    - b1-shop
+  note: On sale for US$267.
+kinematics: cartesian-bed-y
+kinematics_note: The maker's shop calls it an i3 type.
+frame: Aluminium extrusion
+key_facts:
+  - value: 235 × 235 × 270
+    label: build volume, mm
+  - value: SKR V1.4
+    label: mainboard
+  - value: US$267
+    label: sale price in 2020
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker publishes firmware and printed parts on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 235
+      y: 235
+      z: 270
+    display: 235 × 235 × 270 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - b1-manual
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1; BIQU-B1 user manual, 7 September 2020.'
+  bed_levelling:
+    value: Manual, with help on the screen
+    confidence: sourced
+    sources:
+      - b1-manual
+    note: A sensor for automatic levelling was an option.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - b1-manual
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1; BIQU-B1 user manual, 7 September 2020.'
+  extruder:
+    value: Bowden
+    confidence: sourced
+    sources:
+      - b1-manual
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - b1-manual
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - b1-manual
+  max_speed:
+    value: 100
+    display: 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - b1-manual
+    note: 60 mm/s is normal.
+  layer_height:
+    value: 0.1 to 0.3 mm
+    confidence: sourced
+    sources:
+      - b1-manual
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1; BIQU-B1 user manual, 7 September 2020.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1; BIQU-B1 user manual, 7 September 2020.'
+  connectivity:
+    value: USB cable, microSD and USB stick
+    confidence: sourced
+    sources:
+      - b1-manual
+electronics:
+  mainboard:
+    value: BIGTREETECH SKR V1.4
+    confidence: sourced
+    sources:
+      - b1-shop
+    note: 32-bit.
+  display:
+    value: BIGTREETECH TFT35 B1 V3.0 touchscreen with a knob
+    confidence: sourced
+    sources:
+      - b1-shop
+  psu:
+    value: 24 V, 270 W
+    confidence: sourced
+    sources:
+      - b1-manual
+workflow:
+  - step: Slicing
+    text: Cura, Repetier-Host or Simplify3D.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: b1-shop
+    title: 'biqu.equipment: BIQU B1 (archived)'
+    url: https://web.archive.org/web/20200926172949/https://biqu.equipment/products/biqu-b1-3d-printer-skr-v1-4-32bit-motherboard-tft35-b1-v3-0-dual-operation-system-fdm-impressora-3d-vs-ender3-v2-beginner
+    kind: manufacturer
+    date: '2020-09-26'
+    note: Read 2026-12-24.
+  - id: b1-manual
+    title: BIQU-B1 user manual, 7 September 2020
+    url: https://github.com/bigtreetech/BIQU-B1/blob/HEAD/TF%20card%20data/English/USER%20MANUAL/BIQU-B1%20USER%20MANUAL%2020200907.pdf
+    kind: manufacturer
+    date: '2020-09-07'
+    note: Read 2026-12-24.

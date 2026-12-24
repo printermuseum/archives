@@ -1,0 +1,175 @@
+id: sidewinder-x1
+brand: artillery
+name: Sidewinder X1
+aliases:
+  - SW-X1
+  - Evnovo Sidewinder X1
+tagline: A quiet 300 mm printer with ribbon cables and a mains bed, 2019
+summary: Artillery's first printer, also sold under the older name Evnovo. It has a direct drive extruder, two Z screws
+  and flat ribbon cables. The bed runs on mains power and heats fast. Reviewers liked its prints. Tom Sanladerer warned
+  about the mains wiring of version 4.
+released:
+  value: 2019-01
+  display: January 2019
+  confidence: sourced
+  sources:
+    - about
+  note: The maker says it came to market in January 2019.
+price:
+  value: 430
+  display: About US$430
+  unit: USD
+  confidence: sourced
+  sources:
+    - x1-tom
+  note: About US$430 in December 2020. The maker's shop listed it at US$419 in 2021.
+successor: sidewinder-x2
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion
+key_facts:
+  - value: 300 × 300 × 400
+    label: build volume, mm
+  - value: Mains power
+    label: heated bed
+  - value: Direct drive
+    label: extruder
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker publishes the firmware on GitHub. No drawings were found.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - x1-tom
+      - x1-shop
+  bed:
+    value: Heated on mains power, coated glass
+    confidence: sourced
+    sources:
+      - x1-tom
+      - x1-shop
+  bed_levelling:
+    value: Manual
+    confidence: sourced
+    sources:
+      - x1-tom
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - x1-tom
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: artillery3d.com: about Artillery; Tom Sanladerer: Artillery Sidewinder X1 review; artillery3d.com:
+      Sidewinder X1 V4.'
+  extruder:
+    value: Direct drive, much like the E3D Titan Aero
+    confidence: sourced
+    sources:
+      - x1-tom
+  hotend:
+    value: Volcano type, lined with PTFE
+    confidence: sourced
+    sources:
+      - x1-tom
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - x1-tom
+    note: Tom Sanladerer says 240 °C, or 250 °C at most, before the PTFE is damaged.
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: artillery3d.com: about Artillery; Tom Sanladerer: Artillery Sidewinder X1 review; artillery3d.com:
+      Sidewinder X1 V4.'
+  max_speed:
+    confidence: needs-source
+    note: 'Not on the pages read: artillery3d.com: about Artillery; Tom Sanladerer: Artillery Sidewinder X1 review; artillery3d.com:
+      Sidewinder X1 V4.'
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: artillery3d.com: about Artillery; Tom Sanladerer: Artillery Sidewinder X1 review; artillery3d.com:
+      Sidewinder X1 V4.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: artillery3d.com: about Artillery; Tom Sanladerer: Artillery Sidewinder X1 review; artillery3d.com:
+      Sidewinder X1 V4.'
+  connectivity:
+    value: USB stick
+    confidence: sourced
+    sources:
+      - x1-shop
+electronics:
+  mainboard:
+    value: MKS Gen L, 8-bit
+    confidence: sourced
+    sources:
+      - x1-tom
+    note: On version 4.
+  drivers:
+    value: Quiet drivers
+    confidence: sourced
+    sources:
+      - x1-shop
+  display:
+    value: Colour touchscreen with its own 32-bit board
+    confidence: sourced
+    sources:
+      - x1-tom
+      - x1-shop
+  motion:
+    value: Rollers on V-slot rails, two Z screws
+    confidence: sourced
+    sources:
+      - x1-tom
+      - x1-shop
+safety:
+  - text: Tom Sanladerer reviewed version 4 in December 2020. The 230 V heater mat was coming loose from the glass on arrival,
+      and the sleeve of its cable bent sharply in three places. The review warned that this can start a fire.
+    sources:
+      - x1-tom
+  - text: The same review found a pin that stays live when the printer is switched off, and a frame that was not properly earthed.
+    sources:
+      - x1-tom
+firmware:
+  mainboard:
+    name: Marlin 1.1.9
+    confidence: sourced
+    sources:
+      - x1-tom
+    note: On version 4.
+workflow:
+  - step: Slicing
+    text: The box came with Repetier-Host and Slic3r profiles.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: about
+    title: 'artillery3d.com: about Artillery (archived)'
+    url: https://web.archive.org/web/20211123134411/https://artillery3d.com/pages/about-artillery-38
+    kind: manufacturer
+    date: '2021-11-23'
+    note: Read 2026-12-24.
+  - id: x1-tom
+    title: 'Tom Sanladerer: Artillery Sidewinder X1 review'
+    url: https://toms3d.org/2020/12/16/artillery-sidewinder-x1-review/
+    kind: review
+    date: '2020-12-16'
+    note: Read 2026-12-24.
+  - id: x1-shop
+    title: 'artillery3d.com: Sidewinder X1 V4 (archived)'
+    url: https://web.archive.org/web/20211117232831/https://artillery3d.com/products/artillery%C2%AE-sidewinder-x1-3d-printer-300x300x400mm-large-plus-size-high-precision-dual-z-axis-sw-x1-tft-touch-screen-v4-version-13
+    kind: manufacturer
+    date: '2021-11-17'
+    note: Read 2026-12-24.

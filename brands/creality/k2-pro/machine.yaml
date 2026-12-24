@@ -1,0 +1,179 @@
+id: k2-pro
+brand: creality
+name: K2 Pro
+tagline: The 300 mm K2 with a heated chamber, 2025
+summary: An enclosed CoreXY printer with a 300 mm cube of space and a chamber that heats to 60 °C. Step-servo motors move
+  X and Y. Two cameras watch the print and the nozzle.
+variants:
+  - id: k2-pro-combo
+    name: K2 Pro Combo
+    differences: Comes with the CFS box for four filaments.
+    sources:
+      - toms-k2pro
+      - fab-k2pro
+released:
+  value: '2025-08-25'
+  display: 25 August 2025
+  confidence: sourced
+  sources:
+    - toms-k2pro
+  note: The release date in the review's table.
+price:
+  value: 799
+  display: US$799
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-k2pro
+  note: US$999 with the filament box. Fabbaloo gave US$1,049 for the set in August 2025.
+kinematics: corexy
+frame: Die-cast aluminium
+key_facts:
+  - value: 300 mm
+    label: build cube
+  - value: 60 °C
+    label: heated chamber
+  - value: US$799
+    label: price, 2025
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality's GitHub pages were not searched for this model.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 300
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2pro
+      - fab-k2pro
+  bed:
+    value: Heated, textured PEI steel plate, one side
+    confidence: sourced
+    sources:
+      - toms-k2pro
+  bed_levelling:
+    value: Automatic, only under the part
+    confidence: sourced
+    sources:
+      - k2-table
+      - fab-k2pro
+      - toms-k2pro
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-k2pro
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: K2 Pro Combo review; creality.com: K2 series, with a table of the K2,
+      K2 Pro and K2 Plus; Fabbaloo: the K2 Pro Combo.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - toms-k2pro
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2pro
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2pro
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - k2-table
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 23.7
+    display: 23.7 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2pro
+  footprint:
+    confidence: disputed
+    values:
+      - value: 445 × 477 × 573 mm
+        sources:
+          - k2-table
+      - value: 445 × 505 × 850 mm
+        sources:
+          - toms-k2pro
+        note: With the filament box on top, by the look of the height.
+  connectivity:
+    value: Wi-Fi, network cable, Creality Cloud and USB stick
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2pro
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: K2 Pro Combo review; creality.com: K2 series, with a table of the K2,
+      K2 Pro and K2 Plus; Fabbaloo: the K2 Pro Combo.'
+  display:
+    value: 4 in touchscreen
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2pro
+  motion:
+    value: Linear rail on X, rods on Y. One Z motor turns two lead screws with a belt
+    confidence: sourced
+    sources:
+      - toms-k2pro
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-k2pro
+    note: The full Fluidd page is there too.
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network, from a USB stick, or through Creality Cloud.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-k2pro
+    title: 'Tom''s Hardware: K2 Pro Combo review'
+    url: https://www.tomshardware.com/3d-printing/creality-k2-pro-combo-review
+    kind: review
+    date: '2025-12-08'
+    note: Read 2026-12-24.
+  - id: fab-k2pro
+    title: 'Fabbaloo: the K2 Pro Combo'
+    url: https://www.fabbaloo.com/news/creality-releases-k2-pro-combo-3d-printer-with-multicolor-cfs-system
+    kind: review
+    date: '2025-08-25'
+    note: Read 2026-12-24.
+  - id: k2-table
+    title: 'creality.com: K2 series, with a table of the K2, K2 Pro and K2 Plus'
+    url: https://www.creality.com/products/k2-series
+    kind: manufacturer
+    note: Read 2026-12-24.

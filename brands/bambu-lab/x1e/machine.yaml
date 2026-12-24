@@ -1,0 +1,178 @@
+id: x1e
+brand: bambu-lab
+name: X1E
+tagline: The X1 for offices, with a network port and a heated case, 2023
+summary: A version of the X1 Carbon for companies. It adds a network port, switches that cut the network, a hotter nozzle
+  and heating for the air inside the case. It works without Bambu Lab's cloud. It was last made on 31 March 2026.
+built_on:
+  relation: derived
+  name: Bambu Lab X1 Carbon
+  machine: bambu-lab/x1-carbon
+  note: Wikipedia calls it a variant of the X1 Carbon for professional use.
+  sources:
+    - wiki
+released:
+  value: '2023-10-10'
+  display: 10 October 2023
+  confidence: sourced
+  sources:
+    - wiki
+discontinued:
+  value: '2026-03-31'
+  display: 31 March 2026
+  confidence: sourced
+  sources:
+    - tpi-end
+  note: Support is promised until March 2031.
+price:
+  confidence: needs-source
+  note: Bambu Lab sent buyers to resellers. Its product page and the 2024 review give no price.
+predecessor: x1-carbon
+successor: x2d
+kinematics: corexy
+frame: Steel, with an aluminium and glass case
+key_facts:
+  - value: 320 °C
+    label: nozzle
+  - value: 60 °C
+    label: heated case
+  - value: RJ45
+    label: network port
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+  cloud_note: It can work fully on the local network without the maker's cloud.
+specs:
+  build_volume:
+    value:
+      x: 256
+      y: 256
+      z: 256
+    display: 256 × 256 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - tpi-x1e
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: Wikipedia: Bambu Lab; 3D Printing Industry: Bambu Lab discontinues the X1 series; 3D Printing
+      Industry: review of the Bambu Lab X1E; Bambu Lab: X1E product page.'
+  bed_levelling:
+    value: Automatic, with a laser sensor
+    confidence: sourced
+    sources:
+      - x1e-page
+    note: Lidar checks the first layer.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - tpi-x1e
+    note: 0.2, 0.6 and 0.8 mm also fit.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - tpi-x1e
+  extruder:
+    value: Hardened steel gears
+    confidence: sourced
+    sources:
+      - tpi-x1e
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - tpi-x1e
+  max_hotend_temp:
+    value: 320
+    display: 320 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - x1e-page
+      - tpi-x1e
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - tpi-x1e
+    note: 110 °C on the 220 V version.
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - x1e-page
+      - tpi-x1e
+    note: Acceleration up to 20 m/s².
+  weight:
+    value: 16
+    display: 16 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - tpi-x1e
+  footprint:
+    value: 389 × 389 × 457 mm
+    confidence: sourced
+    sources:
+      - tpi-x1e
+  connectivity:
+    value: Wi-Fi and a network cable, each with its own switch
+    confidence: sourced
+    sources:
+      - x1e-page
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Wikipedia: Bambu Lab; 3D Printing Industry: Bambu Lab discontinues the X1 series; 3D Printing
+      Industry: review of the Bambu Lab X1E; Bambu Lab: X1E product page.'
+  display:
+    value: 5 in touchscreen
+    confidence: sourced
+    sources:
+      - tpi-x1e
+  motion:
+    value: Carbon fibre rods, two XY motors, one motor for three Z screws
+    confidence: sourced
+    sources:
+      - tpi-x1e
+workflow:
+  - step: Slicing
+    text: Bambu Studio.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wiki
+    title: 'Wikipedia: Bambu Lab'
+    url: https://en.wikipedia.org/wiki/Bambu_Lab
+    kind: community
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: tpi-end
+    title: '3D Printing Industry: Bambu Lab discontinues the X1 series'
+    url: https://3dprintingindustry.com/news/bambu-lab-discontinues-the-x1-series-after-four-years-on-the-market-250791/
+    kind: review
+    date: '2026-04-22'
+    note: Read 2026-12-24.
+  - id: tpi-x1e
+    title: '3D Printing Industry: review of the Bambu Lab X1E'
+    url: https://3dprintingindustry.com/news/review-the-bambu-lab-x1e-a-new-standard-for-desktop-3d-printers-231940/
+    kind: review
+    date: '2024-07-31'
+    note: Read 2026-12-24.
+  - id: x1e-page
+    title: 'Bambu Lab: X1E product page'
+    url: https://bambulab.com/en/x1e
+    kind: manufacturer
+    date: '2026-12-24'
+    note: With a table of the X1E and the X1 Carbon. Read 2026-12-24.

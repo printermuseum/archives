@@ -1,0 +1,120 @@
+id: sv05
+brand: sovol
+name: SV05
+tagline: A direct-drive printer with a box frame, 2022
+summary: A small direct-drive printer in a box-shaped frame, which Sovol calls a cubic structure. Sovol says the frame is
+  stiffer than the usual upright frame and lets it print faster.
+released:
+  value: 2022-07
+  display: July 2022
+  confidence: sourced
+  sources:
+    - sv05-page
+  note: The publish date of the shop page. No launch notice was found.
+price:
+  confidence: needs-source
+  note: The archived shop page has a placeholder price of US$99,999, so it gives no real one.
+kinematics: cartesian-bed-z
+kinematics_note: The page shows a box frame. That the bed moves on Z is read from the frame type; Sovol does not say it
+  in words.
+frame: Box frame
+key_facts:
+  - value: 220 × 220 × 300
+    label: build volume, mm
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol publishes files for this printer on GitHub. Each repository has its own licence, and some name
+    none.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 300
+    display: 220 × 220 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv05-page
+  bed:
+    value: Heated. The plate is 235 × 235 mm
+    confidence: sourced
+    sources:
+      - sv05-page
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - sv05-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv05-page
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV05 shop page; Sovol: list of repositories on GitHub.'
+  extruder:
+    value: Direct drive, metal
+    confidence: sourced
+    sources:
+      - sv05-page
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv05-page
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv05-page
+  max_speed:
+    value: 80
+    display: 80 mm/s suggested
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - sv05-page
+    note: No maximum is given.
+  weight:
+    value: 12.7
+    display: 12.7 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sv05-page
+  footprint:
+    value: 683 × 531 × 534 mm
+    confidence: sourced
+    sources:
+      - sv05-page
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+      - sv05-page
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV05 shop page; Sovol: list of repositories on GitHub.'
+model:
+  status: wanted
+sources:
+  - id: sv05-page
+    title: 'Sovol: SV05 shop page (archived)'
+    url: https://web.archive.org/web/20220810183201/https://sovol3d.com/products/sv05-cubic-structure-direct-drive-3d-printer-220-220-300mm-auto-leveling
+    kind: manufacturer
+    date: '2022-08-10'
+    note: The page data gives 25 July 2022 as its publish date. Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

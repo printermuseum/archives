@@ -1,0 +1,175 @@
+id: h2d
+brand: bambu-lab
+name: H2D
+tagline: Two nozzles, a heated case and an optional laser, 2025
+summary: The first of the large H2 printers. Two nozzles sit side by side on one head. The case can be heated to 65 °C.
+  Versions with a 10 W or 40 W laser also cut and engrave.
+variants:
+  - id: laser
+    name: Laser Full Combo
+    differences: A 10 W or 40 W laser, a cutter, safety windows, a top camera and an emergency stop button.
+    sources:
+      - tpi-h2d
+      - toms-h2d
+released:
+  value: '2025-03-25'
+  display: 25 March 2025
+  confidence: sourced
+  sources:
+    - tpi-h2d
+    - toms-h2d
+  note: The basic printer followed in June 2025.
+price:
+  value: 1899
+  display: US$1,899
+  unit: USD
+  confidence: sourced
+  sources:
+    - tpi-h2d
+    - toms-h2d
+  note: US$2,199 with the AMS 2 Pro box. US$2,799 with the box and a 10 W laser.
+kinematics: corexy
+frame: Aluminium and steel, with plastic and glass panels
+key_facts:
+  - value: '2'
+    label: nozzles
+  - value: 350 °C
+    label: nozzle limit
+  - value: US$1,899
+    label: launch price
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+specs:
+  build_volume:
+    value:
+      x: 325
+      y: 320
+      z: 325
+    display: 325 × 320 × 325 mm (one nozzle)
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2d-specs
+      - tpi-h2d
+    note: Both nozzles together reach 300 × 320 × 320 mm on the maker's current page. The space either nozzle can reach
+      is 350 × 320 × 320 mm.
+  bed:
+    value: Heated, textured PEI spring steel
+    confidence: sourced
+    sources:
+      - toms-h2d
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - toms-h2d
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - tpi-h2d
+    note: Hardened steel. 0.2, 0.6 and 0.8 mm also fit.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2d-specs
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources:
+      - h2d-specs
+      - toms-h2d
+  hotend:
+    value: All metal, two nozzles
+    confidence: sourced
+    sources:
+      - tpi-h2d
+  max_hotend_temp:
+    value: 350
+    display: 350 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - h2d-specs
+      - tpi-h2d
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - h2d-specs
+      - tpi-h2d
+  max_speed:
+    value: 1000
+    display: 1000 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - h2d-specs
+      - tpi-h2d
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 31
+    display: 31 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - h2d-specs
+      - tpi-h2d
+  footprint:
+    value: 492 × 514 × 626 mm
+    confidence: sourced
+    sources:
+      - h2d-specs
+      - tpi-h2d
+  connectivity:
+    value: Wi-Fi and USB stick
+    confidence: sourced
+    sources:
+      - toms-h2d
+    note: The review also lists a network cable.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: 3D Printing Industry: Bambu Lab''s new H2D; Tom''s Hardware: Bambu Lab H2D review; Bambu
+      Lab: H2D technical specifications.'
+  display:
+    value: 5 in touchscreen, 720 × 1280
+    confidence: sourced
+    sources:
+      - h2d-specs
+workflow:
+  - step: Slicing
+    text: Bambu Studio. Other slicers that write G-code also work, but some functions may be missing, says Bambu Lab.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, the phone app or the computer program.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-h2d
+    title: '3D Printing Industry: Bambu Lab''s new H2D'
+    url: https://3dprintingindustry.com/news/bambu-labs-new-h2d-3d-printer-technical-specifications-and-pricing-237763/
+    kind: review
+    date: '2025-03-25'
+    note: Read 2026-12-24.
+  - id: toms-h2d
+    title: 'Tom''s Hardware: Bambu Lab H2D review'
+    url: https://www.tomshardware.com/3d-printing/bambu-lab-h2d-review
+    kind: review
+    date: '2025-03-25'
+    note: Read 2026-12-24.
+  - id: h2d-specs
+    title: 'Bambu Lab: H2D technical specifications'
+    url: https://bambulab.com/en/h2d/tech-specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

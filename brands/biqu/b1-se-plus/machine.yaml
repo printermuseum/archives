@@ -1,0 +1,150 @@
+id: b1-se-plus
+brand: biqu
+name: B1 SE Plus
+tagline: A 310 mm B1 with a metal extruder, 2021
+summary: The large printer of the B1 line, with 310 mm of bed, a metal extruder and automatic levelling. The maker also
+  published firmware for an upgrade to two separate heads.
+released:
+  value: 2021-09
+  display: By September 2021
+  confidence: sourced
+  sources:
+    - se-shop
+  note: In the shop on 23 September 2021.
+price:
+  value: 397.62
+  display: US$397.62
+  unit: USD
+  confidence: sourced
+  sources:
+    - se-shop
+  note: On sale from US$299 in China and US$348.99 in the US.
+predecessor: b1
+kinematics: cartesian-bed-y
+kinematics_note: Seen in the pictures of the manual.
+frame: Aluminium extrusion
+key_facts:
+  - value: 310 × 310 × 340
+    label: build volume, mm
+  - value: US$299
+    label: sale price in 2021
+  - value: 300 W
+    label: power
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker publishes firmware on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 310
+      y: 310
+      z: 340
+    display: 310 × 310 × 340 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - se-manual
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1 SE Plus; BIQU-B1-SE-Plus manual.'
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - se-shop
+      - se-manual
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - se-manual
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1 SE Plus; BIQU-B1-SE-Plus manual.'
+  extruder:
+    value: All metal
+    confidence: sourced
+    sources:
+      - se-shop
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - se-manual
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - se-manual
+  max_speed:
+    value: 100
+    display: 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - se-manual
+    note: 60 mm/s is normal.
+  layer_height:
+    value: 0.1 to 0.3 mm
+    confidence: sourced
+    sources:
+      - se-manual
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1 SE Plus; BIQU-B1-SE-Plus manual.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1 SE Plus; BIQU-B1-SE-Plus manual.'
+  connectivity:
+    value: USB cable, microSD and USB stick
+    confidence: sourced
+    sources:
+      - se-manual
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: biqu.equipment: BIQU B1 SE Plus; BIQU-B1-SE-Plus manual.'
+  mcu:
+    value: 32-bit
+    confidence: sourced
+    sources:
+      - se-shop
+  drivers:
+    value: TMC drivers
+    confidence: sourced
+    sources:
+      - se-shop
+  display:
+    value: Touchscreen with a knob
+    confidence: sourced
+    sources:
+      - se-manual
+  psu:
+    value: 24 V, 300 W
+    confidence: sourced
+    sources:
+      - se-manual
+workflow:
+  - step: Slicing
+    text: Cura, Repetier-Host or Simplify3D.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: se-shop
+    title: 'biqu.equipment: BIQU B1 SE Plus (archived)'
+    url: https://web.archive.org/web/20210923034101/https://www.biqu.equipment/products/biqu-b1-se-plus-3d-printer
+    kind: manufacturer
+    date: '2021-09-23'
+    note: Read 2026-12-24.
+  - id: se-manual
+    title: BIQU-B1-SE-Plus manual
+    url: https://github.com/bigtreetech/BIQU-B1-SE-PLUS/blob/HEAD/TF%20card%20data/BIQU-B1-SE-Plus%20Manual.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

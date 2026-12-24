@@ -1,0 +1,199 @@
+id: k2-plus
+brand: creality
+name: K2 Plus
+tagline: A 350 mm printer with servo motors, 2024
+summary: A large enclosed CoreXY printer with servo motors on every axis, a 350 °C nozzle and a chamber that heats to 60
+  °C. It was the first Creality sold with the CFS filament box. Shipping slipped from the first plan.
+variants:
+  - id: k2-plus-combo
+    name: K2 Plus Combo
+    differences: Comes with the CFS box for four filaments.
+    sources:
+      - k2plus-page
+      - toms-k2plus
+released:
+  value: '2024'
+  confidence: sourced
+  sources:
+    - fab-k2plus
+    - fab-k2delay
+    - fab-k2combo
+  note: Announced in April 2024. Orders were taken from June and delivery was delayed in September. Fabbaloo described the
+    set on 11 November 2024.
+price:
+  value: 1499
+  display: US$1,499
+  unit: USD
+  confidence: sourced
+  sources:
+    - fab-k2delay
+    - toms-k2plus
+  note: With the filament box.
+kinematics: corexy
+frame: Die-cast aluminium
+key_facts:
+  - value: 350 mm
+    label: build cube
+  - value: 350 °C
+    label: hot end
+  - value: US$1,499
+    label: launch price of the set
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality's GitHub pages were not searched for this model.
+specs:
+  build_volume:
+    value:
+      x: 350
+      y: 350
+      z: 350
+    display: 350 × 350 × 350 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2plus
+      - fab-k2combo
+  bed:
+    value: Heated, coated steel plate that bends
+    confidence: sourced
+    sources:
+      - toms-k2plus
+  bed_levelling:
+    value: Automatic. Two Z motors straighten the bed first
+    confidence: sourced
+    sources:
+      - fab-k2combo
+      - toms-k2plus
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-k2plus
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: the K2 Plus announced; Fabbaloo: K2 shipments delayed; Fabbaloo: the K2 Plus
+      Combo; Tom''s Hardware: K2 Plus review; creality.com: K2 series, with a table of the K2, K2 Pro and K2 Plus; creality.com:
+      K2 Plus Combo.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - toms-k2plus
+  max_hotend_temp:
+    value: 350
+    display: 350 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - k2-table
+      - k2plus-page
+      - toms-k2plus
+      - fab-k2combo
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - k2-table
+      - k2plus-page
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - k2-table
+    note: Acceleration up to 30,000 mm/s².
+  weight:
+    value: 35
+    display: 35 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2plus
+  footprint:
+    value: 495 × 515 × 640 mm
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2plus
+  connectivity:
+    value: Wi-Fi, network cable, Creality Cloud and USB stick
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2plus
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: the K2 Plus announced; Fabbaloo: K2 shipments delayed; Fabbaloo: the K2 Plus
+      Combo; Tom''s Hardware: K2 Plus review; creality.com: K2 series, with a table of the K2, K2 Pro and K2 Plus; creality.com:
+      K2 Plus Combo.'
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - k2-table
+      - toms-k2plus
+  motion:
+    value: Step-servo motors on X, Y, Z and the extruder. Two Z motors
+    confidence: sourced
+    sources:
+      - k2-table
+      - fab-k2combo
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-k2plus
+    note: Creality's version.
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network, from a USB stick, or through Creality Cloud.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: k2plus-page
+    title: 'creality.com: K2 Plus Combo'
+    url: https://www.creality.com/products/creality-k2-plus-cfs-combo
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: toms-k2plus
+    title: 'Tom''s Hardware: K2 Plus review'
+    url: https://www.tomshardware.com/3d-printing/creality-k2-plus-review
+    kind: review
+    date: '2025-01-29'
+    note: Read 2026-12-24.
+  - id: fab-k2plus
+    title: 'Fabbaloo: the K2 Plus announced'
+    url: https://www.fabbaloo.com/news/creality-launches-k2-plus-with-multicolor-capabilities
+    kind: review
+    date: '2024-04-11'
+    note: Read 2026-12-24.
+  - id: fab-k2delay
+    title: 'Fabbaloo: K2 shipments delayed'
+    url: https://www.fabbaloo.com/news/creality-delays-k2-3d-printer-shipments
+    kind: review
+    date: '2024-09-18'
+    note: Read 2026-12-24.
+  - id: fab-k2combo
+    title: 'Fabbaloo: the K2 Plus Combo'
+    url: https://www.fabbaloo.com/news/creality-launches-k2-plus-combo-high-speed-servo-driven-3d-printing-for-professionals
+    kind: review
+    date: '2024-11-11'
+    note: Read 2026-12-24.
+  - id: k2-table
+    title: 'creality.com: K2 series, with a table of the K2, K2 Pro and K2 Plus'
+    url: https://www.creality.com/products/k2-series
+    kind: manufacturer
+    note: Read 2026-12-24.

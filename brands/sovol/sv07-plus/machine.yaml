@@ -1,0 +1,132 @@
+id: sv07-plus
+brand: sovol
+name: SV07 Plus
+tagline: The 300 mm version of the SV07, 2023
+summary: A larger SV07 with a 300 mm bed, 350 mm of height and a 600 W power supply. Pre-orders ran in the late summer of
+  2023.
+released:
+  value: 2023-08
+  display: August 2023
+  confidence: sourced
+  sources:
+    - sv07p-page
+  note: Pre-order.
+price:
+  value: 379
+  display: US$379
+  unit: USD
+  confidence: sourced
+  sources:
+    - sv07p-page
+  note: The pre-order price in the US. The page also shows US$499.
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 300 × 300 × 350
+    label: build volume, mm
+  - value: 500 mm/s
+    label: claimed top speed
+  - value: US$379
+    label: pre-order price
+flags:
+  open_hardware: unknown
+  open_hardware_note: Design files were not looked for.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 350
+    display: 300 × 300 × 350 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv07p-page
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV07 Plus pre-order page.'
+  bed_levelling:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV07 Plus pre-order page.'
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv07p-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv07p-page
+  extruder:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV07 Plus pre-order page.'
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv07p-page
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv07p-page
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - sv07p-page
+    note: Sovol suggests 250 mm/s.
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV07 Plus pre-order page.'
+  footprint:
+    value: 632 × 532 × 735 mm
+    confidence: sourced
+    sources:
+      - sv07p-page
+  connectivity:
+    value: USB stick, USB-C and Wi-Fi
+    confidence: sourced
+    sources:
+      - sv07p-page
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV07 Plus pre-order page.'
+  psu:
+    value: Meanwell, 24 V, 600 W
+    confidence: sourced
+    sources:
+      - sv07p-page
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - sv07p-page
+workflow:
+  - step: Slicing
+    text: Any slicer that writes G-code for Klipper.
+    alive: true
+  - step: Printing
+    text: Over Wi-Fi from the web page the printer serves, or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sv07p-page
+    title: 'Sovol: SV07 Plus pre-order page (archived)'
+    url: https://web.archive.org/web/20230903164622/https://sovol3d.com/products/sovol-sv07-plus-large-klipper-3d-printer
+    kind: manufacturer
+    date: '2023-09-03'
+    note: The page data gives 22 August 2023 as its publish date. Read 2026-12-24.

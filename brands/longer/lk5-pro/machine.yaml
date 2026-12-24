@@ -1,0 +1,167 @@
+id: lk5-pro
+brand: longer
+name: LK5 PRO
+tagline: The large printer with diagonal braces, by 2021
+summary: A 300 × 300 × 400 mm printer with two diagonal rods that brace the frame. It has TMC2208 drivers, a coated glass
+  bed and a 4.3 inch touchscreen.
+released:
+  value: 2021-01
+  display: By January 2021
+  confidence: sourced
+  sources:
+    - lk5-angus
+  note: A video review came on 27 January 2021.
+price:
+  value: 339
+  display: US$339
+  unit: USD
+  confidence: sourced
+  sources:
+    - lk5p-page
+  note: In March 2021. The list price was US$389.
+kinematics: cartesian-bed-y
+kinematics_note: The shop page speaks of a gantry and a heated bed but does not name the motion. The LK4 PRO, tested by
+  CNC Kitchen under its Alfawise name, moves its bed back and forth.
+frame: Aluminium with two diagonal rods
+key_facts:
+  - value: 300 × 300 × 400
+    label: build volume, mm
+  - value: Two
+    label: diagonal rods
+  - value: US$339
+    label: price in 2021
+flags:
+  open_hardware: partial
+  open_hardware_note: The shop says the firmware is open source. No drawings were found.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk5p-page
+  bed:
+    value: Heated, coated lattice glass
+    confidence: sourced
+    sources:
+      - lk5p-page
+  bed_levelling:
+    value: By hand. Longer sold a BLTouch as an extra
+    confidence: sourced
+    sources:
+      - lk5p-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk5p-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk5p-page
+  extruder:
+    confidence: needs-source
+    note: 'Not on the pages read: Maker''s Muse: Longer LK5 Pro; longer3d.com: LK5 PRO.'
+  hotend:
+    value: PTFE tube, rated to 280 °C by the maker
+    confidence: sourced
+    sources:
+      - lk5p-page
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - lk5p-page
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Maker''s Muse: Longer LK5 Pro; longer3d.com: LK5 PRO.'
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - lk5p-page
+    note: The maker suggests 60 to 80 mm/s.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - lk5p-page
+  weight:
+    value: 12
+    display: 12 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - lk5p-page
+  footprint:
+    value: 580 × 540 × 663 mm
+    confidence: sourced
+    sources:
+      - lk5p-page
+  connectivity:
+    value: TF card or USB cable
+    confidence: sourced
+    sources:
+      - lk5p-page
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Maker''s Muse: Longer LK5 Pro; longer3d.com: LK5 PRO.'
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+      - lk5p-page
+  display:
+    value: 4.3 in colour touchscreen
+    confidence: sourced
+    sources:
+      - lk5p-page
+  probe:
+    value: Filament sensor
+    confidence: sourced
+    sources:
+      - lk5p-page
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - gh-lgt
+workflow:
+  - step: Slicing
+    text: Cura or Repetier-Host.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: lk5-angus
+    title: 'Maker''s Muse: Longer LK5 Pro'
+    url: https://www.youtube.com/watch?v=kxbV0McVnbs
+    kind: community
+    date: '2021-01-27'
+    note: A video. Only its title and date were used. Read 2026-12-24.
+  - id: lk5p-page
+    title: 'longer3d.com: LK5 PRO (archived)'
+    url: https://web.archive.org/web/20210317145341/https://www.longer3d.com/products/lk5-pro-fdm-3d-printer
+    kind: manufacturer
+    date: '2021-03-17'
+    note: Read 2026-12-24.
+  - id: gh-lgt
+    title: 'GitHub: LONGER3D/Marlin2.0-lgt'
+    url: https://github.com/LONGER3D/Marlin2.0-lgt
+    kind: source-code
+    note: The project page only. The code was not opened. Read 2026-12-24.

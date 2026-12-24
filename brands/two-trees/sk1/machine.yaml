@@ -1,0 +1,163 @@
+id: sk1
+brand: two-trees
+name: SK1
+tagline: An open CoreXY with Klipper and three Z motors, 2023
+summary: 'A metal CoreXY printer with plain Klipper and linear rails. Three Z motors tilt the bed until it is level. Tom''s
+  Hardware called it a Voron Trident with a bit of Bambu Lab: good to tinker with, but short on documentation.'
+released:
+  value: 2023-12
+  display: December 2023
+  confidence: sourced
+  sources:
+    - sk1-fab
+  note: Announced by 29 December 2023.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 559
+      display: US$559
+      sources:
+        - sk1-fab
+      note: December 2023.
+    - value: 599
+      display: US$599
+      sources:
+        - sk1-toms
+      note: List price in March 2024, on sale for US$499.
+kinematics: corexy
+frame: Open, all metal. An enclosure was sold as an extra
+key_facts:
+  - value: 256 × 256 × 256
+    label: build volume, mm
+  - value: '3'
+    label: Z motors that level the bed
+  - value: Klipper
+    label: firmware
+flags:
+  open_hardware: partial
+  open_hardware_note: Tom's Hardware calls it open source. The files themselves were not looked at.
+  cloud_note: No cloud or phone app is needed.
+specs:
+  build_volume:
+    value:
+      x: 256
+      y: 256
+      z: 256
+    display: 256 × 256 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sk1-fab
+      - sk1-toms
+  bed:
+    value: Heated, PEI spring steel plate
+    confidence: sourced
+    sources:
+      - sk1-toms
+  bed_levelling:
+    value: 'Automatic: three motors tilt the bed, then 36 points are measured'
+    confidence: sourced
+    sources:
+      - sk1-fab
+      - sk1-toms
+    note: The last nozzle height is set by hand with a sheet of paper.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sk1-toms
+    note: Hardened steel, of the kind Bambu Lab uses.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sk1-fab
+  extruder:
+    value: Direct drive, dual gear
+    confidence: sourced
+    sources:
+      - sk1-fab
+      - sk1-toms
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sk1-fab
+      - sk1-toms
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Two Trees unveils the SK1; Tom''s Hardware: Two Trees SK1 review.'
+  max_speed:
+    value: 700
+    display: 700 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - sk1-fab
+      - sk1-toms
+    note: The maker recommends 300 mm/s at most.
+  weight:
+    value: 13.3
+    display: 13.3 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sk1-toms
+  footprint:
+    value: 400 × 400 × 530 mm
+    confidence: sourced
+    sources:
+      - sk1-toms
+  connectivity:
+    value: USB, network and Wi-Fi
+    confidence: sourced
+    sources:
+      - sk1-toms
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Two Trees unveils the SK1; Tom''s Hardware: Two Trees SK1 review.'
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - sk1-toms
+  motion:
+    value: Linear rails. Three Z screws, each with a motor
+    confidence: sourced
+    sources:
+      - sk1-fab
+      - sk1-toms
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - sk1-toms
+      - sk1-fab
+workflow:
+  - step: Printing over the network
+    text: Files go to the printer from a computer over Wi-Fi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sk1-fab
+    title: 'Fabbaloo: Two Trees unveils the SK1'
+    url: https://www.fabbaloo.com/news/two-trees-unveils-sk1-a-new-high-speed-corexy-3d-printer-with-powered-bed
+    kind: review
+    date: '2023-12-29'
+    note: Read 2026-12-24.
+  - id: sk1-toms
+    title: 'Tom''s Hardware: Two Trees SK1 review'
+    url: https://www.tomshardware.com/3d-printing/two-trees-sk1-review
+    kind: review
+    date: '2024-03-16'
+    note: Read 2026-12-24.

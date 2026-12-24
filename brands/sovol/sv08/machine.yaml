@@ -1,0 +1,180 @@
+id: sv08
+brand: sovol
+name: SV08
+tagline: A factory-made printer based on the Voron 2.4, 2024
+summary: A CoreXY printer whose whole gantry rises on four belts. Sovol built it on the open Voron 2.4 design and says so.
+  It has moulded parts and goes together in about an hour, says Tom's Hardware. The frame is open; a case was an extra.
+built_on:
+  relation: derived
+  name: Voron 2.4
+  machine: voron/v2-4
+  note: Sovol calls the SV08 a derivative work based on the Voron 2.4. The Voron team turned down a partnership, says Tom's
+    Hardware.
+  sources:
+    - github
+    - toms-sv08
+released:
+  value: 2024-04
+  display: April 2024
+  confidence: sourced
+  sources:
+    - fab-sv08
+  note: Fabbaloo reported the launch on 19 April 2024.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 599
+      display: US$599
+      sources:
+        - toms-sv08
+      note: The normal price in May 2024. It was on sale at US$579.
+    - value: 499
+      display: US$499 and up
+      sources:
+        - fab-sv08
+      note: The lowest price at launch.
+successor: sv08-max
+kinematics: corexy
+kinematics_note: The bed stays still. Four motors lift the gantry and level it.
+key_facts:
+  - value: 350 × 350 × 345
+    label: build volume, mm
+  - value: 700 mm/s
+    label: claimed top speed
+  - value: Voron 2.4
+    label: the design under it
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol publishes files on GitHub under GPL-3.0. It is based on an open design.
+specs:
+  build_volume:
+    value:
+      x: 350
+      y: 350
+      z: 345
+    display: 350 × 350 × 345 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-sv08
+      - github
+  bed:
+    value: Heated, PEI spring steel. The bed does not move
+    confidence: sourced
+    sources:
+      - toms-sv08
+  bed_levelling:
+    value: Automatic. The four corners of the gantry level first, then the bed is mapped
+    confidence: sourced
+    sources:
+      - toms-sv08
+      - fab-sv08
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-sv08
+    note: Hardened steel.
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Sovol launches the SV08; Tom''s Hardware: Sovol SV08 review; Sovol: list of
+      repositories on GitHub.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - toms-sv08
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - toms-sv08
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Sovol launches the SV08; Tom''s Hardware: Sovol SV08 review; Sovol: list of
+      repositories on GitHub.'
+  max_speed:
+    value: 700
+    display: 700 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - toms-sv08
+      - fab-sv08
+    note: Acceleration up to 40,000 mm/s². The review suggests 200 to 300 mm/s for quality.
+  weight:
+    value: 13.3
+    display: 13.3 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - toms-sv08
+  footprint:
+    value: 400 × 400 × 530 mm
+    confidence: sourced
+    sources:
+      - toms-sv08
+  connectivity:
+    value: USB, network cable and Wi-Fi
+    confidence: sourced
+    sources:
+      - toms-sv08
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Sovol launches the SV08; Tom''s Hardware: Sovol SV08 review; Sovol: list of
+      repositories on GitHub.'
+  display:
+    value: Screen with a knob, and the Mainsail web page
+    confidence: sourced
+    sources:
+      - toms-sv08
+  probe:
+    value: Inductive probe, and a pressure sensor on the nozzle
+    confidence: sourced
+    sources:
+      - toms-sv08
+  motion:
+    value: CoreXY belts, and four Z motors with belts
+    confidence: sourced
+    sources:
+      - toms-sv08
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-sv08
+    note: Unchanged Klipper, the review says.
+workflow:
+  - step: Slicing
+    text: Any slicer that writes G-code for Klipper.
+    alive: true
+  - step: Printing
+    text: Over Wi-Fi from the web page the printer serves, or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.
+  - id: toms-sv08
+    title: 'Tom''s Hardware: Sovol SV08 review'
+    url: https://www.tomshardware.com/3d-printing/sovol-sv08-review
+    kind: review
+    date: '2024-05-24'
+    note: Read 2026-12-24.
+  - id: fab-sv08
+    title: 'Fabbaloo: Sovol launches the SV08'
+    url: https://www.fabbaloo.com/news/sovol-launches-new-sv08-3d-printer-large-build-volume-high-speed-and-seven-axis-motion
+    kind: review
+    date: '2024-04-19'
+    note: Read 2026-12-24.

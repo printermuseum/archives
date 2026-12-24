@@ -1,0 +1,144 @@
+id: magneto-x
+brand: peopoly
+name: Magneto X
+tagline: A filament printer moved by magnets, not belts, 2023
+summary: Peopoly's first filament printer. Magnetic linear motors move the head on X and Y, with no belts. Peopoly claims
+  800 mm/s at 0.2 mm layers and 1,200 mm/s at 0.1 mm layers. It runs Klipper and has a 400 mm wide bed.
+released:
+  value: 2023-09
+  display: September 2023 (pre-order)
+  confidence: sourced
+  sources:
+    - magneto-fab
+    - magneto-3dpi
+  note: Pre-orders opened in September 2023. The first printers were to ship in mid-November.
+price:
+  value: 1399
+  display: US$1,399
+  unit: USD
+  confidence: sourced
+  sources:
+    - magneto-fab
+    - magneto-3dpi
+  note: The pre-order price. The normal price was to be US$1,999.
+kinematics: other
+kinematics_note: Linear motors on X and Y, which Peopoly calls MagXY. The motors have full closed-loop control.
+key_facts:
+  - value: MagXY
+    label: linear motors, no belts
+  - value: 400 × 300 × 300
+    label: build volume, mm
+  - value: 22,000 mm/s²
+    label: claimed acceleration
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
+specs:
+  build_volume:
+    value:
+      x: 400
+      y: 300
+      z: 300
+    display: 400 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+      - magneto-fab
+  bed:
+    value: Heated. The buyer screws it on
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+  bed_levelling:
+    value: Automatic, 48 points, with a load cell
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+  nozzle:
+    confidence: needs-source
+    note: A size is not on the pages read. Copper and hardened steel nozzles of the E3D V6 type fit.
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Peopoly Magneto X; 3D Printing Industry: Peopoly launches the Magneto X.'
+  extruder:
+    value: Lancer, 90 N of force
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+  hotend:
+    value: All metal, for E3D V6 nozzles
+    confidence: sourced
+    sources:
+      - magneto-fab
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+      - magneto-fab
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Peopoly Magneto X; 3D Printing Industry: Peopoly launches the Magneto X.'
+  max_speed:
+    value: 1200
+    display: 1200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+      - magneto-fab
+    note: At 0.1 mm layers. 800 mm/s at 0.2 mm layers.
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Peopoly Magneto X; 3D Printing Industry: Peopoly launches the Magneto X.'
+  footprint:
+    value: 550 × 610 × 700 mm
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+  connectivity:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Peopoly Magneto X; 3D Printing Industry: Peopoly launches the Magneto X.'
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Peopoly Magneto X; 3D Printing Industry: Peopoly launches the Magneto X.'
+  probe:
+    value: Load cell
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+  motion:
+    value: Magnetic linear motors on X and Y, 0.003 mm stated precision
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+      - magneto-fab
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - magneto-3dpi
+workflow:
+  - step: Slicing
+    text: OrcaSlicer, PrusaSlicer or Cura.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: magneto-fab
+    title: 'Fabbaloo: Peopoly Magneto X'
+    url: https://www.fabbaloo.com/news/the-need-for-speed-peopolys-magneto-x-achieves-1200mm-s-print-speed
+    kind: review
+    date: '2023-09-26'
+    note: Read 2026-12-24.
+  - id: magneto-3dpi
+    title: '3D Printing Industry: Peopoly launches the Magneto X'
+    url: https://3dprintingindustry.com/news/peopoly-launches-the-worlds-first-maglev-desktop-fff-3d-printer-the-magneto-x-technical-specifications-and-pricing-224861/
+    kind: review
+    date: '2023-09-27'
+    note: Read 2026-12-24.

@@ -1,0 +1,219 @@
+id: plus4
+brand: qidi
+name: Plus4
+aliases:
+  - X-Plus4
+  - Plus 4
+tagline: A 305 mm printer with a heated chamber
+summary: A large enclosed CoreXY printer for nylon and other hot materials. The nozzle goes to 370 °C and the chamber has
+  its own heater. It runs an open version of Klipper. In April 2025 Fabbaloo wrote about several reports of fires, so read
+  the safety note.
+released:
+  value: 2024-09
+  display: September 2024
+  confidence: sourced
+  sources:
+    - plus4-page
+  note: The shop page went up on 20 September 2024.
+price:
+  value: 799
+  display: US$799
+  unit: USD
+  confidence: sourced
+  sources:
+    - plus4-page
+    - toms-plus4
+predecessor: x-plus-3
+kinematics: corexy
+frame: Metal
+key_facts:
+  - value: 305 × 305 × 280
+    label: build volume, mm
+  - value: 370 °C
+    label: hot end
+  - value: US$799
+    label: launch price
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
+  cloud_dead: false
+  cloud_note: QIDI has a cloud service. Tom's Hardware printed from the local web page without registering the printer.
+specs:
+  build_volume:
+    value:
+      x: 305
+      y: 305
+      z: 280
+    display: 305 × 305 × 280 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - plus4-page
+      - toms-plus4
+  bed:
+    value: Heated, double-sided PEI plate that bends
+    confidence: sourced
+    sources:
+      - toms-plus4
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - toms-plus4
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - plus4-page
+      - toms-plus4
+    note: 0.2, 0.6 and 0.8 mm nozzles were on sale too.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - plus4-page
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources:
+      - plus4-page
+      - toms-plus4
+  max_hotend_temp:
+    value: 370
+    display: 370 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - plus4-page
+      - toms-plus4
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 120
+        display: 120 °C
+        sources:
+          - plus4-page
+        note: The shop page of 2024.
+      - value: 100
+        display: 100 °C
+        sources:
+          - toms-plus4
+      - value: 110
+        display: 110 °C
+        sources:
+          - wiki-plus4
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - plus4-page
+  weight:
+    value: 27
+    display: 27 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - plus4-page
+      - toms-plus4
+  footprint:
+    value: 505 × 487 × 550 mm
+    confidence: sourced
+    sources:
+      - plus4-page
+      - toms-plus4
+  connectivity:
+    value: Network cable, Wi-Fi and USB stick
+    confidence: sourced
+    sources:
+      - toms-plus4
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: qidi3d.com: Plus4; Tom''s Hardware: QIDI Plus4 review; QIDI wiki: introduction to the
+      X-Plus4.'
+  display:
+    confidence: disputed
+    values:
+      - value: 5 in touchscreen, 800 × 480
+        sources:
+          - plus4-page
+      - value: 6 in colour touchscreen
+        sources:
+          - toms-plus4
+  motion:
+    value: Two Z motors, each with its own lead screw
+    confidence: sourced
+    sources:
+      - plus4-page
+      - wiki-plus4
+  psu:
+    value: 450 W, and 400 W for the chamber heater
+    confidence: sourced
+    sources:
+      - plus4-page
+electronics_note: The chamber goes to 65 °C on the shop page and to 55 °C in Tom's Hardware's review.
+safety:
+  - text: Several owners reported fires that started with this printer, Fabbaloo wrote in April 2025. One Reddit post describes
+      a fire that destroyed a home. The suspected part is the solid-state relay of the chamber heater; that is a guess,
+      not a finding.
+    sources:
+      - fab-fire
+  - text: In November 2024 QIDI offered replacement parts and a longer warranty, because a part that carries power wore out too
+      fast in 110 V countries. Fabbaloo said in April 2025 that QIDI should think about a recall. No recall was found on the
+      pages read.
+    sources:
+      - a3d-relay
+      - fab-fire
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-plus4
+    note: QIDI's own version, with the Fluidd web page.
+workflow:
+  - step: Slicing
+    text: QIDI Slicer, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network from the Klipper web page (Fluidd), or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: plus4-page
+    title: 'qidi3d.com: Plus4 (archived)'
+    url: https://web.archive.org/web/20240920222231/https://qidi3d.com/products/plus4-3d-printer
+    kind: manufacturer
+    date: '2024-09-20'
+    note: The page data gives 20 September 2024 as its publish date. Read 2026-12-24.
+  - id: toms-plus4
+    title: 'Tom''s Hardware: QIDI Plus4 review'
+    url: https://www.tomshardware.com/3d-printing/qidi-plus4-review
+    kind: review
+    date: '2025-04-18'
+    note: Read 2026-12-24.
+  - id: wiki-plus4
+    title: 'QIDI wiki: introduction to the X-Plus4'
+    url: https://wiki.qidi3d.com/en/X-Plus4/Manual/intro-X-Plus4
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: a3d-relay
+    title: 'All3DP: QIDI offers replacement parts for the Plus4'
+    url: https://all3dp.com/4/plus4-issue-prompts-qidi-tech-to-offer-replacement-parts/
+    kind: review
+    date: '2024-11-07'
+    note: Read 2026-12-24.
+  - id: fab-fire
+    title: 'Fabbaloo: reports of fires with the QIDI Plus4'
+    url: https://www.fabbaloo.com/news/reports-emerge-of-fires-caused-by-qidi-plus-4-3d-printer
+    kind: review
+    date: '2025-04-04'
+    note: Read 2026-12-24.

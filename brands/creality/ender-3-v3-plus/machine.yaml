@@ -1,0 +1,148 @@
+id: ender-3-v3-plus
+brand: creality
+name: Ender 3 V3 Plus
+tagline: The CoreXZ Ender 3 with a 300 mm bed, 2024
+summary: The large Ender 3 V3. It has the same CoreXZ gantry and quick-swap nozzle, with 300 × 300 × 330 mm of space. The
+  bed goes to 100 °C.
+released:
+  value: '2024'
+  confidence: sourced
+  sources:
+    - wiki-creality
+price:
+  confidence: needs-source
+  note: 'Not on the pages read: Wikipedia: Creality; creality.com: Ender-3 V3 Plus.'
+predecessor: ender-3-v3
+kinematics: corexz
+kinematics_note: The bed moves on Y. Two motors drive X and Z together.
+key_facts:
+  - value: 300 × 300 × 330
+    label: build volume, mm
+  - value: CoreXZ
+    label: motion
+  - value: 600 mm/s
+    label: claimed top speed
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality's GitHub pages were not searched for this model.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 330
+    display: 300 × 300 × 330 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3plus-page
+  bed:
+    value: Heated, plate that bends
+    confidence: sourced
+    sources:
+      - v3plus-page
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - v3plus-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3plus-page
+    note: Copper with a hardened steel tip, in one piece with the heat break.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3plus-page
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - v3plus-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v3plus-page
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v3plus-page
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - v3plus-page
+    note: Acceleration up to 20,000 mm/s².
+  layer_height:
+    value: 0.1 to 0.35 mm
+    confidence: sourced
+    sources:
+      - v3plus-page
+  weight:
+    value: 11.5
+    display: 11.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - v3plus-page
+  footprint:
+    value: 410 × 445 × 577 mm
+    confidence: sourced
+    sources:
+      - v3plus-page
+  connectivity:
+    value: USB stick, Wi-Fi and Creality Cloud
+    confidence: sourced
+    sources:
+      - v3plus-page
+electronics:
+  mainboard:
+    value: 32-bit board
+    confidence: sourced
+    sources:
+      - v3plus-page
+  display:
+    value: Colour touchscreen
+    confidence: sourced
+    sources:
+      - v3plus-page
+  psu:
+    value: 350 W
+    confidence: sourced
+    sources:
+      - v3plus-page
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network, from a USB stick, or through Creality Cloud.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wiki-creality
+    title: 'Wikipedia: Creality'
+    url: https://en.wikipedia.org/wiki/Creality
+    kind: community
+    note: Used for model years. Read 2026-12-24.
+  - id: v3plus-page
+    title: 'creality.com: Ender-3 V3 Plus'
+    url: https://www.creality.com/products/creality-ender-3-v3-plus
+    kind: manufacturer
+    note: Read 2026-12-24.
