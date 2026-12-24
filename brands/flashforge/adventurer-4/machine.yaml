@@ -1,0 +1,158 @@
+id: adventurer-4
+brand: flashforge
+name: Adventurer 4
+tagline: A bigger Adventurer with a swappable 265 °C nozzle
+summary: >-
+  The Adventurer 4 is a printer from 2021 with a 220 × 200 × 250 mm build volume. Its nozzle units clip out by hand
+  and come in 240 °C and 265 °C versions. It has a flexible heated plate, a camera and a HEPA filter. The Adventurer 4
+  Lite leaves some of these out.
+released:
+  value: "2021-08"
+  display: By August 2021
+  confidence: sourced
+  sources: [ ad4-fabb ]
+  note: Fabbaloo wrote about it on 30 August 2021. The exact date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ ad4-page ]
+  note: No end-of-sale notice was found.
+price:
+  confidence: needs-source
+  sources: [ ad4-page, ad4-fabb ]
+  note: The pages read give no price.
+variants:
+  - id: adventurer-4-lite
+    name: Adventurer 4 Lite
+    differences: A 240 °C nozzle (265 °C optional), a glass plate, no camera and no HEPA filter.
+    sources: [ ad4-manual, ad4-page ]
+  - id: adventurer-4-pro
+    name: Adventurer 4 Pro
+    differences: A faster version. Fabbaloo gives 200 to 300 mm/s in August 2023. Same build volume.
+    sources: [ ad4p-fabb ]
+predecessor: adventurer-3
+successor: adventurer-5m-pro
+kinematics: other
+kinematics_note: >-
+  The guide has the user lower the build plate, so the bed moves up and down. The pages read do not say how the print
+  head is driven.
+key_facts:
+  - { value: 220 × 200 × 250, label: "build volume, mm" }
+  - { value: 265 °C, label: top nozzle temperature }
+  - { value: HEPA 13, label: air filter }
+specs:
+  build_volume:
+    value: { x: 220, y: 200, z: 250 }
+    display: 220 × 200 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual, ad4-fabb ]
+  bed:
+    value: Heated, with a flexible spring steel sheet
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual ]
+  bed_levelling:
+    value: Nozzle distance set by the user, with a 9-point mode in software
+    confidence: sourced
+    sources: [ ad4-manual ]
+    note: FlashForge calls the platform levelling-free.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (0.3 and 0.6 mm optional)
+    unit: mm
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ad4-page ]
+  extruder:
+    value: Single
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual ]
+  max_hotend_temp:
+    value: 265
+    display: 265 °C (240 °C with the other nozzle unit)
+    unit: °C
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual, ad4-fabb ]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [ ad4-page, ad4-fabb ]
+  max_speed:
+    value: 150
+    display: 10 to 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual ]
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: 500 × 470 × 540 mm
+        sources: [ ad4-page ]
+      - value: 500 × 470 × 550 mm
+        sources: [ ad4-manual ]
+  connectivity:
+    value: USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual ]
+electronics:
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources: [ ad4-page ]
+  psu:
+    value: 320 W, 24 V, 13.3 A
+    confidence: sourced
+    sources: [ ad4-page, ad4-manual ]
+workflow:
+  - step: Slicer
+    text: FlashPrint. FlashForge also names Cura and Slic3r, which need setting up.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From a USB stick, the internal storage, over Wi-Fi or over Ethernet.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ad4-fabb
+    title: "Fabbaloo: The FlashForge Adventurer 4 3D Printer"
+    url: https://www.fabbaloo.com/news/the-flashforge-adventurer-4-3d-printer-many-features-at-a-low-price
+    kind: review
+    date: "2021-08-30"
+    note: Read 2026-12-24.
+  - id: ad4-page
+    title: "FlashForge: Adventurer 4 (archived 20 October 2021)"
+    url: https://web.archive.org/web/20211020033607/http://en.flashforge.com/product-detail/flashforge-adventurer-4-3d-printer
+    kind: manufacturer
+    date: "2021-10-20"
+    note: Read 2026-12-24.
+  - id: ad4-manual
+    title: "FlashForge: Adventurer 4 user guide"
+    url: https://en.fss.flashforge.com/10000/software/39bce40124debce5d13d551a4b463393.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ad4p-fabb
+    title: "Fabbaloo: Hands On with the Flashforge Adventurer 4 Pro"
+    url: https://www.fabbaloo.com/news/hands-on-with-the-flashforge-adventurer-pro-4-part-1
+    kind: review
+    date: "2023-08-11"
+    note: Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

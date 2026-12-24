@@ -1,0 +1,234 @@
+id: adventurer-3
+brand: flashforge
+name: Adventurer 3
+aliases:
+  - Adventurer III
+tagline: A small enclosed printer with a nozzle that clips out by hand
+summary: >-
+  The Adventurer 3 is a small enclosed printer from 2018, sold for US$449 in the US. Its nozzle comes out by hand, its
+  heated plate bends to free the print, and it has a camera. An owner describes the Monoprice Voxel as the same
+  printer under another name. It is not the Adventurer III that FlashForge sold in 2013.
+released:
+  value: "2018-01"
+  display: 2018 (shown at CES in January)
+  confidence: sourced
+  sources: [ ad3-review, ad3-page-2018 ]
+  note: FlashForge's page for it was up by 20 April 2018.
+discontinued:
+  value: "2022-06"
+  display: By June 2022 (US shop)
+  confidence: sourced
+  sources: [ c4-usa ]
+  note: FlashForge USA marked it as discontinued on 30 June 2022 and went on with the Adventurer 3 V2.
+price:
+  value: 449
+  display: US$449 in 2019
+  confidence: sourced
+  sources: [ ad3-usa-2019, ad3-review ]
+variants:
+  - id: adventurer-3-lite
+    name: Adventurer 3 Lite
+    differences: A version named on FlashForge USA's site. The pages read do not say what it leaves out.
+    sources: [ discont-2023 ]
+  - id: adventurer-3-v2
+    name: Adventurer 3 V2
+    differences: A later version, still sold by FlashForge USA in March 2023. The pages read do not say what changed.
+    sources: [ discont-2023 ]
+successor: adventurer-4
+kinematics: cartesian-bed-y
+kinematics_note: The print head moves in X and Z. The bed moves in Y.
+frame: Enclosed, ABS and PC plastic body
+key_facts:
+  - { value: 150 × 150 × 150, label: "build volume, mm" }
+  - { value: US$449, label: "price, 2019" }
+  - { value: 2 MP, label: camera }
+specs:
+  build_volume:
+    value: { x: 150, y: 150, z: 150 }
+    display: 150 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ad3-usa-2019, ad3-review ]
+  bed:
+    value: Heated, flexible and removable plate
+    confidence: sourced
+    sources: [ ad3-usa-2019, ad3-review ]
+  bed_levelling:
+    value: No bed levelling step, only a Z offset
+    confidence: sourced
+    sources: [ ad3-review ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ad3-usa-2019, ad3-page-2021 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA and ABS
+    unit: mm
+    confidence: sourced
+    sources: [ ad3-page-2021 ]
+  extruder:
+    value: Single, Bowden
+    confidence: sourced
+    sources: [ ad3-review ]
+  hotend:
+    value: Nozzle unit that clips out by hand
+    confidence: sourced
+    sources: [ ad3-usa-2019, ad3-review ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources: [ ad3-page-2021 ]
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [ ad3-usa-2019 ]
+  max_speed:
+    value: 100
+    display: 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ ad3-usa-2019 ]
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ ad3-usa-2019 ]
+  weight:
+    value: 9
+    display: 9 kg
+    unit: kg
+    confidence: sourced
+    sources: [ ad3-usa-2019, ad3-page-2021 ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: 388 × 380 × 405 mm
+        sources: [ ad3-usa-2019 ]
+      - value: 388 × 340 × 405 mm
+        sources: [ ad3-page-2021 ]
+    note: The two pages differ on the depth.
+  connectivity:
+    value: USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ ad3-usa-2019 ]
+    note: The 2021 page also names FlashCloud and PolarCloud. Whether those services still work was not checked.
+electronics:
+  display:
+    value: 2.8 in touchscreen
+    confidence: sourced
+    sources: [ ad3-page-2021 ]
+  psu:
+    value: 150 W, 24 V, 6.25 A
+    confidence: sourced
+    sources: [ ad3-page-2021 ]
+electronics_note: >-
+  No page read names the mainboard. The firmware package for version 1.3.2 includes a Linux kernel, so the printer
+  runs Linux.
+firmware:
+  mainboard:
+    name: FlashForge Adventurer 3 firmware
+    version: "1.3.2"
+    confidence: sourced
+    sources: [ ad3-fw ]
+    note: >-
+      The newest version found, dated 16 December 2021, not the one it shipped with. The package holds software 1.3.2,
+      control 2.1.0 and a Linux kernel.
+    rollback_file: firmware-1-3-2
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From a USB stick, the internal storage, over Wi-Fi or over Ethernet.
+    alive: true
+workflow_note: >-
+  One owner reports that newer firmware refuses .g files made in Cura with a "file format error". This was not
+  confirmed by FlashForge.
+model:
+  status: wanted
+sources:
+  - id: ad3-review
+    title: "3D Printing Industry: Review, the FlashForge Adventurer 3"
+    url: https://3dprintingindustry.com/news/review-the-flashforge-adventurer-3-reliable-high-quality-3d-printing-for-449-159261/
+    kind: review
+    date: "2019-07-31"
+    note: Also says the Dremel 3D45 is made by FlashForge. Read 2026-12-24.
+  - id: ad3-page-2018
+    title: "FlashForge: Adventurer 3 (archived 22 April 2018)"
+    url: https://web.archive.org/web/20180422004937/http://www.flashforge.com:80/adventurer-3/
+    kind: manufacturer
+    date: "2018-04-22"
+    note: Read 2026-12-24.
+  - id: c4-usa
+    title: "FlashForge USA: Creator 4 (archived 30 June 2022)"
+    url: https://web.archive.org/web/20220630004623/https://flashforge-usa.com/pages/flashforge-creator-4-interchangeable-independent-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2022-06-30"
+    note: Its menu marks the Adventurer 3, Guider 2, Guider 2S and Inventor as discontinued. Read 2026-12-24.
+  - id: discont-2023
+    title: "FlashForge USA: parts for discontinued printers (archived 22 March 2023)"
+    url: https://web.archive.org/web/20230322052731/https://flashforge-usa.com/pages/parts-for-discontinued-printers
+    kind: manufacturer
+    date: "2023-03-22"
+    note: Used for the list of models in its menu. Read 2026-12-24.
+  - id: ad3-usa-2019
+    title: "FlashForge USA: Adventurer 3 (archived 21 March 2019)"
+    url: https://web.archive.org/web/20190321072745/https://flashforge-usa.com/products/adventurer-3
+    kind: manufacturer
+    date: "2019-03-21"
+    note: Read 2026-12-24.
+  - id: ad3-page-2021
+    title: "FlashForge: Adventurer 3 (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207115336/http://en.flashforge.com/product-detail/flashforge-adventurer-3-3d-printer
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
+  - id: ad3-fw
+    title: "FlashForge: Adventurer 3 firmware package 1.3.2"
+    url: https://en.fss.flashforge.com/10000/software/7a14229ef143d57578aac22c0927b6e3.zip
+    kind: manufacturer
+    date: "2021-12-16"
+    note: The list of files in the package was read. It was not run. Read 2026-12-24.
+  - id: voxel-bradford
+    title: "Andy Bradford: Using the Monoprice Voxel (FlashForge Adventurer 3) with Ultimaker Cura"
+    url: https://andybradford.dev/2020/01/12/using-the-monoprice-voxel-with-ultimaker-cura/
+    kind: community
+    date: "2020-01-12"
+    note: An owner, who calls the Voxel a rebranded Adventurer 3. Read 2026-12-24.
+  - id: voxel-manual
+    title: "Monoprice: MP Voxel 3D Printer manual, 22 August 2018"
+    url: https://web.archive.org/web/20190711224242/http://downloads.monoprice.com:80/files/manuals/33820_Manual_180822.pdf
+    kind: manufacturer
+    date: "2018-08-22"
+    note: >-
+      Names the software MP FlashPrint and the .gx and .g file types. It does not name FlashForge as the maker. Read
+      2026-12-24.
+  - id: rex-status
+    title: "3DPrinterStatus: readme"
+    url: https://github.com/ohAnd/3DPrinterStatus
+    kind: community
+    note: Says the Bresser REX identifies itself on the network as a Flashforge Adventurer III. Read 2026-12-24.
+  - id: rex-page
+    title: "Bresser: REX WLAN 3D printer (archived 1 March 2024)"
+    url: https://web.archive.org/web/20240301211647/https://www.bresser.de/Electronics/3D-Druck/3D-Drucker/BRESSER-REX-WLAN-3D-Drucker-mit-Kamera.html
+    kind: manufacturer
+    date: "2024-03-01"
+    note: Its size, weight and build volume match the Adventurer 3. It does not name FlashForge. Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

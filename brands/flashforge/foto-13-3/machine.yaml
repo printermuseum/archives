@@ -1,0 +1,91 @@
+id: foto-13-3
+brand: flashforge
+name: Foto 13.3
+tagline: A large LCD resin printer, 400 mm tall inside
+summary: >-
+  The Foto 13.3 is the large LCD resin printer in the Foto line. It has a 4K monochrome screen and prints 292 × 165 ×
+  400 mm. The Z axis has two linear guides and a ball screw.
+released:
+  confidence: needs-source
+  sources: [ foto133-page ]
+  note: FlashForge's page for it was up by 20 October 2021. The release date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ foto133-page ]
+  note: No end-of-sale notice was found.
+price:
+  confidence: needs-source
+  sources: [ foto133-page ]
+  note: The FlashForge pages read give no price.
+process: resin-lcd
+kinematics: resin-vat
+key_facts:
+  - { value: 292 × 165 × 400, label: "build volume, mm" }
+  - { value: 4K, label: monochrome screen }
+  - { value: 35.5 kg, label: weight }
+specs:
+  build_volume:
+    value: { x: 292, y: 165, z: 400 }
+    display: 292 × 165 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [ foto133-page ]
+  layer_height:
+    value: 0.05
+    display: 0.05 to 0.15 mm
+    unit: mm
+    confidence: sourced
+    sources: [ foto133-page ]
+  footprint:
+    value: 380 × 380 × 685 mm
+    confidence: sourced
+    sources: [ foto133-page ]
+  weight:
+    value: 35.5
+    display: 35.5 kg
+    unit: kg
+    confidence: sourced
+    sources: [ foto133-page ]
+  connectivity:
+    value: USB and Ethernet
+    confidence: sourced
+    sources: [ foto133-page ]
+  max_speed:
+    value: 30
+    display: 10 to 30 mm/h
+    unit: mm/h
+    confidence: sourced
+    sources: [ foto133-page ]
+  light_source:
+    value: UV light behind an LCD screen
+    confidence: sourced
+    sources: [ foto133-page ]
+  screen:
+    value: 4K monochrome
+    confidence: sourced
+    sources: [ foto133-page ]
+electronics:
+  display:
+    value: 4.5 in touchscreen
+    confidence: sourced
+    sources: [ foto133-page ]
+  psu:
+    value: 150 W
+    confidence: sourced
+    sources: [ foto133-page ]
+workflow:
+  - step: Slicer
+    text: FlashDLPrint, FlashForge's own slicer for resin printers.
+    alive: true
+  - step: Print file
+    text: .svgx, written by FlashDLPrint.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: foto133-page
+    title: "FlashForge: Foto 13.3 (archived 20 October 2021)"
+    url: https://web.archive.org/web/20211020043546/http://en.flashforge.com/product-detail/flashforge-foto-13-3-lcd-3d-printer
+    kind: manufacturer
+    date: "2021-10-20"
+    note: Read 2026-12-24.

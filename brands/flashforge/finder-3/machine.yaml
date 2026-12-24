@@ -1,0 +1,138 @@
+id: finder-3
+brand: flashforge
+name: Finder 3
+tagline: The Finder with a heated bed and direct drive
+summary: >-
+  The Finder 3 is the later Finder. It has a larger build volume of 190 × 195 × 200 mm, a heated bed up to 110 °C and
+  a direct drive extruder that reaches 260 °C. It prints PLA, PETG and TPU, where the first Finder prints PLA only.
+released:
+  confidence: needs-source
+  sources: [ fi3-page ]
+  note: FlashForge's page for it was up by 7 July 2022. The release date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ fi-live ]
+  note: No end-of-sale notice was found. The download center still lists its files.
+price:
+  confidence: needs-source
+  sources: [ fi3-page ]
+  note: The FlashForge page read gives no price.
+predecessor: finder
+kinematics: cartesian-bed-z
+kinematics_note: The guide shows X, Y and Z rails and has the user raise and lower the build plate.
+key_facts:
+  - { value: 190 × 195 × 200, label: "build volume, mm" }
+  - { value: 260 °C, label: top nozzle temperature }
+  - { value: 110 °C, label: top bed temperature }
+specs:
+  build_volume:
+    value: { x: 190, y: 195, z: 200 }
+    display: 190 × 195 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [ fi3-page, fi3-manual ]
+  bed:
+    value: Heated, removable
+    confidence: sourced
+    sources: [ fi3-page, fi3-manual ]
+    note: The guide's parts list shows a glass platform.
+  bed_levelling:
+    value: Assisted, with levelling nuts
+    confidence: sourced
+    sources: [ fi3-page, fi3-manual ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ fi3-page, fi3-manual ]
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA, PETG and TPU
+    unit: mm
+    confidence: sourced
+    sources: [ fi3-manual ]
+  extruder:
+    value: Single, direct drive
+    confidence: sourced
+    sources: [ fi3-page ]
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources: [ fi3-page, fi3-manual ]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [ fi3-page, fi3-manual ]
+  max_speed:
+    value: 180
+    display: 180 mm/s (50 to 80 mm/s normally)
+    unit: mm/s
+    confidence: sourced
+    sources: [ fi3-page, fi3-manual ]
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ fi3-manual ]
+  connectivity:
+    value: USB stick and Wi-Fi
+    confidence: sourced
+    sources: [ fi3-manual ]
+electronics:
+  display:
+    value: 4.3 in colour touchscreen
+    confidence: sourced
+    sources: [ fi3-page, fi3-manual ]
+  psu:
+    value: 350 W, 24 V
+    confidence: sourced
+    sources: [ fi3-manual ]
+firmware:
+  mainboard:
+    name: FlashForge Finder 3 firmware
+    version: "1.2.6-2.1"
+    confidence: sourced
+    sources: [ fi-live ]
+    note: The version on the download center. The package was not downloaded.
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026. The guide also names Cura and Simplify3D.
+    alive: true
+  - step: Print file
+    text: .gx, .g and .gcode.
+    alive: true
+  - step: Printing
+    text: From a USB stick, the internal storage, or over Wi-Fi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fi3-page
+    title: "FlashForge: Finder 3 (archived 7 July 2022)"
+    url: https://web.archive.org/web/20220707113532/http://en.flashforge.com/product-detail/flashforge-finder-3-3d-printer
+    kind: manufacturer
+    date: "2022-07-07"
+    note: Read 2026-12-24.
+  - id: fi-live
+    title: "FlashForge: Finder series downloads"
+    url: https://www.flashforge.com/blogs/download-material-profiles/finder-series
+    kind: manufacturer
+    note: Links the firmware packages and guides. Read 2026-12-24.
+  - id: fi3-manual
+    title: "FlashForge: Finder 3 user guide"
+    url: https://en.fss.flashforge.com/10000/software/94058afac18030da2504e21e78b504db.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

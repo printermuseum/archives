@@ -1,0 +1,188 @@
+id: inventor
+brand: flashforge
+name: Inventor
+tagline: A Dreamer-size dual extruder printer with a camera
+summary: >-
+  The Inventor is a dual extruder printer close in size to the Dreamer, with 20 mm more build height, a camera and
+  recovery after a power cut. Owners' firmware lists the same mainboard for both. Monoprice sold a printer called the
+  Inventor 1 that takes the same owners' firmware.
+released:
+  confidence: needs-source
+  sources: [ inv-page-2017 ]
+  note: FlashForge's page for it was up by 2 May 2017. The release date was not found.
+discontinued:
+  value: "2022-06"
+  display: By June 2022 (US shop)
+  confidence: sourced
+  sources: [ c4-usa ]
+  note: FlashForge USA marked it as discontinued on 30 June 2022. The download center still lists its files.
+price:
+  value: 959
+  display: US$959 in September 2020
+  confidence: sourced
+  sources: [ inv-usa ]
+  note: The launch price was not found.
+kinematics: cartesian-bed-z
+kinematics_note: The guide has nuts under the build platform, which moves up and down.
+key_facts:
+  - { value: 230 × 150 × 160, label: "build volume, mm" }
+  - { value: "2", label: extruders }
+  - { value: US$959, label: "price, 2020" }
+specs:
+  build_volume:
+    value: { x: 230, y: 150, z: 160 }
+    display: 230 × 150 × 160 mm
+    unit: mm
+    confidence: sourced
+    sources: [ inv-manual, inv-usa ]
+  bed_levelling:
+    value: Manual, nuts under the platform
+    confidence: sourced
+    sources: [ inv-manual ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ inv-manual ]
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS, PLA and flexible filament
+    unit: mm
+    confidence: sourced
+    sources: [ inv-manual ]
+  extruder:
+    value: Dual
+    confidence: sourced
+    sources: [ inv-manual ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources: [ inv-manual ]
+  max_speed:
+    value: 200
+    display: 10 to 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ inv-manual ]
+  layer_height:
+    value: 0.05
+    display: 0.05 mm finest (0.05 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ inv-manual ]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 10.7
+        display: 10.7 kg
+        sources: [ inv-manual ]
+      - value: 14.8
+        display: 14.8 kg
+        sources: [ inv-usa ]
+  footprint:
+    value: 485 × 344 × 382 mm
+    confidence: sourced
+    sources: [ inv-manual, inv-usa ]
+    note: The guide also gives 402 mm for the height.
+  connectivity:
+    value: USB cable, SD card and Wi-Fi
+    confidence: sourced
+    sources: [ inv-manual ]
+electronics:
+  mainboard:
+    value: FlashForge CoreBoard
+    confidence: sourced
+    sources: [ druid ]
+    note: The name comes from the authors of an owners' firmware.
+  mcu:
+    value: STM32F407
+    confidence: sourced
+    sources: [ druid ]
+    note: From the same firmware page. Not named by FlashForge.
+  display:
+    value: 3.5 in colour IPS touchscreen
+    confidence: sourced
+    sources: [ inv-manual ]
+  psu:
+    value: 100 to 240 V input, 4.5 A to 2.5 A
+    confidence: sourced
+    sources: [ inv-manual ]
+firmware:
+  mainboard:
+    name: FlashForge Inventor firmware
+    version: "1.9"
+    confidence: sourced
+    sources: [ inv-live, fw-tool ]
+    note: >-
+      The newest version found, not the one it shipped with. The update files are encrypted, according to the author
+      of a tool that opens them.
+    rollback_file: firmware-1-9
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From an SD card, over Wi-Fi, or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: inv-page-2017
+    title: "FlashForge: Inventor (archived 2 May 2017)"
+    url: https://web.archive.org/web/20170502191410/http://www.flashforge.com:80/inventor/
+    kind: manufacturer
+    date: "2017-05-02"
+    note: Read 2026-12-24.
+  - id: c4-usa
+    title: "FlashForge USA: Creator 4 (archived 30 June 2022)"
+    url: https://web.archive.org/web/20220630004623/https://flashforge-usa.com/pages/flashforge-creator-4-interchangeable-independent-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2022-06-30"
+    note: Its menu marks the Adventurer 3, Guider 2, Guider 2S and Inventor as discontinued. Read 2026-12-24.
+  - id: inv-usa
+    title: "FlashForge USA: Inventor (archived 25 September 2020)"
+    url: https://web.archive.org/web/20200925012053/https://flashforge-usa.com/products/flashforge-inventor-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2020-09-25"
+    note: Read 2026-12-24.
+  - id: inv-manual
+    title: "FlashForge: Inventor user guide"
+    url: https://en.fss.flashforge.com/10000/software/6a07a572eac3b93a96718c57deccafeb.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: druid
+    title: "RepRap wiki: Druid Firmware"
+    url: https://reprap.org/wiki/Druid_Firmware
+    kind: community
+    note: Used only for what it says about the stock board and chip. Read 2026-12-24.
+  - id: inv-live
+    title: "FlashForge: Inventor series downloads"
+    url: https://www.flashforge.com/blogs/download-material-profiles/inventor-series
+    kind: manufacturer
+    note: Links the firmware packages and guides. Read 2026-12-24.
+  - id: fw-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the printers whose firmware files are encrypted. Read 2026-12-24.
+  - id: ff-marlin
+    title: "FlashForge_Marlin: project description"
+    url: https://github.com/moonglow/FlashForge_Marlin
+    kind: community
+    note: >-
+      Lists the Dreamer, Dreamer NX, Inventor, Dremel 3D20, PowerSpec Ultra 3D and Monoprice Inventor 1. Only the
+      description was read, not the code. Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

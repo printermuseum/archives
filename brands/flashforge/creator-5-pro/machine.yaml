@@ -1,0 +1,118 @@
+id: creator-5-pro
+brand: flashforge
+name: Creator 5 Pro
+tagline: The Creator 5 with a closed, heated chamber
+summary: >-
+  The Creator 5 Pro is the Creator 5 with a closed chamber heated to 65 °C and a HEPA and carbon filter. In July 2026
+  Fabbaloo reported a possible safety problem: strands of purged filament can be sucked into the chamber heater's fan.
+  Whether FlashForge has changed this was not checked.
+released:
+  value: "2026-07"
+  display: By July 2026
+  confidence: sourced
+  sources: [ c5p-fabb ]
+  note: Fabbaloo called it a new device on 1 July 2026. The exact date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ c5p-page ]
+  note: It was still on sale at FlashForge in autumn 2026.
+price:
+  value: 949
+  display: US$949 in September 2026
+  confidence: sourced
+  sources: [ c5p-page ]
+predecessor: creator-5
+kinematics: corexy
+key_facts:
+  - { value: "4", label: toolheads }
+  - { value: 65 °C, label: heated chamber }
+  - { value: US$949, label: "price, September 2026" }
+specs:
+  build_volume:
+    value: { x: 256, y: 256, z: 256 }
+    display: 256 × 256 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources: [ c5p-page ]
+  bed:
+    value: Heated, with a flexible steel plate coated in PEI
+    confidence: sourced
+    sources: [ c5p-page ]
+  bed_levelling:
+    value: Automatic, and it also sets the toolhead offsets
+    confidence: sourced
+    sources: [ c5p-page ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (0.25, 0.6 and 0.8 mm optional)
+    unit: mm
+    confidence: sourced
+    sources: [ c5p-page ]
+  extruder:
+    value: Four independent toolheads
+    confidence: sourced
+    sources: [ c5p-page ]
+    note: Fabbaloo calls the printer a filament swapper. FlashForge's page says four independent toolheads.
+  max_hotend_temp:
+    value: 320
+    display: 320 °C
+    unit: °C
+    confidence: sourced
+    sources: [ c5p-page ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ c5p-page ]
+  max_speed:
+    value: 600
+    display: 600 mm/s travel, 300 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources: [ c5p-page ]
+  weight:
+    value: 18
+    display: 18 kg
+    unit: kg
+    confidence: sourced
+    sources: [ c5p-page ]
+  footprint:
+    value: 441 × 411 × 460 mm without the filament holders
+    confidence: sourced
+    sources: [ c5p-page ]
+  connectivity:
+    value: USB and Wi-Fi
+    confidence: sourced
+    sources: [ c5p-page ]
+electronics:
+  display:
+    value: 4 in colour touchscreen, 800 × 480
+    confidence: sourced
+    sources: [ c5p-page ]
+workflow:
+  - step: Slicer
+    text: Orca-Flashforge, FlashForge's version of Orca Slicer, or Orca Slicer itself.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: c5p-fabb
+    title: "Fabbaloo: issue with the Flashforge Creator 5 Pro"
+    url: https://www.fabbaloo.com/news/operators-discover-signficant-issue-with-the-flashforge-creator-5-pro
+    kind: review
+    date: "2026-07-01"
+    note: Reports a video by the channel Elevated MakerSpace. The video was not watched. Read 2026-12-24.
+  - id: c5p-page
+    title: "FlashForge: Creator 5 Pro (archived 18 September 2026)"
+    url: https://web.archive.org/web/20260918203836/https://www.flashforge.com/products/flashforge-creator-5-pro
+    kind: manufacturer
+    date: "2026-09-18"
+    note: Read 2026-12-24.
+  - id: github-org
+    title: FlashForge on GitHub
+    url: https://github.com/FlashForge
+    kind: source-code
+    note: >-
+      Lists Orca-Flashforge and AD5M_Series_Klipper with their licences. Only the list was read, not the code. Read
+      2026-12-24.

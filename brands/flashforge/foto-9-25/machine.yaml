@@ -1,0 +1,97 @@
+id: foto-9-25
+brand: flashforge
+name: Foto 9.25 6K
+tagline: An LCD resin printer with a 6K screen
+summary: >-
+  The Foto 9.25 6K is an LCD resin printer with a 9.25 inch 6K monochrome screen, 5760 × 3600 pixels. It resolves 35
+  µm and prints 197 × 122 × 200 mm. Its body is the same size as the Foto 8.9.
+released:
+  confidence: needs-source
+  sources: [ foto925-page ]
+  note: FlashForge's page for it was up by 7 July 2022. The release date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ foto925-page ]
+  note: No end-of-sale notice was found.
+price:
+  confidence: needs-source
+  sources: [ foto925-page ]
+  note: The FlashForge pages read give no price.
+process: resin-lcd
+kinematics: resin-vat
+key_facts:
+  - { value: 35 µm, label: XY resolution }
+  - { value: 197 × 122 × 200, label: "build volume, mm" }
+  - { value: 6K, label: monochrome screen }
+specs:
+  build_volume:
+    value: { x: 197, y: 122, z: 200 }
+    display: 197 × 122 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [ foto925-page ]
+  layer_height:
+    value: 0.025
+    display: 0.025 to 0.2 mm
+    unit: mm
+    confidence: sourced
+    sources: [ foto925-page ]
+  footprint:
+    value: 280 × 240 × 465 mm
+    confidence: sourced
+    sources: [ foto925-page ]
+  connectivity:
+    value: USB and Ethernet
+    confidence: sourced
+    sources: [ foto925-page ]
+  max_speed:
+    value: 50
+    display: 10 to 50 mm/h
+    unit: mm/h
+    confidence: sourced
+    sources: [ foto925-page ]
+  wavelength:
+    value: 405
+    display: 405 nm
+    unit: nm
+    confidence: sourced
+    sources: [ foto925-page ]
+  xy_resolution:
+    value: 35
+    display: 35 µm
+    unit: µm
+    confidence: sourced
+    sources: [ foto925-page ]
+  light_source:
+    value: UV light behind an LCD screen
+    confidence: sourced
+    sources: [ foto925-page ]
+  screen:
+    value: 9.25 in 6K monochrome, 5760 × 3600 pixels
+    confidence: sourced
+    sources: [ foto925-page ]
+electronics:
+  display:
+    value: 3.5 in touchscreen
+    confidence: sourced
+    sources: [ foto925-page ]
+  psu:
+    value: 120 W
+    confidence: sourced
+    sources: [ foto925-page ]
+workflow:
+  - step: Slicer
+    text: FlashDLPrint, FlashForge's own slicer for resin printers.
+    alive: true
+  - step: Print file
+    text: Not given on the page read. The other Foto printers use .svgx.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: foto925-page
+    title: "FlashForge: Foto 9.25 6K (archived 7 July 2022)"
+    url: https://web.archive.org/web/20220707101403/http://en.flashforge.com/product-detail/flashforge-foto-9-25-6k-resin-3d-printer
+    kind: manufacturer
+    date: "2022-07-07"
+    note: Read 2026-12-24.

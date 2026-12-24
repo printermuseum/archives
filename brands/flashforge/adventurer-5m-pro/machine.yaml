@@ -1,0 +1,188 @@
+id: adventurer-5m-pro
+brand: flashforge
+name: Adventurer 5M Pro
+aliases:
+  - AD5M Pro
+tagline: An enclosed CoreXY printer with air filters
+summary: >-
+  The Adventurer 5M Pro is an enclosed CoreXY printer announced in September 2023 for US$599. It levels its own bed,
+  has a quick-release nozzle, a camera and a HEPA and carbon filter. The Adventurer 5M is the open, cheaper version.
+  FlashForge publishes the Klipper code used in this series.
+released:
+  value: "2023-09"
+  display: September 2023
+  confidence: sourced
+  sources: [ ad5m-launch ]
+  note: The US shop took pre-orders on 1 October 2023 and planned to ship in early November.
+discontinued:
+  confidence: needs-source
+  sources: [ ad5mp-live ]
+  note: No end-of-sale notice was found. The maker still offered downloads for it on 24 December 2026.
+price:
+  value: 599
+  display: US$599 at launch
+  confidence: sourced
+  sources: [ ad5m-launch, ad5mp-usa, ad5mp-review ]
+predecessor: adventurer-4
+kinematics: corexy
+frame: All-metal frame, enclosed
+key_facts:
+  - { value: 600 mm/s, label: top travel speed }
+  - { value: 220 × 220 × 220, label: "build volume, mm" }
+  - { value: US$599, label: "launch price, 2023" }
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    FlashForge publishes the Klipper code for the series on GitHub under GPL-3.0. No design files were found.
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 220 }
+    display: 220 × 220 × 220 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ad5mp-usa, ad5mp-review ]
+  bed:
+    value: Heated, with a flexible steel plate coated in PEI
+    confidence: sourced
+    sources: [ ad5m-launch, ad5mp-usa ]
+  bed_levelling:
+    value: Automatic, with the nozzle and strain gauges
+    confidence: sourced
+    sources: [ ad5mp-review, ad5m-launch ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (0.6 and 0.8 mm optional)
+    unit: mm
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+    note: The page also lists a 0.22 mm nozzle. The page for the Adventurer 5M says 0.25 mm.
+  filament:
+    value: PLA, PETG, ABS, ASA, TPU, PLA-CF and PETG-CF
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+  extruder:
+    value: Single, direct drive
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+  hotend:
+    value: Quick-release nozzle unit
+    confidence: sourced
+    sources: [ ad5mp-usa, ad5m-launch ]
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 280
+        display: 280 °C
+        sources: [ ad5mp-usa ]
+        note: In the feature text.
+      - value: 265
+        display: 265 °C
+        sources: [ ad5mp-usa ]
+        note: In the specification table of the same page.
+    note: One page gives two values. The page for the Adventurer 5M says 280 °C.
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+  max_speed:
+    value: 600
+    display: 600 mm/s travel, 300 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources: [ ad5mp-usa, ad5m-launch ]
+    note: 3DPrint.com's review puts real print speeds at 200 to 300 mm/s.
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+  weight:
+    value: 20.1
+    display: 20.1 kg (44.3 lb)
+    unit: kg
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+  footprint:
+    value: 380 × 400 × 453 mm
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+  connectivity:
+    value: USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+electronics:
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+  probe:
+    value: Strain gauges that sense the nozzle touching the bed
+    confidence: sourced
+    sources: [ ad5mp-review ]
+  psu:
+    value: 24 V, 13.3 A, 320 W
+    confidence: sourced
+    sources: [ ad5mp-usa ]
+electronics_note: No page read names the mainboard or its chips.
+firmware:
+  mainboard:
+    name: FlashForge firmware based on Klipper
+    version: "3.1.5-2.2.3"
+    confidence: sourced
+    sources: [ ad5mp-live, github-org, ad5mp-review ]
+    note: >-
+      The newest version named on the download page, not the one it shipped with. The oldest package fetched is
+      2.3.7-2.1.9 of 10 November 2023.
+workflow:
+  - step: Slicer
+    text: FlashPrint, or OrcaSlicer with FlashForge's profiles. FlashForge also has its own version, Orca-Flashforge.
+    alive: true
+  - step: Print file
+    text: G-code for Klipper, .g and .gx.
+    alive: true
+  - step: Printing
+    text: From a USB stick, the internal storage, over Wi-Fi or over Ethernet.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ad5m-launch
+    title: "3D Printing Industry: Flashforge presents the Adventurer 5M Pro"
+    url: https://3dprintingindustry.com/news/flashforge-presents-the-adventurer-5m-pro-high-speed-3d-printer-marking-new-era-of-the-adventurer-lineup-224252/
+    kind: review
+    date: "2023-09-01"
+    note: Read 2026-12-24.
+  - id: ad5mp-live
+    title: "FlashForge: Adventurer 5M Pro downloads"
+    url: https://www.flashforge.com/blogs/download-document/adventurer-5m-pro
+    kind: manufacturer
+    note: Links the manuals and firmware up to 3.1.5-2.2.3. Read 2026-12-24.
+  - id: ad5mp-usa
+    title: "FlashForge USA: Adventurer 5M Pro (archived 1 October 2023)"
+    url: https://web.archive.org/web/20231001185245/https://flashforge-usa.com/products/adventurer-5m-pro-high-speed-3d-printer
+    kind: manufacturer
+    date: "2023-10-01"
+    note: Read 2026-12-24.
+  - id: ad5mp-review
+    title: "3DPrint.com: Flashforge Adventurer 5M Pro review"
+    url: https://3dprint.com/312375/flashforge-adventurer-5m-pro-review-a-compact-powerhouse-for-3d-printing/
+    kind: review
+    date: "2024-08-23"
+    note: Read 2026-12-24.
+  - id: github-org
+    title: FlashForge on GitHub
+    url: https://github.com/FlashForge
+    kind: source-code
+    note: >-
+      Lists Orca-Flashforge and AD5M_Series_Klipper with their licences. Only the list was read, not the code. Read
+      2026-12-24.
+  - id: sketch-sprint
+    title: "Fabbaloo: MakerBot Sketch Sprint vs FlashForge Adventurer 5M Pro, are they the same?"
+    url: https://www.fabbaloo.com/news/makerbot-sketch-sprint-vs-flashforge-adventurer-5m-pro-are-they-the-same
+    kind: review
+    date: "2024-10-30"
+    note: Finds the two mechanically identical, but has no statement from either maker. Read 2026-12-24.

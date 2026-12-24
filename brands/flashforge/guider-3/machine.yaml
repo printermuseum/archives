@@ -1,0 +1,153 @@
+id: guider-3
+brand: flashforge
+name: Guider 3
+tagline: A CoreXY Guider with a 320 °C nozzle
+summary: >-
+  The Guider 3 moved the Guider line to CoreXY. It prints 300 × 250 × 340 mm at up to 250 mm/s with a nozzle that
+  reaches 320 °C. The first edition of its guide is dated August 2022 and the US shop sold it for US$2,999. The Guider
+  3 Plus is a larger version, with a 350 × 350 × 600 mm build volume.
+released:
+  value: "2022-08"
+  display: August 2022 (date on the first guide)
+  confidence: sourced
+  sources: [ g3-manual ]
+  note: No launch report was found.
+discontinued:
+  confidence: needs-source
+  sources: [ g3-usa ]
+  note: No end-of-sale notice was found.
+price:
+  value: 2999
+  display: US$2,999 in March 2023
+  confidence: sourced
+  sources: [ g3-usa ]
+variants:
+  - id: guider-3-plus
+    name: Guider 3 Plus
+    differences: 350 × 350 × 600 mm build volume and a 120 °C bed.
+    sources: [ g3p-page ]
+predecessor: guider-iis
+kinematics: corexy
+frame: Aluminium chassis with ABS and acrylic panels
+key_facts:
+  - { value: 300 × 250 × 340, label: "build volume, mm" }
+  - { value: 320 °C, label: top nozzle temperature }
+  - { value: 250 mm/s, label: top print speed }
+specs:
+  build_volume:
+    value: { x: 300, y: 250, z: 340 }
+    display: 300 × 250 × 340 mm
+    unit: mm
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  bed:
+    value: Heated, with flexible steel and glass plates
+    confidence: sourced
+    sources: [ g3-manual, g3-usa ]
+  bed_levelling:
+    value: Assisted by a sensor
+    confidence: sourced
+    sources: [ g3-usa ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (0.6 and 0.8 mm optional)
+    unit: mm
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  filament:
+    value: ABS, PLA, PC, PA, HIPS, ASA, PETG and fibre-filled types
+    confidence: sourced
+    sources: [ g3-manual ]
+  extruder:
+    value: Single
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  max_hotend_temp:
+    value: 320
+    display: 320 °C
+    unit: °C
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  max_speed:
+    value: 250
+    display: 10 to 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  layer_height:
+    value: 0.05
+    display: 0.05 mm finest (0.05 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  weight:
+    value: 27
+    display: 27 kg
+    unit: kg
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  footprint:
+    value: 496 × 436 × 696 mm
+    confidence: sourced
+    sources: [ g3-usa ]
+  connectivity:
+    value: USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ g3-manual, g3-usa ]
+electronics:
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources: [ g3-usa, g3-manual ]
+  psu:
+    confidence: disputed
+    values:
+      - value: 500 W, 24 V, 20.8 A
+        sources: [ g3-manual ]
+      - value: 650 W, 24 V, 20.8 A
+        sources: [ g3-usa ]
+        note: 24 V at 20.8 A is about 500 W.
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026. Slic3r and Cura need setting up.
+    alive: true
+  - step: Print file
+    text: .gx, .g and .gcode.
+    alive: true
+  - step: Printing
+    text: From a USB stick, over Wi-Fi or over Ethernet.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: g3-manual
+    title: "FlashForge: Guider 3 user guide, first edition, August 2022"
+    url: https://en.fss.flashforge.com/10000/software/300e2ae206fc33fa79735a1cc6f94671.pdf
+    kind: manufacturer
+    date: "2022-08"
+    note: Read 2026-12-24.
+  - id: g3-usa
+    title: "FlashForge USA: Guider 3 (archived 22 March 2023)"
+    url: https://web.archive.org/web/20230322055350/https://flashforge-usa.com/products/flashforge-guider-3-3d-printer
+    kind: manufacturer
+    date: "2023-03-22"
+    note: Read 2026-12-24.
+  - id: g3p-page
+    title: "FlashForge: Guider 3 Plus (archived 10 August 2022)"
+    url: https://web.archive.org/web/20220810020828/http://en.flashforge.com/product-detail/flashforge-guider-3-plus-3d-printer
+    kind: manufacturer
+    date: "2022-08-10"
+    note: Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

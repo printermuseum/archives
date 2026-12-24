@@ -1,0 +1,142 @@
+id: hunter
+brand: flashforge
+name: Hunter
+tagline: A DLP resin printer for dental and jewellery work
+summary: >-
+  The Hunter is a desktop DLP resin printer that FlashForge aimed at dental and jewellery work. A 1920 × 1080
+  projector cures each layer at 62.5 µm per pixel over 120 × 67.5 mm. It has a touchscreen and Wi-Fi. The Hunter S is
+  a later version.
+released:
+  confidence: needs-source
+  sources: [ hu-guide-2017 ]
+  note: A user guide is dated 22 July 2017. The release date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ hu-page, hu-manual ]
+  note: No end-of-sale notice was found.
+price:
+  confidence: needs-source
+  sources: [ hu-page, hu-manual ]
+  note: The FlashForge pages read give no price.
+variants:
+  - id: hunter-s
+    name: Hunter S
+    differences: A later version named on FlashForge USA's site. The pages read do not say what changed.
+    sources: [ discont-2023 ]
+process: resin-dlp
+kinematics: resin-vat
+key_facts:
+  - { value: 62.5 µm, label: pixel size }
+  - { value: 120 × 67.5 × 150, label: "build volume, mm" }
+  - { value: 1920 × 1080, label: projector pixels }
+specs:
+  build_volume:
+    value: { x: 120, y: 67.5, z: 150 }
+    display: 120 × 67.5 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ hu-page, hu-manual ]
+  layer_height:
+    value: 0.025
+    display: 0.025 mm finest
+    unit: mm
+    confidence: sourced
+    sources: [ hu-page, hu-manual ]
+  footprint:
+    value: 360 × 320 × 560 mm
+    confidence: sourced
+    sources: [ hu-page, hu-manual ]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 15
+        display: 15 kg
+        sources: [ hu-page ]
+      - value: 17.8
+        display: 17.8 kg
+        sources: [ hu-manual ]
+  connectivity:
+    value: USB cable, USB stick and Wi-Fi
+    confidence: sourced
+    sources: [ hu-page, hu-manual ]
+  resin:
+    value: Photopolymer resin
+    confidence: sourced
+    sources: [ hu-manual ]
+  light_source:
+    value: DLP projector, 1920 × 1080 pixels
+    confidence: sourced
+    sources: [ hu-page, hu-manual ]
+    note: FlashForge gives a life of 50,000 hours. The pages read do not give the wavelength.
+  xy_resolution:
+    value: 62.5
+    display: 62.5 µm
+    unit: µm
+    confidence: sourced
+    sources: [ hu-page ]
+  max_speed:
+    unit: mm/h
+    confidence: disputed
+    values:
+      - value: 30
+        display: 10 to 30 mm/h
+        sources: [ hu-page ]
+      - value: 10
+        display: 10 mm/h
+        sources: [ hu-manual ]
+electronics:
+  display:
+    value: 3.5 in colour IPS touchscreen
+    confidence: sourced
+    sources: [ hu-page, hu-manual ]
+  psu:
+    value: 65 W
+    confidence: sourced
+    sources: [ hu-page, hu-manual ]
+firmware:
+  mainboard:
+    name: FlashForge Hunter firmware
+    version: "3.1.1"
+    confidence: sourced
+    sources: [ hu-live ]
+    note: The newest version found, not the one it shipped with.
+    rollback_file: firmware-3-1-1
+workflow:
+  - step: Slicer
+    text: FlashDLPrint, FlashForge's own slicer for resin printers.
+    alive: true
+  - step: Print file
+    text: .svgx, written by FlashDLPrint.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: hu-guide-2017
+    title: "FlashForge: Hunter user guide, 22 July 2017"
+    url: https://web.archive.org/web/20180729002500/http://www.flashforge.com:80/wp-content/uploads/2017/08/FlashForge-Hunter-User-Guide.V.20170722.pdf
+    kind: manufacturer
+    date: "2017-07-22"
+    note: Read 2026-12-24.
+  - id: hu-page
+    title: "FlashForge: Hunter (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207120346/http://en.flashforge.com/product-detail/flashforge-hunter-dlp-3d-printer-dental-impression-jewelry-printing
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
+  - id: hu-manual
+    title: "FlashForge: Hunter user guide"
+    url: https://en.fss.flashforge.com/10000/software/2e446f521284d9e19b9e25dfeb67cbe7.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: discont-2023
+    title: "FlashForge USA: parts for discontinued printers (archived 22 March 2023)"
+    url: https://web.archive.org/web/20230322052731/https://flashforge-usa.com/pages/parts-for-discontinued-printers
+    kind: manufacturer
+    date: "2023-03-22"
+    note: Used for the list of models in its menu. Read 2026-12-24.
+  - id: hu-live
+    title: "FlashForge: Hunter series downloads"
+    url: https://www.flashforge.com/blogs/download-center-1/hunter-series
+    kind: manufacturer
+    note: Links the firmware package and guide. Read 2026-12-24.

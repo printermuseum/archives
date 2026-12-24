@@ -1,0 +1,235 @@
+id: finder
+brand: flashforge
+name: Finder
+aliases:
+  - Finder 2.0
+tagline: A small PLA printer for homes and schools
+summary: >-
+  The Finder is a small printer for homes and schools, released in 2015 at US$539. It prints PLA only on an unheated
+  plate that slides out. It has one extruder, a touchscreen, Wi-Fi and a filament sensor. Later pages list a different
+  power supply, and the price fell to US$299 by 2019.
+released:
+  value: "2015-09"
+  display: September 2015 (reported on 3 September)
+  confidence: sourced
+  sources: [ finder-launch ]
+  note: A prototype was shown at CES in January 2015.
+discontinued:
+  confidence: needs-source
+  sources: [ fi-page-2021, fi-live ]
+  note: >-
+    No end-of-sale notice was found. FlashForge's site still showed it on 7 December 2021. The download center still
+    has its files.
+price:
+  value: 539
+  display: US$539 at launch
+  confidence: sourced
+  sources: [ finder-launch, fi-page-2015 ]
+  note: US$499 in PCMag's review of April 2016, US$299 in the US shop in May 2019.
+successor: finder-3
+kinematics: cartesian-bed-z
+kinematics_note: The guide says the build plate goes up and down.
+frame: Plastic body
+key_facts:
+  - { value: 140 × 140 × 140, label: "build volume, mm" }
+  - { value: US$539, label: "launch price, 2015" }
+  - { value: PLA, label: "only, no heated bed" }
+specs:
+  build_volume:
+    value: { x: 140, y: 140, z: 140 }
+    display: 140 × 140 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources: [ fi-page-2015, finder-launch, fi-manual ]
+  bed:
+    value: Unheated plate that slides out
+    confidence: sourced
+    sources: [ fi-page-2015, fi-pcmag, finder-launch ]
+  bed_levelling:
+    value: Manual, three knobs, guided by a sensor and the touchscreen
+    confidence: sourced
+    sources: [ fi-pcmag, fi-guide-2018 ]
+    note: FlashForge spoke of automatic levelling at CES 2015. The printer sold has assisted levelling.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ fi-page-2015, fi-manual ]
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources: [ fi-manual, finder-launch ]
+  extruder:
+    value: Single
+    confidence: sourced
+    sources: [ fi-page-2015, finder-launch ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources: [ fi-page-2021 ]
+    note: From the 2021 page.
+  max_speed:
+    value: 200
+    display: 10 to 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ fi-manual ]
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.1
+        display: 0.1 mm finest
+        sources: [ fi-page-2015, finder-launch ]
+      - value: 0.05
+        display: 0.05 mm finest (0.05 to 0.4 mm)
+        sources: [ fi-manual ]
+        note: The current guide.
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 20
+        display: 20 kg
+        sources: [ fi-page-2015 ]
+      - value: 12.2
+        display: 27 lb (12.2 kg)
+        sources: [ fi-pcmag ]
+        note: PCMag's review.
+      - value: 11
+        display: 11 kg
+        sources: [ fi-page-2021 ]
+      - value: 10
+        display: 10 kg
+        sources: [ fi-manual ]
+      - value: 9
+        display: 9 kg
+        sources: [ fi-guide-2018 ]
+    note: FlashForge's own pages give four weights. The 20 kg figure looks too high next to the others.
+  footprint:
+    value: 420 × 420 × 420 mm
+    confidence: sourced
+    sources: [ fi-page-2015, fi-manual ]
+  connectivity:
+    value: Wi-Fi, USB cable and USB stick
+    confidence: sourced
+    sources: [ fi-page-2015, fi-manual ]
+    note: The 2021 page adds Ethernet and cloud printing.
+electronics:
+  display:
+    value: 3.5 in colour IPS touchscreen
+    confidence: sourced
+    sources: [ fi-page-2015, fi-manual ]
+  psu:
+    confidence: disputed
+    values:
+      - value: 150 W
+        sources: [ fi-page-2015 ]
+      - value: 65 W, 24 V, 2.71 A
+        sources: [ fi-page-2021 ]
+    note: The supply may have changed between the two. The current guide also says 65 W.
+electronics_note: No page read names the Finder's mainboard or chips.
+firmware:
+  mainboard:
+    name: FlashForge Finder firmware
+    version: "2.8.4"
+    confidence: sourced
+    sources: [ fi-live, fw-tool ]
+    note: >-
+      The newest version found, dated August 2021, not the one it shipped with. The package holds
+      finder-software-2.8.4.tar.xz.
+    rollback_file: firmware-2-8-4
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026. The guide also names Simplify3D.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From a USB stick, the internal storage, over Wi-Fi, or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: finder-launch
+    title: "3D Printing Industry: $539 FlashForge Finder Seeks Out Consumer 3D Printing Market"
+    url: https://3dprintingindustry.com/news/539-flashforge-finder-seeks-out-consumer-3d-printing-market-56898/
+    kind: review
+    date: "2015-09-03"
+    note: Also says Dremel rebranded the Dreamer as the Idea Builder. Read 2026-12-24.
+  - id: fi-page-2021
+    title: "FlashForge: Finder (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207111641/http://en.flashforge.com/product-detail/flashforge-finder-3d-printer-for-children-use
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
+  - id: fi-live
+    title: "FlashForge: Finder series downloads"
+    url: https://www.flashforge.com/blogs/download-material-profiles/finder-series
+    kind: manufacturer
+    note: Links the firmware packages and guides. Read 2026-12-24.
+  - id: fi-page-2015
+    title: "FlashForge: Finder (archived 6 September 2015)"
+    url: https://web.archive.org/web/20150906172813/http://www.ff3dp.com:80/3d-printers/finder-3d-printer.html
+    kind: manufacturer
+    date: "2015-09-06"
+    note: Read 2026-12-24.
+  - id: fi-manual
+    title: "FlashForge: Finder user guide, current download"
+    url: https://en.fss.flashforge.com/10000/software/b31326941ab9b0a0ca47ec861cc16ce4.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: fi-pcmag
+    title: "PCMag: FlashForge Finder 3D Printer review"
+    url: https://www.pcmag.com/reviews/flashforge-finder-3d-printer
+    kind: review
+    date: "2016-04-06"
+    note: Read 2026-12-24.
+  - id: fi-guide-2018
+    title: "FlashForge: Finder user guide, 19 August 2018"
+    url: https://web.archive.org/web/20181126104032/http://www.flashforge.com:80/wp-content/uploads/2018/08/Flashforge-Finder-User-Guide.V.20180819.pdf
+    kind: manufacturer
+    date: "2018-08-19"
+    note: Read 2026-12-24.
+  - id: fw-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the printers whose firmware files are encrypted. Read 2026-12-24.
+  - id: fi-specs-2016
+    title: "FlashForge: Finder tech specs (archived 25 August 2016)"
+    url: https://web.archive.org/web/20160825171701/http://www.flashforge.com:80/finder-3d-printer/tech-specs/
+    kind: manufacturer
+    date: "2016-08-25"
+    note: Read 2026-12-24.
+  - id: fi-usa-2019
+    title: "FlashForge USA: Finder (archived 2 May 2019)"
+    url: https://web.archive.org/web/20190502180320/https://flashforge-usa.com/products/finder-3d-printer
+    kind: manufacturer
+    date: "2019-05-02"
+    note: Read 2026-12-24.
+  - id: ces-2015-news
+    title: "3DPrint.com: Flashforge Unveils Two New 3D Printers & 3D Scanner"
+    url: https://3dprint.com/36508/flashforge-finder-dlp-explorer/
+    kind: review
+    date: "2015-01-13"
+    note: Read 2026-12-24.
+  - id: ces-2015
+    title: "FlashForge news: new products at CES 2015 (archived 17 September 2015)"
+    url: https://web.archive.org/web/20150917204903/http://www.ff3dp.com/news-and-blog/new-products-ces-2015.html
+    kind: manufacturer
+    date: "2015-01-12"
+    note: Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

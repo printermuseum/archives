@@ -1,0 +1,135 @@
+id: explorer
+brand: flashforge
+name: Explorer
+aliases:
+  - DLP Explorer
+tagline: FlashForge's DLP resin printer of 2015
+summary: >-
+  The Explorer is a DLP resin printer that FlashForge showed at CES in January 2015 and aimed at jewellers and small
+  detailed parts. A projector cures each layer at 50 µm per pixel over a small area of 51 × 38 mm. It takes castable
+  resin and is driven from a computer over USB. The shop price was US$2,800.
+released:
+  value: "2015-09"
+  display: By September 2015
+  confidence: sourced
+  sources: [ ex-page ]
+  note: >-
+    FlashForge's shop had it in stock on 6 September 2015. It was shown in January 2015 and expected around April
+    2015.
+discontinued:
+  confidence: needs-source
+  sources: [ ex-page, ces16 ]
+  note: No end-of-sale notice was found. FlashForge showed an improved Explorer at CES in January 2016.
+price:
+  value: 2800
+  display: US$2,800 in 2015
+  confidence: sourced
+  sources: [ ex-page, shop-2015 ]
+variants:
+  - id: explorer-2016
+    name: Explorer, 2016 version
+    differences: >-
+      Shown in January 2016 with a 1920 × 1080 light engine, a new resin box, a larger size and an alarm for low
+      resin.
+    sources: [ ces16 ]
+process: resin-dlp
+kinematics: resin-vat
+key_facts:
+  - { value: 50 µm, label: XY resolution }
+  - { value: 51.2 × 38.4, label: "build area, mm" }
+  - { value: "US$2,800", label: "price, 2015" }
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 51.2, y: 38.4, z: 100 }
+        display: 51.2 × 38.4 × 100 mm
+        sources: [ ex-page ]
+      - value: { x: 51.2, y: 38.4, z: 150 }
+        display: 51.2 × 38.4 × 150 mm
+        sources: [ ces-2015-news ]
+        note: High resolution setting of the version shown at CES. The standard setting was 76.8 × 57.6 × 150 mm.
+    note: The height differs. The version sold may not be the version shown.
+  resin:
+    value: FE1100 standard and FE1200 castable resin
+    confidence: sourced
+    sources: [ ex-page, ces-2015-news ]
+  light_source:
+    value: DLP projector
+    confidence: sourced
+    sources: [ ex-page, ces-2015-news ]
+  xy_resolution:
+    value: 50
+    display: 50 µm
+    unit: µm
+    confidence: sourced
+    sources: [ ex-page ]
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.05
+        display: 0.05 mm
+        sources: [ ex-page ]
+        note: In the specification table.
+      - value: 0.025
+        display: 0.025 mm
+        sources: [ ex-page ]
+        note: In the text of the same page.
+  weight:
+    value: 24
+    display: 24 kg
+    unit: kg
+    confidence: sourced
+    sources: [ ex-page ]
+  footprint:
+    value: 500 × 310 × 780 mm
+    confidence: sourced
+    sources: [ ex-page ]
+  connectivity:
+    value: USB cable, and DVI for the projector
+    confidence: sourced
+    sources: [ ex-page ]
+electronics:
+  psu:
+    value: 220 V, 50 Hz, 300 W
+    confidence: sourced
+    sources: [ ex-page ]
+workflow:
+  - step: Slicer
+    text: FlashDLPrint, FlashForge's own slicer for resin printers.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ex-page
+    title: "FlashForge shop: Explorer DLP 3D printer (archived 6 September 2015)"
+    url: https://web.archive.org/web/20150906172732/http://www.ff3dp.com:80/3d-printers/explorer-3d-printer.html
+    kind: manufacturer
+    date: "2015-09-06"
+    note: Read 2026-12-24.
+  - id: ces16
+    title: "3D Printing Industry: new Creator Pro, Guider II and Explorer at CES 2016"
+    url: https://3dprintingindustry.com/news/flashflorge-unveils-three-new-3d-printers-at-ces-2016-64744/
+    kind: review
+    date: "2016-01-12"
+    note: Read 2026-12-24.
+  - id: shop-2015
+    title: "FlashForge shop: 3D printers (archived 8 October 2015)"
+    url: https://web.archive.org/web/20151008235939/http://www.ff3dp.com:80/3d-printers.html
+    kind: manufacturer
+    date: "2015-10-08"
+    note: Read 2026-12-24.
+  - id: ces-2015-news
+    title: "3DPrint.com: Flashforge Unveils Two New 3D Printers & 3D Scanner"
+    url: https://3dprint.com/36508/flashforge-finder-dlp-explorer/
+    kind: review
+    date: "2015-01-13"
+    note: Read 2026-12-24.
+  - id: ces-2015
+    title: "FlashForge news: new products at CES 2015 (archived 17 September 2015)"
+    url: https://web.archive.org/web/20150917204903/http://www.ff3dp.com/news-and-blog/new-products-ces-2015.html
+    kind: manufacturer
+    date: "2015-01-12"
+    note: Read 2026-12-24.

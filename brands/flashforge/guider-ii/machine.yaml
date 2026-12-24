@@ -1,0 +1,212 @@
+id: guider-ii
+brand: flashforge
+name: Guider II
+aliases:
+  - Guider 2
+tagline: A large single extruder printer for offices and workshops
+summary: >-
+  The Guider II is a large printer with one extruder, shown at CES in January 2016. It is 100 mm taller inside than
+  the first Guider and has a ball screw and an aluminium bed. It prints 280 × 250 × 300 mm and can carry on after a
+  power cut. The Guider IIs added a camera, a filter and a hotter nozzle.
+released:
+  value: "2016-01"
+  display: Shown in January 2016
+  confidence: sourced
+  sources: [ ces16, g2-page-2017 ]
+  note: FlashForge's page for it was up by May 2017. The first day of sale was not found.
+discontinued:
+  value: "2022-06"
+  display: By June 2022 (US shop)
+  confidence: sourced
+  sources: [ c4-usa ]
+  note: FlashForge USA marked it as discontinued on 30 June 2022.
+price:
+  value: 1199
+  display: US$1,199 in March 2021
+  confidence: sourced
+  sources: [ g2-usa-2021 ]
+  note: The launch price was not found. The US shop listed it from US$1,499 in March 2019.
+predecessor: guider
+successor: guider-iis
+kinematics: cartesian-bed-z
+kinematics_note: The guide says the build plate goes up and down on Z rods. The head moves in X and Y.
+key_facts:
+  - { value: 280 × 250 × 300, label: "build volume, mm" }
+  - { value: 30 kg, label: weight }
+  - { value: 5 in, label: touchscreen }
+specs:
+  build_volume:
+    value: { x: 280, y: 250, z: 300 }
+    display: 280 × 250 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [ g2-page-2021, g2-manual, g2-usa-2021 ]
+  bed:
+    value: Heated aluminium bed
+    confidence: sourced
+    sources: [ ces16, g2-page-2021 ]
+  bed_levelling:
+    value: Assisted, with nuts under the platform
+    confidence: sourced
+    sources: [ g2-manual, g2-usa-2021 ]
+    note: The April 2020 firmware added automatic levelling, according to the 2021 page.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ g2-page-2021, g2-manual ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ g2-manual ]
+  extruder:
+    value: Single
+    confidence: sourced
+    sources: [ g2-manual ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources: [ g2-page-2021, g2-usa-2021 ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ g2-page-2021, g2-usa-2021 ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 100
+        display: 30 to 100 mm/s
+        sources: [ g2-page-2021 ]
+      - value: 200
+        display: 10 to 200 mm/s
+        sources: [ g2-manual ]
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.1
+        display: 0.1 mm finest (0.1 to 0.4 mm)
+        sources: [ g2-page-2021, g2-usa-2021 ]
+      - value: 0.05
+        display: 0.05 mm finest (0.05 to 0.4 mm)
+        sources: [ g2-manual ]
+  weight:
+    value: 30
+    display: 30 kg
+    unit: kg
+    confidence: sourced
+    sources: [ g2-page-2021, g2-manual ]
+  footprint:
+    value: 550 × 490 × 570 mm
+    confidence: sourced
+    sources: [ g2-page-2021 ]
+    note: The guide says 490 × 550 × 560 mm.
+  connectivity:
+    value: USB cable, USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ g2-manual, g2-page-2021 ]
+    note: The guide also names FlashCloud and PolarCloud. Whether those services still work was not checked.
+electronics:
+  display:
+    value: 5 in colour IPS touchscreen
+    confidence: sourced
+    sources: [ g2-manual, g2-page-2021 ]
+  psu:
+    value: 500 W, 24 V, 20.8 A
+    confidence: sourced
+    sources: [ g2-page-2021, g2-manual ]
+electronics_note: >-
+  No page read names the mainboard. A firmware tool's readme says the Guider II runs firmware based on Linux.
+firmware:
+  mainboard:
+    name: FlashForge Guider II firmware
+    version: "1.5.3"
+    confidence: sourced
+    sources: [ g2-live, fw-tool ]
+    note: The newest version found, not the one it shipped with. The package holds guiderII-arm and guiderII.hex.
+    rollback_file: firmware-1-5-3
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026. The guide also names Simplify3D.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From a USB stick, the internal storage, over Wi-Fi, Ethernet or USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ces16
+    title: "3D Printing Industry: new Creator Pro, Guider II and Explorer at CES 2016"
+    url: https://3dprintingindustry.com/news/flashflorge-unveils-three-new-3d-printers-at-ces-2016-64744/
+    kind: review
+    date: "2016-01-12"
+    note: Read 2026-12-24.
+  - id: g2-page-2017
+    title: "FlashForge: Guider II (archived 7 May 2017)"
+    url: https://web.archive.org/web/20170507054745/http://www.flashforge.com:80/guider-ii
+    kind: manufacturer
+    date: "2017-05-07"
+    note: Read 2026-12-24.
+  - id: c4-usa
+    title: "FlashForge USA: Creator 4 (archived 30 June 2022)"
+    url: https://web.archive.org/web/20220630004623/https://flashforge-usa.com/pages/flashforge-creator-4-interchangeable-independent-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2022-06-30"
+    note: Its menu marks the Adventurer 3, Guider 2, Guider 2S and Inventor as discontinued. Read 2026-12-24.
+  - id: g2-usa-2021
+    title: "FlashForge USA: Guider 2 (archived 2 March 2021)"
+    url: https://web.archive.org/web/20210302210300/https://flashforge-usa.com/products/flashforge-guider2-3d-printer
+    kind: manufacturer
+    date: "2021-03-02"
+    note: Read 2026-12-24.
+  - id: g2-page-2021
+    title: "FlashForge: Guider II (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207111853/http://en.flashforge.com/product-detail/flashforge-guider-2-3d-printer
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
+  - id: g2-manual
+    title: "FlashForge: Guider II user guide, current download"
+    url: https://en.fss.flashforge.com/10000/software/a9715fd936e541d9d9b229202444d599.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: g2-live
+    title: "FlashForge: Guider series downloads"
+    url: https://www.flashforge.com/blogs/download-center/guider-series
+    kind: manufacturer
+    note: Links the firmware packages and guides. Read 2026-12-24.
+  - id: fw-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the printers whose firmware files are encrypted. Read 2026-12-24.
+  - id: g2-guide-2017
+    title: "FlashForge: Guider II user guide, 22 July 2017"
+    url: https://web.archive.org/web/20180127141602/http://www.flashforge.com:80/wp-content/uploads/2017/08/Flashforge-GuiderII-User-Guide.V.20170722.pdf
+    kind: manufacturer
+    date: "2017-07-22"
+    note: Read 2026-12-24.
+  - id: ad3-usa-2019
+    title: "FlashForge USA: Adventurer 3 (archived 21 March 2019)"
+    url: https://web.archive.org/web/20190321072745/https://flashforge-usa.com/products/adventurer-3
+    kind: manufacturer
+    date: "2019-03-21"
+    note: Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

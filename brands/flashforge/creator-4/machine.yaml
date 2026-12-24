@@ -1,0 +1,119 @@
+id: creator-4
+brand: flashforge
+name: Creator 4
+tagline: A large printer with a 65 °C chamber and swappable extruders
+summary: >-
+  The Creator 4 is a large industrial printer with two independent extruders and a heated chamber that holds up to 65
+  °C. It came in three versions, F, A and S, each with a different extruder for flexible, engineering or fibre-filled
+  filament. It prints 400 × 350 × 500 mm.
+released:
+  value: "2021-10"
+  display: October 2021 (reported on 19 October)
+  confidence: sourced
+  sources: [ c4-launch ]
+discontinued:
+  confidence: needs-source
+  sources: [ c4-usa ]
+  note: No end-of-sale notice was found.
+price:
+  value: 12900
+  display: US$12,900 in June 2022
+  confidence: sourced
+  sources: [ c4-usa, c4-review ]
+variants:
+  - id: creator-4-f
+    name: Creator 4-F
+    differences: Extruder F for flexible filament, 265 °C, 0.4 mm nozzle.
+    sources: [ c4-page ]
+  - id: creator-4-a
+    name: Creator 4-A
+    differences: Extruder HT for engineering filament, 320 °C, 0.4 mm nozzle (0.6 and 0.8 mm optional).
+    sources: [ c4-page ]
+  - id: creator-4-s
+    name: Creator 4-S
+    differences: Extruder HS for fibre-filled filament, 360 °C, 0.6 mm nozzle (0.8 mm optional).
+    sources: [ c4-page ]
+predecessor: creator-3
+kinematics: cartesian-bed-z
+kinematics_note: >-
+  3D Printing Industry calls it a cartesian printer with an IDEX gantry on XY linear guides. That the bed moves in Z
+  is taken from the same reviews, not stated by FlashForge.
+frame: Stainless steel body
+key_facts:
+  - { value: 400 × 350 × 500, label: "build volume, mm" }
+  - { value: 65 °C, label: heated chamber }
+  - { value: 360 °C, label: "top nozzle temperature, 4-S" }
+specs:
+  build_volume:
+    value: { x: 400, y: 350, z: 500 }
+    display: 400 × 350 × 500 mm
+    unit: mm
+    confidence: sourced
+    sources: [ c4-page ]
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [ c4-page, c4-usa ]
+  extruder:
+    value: Two independent extruders, with swappable units
+    confidence: sourced
+    sources: [ c4-page, c4-usa ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (0.6 mm on the 4-S)
+    unit: mm
+    confidence: sourced
+    sources: [ c4-page ]
+  max_hotend_temp:
+    value: 360
+    display: 265 °C (4-F), 320 °C (4-A) or 360 °C (4-S)
+    unit: °C
+    confidence: sourced
+    sources: [ c4-page ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ c4-page, c4-usa ]
+  max_speed:
+    value: 200
+    display: 100 mm/s (4-F), 200 mm/s (4-A) or 150 mm/s (4-S)
+    unit: mm/s
+    confidence: sourced
+    sources: [ c4-page ]
+  connectivity:
+    value: USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ c4-usa ]
+electronics:
+  display:
+    value: 7 in touchscreen
+    confidence: sourced
+    sources: [ c4-page ]
+model:
+  status: wanted
+sources:
+  - id: c4-launch
+    title: "3D Printing Industry: FlashForge launches the multi-functional Creator 4"
+    url: https://3dprintingindustry.com/news/flashforge-launches-the-multi-functional-creator-4-a-flexible-industrial-grade-3d-printer-198011/
+    kind: review
+    date: "2021-10-19"
+    note: Read 2026-12-24.
+  - id: c4-usa
+    title: "FlashForge USA: Creator 4 (archived 30 June 2022)"
+    url: https://web.archive.org/web/20220630004623/https://flashforge-usa.com/pages/flashforge-creator-4-interchangeable-independent-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2022-06-30"
+    note: Its menu marks the Adventurer 3, Guider 2, Guider 2S and Inventor as discontinued. Read 2026-12-24.
+  - id: c4-review
+    title: "3D Printing Industry: FlashForge Creator 4S review"
+    url: https://3dprintingindustry.com/news/flashforge-creator-4s-review-massive-build-volume-for-professional-users-217904/
+    kind: review
+    note: Calls it a cartesian printer. Read 2026-12-24.
+  - id: c4-page
+    title: "FlashForge: Creator 4 (archived 20 October 2021)"
+    url: https://web.archive.org/web/20211020024855/http://en.flashforge.com/product-detail/flashforge-creator-4-3d-printer
+    kind: manufacturer
+    date: "2021-10-20"
+    note: Read 2026-12-24.

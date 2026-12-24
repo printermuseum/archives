@@ -1,0 +1,141 @@
+id: creator-max
+brand: flashforge
+name: Creator Max
+tagline: A Creator Pro with a touchscreen and Wi-Fi
+summary: >-
+  The Creator Max is a dual extruder printer based on the Creator Pro. It adds a colour touchscreen and Wi-Fi. The two
+  nozzles sit on one print head. 3D Printing Industry reviewed it in August 2020 at US$879. The Creator Max 2 that
+  followed has two independent extruders.
+released:
+  confidence: needs-source
+  sources: [ cmax-usa ]
+  note: FlashForge USA sold it by 26 January 2020. The release date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ cmax-usa ]
+  note: No end-of-sale notice was found.
+price:
+  value: 879
+  display: US$879 in 2020
+  confidence: sourced
+  sources: [ cmax-usa, cmax-review ]
+variants:
+  - id: creator-max-2
+    name: Creator Max 2
+    differences: >-
+      A later model with two independent extruders, 200 × 148 × 150 mm build volume and no Wi-Fi. US$969, shipping
+      from January 2021.
+    sources: [ cmax2-usa ]
+kinematics: cartesian-bed-z
+kinematics_note: The head moves in X and Y and the bed in Z.
+frame: Metal
+key_facts:
+  - { value: 227 × 148 × 150, label: "build volume, mm" }
+  - { value: US$879, label: "price, 2020" }
+  - { value: "2", label: extruders on one print head }
+specs:
+  build_volume:
+    value: { x: 227, y: 148, z: 150 }
+    display: 227 × 148 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ cmax-usa, cmax-review ]
+  bed:
+    value: Heated aluminium alloy platform, 6.5 mm thick, not removable
+    confidence: sourced
+    sources: [ cmax-review, cmax-usa ]
+  bed_levelling:
+    value: Manual, three knobs, guided by the touchscreen
+    confidence: sourced
+    sources: [ cmax-review ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ cmax-usa ]
+  filament:
+    value: ABS, PLA, PETG, PVA, HIPS and flexible filament
+    confidence: sourced
+    sources: [ cmax-usa ]
+  extruder:
+    value: Dual, on one print head
+    confidence: sourced
+    sources: [ cmax-review ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources: [ cmax-usa, cmax-review ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ cmax-usa, cmax-review ]
+  layer_height:
+    value: 0.05
+    display: 0.05 mm finest (0.05 to 0.5 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ cmax-usa ]
+  weight:
+    value: 14.8
+    display: 14.8 kg
+    unit: kg
+    confidence: sourced
+    sources: [ cmax-usa ]
+    note: The review says 15 kg.
+  footprint:
+    value: 320 × 467 × 381 mm
+    confidence: sourced
+    sources: [ cmax-usa, cmax-review ]
+  connectivity:
+    value: SD card, USB cable and Wi-Fi
+    confidence: sourced
+    sources: [ cmax-usa, cmax-review ]
+electronics:
+  display:
+    value: 3.5 in colour touchscreen
+    confidence: sourced
+    sources: [ cmax-review ]
+electronics_note: A firmware tool's readme lists the Creator Max among the printers with encrypted firmware files.
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026.
+    alive: true
+workflow_note: The page read does not say which print file type it takes.
+model:
+  status: wanted
+sources:
+  - id: cmax-usa
+    title: "FlashForge USA: Creator Max (archived 26 January 2020)"
+    url: https://web.archive.org/web/20200126010707/https://flashforge-usa.com/products/flashforge-creator-max-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2020-01-26"
+    note: Read 2026-12-24.
+  - id: cmax-review
+    title: "3D Printing Industry: Review, the FlashForge Creator Max"
+    url: https://3dprintingindustry.com/news/review-the-flashforge-creator-max-a-robust-affordable-fff-system-that-makes-too-many-promises-174684/
+    kind: review
+    date: "2020-08-19"
+    note: Read 2026-12-24.
+  - id: cmax2-usa
+    title: "FlashForge USA: Creator Max 2 (archived 24 January 2021)"
+    url: https://web.archive.org/web/20210124184949/https://flashforge-usa.com/products/flashforge-creatormax2-independent-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2021-01-24"
+    note: Read 2026-12-24.
+  - id: fw-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the printers whose firmware files are encrypted. Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

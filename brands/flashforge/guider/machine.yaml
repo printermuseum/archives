@@ -1,0 +1,96 @@
+id: guider
+brand: flashforge
+name: Guider
+tagline: The first Guider, a large PLA printer from 2015
+summary: >-
+  The Guider was FlashForge's large single extruder printer of 2015. Its shop listed it at US$2,000 and marked it as
+  available soon in October 2015. It prints PLA only, in 250 × 250 × 200 mm. The Guider II followed with a taller
+  build volume, a ball screw and an aluminium bed.
+released:
+  confidence: needs-source
+  sources: [ gu-page ]
+  note: FlashForge's shop marked it as available soon on 8 October 2015. The release date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ gu-page ]
+  note: No end-of-sale notice was found.
+price:
+  value: 2000
+  display: US$2,000 (2015 shop page)
+  confidence: sourced
+  sources: [ gu-page, shop-2015 ]
+successor: guider-ii
+kinematics: other
+kinematics_note: The shop page does not say how the axes move.
+frame: Metal
+key_facts:
+  - { value: 250 × 250 × 200, label: "build volume, mm" }
+  - { value: "US$2,000", label: "price, 2015" }
+  - { value: PLA, label: only }
+specs:
+  build_volume:
+    value: { x: 250, y: 250, z: 200 }
+    display: 250 × 250 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [ gu-page ]
+  bed_levelling:
+    value: Assisted
+    confidence: sourced
+    sources: [ gu-page ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ gu-page ]
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources: [ gu-page ]
+  footprint:
+    value: 500 × 440 × 450 mm
+    confidence: sourced
+    sources: [ gu-page ]
+  connectivity:
+    value: Wi-Fi, USB cable and USB stick
+    confidence: sourced
+    sources: [ gu-page ]
+electronics:
+  display:
+    value: 3.5 in touchscreen
+    confidence: sourced
+    sources: [ gu-page ]
+  psu:
+    value: 115 to 230 V, 150 W
+    confidence: sourced
+    sources: [ gu-page ]
+electronics_note: A firmware tool's readme lists the Guider among the printers with encrypted firmware files.
+model:
+  status: wanted
+sources:
+  - id: gu-page
+    title: "FlashForge: Guider (archived 8 October 2015)"
+    url: https://web.archive.org/web/20151008235822/http://www.ff3dp.com:80/3d-printers/guider-3d-printer.html
+    kind: manufacturer
+    date: "2015-10-08"
+    note: Read 2026-12-24.
+  - id: shop-2015
+    title: "FlashForge shop: 3D printers (archived 8 October 2015)"
+    url: https://web.archive.org/web/20151008235939/http://www.ff3dp.com:80/3d-printers.html
+    kind: manufacturer
+    date: "2015-10-08"
+    note: Read 2026-12-24.
+  - id: ces16
+    title: "3D Printing Industry: new Creator Pro, Guider II and Explorer at CES 2016"
+    url: https://3dprintingindustry.com/news/flashflorge-unveils-three-new-3d-printers-at-ces-2016-64744/
+    kind: review
+    date: "2016-01-12"
+    note: Read 2026-12-24.
+  - id: fw-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the printers whose firmware files are encrypted. Read 2026-12-24.

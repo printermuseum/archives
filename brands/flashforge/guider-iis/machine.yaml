@@ -1,0 +1,200 @@
+id: guider-iis
+brand: flashforge
+name: Guider IIs
+aliases:
+  - Guider 2S
+tagline: The Guider II with a 300 °C nozzle, camera and filter
+summary: >-
+  The Guider IIs is a Guider II with a camera, an air filter and a hotter nozzle. FlashForge showed it at CES in
+  January 2018. It keeps the 280 × 250 × 300 mm build volume and the same outside size. 3D Printing Industry reviewed
+  the 300 °C version in 2020 at US$2,499.
+released:
+  value: "2018-01"
+  display: January 2018 (shown at CES)
+  confidence: sourced
+  sources: [ ad3-review, g2s-page-2018 ]
+discontinued:
+  value: "2022-06"
+  display: By June 2022 (US shop)
+  confidence: sourced
+  sources: [ c4-usa ]
+  note: FlashForge USA marked it as discontinued on 30 June 2022. Its site still named a Guider 2S V2 in March 2023.
+price:
+  value: 2499
+  display: US$2,499 in 2020
+  confidence: sourced
+  sources: [ g2s-review ]
+predecessor: guider-ii
+successor: guider-3
+kinematics: cartesian-bed-z
+kinematics_note: The head moves in X and Y and the bed in Z.
+key_facts:
+  - { value: 300 °C, label: top nozzle temperature }
+  - { value: 280 × 250 × 300, label: "build volume, mm" }
+  - { value: 30 kg, label: weight }
+specs:
+  build_volume:
+    value: { x: 280, y: 250, z: 300 }
+    display: 280 × 250 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-manual, g2s-review ]
+  bed:
+    value: Heated glass with a magnetic removable plate
+    confidence: sourced
+    sources: [ g2s-review ]
+  bed_levelling:
+    value: Assisted, three screws and a 9-point probe
+    confidence: sourced
+    sources: [ g2s-review ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ g2s-manual, g2s-page-2021 ]
+    note: 0.3, 0.6 and 0.8 mm and a hardened 0.4 mm nozzle are optional.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-manual ]
+  extruder:
+    value: Single
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-review ]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-review ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-review ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 100
+        display: 30 to 100 mm/s
+        sources: [ g2s-page-2021 ]
+      - value: 200
+        display: 10 to 200 mm/s
+        sources: [ g2s-manual ]
+      - value: 150
+        display: 150 mm/s
+        sources: [ g2s-review ]
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.1
+        display: 0.1 mm finest (0.1 to 0.4 mm)
+        sources: [ g2s-page-2021 ]
+      - value: 0.05
+        display: 0.05 mm finest (0.05 to 0.4 mm)
+        sources: [ g2s-manual ]
+  weight:
+    value: 30
+    display: 30 kg
+    unit: kg
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-manual, g2s-review ]
+  footprint:
+    value: 550 × 490 × 570 mm
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-review ]
+    note: The guide says 490 × 550 × 560 mm.
+  connectivity:
+    value: USB cable, USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-manual ]
+electronics:
+  display:
+    value: 5 in colour touchscreen
+    confidence: sourced
+    sources: [ g2s-page-2021, g2s-manual ]
+  psu:
+    value: 500 W, 24 V, 20.8 A
+    confidence: sourced
+    sources: [ g2s-page-2021 ]
+firmware:
+  mainboard:
+    name: FlashForge Guider IIs firmware
+    version: "1.7.2"
+    confidence: sourced
+    sources: [ g2-live, fw-tool ]
+    note: >-
+      The newest version found, not the one it shipped with. A firmware tool's readme says this model runs firmware
+      based on Linux.
+    rollback_file: firmware-1-7-2
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026. The guide also names Simplify3D.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From a USB stick, the internal storage, over Wi-Fi, Ethernet or USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ad3-review
+    title: "3D Printing Industry: Review, the FlashForge Adventurer 3"
+    url: https://3dprintingindustry.com/news/review-the-flashforge-adventurer-3-reliable-high-quality-3d-printing-for-449-159261/
+    kind: review
+    date: "2019-07-31"
+    note: Also says the Dremel 3D45 is made by FlashForge. Read 2026-12-24.
+  - id: g2s-page-2018
+    title: "FlashForge: Guider IIs (archived 29 January 2018)"
+    url: https://web.archive.org/web/20180129190753/http://www.flashforge.com:80/guider-iis/
+    kind: manufacturer
+    date: "2018-01-29"
+    note: Read 2026-12-24.
+  - id: c4-usa
+    title: "FlashForge USA: Creator 4 (archived 30 June 2022)"
+    url: https://web.archive.org/web/20220630004623/https://flashforge-usa.com/pages/flashforge-creator-4-interchangeable-independent-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2022-06-30"
+    note: Its menu marks the Adventurer 3, Guider 2, Guider 2S and Inventor as discontinued. Read 2026-12-24.
+  - id: g2s-review
+    title: "3D Printing Industry: Review, the FlashForge Guider IIS"
+    url: https://3dprintingindustry.com/news/review-the-flashforge-guider-iis-a-quality-of-life-boost-for-a-sub-3000-fff-system-175943/
+    kind: review
+    date: "2020-09-17"
+    note: Read 2026-12-24.
+  - id: g2s-page-2021
+    title: "FlashForge: Guider IIs (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207120654/http://en.flashforge.com/product-detail/flashforge-guider-2s-3d-printer
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
+  - id: g2s-manual
+    title: "FlashForge: Guider IIs user guide"
+    url: https://en.fss.flashforge.com/10000/software/2d0d793fe4354417ad33ec7cead954b5.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: g2-live
+    title: "FlashForge: Guider series downloads"
+    url: https://www.flashforge.com/blogs/download-center/guider-series
+    kind: manufacturer
+    note: Links the firmware packages and guides. Read 2026-12-24.
+  - id: fw-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the printers whose firmware files are encrypted. Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

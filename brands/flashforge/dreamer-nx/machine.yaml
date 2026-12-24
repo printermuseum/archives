@@ -1,0 +1,187 @@
+id: dreamer-nx
+brand: flashforge
+name: Dreamer NX
+tagline: The Dreamer with one extruder
+summary: >-
+  The Dreamer NX is the Dreamer with a single extruder. It has the same build volume, size, weight, heated bed,
+  touchscreen and Wi-Fi as the Dreamer of 2021. Its user guide is dated 2017 and FlashForge's page for it was up by
+  October 2018.
+released:
+  confidence: needs-source
+  sources: [ nx-manual, nx-page-2018 ]
+  note: The user guide has a 2017 copyright date. FlashForge's page for it was up by 1 October 2018.
+discontinued:
+  confidence: needs-source
+  sources: [ nx-page-2021 ]
+  note: No end-of-sale notice was found. FlashForge's site still showed it on 7 December 2021.
+price:
+  confidence: needs-source
+  sources: [ nx-page-2021 ]
+  note: The FlashForge page read gives no price.
+kinematics: cartesian-bed-z
+kinematics_note: The guide has the build platform move up and down.
+key_facts:
+  - { value: "1", label: extruder }
+  - { value: 230 × 150 × 140, label: "build volume, mm" }
+  - { value: 10.7 kg, label: weight }
+specs:
+  build_volume:
+    value: { x: 230, y: 150, z: 140 }
+    display: 230 × 150 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [ nx-page-2021 ]
+  bed_levelling:
+    value: Manual, nuts under the platform
+    confidence: sourced
+    sources: [ nx-manual ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA, TPU, ABS and PETG
+    unit: mm
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+  extruder:
+    value: Single
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ nx-page-2021 ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 100
+        display: 30 to 100 mm/s
+        sources: [ nx-page-2021 ]
+      - value: 200
+        display: 10 to 200 mm/s
+        sources: [ nx-manual ]
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.1
+        display: 0.1 mm finest (0.1 to 0.4 mm)
+        sources: [ nx-page-2021 ]
+      - value: 0.05
+        display: 0.05 mm finest (0.05 to 0.4 mm)
+        sources: [ nx-manual ]
+  weight:
+    value: 10.7
+    display: 10.7 kg
+    unit: kg
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+  footprint:
+    value: 485 × 344 × 382 mm
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+    note: The guide also gives 402 mm for the height.
+  connectivity:
+    value: USB cable, SD card and Wi-Fi
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+electronics:
+  mainboard:
+    value: FlashForge CoreBoard
+    confidence: sourced
+    sources: [ druid ]
+    note: >-
+      The name comes from the authors of an owners' firmware, who list the same board for the Dreamer and the
+      Inventor.
+  mcu:
+    value: STM32F407
+    confidence: sourced
+    sources: [ druid ]
+    note: From the same firmware page. Not named by FlashForge.
+  display:
+    value: 3.5 in colour IPS touchscreen
+    confidence: sourced
+    sources: [ nx-page-2021, nx-manual ]
+  psu:
+    value: 320 W, 24 V, 13.3 A
+    confidence: sourced
+    sources: [ nx-page-2021 ]
+firmware:
+  mainboard:
+    name: FlashForge Dreamer NX firmware
+    version: "1.0"
+    confidence: sourced
+    sources: [ dr-live, fw-tool ]
+    note: >-
+      The version on the download center. The update files are encrypted, according to the author of a tool that opens
+      them.
+    rollback_file: firmware-1-0
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From an SD card, the internal storage, over Wi-Fi, or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: nx-manual
+    title: "FlashForge: Dreamer NX user guide"
+    url: https://en.fss.flashforge.com/10000/software/4af3b04090d7502f192e8edbf3c98163.pdf
+    kind: manufacturer
+    note: Copyright date 2017. Read 2026-12-24.
+  - id: nx-page-2018
+    title: "FlashForge: Dreamer NX (archived 1 October 2018)"
+    url: https://web.archive.org/web/20181001215010/http://www.flashforge.com:80/dreamer-nx-3d-printer/
+    kind: manufacturer
+    date: "2018-10-01"
+    note: Read 2026-12-24.
+  - id: nx-page-2021
+    title: "FlashForge: Dreamer NX (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207122908/http://en.flashforge.com/product-detail/flashforge-dreamer-nx-3d-printer
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
+  - id: druid
+    title: "RepRap wiki: Druid Firmware"
+    url: https://reprap.org/wiki/Druid_Firmware
+    kind: community
+    note: Used only for what it says about the stock board and chip. Read 2026-12-24.
+  - id: dr-live
+    title: "FlashForge: Dreamer series downloads"
+    url: https://www.flashforge.com/blogs/download-material-profiles/dreamer-series
+    kind: manufacturer
+    note: Links the firmware packages and guides. Read 2026-12-24.
+  - id: fw-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the printers whose firmware files are encrypted. Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

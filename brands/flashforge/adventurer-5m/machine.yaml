@@ -1,0 +1,153 @@
+id: adventurer-5m
+brand: flashforge
+name: Adventurer 5M
+aliases:
+  - AD5M
+tagline: The open, cheaper version of the Adventurer 5M Pro
+summary: >-
+  The Adventurer 5M is the open-frame version of the Adventurer 5M Pro, announced with it in September 2023 and sold
+  for US$399 in the US. It has the same 220 mm cube build volume, speed and automatic levelling, without the
+  enclosure.
+released:
+  value: "2023-09"
+  display: September 2023 (announced)
+  confidence: sourced
+  sources: [ ad5m-launch ]
+  note: The US shop took pre-orders in October 2023 and planned to ship in November.
+discontinued:
+  confidence: needs-source
+  sources: [ ad5m-usa ]
+  note: No end-of-sale notice was found.
+price:
+  value: 399
+  display: US$399
+  confidence: sourced
+  sources: [ ad5m-usa ]
+kinematics: corexy
+kinematics_note: >-
+  The pages read state CoreXY for the Adventurer 5M Pro, which FlashForge sells as the enclosed version of this
+  printer.
+key_facts:
+  - { value: 600 mm/s, label: top travel speed }
+  - { value: 220 × 220 × 220, label: "build volume, mm" }
+  - { value: US$399, label: "launch price, 2023" }
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 220 }
+    display: 220 × 220 × 220 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ad5m-usa, ad5m-launch ]
+  bed:
+    value: Heated, with a two-sided PEI plate
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (0.25, 0.6 and 0.8 mm optional)
+    unit: mm
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  filament:
+    value: PLA, PETG, TPU, PLA-CF and PETG-CF
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  extruder:
+    value: Single
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  max_speed:
+    value: 600
+    display: 600 mm/s travel, 300 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources: [ ad5m-usa, ad5m-launch ]
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  weight:
+    value: 10.8
+    display: 10.8 kg
+    unit: kg
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  footprint:
+    value: 363 × 376 × 413 mm
+    confidence: sourced
+    sources: [ ad5m-usa ]
+  connectivity:
+    value: USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ ad5m-usa, ad5m-launch ]
+electronics:
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources: [ ad5m-usa, ad5m-launch ]
+  psu:
+    value: 320 W, 24 V, 13.3 A
+    confidence: sourced
+    sources: [ ad5m-usa ]
+firmware:
+  mainboard:
+    name: FlashForge firmware based on Klipper
+    confidence: sourced
+    sources: [ github-org ]
+    note: FlashForge publishes a Klipper repository for the AD5M series. The oldest package fetched is 2.3.7-2.1.9.
+workflow:
+  - step: Slicer
+    text: FlashPrint, PrusaSlicer, Cura or OrcaSlicer.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From a USB stick, over Wi-Fi or over Ethernet.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ad5m-launch
+    title: "3D Printing Industry: Flashforge presents the Adventurer 5M Pro"
+    url: https://3dprintingindustry.com/news/flashforge-presents-the-adventurer-5m-pro-high-speed-3d-printer-marking-new-era-of-the-adventurer-lineup-224252/
+    kind: review
+    date: "2023-09-01"
+    note: Read 2026-12-24.
+  - id: ad5m-usa
+    title: "FlashForge USA: Adventurer 5M (archived 21 October 2023)"
+    url: https://web.archive.org/web/20231021023450/https://flashforge-usa.com/products/flashforge-adventurer-5m-3d-printer
+    kind: manufacturer
+    date: "2023-10-21"
+    note: Read 2026-12-24.
+  - id: github-org
+    title: FlashForge on GitHub
+    url: https://github.com/FlashForge
+    kind: source-code
+    note: >-
+      Lists Orca-Flashforge and AD5M_Series_Klipper with their licences. Only the list was read, not the code. Read
+      2026-12-24.
+  - id: ad5mp-usa
+    title: "FlashForge USA: Adventurer 5M Pro (archived 1 October 2023)"
+    url: https://web.archive.org/web/20231001185245/https://flashforge-usa.com/products/adventurer-5m-pro-high-speed-3d-printer
+    kind: manufacturer
+    date: "2023-10-01"
+    note: Read 2026-12-24.

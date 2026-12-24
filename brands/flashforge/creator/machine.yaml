@@ -1,0 +1,253 @@
+id: creator
+brand: flashforge
+name: Creator
+aliases:
+  - Creator I
+  - FlashForge Creator Dual
+  - Original Creator (Wood)
+tagline: FlashForge's wooden dual extruder printer, made from the MakerBot Replicator
+summary: >-
+  The Creator is a dual extruder printer that FlashForge planned to release in October 2012. It is built on the open
+  source MakerBot Replicator and has the same build volume, the same outside size and a similar plywood case.
+  FlashForge says it changed the circuit board and made its own power board and heated platform. It was still sold in
+  2019.
+released:
+  value: "2012-10"
+  display: October 2012 (planned for early October)
+  confidence: sourced
+  sources: [ creator-blog, creator-feed ]
+  note: >-
+    The company blog of 22 August 2012 says early October. The shop entry is dated 15 September 2012. No page read
+    confirms the first delivery.
+discontinued:
+  confidence: needs-source
+  sources: [ creator-usa-2019 ]
+  note: No end-of-sale notice was found. The US shop still sold it on 2 May 2019 for US$769.
+price:
+  value: 1199
+  display: US$1,199
+  confidence: sourced
+  sources: [ creator-feed, shop-2013, creator-usa-2014 ]
+  note: A report from August 2013 says the maker's site also showed US$950 before other costs.
+variants:
+  - id: creator-ii
+    name: Creator II
+    differences: The same printer with one extruder, for about US$100 less in 2013.
+    sources: [ tdpi-creator, creator-guide, wynit ]
+successor: creator-x
+kinematics: cartesian-bed-z
+kinematics_note: Taken from the MakerBot Replicator it is built on. The FlashForge pages read do not describe the axes.
+frame: Laser-cut plywood
+built_on:
+  relation: derived
+  name: MakerBot Replicator (2012)
+  machine: makerbot/replicator
+  note: >-
+    FlashForge kept the size, build volume, dual extruder layout and .x3g files, and made its own power board and
+    heated platform.
+  sources: [ tdpi-creator, creator-feed, creator-usa-2014 ]
+key_facts:
+  - { value: 225 × 145 × 150, label: "build volume, mm" }
+  - { value: "US$1,199", label: "launch price, 2012" }
+  - { value: "2", label: extruders }
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    FlashForge says it is based on open source. No design files published by FlashForge for it were found.
+specs:
+  build_volume:
+    value: { x: 225, y: 145, z: 150 }
+    display: 225 × 145 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ creator-feed, creator-usa-2014, tdpi-creator ]
+  bed:
+    value: Heated platform of FlashForge's own design
+    confidence: sourced
+    sources: [ creator-feed ]
+  bed_levelling:
+    value: Manual, with a Level Build Plate item in the LCD menu
+    confidence: sourced
+    sources: [ creator-guide ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ creator-feed, creator-usa-2014 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS and PLA
+    unit: mm
+    confidence: sourced
+    sources: [ creator-usa-2014, tdpi-creator ]
+  extruder:
+    value: Dual, MK8
+    confidence: sourced
+    sources: [ creator-usa-2014 ]
+    note: The Creator II has one.
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 260
+        display: 260 °C
+        sources: [ creator-feed ]
+        note: The shop entry of 2012 calls this the maximum control temperature and advises 230 °C.
+      - value: 230
+        display: 230 °C
+        sources: [ creator-usa-2014 ]
+        note: The US page gives a range of 0 to 230 °C.
+    note: "The two pages may mean different things: a limit and an advised setting."
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ creator-feed, creator-usa-2014 ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 40
+        display: 40 mm/s
+        sources: [ creator-feed ]
+      - value: 100
+        display: 40 to 100 mm/s
+        sources: [ creator-usa-2014 ]
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.5 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ creator-feed, tdpi-creator ]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 15
+        display: 15 kg
+        sources: [ creator-feed ]
+      - value: 13
+        display: 13 kg
+        sources: [ creator-usa-2014 ]
+      - value: 12.2
+        display: 27 lb (12.2 kg)
+        sources: [ creator-shop-2014 ]
+  footprint:
+    value: 320 × 467 × 381 mm
+    confidence: sourced
+    sources: [ creator-feed, creator-usa-2014 ]
+  connectivity:
+    value: SD card and USB cable
+    confidence: sourced
+    sources: [ creator-usa-2014 ]
+electronics:
+  mainboard:
+    value: FlashForge MightyBoard
+    confidence: sourced
+    sources: [ creator-usa-2014 ]
+    note: >-
+      MightyBoard is the name of the MakerBot Replicator's board. FlashForge says it adjusted the circuit board and
+      made its own power board.
+  display:
+    value: LCD with buttons
+    confidence: sourced
+    sources: [ creator-shop-2014 ]
+  psu:
+    value: 220 V, 300 W
+    confidence: sourced
+    sources: [ creator-feed ]
+    note: From the shop entry of 2012.
+electronics_note: The FlashForge pages read do not name the chips on the board.
+firmware:
+  mainboard:
+    name: FlashForge Creator firmware
+    version: "7.2"
+    confidence: sourced
+    sources: [ creator-downloads ]
+    note: >-
+      The newest version on FlashForge's 2015 download page, dated 19 April 2013. The file is called
+      mighty_one_v7.2.0.zip. FlashForge names Sailfish as the firmware of the Creator Pro. No source read says the
+      first Creator shipped with it.
+workflow:
+  - step: Slicer
+    text: >-
+      ReplicatorG 0040. The guide says to pick the machine type "The Replicator Dual", or "The Replicator Single" for
+      the Creator II.
+    alive: true
+  - step: Print file
+    text: .x3g, the MakerBot format.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: creator-blog
+    title: "FlashForge blog: Creator will be released in early October (archived 9 April 2013)"
+    url: https://web.archive.org/web/20130409203734/http://www.ff3dp.com:80/blogs/news/6461772-creator-will-be-released-in-early-october
+    kind: manufacturer
+    date: "2012-08-22"
+    note: Read 2026-12-24.
+  - id: creator-feed
+    title: "FlashForge shop feed: Creator (archived 28 March 2013)"
+    url: https://web.archive.org/web/20130328044722/http://www.ff3dp.com:80/collections/creator.atom
+    kind: manufacturer
+    date: "2012-09-15"
+    note: Read 2026-12-24.
+  - id: creator-usa-2019
+    title: "FlashForge USA: Creator (archived 2 May 2019)"
+    url: https://web.archive.org/web/20190502213832/https://flashforge-usa.com/products/creator-dual-extrusion-3d-printer
+    kind: manufacturer
+    date: "2019-05-02"
+    note: Sold as Original Creator (Wood) at US$769. Read 2026-12-24.
+  - id: shop-2013
+    title: FlashForge shop front page (archived 20 February 2013)
+    url: https://web.archive.org/web/20130220031757/http://www.ff3dp.com:80/
+    kind: manufacturer
+    date: "2013-02-20"
+    note: Lists the Creator, Adventurer II and Adventurer III with prices. Read 2026-12-24.
+  - id: creator-usa-2014
+    title: "FlashForge USA: Creator dual extrusion 3D printer (archived 23 February 2014)"
+    url: https://web.archive.org/web/20140223163536/http://www.flashforge-usa.com:80/creator-dual-extrusion-3d-printer/
+    kind: manufacturer
+    date: "2014-02-23"
+    note: Read 2026-12-24.
+  - id: tdpi-creator
+    title: "3D Printing Industry: Replicator 1 Revisited, the FlashForge Creator 1"
+    url: https://3dprintingindustry.com/news/replicator-1-revisited-the-flashforge-creator-1-and-the-tightrope-between-copying-and-innovating-incrementally-16183/
+    kind: review
+    date: "2013-08-27"
+    note: Calls it pretty much a carbon copy of the original Replicator, inside and outside. Read 2026-12-24.
+  - id: creator-guide
+    title: "FlashForge: Creator startup guide v2.0 (archived 11 April 2015)"
+    url: https://web.archive.org/web/20150411235956/http://www.flashforge-usa.com:80/assets/manual/flashforge_creator_startup_guide_v2.0.pdf?
+    kind: manufacturer
+    date: "2015-04-11"
+    note: Read 2026-12-24.
+  - id: wynit
+    title: "3D Printing Industry: FlashForge Aims to Take Over US Market with Wynit Distribution Deal"
+    url: https://3dprintingindustry.com/news/flashforge-aims-take-us-market-wynit-distribution-deal-24687/
+    kind: review
+    date: "2014-03-09"
+    note: Read 2026-12-24.
+  - id: creator-shop-2014
+    title: "FlashForge USA shop: Creator (archived 19 March 2014)"
+    url: https://web.archive.org/web/20140319044854/http://www.flashforge-usa.com:80/shop/3d-printers/creator-dual-extruder.html
+    kind: manufacturer
+    date: "2014-03-19"
+    note: Read 2026-12-24.
+  - id: creator-downloads
+    title: "FlashForge: downloads for the Creator (archived 16 August 2015)"
+    url: https://web.archive.org/web/20150816171131/http://www.ff3dp.com:80/index.php/download-for-creator?
+    kind: manufacturer
+    date: "2015-08-16"
+    note: Lists firmware 7.2 and ReplicatorG 0040. Read 2026-12-24.
+  - id: software-2013
+    title: "FlashForge: software download page (archived 28 March 2013)"
+    url: https://web.archive.org/web/20130328014239/http://www.ff3dp.com:80/pages/software-download
+    kind: manufacturer
+    date: "2013-03-28"
+    note: Read 2026-12-24.

@@ -1,0 +1,287 @@
+id: creator-pro
+brand: flashforge
+name: Creator Pro
+aliases:
+  - FFCP
+  - Creator Pro 2016
+tagline: The enclosed metal dual extruder printer that stayed on sale for years
+summary: >-
+  The Creator Pro came out in 2014. It has the metal chassis of the Creator X, plus a closed chamber, metal platform
+  supports and a thicker Z rod. It kept the MakerBot Replicator way of working: Sailfish firmware, .x3g files and an
+  SD card. It was still on the maker's site in December 2021.
+released:
+  value: "2014-07"
+  display: By July 2014
+  confidence: sourced
+  sources: [ cp-shop-2014 ]
+  note: >-
+    The first dated page found is the US shop page of 18 July 2014, which calls it the newest printer. The exact date
+    was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ cp-page-2021, creator-live ]
+  note: >-
+    No end-of-sale notice was found. FlashForge's site still showed it on 7 December 2021. Its download center on 24
+    December 2026 lists only the Creator Pro 2.
+price:
+  value: 1199
+  display: US$1,199 in 2015
+  confidence: sourced
+  sources: [ cp-page-2015, shop-2015 ]
+  note: The launch price was not found.
+variants:
+  - id: "2016"
+    name: 2016 version
+    differences: Shown at CES in January 2016 with a full metal frame and a new case design.
+    sources: [ ces16 ]
+predecessor: creator-x
+successor: creator-pro-2
+kinematics: cartesian-bed-z
+kinematics_note: >-
+  The bed moves in Z and the head in X and Y. 3D Printing Industry describes this for the Creator Max, which it says
+  is based on the Creator Pro. The Creator Pro pages read name only the Z guide rod.
+frame: Metal, powder coated steel with PVC panels
+key_facts:
+  - { value: "2", label: extruders on one print head }
+  - { value: Sailfish, label: stock firmware }
+  - { value: "US$1,199", label: "price, 2015" }
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 227, y: 148, z: 150 }
+        display: 227 × 148 × 150 mm
+        sources: [ cp-page-2015, cp-specs-2016, cp-page-2021 ]
+      - value: { x: 225, y: 145, z: 150 }
+        display: 225 × 145 × 150 mm
+        sources: [ cp-shop-2014 ]
+        note: US shop, July 2014.
+      - value: { x: 230, y: 150, z: 155 }
+        display: 230 × 150 × 155 mm
+        sources: [ cp-guide-new ]
+        note: The later user guide.
+      - value: { x: 230, y: 150, z: 140 }
+        display: 230 × 150 × 140 mm
+        sources: [ cp-page-2021 ]
+        note: In the text at the top of the 2021 page. The table on the same page says 227 × 148 × 150 mm.
+    note: >-
+      FlashForge gives four sizes. The three pages of the parent company agree on 227 × 148 × 150 mm in their tables.
+  bed:
+    value: Heated aluminium platform, 6.3 mm thick
+    confidence: sourced
+    sources: [ cp-shop-2014, cp-page-2015 ]
+    note: The 2021 page says 6.5 mm. A US page from November 2014 says 7 mm.
+  bed_levelling:
+    value: Manual, three knobs under the platform
+    confidence: sourced
+    sources: [ cp-guide-2015, cp-shop-2014 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ cp-page-2015, cp-page-2021 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ cp-shop-2014 ]
+  extruder:
+    value: Dual, MK type
+    confidence: sourced
+    sources: [ cp-page-2015, cp-quick-2017 ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources: [ cp-page-2021 ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ cp-page-2021 ]
+  max_speed:
+    value: 100
+    display: 30 to 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ cp-page-2021 ]
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.1
+        display: 0.1 to 0.5 mm
+        sources: [ cp-page-2015, cp-specs-2016 ]
+      - value: 0.1
+        display: 0.1 to 0.4 mm
+        sources: [ cp-page-2021 ]
+      - value: 0.1
+        display: 0.1 to 0.3 mm
+        sources: [ cp-shop-2014 ]
+    note: All three agree on 0.1 mm as the finest layer. They differ on the thickest.
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 13.5
+        display: 13.5 kg
+        sources: [ cp-page-2015 ]
+      - value: 14.8
+        display: 14.8 kg
+        sources: [ cp-page-2021 ]
+    note: The case changed in 2016, so both may be right for their year.
+  footprint:
+    confidence: disputed
+    values:
+      - value: 320 × 467 × 381 mm
+        sources: [ cp-shop-2014 ]
+        note: "2014."
+      - value: 476 × 332 × 383 mm
+        sources: [ cp-page-2015 ]
+        note: "2015."
+      - value: 526 × 360 × 403 mm
+        sources: [ cp-page-2021 ]
+        note: "2021."
+    note: These may be different versions, or measured with and without the spool holders.
+  connectivity:
+    value: SD card and USB cable
+    confidence: sourced
+    sources: [ cp-page-2015, cp-specs-2016 ]
+electronics:
+  display:
+    value: LCD and button board
+    confidence: sourced
+    sources: [ cp-shop-2014 ]
+  psu:
+    confidence: disputed
+    values:
+      - value: 100 to 240 V, 350 W
+        sources: [ cp-page-2015 ]
+      - value: 300 W
+        sources: [ cp-guide-new ]
+      - value: 320 W, 24 V, 13.3 A
+        sources: [ cp-page-2021 ]
+electronics_note: >-
+  FlashForge sold the board as "Mother Board (Creator Pro)" for US$135. The pages read do not name its chips.
+firmware:
+  mainboard:
+    name: Sailfish
+    confidence: sourced
+    sources: [ cp-page-2015, cp-specs-2016, cp-downloads ]
+    note: >-
+      FlashForge names Sailfish in the specifications. Its 2015 download page offered version 7.2, in the same file as
+      for the Creator, mighty_one_v7.2.0.zip.
+workflow:
+  - step: Slicer
+    text: >-
+      ReplicatorG 0040 at first, with the machine type "The Replicator Dual". Later FlashPrint. FlashForge also names
+      Simplify3D and Cura. Simplify3D was sold in a bundle with the printer from 2015.
+    alive: true
+  - step: Print file
+    text: .x3g, the MakerBot format.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: cp-shop-2014
+    title: "FlashForge USA shop: Creator Pro (archived 18 July 2014)"
+    url: https://web.archive.org/web/20140718033720/http://www.flashforge-usa.com:80/shop/3d-printers/flashforge-creator-pro-dual-extrusion-3d-printer.html
+    kind: manufacturer
+    date: "2014-07-18"
+    note: Says it is based on the Creator X chassis. Read 2026-12-24.
+  - id: cp-page-2021
+    title: "FlashForge: Creator Pro (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207114307/http://en.flashforge.com/product-detail/flashforge-creator-pro-3d-printer
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
+  - id: creator-live
+    title: "FlashForge: Creator series downloads"
+    url: https://www.flashforge.com/blogs/download-center-1/creator-series
+    kind: manufacturer
+    note: Links files for the Creator Pro 2 and later, not for the Creator Pro. Read 2026-12-24.
+  - id: cp-page-2015
+    title: "FlashForge: Creator Pro (archived 6 September 2015)"
+    url: https://web.archive.org/web/20150906172554/http://www.ff3dp.com:80/3d-printers/creator-pro-3d-printer.html
+    kind: manufacturer
+    date: "2015-09-06"
+    note: Read 2026-12-24.
+  - id: shop-2015
+    title: "FlashForge shop: 3D printers (archived 8 October 2015)"
+    url: https://web.archive.org/web/20151008235939/http://www.ff3dp.com:80/3d-printers.html
+    kind: manufacturer
+    date: "2015-10-08"
+    note: Read 2026-12-24.
+  - id: ces16
+    title: "3D Printing Industry: new Creator Pro, Guider II and Explorer at CES 2016"
+    url: https://3dprintingindustry.com/news/flashflorge-unveils-three-new-3d-printers-at-ces-2016-64744/
+    kind: review
+    date: "2016-01-12"
+    note: Read 2026-12-24.
+  - id: cp-specs-2016
+    title: "FlashForge: Creator Pro tech specs (archived 16 August 2016)"
+    url: https://web.archive.org/web/20160816162835/http://www.flashforge.com:80/creator-pro-3d-printer/tech-specs/
+    kind: manufacturer
+    date: "2016-08-16"
+    note: Read 2026-12-24.
+  - id: cp-guide-new
+    title: "FlashForge: new Creator Pro user guide (archived 17 May 2017)"
+    url: https://web.archive.org/web/20170517001433/http://www.flashforge-usa.com:80/assets/manual/Flashforge%20new%20Creator%20Pro%20User%20Guide.pdf
+    kind: manufacturer
+    date: "2017-05-17"
+    note: Read 2026-12-24.
+  - id: cp-guide-2015
+    title: "FlashForge: Creator Pro user guide v3.0, 20 January 2015"
+    url: https://web.archive.org/web/20161019194504/http://www.flashforge-usa.com:80/assets/manual/flashforge_creator_pro_user_guide_v01.20.2015.3.0.pdf
+    kind: manufacturer
+    date: "2015-01-20"
+    note: Read 2026-12-24.
+  - id: cp-quick-2017
+    title: "FlashForge: Creator Pro quick start guide, 22 July 2017"
+    url: https://web.archive.org/web/20180417103228/http://www.flashforge.com:80/wp-content/uploads/2017/08/FlashForge-Creator-Pro-Quick-Start-Guide.V.20170722.pdf
+    kind: manufacturer
+    date: "2017-07-22"
+    note: Read 2026-12-24.
+  - id: cp-downloads
+    title: "FlashForge: downloads for the Creator Pro (archived 16 August 2015)"
+    url: https://web.archive.org/web/20150816211917/http://www.ff3dp.com:80/index.php/download-for-creatorpro?
+    kind: manufacturer
+    date: "2015-08-16"
+    note: Read 2026-12-24.
+  - id: cmax-review
+    title: "3D Printing Industry: Review, the FlashForge Creator Max"
+    url: https://3dprintingindustry.com/news/review-the-flashforge-creator-max-a-robust-affordable-fff-system-that-makes-too-many-promises-174684/
+    kind: review
+    date: "2020-08-19"
+    note: Read 2026-12-24.
+  - id: cp-board
+    title: "FlashForge shop: Mother Board (Creator Pro) (archived 4 April 2016)"
+    url: https://web.archive.org/web/20160404113050/http://www.ff3dp.com:80/catalog/product/view/id/28/s/mother-board-creator-pro/category/5/
+    kind: manufacturer
+    date: "2016-04-04"
+    note: Sells the board for US$135 and names no chips. Read 2026-12-24.
+  - id: s3d-2015
+    title: "3DPrint.com: Flashforge USA Joins Forces with Simplify3D Software"
+    url: https://3dprint.com/55274/flashforge-simplify3d-partners/
+    kind: review
+    date: "2015-04-02"
+    note: Read 2026-12-24.
+  - id: s3d-2018
+    title: "3DPrint.com: Flashforge and Simplify3D bundle"
+    url: https://3dprint.com/213855/flashforge-simplify3d-partnership/
+    kind: review
+    date: "2018-05-16"
+    note: Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

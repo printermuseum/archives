@@ -180,7 +180,10 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       return { ...f, years: f.years || (year ? String(year) : null), year, series: f.series || null, machine: f.machine ? `${b.id}/${f.machine}` : null, picture: ms?.picture || null, thumbnail: ms?.thumbnail || null };
     });
     // Series in display order, the regular machine and its upgrades first, then larger ones; within each by year, then in the brand file's order.
-    const inOrder = (a, z) => Boolean(a.larger) - Boolean(z.larger) || (a.year ?? 9999) - (z.year ?? 9999) || family.indexOf(a) - family.indexOf(z);
+    // A model without a year stays right after the one before it in the brand file, which is written in order.
+    const at = new Map(); const last = {};
+    for (const f of family) { at.set(f, f.year ?? last[f.series] ?? 0); last[f.series] = Math.max(at.get(f), last[f.series] ?? 0); }
+    const inOrder = (a, z) => Boolean(a.larger) - Boolean(z.larger) || at.get(a) - at.get(z) || family.indexOf(a) - family.indexOf(z);
     const series = (bd.series || []).map((x) => ({ id: x.id, name: x.name, group: x.group || x.name, summary: x.summary || null, models: family.filter((f) => f.series === x.id).sort(inOrder) }));
     const brandPhotos = photoList(b.photos, b.dir);
     const coverMachine = bd.cover ? machines.find((x) => x.id === bd.cover) : family.map((f) => f.machine && machines.find((x) => x.key === f.machine)).find((x) => x?.picture);

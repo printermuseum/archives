@@ -1,0 +1,154 @@
+id: inventor-ii
+brand: flashforge
+name: Inventor II
+aliases:
+  - Inventor 2
+tagline: A small single extruder printer close to the Finder
+summary: >-
+  The Inventor II is a small printer with one extruder. It has the outside size, touchscreen and power supply of the
+  Finder and a build volume of 150 × 140 × 140 mm. The Inventor IIs that followed added a camera and a magnetic bed.
+  It shares its name with the Inventor but is a different, smaller printer.
+released:
+  confidence: needs-source
+  sources: [ inv2-page ]
+  note: FlashForge's page for it was up by 2 May 2017. The release date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ c4-usa ]
+  note: >-
+    No date was found for the Inventor II itself. FlashForge USA marked the later Inventor 2S as discontinued on 30
+    June 2022.
+price:
+  confidence: needs-source
+  sources: [ inv2s-usa ]
+  note: No price was found for the Inventor II. The Inventor 2S was US$629 in October 2020.
+variants:
+  - id: inventor-iis
+    name: Inventor IIs
+    differences: >-
+      Adds an HD camera and a magnetic flexible bed. The build volume and size are the same. US$629 in October 2020.
+    sources: [ inv2s-usa, ad3-review ]
+kinematics: cartesian-bed-z
+kinematics_note: The guide has the user lower the build plate and shows an X guide rod.
+key_facts:
+  - { value: 150 × 140 × 140, label: "build volume, mm" }
+  - { value: 11.7 kg, label: weight }
+  - { value: "1", label: extruder }
+specs:
+  build_volume:
+    value: { x: 150, y: 140, z: 140 }
+    display: 150 × 140 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources: [ inv2-guide ]
+  bed_levelling:
+    value: Manual, knobs under the platform
+    confidence: sourced
+    sources: [ inv2-guide ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ inv2-guide ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ inv2-guide ]
+  extruder:
+    value: Single
+    confidence: sourced
+    sources: [ inv2-guide ]
+  max_speed:
+    value: 200
+    display: 10 to 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ inv2-guide ]
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ inv2-guide ]
+  weight:
+    value: 11.7
+    display: 11.7 kg
+    unit: kg
+    confidence: sourced
+    sources: [ inv2-guide ]
+  footprint:
+    value: 420 × 420 × 420 mm
+    confidence: sourced
+    sources: [ inv2-guide ]
+  connectivity:
+    value: USB cable, USB stick and Wi-Fi
+    confidence: sourced
+    sources: [ inv2-guide ]
+electronics:
+  display:
+    value: 3.5 in colour IPS touchscreen
+    confidence: sourced
+    sources: [ inv2-guide ]
+  psu:
+    value: 100 to 240 V, 65 W
+    confidence: sourced
+    sources: [ inv2-guide ]
+electronics_note: A firmware tool's readme says the Inventor II runs firmware based on Linux.
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From a USB stick, over Wi-Fi, or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: inv2-page
+    title: "FlashForge: Inventor II (archived 2 May 2017)"
+    url: https://web.archive.org/web/20170502191451/http://www.flashforge.com:80/inventor-ii/
+    kind: manufacturer
+    date: "2017-05-02"
+    note: Read 2026-12-24.
+  - id: c4-usa
+    title: "FlashForge USA: Creator 4 (archived 30 June 2022)"
+    url: https://web.archive.org/web/20220630004623/https://flashforge-usa.com/pages/flashforge-creator-4-interchangeable-independent-dual-extruder-3d-printer
+    kind: manufacturer
+    date: "2022-06-30"
+    note: Its menu marks the Adventurer 3, Guider 2, Guider 2S and Inventor as discontinued. Read 2026-12-24.
+  - id: inv2s-usa
+    title: "FlashForge USA: Inventor 2S (archived 22 October 2020)"
+    url: https://web.archive.org/web/20201022202231/https://flashforge-usa.com/products/flashforge-inventor-2s-3d-printer
+    kind: manufacturer
+    date: "2020-10-22"
+    note: Read 2026-12-24.
+  - id: ad3-review
+    title: "3D Printing Industry: Review, the FlashForge Adventurer 3"
+    url: https://3dprintingindustry.com/news/review-the-flashforge-adventurer-3-reliable-high-quality-3d-printing-for-449-159261/
+    kind: review
+    date: "2019-07-31"
+    note: Also says the Dremel 3D45 is made by FlashForge. Read 2026-12-24.
+  - id: inv2-guide
+    title: "FlashForge: Inventor II user guide, 22 July 2017"
+    url: https://web.archive.org/web/20180127151226/http://www.flashforge.com:80/wp-content/uploads/2017/08/FlashForge-Inventor-II-User-Guide.V.20170722.pdf
+    kind: manufacturer
+    date: "2017-07-22"
+    note: Read 2026-12-24.
+  - id: fw-tool
+    title: "flashforge_firmware_tool: readme"
+    url: https://github.com/moonglow/flashforge_firmware_tool
+    kind: community
+    note: Lists the printers whose firmware files are encrypted. Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

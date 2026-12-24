@@ -1,0 +1,152 @@
+id: creator-pro-2
+brand: flashforge
+name: Creator Pro 2
+tagline: The Creator Pro with two print heads that move on their own
+summary: >-
+  The Creator Pro 2 keeps the closed metal shape of the Creator Pro but has two independent extruders. It can print
+  two copies or a mirrored pair at once. The build volume is a little smaller, at 200 × 148 × 150 mm. It has a
+  touchscreen and prints from an SD card or over USB, with no Wi-Fi.
+released:
+  value: "2020"
+  display: 2020 (date on the guide)
+  confidence: sourced
+  sources: [ cp2-manual ]
+  note: The copyright date on the user guide. No launch report was found.
+discontinued:
+  confidence: needs-source
+  sources: [ creator-live ]
+  note: No end-of-sale notice was found. The download center still lists its files.
+price:
+  confidence: needs-source
+  sources: [ cp2-page ]
+  note: The FlashForge page read gives no price.
+predecessor: creator-pro
+kinematics: cartesian-bed-z
+kinematics_note: Two independent print heads share the X axis. The guide has the build platform move up and down.
+key_facts:
+  - { value: "2", label: independent extruders }
+  - { value: 200 × 148 × 150, label: "build volume, mm" }
+  - { value: 240 °C, label: top nozzle temperature }
+specs:
+  build_volume:
+    value: { x: 200, y: 148, z: 150 }
+    display: 200 × 148 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ cp2-page, cp2-manual ]
+    note: 80 × 148 × 150 mm in mirror mode and 95 × 148 × 150 mm in duplicate mode.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [ cp2-page ]
+  bed_levelling:
+    value: Manual, three nuts under the platform
+    confidence: sourced
+    sources: [ cp2-manual ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ cp2-page, cp2-manual ]
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA, ABS, PVA and HIPS
+    unit: mm
+    confidence: sourced
+    sources: [ cp2-page ]
+  extruder:
+    value: Two independent extruders (IDEX)
+    confidence: sourced
+    sources: [ cp2-manual ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources: [ cp2-page ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ cp2-page ]
+  max_speed:
+    value: 100
+    display: 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ cp2-page, cp2-manual ]
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ cp2-page, cp2-manual ]
+  weight:
+    value: 14.8
+    display: 14.8 kg
+    unit: kg
+    confidence: sourced
+    sources: [ cp2-page ]
+  footprint:
+    value: 526 × 360 × 403 mm
+    confidence: sourced
+    sources: [ cp2-page ]
+  connectivity:
+    value: SD card and USB cable
+    confidence: sourced
+    sources: [ cp2-page, cp2-manual ]
+electronics:
+  display:
+    value: 3.5 in touchscreen
+    confidence: sourced
+    sources: [ cp2-page, cp2-manual ]
+  psu:
+    value: 320 W, 24 V, 13.3 A
+    confidence: sourced
+    sources: [ cp2-page ]
+firmware:
+  mainboard:
+    name: FlashForge Creator Pro 2 firmware
+    version: "1.8"
+    confidence: sourced
+    sources: [ creator-live ]
+    note: The newest version found, not the one it shipped with.
+    rollback_file: firmware-1-8
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026.
+    alive: true
+  - step: Print file
+    text: .x3g according to the maker's page. The guide says .g and .gx.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: cp2-manual
+    title: "FlashForge: Creator Pro 2 user guide"
+    url: https://en.fss.flashforge.com/10000/software/899daf8848060aa85e584cda439514c0.pdf
+    kind: manufacturer
+    note: Copyright date 2020. Read 2026-12-24.
+  - id: creator-live
+    title: "FlashForge: Creator series downloads"
+    url: https://www.flashforge.com/blogs/download-center-1/creator-series
+    kind: manufacturer
+    note: Links files for the Creator Pro 2 and later, not for the Creator Pro. Read 2026-12-24.
+  - id: cp2-page
+    title: "FlashForge: Creator Pro 2 (archived 20 October 2021)"
+    url: https://web.archive.org/web/20211020041116/http://en.flashforge.com/product-detail/flashforge-creator-pro-2-3d-printer
+    kind: manufacturer
+    date: "2021-10-20"
+    note: Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

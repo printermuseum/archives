@@ -1,0 +1,181 @@
+id: creator-3
+brand: flashforge
+name: Creator 3
+tagline: A 40 kg printer with two independent extruders
+summary: >-
+  The Creator 3 is a large printer with two independent extruders, which FlashForge calls industrial grade. It prints
+  300 × 250 × 200 mm and its nozzles reach 300 °C. The Creator 3 Pro kept the size and raised the nozzle limit to 320
+  °C.
+released:
+  confidence: disputed
+  values:
+    - value: "2018-01"
+      display: January 2018
+      sources: [ ad3-review ]
+      note: A review of another printer says it was launched at CES 2018.
+    - value: "2019-06"
+      display: June 2019
+      sources: [ c3-page-2019 ]
+      note: The date on FlashForge's own page for it.
+  note: The first may be a showing and the second the start of sales.
+discontinued:
+  confidence: needs-source
+  sources: [ c3-page-2021 ]
+  note: No end-of-sale notice was found. FlashForge's site still showed it on 7 December 2021.
+price:
+  confidence: needs-source
+  sources: [ c3-page-2021 ]
+  note: The FlashForge pages read give no price.
+variants:
+  - id: creator-3-pro
+    name: Creator 3 Pro
+    differences: >-
+      Launched in October 2021. 320 °C nozzles, new extruders and sensors, a 4.3 in screen and a HEPA filter. The
+      build volume and size are the same.
+    sources: [ c3p-launch, c3p-page, c3p-manual ]
+successor: creator-4
+kinematics: cartesian-bed-z
+kinematics_note: >-
+  Two independent print heads share the X axis. The guide has nuts under a platform that moves up and down.
+key_facts:
+  - { value: "2", label: independent extruders }
+  - { value: 300 × 250 × 200, label: "build volume, mm" }
+  - { value: 40 kg, label: weight }
+specs:
+  build_volume:
+    value: { x: 300, y: 250, z: 200 }
+    display: 300 × 250 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [ c3-page-2021 ]
+  bed_levelling:
+    value: Assisted by an extruder sensor, with nuts under the platform
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ c3-manual ]
+  extruder:
+    value: Two independent extruders
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [ c3-page-2021 ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ c3-page-2021 ]
+  max_speed:
+    value: 150
+    display: 10 to 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  layer_height:
+    value: 0.05
+    display: 0.05 mm finest (0.05 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  weight:
+    value: 40
+    display: 40 kg
+    unit: kg
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  footprint:
+    value: 627 × 485 × 615 mm
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  connectivity:
+    value: USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+electronics:
+  display:
+    value: 4.5 in touchscreen
+    confidence: sourced
+    sources: [ c3-page-2021, c3-manual ]
+  psu:
+    value: 500 W, 24 V, 20.8 A
+    confidence: sourced
+    sources: [ c3-page-2021 ]
+workflow:
+  - step: Slicer
+    text: >-
+      FlashPrint, FlashForge's own slicer, for Windows, macOS and Linux. Version 5.8.7 was still listed on 24 December
+      2026.
+    alive: true
+  - step: Print file
+    text: .g and .gx, a FlashForge format.
+    alive: true
+  - step: Printing
+    text: From a USB stick, the internal storage, over Wi-Fi or over Ethernet.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ad3-review
+    title: "3D Printing Industry: Review, the FlashForge Adventurer 3"
+    url: https://3dprintingindustry.com/news/review-the-flashforge-adventurer-3-reliable-high-quality-3d-printing-for-449-159261/
+    kind: review
+    date: "2019-07-31"
+    note: Also says the Dremel 3D45 is made by FlashForge. Read 2026-12-24.
+  - id: c3-page-2019
+    title: "FlashForge: Creator 3 (archived 27 June 2019)"
+    url: https://web.archive.org/web/20190627030711/http://www.flashforge.com:80/3d-printer/creator-3
+    kind: manufacturer
+    date: "2019-06-27"
+    note: Read 2026-12-24.
+  - id: c3-page-2021
+    title: "FlashForge: Creator 3 (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207112122/http://en.flashforge.com/product-detail/flashforge-creator-3-fdm-3d-printer
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
+  - id: c3p-launch
+    title: "3D Printing Industry: FlashForge launches the Creator 3 Pro"
+    url: https://3dprintingindustry.com/news/flashforge-launches-the-creator-3-pro-3d-printer-technical-specifications-198470/
+    kind: review
+    date: "2021-10-27"
+    note: Read 2026-12-24.
+  - id: c3p-page
+    title: "FlashForge: Creator 3 Pro (archived 20 October 2021)"
+    url: https://web.archive.org/web/20211020032238/http://en.flashforge.com/product-detail/flashforge-creator-3-pro-3d-printer
+    kind: manufacturer
+    date: "2021-10-20"
+    note: Read 2026-12-24.
+  - id: c3p-manual
+    title: "FlashForge: Creator 3 Pro user guide"
+    url: https://en.fss.flashforge.com/10000/software/61817cc4fa72e8e2d4654a6192d895f1.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: c3-manual
+    title: "FlashForge: Creator 3 user guide"
+    url: https://en.fss.flashforge.com/10000/software/3cb9f018f82d94349dfab838a375d6f0.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: live-software
+    title: "FlashForge: software downloads"
+    url: https://www.flashforge.com/blogs/download-center/software
+    kind: manufacturer
+    note: Lists FlashPrint 5.8.7 for Windows, macOS and Linux. Read 2026-12-24.

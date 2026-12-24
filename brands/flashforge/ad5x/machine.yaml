@@ -1,0 +1,117 @@
+id: ad5x
+brand: flashforge
+name: AD5X
+tagline: An Adventurer 5M style printer that feeds four colours
+summary: >-
+  The AD5X is a CoreXY printer from December 2024 that prints in up to four colours. The four spools hang on the side
+  and a feeder box sends them to one nozzle, with no separate accessory. It has the 220 mm cube build volume and 600
+  mm/s top speed of the Adventurer 5M, with a hotter 300 °C nozzle.
+released:
+  value: "2024-12"
+  display: December 2024 (reported on 13 December)
+  confidence: sourced
+  sources: [ ad5x-fabb ]
+discontinued:
+  confidence: needs-source
+  sources: [ ad5x-page ]
+  note: It was still on sale at FlashForge on 28 October 2026.
+price:
+  value: 399
+  display: US$399 at launch
+  confidence: sourced
+  sources: [ ad5x-fabb ]
+  note: US$449 after the first batch. FlashForge asked US$349 in October 2026.
+kinematics: corexy
+key_facts:
+  - { value: "4", label: "colours, one nozzle" }
+  - { value: 220 × 220 × 220, label: "build volume, mm" }
+  - { value: US$399, label: "launch price, 2024" }
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 220 }
+    display: 220 × 220 × 220 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ad5x-page, ad5x-fabb ]
+  bed:
+    value: Heated, with a magnetic spring steel plate coated in PEI
+    confidence: sourced
+    sources: [ ad5x-fabb, ad5x-page ]
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [ ad5x-page ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (0.25, 0.6 and 0.8 mm optional)
+    unit: mm
+    confidence: sourced
+    sources: [ ad5x-page, ad5x-fabb ]
+  extruder:
+    value: Single nozzle, fed from four spools
+    confidence: sourced
+    sources: [ ad5x-fabb ]
+  hotend:
+    value: Quick-swap nozzle unit
+    confidence: sourced
+    sources: [ ad5x-fabb ]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources: [ ad5x-page ]
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources: [ ad5x-page ]
+  max_speed:
+    value: 600
+    display: 600 mm/s travel, 300 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources: [ ad5x-page ]
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.4 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ ad5x-page ]
+  connectivity:
+    value: USB, Ethernet and Wi-Fi
+    confidence: sourced
+    sources: [ ad5x-page ]
+workflow:
+  - step: Slicer
+    text: Orca-Flashforge, FlashForge's version of Orca Slicer, or Orca Slicer itself.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ad5x-fabb
+    title: "Fabbaloo: Flashforge Enters Multicolor Market with AD5X"
+    url: https://www.fabbaloo.com/news/flashforge-enters-multicolor-market-with-ad5x-high-speed-4-color-3d-printing-at-a-bargain
+    kind: review
+    date: "2024-12-13"
+    note: Read 2026-12-24.
+  - id: ad5x-page
+    title: "FlashForge: AD5X (archived 28 October 2026)"
+    url: https://web.archive.org/web/20261028161626/https://www.flashforge.com/products/flashforge-ad5x-3d-printer
+    kind: manufacturer
+    date: "2026-10-28"
+    note: Read 2026-12-24.
+  - id: github-org
+    title: FlashForge on GitHub
+    url: https://github.com/FlashForge
+    kind: source-code
+    note: >-
+      Lists Orca-Flashforge and AD5M_Series_Klipper with their licences. Only the list was read, not the code. Read
+      2026-12-24.
+  - id: ad5m-usa
+    title: "FlashForge USA: Adventurer 5M (archived 21 October 2023)"
+    url: https://web.archive.org/web/20231021023450/https://flashforge-usa.com/products/flashforge-adventurer-5m-3d-printer
+    kind: manufacturer
+    date: "2023-10-21"
+    note: Read 2026-12-24.

@@ -1,0 +1,91 @@
+id: foto-6
+brand: flashforge
+name: Foto 6.0
+tagline: A small LCD resin printer with a 2K screen
+summary: >-
+  The Foto 6.0 is the small printer in FlashForge's Foto line of LCD resin printers. It has a 6 inch 2K monochrome
+  screen and prints 130 × 78 × 155 mm. FlashForge gives a print speed of up to 30 mm an hour.
+released:
+  confidence: needs-source
+  sources: [ foto6-page ]
+  note: FlashForge's page for it was up by 7 December 2021. The release date was not found.
+discontinued:
+  confidence: needs-source
+  sources: [ foto6-page ]
+  note: No end-of-sale notice was found.
+price:
+  confidence: needs-source
+  sources: [ foto6-page ]
+  note: The FlashForge pages read give no price.
+process: resin-lcd
+kinematics: resin-vat
+key_facts:
+  - { value: 130 × 78 × 155, label: "build volume, mm" }
+  - { value: 2K, label: monochrome screen }
+  - { value: 30 mm/h, label: top print speed }
+specs:
+  build_volume:
+    value: { x: 130, y: 78, z: 155 }
+    display: 130 × 78 × 155 mm
+    unit: mm
+    confidence: sourced
+    sources: [ foto6-page ]
+  layer_height:
+    value: 0.05
+    display: 0.05 to 0.1 mm
+    unit: mm
+    confidence: sourced
+    sources: [ foto6-page ]
+  footprint:
+    value: 230 × 200 × 410 mm
+    confidence: sourced
+    sources: [ foto6-page ]
+  weight:
+    value: 6.5
+    display: 6.5 kg
+    unit: kg
+    confidence: sourced
+    sources: [ foto6-page ]
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources: [ foto6-page ]
+  max_speed:
+    value: 30
+    display: 10 to 30 mm/h
+    unit: mm/h
+    confidence: sourced
+    sources: [ foto6-page ]
+  light_source:
+    value: UV light behind an LCD screen
+    confidence: sourced
+    sources: [ foto6-page ]
+  screen:
+    value: 6 in 2K monochrome
+    confidence: sourced
+    sources: [ foto6-page ]
+electronics:
+  display:
+    value: 3.5 in touchscreen
+    confidence: sourced
+    sources: [ foto6-page ]
+  psu:
+    value: 60 W
+    confidence: sourced
+    sources: [ foto6-page ]
+workflow:
+  - step: Slicer
+    text: FlashDLPrint, FlashForge's own slicer for resin printers.
+    alive: true
+  - step: Print file
+    text: .svgx, written by FlashDLPrint.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: foto6-page
+    title: "FlashForge: Foto 6.0 (archived 7 December 2021)"
+    url: https://web.archive.org/web/20211207121021/http://en.flashforge.com/product-detail/flashforge-foto-6-3d-printer
+    kind: manufacturer
+    date: "2021-12-07"
+    note: Read 2026-12-24.
