@@ -1,12 +1,11 @@
 maker: Aleph Objects (LulzBot)
 parts:
 - id: budaschnozzle-1
-  name: Budaschnozzle 1.0 to 1.3
+  name: Budaschnozzle 1.0
   summary: LulzBot's own hot end, with every drawing published. It came apart without glue and had a heat sink of steel
     and PTFE.
   released: 2011-09
-  released_note: The wiki page was started on 7 September 2011. Version 1.1 is on it by January 2012 and 1.3 by February
-    2013.
+  released_note: The wiki page was started on 7 September 2011. The drawings are dated 27 September to 11 October 2011.
   based_on:
   - name: Arcol.hu hot end v3
     part: arcol/v3
@@ -34,28 +33,111 @@ parts:
     sources:
     - buda
   open: full
-  licence: GPL-3.0
+  licence: CC BY-SA 3.0
   files:
   - title: LulzBot's files, our copy
     url: https://github.com/printermuseum/lulzbot
-  used_in:
-  - lulzbot/ao-100
-  - lulzbot/ao-101
+  - title: LulzBot's folder, every version
+    url: https://download.lulzbot.com/Budaschnozzle/
+  note: The licence is the one printed on the drawings. The facts here are from a wiki page that covers versions 1.0 to
+    1.3.
   sources:
   - buda
-  - ao100
-  - ao101
-- id: budaschnozzle-2
-  name: Budaschnozzle 2.0
-  summary: The version on the first four TAZ printers. LulzBot then moved to the all-metal Hexagon.
-  known_by: '2013'
-  released_note: Year of the TAZ 1.
+  - dl
+- id: budaschnozzle-1.1
+  name: Budaschnozzle 1.1
+  summary: New mounting plates for the 1.0. It was on the AO-100, the first printer that LulzBot sold.
+  released: '2011-11-30'
+  released_note: Date of the plate files. The SolidWorks files are from 9 February 2012.
   based_on:
-  - name: Budaschnozzle 1.0 to 1.3
+  - name: Budaschnozzle 1.0
     part: lulzbot/budaschnozzle-1
     sources:
-    - taz1
+    - dl
   open: full
+  licence: CC BY-SA 3.0
+  files:
+  - title: LulzBot's folder, every version
+    url: https://download.lulzbot.com/Budaschnozzle/
+  used_in:
+  - lulzbot/ao-100
+  sources:
+  - dl
+  - ao100
+- id: budaschnozzle-1.2
+  name: Budaschnozzle 1.2 and 1.2a
+  summary: A new heater block for the 1.1. The AO-101 had the 1.2a.
+  released: '2012-05-27'
+  released_note: Date of the heater block file. The drawing of the 1.2a is from 2 December 2012.
+  based_on:
+  - name: Budaschnozzle 1.1
+    part: lulzbot/budaschnozzle-1.1
+    sources:
+    - dl
+  open: full
+  licence: CC BY-SA 3.0
+  files:
+  - title: LulzBot's folder, every version
+    url: https://download.lulzbot.com/Budaschnozzle/
+  used_in:
+  - lulzbot/ao-101
+  sources:
+  - dl
+  - ao101
+- id: budaschnozzle-1.3
+  name: Budaschnozzle 1.3
+  summary: The last of the first line. It kept the 1.1's nozzle and PEEK and the 1.2's heater block, with a stronger resistor.
+  released: '2013-03-01'
+  released_note: Date of the folder. The wiki page had it by February 2013.
+  based_on:
+  - name: Budaschnozzle 1.2 and 1.2a
+    part: lulzbot/budaschnozzle-1.2
+    sources:
+    - dl
+  facts:
+  - label: Heater
+    value: 4.7 ohm resistor
+    sources:
+    - dl
+  - label: Heat sink
+    value: Five PTFE washers
+    sources:
+    - dl
+  open: full
+  licence: CC BY-SA 3.0
+  files:
+  - title: LulzBot's folder, every version
+    url: https://download.lulzbot.com/Budaschnozzle/
+  note: No LulzBot printer that shipped with it was found.
+  sources:
+  - dl
+  - buda
+- id: budaschnozzle-2
+  name: Budaschnozzle 2.0
+  summary: A redrawn, sturdier Budaschnozzle, on the first four TAZ printers. LulzBot then moved to the all-metal Hexagon.
+  released: 2013-01
+  released_note: The drawings are dated 13 to 22 January 2013. The folder was complete on 3 April 2013.
+  based_on:
+  - name: Budaschnozzle 1.3
+    part: lulzbot/budaschnozzle-1.3
+    note: The two were finished within weeks of each other.
+    sources:
+    - dl
+  facts:
+  - label: Heat barrier
+    value: Glass-filled PEEK (GF30) with an M10 thread
+    sources:
+    - dl
+  - label: Heater
+    value: 4.7 ohm resistor in a 7075 aluminium block
+    sources:
+    - dl
+  - label: Heat sink
+    value: Five metal washers and four PTFE washers
+    sources:
+    - dl
+  open: full
+  licence: CC BY-SA 3.0
   files:
   - title: LulzBot's files, our copy
     url: https://github.com/printermuseum/lulzbot
@@ -64,9 +146,67 @@ parts:
   - lulzbot/taz-2
   - lulzbot/taz-3
   - lulzbot/taz-4
+  note: The TAZ 1 had the 2.0, the TAZ 2 the 2.0a, and the TAZ 3 and 4 the 2.0c.
   sources:
+  - dl
   - taz1
+  - taz2
+  - taz3
   - taz4
+- id: hexagon-lulzbot
+  name: Hexagon, LulzBot edition
+  summary: The Hexagon made for LulzBot's 3 mm filament, with LulzBot's own drawings. It moved the Mini and the TAZ to all
+    metal.
+  known_by: '2014-09-13'
+  released_note: The oldest drawing is dated 13 September 2014. LulzBot sold it by itself, as the "v2 Hot End", from October
+    2015.
+  based_on:
+  - name: Hexagon
+    part: reprapdiscount/hexagon
+    sources:
+    - hexdl
+  facts:
+  - label: Type
+    value: All metal
+    sources:
+    - hexdl
+  - label: Filament
+    value: 3 mm
+    sources:
+    - hexdl
+  open: partial
+  licence: CC BY-SA 4.0
+  files:
+  - title: LulzBot's drawings
+    url: https://download.lulzbot.com/Mini/1.0/production_parts/drawings/lulzbot_edition_hexagon_hotend-3mm/
+  used_in:
+  - lulzbot/mini
+  - lulzbot/taz-5
+  - lulzbot/taz-6
+  sources:
+  - hexdl
+  - hexv2
+- id: moarstruder
+  name: MOARstruder
+  summary: A long heater block with a 1.2 mm nozzle, for big, fast prints. It was sold as an extra tool head.
+  known_by: '2017-11-06'
+  released_note: Date of the drawings.
+  facts:
+  - label: Nozzle
+    value: 1.2 mm
+    sources:
+    - moar
+  - label: Heater
+    value: Cartridge
+    sources:
+    - moar
+  open: partial
+  files:
+  - title: LulzBot's drawings
+    url: https://download.lulzbot.com/retail_parts/Completed_Parts/LongBlock_Hot_End_KT-CP0112/
+  note: The file list was read, not the drawings themselves. LulzBot's later tool heads use E3D's Titan Aero.
+  sources:
+  - moar
 sources:
 - id: buda
   title: 'RepRap wiki: Budaschnozzle'
@@ -95,3 +235,36 @@ sources:
   url: https://download.lulzbot.com/TAZ/4.0/production_docs/TAZ-BOM-Guava.ods
   kind: manufacturer
   note: Read 2026-12-23.
+- id: dl
+  title: 'LulzBot: Budaschnozzle folder, versions 1.0 to 2.0'
+  url: https://download.lulzbot.com/Budaschnozzle/
+  kind: manufacturer
+  note: File dates, drawings and parts lists. Read 2026-12-24.
+- id: taz2
+  title: TAZ 2.1 bill of materials
+  url: https://download.lulzbot.com/TAZ/2.1/production_docs/TAZ-BOM-version2.1.ods
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: taz3
+  title: TAZ 3.1 bill of materials
+  url: https://download.lulzbot.com/TAZ/3.1/production_docs/TAZ-BOM-version3.1.ods
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: hexdl
+  title: 'LulzBot: Mini 1.0 drawings, LulzBot Edition Hexagon hotend, 3 mm'
+  url: https://download.lulzbot.com/Mini/1.0/production_parts/drawings/lulzbot_edition_hexagon_hotend-3mm/
+  kind: manufacturer
+  date: '2014-12-31'
+  note: Drawings dated 13 September and 31 December 2014. Read 2026-12-24.
+- id: hexv2
+  title: '3D Printing Industry: LulzBot v2 hot ends now available'
+  url: https://3dprintingindustry.com/news/lulzbot-v2-hot-ends-now-available-to-heat-up-fff-3d-printers-59924/
+  kind: review
+  date: '2015-10-14'
+  note: Read 2026-12-24.
+- id: moar
+  title: 'LulzBot: LongBlock hot end folder (KT-CP0112)'
+  url: https://download.lulzbot.com/retail_parts/Completed_Parts/LongBlock_Hot_End_KT-CP0112/
+  kind: manufacturer
+  date: '2017-11-06'
+  note: Only the list of files and their dates was used. Read 2026-12-24.

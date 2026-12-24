@@ -19,11 +19,66 @@ parts:
     sources:
     - slice
   - label: Highest temperature
-    value: 450 °C
+    value: 450 °C. Hackaday was told 500 °C at a show in 2018
     sources:
     - copper
-  note: The larger Mosquito Magnum came at the end of 2018. New versions of both followed in 2020 and 2021.
+    - hack18
+  note: A third version in 2020 had a slippery coating and a stiffer heat break, and a fourth in 2021 resists wear. Slice
+    holds patents on it, and took Creality to court in July 2024. They settled by the end of May 2025.
   sources:
+  - slice
+  - hack18
+  - settle
+- id: magnum
+  name: Mosquito Magnum
+  aliases:
+  - Magnum
+  summary: The second hot end of the Mosquito family, launched with the second version of the Mosquito. The Magnum+ for factories
+    grew from it.
+  released: '2018'
+  released_note: Slice says the last quarter of 2018.
+  based_on:
+  - name: Mosquito
+    part: slice-engineering/mosquito
+    sources:
+    - slice
+  note: The page that was read gives its date, not its measurements. No other hot end called Magnum was found.
+  sources:
+  - slice
+- id: magnum-plus
+  name: Mosquito Magnum+
+  summary: A longer melt zone with several upright heaters, for factories. It is part of the first filament printing system
+    that the US FDA approved for spinal implants.
+  released: '2021'
+  based_on:
+  - name: Mosquito Magnum
+    part: slice-engineering/magnum
+    sources:
+    - slice
+  facts:
+  - label: Heater
+    value: More than one, upright
+    sources:
+    - slice
+  sources:
+  - slice
+- id: prime
+  name: Mosquito Prime
+  summary: A high-flow Mosquito for industrial printers. Slice worked on it for more than three years, next to the Magnum+.
+  released: '2023-05-30'
+  based_on:
+  - name: Mosquito Magnum+
+    part: slice-engineering/magnum-plus
+    note: Slice designed the two together from 2019.
+    sources:
+    - slice
+  facts:
+  - label: Heater
+    value: More than one, upright
+    sources:
+    - slice
+  sources:
+  - prime
   - slice
 - id: copperhead
   name: Copperhead
@@ -67,3 +122,21 @@ sources:
   kind: review
   date: '2020-10-16'
   note: Only the title and date were used.
+- id: hack18
+  title: 'Hackaday: ERRF 18, Slice Engineering shows off the Mosquito'
+  url: https://hackaday.com/2018/07/11/errf-18-slice-engineering-shows-off-the-mosquito/
+  kind: review
+  date: '2018-07-11'
+  note: Read 2026-12-24.
+- id: prime
+  title: '3D Printing Industry: Slice Engineering Mosquito Prime hotend targets speed and reliability'
+  url: https://3dprintingindustry.com/news/slice-engineering-mosquito-prime-hotend-targets-speed-and-reliability-in-3d-printing-222315/
+  kind: review
+  date: '2023-05-30'
+  note: Read 2026-12-24.
+- id: settle
+  title: '3D Printing Industry: Creality v Slice Engineering patent lawsuit resolved'
+  url: https://3dprintingindustry.com/news/creality-v-slice-engineering-patent-lawsuit-resolved-in-new-agreement-240103/
+  kind: review
+  date: '2025-05-29'
+  note: Read 2026-12-24.

@@ -6,8 +6,9 @@ parts:
   designer: Sanjay Mortimer and David Lamb
   summary: The hot end that made all-metal normal. Two teachers, Sanjay Mortimer and David Lamb, made the first batch with
     the machines at their school, and it sold out in 48 hours.
-  released: '2012'
-  released_note: Year given by E3D. In March 2013 the kit cost £32.
+  known_by: '2012-10-05'
+  released_note: On E3D's first archived front page, 5 October 2012, as a hot end with an "All Metal" design. E3D gives
+    the year 2012. In March 2013 the kit cost £32.
   facts:
   - label: Type
     value: All metal, no PEEK or PTFE
@@ -21,16 +22,21 @@ parts:
     value: Cartridge
     sources:
     - e3d13
-  note: E3D calls it the V4. No page about earlier versions was found.
+  licence: CC BY-NC-SA 3.0
+  note: E3D calls it the V4. No page about earlier versions was found. RichRap tested a V4.1 in August 2013. MakerBot's
+    MK7 of 2011 had no PTFE tube either, but it was a whole extruder for MakerBot's own printers.
   sources:
+  - e3d12
+  - e3d1306
+  - rich13
   - e3dabout
   - e3d13
   - tct
 - id: v5
   name: E3D v5
   summary: Printer makers began to fit this one. It was tall and safe, and needed a printed duct for its fan.
-  known_by: '2013'
-  released_note: E3D wrote in May 2014 that it came out "last year".
+  known_by: '2013-11-20'
+  released_note: On sale on 20 November 2013 at £44. E3D wrote in May 2014 that it came out "last year".
   based_on:
   - name: E3D v4
     part: e3d/v4
@@ -52,12 +58,14 @@ parts:
   licence: CC BY-NC-SA 3.0
   sources:
   - v6
+  - e3d1311
   - e3d14
 - id: kraken
   name: Kraken
   summary: Four nozzles on one block, cooled with water.
-  known_by: '2013'
-  released_note: Year given by E3D. It was in the shop at £135 in January 2014.
+  known_by: '2014-01-26'
+  released_note: In the shop at £135 on 26 January 2014. E3D's blog said on 14 February 2014 that it had "finished pre-launch
+    testing". E3D's history page puts it in 2013.
   based_on:
   - name: E3D v5
     part: e3d/v5
@@ -72,8 +80,10 @@ parts:
     value: Water
     sources:
     - e3d14
+  note: No longer made.
   sources:
   - e3d14
+  - krak
   - chim
   - e3dabout
 - id: v6
@@ -108,15 +118,21 @@ parts:
   - prusa/mk3s-plus
   - e3d/toolchanger
   - ultibots/kossel-250-v-slot
+  - hypercube/hypercube
+  - voron/legacy
+  - voron/v1-8
+  - voron/switchwire
+  - voron/trident
   sources:
   - v6
   - e3dabout
   - revoew
 - id: chimera
-  name: Chimera and Cyclops
-  summary: Two filaments in one compact head. The Chimera has two nozzles; the Cyclops brings both filaments to one.
+  name: Chimera
+  summary: Two nozzles on one compact, air-cooled head, so that a normal printer could use two filaments without two whole
+    hot ends.
   released: '2014-11-27'
-  released_note: Date of E3D's announcement. Its history page puts them in 2013.
+  released_note: Date of E3D's announcement. Its history page puts it in 2013.
   based_on:
   - name: Kraken
     part: e3d/kraken
@@ -132,9 +148,32 @@ parts:
     sources:
     - chim
   - label: Nozzles
-    value: Two on the Chimera, one on the Cyclops
+    value: Two
     sources:
     - chim
+  used_in:
+  - voron/v1-0
+  note: No longer made.
+  sources:
+  - chim
+  - e3dabout
+- id: cyclops
+  name: Cyclops
+  summary: The Chimera's heat sink with a block that brings both filaments to one nozzle, to change colour or mix them.
+  released: '2014-11-27'
+  released_note: Date of E3D's announcement. Its history page puts it in 2013.
+  based_on:
+  - name: Chimera
+    part: e3d/chimera
+    note: The same cold part. Both were announced together.
+    sources:
+    - chim
+  facts:
+  - label: Nozzles
+    value: One, for two filaments
+    sources:
+    - chim
+  note: No longer made.
   sources:
   - chim
   - e3dabout
@@ -156,9 +195,35 @@ parts:
     value: v6, Chimera, Kraken, Titan Aero
     sources:
     - volc
-  note: The SuperVolcano of 2018 went further. E3D gives it up to 11 times the flow of a v6.
+  - label: Melt zone
+    value: Almost twice as long as a v6's, with the heater standing upright
+    sources:
+    - flow
   sources:
   - volc
+  - flow
+- id: supervolcano
+  name: SuperVolcano
+  summary: The Volcano idea taken as far as E3D would go, for very large and fast prints. E3D gives it up to 11 times the
+    flow of a v6.
+  released: '2018'
+  released_note: Year on E3D's history page. A later E3D post says 2019, and 3D Printing Industry reported the launch on
+    4 March 2019.
+  based_on:
+  - name: Volcano
+    part: e3d/volcano
+    sources:
+    - flow
+  facts:
+  - label: Flow
+    value: Up to 11 times a v6
+    sources:
+    - e3dabout
+    - sv
+  sources:
+  - e3dabout
+  - flow
+  - sv
 - id: lite6
   name: E3D Lite6
   summary: A cheaper v6 with a PTFE liner. E3D priced it below many copies of its own hot end.
@@ -182,20 +247,31 @@ parts:
 - id: titan-aero
   name: Titan Aero
   summary: Hot end and extruder in one short unit, for printers with the motor on the head.
-  released: '2017'
-  released_note: Year given by E3D. Thomas Sanladerer reviewed it on 23 April 2017.
+  released: '2017-03-24'
+  released_note: Announced on that day. Thomas Sanladerer reviewed it on 23 April 2017.
   based_on:
   - name: E3D v6
     part: e3d/v6
     sources:
     - e3dabout
+  facts:
+  - label: Gain
+    value: 25 mm more print height
+    sources:
+    - aero3
+  - label: Highest temperature
+    value: 400 °C
+    sources:
+    - aero3
   used_in:
   - lulzbot/mini-2
   - lulzbot/taz-workhorse
   - lulzbot/taz-pro
   - lulzbot/taz-pro-xt
   - ultibots/d300vs-plus
+  note: No longer made. A water-cooled version, the Titan Aqua, came out in December 2017 and is gone too.
   sources:
+  - aero3
   - e3dabout
   - tomaero
 - id: hemera
@@ -213,16 +289,18 @@ parts:
     value: Two gears
     sources:
     - e3dabout
+  note: E3D wrote in January 2021 about cracked gears in some of them, and put it back on sale.
   sources:
   - e3dabout
+  - hemback
   - joelhem
   - tomhem
 - id: revo
   name: Revo
   summary: The nozzle and the heat break are one piece that unscrews by hand, cold, without tools. It ended the hot, fiddly
     nozzle change.
-  released: 2021-09
-  released_note: Electronics Weekly reported it on 30 September 2021.
+  released: '2021-09-28'
+  released_note: Date of E3D's announcement. The Revo Micro and Revo Six came first.
   based_on:
   - name: E3D v6
     part: e3d/v6
@@ -237,12 +315,54 @@ parts:
     value: The Revo Micro is half as heavy as a v6
     sources:
     - revo
-  note: High-flow nozzles for it came in 2023.
+  note: E3D holds patents on it. Hobbyists and researchers may use them freely; companies need a licence. E3D
+    restated that in March 2026.
   sources:
   - revo
   - revoew
+  - pledge
   - e3dabout
+- id: revo-voron
+  name: Revo Voron
+  summary: A Revo made to bolt straight into Voron printers. E3D published the heat sink's design files.
+  released: '2022-04-21'
+  based_on:
+  - name: Revo
+    part: e3d/revo
+    sources:
+    - rvoron
+  facts:
+  - label: Nozzle change
+    value: By hand, at room temperature
+    sources:
+    - revo
+  open: partial
+  licence: LGPL-3.0, for the heat sink
+  sources:
+  - rvoron
+- id: revo-high-flow
+  name: Revo High Flow
+  summary: Nozzles that melt plastic faster without a longer hot end. A Revo takes them like any other nozzle.
+  released: '2023-05-17'
+  based_on:
+  - name: Revo
+    part: e3d/revo
+    sources:
+    - rhf
+  facts:
+  - label: Nozzle
+    value: 0.4 to 1.4 mm
+    sources:
+    - rhf
+  - label: Heater
+    value: 60 W
+    sources:
+    - rhf
+  note: In September 2026 E3D began to license its high-flow method to other makers, under the name FlowCore.
+  sources:
+  - rhf
   - tomhf
+  - fcore
 sources:
 - id: e3dabout
   title: 'E3D: About us'
@@ -323,6 +443,7 @@ sources:
   title: 'E3D: Introducing RapidChange Revo'
   url: https://e3d-online.com/blogs/news/rapidchangerevo
   kind: manufacturer
+  date: '2021-09-28'
   note: Read 2026-12-24.
 - id: tomhf
   title: 'Thomas Sanladerer: Testing E3D''s new Revo High Flow nozzle to its limits!'
@@ -330,3 +451,81 @@ sources:
   kind: review
   date: '2023-05-31'
   note: Only the title and date were used.
+- id: e3d12
+  title: E3D front page (archived 2012-10-05)
+  url: https://web.archive.org/web/20121005003702/http://www.e3d-online.com:80/
+  kind: manufacturer
+  date: '2012-10-05'
+  note: Read 2026-12-24.
+- id: e3d1306
+  title: E3D front page (archived 2013-06-05)
+  url: https://web.archive.org/web/20130605210704/http://e3d-online.com/
+  kind: manufacturer
+  date: '2013-06-05'
+  note: Gives the licence of the v4. Read 2026-12-24.
+- id: rich13
+  title: 'RichRap: 3DR RepRap delta printer, part 2'
+  url: https://richrap.blogspot.com/2013/08/3dr-reprap-delta-printer-part-2.html
+  kind: community
+  date: '2013-08-28'
+  note: Read 2026-12-24.
+- id: e3d1311
+  title: E3D front page (archived 2013-11-20)
+  url: https://web.archive.org/web/20131120120542/http://e3d-online.com/
+  kind: manufacturer
+  date: '2013-11-20'
+  note: Read 2026-12-24.
+- id: krak
+  title: 'E3D blog, 14 February 2014: Kraken support (archived 2019-10-23)'
+  url: https://web.archive.org/web/20191023095543/https://e3d-online.com/blog/2014/02/14/kraken_support/
+  kind: manufacturer
+  date: '2014-02-14'
+  note: Read 2026-12-24.
+- id: flow
+  title: 'E3D: The evolution of E3D''s high-flow technology'
+  url: https://e3d-online.com/blogs/news/the-evolution-of-e3d-s-high-flow-technology
+  kind: manufacturer
+  date: '2026-05-22'
+  note: Read 2026-12-24.
+- id: sv
+  title: '3D Printing Industry: E3D releases SuperVolcano 3D printer hotend upgrade'
+  url: https://3dprintingindustry.com/news/e3d-releases-supervolcano-3d-printer-hotend-upgrade-150205/
+  kind: review
+  date: '2019-03-04'
+  note: Read 2026-12-24.
+- id: aero3
+  title: '3D Printing Industry: E3D announces 2-1 Titan Aero hotend extruder combo'
+  url: https://3dprintingindustry.com/news/e3d-announces-2-1-titan-aero-hotend-extruder-combo-109105/
+  kind: review
+  date: '2017-03-24'
+  note: Read 2026-12-24.
+- id: hemback
+  title: 'E3D: Hemera back in stock'
+  url: https://e3d-online.com/blogs/news/hemera-back-in-stock
+  kind: manufacturer
+  date: '2021-01-18'
+  note: Read 2026-12-24.
+- id: pledge
+  title: '3D Printing Industry: E3D updates patent pledge, now targeting commercial infringement'
+  url: https://3dprintingindustry.com/news/e3d-updates-patent-pledge-now-targeting-commercial-infringement-249682/
+  kind: review
+  date: '2026-03-09'
+  note: Read 2026-12-24.
+- id: rvoron
+  title: 'E3D: Revo Voron, available to buy now'
+  url: https://e3d-online.com/blogs/news/revo-voron-available-now
+  kind: manufacturer
+  date: '2022-04-21'
+  note: Read 2026-12-24.
+- id: rhf
+  title: 'E3D: Revo High Flow'
+  url: https://e3d-online.com/blogs/news/revo-high-flow
+  kind: manufacturer
+  date: '2023-05-17'
+  note: Read 2026-12-24.
+- id: fcore
+  title: 'E3D: FlowCore technology'
+  url: https://e3d-online.com/blogs/news/introducing-flowcore
+  kind: manufacturer
+  date: '2026-09-22'
+  note: Read 2026-12-24.

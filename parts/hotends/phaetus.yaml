@@ -3,8 +3,9 @@ parts:
 - id: dragon
   name: Dragon
   summary: A rigid all-metal hot end that lets you change the nozzle without holding the block.
-  known_by: '2021-04-26'
-  released_note: The first archived copy of its page is from 26 April 2021.
+  known_by: '2019-12-15'
+  released_note: Named on Phaetus's front page on 15 December 2019. On 18 October 2019 the same page showed an all-metal hot
+    end held by posts, with no name.
   facts:
   - label: Highest temperature
     value: 500 °C
@@ -14,8 +15,22 @@ parts:
     value: Wall only 0.1 mm thick
     sources:
     - dragon
+  note: Phaetus does not say what it grew from. Slice's Mosquito, with a rigid frame of its own, came a year and a half
+    earlier.
   sources:
   - dragon
+  - ph1912
+  - ph1910
+- id: dragonfly
+  name: Dragonfly
+  summary: Phaetus's hot end after the Dragon, sold in two shapes called BMS and BMO. Voron builders have fitted it since
+    2021.
+  known_by: '2021-08-29'
+  released_note: A Voron user shared a mount for the BMO on 29 August 2021. Voron added mounts for both two days later.
+  note: No page by Phaetus about it could be read, so no figures are given here.
+  sources:
+  - vdf
+  - vdfu
 - id: rapido
   name: Rapido
   summary: A round ceramic heater wrapped along the melt zone, for fast printing.
@@ -36,8 +51,34 @@ parts:
     value: Can be changed between high and ultra-high
     sources:
     - rapido
+  note: Voron's files have had a mount for a Rapido V2 since October 2023.
   sources:
   - rapido
+  - rapido21
+  - vsb
+- id: liber
+  name: Liber
+  summary: A high-flow hot end for Snapmaker's U1. It was the first part by a printer maker to carry E3D's FlowCore mark,
+    under a licence for E3D's patents.
+  released: 2026-10
+  released_note: 3D Printing Industry reported its release on 15 October 2026.
+  based_on:
+  - name: Revo High Flow
+    part: e3d/revo-high-flow
+    note: For the FlowCore method only.
+    sources:
+    - liber
+  facts:
+  - label: Nozzle
+    value: Hardened steel, with the melt channel split into several
+    sources:
+    - liber
+  - label: Price
+    value: US$34.99
+    sources:
+    - liber
+  sources:
+  - liber
 sources:
 - id: dragon
   title: 'Phaetus: Dragon Hotend ST (archived 2021-04-26)'
@@ -50,4 +91,46 @@ sources:
   url: https://web.archive.org/web/20220819230704/https://www.phaetus.com/rapido-hotend/
   kind: manufacturer
   date: '2022-08-19'
+  note: Read 2026-12-24.
+- id: ph1910
+  title: Phaetus front page (archived 2019-10-18)
+  url: https://web.archive.org/web/20191018071812/http://www.phaetus.com/
+  kind: manufacturer
+  date: '2019-10-18'
+  note: The archived page also holds spam links put there by someone else. Read 2026-12-24.
+- id: ph1912
+  title: Phaetus front page (archived 2019-12-15)
+  url: https://web.archive.org/web/20191215025350/https://www.phaetus.com/
+  kind: manufacturer
+  date: '2019-12-15'
+  note: The archived page also holds spam links put there by someone else. Read 2026-12-24.
+- id: rapido21
+  title: 'Phaetus: Rapido Hotend (archived 2021-10-08)'
+  url: https://web.archive.org/web/20211008090637/https://www.phaetus.com/rapido-hotend/
+  kind: manufacturer
+  date: '2021-10-08'
+  note: Read 2026-12-24.
+- id: vdf
+  title: 'GitHub: Voron Afterburner, tool heads for the Dragonfly BMS and BMO'
+  url: https://github.com/VoronDesign/Voron-Afterburner/commit/0bb15a708b6d6571a7d5ac0622740758f07fffad
+  kind: source-code
+  date: '2021-08-31'
+  note: Read 2026-12-24.
+- id: vdfu
+  title: 'GitHub: VoronUsers, Afterburner tool head for the Dragonfly BMO'
+  url: https://github.com/VoronDesign/VoronUsers/tree/main/printer_mods/christophmueller/Phaetus_Dragonfly_BMO_Afterburner
+  kind: source-code
+  date: '2021-08-29'
+  note: Read 2026-12-24.
+- id: vsb
+  title: 'GitHub: Voron Stealthburner, history of changes'
+  url: https://github.com/VoronDesign/Voron-Stealthburner
+  kind: source-code
+  date: '2023-10-24'
+  note: The change of 24 October 2023 added the Rapido V2 mount. Read 2026-12-24.
+- id: liber
+  title: '3D Printing Industry: Snapmaker and Phaetus launch Liber hotend with licensed E3D technology'
+  url: https://3dprintingindustry.com/news/snapmaker-and-phaetus-launch-liber-hotend-with-licensed-e3d-technology-255725/
+  kind: review
+  date: '2026-10-15'
   note: Read 2026-12-24.

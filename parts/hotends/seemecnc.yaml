@@ -1,0 +1,110 @@
+maker: SeeMeCNC
+parts:
+- id: peek
+  name: SeeMeCNC PEEK hot end
+  summary: SeeMeCNC's own first hot end, on the H-1 and then on the Rostock MAX, the delta printer kit that many people
+    built.
+  known_by: '2012-02-25'
+  released_note: In the H-1 kit on 25 February 2012.
+  facts:
+  - label: Heat barrier
+    value: PEEK
+    sources:
+    - h1kit
+  - label: Heater
+    value: Two 6.8 ohm resistors
+    sources:
+    - wikih1
+  - label: Filament
+    value: 1.75 mm. The shop told buyers how to drill it out for 3 mm
+    sources:
+    - h1kit
+  used_in:
+  - seemecnc/h1
+  - seemecnc/rostock-max
+  sources:
+  - h1kit
+  - wikih1
+- id: he280
+  name: HE280
+  summary: A hot end that feels the bed. A small motion sensor on it notices the nozzle touching down, so a delta printer
+    could set itself up.
+  known_by: 2016-09
+  released_note: On the Rostock MAX v3 of September 2016. Revision B is from 1 March 2018.
+  facts:
+  - label: Heat barrier
+    value: Stainless steel, with a PTFE liner in the passage above it
+    sources:
+    - he280
+  - label: Bed sensing
+    value: Accelerometer board on the hot end
+    sources:
+    - he280
+  - label: Price
+    value: US$185 assembled, November 2019
+    sources:
+    - he280
+  used_in:
+  - seemecnc/rostock-max-v3
+  - seemecnc/eris
+  - seemecnc/h2
+  note: SeeMeCNC's printer pages call it "all metal". Its own page for the hot end says that the passage is lined with PTFE
+    tubing. A version with a groove mount, the HE300GM, cost US$59 in 2020 and is rated to 300 °C.
+  sources:
+  - he280
+  - he300
+- id: se300
+  name: SE300
+  summary: The follow-up to the HE280, on SeeMeCNC's later delta printers. It was sold for one or two filaments, and in
+    a larger form for the BOSSdelta 500.
+  known_by: '2018-03-01'
+  released_note: The HE280 page says revision B, of 1 March 2018, uses parts from "the newer SE300".
+  based_on:
+  - name: HE280
+    part: seemecnc/he280
+    sources:
+    - he280
+  facts:
+  - label: Price
+    value: US$119 to US$299, March 2023
+    sources:
+    - se300
+  used_in:
+  - seemecnc/artemis-300
+  - seemecnc/bossdelta-300
+  - seemecnc/bossdelta-500
+  - seemecnc/rostock-max-v3-2
+  - seemecnc/rostock-max-v4
+  sources:
+  - se300
+  - he280
+sources:
+- id: h1kit
+  title: 'SeeMeCNC store: H-1 Complete Kit (archived 2012-02-25)'
+  url: https://web.archive.org/web/20120225044635/http://shop.seemecnc.com/H-1-Complete-Kit-71599.htm
+  kind: manufacturer
+  date: '2012-02-25'
+  note: Read 2026-12-24.
+- id: wikih1
+  title: 'RepRap wiki: Seemecnc h1'
+  url: https://reprap.org/wiki/Seemecnc_h1
+  kind: community
+  note: Read with the H-1 page of this archive.
+- id: he280
+  title: 'SeeMeCNC: HE280 Hotend With Accelerometer Probe (archived 2019-11-15)'
+  url: https://web.archive.org/web/20191115183601/https://www.seemecnc.com/products/he280-hotend-with-accelerometer-probe
+  kind: manufacturer
+  date: '2019-11-15'
+  note: Read 2026-12-24.
+- id: he300
+  title: 'SeeMeCNC: Groove Mount Hotend HE300GM (archived 2020-09-21)'
+  url: https://web.archive.org/web/20200921051507/https://www.seemecnc.com/products/groove-mount-hotend-he300gm
+  kind: manufacturer
+  date: '2020-09-21'
+  note: Read 2026-12-24.
+- id: se300
+  title: 'SeeMeCNC: SE300 Hotends (archived 2023-03-31)'
+  url: https://web.archive.org/web/20230331090011/https://www.seemecnc.com/products/copy-of-se300-hotend
+  kind: manufacturer
+  date: '2023-03-31'
+  note: Read 2026-12-24.

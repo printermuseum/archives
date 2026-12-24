@@ -1,14 +1,105 @@
-maker: Prometheus
+maker: DisTech Automation (Prometheus)
+about: Eric Sammut's company. Its site was last seen in the Internet Archive in September 2024.
 parts:
+- id: v1
+  name: Prometheus
+  designer: Eric Sammut
+  summary: An all-metal hot end by one person, paid for on Indiegogo. It led to the V2, with its one-piece steel nozzle.
+  released: 2014-08
+  released_note: The campaign was funded by 7 June 2014. The last backers' hot ends went out about two weeks before 6 September
+    2014.
+  facts:
+  - label: Type
+    value: All metal
+    sources:
+    - blog
+  sources:
+  - blog
 - id: v2
   name: Prometheus V2
-  summary: A hot end sold as adjustable.
-  known_by: '2015-09-28'
-  released_note: Thomas Sanladerer reviewed it on 28 September 2015.
-  note: The maker's own site could not be opened, so little is written here.
+  designer: Eric Sammut
+  summary: The user sets the length of the melt zone, for fine prints or for fast ones. Nozzle and heat break are one piece
+    of steel, so there is no joint inside to leak.
+  released: '2015-03-07'
+  released_note: Date of the beta version. Thomas Sanladerer reviewed it on 28 September 2015.
+  based_on:
+  - name: Prometheus
+    part: prometheus/v1
+    sources:
+    - blog
+  facts:
+  - label: Nozzle
+    value: One polished piece of stainless steel with the heat break, 0.3 to 1.0 mm
+    sources:
+    - v2page
+  - label: Highest temperature
+    value: 300 °C
+    sources:
+    - v2page
+  - label: Filament
+    value: 1.75 or 3 mm
+    sources:
+    - v2page
+  - label: Price
+    value: US$79
+    sources:
+    - v2page
   sources:
+  - v2page
+  - blog
   - tomprom
+- id: system
+  name: Prometheus System
+  designer: Eric Sammut
+  summary: Two filaments into one nozzle, pulled back in turn, to print in two colours or materials. It was later sold as
+    an upgrade for the E3D v6.
+  released: '2017-06-26'
+  released_note: The Kickstarter campaign was in September 2016, and it could be ordered ahead at US$260 in November 2016.
+  based_on:
+  - name: Prometheus V2
+    part: prometheus/v2
+    note: By the same maker.
+    sources:
+    - system
+  - name: E3D v6
+    part: e3d/v6
+    note: The version of June 2017 fits onto it.
+    sources:
+    - blog
+  facts:
+  - label: Filament
+    value: Two into one nozzle
+    sources:
+    - system
+  sources:
+  - system
+  - week
+  - blog
 sources:
+- id: blog
+  title: 'DisTech Automation: blog posts about the hot end, 2014 to 2017 (archived 2019-07-19)'
+  url: https://web.archive.org/web/20190719062918/https://www.distechautomation.com/blogs/news/tagged/hot-end
+  kind: manufacturer
+  date: '2019-07-19'
+  note: Read 2026-12-24.
+- id: v2page
+  title: 'DisTech Automation: Prometheus V2 (archived 2016-03-27)'
+  url: https://web.archive.org/web/20160327164745/https://www.distechautomation.com/collections/hot-ends/products/prometheus-v2
+  kind: manufacturer
+  date: '2016-03-27'
+  note: Read 2026-12-24.
+- id: system
+  title: 'DisTech Automation: Prometheus System (archived 2016-11-10)'
+  url: https://web.archive.org/web/20161110071122/https://www.distechautomation.com/collections/hot-ends/products/prometheus-system
+  kind: manufacturer
+  date: '2016-11-10'
+  note: Read 2026-12-24.
+- id: week
+  title: 'DisTech Automation: The first week and a look ahead (archived 2023-12-01)'
+  url: https://web.archive.org/web/20231201200617/https://www.distechautomation.com/blogs/news/the-first-week-and-a-look-ahead
+  kind: manufacturer
+  date: '2023-12-01'
+  note: About the Kickstarter campaign. Read 2026-12-24.
 - id: tomprom
   title: 'Thomas Sanladerer: Review: The adjustable Prometheus Hotend V2!'
   url: https://www.youtube.com/watch?v=J_TJTh83tlg

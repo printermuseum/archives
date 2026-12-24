@@ -1,0 +1,111 @@
+maker: Creality
+parts:
+- id: mk8-type
+  name: MK8 type hot end
+  aliases:
+  - Ender-3 hot end
+  summary: The simple hot end on Creality's early Ender and CR printers. The PTFE feed tube runs right down to the nozzle,
+    so it is cheap and prints PLA well, but it can't run hot for long.
+  known_by: '2018'
+  released_note: Year of the Ender-3. The spare part was in Creality's shop at US$24.99 on 4 June 2022. Older CR printers
+    may have had it first.
+  based_on:
+  - name: MK8
+    part: makerbot/mk8
+    note: Creality's shop sold the nozzle as "MK8" and "MakerBot Replacement Print Head". Only the nozzle was shown to come
+      from there.
+    sources:
+    - nozzle
+  facts:
+  - label: Heat barrier
+    value: PTFE tube down to the nozzle
+    sources:
+    - kit
+  - label: Nozzle
+    value: MK8
+    sources:
+    - nozzle
+  used_in:
+  - creality/ender-3
+  sources:
+  - kit
+  - nozzle
+- id: spider
+  name: Spider
+  summary: Creality's all-metal answer for its own printers. It bolts on in place of the MK8 type hot end.
+  known_by: '2022-04-12'
+  released_note: In the shop at US$49 on 12 April 2022. An all-metal kit for the Ender-3 without the Spider name was there
+    at US$59.99 on 16 July 2021.
+  facts:
+  - label: Highest temperature
+    value: Up to 500 °C, says the shop
+    sources:
+    - spider
+  - label: Heat break
+    value: Stainless steel
+    sources:
+    - spider
+  - label: Fits
+    value: Ender-3 series
+    sources:
+    - spider
+  note: The 2021 kit was rated to 300 °C. A Spider Pro has mounts in Voron's files, and a Spider V3 was in the shop menu
+    by May 2024. No page about either was read.
+  sources:
+  - spider
+  - kit300
+- id: unicorn
+  name: Unicorn quick-swap nozzle
+  summary: A one-piece nozzle made of three metals, with hardened steel for filaments that hold carbon fibre. It is changed
+    as a unit.
+  known_by: '2024-02-29'
+  released_note: On the K1C, announced on 29 February 2024.
+  facts:
+  - label: Nozzle
+    value: One piece, three metals, hardened steel
+    sources:
+    - k1c
+  - label: Highest temperature
+    value: 300 °C on the K1C
+    sources:
+    - k1c
+  sources:
+  - k1c
+  - v3
+sources:
+- id: kit
+  title: 'Creality store: Ender-3 Hotend Kit (archived 2022-06-04)'
+  url: https://web.archive.org/web/20220604220452/https://store.creality.com/products/ender-3-hotend-kit
+  kind: manufacturer
+  date: '2022-06-04'
+  note: Read 2026-12-24.
+- id: nozzle
+  title: 'Creality3D official store: MK8 nozzle (archived 2020-11-27)'
+  url: https://web.archive.org/web/20201127030310/https://www.creality3dofficial.com/collections/8-for-cr-series/products/creality-mk8-nozzle
+  kind: manufacturer
+  date: '2020-11-27'
+  note: Read 2026-12-24.
+- id: kit300
+  title: 'Creality3D official store: High temperature full hotend kit (archived 2021-07-16)'
+  url: https://web.archive.org/web/20210716013351/https://www.creality3dofficial.com/collections/accessories/products/high-temperature-full-hotend-kit
+  kind: manufacturer
+  date: '2021-07-16'
+  note: Read 2026-12-24.
+- id: spider
+  title: 'Creality3D official store: Spider High-temperature Hotend (archived 2022-04-12)'
+  url: https://web.archive.org/web/20220412221500/https://www.creality3dofficial.com/de/products/spider-high-temperature-hotend
+  kind: manufacturer
+  date: '2022-04-12'
+  note: Read 2026-12-24.
+- id: k1c
+  title: '3D Printing Industry: Creality adds the new K1C 3D printer to its portfolio'
+  url: https://3dprintingindustry.com/news/creality-adds-the-new-k1c-3d-printer-to-its-portfolio-technical-specifications-and-pricing-228639/
+  kind: review
+  date: '2024-02-29'
+  note: Read 2026-12-24.
+- id: v3
+  title: 'Creality store: Ceramic heating head kit with integrated nozzle (archived 2024-05-09)'
+  url: https://web.archive.org/web/20240509092659/https://store.creality.com/products/ceramic-heating-head-kit-with-integrated-nozzle
+  kind: manufacturer
+  date: '2024-05-09'
+  note: Read for its menu, which lists the Spider V3 and the Unicorn nozzle kit. Read 2026-12-24.

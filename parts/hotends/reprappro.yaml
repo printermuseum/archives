@@ -1,0 +1,107 @@
+maker: RepRapPro
+about: Adrian Bowyer's company, which sold RepRap kits. Its site can now only be read in the Internet Archive.
+parts:
+- id: first
+  name: RepRapPro hot end, first design
+  summary: The hot end of RepRapPro's Huxley and Mendel kits. A brass nozzle screwed onto a thin stainless steel barrel,
+    so no plastic had to hold the hot part.
+  known_by: '2013-05-15'
+  released_note: The announcement of the next design describes it. The Huxley kits that used it are older.
+  facts:
+  - label: Heater
+    value: Power resistor
+    sources:
+    - dev
+  - label: Heat barrier
+    value: Stainless steel barrel, with a short PTFE tube in the nozzle
+    sources:
+    - dev
+    - old
+  - label: Cooling
+    value: Aluminium block with a finned heat sink and a fan
+    sources:
+    - old
+  used_in:
+  - reprap/reprappro-huxley
+  - reprap/reprappro-mendel
+  note: RepRapPro's page does not say which RepRap hot end it came from.
+  sources:
+  - dev
+  - old
+- id: one-piece
+  name: RepRapPro hot end, 2013 design
+  summary: Nozzle and barrel became one piece of stainless steel, and a heater cartridge replaced the resistor. Three could
+    sit side by side for colour printing.
+  released: '2013-05-15'
+  based_on:
+  - name: RepRapPro hot end, first design
+    part: reprappro/first
+    sources:
+    - dev
+  facts:
+  - label: Nozzle
+    value: One piece with the barrel, stainless steel
+    sources:
+    - dev
+  - label: Heater
+    value: Cartridge
+    sources:
+    - dev
+  used_in:
+  - reprap/tricolour-mendel
+  sources:
+  - dev
+- id: quick-set
+  name: Quick-set hot end
+  summary: A stainless steel nozzle that slides into its heat sink and is held by one of the fan's screws. The feed tube
+    goes straight into it, with no PTFE liner in the hot part.
+  released: '2015-04-27'
+  released_note: The date the parts went on sale by themselves. RepRapPro's Huxley Duo and Mendel 3 used it, and the Duo
+    is from November 2014.
+  based_on:
+  - name: RepRapPro hot end, 2013 design
+    part: reprappro/one-piece
+    note: By the same maker, with the same stainless steel nozzle.
+    sources:
+    - quick
+  facts:
+  - label: Type
+    value: No PTFE liner
+    sources:
+    - quick
+  - label: Nozzle
+    value: Stainless steel
+    sources:
+    - quick
+  used_in:
+  - reprap/huxley-duo
+  - reprap/mendel-3
+  - reprap/ormerod-2
+  sources:
+  - quick
+  - quickdoc
+sources:
+- id: dev
+  title: 'RepRapPro, 15 May 2013: Hot end developments (archived 2014-08-12)'
+  url: https://web.archive.org/web/20140812225630/https://reprappro.com/2013/05/15/reprappro-hot-end-developments/
+  kind: manufacturer
+  date: '2013-05-15'
+  note: Read 2026-12-24.
+- id: old
+  title: 'RepRapPro: Huxley old hot end build (archived 2015-03-23)'
+  url: https://web.archive.org/web/20150323114439/https://reprappro.com/documentation/huxley-old-hot-end-build/
+  kind: manufacturer
+  date: '2015-03-23'
+  note: Read 2026-12-24.
+- id: quick
+  title: 'RepRapPro, 27 April 2015: New quick-set hot end kits and components listed (archived 2016-11-09)'
+  url: https://web.archive.org/web/20161109025022/https://reprappro.com/2015/04/27/new-quick-set-hot-end-kits-and-components-listed/
+  kind: manufacturer
+  date: '2015-04-27'
+  note: Read 2026-12-24.
+- id: quickdoc
+  title: 'RepRapPro: Quick-set hot end (archived 2015-04-11)'
+  url: https://web.archive.org/web/20150411020555/https://reprappro.com/documentation/multi-materials/quick-set-hot-end/
+  kind: manufacturer
+  date: '2015-04-11'
+  note: Read 2026-12-24.

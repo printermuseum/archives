@@ -1,5 +1,22 @@
 maker: Reifsnyder Precision Works
 parts:
+- id: hybrid-insulator
+  name: PEEK insulator with a PTFE liner
+  designer: Brian Reifsnyder
+  summary: PEEK on the outside for strength, PTFE on the inside so that plastic would not stick. Brian Reifsnyder asked
+    other builders to test it, and it led to the J-Head.
+  known_by: '2010-03-21'
+  released_note: Nophead wrote about testing it on 21 March 2010.
+  facts:
+  - label: Heat barrier
+    value: PEEK with a PTFE liner
+    sources:
+    - mendel
+  note: In the test the liner slipped down and jammed. Reifsnyder then held it with a ring clip. MakerGear sold a holder
+    of the same two plastics in 2010; no page was found that says who was first.
+  sources:
+  - mendel
+  - plumb
 - id: j-head-mk1
   name: J-Head Mk I to Mk III
   designer: Brian Reifsnyder
@@ -18,6 +35,11 @@ parts:
     note: For the PTFE liner.
     sources:
     - jhead
+  - name: PEEK insulator with a PTFE liner
+    part: reifsnyder/hybrid-insulator
+    note: Reifsnyder's own earlier test part, with the same two plastics.
+    sources:
+    - mendel
   facts:
   - label: Heat barrier
     value: PEEK with a PTFE liner
@@ -89,15 +111,20 @@ parts:
     - compare
   open: partial
   licence: GPL
+  files:
+  - title: Another shop's CAD copy, 2013
+    url: https://github.com/open3dengineering/J-Head
+    note: Inventor files and PDF drawings, with no licence given.
   used_in:
   - reprap/mendel90
   - kossel/mini-kossel
   - ultibots/mini-kossel-v-slot
-  note: The Mk V-B has a brass nozzle. The Mk V-BV of November 2012 has a new thermistor, because the old one was no longer
+  note: The Mk V-B has a brass nozzle. Mendel90 kits had it from December 2012; the first five kits had a Mk IV-B. The Mk V-BV of November 2012 has a new thermistor, because the old one was no longer
     made.
   sources:
   - jhead
   - groove
+  - m90
 - id: j-head-mk6
   name: J-Head Mk VI to Mk 8
   designer: Brian Reifsnyder
@@ -164,9 +191,14 @@ parts:
     value: Standard, replaceable
     sources:
     - farmer
+  - label: Size
+    value: 54 mm long, 30 g
+    sources:
+    - farmnow
   open: unknown
   sources:
   - farmer
+  - farmnow
   - compare
 sources:
 - id: jhead
@@ -198,4 +230,27 @@ sources:
   url: https://web.archive.org/web/20230207050751/https://hotends.com/
   kind: manufacturer
   date: '2023-02-07'
+  note: Read 2026-12-24.
+- id: mendel
+  title: 'HydraRaptor: Making Mendel'
+  url: https://hydraraptor.blogspot.com/2010/03/making-mendel.html
+  kind: community
+  date: '2010-03-21'
+  note: Read 2026-12-24.
+- id: plumb
+  title: 'HydraRaptor: Plumbstruder'
+  url: https://hydraraptor.blogspot.com/2010/05/plumbstruder.html
+  kind: community
+  date: '2010-05-03'
+  note: Read 2026-12-24.
+- id: m90
+  title: 'HydraRaptor: Mendel90 updates'
+  url: https://hydraraptor.blogspot.com/2012/12/mendel90-updates.html
+  kind: community
+  date: '2012-12-07'
+  note: Read 2026-12-24.
+- id: farmnow
+  title: 'hotends.com: J-Head Farmer'
+  url: https://hotends.com/
+  kind: manufacturer
   note: Read 2026-12-24.

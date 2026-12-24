@@ -1,0 +1,151 @@
+maker: Nophead (Chris Palmer)
+about: A RepRap builder who wrote up every test on the HydraRaptor blog, and later designed the Mendel90 printer.
+parts:
+- id: resistor-block
+  name: Resistor heater block
+  designer: Chris Palmer (nophead)
+  summary: A power resistor pushed into an aluminium block took the place of heater wire wound by hand. RepRap's own hot
+    end went the same way in 2010, and heater cartridges came later.
+  released: '2009-02-02'
+  based_on:
+  - name: Thermoplast extruder, version 2
+    part: reprap/thermoplast-2
+    note: Work began on RepRap's design. A version of January 2009 still had heater wire, on a bobbin that slid off.
+    sources:
+    - newyear
+    - evolving
+  facts:
+  - label: Heater
+    value: Enamel-coated resistor in an aluminium block
+    sources:
+    - evolving
+  - label: Heat barrier
+    value: Short PEEK rod, 8 mm wide
+    sources:
+    - evolving
+  - label: Cooling
+    value: One 6 mm aluminium plate, which was also the clamp
+    sources:
+    - evolving
+  sources:
+  - evolving
+  - newyear
+- id: stainless-barrier
+  name: Stainless steel heat barrier
+  designer: Chris Palmer (nophead)
+  summary: A thin stainless steel tube with an aluminium heat sink kept the heat down, with no plastic holding the nozzle.
+    It is an early form of the steel heat break in every all-metal hot end.
+  released: '2009-02-21'
+  based_on:
+  - name: Resistor heater block
+    part: nophead/resistor-block
+    note: Three weeks later, by the same designer.
+    sources:
+    - steel
+  facts:
+  - label: Heat barrier
+    value: Stainless steel tube, opened out in a taper so that plugs come free
+    sources:
+    - steel
+    - taper
+  note: Drawings of a simpler version followed on 7 March 2009.
+  files:
+  - title: Drawings, on the blog
+    url: https://hydraraptor.blogspot.com/2009/03/simply-better.html
+  open: partial
+  sources:
+  - steel
+  - simply
+  - taper
+- id: no-compromise
+  name: No Compromise Extruder hot end
+  designer: Chris Palmer (nophead)
+  summary: Nozzle, barrel and heater block were cut from one piece of aluminium, so there was no joint to leak. It printed
+    the parts for nophead's Mendel. The J-Head did the same in brass in 2011.
+  released: '2009-11-04'
+  based_on:
+  - name: Stainless steel heat barrier
+    part: nophead/stainless-barrier
+    sources:
+    - nocomp
+  facts:
+  - label: Nozzle and heater
+    value: One piece of aluminium, with the resistor lying across it
+    sources:
+    - nocomp
+  - label: Cover
+    value: PTFE
+    sources:
+    - nocomp
+  note: No page was found that says the J-Head or ParCan's nozzle was copied from this one.
+  sources:
+  - nocomp
+  - mendel
+- id: plumbstruder
+  name: Plumbstruder
+  designer: Chris Palmer (nophead)
+  summary: A hot end made with plumbing parts. PTFE sat inside a copper water pipe, which stopped it swelling, and a PEEK
+    disc took the load.
+  released: '2010-05-03'
+  based_on:
+  - name: No Compromise Extruder hot end
+    part: nophead/no-compromise
+    note: For the nozzle and barrel in one piece.
+    sources:
+    - plumb
+  facts:
+  - label: Heat barrier
+    value: PTFE in 15 mm copper pipe, with a PEEK disc
+    sources:
+    - plumb
+  sources:
+  - plumb
+sources:
+- id: newyear
+  title: 'HydraRaptor: New year, new extruder'
+  url: https://hydraraptor.blogspot.com/2009/01/new-year-new-extruder.html
+  kind: community
+  date: '2009-01-04'
+  note: Read 2026-12-24.
+- id: evolving
+  title: 'HydraRaptor: Evolving extruder'
+  url: https://hydraraptor.blogspot.com/2009/02/evolving-extruder.html
+  kind: community
+  date: '2009-02-02'
+  note: Read 2026-12-24.
+- id: steel
+  title: 'HydraRaptor: If at first you don''t succeed'
+  url: https://hydraraptor.blogspot.com/2009/02/if-at-first-you-dont-succed.html
+  kind: community
+  date: '2009-02-21'
+  note: Read 2026-12-24.
+- id: simply
+  title: 'HydraRaptor: Simply better'
+  url: https://hydraraptor.blogspot.com/2009/03/simply-better.html
+  kind: community
+  date: '2009-03-07'
+  note: Read 2026-12-24.
+- id: taper
+  title: 'HydraRaptor: Taper relief'
+  url: https://hydraraptor.blogspot.com/2009/03/taper-relief.html
+  kind: community
+  date: '2009-03-08'
+  note: Read 2026-12-24.
+- id: nocomp
+  title: 'HydraRaptor: No compromise extruder'
+  url: https://hydraraptor.blogspot.com/2009/11/no-compromise-extruder.html
+  kind: community
+  date: '2009-11-04'
+  note: Read 2026-12-24.
+- id: mendel
+  title: 'HydraRaptor: Making Mendel'
+  url: https://hydraraptor.blogspot.com/2010/03/making-mendel.html
+  kind: community
+  date: '2010-03-21'
+  note: Read 2026-12-24.
+- id: plumb
+  title: 'HydraRaptor: Plumbstruder'
+  url: https://hydraraptor.blogspot.com/2010/05/plumbstruder.html
+  kind: community
+  date: '2010-05-03'
+  note: Read 2026-12-24.

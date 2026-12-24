@@ -1,11 +1,47 @@
 maker: Ultimaker
 parts:
+- id: v1
+  name: Ultimaker hot end v1
+  summary: The first hot end for Ultimaker's wooden kit. The motor sat on the frame and pushed the filament
+    through a Bowden tube, which kept the head light.
+  known_by: '2011-06-06'
+  released_note: On the assembly page for the second revision of the kit, archived on 6 June 2011.
+  facts:
+  - label: Heat barrier
+    value: PEEK
+    sources:
+    - umrev2
+  - label: Heater
+    value: Cartridge in an aluminium block
+    sources:
+    - umrev2
+    - pack1
+  - label: Barrel
+    value: M6 brass pipe
+    sources:
+    - umrev2
+  - label: Temperature sensor
+    value: Thermocouple
+    sources:
+    - pack1
+  used_in:
+  - ultimaker/original
+  note: The parts list says it went into kit batches 1 to 5.
+  sources:
+  - umrev2
+  - pack1
 - id: v2
   name: Ultimaker hot end v2
   summary: The hot end of the wooden Ultimaker, fed through a Bowden tube. A brass pipe meets a PEEK insulator, held by
     wooden plates.
-  known_by: '2012-09-17'
-  released_note: The first archived copy of its page is from 17 September 2012.
+  known_by: '2012-07-22'
+  released_note: Its parts list was online on 22 July 2012, for kit batches 5 and 6.
+  based_on:
+  - name: Ultimaker hot end v1
+    part: ultimaker/v1
+    note: Ultimaker's page tells v1 owners how to change over.
+    sources:
+    - umv2a
   facts:
   - label: Heat barrier
     value: PEEK
@@ -19,13 +55,51 @@ parts:
   - ultimaker/original
   sources:
   - umv2
+  - umv2a
+  - pack2
+- id: ultimaker-2
+  name: Ultimaker 2 hot end
+  summary: Nozzle and heater block were one piece, so a worn nozzle meant a new block. That limit is why a user made the
+    Olsson Block.
+  known_by: '2013-09-30'
+  released_note: The day Ultimaker's file repository for the printer was made.
+  facts:
+  - label: Nozzle
+    value: One piece with the heater block
+    sources:
+    - um2bom
+  - label: Heat barrier
+    value: PTFE coupler
+    sources:
+    - um2bom
+  - label: Heater
+    value: 24 V, 25 W cartridge
+    sources:
+    - um2bom
+  - label: Highest temperature
+    value: 260 °C
+    sources:
+    - um2page
+  used_in:
+  - ultimaker/ultimaker-2
+  - ultimaker/ultimaker-2-extended
+  - ultimaker/ultimaker-2-go
+  sources:
+  - um2bom
+  - um2page
 - id: olsson-block
   name: Olsson Block
-  designer: Olsson, an engineer and Ultimaker user
+  designer: Anders Olsson, an engineer and Ultimaker user
   summary: A user's fix that the maker took over. The Ultimaker 2 had its nozzle and heater block in one piece; this block
     lets you change just the nozzle.
   known_by: '2015-11-05'
   released_note: Ultimaker packed it with new printers in November 2015, after it had spread among users.
+  based_on:
+  - name: Ultimaker 2 hot end
+    part: ultimaker/ultimaker-2
+    note: It replaces the one-piece block.
+    sources:
+    - olsson
   facts:
   - label: Nozzle
     value: 0.25, 0.4, 0.6 and 0.8 mm
@@ -34,9 +108,44 @@ parts:
   used_in:
   - ultimaker/ultimaker-2-plus
   - ultimaker/ultimaker-2-extended-plus
-  note: Olsson made it to print with boron carbide, which wore out the standard block.
+  note: Olsson made it to print with boron carbide, which wore out the standard block. The Ultimaker 2+ came with it and
+    a 35 W heater. One news page gives the first name as Andres; Ultimaker writes Anders.
   sources:
   - olsson
+  - um2plus
+- id: print-core
+  name: Print core
+  summary: A whole hot end in a cartridge that clicks in and out by hand. There is one kind for the model and one for the
+    supports, each with its own shape inside.
+  released: 2016-10
+  released_note: Came out with the Ultimaker 3.
+  facts:
+  - label: Types
+    value: AA for building, BB for support
+    sources:
+    - um3
+  - label: Nozzle
+    value: 0.4 mm at first
+    sources:
+    - um3
+  - label: Highest temperature
+    value: 280 °C
+    sources:
+    - um3
+  open: partial
+  files:
+  - title: Ultimaker's parts lists for the AA and BB cores
+    url: https://github.com/Ultimaker/Ultimaker3
+  used_in:
+  - ultimaker/ultimaker-3
+  - ultimaker/ultimaker-3-extended
+  - ultimaker/s3
+  - ultimaker/s5
+  - ultimaker/s7
+  note: High-flow cores, AA+ and CC+, came with the S8 in March 2025.
+  sources:
+  - um3
+  - s8
 sources:
 - id: umv2
   title: 'Ultimaker wiki: Hot end v2 (archived 2013-12-18)'
@@ -49,4 +158,57 @@ sources:
   url: https://3dprintingindustry.com/news/user-designed-heating-block-now-included-with-new-ultimaker-3d-printers-61503/
   kind: review
   date: '2015-11-05'
+  note: Read 2026-12-24.
+- id: umrev2
+  title: 'Ultimaker wiki: Rev. 2 assembly, extrusion head (archived 2011-06-06)'
+  url: https://web.archive.org/web/20110606072402/http://wiki.ultimaker.com/Ultimaker_rev.2_assembly:_Extrusion_head
+  kind: manufacturer
+  date: '2011-06-06'
+  note: Read 2026-12-24.
+- id: pack1
+  title: 'Ultimaker wiki: Extrusion Head Pack v1 (archived 2012-01-15)'
+  url: https://web.archive.org/web/20120115013703/http://wiki.ultimaker.com:80/Extrusion_Head_Pack_v1
+  kind: manufacturer
+  date: '2012-01-15'
+  note: Last edited 29 October 2011. Read 2026-12-24.
+- id: pack2
+  title: 'Ultimaker wiki: Extrusion Head Pack v2.0 (archived 2012-07-22)'
+  url: https://web.archive.org/web/20120722135408/http://wiki.ultimaker.com:80/Extrusion_Head_Pack_v2.0
+  kind: manufacturer
+  date: '2012-07-22'
+  note: Read 2026-12-24.
+- id: umv2a
+  title: 'Ultimaker wiki: Hot end v2 (archived 2012-09-17)'
+  url: https://web.archive.org/web/20120917220936/http://wiki.ultimaker.com:80/Hot_end_v2
+  kind: manufacturer
+  date: '2012-09-17'
+  note: Read 2026-12-24.
+- id: um2bom
+  title: 'GitHub: Ultimaker 2 parts list (BOM)'
+  url: https://github.com/Ultimaker/Ultimaker2/blob/de64dcd8bf8bc56c8d8938633f78e01e7babd376/_BOM/BOM%20ultimaker%202.pdf
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: um2page
+  title: 'ultimaker.com: Ultimaker 2 (archived 2015-04-22)'
+  url: https://web.archive.org/web/20150422065205/https://ultimaker.com/en/products/ultimaker-2-family/ultimaker-2
+  kind: manufacturer
+  date: '2015-04-22'
+  note: Read 2026-12-24.
+- id: um2plus
+  title: 'Ultimaker blog: Launch of the Ultimaker 2+ and 2 Extended+ (archived 2016-02-13)'
+  url: https://web.archive.org/web/20160213052141/https://ultimaker.com/en/blog/18697-launch-of-the-ultimaker-2-plus-and-ultimaker-2-extended-plus
+  kind: manufacturer
+  date: '2016-02-13'
+  note: Read 2026-12-24.
+- id: um3
+  title: 'ultimaker.com: Ultimaker 3 specifications (archived 2017-01-31)'
+  url: https://web.archive.org/web/20170131165220/https://ultimaker.com/en/products/ultimaker-3/specifications
+  kind: manufacturer
+  date: '2017-01-31'
+  note: Read 2026-12-24.
+- id: s8
+  title: '3D Printing Industry: New Ultimaker S8'
+  url: https://3dprintingindustry.com/news/new-ultimaker-s8-high-speed-3d-printer-technical-specifications-and-pricing-237198/
+  kind: review
+  date: '2025-03-14'
   note: Read 2026-12-24.

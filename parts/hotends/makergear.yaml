@@ -54,24 +54,64 @@ parts:
     value: Groove mount
     sources:
     - mgpl
+  - label: Heat barrier
+    value: PEEK for ABS, or PEEK with PTFE inside for ABS and PLA
+    sources:
+    - mgpl
   sources:
   - mgpl
+- id: v3b
+  name: V3b hot end
+  summary: The hot end on the first M2 printers. It was sold in parts, with a heater cartridge and a choice of nozzles.
+  known_by: '2013-10-27'
+  released_note: In the shop as a US$65 kit on 27 October 2013, and at US$100 assembled by August 2016.
+  based_on:
+  - name: Hybrid GrooveMount
+    part: makergear/groovemount
+    note: It uses the V3 GrooveMount.
+    sources:
+    - mgext
+  facts:
+  - label: Heater
+    value: Cartridge
+    sources:
+    - mgext
+  - label: Heat barrier
+    value: PEEK groove mount
+    sources:
+    - mgext
+  - label: Highest temperature
+    value: 250 °C
+    sources:
+    - mgv3b
+  - label: Nozzle
+    value: 0.25, 0.35 or 0.5 mm
+    sources:
+    - mgext
+  used_in:
+  - makergear/m2
+  note: By August 2016 the shop said "All current M2 3D printers include the V4 Hot End".
+  sources:
+  - mgext
+  - mgv3b
 - id: v4
   name: V4 hot end
   summary: The version for MakerGear's later printers.
   known_by: '2015-05-18'
   released_note: Its notes were online on 18 May 2015, before the extruder was in production.
   based_on:
-  - name: Hybrid GrooveMount
-    part: makergear/groovemount
-    note: The V3 with this mount came before it.
+  - name: V3b hot end
+    part: makergear/v3b
+    note: The V4 took its place on the M2.
     sources:
-    - mgv4
+    - mgv3b
   used_in:
+  - makergear/m2
   - makergear/m3-se
   - makergear/m3-id
   sources:
   - mgv4
+  - mgv3b
 sources:
 - id: mggm
   title: 'MakerGear: GrooveMounts (archived 2010-12-08)'
@@ -113,4 +153,16 @@ sources:
   url: https://web.archive.org/web/20150518000032/http://www.makergear.com:80/pages/makergear-v4-notes-and-documentation
   kind: manufacturer
   date: '2015-05-18'
+  note: Read 2026-12-24.
+- id: mgext
+  title: 'MakerGear: Extruders (archived 2013-10-27)'
+  url: https://web.archive.org/web/20131027210359/http://www.makergear.com:80/products/extruders
+  kind: manufacturer
+  date: '2013-10-27'
+  note: Read 2026-12-24.
+- id: mgv3b
+  title: 'MakerGear: V3b Hot End (archived 2016-08-03)'
+  url: https://web.archive.org/web/20160803053555/http://www.makergear.com:80/products/v3b-hot-end
+  kind: manufacturer
+  date: '2016-08-03'
   note: Read 2026-12-24.

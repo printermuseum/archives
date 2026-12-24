@@ -58,8 +58,8 @@ parts:
 - id: geared-nozzle
   name: Geared extruder nozzle
   designer: Adrian Bowyer
-  summary: PEEK took over the job of holding the nozzle, so the soft PTFE only had to insulate. It also put a resistor in
-    a metal block in place of hand-wound heater wire. Other designers built on this plan.
+  summary: A plate and two M4 rods took the force of the filament, so the soft PTFE and PEEK only had to insulate. It brought
+    the best ideas of three earlier hot ends together, and other designers built on this plan.
   released: 2010-06
   released_note: The wiki page was started on 20 June 2010.
   based_on:
@@ -68,11 +68,21 @@ parts:
     note: The same project, two generations on.
     sources:
     - geared
+  - name: Resistor heater block
+    part: nophead/resistor-block
+    note: Bowyer names nophead's work as one of the three sources. Nophead had used a resistor since February 2009.
+    sources:
+    - bowyer
+  - name: Bits from Bytes hot end
+    note: Bowyer calls it "very robust".
+    sources:
+    - bowyer
   facts:
   - label: Heat barrier
-    value: PTFE, with a PEEK support taking the load
+    value: PTFE, with a PEEK spacer
     sources:
     - geared
+    - bowyer
   - label: Heater
     value: 6.8 ohm wire-wound resistor in a brass block
     sources:
@@ -84,6 +94,7 @@ parts:
     url: https://reprap.org/wiki/Geared_extruder_nozzle
   sources:
   - geared
+  - bowyer
 - id: mini-extruder
   name: RepRap Universal Mini Extruder hot end
   designer: Adrian Bowyer
@@ -102,6 +113,14 @@ parts:
     value: 1.75 mm
     sources:
     - mini
+  - label: Heater
+    value: 8.2 ohm resistor
+    sources:
+    - micro
+  - label: Heat barrier
+    value: PTFE tube with a PEEK disc
+    sources:
+    - micro
   - label: Cooling
     value: Fan with a duct
     sources:
@@ -113,6 +132,7 @@ parts:
     url: https://github.com/reprap/huxley/tree/master/OpenSCAD-huxley
   sources:
   - mini
+  - micro
 sources:
 - id: thermo
   title: 'RepRap wiki: ThermoplastExtruder'
@@ -138,3 +158,15 @@ sources:
   kind: community
   date: '2015-11-22'
   note: First written 2011-01-13. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: bowyer
+  title: 'RepRap blog, 20 June 2010: Yet another extruder nozzle (archived 2011-10-18)'
+  url: https://web.archive.org/web/20111018165603/http://blog.reprap.org/2010/06/yet-another-extruder-nozzle.html
+  kind: community
+  date: '2010-06-20'
+  note: Read 2026-12-24.
+- id: micro
+  title: 'RepRap blog, 13 January 2011: RepRap microextruder (archived 2012-12-26)'
+  url: https://web.archive.org/web/20121226053856/http://blog.reprap.org/2011/01/reprap-microextruder.html
+  kind: community
+  date: '2011-01-13'
+  note: Read 2026-12-24.

@@ -53,8 +53,8 @@ parts:
   name: Plastruder MK5
   summary: A full redesign, based on what users said about the MK4. Two screw-on resistors replaced the heater wire, and
     the hot part was all stainless steel. Its PTFE tube down to the tip gave Brian Reifsnyder the idea for the J-Head liner.
-  known_by: '2010-09-17'
-  released_note: In the shop at US$185 on 17 September 2010.
+  known_by: '2010-08-23'
+  released_note: In the shop at US$185 on 23 August 2010.
   based_on:
   - name: Plastruder MK4
     part: makerbot/mk4
@@ -74,13 +74,14 @@ parts:
   - makerbot/thing-o-matic
   sources:
   - mb5
+  - mb5a
   - jhead
 - id: mk6
   name: StepStruder MK6
-  summary: MakerBot moved to a stepper motor. It brought nozzles without the long tip, coated in Teflon, that also fitted
-    the MK5.
-  known_by: '2011-04-10'
-  released_note: Its nozzles were in the shop on 10 April 2011.
+  summary: MakerBot moved to a stepper motor. It was made for 3 mm filament, and other plates let it take 1.75 mm, the size
+    that MakerBot soon chose for good.
+  known_by: '2011-02-17'
+  released_note: In the shop at US$209 on 17 February 2011.
   based_on:
   - name: Plastruder MK5
     part: makerbot/mk5
@@ -92,27 +93,73 @@ parts:
     value: 0.4 to 1.0 mm, Teflon coated
     sources:
     - mb6
+  - label: Filament
+    value: 3 mm, or 1.75 mm with other plates
+    sources:
+    - mb6k
+  - label: Motor
+    value: NEMA 17 stepper
+    sources:
+    - mb6k
   sources:
+  - mb6k
   - mb6
-- id: mk7
-  name: StepStruder MK7
-  summary: MakerBot's first head for 1.75 mm filament.
-  known_by: '2011-09-25'
-  released_note: Its nozzle was in the shop on 25 September 2011.
+- id: mk6-plus
+  name: StepStruder MK6 Plus
+  summary: A heater cartridge replaced MakerBot's screw-on resistors. A safety switch also cut the power if the hot end got
+    too hot.
+  known_by: '2011-05-25'
+  released_note: In the shop at US$229 on 25 May 2011.
   based_on:
   - name: StepStruder MK6
     part: makerbot/mk6
     sources:
-    - mb7
+    - mb6p
+  facts:
+  - label: Heater
+    value: 12 V, 40 W cartridge
+    sources:
+    - mb6p
+  - label: Safety
+    value: Heat cut-off
+    sources:
+    - mb6p
+  sources:
+  - mb6p
+- id: mk7
+  name: StepStruder MK7
+  summary: MakerBot's first head made only for 1.75 mm filament. The company chose the thin size, and most of the trade
+    followed. The hot end had no PTFE tube, a year before E3D's.
+  known_by: '2011-09-23'
+  released_note: In the shop at US$199 on 23 September 2011.
+  based_on:
+  - name: StepStruder MK6 Plus
+    part: makerbot/mk6-plus
+    note: The shop page names the MK5, MK6 and MK6 Plus as its forerunners.
+    sources:
+    - mb7k
   facts:
   - label: Filament
     value: 1.75 mm
     sources:
     - mb7
+  - label: Type
+    value: No PTFE tube parts, with an aluminium heat sink and a fan
+    sources:
+    - mb7k
+  - label: Heater
+    value: 12 V, 40 W cartridge
+    sources:
+    - mb7late
+  open: full
   used_in:
   - makerbot/thing-o-matic
+  note: The shop page of September 2011 says it "eliminated all PTFE tube components" to work with hotter materials. By
+    December 2013 the kit was shipped with an MK8 nozzle.
   sources:
   - mb7
+  - mb7k
+  - mb7late
   - mb7n
 - id: mk8
   name: MK8
@@ -126,10 +173,55 @@ parts:
     part: makerbot/mk7
     sources:
     - qubd
+  used_in:
+  - flashforge/creator
   note: No page that dates its first sale was found.
   sources:
   - mb8
   - qubd
+- id: smart-extruder
+  name: Smart Extruder
+  summary: A whole extruder and hot end that swaps out as one unit, and stops the print when filament runs out. So many
+    failed that investors took the owner, Stratasys, to court.
+  released: '2014-01-07'
+  released_note: Date it was announced, with three new printers.
+  facts:
+  - label: Price
+    value: US$175
+    sources:
+    - court
+  - label: Returned
+    value: 80%, claimed in the court papers
+    sources:
+    - court
+  used_in:
+  - makerbot/replicator-5th-gen
+  - makerbot/replicator-mini
+  - makerbot/replicator-z18
+  sources:
+  - triple
+  - court
+- id: smart-extruder-plus
+  name: Smart Extruder+
+  summary: The repaired Smart Extruder, with a longer PTFE tube and better control of the heat. MakerBot said it tested it
+    for more than 700 hours.
+  released: '2016-01-04'
+  based_on:
+  - name: Smart Extruder
+    part: makerbot/smart-extruder
+    sources:
+    - plus
+  facts:
+  - label: Price
+    value: US$199
+    sources:
+    - plus
+  used_in:
+  - makerbot/replicator-plus
+  - makerbot/replicator-mini-plus
+  sources:
+  - plus
+  - sixth
 sources:
 - id: mb3
   title: 'MakerBot store: Plastruder MK3 Kit (archived 2009-05-17)'
@@ -195,4 +287,58 @@ sources:
   url: https://web.archive.org/web/20120618202702/http://www.qu-bd.com:80/portfolio-view/mbg-extruder/
   kind: manufacturer
   date: '2012-06-18'
+  note: Read 2026-12-24.
+- id: mb5a
+  title: 'MakerBot store: Plastruder MK5 (archived 2010-08-23)'
+  url: https://web.archive.org/web/20100823214257/http://store.makerbot.com:80/plastruder-mk5.html
+  kind: manufacturer
+  date: '2010-08-23'
+  note: Read 2026-12-24.
+- id: mb6k
+  title: 'MakerBot store: StepStruder MK6 (archived 2011-02-17)'
+  url: https://web.archive.org/web/20110217090744/http://store.makerbot.com:80/stepstruder-mk6.html
+  kind: manufacturer
+  date: '2011-02-17'
+  note: Read 2026-12-24.
+- id: mb6p
+  title: 'MakerBot store: StepStruder MK6 Plus (archived 2011-05-25)'
+  url: https://web.archive.org/web/20110525065225/http://store.makerbot.com:80/stepstruder-mk6-plus.html
+  kind: manufacturer
+  date: '2011-05-25'
+  note: Read 2026-12-24.
+- id: mb7k
+  title: 'MakerBot store: StepStruder MK7 Complete (archived 2011-09-23)'
+  url: https://web.archive.org/web/20110923175941/http://store.makerbot.com:80/stepstruder-mk7-complete.html
+  kind: manufacturer
+  date: '2011-09-23'
+  note: Read 2026-12-24.
+- id: mb7late
+  title: 'MakerBot store: StepStruder MK7 Complete (archived 2013-12-09)'
+  url: https://web.archive.org/web/20131209090806/http://store.makerbot.com:80/stepstruder-mk7-complete
+  kind: manufacturer
+  date: '2013-12-09'
+  note: Read 2026-12-24.
+- id: triple
+  title: '3D Printing Industry: Triple whammy from MakerBot, three new 3D printers'
+  url: https://3dprintingindustry.com/news/triple-whammy-makerbot-rep-3-3-new-3d-printers-21936/
+  kind: review
+  date: '2014-01-07'
+  note: Read 2026-12-24.
+- id: court
+  title: '3D Printing Industry: Court docs allege Stratasys misled investors despite Smart Extruder issues'
+  url: https://3dprintingindustry.com/news/court-docs-allege-stratasys-mislead-investors-despite-smart-extruder-issues-53320/
+  kind: review
+  date: '2015-07-13'
+  note: These are claims made in a lawsuit. Read 2026-12-24.
+- id: plus
+  title: '3D Printing Industry: MakerBot''s Smart Extruder gets smart, CES 2016'
+  url: https://3dprintingindustry.com/news/makerbots-smart-extruder-gets-smart-ces-2016-64055/
+  kind: review
+  date: '2016-01-04'
+  note: Read 2026-12-24.
+- id: sixth
+  title: 'Hackaday: MakerBot releases their 6th generation of 3D printers'
+  url: https://hackaday.com/2016/09/20/makerbot-releases-their-6th-generation-of-3d-printers/
+  kind: review
+  date: '2016-09-20'
   note: Read 2026-12-24.

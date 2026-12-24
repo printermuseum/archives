@@ -6,7 +6,8 @@ parts:
   summary: Josef Prusa's own all-metal hot end, for hot plastics such as polycarbonate and nylon. His later printers used
     the E3D v6 instead.
   released: 2013-05
-  released_note: The shop page gives 13 May 2013 as the first shipping day, at US$91.
+  released_note: The shop page gives 13 May 2013 as the first shipping day, at US$91. Hackaday had already seen it print
+    on 27 November 2012, and RichRap tested a V2 in August 2013.
   facts:
   - label: Type
     value: All metal, no PTFE or PEEK
@@ -19,10 +20,74 @@ parts:
   open: unknown
   sources:
   - prusan
+  - hack12
+  - rich13
+- id: nextruder
+  name: Nextruder nozzle
+  designer: Prusa Research and E3D
+  summary: Nozzle and heat break are one tube, held by thumb screws, so a change needs no hot tightening. It ended the E3D
+    v6's run on Prusa's big printers.
+  released: '2021-11-22'
+  released_note: Announced with the XL on that day. The XL was first shipped in March 2023, and E3D gives 2022 for the nozzle.
+  based_on:
+  - name: E3D v6
+    part: e3d/v6
+    note: E3D and Prusa worked on it together from 2018, as the step after the v6. An adapter takes v6 nozzles.
+    sources:
+    - e3dprusa
+  facts:
+  - label: Nozzle
+    value: One piece with the heat break, with a copper sleeve
+    sources:
+    - e3dprusa
+  - label: Change
+    value: Thumb screws
+    sources:
+    - mk4
+  used_in:
+  - prusa/xl
+  - prusa/mk4
+  - prusa/mk4s
+  - prusa/core-one
+  note: The MK4S and CORE One came with a high-flow CHT version by Bondtech.
+  sources:
+  - xl
+  - mk4
+  - e3dprusa
 sources:
 - id: prusan
   title: 'RepRapDiscount: Prusanozzle, Original by Josef Prusa (archived 2013-05-09)'
   url: https://web.archive.org/web/20130509023242/http://www.reprapdiscount.com:80/hotends/43-prusanozzle-original-by-josef-prusa.html
   kind: listing
   date: '2013-05-09'
+  note: Read 2026-12-24.
+- id: hack12
+  title: 'Hackaday: Prusa''s nozzle prints polycarbonate, PEEK, nylon'
+  url: https://hackaday.com/2012/11/27/prusas-nozzle-prints-polycarbonate-peek-nylon/
+  kind: review
+  date: '2012-11-27'
+  note: Read 2026-12-24.
+- id: rich13
+  title: 'RichRap: 3DR RepRap delta printer, part 2'
+  url: https://richrap.blogspot.com/2013/08/3dr-reprap-delta-printer-part-2.html
+  kind: community
+  date: '2013-08-28'
+  note: Read 2026-12-24.
+- id: e3dprusa
+  title: 'E3D: 10 years of E3D x Prusa'
+  url: https://e3d-online.com/blogs/news/10-years-of-e3d-x-prusa
+  kind: manufacturer
+  date: '2026-03-20'
+  note: Read 2026-12-24.
+- id: xl
+  title: '3D Printing Industry: Prusa debuts its large-format toolchanger system, the XL'
+  url: https://3dprintingindustry.com/news/prusa-debuts-its-large-format-toolchanger-system-the-xl-3d-printer-technical-specifications-and-pricing-199965/
+  kind: review
+  date: '2021-11-22'
+  note: Read 2026-12-24.
+- id: mk4
+  title: '3D Printing Industry: Prusa Research unveils the Original Prusa MK4'
+  url: https://3dprintingindustry.com/news/prusa-research-unveils-its-newest-desktop-3d-printer-the-original-prusa-mk4-technical-specifications-and-pricing-221601/
+  kind: review
+  date: '2023-04-13'
   note: Read 2026-12-24.
