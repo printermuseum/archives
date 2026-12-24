@@ -1,0 +1,584 @@
+maker: Stepper motor drivers (several makers)
+about: The chips that turn the motors, and the plug-in boards that carry them. The oldest RepRap drivers, the 754410, L298N
+  and L297, are described under Generation 1 and 2 electronics.
+parts:
+  - id: a3982
+    name: Allegro A3982
+    aliases:
+      - Stepper Motor Driver v2.3
+    designer: Allegro MicroSystems
+    summary: The chip on the last separate stepper boards of RepRap and MakerBot. It took over jobs that older boards had
+      done with two chips, and cost less.
+    released: '2005'
+    released_note: First year in the datasheet copyright line. RepRap's Stepper Motor Driver v2.3 with this chip went on
+      sale on 2 April 2009.
+    facts:
+      - label: Steps
+        value: Full and half steps only
+        sources:
+          - ds-a3982
+    open: 'no'
+    note: The chip is closed; the RepRap board around it was open. It has its place under Generation 3 electronics.
+    sources:
+      - ds-a3982
+      - blog-stepper-23
+      - wiki-smd23
+  - id: drv8811
+    name: Texas Instruments DRV8811
+    designer: Texas Instruments
+    summary: The chip soldered to the Gen6 and the TinyG.
+    released: 2008-09
+    facts:
+      - label: Steps
+        value: Down to 1/8 step on the Gen6
+        sources:
+          - wiki-gen6
+    open: 'no'
+    sources:
+      - ds-drv8811
+      - wiki-gen6
+      - tinyg-page
+  - id: a4983
+    name: Pololu A4983 stepper driver carrier
+    designer: Pololu; chip by Allegro MicroSystems
+    summary: A small plug-in board that gave fine steps for US$13. RepRap builders put four of them on RAMPS and other boards,
+      and its shape became the standard for plug-in drivers.
+    released: '2009'
+    released_note: On sale by 4 November 2009 at US$12.95. The chip's datasheet is copyright 2007.
+    based_on:
+      - name: Allegro A3982
+        part: drivers/a3982
+        note: The next chip in Allegro's line, with finer steps. Order taken from the datasheet years.
+        sources:
+          - ds-a4983
+          - ds-a3982
+    facts:
+      - label: Steps
+        value: Down to 1/16 step
+        sources:
+          - ds-a4983
+      - label: Voltage
+        value: 8 to 35 V
+        sources:
+          - pololu-1201-now
+      - label: Current
+        value: Up to 2 A for each coil with cooling
+        sources:
+          - pololu-1201-now
+    open: unknown
+    note: Pololu ran short of them in early 2011, and the StepStick was made to fill the gap. Pololu replaced it with the
+      A4988 carrier.
+    sources:
+      - pololu-1201
+      - pololu-1201-now
+      - ds-a4983
+      - wiki-ramps-2010
+  - id: a4988
+    name: A4988 (Pololu carrier and copies)
+    designer: Allegro MicroSystems; carrier by Pololu
+    summary: The same plug-in board with a chip that guards itself against short circuits and heat. It was the ordinary
+      driver of low-cost printers for years.
+    released: '2009'
+    released_note: First year in the chip's datasheet copyright line. The day Pololu changed over was not found.
+    based_on:
+      - name: A4983 carrier
+        part: drivers/a4983
+        note: A drop-in replacement with more protection.
+        sources:
+          - pololu-1201-now
+    facts:
+      - label: Steps
+        value: Down to 1/16 step
+        sources:
+          - pololu-1182
+      - label: Voltage
+        value: 8 to 35 V
+        sources:
+          - pololu-1182
+      - label: Current
+        value: About 1 A for each coil without cooling, 2 A at most
+        sources:
+          - pololu-1182
+    open: 'no'
+    note: Chris Palmer showed in 2012 that the way it was wired made small steps uneven at low current. Creality soldered
+      it straight onto the CR-10 board.
+    sources:
+      - ds-a4988
+      - pololu-1182
+      - pololu-1201-now
+      - stepstuck
+      - hackaday-tmc2100
+  - id: a4982
+    name: Allegro A4982 and A5984
+    designer: Allegro MicroSystems
+    summary: The A4988 circuit in a package that is easier to cool. The Melzi 2.0, Printrboard, RAMBo, Duet 0.6 and Smoothieboard
+      have it soldered on.
+    known_by: '2012'
+    released_note: No first date was found; the datasheet lists only changes from 2012.
+    based_on:
+      - name: A4988
+        part: drivers/a4988
+        note: A sister chip. Which came first was not found.
+        sources:
+          - ds-a4982
+    facts:
+      - label: Steps
+        value: 1/16 step; the later A5984 does 1/32
+        sources:
+          - smoothie-2013
+          - smoothie-repo
+    open: 'no'
+    sources:
+      - ds-a4982
+      - smoothie-2013
+      - smoothie-repo
+      - wiki-printrboard
+      - duet-announce
+  - id: drv8825
+    name: Texas Instruments DRV8825 (Pololu carrier and copies)
+    designer: Texas Instruments; carrier by Pololu
+    summary: The rival to the A4988, with finer steps and room for higher voltage. It fits the same socket.
+    released: 2010-04
+    released_note: First issue of the datasheet. The first Pololu carrier (md20a) had already been replaced by February
+      2014; its first sale was not dated.
+    based_on:
+      - name: A4988 carrier
+        part: drivers/a4988
+        note: Pololu made its board to fit the same socket.
+        sources:
+          - pololu-2132
+    facts:
+      - label: Steps
+        value: Down to 1/32 step
+        sources:
+          - ds-drv8825
+      - label: Voltage
+        value: 8.2 to 45 V
+        sources:
+          - ds-drv8825
+      - label: Current
+        value: Up to 2.5 A with cooling
+        sources:
+          - ds-drv8825
+    open: 'no'
+    note: The Azteeg X5 mini, Archim and MKS SBASE have it soldered on.
+    sources:
+      - ds-drv8825
+      - pololu-2132
+  - id: tmc2100
+    name: Trinamic TMC2100 (SilentStepStick)
+    designer: Trinamic; SilentStepStick carrier by Watterott
+    summary: A silent driver that fits the common plug-in socket. At low and medium speed the motor makes no sound.
+    released: '2014-10-30'
+    released_note: First complete version of the datasheet. Watterott's repository for the carrier dates from 4 January
+      2015, and Hackaday wrote about it on 24 January 2015.
+    based_on:
+      - name: StepStick
+        part: joem/stepstick
+        note: The carrier has its size and pins.
+        sources:
+          - sss-repo
+    facts:
+      - label: Steps
+        value: 1/16 step, filled in to 256 by the chip
+        sources:
+          - wiki-tmc2100
+      - label: Voltage
+        value: 5 to 45 V
+        sources:
+          - wiki-tmc2100
+      - label: Modes
+        value: stealthChop (silent) and spreadCycle (stronger)
+        sources:
+          - hackaday-tmc2100
+    open: full
+    licence: CC BY-SA for the carrier; the chip is closed
+    files:
+      - title: 'GitHub: watterott/SilentStepStick'
+        url: https://github.com/watterott/SilentStepStick
+        note: Eagle files for the TMC2100, 2130, 2208, 2209 and 5160 carriers.
+    note: Hackaday warned that the silent mode gives less turning force.
+    sources:
+      - ds-tmc2100
+      - hackaday-tmc2100
+      - wiki-tmc2100
+      - sss-repo
+  - id: tmc2130
+    name: Trinamic TMC2130
+    designer: Trinamic; SilentStepStick carrier by Watterott
+    summary: The silent driver that talks to the firmware. It can feel a blocked motor, which let the Prusa MK3 home X and
+      Y without switches.
+    released: '2016'
+    released_note: Hackaday described the plug-in board as already on sale on 30 September 2016. No earlier date was found.
+    based_on:
+      - name: TMC2100
+        part: drivers/tmc2100
+        note: The same family, with an SPI link added.
+        sources:
+          - hackaday-tmc2130
+    facts:
+      - label: Link
+        value: SPI
+        sources:
+          - hackaday-tmc2130
+    open: full
+    licence: CC BY-SA for the carrier; the chip is closed
+    files:
+      - title: 'GitHub: watterott/SilentStepStick'
+        url: https://github.com/watterott/SilentStepStick
+        note: Eagle files.
+    sources:
+      - hackaday-tmc2130
+      - sss-repo
+      - prusa-mk3
+  - id: tmc2660
+    name: Trinamic TMC2660
+    designer: Trinamic
+    summary: The driver soldered to the Duet 2 WiFi and Ethernet.
+    released_note: No date was found. The address of its old datasheet no longer works.
+    facts:
+      - label: Current
+        value: Up to 2.4 A peak on the Duet 2; rated 2.8 A
+        sources:
+          - duet2-doc
+          - duet-thermal
+      - label: Voltage
+        value: 30 V at most
+        sources:
+          - duet2-doc
+    open: 'no'
+    sources:
+      - duet2-doc
+      - duet-thermal
+  - id: tmc2208
+    name: Trinamic TMC2208, TMC2224 and TMC2225
+    designer: Trinamic; carriers by Watterott, BIGTREETECH and others
+    summary: A family of silent drivers that replaced the A4988 inside printers. Creality used it for its first silent boards.
+    released: '2017'
+    released_note: The carrier files were in Watterott's repository by 19 February 2017. The chip's own first datasheet
+      could not be opened.
+    based_on:
+      - name: TMC2100
+        part: drivers/tmc2100
+        note: A later silent chip from the same maker.
+        sources:
+          - sss-repo
+    facts:
+      - label: Link
+        value: UART, one wire
+        sources:
+          - btt-tmc2208
+      - label: Current
+        value: 1.2 A RMS, 2 A peak
+        sources:
+          - btt-tmc2208
+      - label: Voltage
+        value: 5.5 to 36 V
+        sources:
+          - btt-tmc2208
+    open: full
+    licence: CC BY-SA for the carriers; the chip is closed
+    files:
+      - title: 'GitHub: watterott/SilentStepStick'
+        url: https://github.com/watterott/SilentStepStick
+        note: Eagle files.
+    note: The Duet 2 Maestro has the TMC2224 and Creality's V4.2.7 board has the TMC2225, two forms of the same chip.
+    sources:
+      - sss-repo
+      - btt-tmc2208
+      - hackaday-ender-tmc
+      - cr-e5blog
+      - cr-427
+      - duet-maestro-doc
+  - id: tmc2209
+    name: Trinamic TMC2209
+    designer: Trinamic; carriers by Watterott, BIGTREETECH and others
+    summary: The TMC2208 with more current and the ability to feel a blocked motor. Boards by nearly every maker listed
+      here have used it since 2019.
+    released: '2019-02-28'
+    released_note: Datasheet version 1.00. Preliminary versions go back to 4 December 2018. BIGTREETECH and Watterott both
+      made plug-in boards in June 2019.
+    based_on:
+      - name: TMC2208
+        part: drivers/tmc2208
+        note: It has the same pins.
+        sources:
+          - hackaday-skr-burn
+          - btt-tmc2209
+    facts:
+      - label: Link
+        value: UART
+        sources:
+          - ds-tmc2209
+      - label: Current
+        value: 2 A continuous, 2.8 A peak
+        sources:
+          - btt-tmc2209
+    open: full
+    licence: CC BY-SA for the Watterott carrier; the chip is closed
+    files:
+      - title: 'GitHub: watterott/SilentStepStick'
+        url: https://github.com/watterott/SilentStepStick
+        note: Eagle files.
+    note: The Prusa MINI, Duet 3 Mini 5+, SKR mini E3 and most toolhead boards have it soldered on.
+    sources:
+      - ds-tmc2209
+      - btt-tmc2209
+      - sss-repo
+      - biqu-shop
+      - hackaday-skr-burn
+  - id: tmc5160
+    name: Trinamic TMC5160 and TMC2160
+    designer: Trinamic; carriers by Watterott, BIGTREETECH and others
+    summary: Drivers for big motors and high voltage. The power switches sit outside the chip, so the board decides how
+      much current it can carry.
+    released: '2019-02-24'
+    released_note: Date Watterott published its carrier. The chip itself may be older; its first datasheet could not be
+      opened. BIGTREETECH published its own on 19 March 2019.
+    facts:
+      - label: Link
+        value: SPI
+        sources:
+          - btt-tmc5160
+      - label: Voltage
+        value: Up to 60 V on later carriers
+        sources:
+          - biqu-shop
+    open: full
+    licence: CC BY-SA for the Watterott carrier; the chip is closed
+    files:
+      - title: 'GitHub: watterott/SilentStepStick'
+        url: https://github.com/watterott/SilentStepStick
+        note: Eagle files.
+    note: The Duet 3 6HC has the TMC2160. The Voron Leviathan has two TMC5160 for its fast axes.
+    sources:
+      - btt-tmc5160
+      - sss-repo
+      - biqu-shop
+      - duet-6hc-doc
+      - ldo-lev
+sources:
+  - id: ds-a3982
+    title: 'Allegro: A3982 datasheet (archived 2014-09-16)'
+    url: https://web.archive.org/web/20140916072942/http://www.allegromicro.com/~/Media/Files/Datasheets/A3982-Datasheet.ashx
+    kind: manufacturer
+    note: Copyright line 2005-2013. Read 2026-12-24.
+  - id: blog-stepper-23
+    title: 'RepRap blog: Now Available: Stepper Motor Driver v2.3 (Zach Smith)'
+    url: http://blog.reprap.org/2009/03/now-available-stepper-motor-driver-v23.html
+    kind: manufacturer
+    date: '2009-04-02'
+    note: Read 2026-12-24.
+  - id: wiki-smd23
+    title: 'RepRap wiki: Stepper Motor Driver 2.3 (archived 2012-12-25)'
+    url: https://web.archive.org/web/20121225234337/http://reprap.org/wiki/Stepper_Motor_Driver_2.3
+    kind: community
+    date: '2012-12-25'
+    note: Read 2026-12-24.
+  - id: ds-drv8811
+    title: 'Texas Instruments: DRV8811 datasheet'
+    url: https://www.ti.com/lit/ds/symlink/drv8811.pdf
+    kind: manufacturer
+    date: 2017-04
+    note: First issued September 2008. Read 2026-12-24.
+  - id: wiki-gen6
+    title: 'RepRap wiki: Generation 6 Electronics (archived 2013-01-18)'
+    url: https://web.archive.org/web/20130118160945/http://reprap.org/wiki/Generation_6_Electronics
+    kind: community
+    date: '2013-01-18'
+    note: Read 2026-12-24.
+  - id: tinyg-page
+    title: 'Synthetos: TinyG (archived 2014-02-13)'
+    url: https://web.archive.org/web/20140213185358/https://www.synthetos.com/project/tinyg/
+    kind: manufacturer
+    date: '2014-02-13'
+    note: Read 2026-12-24.
+  - id: pololu-1201
+    title: 'Pololu: A4983 stepper motor driver carrier (archived 2009-11-04)'
+    url: https://web.archive.org/web/20091104082848/http://www.pololu.com/catalog/product/1201
+    kind: manufacturer
+    date: '2009-11-04'
+    note: Read 2026-12-24.
+  - id: pololu-1201-now
+    title: 'Pololu: A4983 stepper motor driver carrier'
+    url: https://www.pololu.com/product/1201
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ds-a4983
+    title: 'Allegro: A4983 datasheet, revision 1 (copy at Pololu)'
+    url: https://www.pololu.com/file/0J199/A4983_DMOS_microstepping_driver_with_translator.pdf
+    kind: manufacturer
+    note: Copyright line 2007-2008. Read 2026-12-24.
+  - id: wiki-ramps-2010
+    title: 'RepRap wiki: RAMPS (archived 2010-12-27)'
+    url: https://web.archive.org/web/20101227004631/http://reprap.org/wiki/RAMPS
+    kind: community
+    date: '2010-12-27'
+    note: Read 2026-12-24.
+  - id: ds-a4988
+    title: 'Allegro: A4988 datasheet, revision 5 (copy at Pololu)'
+    url: https://www.pololu.com/file/0J450/a4988_DMOS_microstepping_driver_with_translator.pdf
+    kind: manufacturer
+    date: '2014-05-07'
+    note: Copyright line 2009-2014. Read 2026-12-24.
+  - id: pololu-1182
+    title: 'Pololu: A4988 stepper motor driver carrier'
+    url: https://www.pololu.com/product/1182
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: stepstuck
+    title: 'HydraRaptor: StepStuck (Chris Palmer)'
+    url: https://hydraraptor.blogspot.com/2012/04/stepstuck.html
+    kind: community
+    date: '2012-04-06'
+    note: Read 2026-12-24.
+  - id: hackaday-tmc2100
+    title: 'Hackaday: New Part Day: Silent Stepper Motors'
+    url: https://hackaday.com/2015/01/24/new-part-day-silent-stepper-motors/
+    kind: review
+    date: '2015-01-24'
+    note: Read 2026-12-24.
+  - id: ds-a4982
+    title: 'Allegro: A4982 datasheet, revision 7'
+    url: https://www.allegromicro.com/-/media/files/datasheets/a4982-datasheet.ashx
+    kind: manufacturer
+    date: '2022-04-05'
+    note: Read 2026-12-24.
+  - id: smoothie-2013
+    title: 'Smoothieware: Smoothieboard (archived 2013-12-25)'
+    url: https://web.archive.org/web/20131225143424/http://smoothieware.org/smoothieboard
+    kind: manufacturer
+    date: '2013-12-25'
+    note: Read 2026-12-24.
+  - id: smoothie-repo
+    title: 'GitHub: Smoothieware/Smoothieboard, README and change log'
+    url: https://github.com/Smoothieware/Smoothieboard
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wiki-printrboard
+    title: 'RepRap wiki: Printrboard (archived 2014-03-18)'
+    url: https://web.archive.org/web/20140318025107/http://reprap.org/wiki/Printrboard
+    kind: community
+    date: '2014-03-18'
+    note: Read 2026-12-24.
+  - id: duet-announce
+    title: 'Think3dPrint3d blog: Duet, an Arduino Due compatible 3D printer controller'
+    url: http://blog.think3dprint3d.com/2013/12/Duet-Arduino-Due-compatible-3DPrinter-controller.html
+    kind: manufacturer
+    date: '2013-12-02'
+    note: Read 2026-12-24.
+  - id: ds-drv8825
+    title: 'Texas Instruments: DRV8825 datasheet'
+    url: https://www.ti.com/lit/ds/symlink/drv8825.pdf
+    kind: manufacturer
+    date: 2014-07
+    note: First issued April 2010. Read 2026-12-24.
+  - id: pololu-2132
+    title: 'Pololu: DRV8825 stepper motor driver carrier, high current (md20a)'
+    url: https://www.pololu.com/product/2132
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ds-tmc2100
+    title: 'Trinamic: TMC2100 datasheet, revision 1.07 (archived 2019-06-20)'
+    url: https://web.archive.org/web/20190620040346/https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2100_datasheet.pdf
+    kind: manufacturer
+    date: '2017-05-15'
+    note: Read 2026-12-24.
+  - id: wiki-tmc2100
+    title: 'RepRap wiki: TMC2100 (archived 2016-11-21)'
+    url: https://web.archive.org/web/20161121012418/http://reprap.org/wiki/TMC2100
+    kind: community
+    date: '2016-11-21'
+    note: Read 2026-12-24.
+  - id: sss-repo
+    title: 'GitHub: watterott/SilentStepStick, README, file list and dates'
+    url: https://github.com/watterott/SilentStepStick
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: hackaday-tmc2130
+    title: 'Hackaday: 3D Printering: Trinamic TMC2130 Stepper Motor Drivers'
+    url: https://hackaday.com/2016/09/30/3d-printering-trinamic-tmc2130-stepper-motor-drivers-shifting-the-gears/
+    kind: review
+    date: '2016-09-30'
+    note: Read 2026-12-24.
+  - id: prusa-mk3
+    title: 'Prusa blog: Original Prusa i3 MK3 announcement'
+    url: https://blog.prusa3d.com/original-prusa-i3-mk3-bloody-smart_7201/
+    kind: manufacturer
+    date: '2017-09-22'
+    note: Read 2026-12-24.
+  - id: duet2-doc
+    title: 'Duet3D documentation: Duet 2 WiFi and Ethernet hardware overview'
+    url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_WiFi_Ethernet_Hardware_Overview
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: duet-thermal
+    title: 'Think3dPrint3d blog: DuetWifi Thermal Testing'
+    url: http://blog.think3dprint3d.com/2016/07/duetwifi-thermal-testing.html
+    kind: manufacturer
+    date: '2016-07-15'
+    note: Read 2026-12-24.
+  - id: btt-tmc2208
+    title: 'GitHub: bigtreetech/BIGTREETECH-TMC2208-V1.0, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V1.0
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: hackaday-ender-tmc
+    title: 'Hackaday: A Little Rewiring Teaches A Creality Ender 3 New Tricks'
+    url: https://hackaday.com/2020/02/14/a-little-rewiring-teaches-a-creality-ender-3-new-tricks/
+    kind: review
+    date: '2020-02-14'
+    note: Read 2026-12-24.
+  - id: cr-e5blog
+    title: 'Creality blog: The difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+    url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+    kind: manufacturer
+    date: '2020-06-23'
+    note: Read 2026-12-24.
+  - id: cr-427
+    title: 'Creality: V4.2.7 silent board'
+    url: https://www.creality3dofficial.com/products/creality-silent-mainboard-v4-2-7
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: duet-maestro-doc
+    title: 'Duet3D documentation: Duet 2 Maestro'
+    url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_Maestro
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ds-tmc2209
+    title: 'Trinamic: TMC2209 datasheet, revision 1.03 (archived 2020-11-12)'
+    url: https://web.archive.org/web/20201112030418/https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_Datasheet_V103.pdf
+    kind: manufacturer
+    date: '2019-06-26'
+    note: Read 2026-12-24.
+  - id: btt-tmc2209
+    title: 'GitHub: bigtreetech/BIGTREETECH-TMC2209-V1.2, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2209-V1.2
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: biqu-shop
+    title: 'BIQU / BIGTREETECH: public product list of the web shop, with the date each page was made'
+    url: https://biqu.equipment/products.json?limit=250
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: hackaday-skr-burn
+    title: 'Hackaday: Burned Out SKR E3 Mini Gets New Stepper Driver'
+    url: https://hackaday.com/2021/01/05/burned-out-skr-e3-mini-gets-new-stepper-driver/
+    kind: review
+    date: '2021-01-05'
+    note: Read 2026-12-24.
+  - id: btt-tmc5160
+    title: 'GitHub: bigtreetech/BIGTREETECH-TMC5160-V1.0, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC5160-V1.0
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: duet-6hc-doc
+    title: 'Duet3D documentation: Duet 3 Mainboard 6HC'
+    url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Mainboard_6HC_Hardware_Overview
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ldo-lev
+    title: 'GitHub: MotorDynamicsLab/Leviathan, README, file list and dates'
+    url: https://github.com/MotorDynamicsLab/Leviathan
+    kind: manufacturer
+    note: Read 2026-12-24.

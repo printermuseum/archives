@@ -1,0 +1,429 @@
+maker: RepRap project
+about: The open self-copying 3D printer project led by Adrian Bowyer. Its early boards were designed by the core team and
+  shared as files, kits and bare boards.
+parts:
+  - id: gen1
+    name: RepRap Generation 1 electronics
+    aliases:
+      - Gen1
+      - Universal PCB
+      - Universal Controller Board
+    designer: RepRap team (Adrian Bowyer, Vik Olliver, Zach Smith and others)
+    summary: The first full RepRap set, made for the Darwin. Each motor and the extruder had its own small board with its
+      own PIC chip, and the boards passed messages round a ring.
+    released: 2006-11
+    released_note: Adrian Bowyer showed the first Universal PCB on 29 November 2006. The version 1.2 stepper board was documented
+      in June 2007.
+    ended: '2008'
+    facts:
+      - label: Processor
+        value: One PIC microcontroller on each board
+        sources:
+          - wiki-gen1
+      - label: Boards
+        value: PowerComms card, three stepper controllers, one extruder controller, opto endstops
+        sources:
+          - wiki-gen1
+      - label: Link
+        value: RS232 to the computer, then a ring from board to board
+        sources:
+          - wiki-gen1
+      - label: Drivers
+        value: L298N; the older design used a 754410, which ran hotter
+        sources:
+          - blog-universal-update
+      - label: Voltage
+        value: 12 V, 8 A or more, usually from a PC power supply
+        sources:
+          - wiki-gen1
+    open: full
+    files:
+      - title: RepRap wiki page with links to each board (archived)
+        url: https://web.archive.org/web/20130623100605/http://reprap.org/wiki/Generation_1_Electronics
+        note: The design files were in the RepRap Subversion repository on SourceForge. That repository was not opened for
+          this entry.
+    used_in:
+      - reprap/darwin
+    note: One board layout could be filled with parts as either a stepper controller or an extruder controller, so it was
+      named the Universal PCB. The project chose the Arduino for its next set in March 2008, which is taken here as its
+      end.
+    sources:
+      - wiki-gen1
+      - blog-universal-pcb
+      - blog-powercomms
+      - blog-stepper-12-done
+  - id: gen2
+    name: RepRap Generation 2 electronics
+    aliases:
+      - Gen2
+      - Arduino electronics
+    designer: Zach Smith (RepRap Research Foundation)
+    summary: One Arduino took over from the ring of PIC boards, with simple driver boards wired to it. It gave RepRap a
+      USB link and an easy way to change the firmware, but it soon ran out of memory and pins.
+    released: 2008-03
+    released_note: Adrian Bowyer announced the change to Arduino on 29 March 2008. A complete kit was on sale from 5 June
+      2008.
+    ended: '2009'
+    based_on:
+      - name: Arduino (ATmega168)
+        note: The controller was a plain Arduino.
+        sources:
+          - wiki-gen2
+          - blog-arduino-chosen
+      - name: RepRap Generation 1 electronics
+        part: reprap/gen1
+        note: It replaced the PIC boards. RepRap gave USB, speed and memory as the reasons.
+        sources:
+          - blog-arduino-chosen
+    facts:
+      - label: Processor
+        value: Arduino with an ATmega168; a Sanguino also fits
+        sources:
+          - wiki-gen2
+      - label: Drivers
+        value: Separate stepper boards with the L297 and L298 chips; the A3982 board of 2009 also fits
+        sources:
+          - blog-stepper-12
+          - blog-stepper-23
+      - label: Voltage
+        value: 12 V
+        sources:
+          - wiki-gen2
+    open: full
+    files:
+      - title: RepRap wiki page with links to each board (archived)
+        url: https://web.archive.org/web/20120622213616/http://reprap.org/wiki/Generation_2_Electronics
+    note: Zach Smith wrote in April 2009 that the single Arduino did not have the power, the pins or the memory to run a
+      RepRap well. It had to check the temperature between motor steps, which slowed fast moves. The end year is when Generation
+      3 replaced it.
+    sources:
+      - wiki-gen2
+      - blog-arduino-chosen
+      - blog-breakout
+      - blog-full-kit
+      - blog-extruder-22
+  - id: sanguino
+    name: Sanguino
+    designer: Zach Smith (also known as Zach Hoeken)
+    summary: 'An Arduino-compatible board with a bigger chip: four times the memory and 12 more pins. The Generation 3 motherboard,
+      the Sanguinololu and the Melzi all carry a copy of it.'
+    released: '2008-08-08'
+    based_on:
+      - name: Arduino
+        note: Made to work with the Arduino software.
+        sources:
+          - blog-sanguino
+          - sanguino-cc
+    facts:
+      - label: Processor
+        value: ATmega644P
+        sources:
+          - sanguino-cc
+      - label: Price
+        value: US$25 as a kit from the RepRap Research Foundation
+        sources:
+          - blog-sanguino
+      - label: Build
+        value: All through-hole parts
+        sources:
+          - blog-sanguino
+    open: full
+    files:
+      - title: sanguino.cc (archived)
+        url: https://web.archive.org/web/20120115134239/http://sanguino.cc/
+        note: The archived site has pages for the hardware and the build. The board files themselves were not checked.
+    note: Adrian Bowyer ran his own RepRap from one for months before the Generation 3 motherboard was made.
+    sources:
+      - blog-sanguino
+      - sanguino-cc
+      - wiki-gen2
+      - blog-mother
+      - blog-motherboard
+      - wiki-sanguinololu
+      - wiki-melzi
+  - id: gen3
+    name: RepRap Generation 3 electronics
+    aliases:
+      - Gen3
+      - RepRap Motherboard v1.x
+      - MakerBot Gen 3
+    designer: Zach Smith (RepRap Research Foundation and MakerBot Industries)
+    summary: A Sanguino-based motherboard ran the motion, and a second small computer on the extruder looked after the heat.
+      It was the standard set for the Mendel, and MakerBot sold it in the CupCake CNC.
+    released: 2009-04
+    released_note: The three main boards were announced on 2, 20 and 29 April 2009. Adrian Bowyer already had a motherboard
+      prototype on 24 December 2008.
+    based_on:
+      - name: Sanguino
+        part: reprap/sanguino
+        note: The motherboard is a Sanguino with RepRap connectors.
+        sources:
+          - blog-motherboard
+          - blog-mother
+      - name: RepRap Generation 2 electronics
+        part: reprap/gen2
+        note: It answered the limits of the single Arduino.
+        sources:
+          - blog-extruder-22
+    facts:
+      - label: Processor
+        value: ATmega644P on the motherboard, ATmega168 on each extruder controller
+        sources:
+          - wiki-gen3
+          - blog-motherboard
+      - label: Drivers
+        value: Three separate Stepper Motor Driver v2.3 boards with the Allegro A3982
+        sources:
+          - blog-stepper-23
+      - label: Link
+        value: RS485 from the motherboard to the extruder controllers
+        sources:
+          - blog-motherboard
+      - label: Storage
+        value: SD card socket on the motherboard
+        sources:
+          - blog-motherboard
+    open: full
+    files:
+      - title: RepRap wiki page with links to each board (archived)
+        url: https://web.archive.org/web/20130404041951/http://reprap.org/wiki/Generation_3_Electronics
+        note: The Eagle files were in the RepRap download, in the folders mendel/electronics/motherboard, stepper-motor-driver,
+          opto-endstop and extruder-controller.
+    used_in:
+      - reprap/mendel
+      - MakerBot CupCake CNC
+    note: RepRap and MakerBot fitted the same boards out a little differently. The wiki later marked the set as deprecated,
+      because builders had moved to other boards. A smaller layout, the Tech Zone Remix, was on sale by May 2010.
+    sources:
+      - blog-motherboard
+      - blog-extruder-22
+      - blog-stepper-23
+      - wiki-gen3
+      - wiki-motherboard
+  - id: gen5
+    name: RepRap Generation 5 electronics
+    aliases:
+      - Gen5
+    summary: A name with no board behind it. The wiki page was a short idea for using a ready-made ARM computer, and it
+      was soon turned into a joke page.
+    released_note: No board was found. The wiki copy of 15 June 2010 is a stub with the status "unknown". By November 2010
+      the page led to "Hall of Mirrors", a joke about scattered files.
+    facts:
+      - label: Idea
+        value: Use a Technologic TS-7500, a small board with a 250 MHz ARM9 chip, at about US$80
+        sources:
+          - wiki-gen5
+    open: 'no'
+    note: It is listed here because the numbers jump from Generation 4 to Generation 6, and people ask what came between.
+    sources:
+      - wiki-gen5
+      - wiki-gen5-gone
+  - id: pololu-electronics
+    name: Pololu Electronics
+    designer: Adrian Bowyer
+    summary: Two plain circuit boards, simple enough for a RepRap to make, that joined an Arduino Mega to ready-made Pololu
+      stepper drivers. It was the model for RAMPS.
+    released: '2010-03-07'
+    released_note: Shown as a prototype on 7 March 2010. It ran a Mendel in a video on 31 July 2010.
+    based_on:
+      - name: Arduino Mega
+        part: arduino/mega
+        note: The controller is a plain Arduino Mega.
+        sources:
+          - blog-reprappable
+          - wiki-pololu-elec
+      - name: Pololu A4983 stepper driver carrier
+        part: drivers/a4983
+        note: The drivers are plug-in Pololu carriers.
+        sources:
+          - wiki-pololu-elec
+    facts:
+      - label: Processor
+        value: Arduino Mega
+        sources:
+          - wiki-pololu-elec
+      - label: Drivers
+        value: Pololu A4983 carriers, 1/16 microstepping
+        sources:
+          - wiki-pololu-elec
+          - blog-towards
+      - label: Build
+        value: Single-sided boards or stripboard, with no thin tracks
+        sources:
+          - blog-reprappable
+          - wiki-pololu-elec
+    open: full
+    licence: GPL v2
+    files:
+      - title: RepRap wiki page with the Eagle files (archived)
+        url: https://web.archive.org/web/20121227060351/http://reprap.org/wiki/Pololu_Electronics
+    note: The boards were shaped to guide air from a fan over the drivers, because the small Pololu boards run hot.
+    sources:
+      - blog-reprappable
+      - blog-towards
+      - blog-repraps
+      - wiki-pololu-elec
+      - blog-wiki-0318
+sources:
+  - id: wiki-gen1
+    title: 'RepRap wiki: Generation 1 Electronics (archived 2013-06-23)'
+    url: https://web.archive.org/web/20130623100605/http://reprap.org/wiki/Generation_1_Electronics
+    kind: community
+    date: '2013-06-23'
+    note: Read 2026-12-24.
+  - id: blog-universal-pcb
+    title: 'RepRap blog: Universal PCB (Adrian Bowyer)'
+    url: http://blog.reprap.org/2006/11/universal-pcb.html
+    kind: manufacturer
+    date: '2006-11-29'
+    note: Read 2026-12-24.
+  - id: blog-powercomms
+    title: 'RepRap blog: PowerComms Board v1.1 (Zach Smith)'
+    url: http://blog.reprap.org/2007/03/powercomms-board-v11.html
+    kind: manufacturer
+    date: '2007-03-04'
+    note: Read 2026-12-24.
+  - id: blog-stepper-12-done
+    title: 'RepRap blog: RepRap V1.2 Stepper Controller Board instructions done (Vik Olliver)'
+    url: http://blog.reprap.org/2007/06/reprap-v12-stepper-controller-board.html
+    kind: manufacturer
+    date: '2007-06-15'
+    note: Read 2026-12-24.
+  - id: blog-universal-update
+    title: 'RepRap blog: Universal PCB update (Adrian Bowyer)'
+    url: http://blog.reprap.org/2006/12/universal-pcb-update.html
+    kind: manufacturer
+    date: '2006-12-03'
+    note: Read 2026-12-24.
+  - id: wiki-gen2
+    title: 'RepRap wiki: Generation 2 Electronics (archived 2012-06-22)'
+    url: https://web.archive.org/web/20120622213616/http://reprap.org/wiki/Generation_2_Electronics
+    kind: community
+    date: '2012-06-22'
+    note: Read 2026-12-24.
+  - id: blog-arduino-chosen
+    title: 'RepRap blog: Arduino chosen for next stage of RepRap development (Adrian Bowyer)'
+    url: http://blog.reprap.org/2008/03/arduino-chosen-for-next-stage-of-reprap.html
+    kind: manufacturer
+    date: '2008-03-29'
+    note: Read 2026-12-24.
+  - id: blog-breakout
+    title: 'RepRap blog: New Board: Arduino Breakout v1.1 (Zach Smith)'
+    url: http://blog.reprap.org/2008/04/new-board-arduino-breakout-v11.html
+    kind: manufacturer
+    date: '2008-04-02'
+    note: Read 2026-12-24.
+  - id: blog-full-kit
+    title: 'RepRap blog: Full Electronics Kit Now Available (Zach Smith)'
+    url: http://blog.reprap.org/2008/06/full-electronics-kit-now-available.html
+    kind: manufacturer
+    date: '2008-06-05'
+    note: Read 2026-12-24.
+  - id: blog-extruder-22
+    title: 'RepRap blog: Introducing the Extruder Controller v2.2 (Zach Smith)'
+    url: http://blog.reprap.org/2009/04/introducing-extruder-controller-v22.html
+    kind: manufacturer
+    date: '2009-04-20'
+    note: Read 2026-12-24.
+  - id: blog-stepper-12
+    title: 'RepRap blog: New Board: Stepper Motor Driver v1.2 (Zach Smith)'
+    url: http://blog.reprap.org/2008/10/new-board-stepper-motor-driver-v12.html
+    kind: manufacturer
+    date: '2008-10-03'
+    note: Read 2026-12-24.
+  - id: blog-stepper-23
+    title: 'RepRap blog: Now Available: Stepper Motor Driver v2.3 (Zach Smith)'
+    url: http://blog.reprap.org/2009/03/now-available-stepper-motor-driver-v23.html
+    kind: manufacturer
+    date: '2009-04-02'
+    note: Read 2026-12-24.
+  - id: blog-sanguino
+    title: 'RepRap blog: Announcing: Sanguino v1.0 (Zach Smith)'
+    url: http://blog.reprap.org/2008/08/announcing-sanguino-v10.html
+    kind: manufacturer
+    date: '2008-08-08'
+    note: Read 2026-12-24.
+  - id: sanguino-cc
+    title: 'sanguino.cc: What is Sanguino? (archived 2012-01-15)'
+    url: https://web.archive.org/web/20120115134239/http://sanguino.cc/
+    kind: manufacturer
+    date: '2012-01-15'
+    note: Read 2026-12-24.
+  - id: blog-mother
+    title: 'RepRap blog: Mother of all Boards (Adrian Bowyer)'
+    url: http://blog.reprap.org/2008/12/mother-of-all-boards.html
+    kind: manufacturer
+    date: '2008-12-24'
+    note: Read 2026-12-24.
+  - id: blog-motherboard
+    title: 'RepRap blog: Introducing the RepRap Motherboard v1.x (Zach Smith)'
+    url: http://blog.reprap.org/2009/04/introducting-reprap-motherboard-v1x.html
+    kind: manufacturer
+    date: '2009-04-29'
+    note: Read 2026-12-24.
+  - id: wiki-sanguinololu
+    title: 'RepRap wiki: Sanguinololu (archived 2014-01-11)'
+    url: https://web.archive.org/web/20140111171745/http://reprap.org/wiki/Sanguinololu
+    kind: community
+    date: '2014-01-11'
+    note: Read 2026-12-24.
+  - id: wiki-melzi
+    title: 'RepRap wiki: Melzi (archived 2014-02-09)'
+    url: https://web.archive.org/web/20140209063046/http://reprap.org/wiki/Melzi
+    kind: community
+    date: '2014-02-09'
+    note: Read 2026-12-24.
+  - id: wiki-gen3
+    title: 'RepRap wiki: Generation 3 Electronics (archived 2013-04-04)'
+    url: https://web.archive.org/web/20130404041951/http://reprap.org/wiki/Generation_3_Electronics
+    kind: community
+    date: '2013-04-04'
+    note: Read 2026-12-24.
+  - id: wiki-motherboard
+    title: 'RepRap wiki: Motherboard 1.2 (archived 2012-06-22)'
+    url: https://web.archive.org/web/20120622230935/http://reprap.org/wiki/Motherboard_1.2
+    kind: community
+    date: '2012-06-22'
+    note: Read 2026-12-24.
+  - id: wiki-gen5
+    title: 'RepRap wiki: Generation 5 Electronics (archived 2010-06-15)'
+    url: https://web.archive.org/web/20100615182249/http://reprap.org/wiki/Generation_5_Electronics
+    kind: community
+    date: '2010-06-15'
+    note: Read 2026-12-24.
+  - id: wiki-gen5-gone
+    title: 'RepRap wiki: Generation 5 Electronics, by then a redirect to a joke page (archived 2011-04-08)'
+    url: https://web.archive.org/web/20110408000408/http://reprap.org/wiki/Generation_5_Electronics
+    kind: community
+    date: '2011-04-08'
+    note: Read 2026-12-24.
+  - id: blog-reprappable
+    title: 'RepRap blog: Reprappable electronics (Adrian Bowyer)'
+    url: http://blog.reprap.org/2010/03/reprappable-electronics.html
+    kind: manufacturer
+    date: '2010-03-07'
+    note: Read 2026-12-24.
+  - id: blog-towards
+    title: 'RepRap blog: Towards reprappable electronics (Adrian Bowyer)'
+    url: http://blog.reprap.org/2010/07/towards-reprapable-electronics.html
+    kind: manufacturer
+    date: '2010-07-31'
+    note: Read 2026-12-24.
+  - id: blog-repraps
+    title: 'RepRap blog: RepRap repraps RepRap electronics (Adrian Bowyer)'
+    url: http://blog.reprap.org/2010/09/reprap-repraps-reprap-electronics.html
+    kind: manufacturer
+    date: '2010-09-11'
+    note: Read 2026-12-24.
+  - id: wiki-pololu-elec
+    title: 'RepRap wiki: Pololu Electronics (archived 2012-12-27)'
+    url: https://web.archive.org/web/20121227060351/http://reprap.org/wiki/Pololu_Electronics
+    kind: community
+    date: '2012-12-27'
+    note: Read 2026-12-24.
+  - id: blog-wiki-0318
+    title: 'RepRap blog: Best of the RepRap Wiki 3/18/11'
+    url: http://blog.reprap.org/2011/03/best-of-reprap-wiki-31811.html
+    kind: community
+    date: '2011-03-18'
+    note: Read 2026-12-24.

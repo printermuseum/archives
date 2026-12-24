@@ -1,0 +1,75 @@
+maker: RepRapDiscount
+about: A web shop for RepRap parts.
+parts:
+  - id: rumba
+    name: RUMBA
+    summary: RAMPS and an Arduino Mega in one, with six driver sockets instead of five. It was a common pick for printers
+      with two or three extruders.
+    released: '2013'
+    released_note: Not dated by its maker in the pages read. The wiki page was archived on 14 November 2013 and the shop
+      sold the board on 15 December 2013.
+    based_on:
+      - name: RAMPS
+        part: ultimachine/ramps-1.4
+        sources:
+          - wiki-rumba
+      - name: Pololu stepper driver carrier
+        part: drivers/a4988
+        note: It takes plug-in drivers of this shape.
+        sources:
+          - wiki-rumba
+    facts:
+      - label: Processor
+        value: ATmega2560, with an ATmega16U2 for USB
+        sources:
+          - wiki-rumba
+      - label: Drivers
+        value: Six sockets
+        sources:
+          - wiki-rumba
+      - label: Voltage
+        value: 12 to 35 V; Aus3D says the bed input stops at 16 V
+        sources:
+          - wiki-rumba
+          - rumba-plus-repo
+      - label: Size
+        value: 135 x 75 mm
+        sources:
+          - wiki-rumba
+      - label: Price
+        value: US$109 with five A4988 drivers, December 2013
+        sources:
+          - rumba-shop
+    open: full
+    licence: GPL
+    files:
+      - title: RepRap wiki page with the Altium files (archived)
+        url: https://web.archive.org/web/20131114224510/http://www.reprap.org/wiki/RUMBA
+    sources:
+      - wiki-rumba
+      - rumba-shop
+      - wiki-comparison
+sources:
+  - id: wiki-rumba
+    title: 'RepRap wiki: RUMBA (archived 2013-11-14)'
+    url: https://web.archive.org/web/20131114224510/http://www.reprap.org/wiki/RUMBA
+    kind: community
+    date: '2013-11-14'
+    note: Read 2026-12-24.
+  - id: rumba-shop
+    title: RepRapDiscount shop front page (archived 2013-12-15)
+    url: https://web.archive.org/web/20131215131519/http://www.reprapdiscount.com/
+    kind: listing
+    date: '2013-12-15'
+    note: Read 2026-12-24.
+  - id: wiki-comparison
+    title: 'RepRap wiki: Comparison of Electronics (archived 2015-02-12)'
+    url: https://web.archive.org/web/20150212012518/http://reprap.org/wiki/Comparison_of_Electronics
+    kind: community
+    date: '2015-02-12'
+    note: Read 2026-12-24.
+  - id: rumba-plus-repo
+    title: 'GitHub: Aus3D/RUMBA-Plus, README and file list'
+    url: https://github.com/Aus3D/RUMBA-Plus
+    kind: manufacturer
+    note: Read 2026-12-24.

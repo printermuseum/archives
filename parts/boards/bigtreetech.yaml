@@ -1,0 +1,447 @@
+maker: BIGTREETECH (BIQU)
+about: A maker of printer boards in Shenzhen that also sells under the name BIQU. It publishes circuit diagrams as PDFs,
+  but not the board files, so nearly all its boards are only partly open.
+parts:
+  - id: ramps-1.6
+    name: RAMPS 1.5 and 1.6
+    aliases:
+      - RAMPS 1.6
+      - RAMPS 1.5
+    summary: RAMPS 1.4 with stronger parts for the heated bed and a bigger heat sink. These are not UltiMachine versions,
+      even though the numbers follow on.
+    released: '2018-08-17'
+    released_note: Date the GitHub repository for 1.6 was made. No date was found for 1.5.
+    based_on:
+      - name: RAMPS 1.4
+        part: ultimachine/ramps-1.4
+        note: The README says it is based on 1.4 and 1.5.
+        sources:
+          - btt-ramps
+    facts:
+      - label: Changes in 1.5
+        value: Surface-mounted fuses and flat power switches
+        sources:
+          - btt-ramps
+      - label: Changes in 1.6
+        value: Screw terminals in place of the green plug, larger bed switch and heat sink
+        sources:
+          - btt-ramps
+    open: full
+    files:
+      - title: 'GitHub: bigtreetech/ramps-1.6'
+        url: https://github.com/bigtreetech/ramps-1.6
+        note: Altium schematic and board files. No licence file; RAMPS itself is GPL.
+    note: The RepRap wiki also mentions a 1.7 and a 1.4.4 from other sellers.
+    sources:
+      - btt-ramps
+      - wiki-ramps-16
+  - id: skr-1.1
+    name: SKR V1.1
+    summary: The oldest SKR in BIGTREETECH's public files, and the start of that line.
+    released: '2019-02-13'
+    released_note: Date the GitHub repository was made.
+    facts:
+      - label: Processor
+        value: NXP LPC1768
+        sources:
+          - btt-skr11
+      - label: Firmware
+        value: Marlin 2 or Smoothieware
+        sources:
+          - btt-skr11
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/BIGTREETECH-SKR-V1.1'
+        url: https://github.com/bigtreetech/BIGTREETECH-SKR-V1.1
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    sources:
+      - btt-skr11
+  - id: skr-1.3
+    name: SKR V1.3 and V1.4
+    summary: A 32-bit board that takes plug-in Trinamic drivers without extra wires.
+    released: '2019-03-01'
+    released_note: Date the GitHub repository was made. The files for version 1.4 were added on 13 December 2019.
+    based_on:
+      - name: SKR V1.1
+        part: bigtreetech/skr-1.1
+        note: Same chip and maker, next number.
+        sources:
+          - btt-skr13
+          - btt-skr11
+    facts:
+      - label: Processor
+        value: NXP LPC1768 on version 1.3
+        sources:
+          - btt-skr13
+      - label: Drivers
+        value: Sockets with TMC2130 (SPI) and TMC2208 (UART) links on the board
+        sources:
+          - btt-skr13
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/BIGTREETECH-SKR-V1.3'
+        url: https://github.com/bigtreetech/BIGTREETECH-SKR-V1.3
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    note: The FLSUN Super Racer page in this archive describes its board as a copy of the SKR 1.3. A faster V1.4 Turbo was
+      also sold.
+    sources:
+      - btt-skr13
+  - id: skr-mini
+    name: SKR mini
+    summary: A small SKR with an ST chip.
+    released: '2019-05-03'
+    released_note: Date the GitHub repository was made.
+    facts:
+      - label: Processor
+        value: STM32F103
+        sources:
+          - btt-mini
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/BIGTREETECH-SKR-MINI-V1.1'
+        url: https://github.com/bigtreetech/BIGTREETECH-SKR-MINI-V1.1
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    sources:
+      - btt-mini
+  - id: skr-mini-e3
+    name: SKR mini E3
+    summary: A 32-bit board with silent drivers that drops into an Ender 3. MakerGear also used it as the stock board of
+      the Micro.
+    released: '2019-06-21'
+    released_note: Date the GitHub repository was made. Version 1.2 followed on 12 October 2019, 2.0 on 18 May 2020 and
+      3.0 on 15 November 2021.
+    based_on:
+      - name: SKR mini
+        part: bigtreetech/skr-mini
+        note: The same line, reshaped for the Ender 3.
+        sources:
+          - btt-minie3
+      - name: Creality Ender 3 board
+        part: creality/melzi-1.1
+        note: It copies the size and plugs, not the circuit.
+        sources:
+          - btt-minie3
+    facts:
+      - label: Processor
+        value: STM32F103 on version 1.0, STM32G0B1 on version 3.0
+        sources:
+          - btt-minie3
+      - label: Drivers
+        value: Four, soldered on; TMC2209 in the unit Hackaday described
+        sources:
+          - hackaday-skr-burn
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/BIGTREETECH-SKR-mini-E3'
+        url: https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    used_in:
+      - makergear/micro
+    note: The SKR E3 DIP (28 June 2019) has sockets instead. The SKR E3 Turbo (17 October 2020) is a larger relation.
+    sources:
+      - btt-minie3
+      - hackaday-skr-burn
+      - biqu-shop
+  - id: skr-pro
+    name: SKR Pro and GTR
+    summary: Large boards for printers with many motors. The GTR can take a second board, the M5, for more.
+    released: '2019-06-19'
+    released_note: Date the SKR Pro repository was made. The GTR repository dates from 17 January 2020.
+    facts:
+      - label: Processor
+        value: STM32F407
+        sources:
+          - btt-pro
+          - btt-gtr
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/BIGTREETECH-SKR-PRO-V1.1'
+        url: https://github.com/bigtreetech/BIGTREETECH-SKR-PRO-V1.1
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+      - title: 'GitHub: bigtreetech/BIGTREETECH-GTR-V1.0'
+        url: https://github.com/bigtreetech/BIGTREETECH-GTR-V1.0
+        note: Manuals and pictures.
+    sources:
+      - btt-pro
+      - btt-gtr
+  - id: skr-2
+    name: SKR 2
+    summary: The follow-up to the V1.4. Because of the chip shortage it was sold with two different processors.
+    released: '2021-04-03'
+    released_note: Date the GitHub repository was made.
+    based_on:
+      - name: SKR V1.4
+        part: bigtreetech/skr-1.3
+        note: By name and place in the line.
+        sources:
+          - btt-skr2
+    facts:
+      - label: Processor
+        value: STM32F407 or STM32F429
+        sources:
+          - btt-skr2
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/SKR-2'
+        url: https://github.com/bigtreetech/SKR-2
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    sources:
+      - btt-skr2
+  - id: octopus
+    name: Octopus and Octopus Pro
+    summary: Eight driver sockets on one board, laid out for the Voron 2.4. The Pro can feed its drivers up to 60 V.
+    released: '2021-05-13'
+    released_note: Date the GitHub repository was made. The Pro repository dates from 9 October 2021.
+    facts:
+      - label: Processor
+        value: STM32F446 or F407; the Pro also came with an STM32H723
+        sources:
+          - biqu-shop
+      - label: Drivers
+        value: Eight sockets, nine motor plugs
+        sources:
+          - biqu-shop
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/BIGTREETECH-OCTOPUS-V1.0'
+        url: https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-V1.0
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+      - title: 'GitHub: bigtreetech/BIGTREETECH-OCTOPUS-Pro'
+        url: https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-Pro
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    note: Version 1.1 of the Pro fixed a fault that kept a hot end output switched on in the chip's update mode. The Octopus
+      Max EZ (January 2023) has ten driver places.
+    sources:
+      - btt-octo
+      - btt-octopro
+      - biqu-shop
+  - id: skr-pico
+    name: SKR Pico
+    summary: A tiny board with a Raspberry Pi chip, made for the Voron V0.
+    released: 2021-12
+    released_note: The shop page went public on 6 December 2021 and the GitHub repository followed on 13 December.
+    facts:
+      - label: Processor
+        value: RP2040
+        sources:
+          - biqu-shop
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/SKR-Pico'
+        url: https://github.com/bigtreetech/SKR-Pico
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    sources:
+      - btt-pico
+      - biqu-shop
+  - id: skr-3
+    name: SKR 3 and SKR 3 EZ
+    summary: A much faster SKR. The EZ version takes BIGTREETECH's own EZ drivers.
+    released: '2022-03-01'
+    released_note: Date the GitHub repository was made. The shop page went public on 18 May 2022.
+    based_on:
+      - name: SKR 2
+        part: bigtreetech/skr-2
+        note: By name and place in the line.
+        sources:
+          - btt-skr3
+    facts:
+      - label: Processor
+        value: STM32H743, 480 MHz
+        sources:
+          - btt-skr3
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/SKR-3'
+        url: https://github.com/bigtreetech/SKR-3
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    sources:
+      - btt-skr3
+      - biqu-shop
+  - id: ebb-can
+    name: EBB36, EBB42 and EBB SB2209
+    summary: Toolhead boards for Klipper printers. All the wires of the print head end here, and one cable goes back to
+      the printer.
+    released: '2022-04-28'
+    released_note: Date the shop page went public. The GitHub repository dates from 4 May 2022, and the SB2209 for the Voron
+      Stealthburner from January 2023.
+    facts:
+      - label: Processor
+        value: STM32F072 on version 1.0, STM32G0B1 from 1.1, RP2040 on one SB2209
+        sources:
+          - btt-ebb
+      - label: Drivers
+        value: One TMC2209 (or a TMC2240 on the SB2240)
+        sources:
+          - btt-ebb
+      - label: Link
+        value: CAN or USB
+        sources:
+          - btt-ebb
+      - label: Extras
+        value: Motion sensor (ADXL345)
+        sources:
+          - btt-ebb
+    open: unknown
+    files:
+      - title: 'GitHub: bigtreetech/EBB'
+        url: https://github.com/bigtreetech/EBB
+        note: The folders for each version were not opened.
+    note: The U2C (May 2022) is the small adapter that gives a Raspberry Pi a CAN port.
+    sources:
+      - btt-ebb
+      - biqu-shop
+      - btt-u2c
+  - id: manta
+    name: Manta M4P, M5P and M8P
+    summary: Printer boards with a socket for a small Linux computer, so Klipper runs on one board.
+    released: '2022-07-01'
+    released_note: Date the shop page went public. The M5P followed in December 2022, the E3EZ in January 2023 and the M8P
+      version 2 in September 2023.
+    facts:
+      - label: Computer
+        value: BIGTREETECH CB1 or Raspberry Pi CM4, plugged in
+        sources:
+          - biqu-shop
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/Manta-M4P'
+        url: https://github.com/bigtreetech/Manta-M4P
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+      - title: 'GitHub: bigtreetech/Manta-M8P'
+        url: https://github.com/bigtreetech/Manta-M8P
+        note: User manuals and hardware folders for versions 1.0, 1.1 and 2.0.
+    sources:
+      - btt-m4p
+      - btt-m8p
+      - btt-e3ez
+      - biqu-shop
+  - id: kraken
+    name: Kraken
+    summary: Eight high-current drivers built into one board, for large and fast printers.
+    released: '2023-12-14'
+    released_note: Date the shop page went public.
+    facts:
+      - label: Drivers
+        value: Eight Trinamic TMC2160, soldered on
+        sources:
+          - biqu-shop
+      - label: Voltage
+        value: 24 to 60 V for the motors
+        sources:
+          - biqu-shop
+    open: partial
+    files:
+      - title: 'GitHub: bigtreetech/BIGTREETECH-Kraken'
+        url: https://github.com/bigtreetech/BIGTREETECH-Kraken
+        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    sources:
+      - btt-kraken
+      - biqu-shop
+sources:
+  - id: btt-ramps
+    title: 'GitHub: bigtreetech/ramps-1.6, README, file list and dates'
+    url: https://github.com/bigtreetech/ramps-1.6
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wiki-ramps-16
+    title: 'RepRap wiki: RAMPS 1.6 (archived 2019-08-26)'
+    url: https://web.archive.org/web/20190826053813/http://www.reprap.org/wiki/RAMPS_1.6
+    kind: community
+    date: '2019-08-26'
+    note: Read 2026-12-24.
+  - id: btt-skr11
+    title: 'GitHub: bigtreetech/BIGTREETECH-SKR-V1.1, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-SKR-V1.1
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-skr13
+    title: 'GitHub: bigtreetech/BIGTREETECH-SKR-V1.3, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-SKR-V1.3
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-mini
+    title: 'GitHub: bigtreetech/BIGTREETECH-SKR-MINI-V1.1, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-SKR-MINI-V1.1
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-minie3
+    title: 'GitHub: bigtreetech/BIGTREETECH-SKR-mini-E3, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: hackaday-skr-burn
+    title: 'Hackaday: Burned Out SKR E3 Mini Gets New Stepper Driver'
+    url: https://hackaday.com/2021/01/05/burned-out-skr-e3-mini-gets-new-stepper-driver/
+    kind: review
+    date: '2021-01-05'
+    note: Read 2026-12-24.
+  - id: biqu-shop
+    title: 'BIQU / BIGTREETECH: public product list of the web shop, with the date each page was made'
+    url: https://biqu.equipment/products.json?limit=250
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-pro
+    title: 'GitHub: bigtreetech/BIGTREETECH-SKR-PRO-V1.1, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-SKR-PRO-V1.1
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-gtr
+    title: 'GitHub: bigtreetech/BIGTREETECH-GTR-V1.0, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-GTR-V1.0
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-skr2
+    title: 'GitHub: bigtreetech/SKR-2, README, file list and dates'
+    url: https://github.com/bigtreetech/SKR-2
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-octo
+    title: 'GitHub: bigtreetech/BIGTREETECH-OCTOPUS-V1.0, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-V1.0
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-octopro
+    title: 'GitHub: bigtreetech/BIGTREETECH-OCTOPUS-Pro, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-Pro
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-pico
+    title: 'GitHub: bigtreetech/SKR-Pico, README, file list and dates'
+    url: https://github.com/bigtreetech/SKR-Pico
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-skr3
+    title: 'GitHub: bigtreetech/SKR-3, README, file list and dates'
+    url: https://github.com/bigtreetech/SKR-3
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-ebb
+    title: 'GitHub: bigtreetech/EBB, README, file list and dates'
+    url: https://github.com/bigtreetech/EBB
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-u2c
+    title: 'GitHub: bigtreetech/U2C, README, file list and dates'
+    url: https://github.com/bigtreetech/U2C
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-m4p
+    title: 'GitHub: bigtreetech/Manta-M4P, README, file list and dates'
+    url: https://github.com/bigtreetech/Manta-M4P
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-m8p
+    title: 'GitHub: bigtreetech/Manta-M8P, README, file list and dates'
+    url: https://github.com/bigtreetech/Manta-M8P
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-e3ez
+    title: 'GitHub: bigtreetech/Manta-E3EZ, README, file list and dates'
+    url: https://github.com/bigtreetech/Manta-E3EZ
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: btt-kraken
+    title: 'GitHub: bigtreetech/BIGTREETECH-Kraken, README, file list and dates'
+    url: https://github.com/bigtreetech/BIGTREETECH-Kraken
+    kind: manufacturer
+    note: Read 2026-12-24.

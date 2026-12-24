@@ -1,0 +1,197 @@
+maker: Joem (Joe Mosfet)
+about: Joem, also written Joe Mosfet, is a RepRap contributor known by handle. The boards were published on the RepRap wiki
+  and made by many sellers.
+parts:
+  - id: sanguinololu
+    name: Sanguinololu
+    summary: A Sanguino and four driver sockets on one board not much longer than a business card. It was the simple choice
+      of 2011 and 2012. The Teensylu, Melzi, Azteeg X1 and Brainwave all grew out of it.
+    released: 2011-03
+    released_note: The RepRap blog wrote on 18 March 2011 that version 0.7 was out and 1.0 was close. Version 1.2 is dated
+      15 June 2011 and version 1.3a 21 July 2011.
+    based_on:
+      - name: Sanguino
+        part: reprap/sanguino
+        note: The processor side is a copy of a Sanguino.
+        sources:
+          - wiki-sang-2011
+          - blog-wiki-0318
+      - name: Pololu Electronics
+        part: reprap/pololu-electronics
+        note: The driver side follows it.
+        sources:
+          - wiki-sang-2011
+          - blog-wiki-0318
+    facts:
+      - label: Processor
+        value: ATmega644P; an ATmega1284P fits the same socket
+        sources:
+          - wiki-sanguinololu
+      - label: Drivers
+        value: Four sockets for Pololu A4988 or StepStick carriers
+        sources:
+          - wiki-sanguinololu
+          - wiki-comparison
+      - label: Voltage
+        value: 7 to 30 V with the regulator, or a PC power supply
+        sources:
+          - wiki-sanguinololu
+      - label: USB
+        value: FTDI FT232RL chip
+        sources:
+          - wiki-sanguinololu
+      - label: Size
+        value: 100 x 50 mm
+        sources:
+          - wiki-sanguinololu
+    open: full
+    licence: GPL 2.0
+    files:
+      - title: RepRap wiki page with the Eagle files (archived)
+        url: https://web.archive.org/web/20140111171745/http://reprap.org/wiki/Sanguinololu
+      - title: GitHub copy of the project (kliment/Sanguinololu)
+        url: https://github.com/kliment/Sanguinololu
+        note: A copy made in April 2011. Its files were not opened.
+    used_in:
+      - solidoodle/solidoodle-1
+    note: In May 2012 the RepRap wiki said the project chat recommended it as the board that "just works". Its memory was
+      small next to an Arduino Mega. Solidoodle calls it the legacy board on the Solidoodle 2, and Chris Palmer moved the
+      Mendel90 from it to the Melzi in 2012.
+    sources:
+      - wiki-sanguinololu
+      - wiki-sang-2011
+      - blog-wiki-0318
+      - hackaday-boards
+      - wiki-comparison
+  - id: stepstick
+    name: StepStick
+    summary: An open copy of the Pololu driver board, made when Pololu ran out of stock in early 2011. Its size and pins
+      became the common shape for plug-in drivers.
+    released: 2011-03
+    released_note: In progress on 26 March 2011. Boards from China were on eBay for US$14 by 16 July 2011.
+    based_on:
+      - name: Pololu A4983 stepper driver carrier
+        part: drivers/a4983
+        note: Same pins, so either fits the same socket.
+        sources:
+          - wiki-stepstick
+          - blog-wiki-0326
+    facts:
+      - label: Driver chip
+        value: Allegro A4983 or A4988
+        sources:
+          - wiki-stepstick
+      - label: Current
+        value: Limited to 1 A by its 0.2 ohm sense resistors
+        sources:
+          - wiki-stepstick
+      - label: Build
+        value: Four on one panel that snaps apart
+        sources:
+          - wiki-stepstick
+    open: full
+    licence: GPL 2.0
+    files:
+      - title: RepRap wiki page with the Eagle files (archived)
+        url: https://web.archive.org/web/20121226055214/http://reprap.org/wiki/StepStick
+    note: The Pololu board has 0.05 ohm sense resistors, so the two need different voltage settings for the same current.
+      This catches people out when they swap drivers.
+    sources:
+      - wiki-stepstick
+      - blog-wiki-0326
+      - blog-round-0715
+      - stepstuck
+      - silentstepstick
+  - id: melzi-1
+    name: Melzi 1
+    summary: A very cheap one-board design meant for a factory, with the drivers soldered on. RepRapPro reworked it into
+      the Melzi 2.0 that shipped in printers.
+    released: '2011-11-22'
+    released_note: Date of the first commit, by Joem. Whether this version was ever sold is not known.
+    based_on:
+      - name: Sanguinololu
+        part: joem/sanguinololu
+        note: The README says so.
+        sources:
+          - melzi-repo
+    open: full
+    licence: GPL 2.0
+    files:
+      - title: 'GitHub: reprappro/melzi, first commits'
+        url: https://github.com/reprappro/melzi/commits/master
+    note: 'The wiki says it was "originally based on the Arduino Leonardo", and gives that as the reason for the name: Francesco
+      Melzi was a pupil of Leonardo.'
+    sources:
+      - melzi-repo
+      - wiki-melzi
+sources:
+  - id: wiki-sanguinololu
+    title: 'RepRap wiki: Sanguinololu (archived 2014-01-11)'
+    url: https://web.archive.org/web/20140111171745/http://reprap.org/wiki/Sanguinololu
+    kind: community
+    date: '2014-01-11'
+    note: Read 2026-12-24.
+  - id: wiki-sang-2011
+    title: 'RepRap wiki: Sanguinololu (archived 2011-12-28)'
+    url: https://web.archive.org/web/20111228131007/http://reprap.org/wiki/Sanguinololu
+    kind: community
+    date: '2011-12-28'
+    note: Read 2026-12-24.
+  - id: blog-wiki-0318
+    title: 'RepRap blog: Best of the RepRap Wiki 3/18/11'
+    url: http://blog.reprap.org/2011/03/best-of-reprap-wiki-31811.html
+    kind: community
+    date: '2011-03-18'
+    note: Read 2026-12-24.
+  - id: hackaday-boards
+    title: 'Hackaday: 3D Printering: Electronics boards'
+    url: https://hackaday.com/2013/09/06/3d-printering-electronics-boards/
+    kind: review
+    date: '2013-09-06'
+    note: Read 2026-12-24.
+  - id: wiki-comparison
+    title: 'RepRap wiki: Comparison of Electronics (archived 2015-02-12)'
+    url: https://web.archive.org/web/20150212012518/http://reprap.org/wiki/Comparison_of_Electronics
+    kind: community
+    date: '2015-02-12'
+    note: Read 2026-12-24.
+  - id: wiki-stepstick
+    title: 'RepRap wiki: StepStick (archived 2012-12-26)'
+    url: https://web.archive.org/web/20121226055214/http://reprap.org/wiki/StepStick
+    kind: community
+    date: '2012-12-26'
+    note: Read 2026-12-24.
+  - id: blog-wiki-0326
+    title: 'RepRap blog: Best of the RepRap Wiki 3/25/11'
+    url: http://blog.reprap.org/2011/03/best-of-reprap-wiki-32511.html
+    kind: community
+    date: '2011-03-26'
+    note: Read 2026-12-24.
+  - id: blog-round-0715
+    title: 'RepRap blog: Around the RepRap Community 07/15/2011'
+    url: http://blog.reprap.org/2011/07/around-reprap-community-07152011.html
+    kind: community
+    date: '2011-07-16'
+    note: Read 2026-12-24.
+  - id: stepstuck
+    title: 'HydraRaptor: StepStuck (Chris Palmer)'
+    url: https://hydraraptor.blogspot.com/2012/04/stepstuck.html
+    kind: community
+    date: '2012-04-06'
+    note: Read 2026-12-24.
+  - id: silentstepstick
+    title: 'Watterott: SilentStepStick'
+    url: https://learn.watterott.com/silentstepstick/
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: melzi-repo
+    title: 'GitHub: reprappro/melzi, README and commit history'
+    url: https://github.com/reprappro/melzi
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wiki-melzi
+    title: 'RepRap wiki: Melzi (archived 2014-02-09)'
+    url: https://web.archive.org/web/20140209063046/http://reprap.org/wiki/Melzi
+    kind: community
+    date: '2014-02-09'
+    note: Read 2026-12-24.

@@ -1,0 +1,122 @@
+maker: Ultimaker
+about: A Dutch printer maker that began in the RepRap project.
+parts:
+  - id: ultimaker-shield
+    name: Ultimaker shield (v1.x)
+    aliases:
+      - Ultimaker PCB
+      - Arduino Mega Pololu Shield v1.5
+    designer: Jan-Jaap Schuurman, Siert Wijnia and Erik de Bruijn
+    summary: 'The board of the first Ultimaker: an Arduino Mega shield with five driver sockets.'
+    released: '2011-02-15'
+    released_note: Date of the files for version 1.5.3. Versions 1.0 to 1.3 came before; no dates were found for them.
+    based_on:
+      - name: RAMPS
+        part: ultimachine/ramps-1.2
+        note: The wiki lists RAMPS as the base. No version is given.
+        sources:
+          - um-wiki-153
+      - name: Arduino Mega
+        part: arduino/mega
+        note: It plugs onto one.
+        sources:
+          - um-wiki-153
+    facts:
+      - label: Processor
+        value: Arduino Mega below the board
+        sources:
+          - um-wiki-153
+      - label: Drivers
+        value: Five sockets for Pololu type carriers
+        sources:
+          - um-wiki-153
+    open: full
+    licence: GPL v3
+    files:
+      - title: 'GitHub: Ultimaker/UltimakerOriginal, folder 1090'
+        url: https://github.com/Ultimaker/UltimakerOriginal
+        note: Holds versions 1.5.4 to 1.5.7, and the A4988 driver board in folder 1098. The repository is archived.
+    used_in:
+      - ultimaker/original
+    note: Version 1.5.7 is the newest in the published files.
+    sources:
+      - um-wiki-153
+      - blog-wiki-0318
+      - um-uo-repo
+  - id: ultimainboard-2.1.1
+    name: Ultimainboard v2.1.1
+    summary: One board in place of the Arduino and the shield of the first Ultimaker.
+    released: 2013-09
+    released_note: The month of the Ultimaker 2. Its files were put on GitHub on 30 September 2013.
+    based_on:
+      - name: Ultimaker shield
+        part: ultimaker/ultimaker-shield
+        note: It replaced the shield and Arduino when the Original became the Original+.
+        sources:
+          - um-uop-repo
+    open: full
+    licence: GPL 2.0 (a licence file sits beside the board files)
+    files:
+      - title: 'GitHub: Ultimaker/Ultimaker2, folder 1091'
+        url: https://github.com/Ultimaker/Ultimaker2
+        note: Altium files.
+    used_in:
+      - ultimaker/ultimaker-2
+      - ultimaker/original-plus
+    sources:
+      - um-u2-repo
+      - um-uop-repo
+  - id: ultimainboard-2.1.4
+    name: Ultimainboard v2.1.4
+    summary: The later board of the Ultimaker 2 family, up to the 2+.
+    released: '2015-07-03'
+    released_note: Date the files were put on GitHub. The Ultimaker 2 Extended and 2 Go of April 2015 are listed with it,
+      so the board is older than that.
+    based_on:
+      - name: Ultimainboard v2.1.1
+        part: ultimaker/ultimainboard-2.1.1
+        sources:
+          - um-u2-repo
+    open: full
+    licence: 'Not settled: the repository as a whole is CC BY-NC 3.0'
+    files:
+      - title: 'GitHub: Ultimaker/Ultimaker2, folder 1546'
+        url: https://github.com/Ultimaker/Ultimaker2
+        note: Altium files.
+    used_in:
+      - ultimaker/ultimaker-2-extended
+      - ultimaker/ultimaker-2-go
+      - ultimaker/ultimaker-2-plus
+      - ultimaker/ultimaker-2-extended-plus
+    note: The Ultimaker 3 has a further Ultimainboard, part 1548, joined to an Olimex A20 computer. Its files are under
+      GPL 2.0 and were not opened.
+    sources:
+      - um-u2-repo
+sources:
+  - id: um-wiki-153
+    title: 'RepRap wiki: Ultimaker''s v1.5.3 PCB (archived 2011-12-31)'
+    url: https://web.archive.org/web/20111231060114/http://reprap.org/wiki/Ultimaker's_v1.5.3_PCB
+    kind: manufacturer
+    date: '2011-02-15'
+    note: Read 2026-12-24.
+  - id: blog-wiki-0318
+    title: 'RepRap blog: Best of the RepRap Wiki 3/18/11'
+    url: http://blog.reprap.org/2011/03/best-of-reprap-wiki-31811.html
+    kind: community
+    date: '2011-03-18'
+    note: Read 2026-12-24.
+  - id: um-uo-repo
+    title: 'GitHub: Ultimaker/UltimakerOriginal, file list and commit dates'
+    url: https://github.com/Ultimaker/UltimakerOriginal
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: um-u2-repo
+    title: 'GitHub: Ultimaker/Ultimaker2, file list, licence and commit dates'
+    url: https://github.com/Ultimaker/Ultimaker2
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: um-uop-repo
+    title: 'GitHub: Ultimaker/Ultimaker-Original-Plus, file list'
+    url: https://github.com/Ultimaker/Ultimaker-Original-Plus
+    kind: manufacturer
+    note: Read 2026-12-24.

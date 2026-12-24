@@ -1,0 +1,77 @@
+maker: Arduino
+about: Maker of the open microcontroller boards that RepRap electronics have used since 2008.
+parts:
+  - id: mega
+    name: Arduino Mega and Mega 2560
+    summary: The controller board under every RAMPS. It had the pins and memory that the smaller Arduinos lacked, and later
+      one-board controllers copied its chip so that the same firmware would run.
+    known_by: '2010-09-24'
+    released_note: Wikipedia dates the Mega 2560 to 24 September 2010. The first Mega, with the smaller ATmega1280, came
+      before it; no page that dates it was opened.
+    facts:
+      - label: Processor
+        value: ATmega1280 on the Mega, ATmega2560 (16 MHz, 256 KB) on the Mega 2560
+        sources:
+          - wiki-comparison
+          - wikipedia-arduino
+      - label: Pins
+        value: 54 digital, 16 analogue
+        sources:
+          - wikipedia-arduino
+    open: unknown
+    used_in:
+      - makergear/mosaic
+      - makergear/prusa-mendel
+      - lulzbot/ao-100
+      - ultimaker/original
+      - ultibots/mini-kossel-v-slot
+    note: It is not a printer board by itself. It carries a shield such as RAMPS or the Ultimaker shield, which holds the
+      motor drivers and the heater switches.
+    sources:
+      - wikipedia-arduino
+      - wiki-pololu-elec
+      - wiki-ramps-2010
+  - id: due
+    name: Arduino Due
+    summary: The first Arduino with a 32-bit ARM chip. The Duet 0.6, Archim and several other 32-bit printer boards use
+      the same chip.
+    released: '2012-10-22'
+    facts:
+      - label: Processor
+        value: Atmel ATSAM3X8E, ARM Cortex-M3, 84 MHz
+        sources:
+          - wikipedia-arduino
+    open: unknown
+    sources:
+      - wikipedia-arduino
+      - wiki-list-2016
+sources:
+  - id: wikipedia-arduino
+    title: 'Wikipedia: List of Arduino boards and compatible systems'
+    url: https://en.wikipedia.org/wiki/List_of_Arduino_boards_and_compatible_systems
+    kind: community
+    note: Read 2026-12-24.
+  - id: wiki-pololu-elec
+    title: 'RepRap wiki: Pololu Electronics (archived 2012-12-27)'
+    url: https://web.archive.org/web/20121227060351/http://reprap.org/wiki/Pololu_Electronics
+    kind: community
+    date: '2012-12-27'
+    note: Read 2026-12-24.
+  - id: wiki-ramps-2010
+    title: 'RepRap wiki: RAMPS (archived 2010-12-27)'
+    url: https://web.archive.org/web/20101227004631/http://reprap.org/wiki/RAMPS
+    kind: community
+    date: '2010-12-27'
+    note: Read 2026-12-24.
+  - id: wiki-comparison
+    title: 'RepRap wiki: Comparison of Electronics (archived 2015-02-12)'
+    url: https://web.archive.org/web/20150212012518/http://reprap.org/wiki/Comparison_of_Electronics
+    kind: community
+    date: '2015-02-12'
+    note: Read 2026-12-24.
+  - id: wiki-list-2016
+    title: 'RepRap wiki: List of electronics (archived 2016-12-04)'
+    url: https://web.archive.org/web/20161204034557/http://reprap.org/wiki/List_of_electronics
+    kind: community
+    date: '2016-12-04'
+    note: Read 2026-12-24.

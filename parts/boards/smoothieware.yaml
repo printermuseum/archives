@@ -1,0 +1,126 @@
+maker: Smoothie project
+about: A volunteer project that makes the Smoothieware firmware and the board for it.
+parts:
+  - id: smoothieboard
+    name: Smoothieboard
+    designer: Arthur Wolf and Eric Sorenson (beta); Michael Moon and Mark Cooper (five-driver version)
+    summary: An early 32-bit board for printers, laser cutters and mills. Settings live in a text file on the SD card, so
+      nothing has to be compiled.
+    released: 2013-01
+    released_note: The beta with four drivers. The Kickstarter version with five drivers followed in October 2013, version
+      1.0 in September 2014, 1.0a in January 2015 and 1.0b in April 2015.
+    based_on:
+      - name: RAMPS
+        part: ultimachine/ramps-1.4
+        note: The first circuits were moved from RAMPS and changed for 3.3 V.
+        sources:
+          - smoothie-repo
+    facts:
+      - label: Processor
+        value: NXP LPC1769 or LPC1768, ARM Cortex-M3
+        sources:
+          - smoothie-2013
+      - label: Drivers
+        value: Allegro A4982 on the early boards; three, four or five of them
+        sources:
+          - smoothie-2013
+          - wiki-smoothieboard
+      - label: Network
+        value: Ethernet
+        sources:
+          - wiki-smoothieboard
+      - label: Firmware
+        value: Smoothieware
+        sources:
+          - smoothie-2013
+    open: full
+    licence: CERN OHL 1.2
+    files:
+      - title: 'GitHub: Smoothieware/Smoothieboard'
+        url: https://github.com/Smoothieware/Smoothieboard
+        note: Eagle files, change log and parts list.
+    note: It began about 2011 as circuits on a breadboard. The RepRap wiki names GPL; the repository says CERN OHL.
+    sources:
+      - smoothie-repo
+      - smoothie-2013
+      - wiki-smoothieboard
+      - hackaday-smoothie
+  - id: smoothieboard-1.1
+    name: Smoothieboard v1.1
+    summary: The same board with finer motor steps. It was the last version of the first design.
+    released: 2016-10
+    based_on:
+      - name: Smoothieboard
+        part: smoothieware/smoothieboard
+        sources:
+          - smoothie-repo
+    facts:
+      - label: Drivers
+        value: Allegro A5984, 1/32 step
+        sources:
+          - smoothie-repo
+    open: full
+    licence: CERN OHL 1.2
+    files:
+      - title: 'GitHub: Smoothieware/Smoothieboard'
+        url: https://github.com/Smoothieware/Smoothieboard
+    note: In July 2021 Hackaday reported that the chip shortage had made it scarce.
+    sources:
+      - smoothie-repo
+      - hackaday-smoothie-chips
+  - id: smoothieboard-v2
+    name: Smoothieboard v2
+    summary: A new design with a faster chip. The chip shortage of 2021 forced a change of processor before it could ship.
+    known_by: '2019-09'
+    released_note: Offered on Kickstarter in September 2019. No page that shows when it shipped was found.
+    based_on:
+      - name: Smoothieboard
+        part: smoothieware/smoothieboard-1.1
+        sources:
+          - hackaday-smoothie2
+    facts:
+      - label: Processor
+        value: Planned with an NXP LPC4330, changed to an ST STM32H745
+        sources:
+          - hackaday-smoothie-chips
+    open: unknown
+    note: Kickstarter blocked the page, so the maker's own updates were not read.
+    sources:
+      - hackaday-smoothie2
+      - hackaday-smoothie-chips
+sources:
+  - id: smoothie-repo
+    title: 'GitHub: Smoothieware/Smoothieboard, README and change log'
+    url: https://github.com/Smoothieware/Smoothieboard
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: smoothie-2013
+    title: 'Smoothieware: Smoothieboard (archived 2013-12-25)'
+    url: https://web.archive.org/web/20131225143424/http://smoothieware.org/smoothieboard
+    kind: manufacturer
+    date: '2013-12-25'
+    note: Read 2026-12-24.
+  - id: wiki-smoothieboard
+    title: 'RepRap wiki: Smoothieboard (archived 2014-12-31)'
+    url: https://web.archive.org/web/20141231210039/http://reprap.org/wiki/Smoothieboard
+    kind: community
+    date: '2014-12-31'
+    note: Read 2026-12-24.
+  - id: hackaday-smoothie
+    title: 'Hackaday: Smoothieboard: The Be-All, End-All CNC Controller'
+    url: https://hackaday.com/2013/09/30/smoothieboard-the-be-all-end-all-cnc-controller/
+    kind: review
+    date: '2013-09-30'
+    note: Read 2026-12-24.
+  - id: hackaday-smoothie-chips
+    title: 'Hackaday: Tales From The Global Chip Shortage: Smoothieboard'
+    url: https://hackaday.com/2021/07/17/tales-from-the-global-chip-shortage-smoothieboard/
+    kind: review
+    date: '2021-07-17'
+    note: Read 2026-12-24.
+  - id: hackaday-smoothie2
+    title: 'Hackaday: Smoothieboard Gets An Ambitious Update For V2'
+    url: https://hackaday.com/2019/09/12/smoothieboard-gets-an-ambitious-update-for-v2/
+    kind: review
+    date: '2019-09-12'
+    note: Read 2026-12-24.

@@ -1,0 +1,80 @@
+maker: Mendel-Parts.com
+about: A web shop for RepRap Mendel parts.
+parts:
+  - id: gen6
+    name: Generation 6 electronics
+    aliases:
+      - Gen6
+      - Mendel-parts Gen6
+    designer: Camiel (lead developer)
+    summary: An early one-board controller made in a factory, with the drivers soldered on. Builders could plug in their
+      motors without soldering.
+    released: '2010-10-04'
+    released_note: Date version 1.0 was released to the community. The firmware is dated 24 August 2010.
+    facts:
+      - label: Processor
+        value: ATmega644P
+        sources:
+          - wiki-gen6
+      - label: Drivers
+        value: Texas Instruments DRV8811, 1/8 microstepping, soldered on
+        sources:
+          - wiki-gen6
+      - label: Voltage
+        value: 12 to 24 V
+        sources:
+          - wiki-gen6
+      - label: Outputs
+        value: One extruder; no bed output
+        sources:
+          - wiki-gen6
+      - label: Size
+        value: 110 x 60 mm
+        sources:
+          - wiki-gen6
+    open: full
+    licence: GPL v2
+    files:
+      - title: RepRap wiki page with the Eagle files, parts list and firmware (archived)
+        url: https://web.archive.org/web/20130118160945/http://reprap.org/wiki/Generation_6_Electronics
+    note: The wiki gives its base only as the ATmega644. The number 6 was simply the next one free. A RepRap blog writer
+      in 2011 liked it but noted that it could not run a heated bed and had few people working on its firmware.
+    sources:
+      - wiki-gen6
+      - blog-sourcing
+      - blog-round-0325
+  - id: gen6-deluxe
+    name: Generation 6 Deluxe
+    aliases:
+      - Gen6 v2.0
+    summary: The second version of the Gen6, with control for a heated bed. Its design files were not released.
+    known_by: '2013-01'
+    released_note: No date was found. The wiki copy of January 2013 calls it the latest version.
+    based_on:
+      - name: Generation 6 electronics
+        part: mendel-parts/gen6
+        sources:
+          - wiki-gen6
+    open: 'no'
+    note: The wiki says that "design files and documentation have not been released".
+    sources:
+      - wiki-gen6
+sources:
+  - id: wiki-gen6
+    title: 'RepRap wiki: Generation 6 Electronics (archived 2013-01-18)'
+    url: https://web.archive.org/web/20130118160945/http://reprap.org/wiki/Generation_6_Electronics
+    kind: community
+    date: '2013-01-18'
+    note: Read 2026-12-24.
+  - id: blog-sourcing
+    title: 'RepRap blog: Sourcing a 3d Printer'
+    url: http://blog.reprap.org/2011/04/sourcing-3d-printer.html
+    kind: community
+    date: '2011-04-10'
+    note: Read 2026-12-24.
+  - id: blog-round-0325
+    title: 'RepRap blog: Around the Community 03/25/12'
+    url: http://blog.reprap.org/2012/03/around-community-032512.html
+    kind: community
+    date: '2012-03-25'
+    note: Read 2026-12-24.

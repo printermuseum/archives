@@ -1,0 +1,105 @@
+maker: Traumflug (Markus Hitter)
+about: Traumflug is the handle of Markus Hitter, who designed Gen7 and sold it through a small shop, RepRap DIY.
+parts:
+  - id: gen7
+    name: Generation 7 electronics (Gen7 Board-AVR)
+    aliases:
+      - Gen7
+    summary: A one-board controller that a RepRap owner could make at home, with wide tracks on one side only. It kept alive
+      the idea that a RepRap should make its own electronics.
+    released: '2011-02-10'
+    released_note: Date of version 1.0. Work began on GitHub on 10 October 2010, and four Mendels ran on it by March 2011.
+      Versions 1.1 to 1.4.1 followed up to 17 August 2012; 1.5 was the latest in December 2013.
+    facts:
+      - label: Processor
+        value: ATmega644, 644P or 1284P at 20 MHz
+        sources:
+          - wiki-gen7
+      - label: Drivers
+        value: Four sockets for Pololu carriers
+        sources:
+          - wiki-gen7
+      - label: Power
+        value: PC power supply that the board can switch on and off
+        sources:
+          - wiki-gen7
+      - label: Build
+        value: Single-sided, hand solderable, gaps of at least 0.4 mm
+        sources:
+          - wiki-gen7
+    open: full
+    licence: Set per board; the RepRap wiki lists CC BY-NC-SA for Gen7 in 2016
+    files:
+      - title: 'GitHub: Traumflug/Generation_7_Electronics'
+        url: https://github.com/Traumflug/Generation_7_Electronics
+        note: gEDA files. The owner archived the repository in August 2023.
+    note: The wiki says it is based on nothing, and describes the circuit as very similar to RAMPS and the Sanguinololu.
+      The RepRap blog called it a hybrid of RAMPS and Gen2. A Brazilian version, Gen7BR, was made in 2012 with parts that
+      are easy to buy there.
+    sources:
+      - wiki-gen7
+      - gen7-repo
+      - blog-wiki-0311
+      - hackaday-boards
+  - id: gen7-arm
+    name: Generation 7 Board-ARM
+    summary: A 32-bit version of the Gen7, still made to be built at home.
+    released: '2016-02-18'
+    released_note: Date of the 2.0 release in the repository. Earlier ARM drafts were not dated.
+    based_on:
+      - name: Generation 7 electronics
+        part: traumflug/gen7
+        sources:
+          - gen7-repo
+    facts:
+      - label: Processor
+        value: NXP LPC1114, 48 MHz
+        sources:
+          - wiki-list-2016
+      - label: Drivers
+        value: Sockets for Pololu carriers
+        sources:
+          - wiki-list-2016
+      - label: Firmware
+        value: Teacup
+        sources:
+          - wiki-list-2016
+    open: full
+    licence: CC BY-NC-SA
+    files:
+      - title: 'GitHub: Traumflug/Generation_7_Electronics'
+        url: https://github.com/Traumflug/Generation_7_Electronics
+    note: The 2.0 release is the last change to the design in the repository.
+    sources:
+      - gen7-repo
+      - wiki-list-2016
+sources:
+  - id: wiki-gen7
+    title: 'RepRap wiki: Generation 7 Electronics (archived 2013-12-03)'
+    url: https://web.archive.org/web/20131203195514/http://reprap.org/wiki/Generation_7_Electronics
+    kind: community
+    date: '2013-12-03'
+    note: Read 2026-12-24.
+  - id: gen7-repo
+    title: 'GitHub: Traumflug/Generation_7_Electronics, README and commit history'
+    url: https://github.com/Traumflug/Generation_7_Electronics
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: blog-wiki-0311
+    title: 'RepRap blog: Best of the RepRap Wiki 3/11/11'
+    url: http://blog.reprap.org/2011/03/best-of-reprap-wiki-31111.html
+    kind: community
+    date: '2011-03-11'
+    note: Read 2026-12-24.
+  - id: hackaday-boards
+    title: 'Hackaday: 3D Printering: Electronics boards'
+    url: https://hackaday.com/2013/09/06/3d-printering-electronics-boards/
+    kind: review
+    date: '2013-09-06'
+    note: Read 2026-12-24.
+  - id: wiki-list-2016
+    title: 'RepRap wiki: List of electronics (archived 2016-12-04)'
+    url: https://web.archive.org/web/20161204034557/http://reprap.org/wiki/List_of_electronics
+    kind: community
+    date: '2016-12-04'
+    note: Read 2026-12-24.

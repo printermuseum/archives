@@ -1,0 +1,95 @@
+maker: LDO Motors
+about: A motor maker that also sells Voron kits and boards. Its GitHub name is MotorDynamicsLab.
+parts:
+  - id: leviathan
+    name: Voron Leviathan
+    designer: JNP and LDO, for Voron Design
+    summary: A main board made for one family of printers, the Voron 2 and Trident. Its full design is published.
+    released: '2023-11-26'
+    released_note: Date the design files, manual and settings for version 1.2 were published. The repository dates from
+      5 May 2022. Files for version 1.3 were added on 9 July 2025.
+    facts:
+      - label: Processor
+        value: STM32H743, 480 MHz
+        sources:
+          - ldo-lev
+      - label: Drivers
+        value: Five TMC2209 and two TMC5160 rated 48 V, soldered on
+        sources:
+          - ldo-lev
+    open: full
+    licence: GPL-3.0
+    files:
+      - title: 'GitHub: MotorDynamicsLab/Leviathan'
+        url: https://github.com/MotorDynamicsLab/Leviathan
+        note: KiCad files for versions 1.2 and 1.3. The files were not opened.
+    sources:
+      - ldo-lev
+  - id: picobilical
+    name: Picobilical
+    summary: A pair of boards that carry all the print head wires of a small Voron through one cable.
+    released: '2022-04-06'
+    released_note: Date the GitHub repository was made.
+    open: unknown
+    files:
+      - title: 'GitHub: MotorDynamicsLab/LDO-Picobilical'
+        url: https://github.com/MotorDynamicsLab/LDO-Picobilical
+        note: The Hardware folder was not opened. No licence.
+    sources:
+      - ldo-pico
+  - id: nitehawk-sb
+    name: Nitehawk-SB and Nitehawk-36
+    summary: Toolhead boards that use USB instead of CAN, because USB needs no extra adapter or setup.
+    released: '2023-06-14'
+    released_note: Date the GitHub repository was made. The Nitehawk-36 repository dates from 6 June 2024.
+    based_on:
+      - name: HartK's Stealthburner toolhead board
+        part: hartk/stealthburner-toolhead
+        note: The README says the shape comes from it.
+        sources:
+          - ldo-nhsb
+    facts:
+      - label: Processor
+        value: RP2040
+        sources:
+          - ldo-nhsb
+          - ldo-nh36
+      - label: Drivers
+        value: One TMC2209
+        sources:
+          - ldo-nhsb
+          - ldo-nh36
+      - label: Link
+        value: USB
+        sources:
+          - ldo-nhsb
+          - ldo-nh36
+    open: partial
+    files:
+      - title: 'GitHub: MotorDynamicsLab/Nitehawk-SB'
+        url: https://github.com/MotorDynamicsLab/Nitehawk-SB
+        note: PDF circuit diagrams and 3D models. No licence.
+    sources:
+      - ldo-nhsb
+      - ldo-nh36
+sources:
+  - id: ldo-lev
+    title: 'GitHub: MotorDynamicsLab/Leviathan, README, file list and dates'
+    url: https://github.com/MotorDynamicsLab/Leviathan
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ldo-pico
+    title: 'GitHub: MotorDynamicsLab/LDO-Picobilical, file list and dates'
+    url: https://github.com/MotorDynamicsLab/LDO-Picobilical
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ldo-nhsb
+    title: 'GitHub: MotorDynamicsLab/Nitehawk-SB, README, file list and dates'
+    url: https://github.com/MotorDynamicsLab/Nitehawk-SB
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ldo-nh36
+    title: 'GitHub: MotorDynamicsLab/Nitehawk-36, README, file list and dates'
+    url: https://github.com/MotorDynamicsLab/Nitehawk-36
+    kind: manufacturer
+    note: Read 2026-12-24.

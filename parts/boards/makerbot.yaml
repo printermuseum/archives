@@ -1,0 +1,154 @@
+maker: MakerBot
+about: A US printer maker. It published its electronics up to the first Replicator.
+parts:
+  - id: gen4
+    name: MakerBot Generation 4 electronics
+    aliases:
+      - Gen4
+      - MakerBot Motherboard v2.4
+    summary: The electronics of the Thing-O-Matic. An Arduino Mega under a shield did the motion, and one or more extruder
+      controllers with their own chips ran the hot ends.
+    released: '2010-09-25'
+    released_note: Announced with the Thing-O-Matic. The motherboard files went on Thingiverse on 9 December 2010, and the
+      RepRap wiki was already testing the boards in February 2010.
+    based_on:
+      - name: Generation 3 electronics
+        part: reprap/gen3
+        note: The same split between a motherboard and extruder controllers, joined by RS485.
+        sources:
+          - wiki-gen4
+          - mb-thing-4968
+      - name: Arduino Mega
+        part: arduino/mega
+        note: The motherboard is a shield for it.
+        sources:
+          - mb-thing-4968
+    facts:
+      - label: Boards
+        value: Motherboard v2.4, Extruder Controller v3.6, Stepper Driver v3.3, Mechanical Endstop v1.2
+        sources:
+          - mb-wiki-tom
+      - label: Drivers
+        value: Up to five separate stepper driver boards
+        sources:
+          - mb-thing-4968
+      - label: Extruders
+        value: Two RS485 ports for extruder controllers, up to five possible
+        sources:
+          - mb-thing-4968
+      - label: Price
+        value: US$370 for the full kit in October 2012
+        sources:
+          - mb-store-2012
+    open: full
+    licence: GPL 2.0 on the RepRap wiki
+    files:
+      - title: 'Thingiverse: Motherboard v2.4 (archived page)'
+        url: https://web.archive.org/web/20130616092044/http://www.thingiverse.com/thing:4968
+        note: Things 4968 to 4971 held the four boards. Only the page was opened, not the files.
+      - title: RepRap wiki page with the list of file addresses (archived)
+        url: https://web.archive.org/web/20120925010023/http://reprap.org/wiki/Generation_4_Electronics
+        note: It points to svn.makerbot.com and to Google Code.
+    used_in:
+      - makerbot/thing-o-matic
+    note: The RepRap Generation 3 boards that the Cupcake used are listed under the RepRap project. By October 2012 the
+      motherboard and extruder controller were out of stock.
+    sources:
+      - mb-tom
+      - mb-wiki-tom
+      - wiki-gen4
+      - mb-thing-4968
+      - mb-store-2012
+  - id: mightyboard
+    name: MightyBoard
+    designer: Jeremy Blum, for MakerBot
+    summary: The one-board controller of the Replicator. It could be used with two extruders, and it set the motor current
+      from the firmware. FlashForge used a board of the same name in its Creator.
+    released: 2012-01
+    released_note: Shown inside the Replicator, announced on 9 January 2012. The firmware repository dates from 31 October
+      2011, and the files for revision E were published on 12 March 2012.
+    based_on:
+      - name: Arduino Mega
+        part: arduino/mega
+        note: The page says it is compatible with the Arduino Mega.
+        sources:
+          - mb-thing-16058
+    facts:
+      - label: Processor
+        value: ATmega1280, with an ATmega8U2 for USB
+        sources:
+          - mb-fw-repo
+      - label: Drivers
+        value: Five plug-in BotStep boards
+        sources:
+          - mb-thing-16058
+      - label: Motor current
+        value: Set by digital potentiometers
+        sources:
+          - mb-thing-16058
+      - label: Sensors
+        value: Thermocouples, and a safety cutoff in hardware
+        sources:
+          - mb-thing-16058
+    open: full
+    licence: CC BY-SA
+    files:
+      - title: 'Thingiverse: MightyBoard RevE (archived page)'
+        url: https://web.archive.org/web/20120728034317/http://www.thingiverse.com/thing:16058
+        note: Lists Eagle board and schematic files, a parts list and PDFs. The files themselves were not found in the archive.
+    used_in:
+      - makerbot/replicator
+    note: The Replicator 2 and 2X run the same firmware, so they have a later MightyBoard, but no published design files
+      for it were found. The processor is taken from the names of the bootloader folders in the firmware.
+    sources:
+      - mb-thing-16058
+      - mb-fw-repo
+      - mb-replicator
+sources:
+  - id: mb-tom
+    title: 'MakerBot blog: Announcing MakerBot''s new 3D printer, the Thing-O-Matic (archived 2011-05-04)'
+    url: https://web.archive.org/web/20110504185737/http://www.makerbot.com/blog/2010/09/25/announcing-makerbots-new-3d-printer-the-thing-o-matic/
+    kind: manufacturer
+    date: '2010-09-25'
+    note: Read 2026-12-24.
+  - id: mb-wiki-tom
+    title: 'MakerBot wiki: Thing-O-Matic (archived 2012-12-31)'
+    url: https://web.archive.org/web/20121231143702/http://wiki.makerbot.com/thingomatic/
+    kind: manufacturer
+    date: '2012-12-31'
+    note: Read 2026-12-24.
+  - id: wiki-gen4
+    title: 'RepRap wiki: Generation 4 Electronics (archived 2012-09-25)'
+    url: https://web.archive.org/web/20120925010023/http://reprap.org/wiki/Generation_4_Electronics
+    kind: community
+    date: '2012-09-25'
+    note: Read 2026-12-24.
+  - id: mb-thing-4968
+    title: 'Thingiverse: MakerBot Motherboard v2.4 (archived 2013-06-16)'
+    url: https://web.archive.org/web/20130616092044/http://www.thingiverse.com/thing:4968
+    kind: manufacturer
+    date: '2010-12-09'
+    note: Read 2026-12-24.
+  - id: mb-store-2012
+    title: 'MakerBot store: Electronics (archived 2012-10-25)'
+    url: https://web.archive.org/web/20121025161141/http://store.makerbot.com/electronics.html
+    kind: manufacturer
+    date: '2012-10-25'
+    note: Read 2026-12-24.
+  - id: mb-thing-16058
+    title: 'Thingiverse: MakerBot MightyBoard RevE (archived 2012-07-28)'
+    url: https://web.archive.org/web/20120728034317/http://www.thingiverse.com/thing:16058
+    kind: manufacturer
+    date: '2012-03-12'
+    note: Read 2026-12-24.
+  - id: mb-fw-repo
+    title: 'GitHub: makerbot/MightyBoardFirmware, README and file list'
+    url: https://github.com/makerbot/MightyBoardFirmware
+    kind: manufacturer
+    note: Only the README, the folder names and the dates were used. Read 2026-12-24.
+  - id: mb-replicator
+    title: 'MakerBot blog: Introducing The MakerBot Replicator (archived 2013-02-15)'
+    url: https://web.archive.org/web/20130215174024/http://www.makerbot.com/blog/2012/01/09/introducing-the-makerbot-replicator/
+    kind: manufacturer
+    date: '2012-01-09'
+    note: Read 2026-12-24.

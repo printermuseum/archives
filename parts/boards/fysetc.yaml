@@ -1,0 +1,214 @@
+maker: FYSETC
+about: A maker of printer boards and parts.
+parts:
+  - id: f6
+    name: F6
+    summary: An 8-bit board in the RAMPS tradition with sockets wired for Trinamic drivers.
+    released: '2018-08-06'
+    released_note: Date the GitHub repository was made.
+    based_on:
+      - name: Arduino Mega 2560
+        part: arduino/mega
+        note: The README calls it compatible with the Arduino Mega 2560.
+        sources:
+          - fy-f6
+    facts:
+      - label: Processor
+        value: ATmega2560
+        sources:
+          - fy-f6
+      - label: Drivers
+        value: Six sockets
+        sources:
+          - fy-f6
+      - label: Voltage
+        value: 9 to 28 V
+        sources:
+          - fy-f6
+    open: partial
+    licence: GPL 2.0 stated in the README
+    files:
+      - title: 'GitHub: FYSETC/FYSETC-F6'
+        url: https://github.com/FYSETC/FYSETC-F6
+        note: PDF circuit diagrams and Gerbers for versions 1.3 and 1.4.
+    sources:
+      - fy-f6
+  - id: aio-ii
+    name: AIO II
+    summary: A small 32-bit board with its own screen and card slot.
+    released: '2019-07-05'
+    released_note: Date the GitHub repository was made.
+    facts:
+      - label: Processor
+        value: STM32F103
+        sources:
+          - fy-aio
+      - label: Drivers
+        value: Four ST ST820 at first; later versions had TMC2208 or TMC2209
+        sources:
+          - fy-aio
+    open: partial
+    licence: GPL 2.0 stated in the README
+    files:
+      - title: 'GitHub: FYSETC/FYSETC-AIO_II'
+        url: https://github.com/FYSETC/FYSETC-AIO_II
+        note: PDF circuit diagrams.
+    sources:
+      - fy-aio
+  - id: cheetah
+    name: Cheetah
+    summary: A silent 32-bit board the size of an Ender 3 board. It came out within weeks of the SKR mini E3.
+    released: '2019-07-17'
+    released_note: Date the GitHub repository was made. Version 2 followed on 25 February 2021.
+    based_on:
+      - name: Creality Ender 3 board
+        part: creality/melzi-1.1
+        note: It copies the size, not the circuit.
+        sources:
+          - fy-cheetah
+    facts:
+      - label: Processor
+        value: STM32F103; STM32F401 on version 2
+        sources:
+          - fy-cheetah
+          - fy-cheetah2
+      - label: Drivers
+        value: Four TMC2209 on 1.1 and 2.0, TMC2208 on 1.2
+        sources:
+          - fy-cheetah
+          - fy-cheetah2
+    open: partial
+    licence: GPL 2.0 or 3.0 stated, but the circuit is PDF only
+    files:
+      - title: 'GitHub: FYSETC/FYSETC-Cheetah'
+        url: https://github.com/FYSETC/FYSETC-Cheetah
+        note: PDF circuit diagrams.
+    sources:
+      - fy-cheetah
+      - fy-cheetah2
+  - id: s6
+    name: S6
+    summary: The F6 with a 32-bit chip. Version 2 is the only FYSETC board found with its design source published.
+    released: '2019-11-19'
+    released_note: Date the GitHub repository was made.
+    based_on:
+      - name: F6
+        part: fysetc/f6
+        note: Same size and driver sockets.
+        sources:
+          - fy-s6
+    facts:
+      - label: Processor
+        value: STM32F446
+        sources:
+          - fy-s6
+      - label: Drivers
+        value: Six sockets
+        sources:
+          - fy-s6
+    open: full
+    licence: GPL 2.0 stated in the README
+    files:
+      - title: 'GitHub: FYSETC/FYSETC-S6'
+        url: https://github.com/FYSETC/FYSETC-S6
+        note: Has "S6 V2.0 Source.zip" and Gerbers. The zip was not opened.
+    sources:
+      - fy-s6
+  - id: spider
+    name: Spider
+    summary: An eight-driver board planned with the Voron team. A later version has a faster chip.
+    released: '2021-03-19'
+    released_note: Date the shop page was made. The GitHub repository dates from 26 March 2021. Version 2.2 went on sale
+      in June 2022, and files for 3.0 were added in July 2023.
+    based_on:
+      - name: S6
+        part: fysetc/s6
+        note: Same processor and maker.
+        sources:
+          - fy-spider
+    facts:
+      - label: Processor
+        value: STM32F446; also an STM32H7 on a 3.0 version of August 2024
+        sources:
+          - fy-spider
+          - fysetc-shop
+      - label: Drivers
+        value: Eight
+        sources:
+          - fy-spider
+    open: partial
+    files:
+      - title: 'GitHub: FYSETC/FYSETC-SPIDER'
+        url: https://github.com/FYSETC/FYSETC-SPIDER
+        note: PDF circuit diagrams for versions 1.0, 2.2, 2.3 and 3.0 H7. One page there is about a 3.3 V fault.
+    note: The Spider King (July 2022) has ten drivers and a processor board that can be swapped. The R4 (May 2022) is a
+      small one for the Voron V0.
+    sources:
+      - fy-spider
+      - fysetc-shop
+  - id: sb-can
+    name: SB CAN Toolhead
+    summary: A toolhead board for the Voron Stealthburner.
+    released: '2022-11-01'
+    released_note: Date the GitHub repository was made.
+    facts:
+      - label: Processor
+        value: STM32F072
+        sources:
+          - fy-sb
+      - label: Drivers
+        value: One TMC2209
+        sources:
+          - fy-sb
+      - label: Link
+        value: CAN
+        sources:
+          - fy-sb
+    open: partial
+    files:
+      - title: 'GitHub: FYSETC/FYSETC_SB_CAN_TOOLHEAD'
+        url: https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD
+        note: PDF circuit diagrams for versions 1.1 and 1.3B.
+    sources:
+      - fy-sb
+sources:
+  - id: fy-f6
+    title: 'GitHub: FYSETC/FYSETC-F6, README, file list and dates'
+    url: https://github.com/FYSETC/FYSETC-F6
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: fy-aio
+    title: 'GitHub: FYSETC/FYSETC-AIO_II, README, file list and dates'
+    url: https://github.com/FYSETC/FYSETC-AIO_II
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: fy-cheetah
+    title: 'GitHub: FYSETC/FYSETC-Cheetah, README, file list and dates'
+    url: https://github.com/FYSETC/FYSETC-Cheetah
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: fy-cheetah2
+    title: 'GitHub: FYSETC/FYSETC-Cheetah-v2, README, file list and dates'
+    url: https://github.com/FYSETC/FYSETC-Cheetah-v2
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: fy-s6
+    title: 'GitHub: FYSETC/FYSETC-S6, README, file list and dates'
+    url: https://github.com/FYSETC/FYSETC-S6
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: fy-spider
+    title: 'GitHub: FYSETC/FYSETC-SPIDER, README, file list and dates'
+    url: https://github.com/FYSETC/FYSETC-SPIDER
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: fysetc-shop
+    title: 'FYSETC: public product list of the web shop, with the date each page was made'
+    url: https://www.fysetc.com/products.json?limit=250
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: fy-sb
+    title: 'GitHub: FYSETC/FYSETC_SB_CAN_TOOLHEAD, README, file list and dates'
+    url: https://github.com/FYSETC/FYSETC_SB_CAN_TOOLHEAD
+    kind: manufacturer
+    note: Read 2026-12-24.

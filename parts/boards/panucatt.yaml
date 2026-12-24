@@ -1,0 +1,210 @@
+maker: Panucatt Devices
+about: A maker of ready-built RepRap electronics.
+ended: The shop is gone. In December 2026 its address led to a gambling site.
+parts:
+  - id: azteeg-x1
+    name: Azteeg X1
+    designer: royco (Panucatt Devices)
+    summary: 'A Sanguinololu sold as a finished board. Of the Azteeg boards it is the most open: the full design files were
+      published.'
+    known_by: '2014-02'
+    released_note: No first sale date was found. The shop listed version 2.0 at US$70 in February 2014.
+    based_on:
+      - name: Sanguinololu
+        part: joem/sanguinololu
+        sources:
+          - wiki-azteeg-x1
+    facts:
+      - label: Processor
+        value: ATmega644P on version 1.0, ATmega1284P on version 1.5
+        sources:
+          - wiki-azteeg-x1
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: RepRap wiki page with links to the DipTrace files (archived)
+        url: https://web.archive.org/web/20150217004930/http://reprap.org/wiki/Azteeg_X1
+        note: The files themselves were on files.panucatt.com, which is lost to its owner. The archived list of that site
+          from September 2013 shows a test program, datasheets and pictures, but no board files.
+    sources:
+      - wiki-azteeg-x1
+      - panucatt-2014
+      - panucatt-files
+      - panucatt-now
+  - id: azteeg-x3
+    name: Azteeg X3 and X3 Pro
+    designer: royco (Panucatt Devices)
+    summary: A RAMPS and an Arduino Mega in one board, sold ready made. The Pro takes more drivers.
+    released: '2013'
+    released_note: On sale at US$109.99 on 10 January 2013, so it may date from 2012. The X3 Pro was US$135 in February
+      2014.
+    based_on:
+      - name: RAMPS
+        part: ultimachine/ramps-1.4
+        sources:
+          - wiki-azteeg-x3
+      - name: Arduino Mega
+        part: arduino/mega
+        sources:
+          - wiki-azteeg-x3
+    facts:
+      - label: Processor
+        value: ATmega2560
+        sources:
+          - wiki-azteeg-x3
+      - label: Drivers
+        value: Five sockets on the X3
+        sources:
+          - wiki-azteeg-x3
+    open: partial
+    licence: CC BY-SA 3.0
+    files:
+      - title: RepRap wiki page (archived)
+        url: https://web.archive.org/web/20150211012523/http://reprap.org/wiki/Azteeg_X3
+    note: The wiki calls the board CC BY-SA, but links only to a schematic of version 1 and a wiring picture of version
+      1.1. No editable files were found.
+    sources:
+      - wiki-azteeg-x3
+      - panucatt-2013
+      - panucatt-2014
+  - id: azteeg-x5-mini
+    name: Azteeg X5 Mini
+    summary: A small 32-bit board that runs Smoothieware, cheaper and shorter than a Smoothieboard. UltiBots used version
+      3 in its delta printer.
+    released: '2014'
+    released_note: The shop page was archived on 1 January 2015 with version 1.1 at US$109. The first sale was in 2014 at
+      the latest.
+    based_on:
+      - name: Smoothieboard
+        part: smoothieware/smoothieboard
+        note: The shop page credits Arthur Wolf.
+        sources:
+          - panucatt-x5
+    facts:
+      - label: Processor
+        value: NXP LPC1769
+        sources:
+          - panucatt-x5
+      - label: Drivers
+        value: Four TI DRV8825 on version 1.1
+        sources:
+          - panucatt-x5
+      - label: Firmware
+        value: Smoothieware
+        sources:
+          - panucatt-x5
+    open: unknown
+    files:
+      - title: Shop page (archived)
+        url: https://web.archive.org/web/20150101020221/http://www.panucatt.com/azteeg_X5_mini_reprap_3d_printer_controller_p/ax5mini.htm
+        note: It offers "Design Files (Diptrace Design Software)" for download. The download was not opened.
+    used_in:
+      - ultibots/kossel-250-v-slot
+    note: The page offers design files, so version 1.1 looks open. That was not checked, and nothing was found for versions
+      2 and 3. A larger X5 GT was on sale for US$110 in January 2019; its own page was not found.
+    sources:
+      - panucatt-x5
+      - panucatt-2019
+  - id: re-arm
+    name: Re-ARM
+    summary: A 32-bit board in the shape of an Arduino Mega. It let owners of a RAMPS printer change to 32 bits and keep
+      the rest of their electronics.
+    released: 2016-11
+    released_note: Month its Kickstarter opened. The day it reached buyers was not found.
+    based_on:
+      - name: Arduino Mega
+        part: arduino/mega
+        note: It takes the place of one.
+        sources:
+          - hackaday-rearm
+          - wiki-rearm
+      - name: Smoothieboard
+        part: smoothieware/smoothieboard
+        note: For the firmware and processor family, not the circuit.
+        sources:
+          - hackaday-rearm
+    facts:
+      - label: Processor
+        value: NXP LPC1768
+        sources:
+          - hackaday-rearm
+      - label: Firmware
+        value: Smoothieware, later Marlin 2
+        sources:
+          - wiki-rearm
+      - label: Voltage
+        value: Up to 30 V
+        sources:
+          - hackaday-rearm
+      - label: Goes under
+        value: RAMPS 1.4
+        sources:
+          - wiki-rearm
+    open: unknown
+    licence: GPL on the RepRap wiki
+    note: The wiki names Bob Kuhn as author, but this may mean the author of the page. No design files were found. That
+      Panucatt made it rests only on a reader comment under the Hackaday article.
+    sources:
+      - hackaday-rearm
+      - wiki-rearm
+sources:
+  - id: wiki-azteeg-x1
+    title: 'RepRap wiki: Azteeg X1 (archived 2015-02-17)'
+    url: https://web.archive.org/web/20150217004930/http://reprap.org/wiki/Azteeg_X1
+    kind: community
+    date: '2015-02-17'
+    note: Read 2026-12-24.
+  - id: panucatt-2014
+    title: Panucatt Devices shop front page (archived 2014-02-09)
+    url: https://web.archive.org/web/20140209001115/http://www.panucatt.com/default.asp
+    kind: manufacturer
+    date: '2014-02-09'
+    note: Read 2026-12-24.
+  - id: panucatt-files
+    title: files.panucatt.com, file list (archived 2013-09-26)
+    url: https://web.archive.org/web/20130926201019/http://files.panucatt.com/
+    kind: manufacturer
+    date: '2013-09-26'
+    note: Read 2026-12-24.
+  - id: panucatt-now
+    title: panucatt.com in December 2026
+    url: http://www.panucatt.com/
+    kind: listing
+    date: '2026-12-24'
+    note: The address now leads to a gambling site. Do not follow it for board files. Read 2026-12-24.
+  - id: wiki-azteeg-x3
+    title: 'RepRap wiki: Azteeg X3 (archived 2015-02-11)'
+    url: https://web.archive.org/web/20150211012523/http://reprap.org/wiki/Azteeg_X3
+    kind: community
+    date: '2015-02-11'
+    note: Read 2026-12-24.
+  - id: panucatt-2013
+    title: Panucatt Devices shop front page (archived 2013-01-10)
+    url: https://web.archive.org/web/20130110081358/http://www.panucatt.com/
+    kind: manufacturer
+    date: '2013-01-10'
+    note: Read 2026-12-24.
+  - id: panucatt-x5
+    title: 'Panucatt Devices: Azteeg X5 mini (archived 2015-01-01)'
+    url: https://web.archive.org/web/20150101020221/http://www.panucatt.com/azteeg_X5_mini_reprap_3d_printer_controller_p/ax5mini.htm
+    kind: manufacturer
+    date: '2015-01-01'
+    note: Read 2026-12-24.
+  - id: panucatt-2019
+    title: Panucatt Devices shop front page (archived 2019-01-30)
+    url: https://web.archive.org/web/20190130232632/http://www.panucatt.com/default.asp
+    kind: manufacturer
+    date: '2019-01-30'
+    note: Read 2026-12-24.
+  - id: hackaday-rearm
+    title: 'Hackaday: New Part Day: Smoothie For RAMPS'
+    url: https://hackaday.com/2016/11/14/new-part-day-smoothie-for-ramps/
+    kind: review
+    date: '2016-11-14'
+    note: Read 2026-12-24.
+  - id: wiki-rearm
+    title: 'RepRap wiki: Re-ARM (archived 2018-01-30)'
+    url: https://web.archive.org/web/20180130164737/http://reprap.org/wiki/Re-ARM
+    kind: community
+    date: '2018-01-30'
+    note: Read 2026-12-24.

@@ -1,0 +1,107 @@
+maker: Prusa Research
+about: The MK2 and MK3 printers used boards by UltiMachine. The Einsy RAMBo was developed together and is listed there.
+parts:
+  - id: buddy
+    name: Buddy
+    summary: Prusa's own 32-bit board. It took over from the 8-bit boards made with UltiMachine.
+    released: '2019-10-12'
+    released_note: Announced with the Original Prusa MINI. The design files were published on 11 December 2019.
+    facts:
+      - label: Processor
+        value: STM32
+        sources:
+          - prusa-mini
+      - label: Drivers
+        value: TMC2209, soldered on
+        sources:
+          - prusa-mini
+      - label: Network
+        value: Ethernet, Wi-Fi as an extra
+        sources:
+          - prusa-mini
+    open: full
+    licence: CC BY-SA
+    files:
+      - title: 'GitHub: prusa3d/Buddy-board-MINI-PCB'
+        url: https://github.com/prusa3d/Buddy-board-MINI-PCB
+        note: KiCad files for version 1.0.0.
+    used_in:
+      - prusa/mini
+      - prusa/mini-plus
+    sources:
+      - prusa-mini
+      - prusa-buddy
+  - id: xbuddy
+    name: xBuddy
+    summary: The 32-bit board of the MK4 and Core One. Prusa publishes its circuit, but no board files were found.
+    released: 2023-03
+    released_note: Month of the MK4. The published drawing is revision 44, dated 31 August 2023.
+    based_on:
+      - name: Buddy
+        part: prusa/buddy
+        note: By name and firmware.
+        sources:
+          - prusa-xbuddy
+    facts:
+      - label: Processor
+        value: STM32F427
+        sources:
+          - prusa-xbuddy
+    open: partial
+    licence: CC BY-SA 4.0
+    files:
+      - title: 'Prusa: xBuddy circuit diagram (PDF)'
+        url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf
+    used_in:
+      - prusa/mk4
+      - prusa/mk4s
+      - prusa/core-one
+    sources:
+      - prusa-xbuddy
+  - id: xlbuddy
+    name: XLBuddy, Sandwich and Dwarf
+    summary: A set of boards for a printer with up to five heads. Each head has its own Dwarf board with a processor and
+      driver, so the main board only sends orders.
+    released: '2022-11-10'
+    released_note: Date Prusa first showed the boards.
+    based_on:
+      - name: Buddy
+        part: prusa/buddy
+        note: By name and firmware.
+        sources:
+          - prusa-xl
+    facts:
+      - label: Boards
+        value: XLBuddy main board, Sandwich hub, Splitter for three to five heads, one Dwarf on each head
+        sources:
+          - prusa-xl
+    open: unknown
+    used_in:
+      - prusa/xl
+    note: No circuit diagram was found.
+    sources:
+      - prusa-xl
+sources:
+  - id: prusa-mini
+    title: 'Prusa blog: Original Prusa MINI announcement'
+    url: https://blog.prusa3d.com/original-prusa-mini-is-here-smart-and-compact-3d-printer_30887/
+    kind: manufacturer
+    date: '2019-10-12'
+    note: Read 2026-12-24.
+  - id: prusa-buddy
+    title: 'GitHub: prusa3d/Buddy-board-MINI-PCB, README, file list and dates'
+    url: https://github.com/prusa3d/Buddy-board-MINI-PCB
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: prusa-xbuddy
+    title: 'Prusa: xBuddy circuit diagram, revision 44 (PDF)'
+    url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf
+    kind: manufacturer
+    date: '2023-08-31'
+    note: Read 2026-12-24.
+  - id: prusa-xl
+    title: 'Prusa blog: XL update 2, a closer look at the electronics'
+    url: https://blog.prusa3d.com/xl-update-2-more-timelapses-a-closer-look-at-the-electronics-nextruder-news-and-schedule-update_72475/
+    kind: manufacturer
+    date: '2022-11-10'
+    note: Read 2026-12-24.

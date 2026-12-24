@@ -1,0 +1,97 @@
+maker: Synthetos
+about: A US maker of motion control boards. Its shop was still open in December 2026.
+parts:
+  - id: tinyg
+    name: TinyG
+    summary: A motion board for small mills that some printers also used. It controls how sharply the speed changes, which
+      makes motion smoother.
+    released: '2010'
+    released_note: The first files date from March 2010 and the GitHub repository from 12 July 2010. Version 8 schematics
+      were published by July 2014.
+    facts:
+      - label: Processor
+        value: Atmel ATxmega192
+        sources:
+          - tinyg-page
+      - label: Drivers
+        value: Four TI DRV8811
+        sources:
+          - tinyg-page
+      - label: Axes
+        value: Six
+        sources:
+          - tinyg-repo
+      - label: Price
+        value: US$129.99 in December 2026
+        sources:
+          - synthetos-shop
+    open: partial
+    licence: CC BY-NC-SA 3.0
+    files:
+      - title: 'GitHub: synthetos/TinyG, folder hardware'
+        url: https://github.com/synthetos/TinyG
+        note: PDF schematics for versions 7 and 8. Early design files are in the 2010 commits.
+    note: Its firmware line led to g2core, which runs the Printrboard G2.
+    sources:
+      - tinyg-repo
+      - tinyg-page
+      - hackaday-tinyg
+      - synthetos-shop
+  - id: gshield
+    name: gShield (grblShield)
+    summary: A three-motor shield for an Arduino Uno or Due. It is mostly for mills, and is listed here because it shares
+      its family with TinyG.
+    released: '2011'
+    released_note: Version 1 schematics were published on 8 May 2011. Version 5 was the current one by August 2013.
+    based_on:
+      - name: TinyG
+        part: synthetos/tinyg
+        note: The same makers.
+        sources:
+          - gshield-repo
+    facts:
+      - label: Processor
+        value: None; it uses the Arduino below it
+        sources:
+          - gshield-repo
+      - label: Price
+        value: US$49.99 in December 2026
+        sources:
+          - synthetos-shop
+    open: partial
+    files:
+      - title: 'GitHub: synthetos/grblShield, folder hardware'
+        url: https://github.com/synthetos/grblShield
+        note: PDF schematics for versions 1 to 5.
+    sources:
+      - gshield-repo
+      - synthetos-shop
+sources:
+  - id: tinyg-repo
+    title: 'GitHub: synthetos/TinyG, README, hardware licence and commit dates'
+    url: https://github.com/synthetos/TinyG
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: tinyg-page
+    title: 'Synthetos: TinyG (archived 2014-02-13)'
+    url: https://web.archive.org/web/20140213185358/https://www.synthetos.com/project/tinyg/
+    kind: manufacturer
+    date: '2014-02-13'
+    note: Read 2026-12-24.
+  - id: hackaday-tinyg
+    title: 'Hackaday: The TinyG Motion Controller'
+    url: https://hackaday.com/2014/09/24/the-tinyg-motion-controller/
+    kind: review
+    date: '2014-09-24'
+    note: Read 2026-12-24.
+  - id: synthetos-shop
+    title: Synthetos web site and shop, December 2026
+    url: https://synthetos.com/
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: gshield-repo
+    title: 'GitHub: synthetos/grblShield, README and commit dates'
+    url: https://github.com/synthetos/grblShield
+    kind: manufacturer
+    note: Read 2026-12-24.

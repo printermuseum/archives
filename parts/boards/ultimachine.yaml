@@ -1,0 +1,631 @@
+maker: UltiMachine
+about: A maker of RepRap parts and electronics, linked to Johnny Russell. Its web shop was still online in December 2026.
+parts:
+  - id: ramps-1.0
+    name: RAMPS 1.0
+    aliases:
+      - RepRap Arduino Mega Pololu Shield
+    designer: Johnny Russell (johnnyr)
+    summary: An Arduino Mega shield that holds the plug-in motor drivers and heater switches for a whole RepRap. It made
+      the electronics cheap to buy and easy to repair one part at a time.
+    released: '2010'
+    released_note: Adrian Bowyer praised the shield on 11 September 2010. A first version, wired by hand on a blank Mega
+      shield, came before the 1.0 board. The exact release day was not found.
+    based_on:
+      - name: Pololu Electronics
+        part: reprap/pololu-electronics
+        note: The wiki gives it as the base, and also credits work by a builder called Tonok.
+        sources:
+          - wiki-ramps-2010
+          - wiki-ramps-12
+      - name: Arduino Mega
+        part: arduino/mega
+        note: RAMPS is a shield that plugs onto it.
+        sources:
+          - wiki-ramps-2010
+    facts:
+      - label: Processor
+        value: None on the board; it uses the Arduino Mega below it
+        sources:
+          - wiki-ramps-2010
+      - label: Drivers
+        value: Four sockets for Pololu A4983 carriers
+        sources:
+          - wiki-ramps-2010
+      - label: Outputs
+        value: Three switched outputs for heaters or fans, two thermistors
+        sources:
+          - wiki-ramps-2010
+      - label: Build
+        value: One layer, so it could be etched at home
+        sources:
+          - wiki-ramps-2010
+    open: full
+    licence: GPL
+    files:
+      - title: RepRap wiki page with source files and parts list (archived)
+        url: https://web.archive.org/web/20101227004631/http://reprap.org/wiki/RAMPS
+    sources:
+      - wiki-ramps-2010
+      - blog-repraps
+      - blog-wiki-0318
+  - id: ramps-1.2
+    name: RAMPS 1.1 and 1.2
+    designer: Johnny Russell (johnnyr)
+    summary: The first improved versions. They were still simple enough to etch at home.
+    released: '2010-09-30'
+    released_note: Date of version 1.1 in the change log. No date was found for 1.2 or 1.25.
+    based_on:
+      - name: RAMPS 1.0
+        part: ultimachine/ramps-1.0
+        note: Screw terminals for power, jumpers for microstepping, and heater pins moved to suit the common firmware.
+        sources:
+          - wiki-ramps-2010
+    facts:
+      - label: Build
+        value: Two layers, of which one can be replaced by wire links
+        sources:
+          - wiki-ramps-12
+    open: full
+    licence: GPL
+    files:
+      - title: RepRap wiki page (archived)
+        url: https://web.archive.org/web/20120112030128/http://reprap.org/wiki/RAMPS_1.2
+    note: Version 1.25 was the last one meant for home etching.
+    sources:
+      - wiki-ramps-2010
+      - wiki-ramps-12
+      - wiki-ramps-13
+  - id: ramps-1.3
+    name: RAMPS 1.3
+    designer: Johnny Russell (johnnyr)
+    summary: A fifth driver socket and a separate power input for the bed. Two extruders became possible on ordinary RepRap
+      electronics, but the board could no longer be etched easily at home.
+    released: 2011-07
+    released_note: The RepRap blog described it as new on 16 July 2011.
+    based_on:
+      - name: RAMPS 1.2
+        part: ultimachine/ramps-1.2
+        sources:
+          - wiki-ramps-13
+    facts:
+      - label: Drivers
+        value: Five sockets (E0 and E1 for two extruders)
+        sources:
+          - blog-round-0715
+      - label: Power
+        value: 'Separate inputs: 5 A for the machine, 11 A for the bed'
+        sources:
+          - blog-round-0715
+      - label: Extras
+        value: Marked pins for servos
+        sources:
+          - blog-round-0715
+    open: full
+    licence: GPL
+    files:
+      - title: RepRap wiki page (archived)
+        url: https://web.archive.org/web/20120108010634/http://reprap.org/wiki/RAMPS_1.3
+    used_in:
+      - lulzbot/ao-100
+    sources:
+      - blog-round-0715
+      - wiki-ramps-13
+  - id: ramps-1.4
+    name: RAMPS 1.4
+    designer: Johnny Russell (johnnyr)
+    summary: The version that became the standard board for home-built printers. Later one-board controllers such as the
+      MKS Gen joined it and the Arduino Mega into one piece.
+    known_by: '2011-12-24'
+    released_note: No release day was found. UltiMachine sold the bare board for US$10 on 24 December 2011, and the wiki
+      copy of 8 January 2012 lists it.
+    based_on:
+      - name: RAMPS 1.3
+        part: ultimachine/ramps-1.3
+        note: The small parts became surface-mount to make room for more of them.
+        sources:
+          - wiki-ramps-14
+    facts:
+      - label: Processor
+        value: Arduino Mega 2560 below the board
+        sources:
+          - wiki-comparison
+      - label: Drivers
+        value: Five sockets for A4988 or matching carriers
+        sources:
+          - wiki-comparison
+      - label: Outputs
+        value: Three heater or fan outputs
+        sources:
+          - wiki-comparison
+    open: full
+    licence: GPL
+    files:
+      - title: RepRap wiki page with source files (archived)
+        url: https://web.archive.org/web/20131219143100/http://reprap.org/wiki/RAMPS_1.4
+    used_in:
+      - makergear/mosaic
+      - kossel/rostock
+      - ultibots/mini-kossel-v-slot
+    note: In 2016 Hackaday still called RAMPS and RAMBo the standard boards. In the same article it described the Re-ARM,
+      a 32-bit board that takes the place of the Arduino under a RAMPS; see Panucatt. Versions 1.5 and 1.6 are not by UltiMachine;
+      see BIGTREETECH.
+    sources:
+      - wiki-ramps-14
+      - wiki-ramps-13
+      - um-ramps-2011
+      - hackaday-boards
+      - hackaday-rearm
+      - um-shop
+  - id: rambo
+    name: RAMBo
+    aliases:
+      - RepRap Arduino-compatible Mother Board
+    designer: Johnny Russell (johnnyr)
+    summary: RAMPS and the Arduino Mega on one board, with the drivers soldered on and their current set by the firmware.
+      LulzBot, SeeMeCNC and MakerGear built their printers on it.
+    released: 2012-09
+    released_note: The design files were published on GitHub on 13 September 2012, with version 1.0d added the next day.
+      The archive lists machines with a RAMBo from 2012.
+    based_on:
+      - name: RAMPS
+        part: ultimachine/ramps-1.4
+        note: The wiki calls it an all in one RAMPS class motherboard.
+        sources:
+          - wiki-rambo
+          - rambo-repo
+      - name: Arduino Mega
+        part: arduino/mega
+        sources:
+          - rambo-repo
+    facts:
+      - label: Processor
+        value: ATmega2560, with an ATmega32U2 for USB
+        sources:
+          - wiki-rambo
+      - label: Drivers
+        value: Five Allegro A4982, current set by a digital trimpot
+        sources:
+          - wiki-comparison
+          - rambo-repo
+          - wiki-rambo
+      - label: Voltage
+        value: 12 to 24 V on three separate inputs; the first boards were limited to 16 V on the bed
+        sources:
+          - wiki-rambo
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: 'GitHub: ultimachine/RAMBo'
+        url: https://github.com/ultimachine/RAMBo
+        note: Eagle files, Gerbers for 1.1b, 1.2e and 1.3L, and manuals.
+    used_in:
+      - lulzbot/ao-101
+      - lulzbot/taz-1
+      - lulzbot/taz-2
+      - lulzbot/taz-3
+      - lulzbot/taz-4
+      - makergear/m2
+      - makergear/m3-id
+      - makergear/m3-se
+      - seemecnc/rostock-max
+      - seemecnc/rostock-max-v2
+      - seemecnc/rostock-max-v3
+      - seemecnc/orion
+    note: Some version 1.2 boards could be damaged by static electricity. UltiMachine made a small add-on to protect them,
+      and version 1.2fp has the fix on the board. The shop still lists version 1.3.
+    sources:
+      - rambo-repo
+      - wiki-rambo
+      - wiki-rambo-11
+      - hackaday-boards
+  - id: rambo-1.3
+    name: RAMBo 1.3
+    designer: Johnny Russell (johnnyr)
+    summary: The long-lived version of the RAMBo, used in the LulzBot TAZ 5 and TAZ 6.
+    released: '2015-06-10'
+    released_note: Date the manual and parts list for version 1.3L were put on GitHub. The TAZ 5 of February 2015 already
+      had a 1.3L, so the board is a little older.
+    based_on:
+      - name: RAMBo
+        part: ultimachine/rambo
+        sources:
+          - rambo-repo
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: 'GitHub: ultimachine/RAMBo'
+        url: https://github.com/ultimachine/RAMBo
+    used_in:
+      - lulzbot/taz-5
+      - lulzbot/taz-6
+    sources:
+      - rambo-repo
+      - um-shop
+  - id: rambo-1.4
+    name: RAMBo 1.4
+    summary: The last version of the 8-bit RAMBo, used in the LulzBot TAZ Workhorse.
+    released: 2017-12
+    released_note: The shop page was made on 19 December 2017. The GitHub repository ultimachine/RAMBo-1.4 dates from 30
+      August 2017.
+    based_on:
+      - name: RAMBo 1.3
+        part: ultimachine/rambo-1.3
+        note: The repository calls it a RAMBo 1.3 moved to Altium, with filters on more pins.
+        sources:
+          - rambo14-repo
+    facts:
+      - label: Voltage
+        value: 10 to 24 V
+        sources:
+          - um-rambo14
+      - label: Main change
+        value: A plug for smart LCD screens on the board
+        sources:
+          - um-rambo14
+      - label: Price
+        value: US$150 in August 2019
+        sources:
+          - um-rambo14
+    open: full
+    files:
+      - title: 'GitHub: ultimachine/RAMBo-1.4'
+        url: https://github.com/ultimachine/RAMBo-1.4
+        note: Altium circuit and board files. No licence file. The last change is dated 13 September 2017.
+    used_in:
+      - lulzbot/taz-workhorse
+    sources:
+      - um-shop
+      - um-rambo14
+      - rambo14-repo
+  - id: mini-rambo
+    name: Mini-RAMBo
+    designer: Johnny Russell (johnnyr)
+    summary: A smaller, cheaper RAMBo with four drivers and one extruder. It was the board of the LulzBot Mini and the Original
+      Prusa i3 MK2.
+    released: '2014-07-28'
+    released_note: 'Date of the first commit. The files were made public later: the GitHub repository dates from 23 September
+      2016.'
+    based_on:
+      - name: RAMBo
+        part: ultimachine/rambo
+        sources:
+          - minirambo-repo
+          - wiki-minirambo
+    facts:
+      - label: Processor
+        value: ATmega2560, with an ATmega32U2 for USB
+        sources:
+          - wiki-minirambo
+      - label: Drivers
+        value: Four, with the current set by the firmware
+        sources:
+          - wiki-minirambo
+      - label: Outputs
+        value: Four
+        sources:
+          - minirambo-repo
+    open: full
+    licence: CC BY-SA 3.0 (from the wiki; the repository has no licence file)
+    files:
+      - title: 'GitHub: ultimachine/Mini-Rambo'
+        url: https://github.com/ultimachine/Mini-Rambo
+        note: Altium files.
+    used_in:
+      - lulzbot/mini
+      - prusa/mk2
+      - prusa/mk2s
+      - seemecnc/eris
+      - seemecnc/h2
+      - seemecnc/droplit-v2
+    note: Versions 1.0 and 1.1 left off the connectors for a screen. Version 1.2 added two that fit the common RepRapDiscount
+      screens.
+    sources:
+      - minirambo-repo
+      - wiki-minirambo
+      - um-shop
+  - id: einsy-rambo
+    name: Einsy RAMBo
+    summary: A Mini-RAMBo with Trinamic TMC2130 drivers, made with Prusa Research for the MK3. The drivers run quietly and
+      can feel a blocked motor, so the MK3 could home without switches.
+    released: '2017-03-08'
+    released_note: Date the GitHub repository was made. Prusa showed the board with the MK3 on 22 September 2017. The version
+      history starts at 0.3a, when the name changed from Mini-RAMBo.
+    based_on:
+      - name: Mini-RAMBo
+        part: ultimachine/mini-rambo
+        note: The same design under a new name.
+        sources:
+          - einsy-repo
+    facts:
+      - label: Processor
+        value: ATmega2560, with an ATmega32U2 for USB
+        sources:
+          - einsy-repo
+      - label: Drivers
+        value: Four Trinamic TMC2130
+        sources:
+          - einsy-repo
+    open: full
+    licence: CC BY-SA 3.0 (from the RepRap wiki; the repository has no licence file)
+    files:
+      - title: 'GitHub: ultimachine/Einsy-Rambo'
+        url: https://github.com/ultimachine/Einsy-Rambo
+        note: Altium files, STEP and PDFs. No licence file.
+    used_in:
+      - prusa/mk3
+      - prusa/mk3s
+      - prusa/mk3s-plus
+    sources:
+      - prusa-mk3
+      - einsy-repo
+      - wiki-einsy
+      - um-shop
+  - id: einsy-retro
+    name: Einsy Retro
+    summary: UltiMachine's own version of the Einsy, sold to anyone and used in the LulzBot Mini 2.
+    released: '2017-12-12'
+    released_note: Date the shop page was made. The GitHub repository dates from 19 October 2017.
+    based_on:
+      - name: Einsy RAMBo
+        part: ultimachine/einsy-rambo
+        note: The README is the same text.
+        sources:
+          - einsyretro-repo
+    facts:
+      - label: Drivers
+        value: Four Trinamic TMC2130
+        sources:
+          - um-einsyretro
+      - label: Voltage
+        value: 10 to 28 V; bed 10 to 35 V at 15 A
+        sources:
+          - um-einsyretro
+      - label: Outputs
+        value: Four
+        sources:
+          - um-einsyretro
+      - label: Price
+        value: US$110 in July 2019
+        sources:
+          - um-einsyretro
+    open: full
+    files:
+      - title: 'GitHub: ultimachine/EinsyRetro'
+        url: https://github.com/ultimachine/EinsyRetro
+    used_in:
+      - lulzbot/mini-2
+    sources:
+      - um-einsyretro
+      - um-shop
+      - einsyretro-repo
+  - id: archim
+    name: Archim
+    aliases:
+      - Ambit
+    summary: The 32-bit follow-up to the RAMBo, with the chip of the Arduino Due.
+    released: '2015-08-19'
+    released_note: Date the design was first put on GitHub. By October 2017 version 1.0 had been released but still needed
+      firmware work.
+    based_on:
+      - name: RAMBo
+        part: ultimachine/rambo
+        note: The repository calls it the 32-bit next generation of RAMBo.
+        sources:
+          - archim-repo
+      - name: Arduino Due
+        part: arduino/due
+        note: Same chip.
+        sources:
+          - archim-wiki
+    facts:
+      - label: Processor
+        value: Atmel SAM3X8E
+        sources:
+          - archim-wiki
+      - label: Drivers
+        value: Five TI DRV8825
+        sources:
+          - archim-wiki
+      - label: Outputs
+        value: Four high power, two low power
+        sources:
+          - archim-wiki
+    open: full
+    files:
+      - title: 'GitHub: ultimachine/Archim'
+        url: https://github.com/ultimachine/Archim
+        note: Altium files, PDFs and STEP. No licence file. The README still says "ambit", an early name.
+    sources:
+      - archim-repo
+      - archim-wiki
+  - id: archim2
+    name: Archim 2
+    summary: The Archim with quiet Trinamic drivers, and the board of the LulzBot TAZ Pro.
+    released: 2018-10
+    released_note: The shop page was made on 22 October 2018 and published on 31 October 2018.
+    based_on:
+      - name: Archim
+        part: ultimachine/archim
+        sources:
+          - archim-wiki
+    facts:
+      - label: Processor
+        value: Atmel SAM3X8E
+        sources:
+          - um-archim2
+      - label: Drivers
+        value: Five Trinamic TMC2130
+        sources:
+          - um-archim2
+      - label: Outputs
+        value: Six
+        sources:
+          - um-archim2
+      - label: Price
+        value: US$150 in August 2019
+        sources:
+          - um-archim2
+    open: unknown
+    used_in:
+      - lulzbot/taz-pro
+    note: The parts list of the TAZ Pro names version 2.2b.
+    sources:
+      - um-archim2
+      - um-shop
+sources:
+  - id: wiki-ramps-2010
+    title: 'RepRap wiki: RAMPS (archived 2010-12-27)'
+    url: https://web.archive.org/web/20101227004631/http://reprap.org/wiki/RAMPS
+    kind: community
+    date: '2010-12-27'
+    note: Read 2026-12-24.
+  - id: blog-repraps
+    title: 'RepRap blog: RepRap repraps RepRap electronics (Adrian Bowyer)'
+    url: http://blog.reprap.org/2010/09/reprap-repraps-reprap-electronics.html
+    kind: manufacturer
+    date: '2010-09-11'
+    note: Read 2026-12-24.
+  - id: blog-wiki-0318
+    title: 'RepRap blog: Best of the RepRap Wiki 3/18/11'
+    url: http://blog.reprap.org/2011/03/best-of-reprap-wiki-31811.html
+    kind: community
+    date: '2011-03-18'
+    note: Read 2026-12-24.
+  - id: wiki-ramps-12
+    title: 'RepRap wiki: RAMPS 1.2 (archived 2012-01-12)'
+    url: https://web.archive.org/web/20120112030128/http://reprap.org/wiki/RAMPS_1.2
+    kind: community
+    date: '2012-01-12'
+    note: Read 2026-12-24.
+  - id: wiki-ramps-13
+    title: 'RepRap wiki: RAMPS 1.3 (archived 2012-01-08)'
+    url: https://web.archive.org/web/20120108010634/http://reprap.org/wiki/RAMPS_1.3
+    kind: community
+    date: '2012-01-08'
+    note: Read 2026-12-24.
+  - id: blog-round-0715
+    title: 'RepRap blog: Around the RepRap Community 07/15/2011'
+    url: http://blog.reprap.org/2011/07/around-reprap-community-07152011.html
+    kind: community
+    date: '2011-07-16'
+    note: Read 2026-12-24.
+  - id: wiki-ramps-14
+    title: 'RepRap wiki: RAMPS 1.4 (archived 2013-12-19)'
+    url: https://web.archive.org/web/20131219143100/http://reprap.org/wiki/RAMPS_1.4
+    kind: community
+    date: '2013-12-19'
+    note: Read 2026-12-24.
+  - id: um-ramps-2011
+    title: 'UltiMachine shop: RAMPS (archived 2011-12-24)'
+    url: https://web.archive.org/web/20111224152352/http://ultimachine.com/ramps
+    kind: manufacturer
+    date: '2011-12-24'
+    note: Read 2026-12-24.
+  - id: hackaday-boards
+    title: 'Hackaday: 3D Printering: Electronics boards'
+    url: https://hackaday.com/2013/09/06/3d-printering-electronics-boards/
+    kind: review
+    date: '2013-09-06'
+    note: Read 2026-12-24.
+  - id: hackaday-rearm
+    title: 'Hackaday: New Part Day: Smoothie For RAMPS'
+    url: https://hackaday.com/2016/11/14/new-part-day-smoothie-for-ramps/
+    kind: review
+    date: '2016-11-14'
+    note: Read 2026-12-24.
+  - id: um-shop
+    title: 'UltiMachine: public product list of the web shop, with the date each page was made'
+    url: https://ultimachine.com/products.json?limit=250
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wiki-comparison
+    title: 'RepRap wiki: Comparison of Electronics (archived 2015-02-12)'
+    url: https://web.archive.org/web/20150212012518/http://reprap.org/wiki/Comparison_of_Electronics
+    kind: community
+    date: '2015-02-12'
+    note: Read 2026-12-24.
+  - id: rambo-repo
+    title: 'GitHub: ultimachine/RAMBo, README, licence and commit history'
+    url: https://github.com/ultimachine/RAMBo
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wiki-rambo
+    title: 'RepRap wiki: RAMBo (archived 2014-03-18)'
+    url: https://web.archive.org/web/20140318025051/http://reprap.org/wiki/RAMBo
+    kind: community
+    date: '2014-03-18'
+    note: Read 2026-12-24.
+  - id: wiki-rambo-11
+    title: 'RepRap wiki: Rambo v1.1 (archived 2015-02-18)'
+    url: https://web.archive.org/web/20150218230303/http://reprap.org/wiki/Rambo_v1.1
+    kind: community
+    date: '2015-02-18'
+    note: Read 2026-12-24.
+  - id: um-rambo14
+    title: 'UltiMachine: RAMBo 1.4 (archived 2019-08-25)'
+    url: https://web.archive.org/web/20190825153158/https://ultimachine.com/products/rambo-1-4
+    kind: manufacturer
+    date: '2019-08-25'
+    note: Read 2026-12-24.
+  - id: rambo14-repo
+    title: 'GitHub: ultimachine/RAMBo-1.4, description, file list and commit dates'
+    url: https://github.com/ultimachine/RAMBo-1.4
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: minirambo-repo
+    title: 'GitHub: ultimachine/Mini-Rambo, README and commit history'
+    url: https://github.com/ultimachine/Mini-Rambo
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wiki-minirambo
+    title: 'RepRap wiki: MiniRambo (archived 2016-01-01)'
+    url: https://web.archive.org/web/20160101163538/http://reprap.org/wiki/MiniRambo
+    kind: community
+    date: '2016-01-01'
+    note: Read 2026-12-24.
+  - id: prusa-mk3
+    title: 'Prusa blog: Original Prusa i3 MK3 announcement'
+    url: https://blog.prusa3d.com/original-prusa-i3-mk3-bloody-smart_7201/
+    kind: manufacturer
+    date: '2017-09-22'
+    note: Read 2026-12-24.
+  - id: einsy-repo
+    title: 'GitHub: ultimachine/Einsy-Rambo, README and version history'
+    url: https://github.com/ultimachine/Einsy-Rambo
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wiki-einsy
+    title: 'RepRap wiki: EinsyRambo (archived 2018-03-25)'
+    url: https://web.archive.org/web/20180325041037/http://reprap.org/wiki/EinsyRambo
+    kind: community
+    date: '2018-03-25'
+    note: Read 2026-12-24.
+  - id: um-einsyretro
+    title: 'UltiMachine: Einsy Retro (archived 2019-07-19)'
+    url: https://web.archive.org/web/20190719083528/https://ultimachine.com/products/einsy-retro
+    kind: manufacturer
+    date: '2019-07-19'
+    note: Read 2026-12-24.
+  - id: einsyretro-repo
+    title: 'GitHub: ultimachine/EinsyRetro'
+    url: https://github.com/ultimachine/EinsyRetro
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: archim-repo
+    title: 'GitHub: ultimachine/Archim, commit history'
+    url: https://github.com/ultimachine/Archim
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: archim-wiki
+    title: 'GitHub wiki: ultimachine/Archim, Home (edited 2017-10-13)'
+    url: https://github.com/ultimachine/Archim/wiki
+    kind: manufacturer
+    date: '2017-10-13'
+    note: Read 2026-12-24.
+  - id: um-archim2
+    title: 'UltiMachine: Archim2 (archived 2019-08-25)'
+    url: https://web.archive.org/web/20190825155330/https://ultimachine.com/products/archim2
+    kind: manufacturer
+    date: '2019-08-25'
+    note: Read 2026-12-24.

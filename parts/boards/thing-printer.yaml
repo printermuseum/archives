@@ -1,0 +1,86 @@
+maker: Thing-Printer
+about: The printer electronics shop of Elias Bakken and Intelligent Agent AS.
+parts:
+  - id: replicape
+    name: Replicape
+    designer: Elias Bakken
+    summary: A board that plugs onto a BeagleBone, so a small Linux computer runs the whole printer.
+    released: '2012-12-03'
+    released_note: Date of the first public commit. Revision A4A and revision B3 were the ones sold.
+    facts:
+      - label: Processor
+        value: BeagleBone or BeagleBone Black below the board
+        sources:
+          - wiki-replicape
+      - label: Drivers
+        value: Five TI DRV8825 on revision A4A, five Trinamic TMC2100 on revision B3
+        sources:
+          - wiki-replicape
+          - replicape-repo
+      - label: Firmware
+        value: Redeem
+        sources:
+          - wiki-replicape
+    open: full
+    licence: CC BY-SA
+    files:
+      - title: 'GitHub: intelligent-agent/replicape'
+        url: https://github.com/intelligent-agent/replicape
+        note: Eagle files for revisions A4 to B4, and for the Reach add-on. The repository is archived.
+    note: The shop address now leads to the company's other work.
+    sources:
+      - wiki-replicape
+      - replicape-repo
+  - id: revolve
+    name: Revolve
+    designer: Elias Bakken
+    summary: The Replicape and its BeagleBone made into one board. It was shown but may never have been sold.
+    known_by: '2016-11-20'
+    released_note: The first design files are dated 20 November 2016 and work went on from October 2017. In July 2019 the
+      page still offered only an e-mail when it would be for sale. The last design change is dated 17 June 2019.
+    based_on:
+      - name: Replicape
+        part: thing-printer/replicape
+        sources:
+          - revolve-page
+    facts:
+      - label: Processor
+        value: Octavo OSD3358, 1 GHz, running Linux
+        sources:
+          - revolve-page
+      - label: Drivers
+        value: Six Trinamic TMC2130
+        sources:
+          - revolve-page
+    open: full
+    licence: CC BY-SA
+    files:
+      - title: 'GitHub: intelligent-agent/revolve'
+        url: https://github.com/intelligent-agent/revolve
+        note: Eagle files for revisions A0 to A5. The repository is archived.
+    sources:
+      - revolve-repo
+      - revolve-page
+sources:
+  - id: wiki-replicape
+    title: 'RepRap wiki: Replicape (archived 2014-11-10)'
+    url: https://web.archive.org/web/20141110051104/http://reprap.org/wiki/Replicape
+    kind: community
+    date: '2014-11-10'
+    note: Read 2026-12-24.
+  - id: replicape-repo
+    title: 'GitHub: intelligent-agent/replicape, README and file list'
+    url: https://github.com/intelligent-agent/replicape
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: revolve-repo
+    title: 'GitHub: intelligent-agent/revolve, README and commit dates'
+    url: https://github.com/intelligent-agent/revolve
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: revolve-page
+    title: 'Thing-Printer: Revolve (archived 2019-07-21)'
+    url: https://web.archive.org/web/20190721134550/https://www.thing-printer.com/revolve/
+    kind: manufacturer
+    date: '2019-07-21'
+    note: Read 2026-12-24.

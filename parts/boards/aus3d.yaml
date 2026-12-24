@@ -1,0 +1,75 @@
+maker: Aus3D
+about: An Australian shop for 3D printer parts.
+parts:
+  - id: rumba-plus
+    name: RUMBA+
+    summary: A repaired RUMBA. The bed can run on 24 V, which the first board did not allow.
+    released: '2016-05-24'
+    released_note: Date the GitHub repository was made.
+    based_on:
+      - name: RUMBA
+        part: reprapdiscount/rumba
+        sources:
+          - rumba-plus-repo
+    facts:
+      - label: Voltage
+        value: 12 or 24 V on every input
+        sources:
+          - rumba-plus-repo
+    open: full
+    licence: GPL 2.0
+    files:
+      - title: 'GitHub: Aus3D/RUMBA-Plus'
+        url: https://github.com/Aus3D/RUMBA-Plus
+        note: Altium files.
+    sources:
+      - rumba-plus-repo
+  - id: rumba32
+    name: RUMBA32
+    summary: The RUMBA with a 32-bit chip, and still with all its design files published. Makerbase and BIGTREETECH both
+      made copies.
+    released: '2018-08-08'
+    released_note: Date the GitHub repository was made. Version 1.1B followed in July 2020.
+    based_on:
+      - name: RUMBA+
+        part: aus3d/rumba-plus
+        sources:
+          - rumba32-repo
+    facts:
+      - label: Processor
+        value: STM32F446
+        sources:
+          - rumba32-repo
+    open: full
+    licence: GPL 2.0
+    files:
+      - title: 'GitHub: Aus3D/RUMBA32'
+        url: https://github.com/Aus3D/RUMBA32
+        note: Altium files.
+    sources:
+      - rumba32-repo
+      - mks-rumba32-repo
+      - btt-rumba32-repo
+sources:
+  - id: rumba-plus-repo
+    title: 'GitHub: Aus3D/RUMBA-Plus, README and file list'
+    url: https://github.com/Aus3D/RUMBA-Plus
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: rumba32-repo
+    title: 'GitHub: Aus3D/RUMBA32, README and file list'
+    url: https://github.com/Aus3D/RUMBA32
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: mks-rumba32-repo
+    title: 'GitHub: makerbase-mks/MKS-RUMBA32'
+    url: https://github.com/makerbase-mks/MKS-RUMBA32
+    kind: manufacturer
+    date: '2019-12-10'
+    note: Only the name and date of the repository were used. Read 2026-12-24.
+  - id: btt-rumba32-repo
+    title: 'GitHub: bigtreetech/Rumba32'
+    url: https://github.com/bigtreetech/Rumba32
+    kind: manufacturer
+    date: '2020-12-21'
+    note: Only the name and date of the repository were used. Read 2026-12-24.

@@ -1,0 +1,66 @@
+maker: FlashForge
+parts:
+  - id: mightyboard
+    name: FlashForge MightyBoard
+    summary: The board of the FlashForge Creator. It has the name of the board in the MakerBot Replicator, whose design
+      was published.
+    known_by: '2014-01-27'
+    released_note: No date for the board was found. The shop page that names it was published on 27 January 2014, and the
+      Creator is older.
+    based_on:
+      - name: MightyBoard
+        part: makerbot/mightyboard
+        note: By name. No page read says how close the copy is.
+        sources:
+          - ff-creator-usa
+          - mb-thing-16058
+    open: unknown
+    used_in:
+      - flashforge/creator
+    note: No design files from FlashForge were found. The Wanhao Duplicator 4 page in this archive describes a similar board
+      without naming it.
+    sources:
+      - ff-creator-usa
+      - mb-thing-16058
+  - id: coreboard
+    name: FlashForge CoreBoard
+    summary: One 32-bit board under several brand names. FlashForge built it into the Dreamer and Inventor, and it is also
+      in printers sold by Dremel and PowerSpec.
+    released: '2014'
+    released_note: Year of the Dreamer. No page dates the board itself.
+    facts:
+      - label: Processor
+        value: STM32F407
+        sources:
+          - wiki-druid
+    open: 'no'
+    used_in:
+      - flashforge/dreamer
+      - flashforge/dreamer-nx
+      - flashforge/inventor
+      - dremel/3d20
+      - powerspec/ultra-3d
+      - Monoprice Inventor 1
+    note: The name comes from people who wrote their own firmware for it. FlashForge did not use it on the pages read. No
+      circuit or board files were found.
+    sources:
+      - wiki-druid
+sources:
+  - id: ff-creator-usa
+    title: 'FlashForge USA: Creator dual extrusion 3D printer (archived 2014-02-23)'
+    url: https://web.archive.org/web/20140223163536/http://www.flashforge-usa.com:80/creator-dual-extrusion-3d-printer/
+    kind: manufacturer
+    date: '2014-02-23'
+    note: Read 2026-12-24.
+  - id: mb-thing-16058
+    title: 'Thingiverse: MakerBot MightyBoard RevE (archived 2012-07-28)'
+    url: https://web.archive.org/web/20120728034317/http://www.thingiverse.com/thing:16058
+    kind: manufacturer
+    date: '2012-03-12'
+    note: Read 2026-12-24.
+  - id: wiki-druid
+    title: 'RepRap wiki: Druid Firmware (archived 2023-06-08)'
+    url: https://web.archive.org/web/20230608204926/https://reprap.org/wiki/Druid_Firmware
+    kind: community
+    date: '2023-06-08'
+    note: Used only for what it says about the stock board, chip and printers. Read 2026-12-24.

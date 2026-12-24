@@ -268,14 +268,14 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   const partKeys = new Set(partFiles.flatMap((f) => f.data.parts.map((p) => `${f.kind}/${f.maker}/${p.id}`)));
   const parts = partFiles.flatMap((f) => f.data.parts.map((p) => ({
     kind: f.kind, key: `${f.kind}/${f.maker}/${p.id}`, name: p.name, maker: f.data.maker, aliases: p.aliases || [], designer: p.designer || null, summary: p.summary,
-    released: p.released || null, released_note: p.released_note || null, ended: p.ended || null, year: p.released ? Number(p.released.slice(0, 4)) : null,
+    released: p.released || null, known_by: p.released ? null : p.known_by || null, released_note: p.released_note || null, ended: p.ended || null, year: Number((p.released || p.known_by || '').slice(0, 4)) || null,
     based_on: (p.based_on || []).map((b) => ({ name: b.name, part: partKeys.has(`${f.kind}/${b.part}`) ? `${f.kind}/${b.part}` : null, note: b.note || null })),
     led_to: partFiles.filter((x) => x.kind === f.kind).flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part === `${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
     facts: (p.facts || []).map(({ label, value }) => ({ label, value })), open: p.open || null, licence: p.licence || null, files: p.files || [],
     used_in: (p.used_in || []).map((m) => (names.has(m) ? { name: names.get(m), machine: m } : { name: m, machine: null })),
     note: p.note || null, edit_url: editUrl(f.file),
     sources: [...new Set(p.sources)].map((id) => f.data.sources.find((s) => s.id === id)).filter(Boolean).map((s) => ({ title: s.title, ...(s.url ? { url: s.url } : {}) })),
-  }))).sort((a, b) => (a.released || '9999').localeCompare(b.released || '9999') || a.name.localeCompare(b.name));
+  }))).sort((a, b) => (a.released || a.known_by || '9999').localeCompare(b.released || b.known_by || '9999') || a.name.localeCompare(b.name));
   put('parts.json', { api_version: API_VERSION, generated, parts });
   // Dated posts and videos: what people were writing and filming, and when.
   const coverDir = path.join(ROOT, 'coverage');

@@ -1,0 +1,146 @@
+maker: Printrbot
+about: Printrbot sold low-cost printers from 2011. Its web address showed an expired site in December 2026.
+parts:
+  - id: printrboard
+    name: Printrboard (revisions A to E)
+    designer: Laine Walker-Avina (lwalkera)
+    summary: A small one-board controller with USB in the main chip and the drivers soldered on. It ran the low-cost Printrbots,
+      and Solidoodle used a changed version.
+    released: 2012-03
+    released_note: The wiki gives March 2012. Revision A of January 2012 was internal, and revision B of February 2012 was
+      the first made in number. The first files were put on GitHub on 21 November 2011.
+    based_on:
+      - name: Teensylu
+        part: stephs/teensylu
+        sources:
+          - wiki-printrboard
+    facts:
+      - label: Processor
+        value: AT90USB1286
+        sources:
+          - wiki-printrboard
+      - label: Drivers
+        value: Four Allegro A4982, soldered on
+        sources:
+          - wiki-printrboard
+      - label: Build
+        value: Four layers
+        sources:
+          - wiki-printrboard
+      - label: Price
+        value: US$130 in March 2012
+        sources:
+          - blog-round-0325
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: 'GitHub: Printrbot/printrboard'
+        url: https://github.com/Printrbot/printrboard
+        note: The last change is dated 20 June 2017.
+    used_in:
+      - printrbot/original
+      - printrbot/lc
+      - printrbot/plus
+      - printrbot/simple
+      - printrbot/jr-v2
+      - printrbot/go
+      - solidoodle/solidoodle-2
+    note: Revision C (April 2012) and revision E (July 2012) were not for Printrbot; revision E has larger bed switches
+      rated 70 A. Revision D (June 2012) turned the BOOT jumper the other way round. The wiki warns of poorer two-layer
+      copies.
+    sources:
+      - wiki-printrboard
+      - printrboard-repo
+      - blog-round-0325
+  - id: printrboard-f
+    name: Printrboard revision F
+    aliases:
+      - Printrboard Rev F
+      - Printrboard F5
+    summary: The version of the metal Printrbots. The firmware sets the motor current, so there are no small dials to turn.
+    released: '2013'
+    released_note: The wiki says winter 2013, which could also mean early 2014.
+    based_on:
+      - name: Printrboard
+        part: printrbot/printrboard
+        sources:
+          - wiki-printrboard
+    facts:
+      - label: Drivers
+        value: Current set through a DAC chip instead of trimpots
+        sources:
+          - wiki-printrboard
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: 'GitHub: Printrbot/printrboard'
+        url: https://github.com/Printrbot/printrboard
+    used_in:
+      - printrbot/play
+      - printrbot/simple-makers-kit
+      - printrbot/simple-metal
+      - printrbot/smalls
+    note: The Smalls has revision F5. What changed between F and F5 was not found.
+    sources:
+      - wiki-printrboard
+      - printrboard-repo
+  - id: printrboard-g2
+    name: Printrboard G2
+    summary: The 32-bit board of the Simple Pro. It runs firmware from the TinyG family instead of Marlin.
+    released: '2016'
+    released_note: Year of the Simple Pro. The shop page was archived on 23 March 2017 at US$99, and the files went on GitHub
+      on 13 February 2019.
+    based_on:
+      - name: TinyG
+        part: synthetos/tinyg
+        note: For the firmware (g2core), not the circuit.
+        sources:
+          - g2-shop
+    facts:
+      - label: Firmware
+        value: g2core
+        sources:
+          - g2-shop
+      - label: Price
+        value: US$99 in March 2017
+        sources:
+          - g2-shop
+    open: partial
+    files:
+      - title: 'GitHub: Printrbot/PrintrboardG2'
+        url: https://github.com/Printrbot/PrintrboardG2
+        note: Schematics and Gerbers of version 3c, and of the power board. No licence.
+    used_in:
+      - printrbot/simple-pro
+    sources:
+      - g2-shop
+      - g2-repo
+sources:
+  - id: wiki-printrboard
+    title: 'RepRap wiki: Printrboard (archived 2014-03-18)'
+    url: https://web.archive.org/web/20140318025107/http://reprap.org/wiki/Printrboard
+    kind: community
+    date: '2014-03-18'
+    note: Read 2026-12-24.
+  - id: printrboard-repo
+    title: 'GitHub: Printrbot/printrboard, commit history'
+    url: https://github.com/Printrbot/printrboard
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: blog-round-0325
+    title: 'RepRap blog: Around the Community 03/25/12'
+    url: http://blog.reprap.org/2012/03/around-community-032512.html
+    kind: community
+    date: '2012-03-25'
+    note: Read 2026-12-24.
+  - id: g2-shop
+    title: 'Printrbot shop: Printrboard G2 (archived 2017-03-23)'
+    url: https://web.archive.org/web/20170323031118/https://printrbot.com/shop/printrboard-g2/
+    kind: listing
+    date: '2017-03-23'
+    note: Read 2026-12-24.
+  - id: g2-repo
+    title: 'GitHub: Printrbot/PrintrboardG2, README and file list'
+    url: https://github.com/Printrbot/PrintrboardG2
+    kind: manufacturer
+    note: Read 2026-12-24.
