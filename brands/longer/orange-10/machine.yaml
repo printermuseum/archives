@@ -1,0 +1,131 @@
+id: orange-10
+brand: longer
+name: "Orange 10"
+tagline: "Small, low-cost resin printer from 2019"
+summary: "The Orange 10 is Longer’s small, low-cost resin printer from 2019. It has a colour LCD of only 854 × 480 pixels, so its pixels are 115 µm wide. It prints from a memory card."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2019"
+  confidence: sourced
+  sources: [ orange-10-catalogue, orange-10-review ]
+price:
+  value: 229
+  display: "US$229 (September 2019)"
+  confidence: sourced
+  sources: [ orange-10-review ]
+  note: "US$189 in October 2020 (source orange-4k-news) and US$119 in September 2021 (source orange-10-page)."
+key_facts:
+  - value: "98 × 55 × 140"
+    label: "build volume, mm"
+  - value: "115 µm"
+    label: "pixel size"
+  - value: "US$229"
+    label: "in 2019"
+specs:
+  build_volume:
+    value: { x: 98, y: 55, z: 140 }
+    display: "98 × 55 × 140 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ orange-10-page, orange-10-catalogue ]
+  bed_levelling:
+    value: "Manual"
+    confidence: sourced
+    sources: [ orange-10-review ]
+  resin:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  light_source:
+    value: "Matrix of 24 UV LEDs with parallel light"
+    confidence: sourced
+    sources: [ orange-10-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ orange-10-page, orange-10-catalogue ]
+  xy_resolution:
+    value: 115
+    display: "115 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ orange-10-page, orange-10-catalogue ]
+  screen:
+    value: "LCD, 854 × 480"
+    confidence: sourced
+    sources: [ orange-10-page, orange-10-catalogue ]
+  layer_height:
+    value: 0.02
+    display: "20 to 100 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ orange-10-catalogue ]
+  max_speed:
+    value: 30
+    display: "30 mm/h"
+    unit: "mm/h"
+    confidence: sourced
+    sources: [ orange-10-page, orange-10-catalogue ]
+  connectivity:
+    value: "Memory card"
+    confidence: sourced
+    sources: [ orange-10-page, orange-10-review ]
+    note: "Longer’s page says TF (microSD) card, All3DP says SD card."
+  weight:
+    confidence: disputed
+    values:
+      - value: "6.5 kg"
+        sources: [ orange-10-page ]
+      - value: "5.4 kg"
+        sources: [ orange-10-catalogue ]
+    note: "Both are net weights from Longer."
+  footprint:
+    value: "170 × 170 × 360 mm"
+    confidence: sourced
+    sources: [ orange-10-page, orange-10-catalogue ]
+electronics:
+  display:
+    value: "2.8 in colour touchscreen"
+    confidence: sourced
+    sources: [ orange-10-page, orange-10-catalogue ]
+  psu:
+    value: "12 V, 6 A"
+    confidence: sourced
+    sources: [ orange-10-catalogue ]
+    note: "The sheet gives a rated power of 41 W."
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Longerware, Longer’s own slicer, or in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from the memory card."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: orange-10-page
+    title: "longer3d.com: Orange 10 (archived 25 Sep 2021)"
+    url: "https://web.archive.org/web/20210925010459/https://www.longer3d.com/collections/3d-printers/products/orange-10-resin-3d-printer"
+    kind: manufacturer
+    date: "2021-09-25"
+    note: "Read 2026-12-24."
+  - id: orange-10-catalogue
+    title: "Longer: Orange 10 catalogue sheet (PDF, July 2019)"
+    url: "https://5e1fdc24-c0d9-4129-83d6-cefb597c6fcd.filesusr.com/ugd/94d900_a5acb27e70294a91ae6e52fc88874a27.pdf"
+    kind: manufacturer
+    date: "2019-07"
+    note: "Read 2026-12-24."
+  - id: orange-10-review
+    title: "All3DP: Longer Orange 10 review of the specs"
+    url: "https://all3dp.com/1/longer-orange-10-review-3d-printer-specs/"
+    kind: review
+    date: "2019-09-14"
+    note: "Read 2026-12-24."
+  - id: orange-4k-news
+    title: "3D Printing Industry: Longer launches the Orange 4K on Kickstarter"
+    url: "https://3dprintingindustry.com/news/longer-launches-the-orange-4k-on-kickstarter-technical-specifications-and-pricing-178226/"
+    kind: review
+    date: "2020-10-29"
+    note: "Read 2026-12-24."

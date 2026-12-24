@@ -1,0 +1,110 @@
+id: printhero-4k
+brand: sparkmaker
+name: "PrintHero 4K"
+tagline: "Large 4K resin printer with a 13.3 in screen"
+summary: "The PrintHero 4K is a large resin printer with a 13.3 in 4K screen. It prints 293 × 165 × 400 mm. SparkMaker sold it with a colour or a monochrome screen in June 2021."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: colour
+    name: "Colour screen"
+    differences: "US$1,699 in June 2021."
+    sources: [ printhero-shop ]
+  - id: mono
+    name: "Monochrome screen"
+    differences: "US$1,999 in June 2021."
+    sources: [ printhero-shop ]
+released:
+  value: "2021-06"
+  display: "By June 2021"
+  confidence: sourced
+  sources: [ printhero-shop ]
+  note: "No launch date was found. The shop page was saved on 25 June 2021."
+price:
+  value: 1699
+  display: "US$1,699 (June 2021)"
+  confidence: sourced
+  sources: [ printhero-shop ]
+  note: "US$1,999 with the monochrome screen."
+key_facts:
+  - value: "293 × 165 × 400"
+    label: "build volume, mm"
+  - value: "13.3 in"
+    label: "4K screen"
+  - value: "US$1,699"
+    label: "in 2021"
+specs:
+  build_volume:
+    value: { x: 293, y: 165, z: 400 }
+    display: "293 × 165 × 400 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ printhero-page, printhero-shop ]
+  resin:
+    value: "Most 405 nm resins"
+    confidence: sourced
+    sources: [ printhero-shop ]
+    note: "The vat holds 3 kg (source printhero-page)."
+  light_source:
+    value: "UV LEDs with parallel light"
+    confidence: sourced
+    sources: [ printhero-shop ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ printhero-shop ]
+  xy_resolution:
+    confidence: needs-source
+    note: "SparkMaker’s page says “4K/10 μm”, which does not fit a 293 mm wide 4K screen as a pixel size."
+  screen:
+    value: "13.3 in LCD, 4K, colour or monochrome"
+    confidence: sourced
+    sources: [ printhero-shop ]
+  layer_height:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  max_speed:
+    value: 30
+    display: "30 mm/h"
+    unit: "mm/h"
+    confidence: sourced
+    sources: [ printhero-page, printhero-shop ]
+  connectivity:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  weight:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  footprint:
+    confidence: needs-source
+    note: "Not in the pages we read."
+electronics:
+  display:
+    value: "5 in touchscreen"
+    confidence: sourced
+    sources: [ printhero-shop ]
+  motion:
+    value: "Two linear rails and ball screws on Z"
+    confidence: sourced
+    sources: [ printhero-page, printhero-shop ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: printhero-page
+    title: "sparkmaker3d.com: PrintHero 4K (archived 25 Jun 2021)"
+    url: "https://web.archive.org/web/20210625140616/https://sparkmaker3d.com/pages/printhero-4k"
+    kind: manufacturer
+    date: "2021-06-25"
+    note: "Read 2026-12-24."
+  - id: printhero-shop
+    title: "sparkmaker3d.com: PrintHero 4K in the shop (archived 25 Jun 2021)"
+    url: "https://web.archive.org/web/20210625122905/https://sparkmaker3d.com/products/printhero-4k-1"
+    kind: manufacturer
+    date: "2021-06-25"
+    note: "Read 2026-12-24."

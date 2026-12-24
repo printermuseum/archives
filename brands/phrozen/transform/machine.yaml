@@ -1,0 +1,122 @@
+id: transform
+brand: phrozen
+name: "Transform"
+tagline: "Tall printer with changeable screens"
+summary: "The Transform is a tall resin printer with changeable screens. One 13.3 in screen gives a large plate. Two 5.5 in screens side by side give two small plates with finer pixels. It prints up to 400 mm tall."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: fast
+    name: "Transform Fast"
+    differences: "With a 13.3 in monochrome screen, US$2,699.99 in September 2020."
+    sources: [ transform-page ]
+released:
+  value: "2018-12"
+  display: "December 2018 (Kickstarter)"
+  confidence: sourced
+  sources: [ transform-make, transform-specs ]
+  note: "The campaign had ended by 30 January 2019, with US$375,823."
+price:
+  value: 1999.99
+  display: "US$1,999.99 (September 2020)"
+  confidence: sourced
+  sources: [ transform-page ]
+key_facts:
+  - value: "292 × 165 × 400"
+    label: "build volume, mm"
+  - value: "13.3 in"
+    label: "or two 5.5 in screens"
+  - value: "US$1,999.99"
+    label: "in 2020"
+specs:
+  build_volume:
+    value: { x: 292, y: 165, z: 400 }
+    display: "292 × 165 × 400 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ transform-specs, transform-page ]
+    note: "With the 13.3 in screen. Phrozen gives 11.5 × 6.5 × 15.75 in. With the two 5.5 in screens each plate is 4.97 × 2.68 × 15.75 in."
+  resin:
+    value: "Phrozen’s resins and those of other makers"
+    confidence: sourced
+    sources: [ transform-page ]
+  light_source:
+    value: "ParaLED matrix of LEDs"
+    confidence: sourced
+    sources: [ transform-specs ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ transform-specs ]
+  xy_resolution:
+    value: 76
+    display: "76 µm (13.3 in screen), 47 µm (5.5 in screens)"
+    unit: "µm"
+    confidence: sourced
+    sources: [ transform-page, transform-specs ]
+  screen:
+    value: "13.3 in 4K LCD, or two 5.5 in 2K LCDs"
+    confidence: sourced
+    sources: [ transform-specs, transform-page ]
+    note: "The Standard version has a colour screen, the Fast version a monochrome one."
+  layer_height:
+    confidence: needs-source
+    note: "The review gives 10 µm on Z, but no range of layers."
+  max_speed:
+    value: "10 mm/h (Standard), 40 mm/h (Fast)"
+    confidence: sourced
+    sources: [ transform-page ]
+  connectivity:
+    value: "USB, LAN and Wi-Fi"
+    confidence: sourced
+    sources: [ transform-specs ]
+  weight:
+    value: "33 kg (72.75 lb)"
+    confidence: sourced
+    sources: [ transform-specs ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: "385 × 356 × 617 mm"
+        display: "15.16 × 14.02 × 24.29 in"
+        sources: [ transform-specs ]
+      - value: "378 × 348 × 610 mm"
+        display: "14.9 × 13.7 × 24 in"
+        sources: [ transform-page ]
+    note: "Phrozen’s shop rounds, or the printer changed after the Kickstarter."
+electronics:
+  display:
+    value: "5 in touchscreen"
+    confidence: sourced
+    sources: [ transform-specs ]
+  motion:
+    value: "Ball screw and two linear rails on Z"
+    confidence: sourced
+    sources: [ transform-specs ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: transform-page
+    title: "phrozen3d.com: Transform (archived 22 Sep 2020)"
+    url: "https://web.archive.org/web/20200922115626/https://phrozen3d.com/products/transform-resin-3d-printer-phrozen"
+    kind: manufacturer
+    date: "2020-09-22"
+    note: "Read 2026-12-24."
+  - id: transform-specs
+    title: "All3DP: Phrozen Transform, review the specs"
+    url: "https://all3dp.com/1/phrozen-transform-review-lcd-3d-printer-specs/"
+    kind: review
+    date: "2019-01-30"
+    note: "Its figures come from the Kickstarter page. Read 2026-12-24."
+  - id: transform-make
+    title: "Make: Cool crowdfunding, December 2018"
+    url: "https://makezine.com/article/maker-news/cool-crowdfunding-lidar-spinning-on-the-go-big-sla-printing/"
+    kind: review
+    date: "2018-12-17"
+    note: "Read 2026-12-24."

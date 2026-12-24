@@ -1,0 +1,167 @@
+id: halot-one
+brand: creality
+name: "Halot-One"
+aliases: [ "HALOT-ONE", "CL-60" ]
+tagline: "Creality’s 2021 entry resin printer, with an even light source"
+summary: "The Halot-One was the entry model of Creality’s Halot line in 2021. It replaced the usual grid of LEDs with what Creality calls an integral light source, which uses reflection and refraction to spread the light evenly. It has Wi-Fi."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  confidence: disputed
+  values:
+    - value: "2021-05"
+      display: "May 2021"
+      sources: [ launch-halot-lite ]
+    - value: "2021-06"
+      display: "June 2021"
+      sources: [ halot-one-plus-shop ]
+  note: "The shop took orders in April 2021, with shipping planned for mid-May (source halot-one-shop)."
+price:
+  value: 259
+  display: "US$259 (2021)"
+  confidence: sourced
+  sources: [ launch-halot-one, halot-one-sales ]
+  note: "A shop took orders at US$199 before launch (source halot-one-shop). Creality’s shop asked US$289 in May 2022."
+successor: halot-one-plus
+key_facts:
+  - value: "127 × 80 × 160"
+    label: "build volume, mm"
+  - value: "50 µm"
+    label: "pixel size"
+  - value: "US$259"
+    label: "in 2021"
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value: { x: 127, y: 80, z: 160 }
+        display: "127 × 80 × 160 mm"
+        sources: [ halot-one-store, launch-halot-one, halot-one-sales ]
+      - value: { x: 128, y: 81, z: 160 }
+        display: "128 × 81 × 160 mm"
+        sources: [ halot-table ]
+    note: "Creality’s later comparison table rounds up."
+  bed:
+    value: "Magnetic build plate that bends to release the print"
+    confidence: sourced
+    sources: [ halot-one-store ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ halot-one-store ]
+  light_source:
+    value: "Integral light source 1.0, 3200 µW/cm²"
+    confidence: sourced
+    sources: [ halot-table ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ halot-one-store ]
+  xy_resolution:
+    value: 50
+    display: "50 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ halot-one-store, halot-table ]
+  screen:
+    value: "5.96 in monochrome LCD, 2560 × 1620 (2K)"
+    confidence: sourced
+    sources: [ halot-table, halot-one-sales ]
+  layer_height:
+    confidence: disputed
+    values:
+      - value: 0.01
+        display: "10 to 200 µm"
+        sources: [ halot-one-store ]
+      - value: 0.05
+        display: "50 to 150 µm"
+        sources: [ halot-table ]
+    note: "Creality’s shop page and its later comparison table differ."
+  max_speed:
+    value: "1 to 4 s per layer"
+    confidence: sourced
+    sources: [ halot-one-store ]
+    note: "Creality’s later comparison table gives 60 mm/h (source halot-table)."
+  connectivity:
+    value: "USB drive, Wi-Fi and Creality Cloud"
+    confidence: sourced
+    sources: [ halot-one-store, halot-table ]
+  weight:
+    value: "7.1 kg"
+    confidence: sourced
+    sources: [ halot-one-store, halot-table ]
+  footprint:
+    value: "221 × 221 × 404 mm"
+    confidence: sourced
+    sources: [ halot-one-store, halot-table, halot-one-sales ]
+electronics:
+  mcu:
+    value: "ARM Cortex-M4"
+    confidence: sourced
+    sources: [ halot-one-store, launch-halot-one ]
+  display:
+    value: "5 in touchscreen"
+    confidence: sourced
+    sources: [ halot-one-store, launch-halot-one ]
+  motion:
+    value: "Single linear rail and T-type screw on Z"
+    confidence: sourced
+    sources: [ halot-one-plus-shop ]
+  psu:
+    value: "100 W rated power"
+    confidence: sourced
+    sources: [ halot-one-store ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Halot Box, ChiTuBox or Lychee."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Wi-Fi."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: halot-table
+    title: "store.creality.com: Halot series parameter comparison (archived 6 Feb 2023)"
+    url: "https://web.archive.org/web/20230206202620/https://store.creality.com/blog/creality-halot-series-resin-printers-parameter-comparison"
+    kind: manufacturer
+    date: "2023-02-06"
+    note: "Read 2026-12-24."
+  - id: halot-one-store
+    title: "store.creality.com: Halot-One (archived 18 May 2022)"
+    url: "https://web.archive.org/web/20220518030939/https://store.creality.com/products/halot-one-resin-3d-printer"
+    kind: manufacturer
+    date: "2022-05-18"
+    note: "Read 2026-12-24."
+  - id: halot-one-shop
+    title: "creality3dofficial.com: Halot-One CL-60 (archived 12 Apr 2021)"
+    url: "https://web.archive.org/web/20210412033631/https://www.creality3dofficial.com/products/halot-one-cl-60-resin-3d-printer"
+    kind: listing
+    date: "2021-04-12"
+    note: "Read 2026-12-24."
+  - id: launch-halot-one
+    title: "3D Printing Industry: Creality on the Halot-One"
+    url: "https://3dprintingindustry.com/news/creality-hails-halot-one-as-the-dark-horse-of-desktop-sla-3d-printing-191997/"
+    kind: review
+    date: "2021-06-28"
+    note: "Read 2026-12-24."
+  - id: halot-one-sales
+    title: "3D Printing Industry: Creality reports on the Halot-One launch"
+    url: "https://3dprintingindustry.com/news/creality-reports-great-success-with-halot-one-3d-printer-launch-193910/"
+    kind: review
+    date: "2021-08-04"
+    note: "Read 2026-12-24."
+  - id: halot-one-plus-shop
+    title: "creality3dofficial.com: Halot-One Plus (archived 16 Feb 2022)"
+    url: "https://web.archive.org/web/20220216183928/https://www.creality3dofficial.com/products/halot-one-plus-3d-printer"
+    kind: listing
+    date: "2022-02-16"
+    note: "Read 2026-12-24."
+  - id: launch-halot-lite
+    title: "3D Printing Industry: Creality unveils the Halot-Lite"
+    url: "https://3dprintingindustry.com/news/creality-unveils-new-large-format-halot-lite-3d-printer-technical-specifications-and-pricing-196922/"
+    kind: review
+    date: "2021-09-30"
+    note: "Read 2026-12-24."

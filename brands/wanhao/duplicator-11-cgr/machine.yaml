@@ -1,0 +1,102 @@
+id: duplicator-11-cgr
+brand: wanhao
+name: "Duplicator 11 CGR"
+aliases: [ "CGR", "D11" ]
+tagline: "Large 4K resin printer"
+summary: "The Duplicator 11 CGR is a large resin printer that Wanhao sold in early 2021. It has an 8.9 in 4K screen and prints up to 192 × 120 × 180 mm. Wanhao’s shop just calls it the CGR."
+process: resin-lcd
+kinematics: resin-vat
+kinematics_note: "Wanhao’s page calls it a DLP printer, but it has an LCD and no projector."
+released:
+  value: "2021-01"
+  display: "By January 2021"
+  confidence: sourced
+  sources: [ cgr-page ]
+  note: "No launch date was found."
+price:
+  value: 545
+  display: "US$545 (January 2021)"
+  confidence: sourced
+  sources: [ cgr-page ]
+key_facts:
+  - value: "192 × 120 × 180"
+    label: "build volume, mm"
+  - value: "8.9 in"
+    label: "4K screen"
+  - value: "US$545"
+    label: "in 2021"
+specs:
+  build_volume:
+    value: { x: 192, y: 120, z: 180 }
+    display: "192 × 120 × 180 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ cgr-page ]
+  bed_levelling:
+    value: "Levelled before printing, with a built-in monitor"
+    confidence: sourced
+    sources: [ cgr-page ]
+    note: "The page does not explain how the monitor works."
+  resin:
+    value: "405 nm resin"
+    confidence: sourced
+    sources: [ cgr-page ]
+  light_source:
+    value: "150 W LED array"
+    confidence: sourced
+    sources: [ cgr-page ]
+    note: "The page gives 90 % evenness."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ cgr-page ]
+  xy_resolution:
+    value: 75
+    display: "75 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ cgr-page ]
+    note: "Printed on the page. 192 mm across a 3840-pixel 4K screen would be 50 µm."
+  screen:
+    value: "8.9 in masking LCD (4K)"
+    confidence: sourced
+    sources: [ cgr-page ]
+    note: "The page does not say whether it is monochrome."
+  layer_height:
+    confidence: needs-source
+    note: "The page gives 10 µm accuracy on Z, but no range of layers."
+  max_speed:
+    confidence: disputed
+    values:
+      - value: "10 to 40 mm/h"
+        sources: [ cgr-page ]
+      - value: "60 mm/h"
+        sources: [ cgr-page ]
+    note: "The page gives both: 10 to 40 mm/h as the printing speed and up to 60 mm/h as the maximum."
+  weight:
+    value: "22 kg"
+    confidence: sourced
+    sources: [ cgr-page ]
+  footprint:
+    confidence: needs-source
+    note: "The page only gives the size of the box: 470 × 460 × 575 mm (source cgr-page)."
+electronics:
+  motion:
+    value: "Ball screw and two linear guides on Z"
+    confidence: sourced
+    sources: [ cgr-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: cgr-page
+    title: "wanhao.store: Resin 3D Printer CGR (archived 21 Jan 2021)"
+    url: "https://web.archive.org/web/20210121021644/https://wanhao.store/products/wanahao-resin-3d-printer-cgr-use-4k-8-9inch-lcd-with-high-resolution"
+    kind: manufacturer
+    date: "2021-01-21"
+    note: "Read 2026-12-24."

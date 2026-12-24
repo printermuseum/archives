@@ -1,0 +1,125 @@
+id: gk3
+brand: uniformation
+name: "GK3"
+tagline: "16K resin printer that heats and refills itself"
+summary: "The GK3 is a 16K resin printer that heats the resin and refills the vat by itself. A camera shows the print in an app. It comes with a lead screw as the GK3T or with a ball screw as the GK3B."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: gk3t
+    name: "GK3T"
+    differences: "With a T-type lead screw on Z."
+    sources: [ gk3-table, gk3-guide ]
+  - id: gk3b
+    name: "GK3B"
+    differences: "With a ball screw on Z, for printers that run day and night."
+    sources: [ gk3-table, gk3-guide ]
+released:
+  value: "2025-07"
+  display: "By July 2025"
+  confidence: sourced
+  sources: [ gk3-page ]
+  note: "No launch date was found."
+price:
+  value: 649.99
+  display: "US$649.99 (July 2025)"
+  confidence: sourced
+  sources: [ gk3-page ]
+predecessor: gktwo
+key_facts:
+  - value: "211 × 118 × 240"
+    label: "build volume, mm"
+  - value: "14 × 19 µm"
+    label: "pixel size"
+  - value: "US$649.99"
+    label: "in 2025"
+specs:
+  build_volume:
+    value: { x: 211, y: 118, z: 240 }
+    display: "211 × 118 × 240 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ gk3-table ]
+  resin:
+    value: "Standard, water-washable and ABS-like resins"
+    confidence: sourced
+    sources: [ gk3-table ]
+    note: "The machine heats the resin to 25 or 30 °C and refills the vat from a bottle."
+  light_source:
+    value: "COB light, 4600 to 5600 µW/cm²"
+    confidence: sourced
+    sources: [ gk3-table ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ gk3-table ]
+  xy_resolution:
+    value: 14
+    display: "14 × 19 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ gk3-table, gk3-guide ]
+  screen:
+    value: "Monochrome LCD, 15120 × 6230 (16K)"
+    confidence: sourced
+    sources: [ gk3-table ]
+  layer_height:
+    value: 0.03
+    display: "30 to 100 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ gk3-table ]
+    note: "The table lists 0.03, 0.05 and 0.1 mm."
+  max_speed:
+    confidence: needs-source
+    note: "UniFormation gives 1.5 to 2.5 seconds per 50 µm layer, no speed."
+  connectivity:
+    value: "USB, Wi-Fi and Ethernet"
+    confidence: sourced
+    sources: [ gk3-table ]
+  weight:
+    confidence: needs-source
+    note: "Not in the pages we read."
+  footprint:
+    value: "392 × 332 × 520 mm"
+    confidence: sourced
+    sources: [ gk3-table ]
+electronics:
+  motion:
+    value: "Lead screw (GK3T) or ball screw (GK3B) on Z"
+    confidence: sourced
+    sources: [ gk3-table ]
+  psu:
+    value: "130 W for printing, 120 W for heating"
+    confidence: sourced
+    sources: [ gk3-table ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in UniFormation Slicer, ChiTuBox or Lychee."
+    alive: true
+  - step: "Print"
+    text: "Print from USB or over the network. An app shows the 720p camera."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gk3-page
+    title: "uniformation3d.com: GK3 (archived 14 Jul 2025)"
+    url: "https://web.archive.org/web/20250714123249/https://uniformation3d.com/products/uniformation-3d-resin-printer-gk3"
+    kind: manufacturer
+    date: "2025-07-14"
+    note: "Read for the price. Its text has no table of specs. Read 2026-12-24."
+  - id: gk3-table
+    title: "uniformation3d.com: comparison of the GK3, GK3 Pro and GK3 Ultra (archived 23 Oct 2026)"
+    url: "https://web.archive.org/web/20261023142828/https://uniformation3d.com/products/uniformation-gk3-t-bundle"
+    kind: manufacturer
+    date: "2026-10-23"
+    note: "Read 2026-12-24."
+  - id: gk3-guide
+    title: "uniformation3d.com: guide to the GK3 series (archived 1 Jan 2026)"
+    url: "https://web.archive.org/web/20260101071615/https://uniformation3d.com/blogs/news/choose-your-perfect-match-the-ultimate-guide-to-uniformation-gk3-series"
+    kind: manufacturer
+    date: "2026-01-01"
+    note: "Posted on 29 December 2025. Read 2026-12-24."

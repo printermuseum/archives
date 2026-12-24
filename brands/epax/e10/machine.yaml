@@ -1,0 +1,162 @@
+id: e10
+brand: epax
+name: "E10"
+tagline: "Mid-sized printer made to take larger screens"
+summary: "The E10 is EPAX’s cheaper mid-sized printer of 2020. It has an 8.9 in 4K monochrome screen, and room for a 10.1 in one. EPAX later sold it with 5K, 8K, 14K and 16K screens."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: e10-5k
+    name: "E10-5K"
+    differences: "10.1 in 5K monochrome screen, 4920 × 2880. EPAX gives 221 × 130 × 250 mm here and 216 × 135 × 250 mm on the E10 page. US$1,129 in September 2021."
+    sources: [ e10-5k-page, e10-page ]
+  - id: e10-8k
+    name: "E10-8K"
+    differences: "10.1 in 8K monochrome screen with 28.5 µm pixels. Prints 218.88 × 123.12 × 250 mm. US$939 in July 2022."
+    sources: [ e10-8k-page ]
+  - id: e10-14kw
+    name: "E10-14KW"
+    differences: "10.1 in 14K monochrome screen with 16.8 µm pixels, Wi-Fi and a 5 in touchscreen. Prints 223.78 × 126.98 × 240 mm. US$599 in April 2024."
+    sources: [ e10-14k-page ]
+  - id: e10-16k
+    name: "E10-16K"
+    differences: "10.1 in 16K monochrome screen with 14 × 19 µm pixels and Wi-Fi. Prints 211 × 118 × 240 mm. US$699 in March 2025."
+    sources: [ e10-16k-page ]
+released:
+  value: "2020-10"
+  display: "October 2020 (pre-order)"
+  confidence: sourced
+  sources: [ e10-page ]
+  note: "Pre-orders were planned to start on 8 October 2020."
+price:
+  value: 519
+  display: "US$519 (October 2020)"
+  confidence: sourced
+  sources: [ e10-page ]
+  note: "About US$700 in March 2021 (source e10-specs)."
+key_facts:
+  - value: "192 × 120 × 250"
+    label: "build volume, mm"
+  - value: "51 µm"
+    label: "pixel size"
+  - value: "US$519"
+    label: "in 2020"
+specs:
+  build_volume:
+    value: { x: 192, y: 120, z: 250 }
+    display: "192 × 120 × 250 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ e10-page, e10-specs ]
+  bed:
+    value: "Metal plate in a moulded holder"
+    confidence: sourced
+    sources: [ e10-page, e10-specs ]
+  bed_levelling:
+    value: "By hand"
+    confidence: sourced
+    sources: [ e10-specs ]
+  resin:
+    value: "405 nm resin"
+    confidence: sourced
+    sources: [ e10-page ]
+  light_source:
+    value: "Parallel light"
+    confidence: sourced
+    sources: [ e10-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ e10-page ]
+  xy_resolution:
+    value: 51
+    display: "51 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ e10-specs ]
+  screen:
+    value: "8.9 in monochrome LCD, 3840 × 2400 (4K)"
+    confidence: sourced
+    sources: [ e10-page, e10-specs ]
+  layer_height:
+    value: 0.01
+    display: "10 to 100 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ e10-page ]
+  max_speed:
+    confidence: needs-source
+    note: "Neither EPAX nor the review gives it for the 4K model. EPAX gives up to 100 mm/h for the 5K and 8K ones."
+  connectivity:
+    value: "USB and Ethernet"
+    confidence: sourced
+    sources: [ e10-page, e10-specs ]
+  weight:
+    value: "15.5 kg"
+    confidence: sourced
+    sources: [ e10-page, e10-specs ]
+  footprint:
+    value: "330 × 312 × 525 mm"
+    confidence: sourced
+    sources: [ e10-page, e10-specs ]
+electronics:
+  mainboard:
+    value: "Standard ChiTu board"
+    confidence: sourced
+    sources: [ e10-page, e10-specs ]
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ e10-page ]
+  motion:
+    value: "Lead screw and two linear rails on Z"
+    confidence: sourced
+    sources: [ e10-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Ethernet."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: e10-page
+    title: "epax3d.com: E10 (archived 20 Oct 2020)"
+    url: "https://web.archive.org/web/20201020195404/https://epax3d.com/products/epax-e10-uv-lcd-3d-printer"
+    kind: manufacturer
+    date: "2020-10-20"
+    note: "Read 2026-12-24."
+  - id: e10-5k-page
+    title: "epax3d.com: E10-5K (archived 17 Sep 2021)"
+    url: "https://web.archive.org/web/20210917004756/https://epax3d.com/products/e10-5k-10-1-uv-lcd-mono-printer"
+    kind: manufacturer
+    date: "2021-09-17"
+    note: "Read 2026-12-24."
+  - id: e10-8k-page
+    title: "epax3d.com: E10-8K (archived 4 Jul 2022)"
+    url: "https://web.archive.org/web/20220704025752/https://epax3d.com/products/e10-8k-printer"
+    kind: manufacturer
+    date: "2022-07-04"
+    note: "Read 2026-12-24."
+  - id: e10-14k-page
+    title: "epax3d.com: E10-14KW (archived 17 Apr 2024)"
+    url: "https://web.archive.org/web/20240417162029/https://epax3d.com/products/epax-e10-14k-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2024-04-17"
+    note: "Read 2026-12-24."
+  - id: e10-16k-page
+    title: "epax3d.com: E10-16K (archived 19 Mar 2025)"
+    url: "https://web.archive.org/web/20250319003337/https://epax3d.com/products/epax-e10-10-1-16k-mono-lcd-3d-printer-new-release"
+    kind: manufacturer
+    date: "2025-03-19"
+    note: "Read 2026-12-24."
+  - id: e10-specs
+    title: "All3DP: Epax E10 specs, price and release"
+    url: "https://all3dp.com/1/epax-e10-review-3d-printer-specs/"
+    kind: review
+    date: "2021-03-20"
+    note: "Read 2026-12-24."

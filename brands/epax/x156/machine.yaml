@@ -1,0 +1,114 @@
+id: x156
+brand: epax
+name: "X156"
+tagline: "Very large printer with a 15.6 in screen"
+summary: "The X156 is a very large resin printer from 2020. It has a 15.6 in 4K colour screen and prints 345 × 194 × 400 mm. EPAX says it is not a first resin printer. The X160 took its place."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: 13-3-mono
+    name: "X156 with a 13.3 in monochrome screen"
+    differences: "Prints 293 × 165 × 400 mm with pixels of about 80 µm."
+    sources: [ x156-page ]
+released:
+  value: "2020-10"
+  display: "By October 2020"
+  confidence: sourced
+  sources: [ x156-page ]
+  note: "No launch date was found. The review gives 2021."
+price:
+  value: 2999
+  display: "US$2,999 (October 2020)"
+  confidence: sourced
+  sources: [ x156-page ]
+  note: "About US$2,800 in June 2021 (source x156-specs)."
+successor: x160
+key_facts:
+  - value: "345 × 194 × 400"
+    label: "build volume, mm"
+  - value: "90 µm"
+    label: "pixel size"
+  - value: "US$2,999"
+    label: "in 2020"
+specs:
+  build_volume:
+    value: { x: 345, y: 194, z: 400 }
+    display: "345 × 194 × 400 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ x156-page, x156-specs ]
+  bed_levelling:
+    value: "Levelled at the factory; by hand after that"
+    confidence: sourced
+    sources: [ x156-specs ]
+  resin:
+    value: "405 nm resin"
+    confidence: sourced
+    sources: [ x156-specs ]
+  light_source:
+    confidence: needs-source
+    note: "Neither EPAX’s page nor the review describes the lamp."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ x156-specs ]
+  xy_resolution:
+    value: 90
+    display: "90 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ x156-page, x156-specs ]
+  screen:
+    value: "15.6 in colour LCD, 3840 × 2160 (4K)"
+    confidence: sourced
+    sources: [ x156-page, x156-specs ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ x156-page ]
+  max_speed:
+    confidence: needs-source
+    note: "The review lists it as not available."
+  connectivity:
+    value: "USB and Ethernet"
+    confidence: sourced
+    sources: [ x156-specs ]
+  weight:
+    value: "45 kg"
+    confidence: sourced
+    sources: [ x156-specs ]
+  footprint:
+    value: "508 × 431 × 787 mm"
+    confidence: sourced
+    sources: [ x156-specs ]
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ x156-specs ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Ethernet."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x156-page
+    title: "epax3d.com: X156 (archived 20 Oct 2020)"
+    url: "https://web.archive.org/web/20201020200500/https://epax3d.com/products/epax-x156-uv-lcd-3d-printer"
+    kind: manufacturer
+    date: "2020-10-20"
+    note: "Read 2026-12-24."
+  - id: x156-specs
+    title: "All3DP: Epax X156 specs, price and release"
+    url: "https://all3dp.com/1/epax-x156-review-3d-printer-specs/"
+    kind: review
+    date: "2021-06-30"
+    note: "Read 2026-12-24."

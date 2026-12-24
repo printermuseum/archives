@@ -1,0 +1,178 @@
+id: x1
+brand: epax
+name: "X1"
+tagline: "Small steel resin printer, EPAX’s first"
+summary: "The X1 was EPAX’s first printer, on sale by July 2019. It is a small steel machine with a 5.5 in 2K colour screen. EPAX later sold it with monochrome screens of up to 9K."
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: x1-n
+    name: "X1-N"
+    differences: "With a new ChiTu mainboard, which reads CTB files."
+    sources: [ x1-dj-page ]
+  - id: x1-dj
+    name: "X1-DJ"
+    differences: "For dental and jewellery work, with a parallel matrix light. US$559 in September 2020."
+    sources: [ x1-dj-page ]
+  - id: x1k
+    name: "X1K"
+    differences: "6 in 2K monochrome screen with 51 µm pixels. Prints 130.56 × 82.62 × 155 mm. US$599 in December 2020."
+    sources: [ x1k-page ]
+  - id: x1-4k
+    name: "X1-4K"
+    differences: "5.5 in 4K monochrome screen with 31.5 µm pixels. US$659 in April 2021."
+    sources: [ x1-4k-page ]
+  - id: x1-4ks
+    name: "X1-4KS"
+    differences: "6.6 in 4K monochrome screen with 35 µm pixels. Prints 143.43 × 89.66 × 155 mm. USB only. US$799 in December 2021."
+    sources: [ x1-4ks-page ]
+  - id: x1-9k
+    name: "X1-9K"
+    differences: "6.8 in 9K monochrome screen with 18 µm pixels. Prints 153.36 × 77.76 × 150 mm. USB only. US$799 in March 2025."
+    sources: [ x1-9k-page ]
+released:
+  value: "2019-07"
+  display: "By July 2019"
+  confidence: sourced
+  sources: [ x1-page ]
+  note: "No launch date was found."
+price:
+  value: 499
+  display: "US$499 (July 2019)"
+  confidence: sourced
+  sources: [ x1-page ]
+key_facts:
+  - value: "115 × 65 × 155"
+    label: "build volume, mm"
+  - value: "47 µm"
+    label: "pixel size"
+  - value: "US$499"
+    label: "in 2019"
+specs:
+  build_volume:
+    value: { x: 115, y: 65, z: 155 }
+    display: "115 × 65 × 155 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ x1-page, x1-specs ]
+  bed:
+    value: "Sanded build plate on a four-point mount"
+    confidence: sourced
+    sources: [ x1-page ]
+  bed_levelling:
+    value: "Levelled at the factory"
+    confidence: sourced
+    sources: [ x1-page ]
+  resin:
+    value: "405 nm resin"
+    confidence: sourced
+    sources: [ x1-page ]
+  light_source:
+    value: "Matrix of 50 LEDs, run at 40 W"
+    confidence: sourced
+    sources: [ x1-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ x1-page ]
+  xy_resolution:
+    value: 47
+    display: "47 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ x1-page, x1-specs ]
+  screen:
+    value: "5.5 in colour LCD, 2560 × 1440 (2K)"
+    confidence: sourced
+    sources: [ x1-page ]
+  layer_height:
+    confidence: needs-source
+    note: "EPAX gives 10 µm as the finest layer, but no range."
+  max_speed:
+    confidence: needs-source
+    note: "The review gives 6 to 7 seconds per layer. EPAX gives no speed."
+  connectivity:
+    value: "USB drive; Ethernet on the X1-N"
+    confidence: sourced
+    sources: [ x1-dj-page, x1-page ]
+    note: "EPAX’s page of 2019 does not mention Ethernet."
+  weight:
+    confidence: needs-source
+    note: "EPAX only gives it for later versions."
+  footprint:
+    confidence: needs-source
+    note: "EPAX only gives it for the X1-9K: 300 × 250 × 395 mm (source x1-9k-page)."
+electronics:
+  mainboard:
+    value: "ChiTu board"
+    confidence: sourced
+    sources: [ x1-dj-page ]
+    note: "The X1-N, sold in 2020, has a newer one than the first X1."
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ x1-page ]
+  motion:
+    value: "Lead screw and two steel rods on Z"
+    confidence: sourced
+    sources: [ x1-page ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in ChiTuBox."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Ethernet."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x1-page
+    title: "epax3d.com: EPAX X1 (archived 13 Jul 2019)"
+    url: "https://web.archive.org/web/20190713180108/https://epax3d.com/products/epax-printer"
+    kind: manufacturer
+    date: "2019-07-13"
+    note: "Read 2026-12-24."
+  - id: x1-dj-page
+    title: "epax3d.com: X1-DJ (archived 23 Sep 2020)"
+    url: "https://web.archive.org/web/20200923212301/https://epax3d.com/products/epax-x1-dj"
+    kind: manufacturer
+    date: "2020-09-23"
+    note: "Read 2026-12-24."
+  - id: x1k-page
+    title: "epax3d.com: X1K (archived 1 Dec 2020)"
+    url: "https://web.archive.org/web/20201201020558/https://epax3d.com/products/epax-x1k-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2020-12-01"
+    note: "Read 2026-12-24."
+  - id: x1-4k-page
+    title: "epax3d.com: X1-4K (archived 30 Apr 2021)"
+    url: "https://web.archive.org/web/20210430033947/https://epax3d.com/products/epax-x1-4k-5-5-mono-screen-uv-lcd-3d-printer"
+    kind: manufacturer
+    date: "2021-04-30"
+    note: "Read 2026-12-24."
+  - id: x1-4ks-page
+    title: "epax3d.com: X1-4KS (archived 8 Dec 2021)"
+    url: "https://web.archive.org/web/20211208160552/https://epax3d.com/products/epax-x1-4ks-6-6-4k-mono-screen-uv-lcd-3d-printer"
+    kind: manufacturer
+    date: "2021-12-08"
+    note: "Read 2026-12-24."
+  - id: x1-9k-page
+    title: "epax3d.com: X1-9K (archived 18 Mar 2025)"
+    url: "https://web.archive.org/web/20250318231340/https://epax3d.com/products/epax-x1-9k-6-8-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2025-03-18"
+    note: "Read 2026-12-24."
+  - id: x1-specs
+    title: "All3DP: Epax X1, review the specs"
+    url: "https://all3dp.com/1/epax-x1-uv-lcd-resin-review-3d-printer-specs/"
+    kind: review
+    date: "2019-08-25"
+    note: "Read 2026-12-24."
+  - id: x10-specs
+    title: "All3DP: Epax X10, review the specs"
+    url: "https://all3dp.com/1/epax-x10-review-3d-printer-specs/"
+    kind: review
+    date: "2020-02-24"
+    note: "Read 2026-12-24."

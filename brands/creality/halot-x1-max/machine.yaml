@@ -1,0 +1,114 @@
+id: halot-x1-max
+brand: creality
+name: "Halot-X1 Max"
+aliases: [ "HALOT-X1 Max" ]
+tagline: "Large 16K resin printer with a heated chamber"
+summary: "The Halot-X1 Max is a large 16K resin printer of 2026. It prints 350 mm tall in a chamber heated to 40 °C. Four lead screws and four linear rails move the vat and the light, and the build plate stands still."
+process: resin-lcd
+kinematics: resin-vat
+kinematics_note: "The build plate stands still. The vat and the light move down away from it."
+released:
+  value: "2026-10"
+  display: "By October 2026"
+  confidence: sourced
+  sources: [ x1-max-store ]
+  note: "Shown at IFA in September 2026 (source ifa-2026). The shop had it for sale on 27 October 2026."
+price:
+  value: 1799
+  display: "US$1,799 (October 2026)"
+  confidence: sourced
+  sources: [ x1-max-store ]
+key_facts:
+  - value: "302.4 × 161.98 × 350"
+    label: "build volume, mm"
+  - value: "20 × 26 µm"
+    label: "pixel size"
+  - value: "US$1,799"
+    label: "in 2026"
+specs:
+  build_volume:
+    value: { x: 302.4, y: 161.98, z: 350 }
+    display: "302.4 × 161.98 × 350 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ x1-table, x1-max-store ]
+  bed_levelling:
+    value: "No levelling by the user"
+    confidence: sourced
+    sources: [ x1-table ]
+  light_source:
+    value: "Second-generation honeycomb matrix light with zones"
+    confidence: sourced
+    sources: [ x1-table ]
+  xy_resolution:
+    value: 20
+    display: "20 × 26 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ x1-table, x1-max-store ]
+  screen:
+    value: "13.5 in monochrome LCD (16K)"
+    confidence: sourced
+    sources: [ x1-table, x1-max-store ]
+  layer_height:
+    value: 0.03
+    display: "30 to 200 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ x1-table ]
+  max_speed:
+    value: "80 mm/h with 0.2 mm layers"
+    confidence: sourced
+    sources: [ x1-table ]
+  connectivity:
+    value: "USB and 2.4 and 5 GHz Wi-Fi"
+    confidence: sourced
+    sources: [ x1-table ]
+  weight:
+    value: "34.7 kg"
+    confidence: sourced
+    sources: [ x1-table ]
+  footprint:
+    value: "500 × 350 × 692 mm"
+    confidence: sourced
+    sources: [ x1-table ]
+electronics:
+  probe:
+    value: "Checks for residue in the vat and for low resin"
+    confidence: sourced
+    sources: [ x1-table ]
+  motion:
+    value: "Four lead screws and four linear rails"
+    confidence: sourced
+    sources: [ x1-table, x1-max-store ]
+  psu:
+    value: "1350 W rated power"
+    confidence: sourced
+    sources: [ x1-table ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Halot Box, ChiTuBox or Lychee."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive or over Wi-Fi."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x1-table
+    title: "creality.com: Halot-X1 Max, with a table of the three X1 printers"
+    url: "https://www.creality.com/products/halot-x1-max"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: x1-max-store
+    title: "store.creality.com: Halot-X1 Max (archived 27 Oct 2026)"
+    url: "https://web.archive.org/web/20261027185816/https://store.creality.com/products/halot-x1-max-resin-3d-printer"
+    kind: manufacturer
+    date: "2026-10-27"
+    note: "Read 2026-12-24."
+  - id: ifa-2026
+    title: "3D Printing Industry: Creality at IFA 2026"
+    url: "https://3dprintingindustry.com/news/creality-introduces-k3-sparkx-i8-and-new-product-lineup-at-ifa-2026-254664/"
+    kind: review
+    date: "2026-09-15"
+    note: "Read 2026-12-24."

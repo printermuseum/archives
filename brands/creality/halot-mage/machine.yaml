@@ -1,0 +1,137 @@
+id: halot-mage
+brand: creality
+name: "Halot-Mage"
+aliases: [ "HALOT-MAGE", "CL-103L" ]
+tagline: "8K resin printer with a flip-up cover"
+summary: "The Halot-Mage is an 8K resin printer of 2023 with a 10.3 in screen and a cover that flips up. It is the plain model beside the faster Halot-Mage Pro and prints from a USB drive only."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2023-04"
+  display: "April 2023"
+  confidence: sourced
+  sources: [ launch-halot-mage ]
+price:
+  value: 399
+  display: "US$399 (April 2023)"
+  confidence: sourced
+  sources: [ launch-halot-mage ]
+  note: "Creality’s shop took pre-orders at US$329, with US$379 as the full price, on 9 April 2023 (source halot-mage-store)."
+successor: halot-mage-s
+key_facts:
+  - value: "228 × 128 × 230"
+    label: "build volume, mm"
+  - value: "29.7 µm"
+    label: "pixel size"
+  - value: "US$399"
+    label: "at launch"
+specs:
+  build_volume:
+    value: { x: 228, y: 128, z: 230 }
+    display: "228 × 128 × 230 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ halot-mage-store, halot-mage-manual, launch-halot-mage ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ halot-mage-store ]
+  light_source:
+    value: "Integral light source, 5000 µW/cm²"
+    confidence: sourced
+    sources: [ halot-mage-store ]
+    note: "The manual calls it the third generation."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ halot-mage-store ]
+  xy_resolution:
+    value: 29.7
+    display: "29.7 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ halot-mage-store, halot-mage-manual ]
+  screen:
+    value: "10.3 in monochrome LCD, 7680 × 4320 (8K)"
+    confidence: sourced
+    sources: [ halot-mage-store, halot-mage-manual, launch-halot-mage ]
+  layer_height:
+    value: 0.05
+    display: "50 to 150 µm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ halot-mage-store, halot-mage-manual ]
+  max_speed:
+    value: "1 to 5 s per layer"
+    confidence: sourced
+    sources: [ halot-mage-store, halot-mage-manual ]
+  connectivity:
+    value: "USB drive"
+    confidence: sourced
+    sources: [ halot-mage-store ]
+  weight:
+    confidence: disputed
+    values:
+      - value: "12 kg"
+        sources: [ halot-mage-store ]
+      - value: "11.7 kg"
+        sources: [ halot-mage-manual ]
+  footprint:
+    value: "333 × 270 × 608 mm"
+    confidence: sourced
+    sources: [ halot-mage-store, halot-mage-manual ]
+electronics:
+  display:
+    value: "4.3 in colour touchscreen"
+    confidence: sourced
+    sources: [ halot-mage-store ]
+  motion:
+    value: "Dual linear rails on Z"
+    confidence: sourced
+    sources: [ halot-mage-store ]
+  psu:
+    value: "100 W rated power"
+    confidence: sourced
+    sources: [ halot-mage-store, halot-mage-manual ]
+firmware:
+  mainboard:
+    name: "Halot-Mage firmware"
+    version: "V466_2.5"
+    rollback_file: halot-mage-firmware-2-5
+    confidence: sourced
+    sources: [ halot-mage-download ]
+    note: "Offered in December 2026, with an older V465_1.9 of 20 April 2023. The first version is not known."
+workflow:
+  - step: "Slice"
+    text: "Slice the model in Halot Box, ChiTuBox or Lychee."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: halot-mage-store
+    title: "store.creality.com: Halot-Mage (archived 9 Apr 2023)"
+    url: "https://web.archive.org/web/20230409151421/https://store.creality.com/products/halot-mage-8k-resin-3d-printer"
+    kind: manufacturer
+    date: "2023-04-09"
+    note: "Read 2026-12-24."
+  - id: launch-halot-mage
+    title: "3D Printing Industry: Creality unveils the Halot-Mage series"
+    url: "https://3dprintingindustry.com/news/creality-unveils-ground-breaking-halot-mage-series-8k-resin-3d-printers-221873/"
+    kind: review
+    date: "2023-04-28"
+    note: "Read 2026-12-24."
+  - id: halot-mage-manual
+    title: "Creality: Halot-Mage user manual (PDF)"
+    url: "https://cdn.creality.com/ow/official/c93ea5de-7f80-434f-a7a3-dee783a7f66b.pdf"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: halot-mage-download
+    title: "creality.com: Halot-Mage downloads"
+    url: "https://www.creality.com/download/halot-mage-3d-printer"
+    kind: manufacturer
+    note: "Read 2026-12-24."

@@ -27,6 +27,10 @@ story: |
   Creality changed mainboards inside several models without renaming them, for example the 8-bit Melzi-type
   boards and the later 32-bit V4.2.2 on the Ender-3 and Ender-3 Pro. The archive records each board and its
   source rather than picking one. Recent lines such as the K1 and Ender-3 V3 KE run Klipper-based firmware.
+
+  Its resin printers began with the **LD** line, on sale by 2019. The **Halot** line followed in 2021, with an even light
+  source instead of a grid of LEDs. In March 2025 Fabbaloo reported that the Halot line moved to PioCreat, a
+  spin-off by one of Creality's founders. Creality still sells it, and added the Halot-X1 printers in 2025 and 2026.
 links:
   - { title: creality.com, url: "https://www.creality.com", kind: official }
   - { title: Creality3DPrinting on GitHub, url: "https://github.com/Creality3DPrinting", kind: repo }
@@ -64,6 +68,10 @@ series:
   - { id: k3, name: K3, group: K }
   - { id: hi, name: Hi }
   - { id: sermoon, name: Sermoon }
+  - { id: ld, name: LD, group: Resin, summary: "The first resin printers, from 2019." }
+  - { id: halot, name: Halot, group: Resin, summary: "Resin printers from 2021, with an even light source." }
+  - { id: halot-mage, name: Halot-Mage, group: Resin, summary: "8K and 14K printers of 2023 and 2024." }
+  - { id: halot-x1, name: Halot-X1, group: Resin, summary: "Printers of 2025 and 2026." }
 family:
   - { name: CR-10, machine: cr-10, years: "2016", series: cr-10 }
   - { name: CR-10 S4, series: cr-10, larger: true }
@@ -109,6 +117,28 @@ family:
   - { name: K3, years: "2026", series: k3 }
   - { name: Ender 3 V3 Neo, years: "2026", series: ender-3 }
   - { name: Ender 3 V3 Mega, years: "2026", series: ender-3, larger: true }
+  - { name: LD-001, machine: ld-001, years: "2019", series: ld }
+  - { name: LD-002, machine: ld-002, years: "2019", series: ld }
+  - { name: LD-002R, machine: ld-002r, years: "2020", series: ld }
+  - { name: LD-002H, machine: ld-002h, years: "2020", series: ld, note: "Monochrome screen" }
+  - { name: LD-003, machine: ld-003, years: "2019", series: ld, larger: true }
+  - { name: LD-006, machine: ld-006, years: "2020", series: ld, larger: true }
+  - { name: Halot-One, machine: halot-one, years: "2021", series: halot }
+  - { name: Halot-One Pro, machine: halot-one-pro, years: "2022", series: halot }
+  - { name: Halot-One Plus, machine: halot-one-plus, years: "2022", series: halot }
+  - { name: Halot R6, machine: halot-r6, years: "2024", series: halot }
+  - { name: Halot-Sky, machine: halot-sky, years: "2021", series: halot, larger: true }
+  - { name: Halot-Lite, machine: halot-lite, years: "2021", series: halot, larger: true }
+  - { name: Halot-Ray, machine: halot-ray, years: "2022", series: halot, larger: true }
+  - { name: Halot-Max, machine: halot-max, years: "2021", series: halot, larger: true }
+  - { name: Halot-Sky Plus, series: halot, note: "No Creality page was found under this name. A Halot-Sky 2022 is on the Halot-Sky page.", larger: true }
+  - { name: Halot-Play, years: "2024", series: halot, note: "8.9 in 4K screen. Its shop page has no text specs.", larger: true }
+  - { name: Halot-Mage, machine: halot-mage, years: "2023", series: halot-mage }
+  - { name: Halot-Mage Pro, machine: halot-mage-pro, years: "2023", series: halot-mage }
+  - { name: Halot-Mage S, machine: halot-mage-s, years: "2024", series: halot-mage }
+  - { name: Halot-X1, machine: halot-x1, years: "2025", series: halot-x1 }
+  - { name: Halot-X1 Neo, machine: halot-x1-neo, years: "2026", series: halot-x1 }
+  - { name: Halot-X1 Max, machine: halot-x1-max, years: "2026", series: halot-x1, larger: true }
 maintainers: [ ray ]
 sources:
   - id: wiki-creality
@@ -116,3 +146,26 @@ sources:
     url: "https://en.wikipedia.org/wiki/Creality"
     kind: community
     note: Source of the founding date, founders, city and the model years in the family list.
+  - id: ld-001-page
+    title: "creality.com: LD-001 (archived 21 Oct 2019)"
+    url: "https://web.archive.org/web/20191021230229/https://creality.com/creality-ld-001-3d-printer-p00242p1.html"
+    kind: manufacturer
+    date: "2019-10-21"
+    note: "Read 2026-12-24."
+  - id: launch-halot-sky
+    title: "3D Printing Industry: Creality launches the Halot-Sky"
+    url: "https://3dprintingindustry.com/news/creality-launches-new-resin-based-halot-sky-3d-printer-technical-specifications-and-pricing-191040/"
+    kind: review
+    date: "2021-06-03"
+    note: "Read 2026-12-24."
+  - id: halot-piocreat
+    title: "Fabbaloo: Creality moves the Halot line to PioCreat"
+    url: "https://www.fabbaloo.com/news/creality-shifts-halot-resin-3d-printer-line-to-piocreat-in-strategic-move"
+    kind: review
+    date: "2025-03-07"
+    note: "Read 2026-12-24."
+  - id: x1-table
+    title: "creality.com: Halot-X1 Max, with a table of the three X1 printers"
+    url: "https://www.creality.com/products/halot-x1-max"
+    kind: manufacturer
+    note: "Read 2026-12-24."

@@ -1,0 +1,110 @@
+id: gktwo
+brand: uniformation
+name: "GKtwo"
+aliases: [ "GK2", "GK Two" ]
+tagline: "8K resin printer with a heater and air filter"
+summary: "The GKtwo is a 10.3 in 8K resin printer, on sale by December 2022. It heats itself with a ceramic heater and filters the air through carbon. The cover flips up, and the vat and plate are clamped without screws."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2022-12"
+  display: "By December 2022"
+  confidence: sourced
+  sources: [ gktwo-page ]
+  note: "No launch date was found."
+price:
+  value: 899.99
+  display: "US$899.99 (December 2022)"
+  confidence: sourced
+  sources: [ gktwo-page, gktwo-review ]
+  note: "On sale for US$849.99 when the page was saved."
+predecessor: gkone
+successor: gk3
+key_facts:
+  - value: "228 × 128 × 245"
+    label: "build volume, mm"
+  - value: "29.7 µm"
+    label: "pixel size"
+  - value: "US$899.99"
+    label: "in 2022"
+specs:
+  build_volume:
+    value: { x: 228.1, y: 128.3, z: 245 }
+    display: "228.1 × 128.3 × 245 mm"
+    unit: "mm"
+    confidence: sourced
+    sources: [ gktwo-review, gktwo-page ]
+  resin:
+    value: "Third-party resins too"
+    confidence: sourced
+    sources: [ gktwo-review ]
+    note: "The heater can be set to 25, 30 or 35 °C. The vat holds 0.7 litre."
+  light_source:
+    value: "Matrix of LEDs with parallel light"
+    confidence: sourced
+    sources: [ gktwo-page, gktwo-review ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: "nm"
+    confidence: sourced
+    sources: [ gktwo-review ]
+  xy_resolution:
+    value: 29.7
+    display: "29.7 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ gktwo-review, gktwo-page ]
+    note: "UniFormation’s page gives 29.6 µm."
+  screen:
+    value: "10.3 in monochrome LCD, 7680 × 4320 (8K)"
+    confidence: sourced
+    sources: [ gktwo-review, gktwo-page ]
+  layer_height:
+    confidence: needs-source
+    note: "The review gives 10 µm accuracy on Z, but no range of layers."
+  max_speed:
+    confidence: needs-source
+    note: "The review gives 2 to 3 seconds of light per 50 µm layer, no speed."
+  connectivity:
+    value: "USB"
+    confidence: sourced
+    sources: [ gktwo-review ]
+  weight:
+    confidence: needs-source
+    note: "The review only gives the shipping weight, 20 kg."
+  footprint:
+    value: "350 × 315 × 455 mm"
+    confidence: sourced
+    sources: [ gktwo-review ]
+electronics:
+  display:
+    value: "5 in colour touchscreen"
+    confidence: sourced
+    sources: [ gktwo-review ]
+  psu:
+    value: "120 W, plus 200 W for the heater"
+    confidence: sourced
+    sources: [ gktwo-review ]
+workflow:
+  - step: "Slice"
+    text: "Slice the model in UniFormation Slicer, ChiTuBox or Lychee."
+    alive: true
+  - step: "Print"
+    text: "Print from a USB drive."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gktwo-page
+    title: "uniformation3d.com: GKtwo (archived 11 Dec 2022)"
+    url: "https://web.archive.org/web/20221211090041/https://www.uniformation3d.com/products/uniformation-gktwo-10-3-8k-resin-printer"
+    kind: manufacturer
+    date: "2022-12-11"
+    note: "Read 2026-12-24."
+  - id: gktwo-review
+    title: "3DWithUs: UniFormation GKtwo review"
+    url: "https://3dwithus.com/uniformation-gktwo-review-8k-resin-3d-printer-testing"
+    kind: review
+    date: "2023-04-13"
+    note: "Read 2026-12-24."
