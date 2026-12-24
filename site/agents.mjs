@@ -137,7 +137,7 @@ A pull request is even better: read [AGENTS.md](${repo}/blob/main/AGENTS.md) and
 - [API guide](${repo}/blob/main/docs/API.md): facts, confidence and pictures explained
 - [index.json](${site}/api/v1/index.json): every printer and brand, with the field names
 - [compare.json](${site}/api/v1/compare.json): the specs of all printers side by side
-- [files.json](${site}/api/v1/files.json): every file, with licence and address
+- [files.json](${site}/api/v1/files.json): every file, with licence and address, and copies of whole shop websites
 - [software.json](${site}/api/v1/software.json): firmware and software projects, each with a copy that is updated daily
 - [Skill and MCP server](${agentRepo}): the same help as an installable tool
 

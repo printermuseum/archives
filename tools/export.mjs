@@ -288,7 +288,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     items: covers.flatMap(({ id, data }) => data.items.map((i) => ({ date: String(i.date), title: i.title, url: i.url, kind: i.kind, author: id, companion: i.companion || null, machines: (i.machines || []).filter((m) => names.has(m)), others: (i.machines || []).filter((m) => !names.has(m)), topics: i.topics || [] })))
       .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title)),
   });
-  put('files.json', { api_version: API_VERSION, generated, files: allFiles });
+  put('files.json', { api_version: API_VERSION, generated, collections: readYaml(path.join(ROOT, 'mirrors', 'collections.yaml')).collections, files: allFiles });
   put('mods.json', { api_version: API_VERSION, generated, mods: allMods });
   put('timeline.json', {
     api_version: API_VERSION,

@@ -13,7 +13,9 @@ be run, repaired and rebuilt.
 | [`docs/API.md`](docs/API.md) | The JSON API, free for anyone to use. |
 
 The files themselves live in their own repos: [LulzBot](https://github.com/printermuseum/lulzbot),
-[Printrbot](https://github.com/printermuseum/printrbot).
+[Printrbot](https://github.com/printermuseum/printrbot). Archive copies of shop websites:
+[E3D](https://github.com/printermuseum/e3d-site), [Bondtech](https://github.com/printermuseum/bondtech-site),
+[713 Maker](https://github.com/printermuseum/713-maker-site).
 
 ## Add or correct something
 

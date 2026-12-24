@@ -17,6 +17,31 @@
       "items": {
         "$ref": "https://printermuseum.xyz/schema/api/v1/defs.schema.json#/$defs/file"
       }
+    },
+    "collections": {
+      "type": "array",
+      "description": "Copies of whole websites, each in its own repository.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url",
+          "note"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "required": [

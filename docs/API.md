@@ -22,7 +22,7 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | `index.json` | Start here: counts, every brand and machine summary, field labels (`fields`), endpoints. |
 | `brands/{brand}.json` | A brand: facts, story, links, `family` (every model, with `machine` keys for those with pages), `series` (the same models grouped into product lines, larger models last), `picture`, photos, machines, mirror, history. |
 | `machines/{brand}/{machine}.json` | A machine as it shipped: specs, electronics, firmware, workflow, model (CAD), files, mods, photos, `picture`, sources, history, edit links. |
-| `files.json` | Every archived file, flat, with licence, checksum and download URL. |
+| `files.json` | Every archived file, flat, with licence, checksum and download URL. `collections` lists copies of whole websites. |
 | `mods.json` | Every mod, flat. |
 | `timeline.json` | Brand founded/closed and machine release events, sorted, each with its confidence. |
 | `compare.json` | Every comparable field of every machine, for compare tables without N requests. |
