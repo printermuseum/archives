@@ -1,0 +1,161 @@
+id: orion
+brand: seemecnc
+name: Orion Delta
+aliases:
+  - Orion
+tagline: SeeMeCNC's first ready-built printer, 2013
+summary: A smaller delta that came assembled and calibrated. SeeMeCNC called it its first pre-built printer. It takes its design from
+  the Rostock MAX. The frame is laser-cut melamine laminate with injection-molded plastic parts. It was on sale by October 2013 and
+  still listed in September 2018.
+released:
+  value: 2013
+  display: 2013 (on sale by October)
+  confidence: sourced
+  sources:
+    - orion-2013
+price:
+  value: 1499
+  display: US$1,499 assembled (October 2013)
+  unit: USD
+  confidence: sourced
+  sources:
+    - orion-2013
+  note: It fell to US$1,374 by June 2014 and US$1,049 by 2016.
+kinematics: delta
+frame: 1/4 in laser-cut melamine laminate over an MDF core, with injection-molded plastic parts
+key_facts:
+  - value: 6 in
+    label: print diameter
+  - value: US$1,499
+    label: assembled, 2013
+flags:
+  open_hardware: full
+  open_hardware_note: CAD, laser-cut files and manual are on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 235
+    display: 150 mm diameter × 235 mm (6 × 9 1/4 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - orion-2016
+    note: A round build area. The page draws it as a box, so x and y both hold the diameter.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+      - orion-2014
+      - orion-2016
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - orion-2014
+      - orion-2016
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - orion-manual
+  max_hotend_temp:
+    value: 245
+    display: 245 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - orion-2016
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - orion-2016
+  max_speed:
+    value: 300
+    display: 300 mm/s moves; 30 to 60 mm/s average printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - orion-2016
+  weight:
+    value: 18 lb
+    confidence: sourced
+    sources:
+      - orion-2016
+  footprint:
+    value: 14 in diameter × 24 in tall
+    confidence: sourced
+    sources:
+      - orion-2016
+  connectivity:
+    value: SD card and LCD panel; USB
+    confidence: sourced
+    sources:
+      - orion-2016
+      - orion-manual
+  screen:
+    value: LCD panel on the front
+    confidence: sourced
+    sources:
+      - orion-2016
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo
+    confidence: sourced
+    sources:
+      - orion-manual
+  psu:
+    value: 350 W; 100 to 240 V AC
+    confidence: sourced
+    sources:
+      - orion-2016
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    version: SeeMeCNC's own copy
+    confidence: sourced
+    sources:
+      - orion-repo
+    note: From the README. The firmware source was not read.
+model:
+  status: wanted
+  note: 'Maker CAD is in GitHub seemecnc/Orion_Delta (commit b9d941266f76f50b008c7c161b50c4f5ea3d7691). Best files: "CAD/IGES/87999
+    ORION.IGS" (whole machine) and the panels in CAD/ORION_SHEET_1.DXF and ORION_SHEET_2.DXF. "CAD/ORION by SeeMeCNC.EASM" is for viewing
+    only.'
+sources:
+  - id: orion-2013
+    title: 'seemecnc.com: ORION Delta 3D Printer (archived 19 October 2013)'
+    url: https://web.archive.org/web/20131019031745/http://seemecnc.com/products/orion-delta-3d-printer
+    kind: manufacturer
+    date: '2013-10-19'
+    note: Read 2026-12-24.
+  - id: orion-2016
+    title: 'seemecnc.com: ORION Delta Desktop 3D Printer (archived 2 May 2016)'
+    url: https://web.archive.org/web/20160502053605/http://www.seemecnc.com/products/orion-delta-3d-printer
+    kind: manufacturer
+    date: '2016-05-02'
+    note: Read 2026-12-24.
+  - id: orion-2014
+    title: 'seemecnc.com: ORION Delta 3D Printer (archived 25 June 2014)'
+    url: https://web.archive.org/web/20140625082300/http://seemecnc.com/products/orion-delta-3d-printer
+    kind: manufacturer
+    date: '2014-06-25'
+    note: Read 2026-12-24.
+  - id: orion-manual
+    title: 'SeeMeCNC: Orion Delta User Manual'
+    url: https://raw.githubusercontent.com/seemecnc/Orion_Delta/master/USER_MANUAL/ORIONUserManual.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: orion-repo
+    title: 'GitHub: seemecnc/Orion_Delta'
+    url: https://github.com/seemecnc/Orion_Delta/tree/b9d941266f76f50b008c7c161b50c4f5ea3d7691
+    kind: source-code
+    note: Read 2026-12-24. README and file list.

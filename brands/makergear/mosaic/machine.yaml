@@ -1,0 +1,166 @@
+id: mosaic
+brand: makergear
+name: Mosaic
+aliases:
+  - M1
+  - Mosaic 3D Printer
+tagline: MakerGear's first own design, in laser-cut wood, 2011
+summary: A small desktop printer with a laser-cut wooden frame that could be screwed or glued together. MakerGear launched it in 2011
+  and later called it the M1. It has linear rails on X and Y and a coated lead screw on Z. It was sold out by September 2012.
+variants:
+  - id: mosaic
+    name: Mosaic
+    differences: Kit without a heated platform. US$799.
+    sources:
+      - mosaic-2011
+  - id: plus
+    name: Mosaic Plus
+    differences: Adds a heated platform, assembled electronics and a filament pack. US$999.
+    sources:
+      - mosaic-2011
+  - id: plus-assembled
+    name: Mosaic Plus, Fully Assembled
+    differences: Built and tested by MakerGear. US$1,499.
+    sources:
+      - mosaic-2011
+released:
+  value: 2011
+  display: '2011'
+  confidence: sourced
+  sources:
+    - founder
+    - mosaic-2011
+  note: MakerGear's home page had a post titled "Mosaic Prints" dated 4 June 2011.
+price:
+  value: 799
+  display: US$799 kit; US$999 with a heated bed; US$1,499 assembled (September 2011)
+  unit: USD
+  confidence: sourced
+  sources:
+    - mosaic-2011
+predecessor: prusa-mendel
+successor: m2
+kinematics: cartesian-bed-y
+kinematics_note: The bed moves front to back in Y, and the whole Y stage rides up and down in Z. The head moves only in X.
+frame: laser-cut wood, screwed or glued
+key_facts:
+  - value: 5 × 5 × 5 in
+    label: largest part
+  - value: US$799
+    label: kit, 2011
+  - value: 7 lb
+    label: weight
+flags:
+  open_hardware: partial
+  open_hardware_note: The frame drawing and some printed parts are on GitHub, with no licence file.
+specs:
+  build_volume:
+    value:
+      x: 127
+      y: 127
+      z: 127
+    display: about 5 × 5 × 5 in (127 × 127 × 127 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - mosaic-2011
+      - mseries-2012
+  bed:
+    value: Heated on the Mosaic Plus, not on the first basic kit. By 2012 every kit had the heated platform
+    confidence: sourced
+    sources:
+      - mosaic-2011
+      - mseries-2012
+  bed_levelling:
+    value: By hand, with three screws on springs
+    confidence: sourced
+    sources:
+      - mosaic-hbp
+  nozzle:
+    confidence: needs-source
+    note: The product pages and the assembly pages read do not give the size.
+  filament:
+    value: 1.75
+    display: 1.75 mm, ABS and PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - mosaic-2011
+      - mseries-2012
+  extruder:
+    value: MakerGear 1.75 mm Stepper Plastruder
+    confidence: sourced
+    sources:
+      - mosaic-2011
+      - mseries-2012
+  weight:
+    value: about 7 lb without the power supply
+    confidence: sourced
+    sources:
+      - mosaic-2011
+      - mseries-2012
+electronics:
+  mainboard:
+    value: RAMPS 1.4 on an Arduino Mega 2560
+    confidence: sourced
+    sources:
+      - mosaic-elec
+  motion:
+    value: NEMA 14 steppers; MXL belts and linear rails on X and Y; 4-start PTFE-coated lead screw and 3/8 in steel shafts on Z
+    confidence: sourced
+    sources:
+      - mosaic-2011
+      - mosaic-y
+      - mosaic-z
+model:
+  status: wanted
+  note: GitHub MakerGear/Mosaic (commit e35fe3f8b79fbe88d472cb4788f484251cd6b483) has the laser-cut parts drawing "v.25 Mosaic.dxf",
+    belt tensioner and endstop STLs, and "filament drive v3.scad". There is no 3D file of the whole machine.
+sources:
+  - id: mosaic-2011
+    title: 'makergear.com: Mosaic 3D Printer (archived 1 September 2011)'
+    url: https://web.archive.org/web/20110901220157/http://www.makergear.com/products/mosaic-3d-printers
+    kind: manufacturer
+    date: '2011-09-01'
+    note: Read 2026-12-24.
+  - id: founder
+    title: 'MakerGear: MakerGear''s Founder''s Story'
+    url: https://makergear.com/blogs/stories/makergears-founders-story
+    kind: manufacturer
+    date: '2017-04-04'
+    note: Read 2026-12-24.
+  - id: mseries-2012
+    title: 'makergear.com: M Series 3D Printers (archived 17 September 2012)'
+    url: https://web.archive.org/web/20120917024232/http://www.makergear.com/products/m-series-3d-printers
+    kind: manufacturer
+    date: '2012-09-17'
+    note: Read 2026-12-24.
+  - id: mosaic-hbp
+    title: 'makergear.com: Mosaic Instructions, Heated Build Platform (archived 4 May 2012)'
+    url: https://web.archive.org/web/20120504225323/http://www.makergear.com/pages/mosaic-instructions-heated-build-platform
+    kind: manufacturer
+    date: '2012-05-04'
+    note: Read 2026-12-24.
+  - id: mosaic-elec
+    title: 'makergear.com: Mosaic Instructions, Electronics (archived 4 May 2012)'
+    url: https://web.archive.org/web/20120504225538/http://www.makergear.com/pages/mosaic-instructions-electronics
+    kind: manufacturer
+    date: '2012-05-04'
+    note: Read 2026-12-24.
+  - id: mosaic-y
+    title: 'makergear.com: Mosaic Instructions, Y Axis (archived 4 May 2012)'
+    url: https://web.archive.org/web/20120504225645/http://www.makergear.com/pages/mosaic-instructions-y-axis
+    kind: manufacturer
+    date: '2012-05-04'
+    note: Read 2026-12-24.
+  - id: mosaic-z
+    title: 'makergear.com: Mosaic Instructions, Z Axis (archived 23 March 2013)'
+    url: https://web.archive.org/web/20130323070745/http://www.makergear.com/pages/mosaic-instructions-z-axis
+    kind: manufacturer
+    date: '2013-03-23'
+    note: Read 2026-12-24.
+  - id: mosaic-repo
+    title: 'GitHub: MakerGear/Mosaic'
+    url: https://github.com/MakerGear/Mosaic/tree/e35fe3f8b79fbe88d472cb4788f484251cd6b483
+    kind: source-code
+    note: Read 2026-12-24. File list.

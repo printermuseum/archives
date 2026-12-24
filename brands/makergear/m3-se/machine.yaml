@@ -1,0 +1,177 @@
+id: m3-se
+brand: makergear
+name: M3-SE
+aliases:
+  - M3
+  - M3 Single Extruder
+tagline: The M2 with WiFi and a hotter bed, 2017
+summary: The single-extruder model of MakerGear's M3 line, announced in May 2017. It keeps the bed size and motion of the M2 and adds
+  a built-in Raspberry Pi running OctoPrint, so it prints over a network without a PC beside it. The printer helps the user level the
+  bed. It was first sold just as the M3.
+released:
+  value: '2017-05-04'
+  display: 4 May 2017 (announced)
+  confidence: sourced
+  sources:
+    - news
+  note: MakerGear also showed it at the RAPID trade show.
+price:
+  value: 2550
+  display: US$2,550 (December 2017)
+  unit: USD
+  confidence: sourced
+  sources:
+    - m3se-page
+predecessor: m2
+kinematics: cartesian-bed-y
+kinematics_note: The bed moves front to back in Y, and the whole Y stage rides up and down in Z. The head moves only in X.
+frame: steel
+key_facts:
+  - value: 203 × 254 × 203 mm
+    label: largest part
+  - value: US$2,550
+    label: assembled, 2017
+flags:
+  open_hardware: partial
+  open_hardware_note: The printed parts are on GitHub. The frame is not.
+specs:
+  build_volume:
+    value:
+      x: 203
+      y: 254
+      z: 203
+    display: 203 × 254 × 203 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3se-page
+  bed:
+    value: Heated borosilicate glass coated with polyimide film
+    confidence: sourced
+    sources:
+      - m3se-page
+  bed_levelling:
+    value: By hand, guided by the printer ("True-Leveling")
+    confidence: sourced
+    sources:
+      - m3se-page
+  nozzle:
+    value: 0.35
+    display: 0.35 mm brass
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3se-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3se-page
+  extruder:
+    value: One
+    confidence: sourced
+    sources:
+      - m3se-page
+  hotend:
+    value: MakerGear V4
+    confidence: sourced
+    sources:
+      - m3se-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m3se-page
+    note: The rating of the heater and thermistor.
+  max_bed_temp:
+    value: 130
+    display: 130 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m3se-page
+  max_speed:
+    value: 450
+    display: 80 to 450 mm/s head travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - m3se-page
+  layer_height:
+    value: 0.02
+    display: 0.020 to 0.350 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3se-page
+  weight:
+    value: 12 kg (26.5 lb)
+    confidence: sourced
+    sources:
+      - m3se-page
+  footprint:
+    value: 533 × 610 × 533 mm (W × D × H)
+    confidence: sourced
+    sources:
+      - m3se-page
+  connectivity:
+    value: WiFi, LAN and USB, through OctoPrint
+    confidence: sourced
+    sources:
+      - m3se-page
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo, with a Raspberry Pi
+    confidence: sourced
+    sources:
+      - m3se-guide
+  motion:
+    value: Belts and linear rails on X and Y; 10 mm rods and a lead screw on Z
+    confidence: sourced
+    sources:
+      - m3se-page
+  psu:
+    value: 24 V, 15 A
+    confidence: sourced
+    sources:
+      - m3se-page
+workflow:
+  - step: Print over the network
+    text: OctoPrint runs on the computer inside the printer.
+    alive: true
+model:
+  status: wanted
+  note: 'GitHub MakerGear/M3 (commit 3faf993eb5f6153848851443dcec0dcdf5308196) has printed parts only: "Printed Parts/STEP/M3_Filament_Drive.STEP"
+    and STL files. The frame and the whole machine are not there.'
+sources:
+  - id: news
+    title: 'MakerGear: news page'
+    url: https://makergear.com/blogs/news
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: m3se-page
+    title: 'makergear.com: M3-SE (archived 22 December 2017)'
+    url: https://web.archive.org/web/20171222234920/https://www.makergear.com/products/m3
+    kind: manufacturer
+    date: '2017-12-22'
+    note: Read 2026-12-24.
+  - id: m3se-guide
+    title: 'MakerGear: M3-SE User Guide'
+    url: https://cdn.shopify.com/s/files/1/0030/7372/files/M3-SE_EN.pdf?6088892816647700696
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: m3-2017
+    title: 'makergear.com: MakerGear M3 (archived 6 June 2017)'
+    url: https://web.archive.org/web/20170606214715/https://www.makergear.com/pages/m3
+    kind: manufacturer
+    date: '2017-06-06'
+    note: Read 2026-12-24.
+  - id: m3-repo
+    title: 'GitHub: MakerGear/M3'
+    url: https://github.com/MakerGear/M3/tree/3faf993eb5f6153848851443dcec0dcdf5308196
+    kind: source-code
+    note: Read 2026-12-24. File list.

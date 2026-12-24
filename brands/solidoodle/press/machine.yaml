@@ -1,0 +1,221 @@
+id: press
+brand: solidoodle
+name: Press
+aliases:
+  - Solidoodle 5
+tagline: The enclosed consumer model the company blamed for its end
+summary: Solidoodle's fifth-generation printer, announced in August 2014 for home users. It has an injection-molded ABS body, a
+  heated glass bed and automatic calibration, and was the first Solidoodle assembled in China. Many units arrived months late
+  and below the company's own standard. Solidoodle named its launch as the start of the decline that closed the company.
+released:
+  value: 2014-08
+  display: 5 August 2014 (pre-order; first ones shipped from the factory in December 2014)
+  confidence: sourced
+  sources:
+    - 3dpi-2014-08
+    - ceo-2014-12
+    - shutdown
+  note: The company said hundreds ordered for the 2014 holidays did not arrive until March 2015, held up by a dispute at West Coast ports.
+price:
+  value: 599
+  display: US$599 retail; US$349 on pre-order (August 2014)
+  unit: USD
+  confidence: sourced
+  sources:
+    - press-page
+    - 3dpi-2014-08
+    - 3dpi-makerfaire
+  note: 3D Printing Industry reported from Maker Faire that the pre-order price rose from US$350 to US$399, then to US$449, before
+    the US$599 retail price.
+predecessor: solidoodle-4
+kinematics: cartesian-bed-z
+kinematics_note: Solidoodle's own assembly drawings show the head moving in X and Y on a belt-driven gantry at the top. The build
+  platform hangs from a lead screw and moves up and down on two 8 mm rods.
+frame: injection-molded ABS body with PC-ABS, PBT and die-cast aluminium parts inside
+key_facts:
+  - value: 8 × 8 × 8 in
+    label: largest part
+  - value: US$599
+    label: retail, assembled
+flags:
+  open_hardware: full
+  open_hardware_note: Released in December 2017, after the company closed, under CC BY-SA 4.0.
+  maker_closed: Maker closed March 2016
+specs:
+  build_volume:
+    value:
+      x: 203.2
+      y: 203.2
+      z: 203.2
+    display: 8 × 8 × 8 in (about 203 × 203 × 203 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - press-page
+      - compare-2015
+  bed:
+    value: Heated, aluminium with a glass plate
+    confidence: sourced
+    sources:
+      - press-page
+      - compare-2015
+  bed_levelling:
+    value: SoliTouch automatic calibration; no manual calibration
+    confidence: sourced
+    sources:
+      - press-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - compare-2015
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS or PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - press-page
+    note: The machine has a tray made for Solidoodle's own spool. The company said other filament could be used.
+  extruder:
+    value: One extruder
+    confidence: sourced
+    sources:
+      - compare-2015
+  max_hotend_temp:
+    value: 230
+    display: 230 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - compare-2015
+  max_bed_temp:
+    value: 115
+    display: 115 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - compare-2015
+  layer_height:
+    value: 0.1
+    display: 0.1 to 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - compare-2015
+      - press-page
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - compare-2015
+    note: The comparison page lists a USB cable in the box.
+  weight:
+    value: 18 lb
+    confidence: sourced
+    sources:
+      - compare-2015
+  footprint:
+    value: 15 × 15.4 × 19.2 in (L × W × H)
+    confidence: sourced
+    sources:
+      - press-page
+      - compare-2015
+electronics:
+  mainboard:
+    value: Solidoodle's own SD5 board (revisions BA, CA and DA in the released files)
+    confidence: sourced
+    sources:
+      - press-pcbs-repo
+    note: Revision DA is the last one, with a parts list dated 24 November 2014. No source read says which revision went into which units.
+  mcu:
+    value: AT90USB1286, with an ATtiny2313
+    confidence: sourced
+    sources:
+      - press-pcbs-repo
+    note: From the revision DA parts list.
+  drivers:
+    value: Allegro A4982
+    confidence: sourced
+    sources:
+      - press-pcbs-repo
+    note: From the revision DA parts list.
+  psu:
+    value: External, 180 W
+    confidence: sourced
+    sources:
+      - press-page
+      - compare-2015
+workflow:
+  - step: Slice and print
+    text: SoliPrint, Solidoodle's own Windows, Mac and Linux program. Solidoodle's site still lists Windows and Mac
+      installers up to version 1.3.0 (August 2015). The downloads themselves were not tried.
+    alive: true
+model:
+  status: wanted
+  note: Solidoodle released the Press design files in December 2017 under CC BY-SA 4.0. The repo SolidoodleDev/Press-Drawings (commit
+    fc7db3e8ef29a79839f8319df5ef1caa70e7f476) has SolidWorks assemblies, STEP files for the plastic parts and PDF drawings. The top
+    assembly drawing is "Press Assembly Drawings/Solidoodle_Main_Assy.pdf". The circuit boards are in
+    SolidoodleDev/press-pcbs-and-firmware (commit 32a20a7bbb0cc148090324a6bb245f27676c32c4). The post also promises STL files, but none are
+    in the repo.
+sources:
+  - id: press-page
+    title: 'solidoodle.com: Solidoodle Press (archived 22 January 2015)'
+    url: https://web.archive.org/web/20150122231416/http://www.solidoodle.com/Press
+    kind: manufacturer
+    date: '2015-01-22'
+    note: Read 2026-12-24.
+  - id: compare-2015
+    title: 'solidoodle.com: Product Specs comparison (archived 12 January 2015)'
+    url: https://web.archive.org/web/20150112114810/http://www.solidoodle.com/index.php?route=information/comparison
+    kind: manufacturer
+    date: '2015-01-12'
+    note: Read 2026-12-24.
+  - id: 3dpi-2014-08
+    title: '3D Printing Industry: Solidoodle Releases Three New 3D Printers'
+    url: https://3dprintingindustry.com/news/solidoodle-releases-three-new-3d-printers-pre-order-prices-starting-349-30880/
+    kind: review
+    date: '2014-08-05'
+    note: Read 2026-12-24.
+  - id: 3dpi-makerfaire
+    title: '3D Printing Industry: Do you want to tinker or do you just want to click and print? Solidoodle has the Answer'
+    url: https://3dprintingindustry.com/news/want-tinker-just-want-click-print-solidoodle-answer-33700/
+    kind: review
+    note: Read 2026-12-24. Source of the pre-order price steps.
+  - id: ceo-2014-12
+    title: 'Solidoodle blog: A Production Update from the CEO (archived 6 February 2015)'
+    url: https://web.archive.org/web/20150206120429/http://blog.solidoodle.com/2014/12/production-update-from-the-ceo/
+    kind: manufacturer
+    date: '2014-12-13'
+    note: Read 2026-12-24.
+  - id: shutdown
+    title: 'Solidoodle: Solidoodle Announces Suspension of Operations (archived 11 April 2016)'
+    url: https://web.archive.org/web/20160411210454/http://www.solidoodle.com/blog.html
+    kind: manufacturer
+    date: '2016-03-28'
+    note: Read 2026-12-24.
+  - id: press-files-2017
+    title: 'Solidoodle blog: Solidoodle Press Design Files Released'
+    url: https://www.solidoodle.com/blog.html
+    kind: manufacturer
+    date: '2017-12-23'
+    note: Read 2026-12-24. The same page holds the post about the SoliPrint downloads.
+  - id: soliprint-page
+    title: 'solidoodle.com: SoliPrint Desktop 3D Printing Software'
+    url: https://www.solidoodle.com/soliprint.html
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: press-drawings-repo
+    title: 'SolidoodleDev/Press-Drawings: Solidoodle Press Drawing Prints and Solid Models'
+    url: https://github.com/SolidoodleDev/Press-Drawings/tree/fc7db3e8ef29a79839f8319df5ef1caa70e7f476
+    kind: source-code
+    date: '2017-12-07'
+    note: Read 2026-12-24. File list, licence and the main, gantry, carriage, platform and wiring drawings.
+  - id: press-pcbs-repo
+    title: 'SolidoodleDev/press-pcbs-and-firmware: Press board files'
+    url: https://github.com/SolidoodleDev/press-pcbs-and-firmware/tree/32a20a7bbb0cc148090324a6bb245f27676c32c4
+    kind: source-code
+    date: '2017-12-06'
+    note: Read 2026-12-24. File list and the revision DA schematic and parts list. The firmware was not read.

@@ -1,0 +1,102 @@
+id: droplit-v2
+brand: seemecnc
+name: DropLit v2
+aliases:
+  - Droplit v2
+process: resin-dlp
+tagline: A resin printer kit you add your own projector to, 2016
+summary: A resin printer sold as a kit without the projector that cures the resin. The buyer picked one, built the machine from laser-cut
+  melamine board in about four to six hours, and tuned it. It uses the same mini-RAMBo board as SeeMeCNC's small deltas, plus a Raspberry
+  Pi 3. It is discontinued.
+released:
+  value: 2016
+  display: 2016 (on the store by May)
+  confidence: sourced
+  sources:
+    - eris-page
+  note: The first DropLit came before it, in 2014 or 2015.
+price:
+  value: 699
+  display: US$699 kit (May 2016); US$749 later
+  unit: USD
+  confidence: sourced
+  sources:
+    - eris-page
+    - dropv2
+kinematics: resin-vat
+frame: laser-cut melamine board with acrylic panels
+key_facts:
+  - value: 115 × 70 × 115 mm
+    label: largest part
+  - value: US$699
+    label: kit, 2016
+flags:
+  open_hardware: unknown
+  open_hardware_note: SeeMeCNC calls the design open source. The GitHub repo has the user manual, and no CAD was seen in it.
+specs:
+  build_volume:
+    value:
+      x: 115
+      y: 70
+      z: 115
+    display: 115 × 70 × 115 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - dropv2
+    note: The page says it depends on the projector and how it is set up.
+  light_source:
+    value: A projector, not included
+    confidence: sourced
+    sources:
+      - dropv2
+    note: SeeMeCNC tested with Acer P1500 projectors.
+  connectivity:
+    value: Local network, from a web browser, with NanoDLP on the Raspberry Pi
+    confidence: sourced
+    sources:
+      - dropv2
+electronics:
+  mainboard:
+    value: UltiMachine mini-RAMBo, with a Raspberry Pi 3 Model B
+    confidence: sourced
+    sources:
+      - dropv2
+      - dropv2-fw
+workflow:
+  - step: Slice and print
+    text: SeeMeCNC gave no software of its own. It pointed buyers to NanoDLP, Skylight or Creation Workshop.
+    alive: true
+model:
+  status: wanted
+  note: GitHub seemecnc/droplitv2 (commit d933a37475f36f3c4aca567ae6f2c6fc0bab0231) has the user manual. The build guide in seemecnc/documents
+    mentions detailed drawings of each part, but they are not in the repo.
+sources:
+  - id: eris-page
+    title: 'seemecnc.com: ERIS Delta Desktop 3D Printer (archived 3 May 2016)'
+    url: https://web.archive.org/web/20160503082722/http://www.seemecnc.com/collections/3d-printers/products/eris-desktop-3d-printer
+    kind: manufacturer
+    date: '2016-05-03'
+    note: Read 2026-12-24.
+  - id: dropv2
+    title: 'seemecnc.com: DropLit v2 DIY Resin 3D Printer Kit (archived 29 May 2022)'
+    url: https://web.archive.org/web/20220529061051/https://www.seemecnc.com/products/droplit-v2-diy-resin-3d-printer-kit
+    kind: manufacturer
+    date: '2022-05-29'
+    note: Read 2026-12-24.
+  - id: dropv2-fw
+    title: 'SeeMeCNC: Droplit v2, Installing Firmware and Software'
+    url: https://github.com/seemecnc/documents/blob/f9757df433d232028e776a3785359023f4f34a0e/Droplit%20V2/Droplit%20v2%20Installing%20Firmware%20and%20Software.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: dropv2-build
+    title: 'SeeMeCNC: Droplit v2, Preparing for the Build'
+    url: https://github.com/seemecnc/documents/blob/f9757df433d232028e776a3785359023f4f34a0e/Droplit%20V2/Droplit%20v2%20Preparing%20for%20the%20Build.pdf
+    kind: manufacturer
+    date: '2016-06-07'
+    note: Read 2026-12-24.
+  - id: dropv2-repo
+    title: 'GitHub: seemecnc/droplitv2'
+    url: https://github.com/seemecnc/droplitv2/tree/d933a37475f36f3c4aca567ae6f2c6fc0bab0231
+    kind: source-code
+    note: Read 2026-12-24. README and file list.

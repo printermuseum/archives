@@ -1,0 +1,200 @@
+id: solidoodle-2
+brand: solidoodle
+name: "2"
+aliases:
+  - Solidoodle 3D Printer, 2nd Generation
+  - SD2
+tagline: A US$499 assembled printer with a steel frame, 2012
+summary: Solidoodle's second printer, launched in April 2012. It sold assembled for US$499 at a time when MakerBot's Replicator
+  cost around US$2,000. It has an open steel frame and prints parts up to 6 inches on each side. The Pro version added a
+  heated bed.
+variants:
+  - id: base
+    name: Base Model
+    differences: Acrylic build plate, 72 W power supply, no cover or door. US$499 (November 2013).
+    sources:
+      - store-2013-11
+  - id: pro
+    name: Pro Model
+    differences: Heated build plate, 120 W power supply, spool holder and interior LED lighting. No cover or door. US$598 (November 2013).
+    sources:
+      - store-2013-11
+  - id: expert
+    name: Expert
+    differences: Adds a cover and a front door. US$699 (March 2013).
+    sources:
+      - store-2013-03
+      - pcmag-2-pro
+released:
+  value: 2012-04
+  display: April 2012 (launched at NY Tech Day, on pre-order)
+  confidence: sourced
+  sources:
+    - abc-2012
+    - wired-2012
+    - cnet-2012
+  note: ABC News, dated 29 April 2012, says it was on pre-order and would ship in six to eight weeks.
+price:
+  value: 499
+  display: US$499 assembled
+  unit: USD
+  confidence: sourced
+  sources:
+    - abc-2012
+    - store-2013-11
+predecessor: solidoodle-1
+successor: solidoodle-3
+kinematics: cartesian-bed-z
+frame: open steel frame
+key_facts:
+  - value: US$499
+    label: assembled, April 2012
+  - value: 6 × 6 × 6 in
+    label: largest part
+flags:
+  open_hardware: unknown
+  maker_closed: Maker closed March 2016
+specs:
+  build_volume:
+    value:
+      x: 152.4
+      y: 152.4
+      z: 152.4
+    display: 6 × 6 × 6 in (about 152 × 152 × 152 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-2013-11
+      - faq-2014
+  bed:
+    value: Acrylic plate on the Base Model; heated plate on the Pro
+    confidence: sourced
+    sources:
+      - store-2013-11
+  nozzle:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.4
+        display: 0.4 mm
+        sources:
+          - store-2013-11
+      - value: 0.35
+        display: 0.35 mm
+        sources:
+          - faq-2014
+    note: Both are Solidoodle's own pages. Neither says when the size changed, or whether one is out of date.
+  filament:
+    value: 1.75
+    display: 1.75 mm, ABS recommended, PLA possible
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-2013-11
+  extruder:
+    value: Spring-loaded acrylic extruder with a stepper motor
+    confidence: sourced
+    sources:
+      - store-2013-11
+  max_hotend_temp:
+    confidence: needs-source
+    note: Solidoodle's FAQ gives working temperatures of 215 °C, or 195 °C with the older Sanguinololu board, but no maximum.
+  max_bed_temp:
+    confidence: needs-source
+    note: Solidoodle's FAQ gives a working temperature of 105 °C, or 95 °C with the older Sanguinololu board, but no maximum.
+  layer_height:
+    value: 0.1
+    display: 0.1, 0.2, 0.3 or 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-2013-11
+  connectivity:
+    value: USB. The board has an SD card slot, but Solidoodle's firmware did not use it
+    confidence: sourced
+    sources:
+      - faq-2014
+      - store-2013-11
+  weight:
+    value: 17 lb
+    confidence: sourced
+    sources:
+      - faq-2014
+  footprint:
+    value: 11.5 × 11.75 × 11.75 in
+    confidence: sourced
+    sources:
+      - store-2013-11
+      - pcmag-2-pro
+electronics:
+  mainboard:
+    value: Modified Printrboard Rev E; earlier machines had a Sanguinololu
+    confidence: sourced
+    sources:
+      - faq-2014
+    note: The 2013 store page calls it the "Solidoodle Motherboard". The FAQ calls the Sanguinololu the legacy board.
+  psu:
+    value: 72 W on the Base Model, 120 W on the Pro
+    confidence: sourced
+    sources:
+      - store-2013-11
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - firmware-2013
+    note: Solidoodle's update guide says it moved from Sprinter to Marlin.
+model:
+  status: wanted
+  note: No maker CAD was found. The design files Solidoodle released in 2017 are for the Press only.
+    Solidoodle's GitHub account holds only copies of Marlin and Printrun, and the archived store and
+    support pages read for this entry offer no drawings.
+sources:
+  - id: store-2013-11
+    title: 'Solidoodle store: Solidoodle 3D Printer, 2nd Generation (archived 28 November 2013)'
+    url: https://web.archive.org/web/20131128063410/http://store.solidoodle.com/index.php?route=product/product&product_id=56
+    kind: manufacturer
+    date: '2013-11-28'
+    note: Read 2026-12-24.
+  - id: store-2013-03
+    title: 'Solidoodle store: Solidoodle 3D Printer, 2nd Generation (archived 29 March 2013)'
+    url: https://web.archive.org/web/20130329113013/http://store.solidoodle.com/index.php?route=product/product&product_id=56
+    kind: manufacturer
+    date: '2013-03-29'
+    note: Read 2026-12-24.
+  - id: faq-2014
+    title: 'solidoodle.com: Frequently Asked Questions (archived 17 July 2014)'
+    url: https://web.archive.org/web/20140717145731/http://www.solidoodle.com/frequently-asked-questions/
+    kind: manufacturer
+    date: '2014-07-17'
+    note: Read 2026-12-24.
+  - id: firmware-2013
+    title: 'solidoodle.com: How to Update Firmware (archived 19 May 2013)'
+    url: https://web.archive.org/web/20130519135221/http://www.solidoodle.com/how-to-2/how-to-update-firmware/
+    kind: manufacturer
+    date: '2013-05-19'
+    note: Read 2026-12-24.
+  - id: abc-2012
+    title: 'ABC News: Top 5 Gadgets of the Week'
+    url: https://abcnews.com/Technology/top-gadgets-week-fitbit-aria-brydge-solidoodle-3d/story?id=16235371
+    kind: review
+    date: '2012-04-29'
+    note: Read 2026-12-24.
+  - id: wired-2012
+    title: 'Wired: The Solidoodle, A 3D Printer for Everyone'
+    url: https://www.wired.com/2012/05/solidoodle/
+    kind: review
+    date: '2012-05-08'
+    note: Read 2026-12-24.
+  - id: cnet-2012
+    title: 'CNET: The best of NY Tech Day, a showcase of startups'
+    url: https://www.cnet.com/culture/the-best-of-ny-tech-day-a-showcase-of-startups/
+    kind: review
+    note: Read 2026-12-24. Source of the Replicator price comparison in the summary.
+  - id: pcmag-2-pro
+    title: 'PCMag: Solidoodle 2 Pro review'
+    url: https://www.pcmag.com/reviews/solidoodle-2-pro
+    kind: review
+    date: '2013-05-28'
+    note: Read 2026-12-24. The date comes from Wikipedia's reference list.

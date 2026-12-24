@@ -1,0 +1,192 @@
+id: rostock-max-v2
+brand: seemecnc
+name: Rostock MAX v2
+tagline: The second Rostock MAX, with an enclosed base, 2014
+summary: The second version of SeeMeCNC's large delta, sold from 2014. The makers redrew the arms, the head platform, the base and the
+  top so the kit had fewer parts and needed no sanding. The panels are laser-cut melamine laminate. It shares no melamine parts with
+  the first version. It was also sold factory-assembled.
+variants:
+  - id: kit
+    name: Complete Kit
+    differences: About 20 hours to build, white or black. US$999.
+    sources:
+      - v2-2014
+  - id: assembled
+    name: Factory Assembled
+    differences: Built by SeeMeCNC. From US$1,599 (November 2015).
+    sources:
+      - v2-2015
+released:
+  value: 2014
+  display: 2014 (on sale by June)
+  confidence: sourced
+  sources:
+    - v2-2014
+    - v2-repo
+  note: The GitHub repo dates from 4 February 2014.
+price:
+  value: 999
+  display: US$999 kit (list US$1,099, June 2014)
+  unit: USD
+  confidence: sourced
+  sources:
+    - v2-2014
+predecessor: rostock-max
+successor: rostock-max-v3
+kinematics: delta
+frame: laser-cut melamine laminate panels with T-slot aluminium towers
+key_facts:
+  - value: 11 in
+    label: print diameter
+  - value: US$999
+    label: complete kit
+flags:
+  open_hardware: full
+  open_hardware_note: CAD, laser-cut files and manual are on GitHub.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 279.4
+          y: 279.4
+          z: 368.3
+        display: 11 in diameter × over 14 1/2 in
+        sources:
+          - v2-2014
+        note: Store page, June 2014.
+      - value:
+          x: 280
+          y: 280
+          z: 375
+        display: 280 mm diameter × 375 mm
+        sources:
+          - v2-2015
+        note: Specification table, November 2015.
+      - value:
+          x: 266.7
+          y: 266.7
+          z: 381
+        display: over 10 1/2 in diameter × over 15 in
+        sources:
+          - v2-2015
+        note: Feature list on the same November 2015 page.
+    note: All are SeeMeCNC's own figures. x and y hold the diameter of the round build area.
+  bed:
+    value: Heated round Onyx board with a borosilicate glass plate
+    confidence: sourced
+    sources:
+      - v2-2014
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v2-2014
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v2-2014
+  extruder:
+    value: One EZStruder, Bowden
+    confidence: sourced
+    sources:
+      - v2-2014
+      - v2-repo
+  max_hotend_temp:
+    value: 245
+    display: 245 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v2-2015
+    note: The GitHub README says to stay under 240 °C.
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v2-2015
+  max_speed:
+    value: 300
+    display: 300 mm/s moves; 30 to 60 mm/s average printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - v2-2014
+      - v2-2015
+  weight:
+    confidence: disputed
+    values:
+      - value: about 20 lb
+        sources:
+          - v2-2014
+      - value: 25 lb
+        sources:
+          - v2-2015
+    note: Both are SeeMeCNC product pages. The 2015 machine had different carriages and arms.
+  footprint:
+    value: 18 in diameter; 42 in tall, or 48 in with the spool
+    confidence: sourced
+    sources:
+      - v2-2014
+      - v2-2015
+  connectivity:
+    value: SD card and LCD
+    confidence: sourced
+    sources:
+      - v2-repo
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo
+    confidence: sourced
+    sources:
+      - v2-2014
+      - v2-manual
+  motion:
+    value: NEMA 17 steppers; GT2 belts; bearings that roll on the T-slot towers. Injection-molded carriages by November 2015
+    confidence: sourced
+    sources:
+      - v2-2014
+      - v2-manual
+      - v2-2015
+  psu:
+    value: 450 W ATX
+    confidence: sourced
+    sources:
+      - v2-2014
+model:
+  status: wanted
+  note: 'Maker CAD is in GitHub seemecnc/RostockMAXv2 (commit cac0cde9e6110313d3af7a23fb37a28aa325bab1). Best files: "CAD_FILES/IGES/843XX
+    Rostock Max v2 Assembly.IGS" and "CAD_FILES/Solidworks/843XX Rostock Max v2 Assembly.SLDASM". There are also laser-cut files and
+    STLs.'
+sources:
+  - id: v2-2014
+    title: 'seemecnc.com: Rostock MAX v2 3D Printer Kit (archived 25 June 2014)'
+    url: https://web.archive.org/web/20140625061342/http://seemecnc.com/products/rostock-max-complete-kit
+    kind: manufacturer
+    date: '2014-06-25'
+    note: Read 2026-12-24.
+  - id: v2-2015
+    title: 'seemecnc.com: Rostock MAX v2 Desktop 3D Printer Kit (archived 15 November 2015)'
+    url: https://web.archive.org/web/20151115160643/http://seemecnc.com/products/rostock-max-complete-kit
+    kind: manufacturer
+    date: '2015-11-15'
+    note: Read 2026-12-24.
+  - id: v2-repo
+    title: 'GitHub: seemecnc/RostockMAXv2'
+    url: https://github.com/seemecnc/RostockMAXv2/tree/cac0cde9e6110313d3af7a23fb37a28aa325bab1
+    kind: source-code
+    note: Read 2026-12-24. README and file list.
+  - id: v2-manual
+    title: 'SeeMeCNC: Rostock MAX v2 Assembly Guide, version 1.67'
+    url: https://raw.githubusercontent.com/seemecnc/RostockMAXv2/master/ASSEMBLY_MANUAL/Rostock-MAX-v2-Assembly-Guide.pdf
+    kind: manufacturer
+    date: '2014-08-27'
+    note: Read 2026-12-24.

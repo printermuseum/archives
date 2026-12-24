@@ -1,0 +1,165 @@
+id: bossdelta-300
+brand: seemecnc
+name: BOSSdelta 300
+tagline: A metal-framed delta with two filament feeds, 2021
+summary: A ready-to-print delta on sale by July 2021, close to the Artemis 300 in size. It has a powder-coated sheet metal enclosure,
+  a mains-powered heated bed, two filament feeders and the self-probing SE300 hot end. SeeMeCNC also makes the wider BOSSdelta 500.
+released:
+  value: 2021
+  display: 2021 (on sale by July)
+  confidence: sourced
+  sources:
+    - boss300
+  note: The GitHub repo dates from December 2020.
+price:
+  value: 1599
+  display: US$1,599 (list US$1,799, July 2021)
+  unit: USD
+  confidence: sourced
+  sources:
+    - boss300
+kinematics: delta
+frame: rigid metal frame in a powder-coated sheet metal enclosure
+key_facts:
+  - value: 290 × 495 mm
+    label: print diameter and height
+  - value: US$1,599
+    label: ready to print, 2021
+flags:
+  open_hardware: partial
+  open_hardware_note: GitHub has STL files of covers, carriages and other small parts only.
+specs:
+  build_volume:
+    value:
+      x: 290
+      y: 290
+      z: 495
+    display: 290 mm diameter × 495 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - boss300
+    note: A round build area. The page draws it as a box, so x and y both hold the diameter.
+  bed:
+    value: Heated, 350 W on mains power, with an aluminium spreader and a 310 mm borosilicate glass plate
+    confidence: sourced
+    sources:
+      - boss300
+  bed_levelling:
+    value: Automatic, with the SE300 hot end as the probe
+    confidence: sourced
+    sources:
+      - boss300
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - boss300
+    note: The page gives its layer heights for this size.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - boss300
+  extruder:
+    value: Two EZR Struders, for dual extrusion
+    confidence: sourced
+    sources:
+      - boss300
+  hotend:
+    value: SE300
+    confidence: sourced
+    sources:
+      - boss300
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - boss300
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - boss300
+  max_speed:
+    value: 250
+    display: 250 mm/s travel; 80 mm/s recommended for printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - boss300
+  layer_height:
+    value: 0.1
+    display: 0.1 to 0.4 mm with the 0.5 mm nozzle
+    unit: mm
+    confidence: sourced
+    sources:
+      - boss300
+  weight:
+    value: 45 lb
+    confidence: sourced
+    sources:
+      - boss300
+  footprint:
+    value: 19.5 in deep × 28 in wide with spools; 39 in tall
+    confidence: sourced
+    sources:
+      - boss300
+  connectivity:
+    value: WiFi or Ethernet, by choice of board; SD card
+    confidence: sourced
+    sources:
+      - boss300
+  screen:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - boss300
+electronics:
+  mainboard:
+    value: Duet, 32-bit, in a WiFi or an Ethernet version
+    confidence: sourced
+    sources:
+      - boss300
+    note: One CAD file, "84716 Archim_Base Cover.STL", suggests a version with an UltiMachine Archim board. No page read confirms that
+      one was sold.
+  motion:
+    value: 0.9° NEMA 17 steppers; eSlide carriages; carbon fibre arms
+    confidence: sourced
+    sources:
+      - boss300
+  probe:
+    value: SE300 hot end
+    confidence: sourced
+    sources:
+      - boss300
+  psu:
+    value: 110 V AC only, 350 W
+    confidence: sourced
+    sources:
+      - boss300
+electronics_note: The page also lists a sensor that notices when the filament runs out.
+model:
+  status: wanted
+  note: GitHub seemecnc/BOSSdelta-300 (commit 8d26eeb80853e2434a984b27fb7898522ef6f9f5) has STL files of covers, carriages and screen
+    parts in its CAD folder. No frame CAD or whole-machine file is there.
+sources:
+  - id: boss300
+    title: 'seemecnc.com: BOSSdelta 300 3D Printer (archived 30 July 2021)'
+    url: https://web.archive.org/web/20210730200648/https://www.seemecnc.com/products/bossdelta-300-3d-printer
+    kind: manufacturer
+    date: '2021-07-30'
+    note: Read 2026-12-24.
+  - id: boss300-repo
+    title: 'GitHub: seemecnc/BOSSdelta-300'
+    url: https://github.com/seemecnc/BOSSdelta-300/tree/8d26eeb80853e2434a984b27fb7898522ef6f9f5
+    kind: source-code
+    note: Read 2026-12-24. File list.

@@ -1,0 +1,111 @@
+id: prusa-mendel
+brand: makergear
+name: Prusa Mendel
+tagline: MakerGear's kit of the RepRap Prusa Mendel, 2011
+summary: 'MakerGear''s own kit of the RepRap Prusa Mendel, on sale by 2011. It came with everything but filament: printed parts, a laser-cut
+  birch plywood Y carriage, RAMPS electronics, a heated bed board and MakerGear''s geared Stepper Plastruder. Buyers chose a 1.75 mm
+  or a 3 mm hot end.'
+variants:
+  - id: metric
+    name: Metric
+    differences: All metric rods and bearings. US$825.
+    sources:
+      - prusa-2011
+  - id: hybrid
+    name: Hybrid
+    differences: Metric screws and nuts with inch-size rods and bearings. Sold out by September 2011.
+    sources:
+      - prusa-2011
+released:
+  value: 2011
+  display: 2011 or earlier (on sale by August 2011)
+  confidence: sourced
+  sources:
+    - prusa-2011
+  note: The page has changes dated 29 and 30 August 2011. The first sale date was not found.
+price:
+  value: 825
+  display: US$825 kit (September 2011)
+  unit: USD
+  confidence: sourced
+  sources:
+    - prusa-2011
+successor: mosaic
+kinematics: cartesian-bed-y
+kinematics_note: The kit has a Y carriage under the build surface and an X carriage for the extruder, as on the RepRap Prusa Mendel.
+built_on:
+  relation: derived
+  name: RepRap Prusa Mendel
+  machine: reprap/prusa-mendel
+  note: MakerGear says its kit "varies a little from the standard Prusa".
+  sources:
+    - prusa-2011
+frame: threaded stainless steel rod with printed ABS corners
+key_facts:
+  - value: US$825
+    label: full kit, 2011
+flags:
+  open_hardware: partial
+  open_hardware_note: MakerGear put its own changed parts on GitHub, with no licence file.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The product page does not give it.
+  bed:
+    value: Heated circuit board, 8 × 8 in
+    confidence: sourced
+    sources:
+      - prusa-2011
+  nozzle:
+    confidence: needs-source
+    note: The kit page gives 0.35 mm for the extra hot end only.
+  filament:
+    value: 1.75
+    display: 1.75 mm or 3 mm, chosen when ordering
+    unit: mm
+    confidence: sourced
+    sources:
+      - prusa-2011
+  extruder:
+    value: MakerGear Stepper Plastruder with a geared NEMA 17
+    confidence: sourced
+    sources:
+      - prusa-2011
+  hotend:
+    value: MakerGear V3 Hybrid GrooveMount
+    confidence: sourced
+    sources:
+      - prusa-2011
+electronics:
+  mainboard:
+    value: RAMPS on an Arduino Mega
+    confidence: sourced
+    sources:
+      - prusa-2011
+    note: A ready-soldered RAMPS cost US$50 more.
+  motion:
+    value: 0.9° or 1.8° NEMA 17 steppers; XL belts, or T5 on request; press-fit bronze and acetal bearings
+    confidence: sourced
+    sources:
+      - prusa-2011
+  psu:
+    value: 12 V ATX
+    confidence: sourced
+    sources:
+      - prusa-2011
+model:
+  status: wanted
+  note: 'GitHub MakerGear/MakerGear-Prusa-Mendel (commit aa27ecf09e20190fbff7086a273ec3fcdf17ef99) has only the parts MakerGear changed:
+    STL files and "Prusa Y-Stage 5mm material.dxf". There is no whole-machine file.'
+sources:
+  - id: prusa-2011
+    title: 'makergear.com: Prusa 3D Printer (archived 1 September 2011)'
+    url: https://web.archive.org/web/20110901220136/http://www.makergear.com/products/3d-printers
+    kind: manufacturer
+    date: '2011-09-01'
+    note: Read 2026-12-24.
+  - id: prusa-repo
+    title: 'GitHub: MakerGear/MakerGear-Prusa-Mendel'
+    url: https://github.com/MakerGear/MakerGear-Prusa-Mendel/tree/aa27ecf09e20190fbff7086a273ec3fcdf17ef99
+    kind: source-code
+    note: Read 2026-12-24. File list.

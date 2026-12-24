@@ -1,0 +1,208 @@
+id: m3-id
+brand: makergear
+name: M3-ID
+aliases:
+  - M3 Independent Dual
+tagline: The M3 with two print heads that move separately, 2017
+summary: The two-headed model of MakerGear's M3 line, announced in May 2017. Each head has its own carriage, so the printer can print
+  two materials, or two copies of a part at once. Rev. 1 of April 2018 added a touch probe that measures the bed. The figures here are
+  for Rev. 1.
+variants:
+  - id: first
+    name: First version
+    differences: Without the touch probe. Sold from 2017.
+    sources:
+      - m3se-page
+      - m3id-3dpi
+  - id: rev-1
+    name: Rev. 1
+    differences: April 2018. Adds a touch probe and mesh levelling.
+    sources:
+      - m3id-page
+      - m3id-3dpi
+released:
+  value: 2017-05
+  display: May 2017; Rev. 1 in April 2018
+  confidence: sourced
+  sources:
+    - news
+    - m3-2017
+    - m3id-3dpi
+  note: The announcement of 4 May 2017 is for the M3. The M3 Independent Dual is on the store menu by 6 June 2017.
+price:
+  value: 3299
+  display: US$3,299 (December 2017 and July 2019)
+  unit: USD
+  confidence: sourced
+  sources:
+    - m3se-page
+    - m3id-page
+kinematics: cartesian-bed-y
+kinematics_note: The bed moves front to back in Y, and the whole Y stage rides up and down in Z. Two heads move separately along X.
+frame: steel
+key_facts:
+  - value: '2'
+    label: print heads that move separately
+  - value: US$3,299
+    label: assembled, 2017
+flags:
+  open_hardware: partial
+  open_hardware_note: The printed parts are on GitHub. The frame is not.
+specs:
+  build_volume:
+    value:
+      x: 203
+      y: 232
+      z: 203
+    display: 203 × 232 × 203 mm with head 1; 180 × 232 × 203 mm with head 2; 100 × 232 × 203 mm each when printing two copies
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3id-page
+  bed:
+    value: Heated borosilicate glass coated with polyimide film
+    confidence: sourced
+    sources:
+      - m3id-page
+  bed_levelling:
+    value: A touch probe measures the bed, then guides hand levelling. A 9-point mesh runs before each print
+    confidence: sourced
+    sources:
+      - m3id-page
+  nozzle:
+    value: 0.35
+    display: 0.35 mm brass
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3id-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3id-page
+  extruder:
+    value: Two, on separate carriages
+    confidence: sourced
+    sources:
+      - m3id-page
+  hotend:
+    value: MakerGear V4
+    confidence: sourced
+    sources:
+      - m3id-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m3id-page
+    note: The rating of the heater and thermistor.
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m3id-page
+  max_speed:
+    value: 450
+    display: 80 to 450 mm/s head travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - m3id-page
+  layer_height:
+    value: 0.02
+    display: 0.020 to 0.350 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3id-page
+  weight:
+    value: 13.5 kg (29.5 lb)
+    confidence: sourced
+    sources:
+      - m3id-page
+  footprint:
+    value: 533 × 610 × 533 mm (W × D × H)
+    confidence: sourced
+    sources:
+      - m3id-page
+  connectivity:
+    value: WiFi, LAN and USB, through OctoPrint
+    confidence: sourced
+    sources:
+      - m3id-page
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo, with a Raspberry Pi
+    confidence: sourced
+    sources:
+      - m3id-guide
+  motion:
+    value: Belts and linear rails on X and Y; 10 mm rods and a lead screw on Z
+    confidence: sourced
+    sources:
+      - m3id-page
+  probe:
+    value: Touch probe (Rev. 1)
+    confidence: sourced
+    sources:
+      - m3id-page
+  psu:
+    value: 24 V, 15 A
+    confidence: sourced
+    sources:
+      - m3id-page
+workflow:
+  - step: Print over the network
+    text: OctoPrint runs on the computer inside the printer.
+    alive: true
+model:
+  status: wanted
+  note: GitHub MakerGear/M3 (commit 3faf993eb5f6153848851443dcec0dcdf5308196) has STL files of the printed parts, in "Printed Parts/STL/ID"
+    and "Printed Parts/STL/Rev1". The frame and the whole machine are not there.
+sources:
+  - id: m3se-page
+    title: 'makergear.com: M3-SE (archived 22 December 2017)'
+    url: https://web.archive.org/web/20171222234920/https://www.makergear.com/products/m3
+    kind: manufacturer
+    date: '2017-12-22'
+    note: Read 2026-12-24.
+  - id: m3id-3dpi
+    title: '3D Printing Industry: MakerGear and the M3 Independent Dual Rev. 1'
+    url: https://3dprintingindustry.com/news/makergear-3d-printer-m3-independent-dual-rev-1-132663/
+    kind: review
+    date: '2018'
+    note: Read 2026-12-24.
+  - id: m3id-page
+    title: 'makergear.com: M3-ID Rev. 1 (archived 19 July 2019)'
+    url: https://web.archive.org/web/20190719204219/https://www.makergear.com/products/m3-id
+    kind: manufacturer
+    date: '2019-07-19'
+    note: Read 2026-12-24.
+  - id: news
+    title: 'MakerGear: news page'
+    url: https://makergear.com/blogs/news
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: m3-2017
+    title: 'makergear.com: MakerGear M3 (archived 6 June 2017)'
+    url: https://web.archive.org/web/20170606214715/https://www.makergear.com/pages/m3
+    kind: manufacturer
+    date: '2017-06-06'
+    note: Read 2026-12-24.
+  - id: m3id-guide
+    title: 'MakerGear: M3-ID User Guide'
+    url: https://cdn.shopify.com/s/files/1/0030/7372/files/M3-ID_EN_CE_Final_2.pdf?16795155840968660542
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: m3-repo
+    title: 'GitHub: MakerGear/M3'
+    url: https://github.com/MakerGear/M3/tree/3faf993eb5f6153848851443dcec0dcdf5308196
+    kind: source-code
+    note: Read 2026-12-24. File list.

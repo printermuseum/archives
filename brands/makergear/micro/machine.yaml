@@ -1,0 +1,156 @@
+id: micro
+brand: makergear
+name: Micro
+aliases:
+  - MICRO
+tagline: A small, mostly printed, open-source kit for schools
+summary: A small printer whose frame is itself 3D printed. MakerGear designed it for teaching, put the files on GitHub, and sold a kit
+  of parts for US$500. Anyone can also print the parts and buy the rest. It prints objects up to about 9 cm wide, in PLA, on an unheated
+  acrylic bed.
+variants:
+  - id: kit
+    name: Kit
+    differences: Sold by MakerGear. US$500 (May 2022).
+    sources:
+      - micro-page
+  - id: scratch
+    name: Built from scratch
+    differences: MakerGear's guide for people who print and buy the parts themselves.
+    sources:
+      - micro-repo
+released:
+  confidence: needs-source
+  note: No launch date was found. The kit was on MakerGear's store by May 2022, and the last change on GitHub is dated 7 April 2022.
+price:
+  value: 500
+  display: US$500 kit (May 2022)
+  unit: USD
+  confidence: sourced
+  sources:
+    - micro-page
+kinematics: cartesian-bed-y
+kinematics_note: The assembly guide has the user slide the bed along Y. The head moves in X and Z.
+frame: 3D-printed plastic
+key_facts:
+  - value: 89 × 89 × 100 mm
+    label: largest part
+  - value: US$500
+    label: kit, 2022
+flags:
+  open_hardware: full
+  open_hardware_note: STEP files are on GitHub under GPL-3.0.
+specs:
+  build_volume:
+    value:
+      x: 89
+      y: 89
+      z: 100
+    display: 89 × 89 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - micro-repo
+  bed:
+    value: Not heated. Sanded acrylic
+    confidence: sourced
+    sources:
+      - micro-guide
+    note: The parts list has no bed heater.
+  bed_levelling:
+    value: Automatic mesh with a BLTouch probe
+    confidence: sourced
+    sources:
+      - micro-start
+  nozzle:
+    confidence: needs-source
+    note: The README and the two guides read do not give the size of the fitted nozzle.
+  filament:
+    value: PLA that prints at 190 °C or below
+    confidence: sourced
+    sources:
+      - micro-start
+    note: The diameter is not stated in the pages read.
+  extruder:
+    value: One, Bowden
+    confidence: sourced
+    sources:
+      - micro-repo
+  hotend:
+    value: MK8
+    confidence: sourced
+    sources:
+      - micro-repo
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - micro-repo
+  connectivity:
+    value: SD card, USB stick or USB cable
+    confidence: sourced
+    sources:
+      - micro-repo
+  screen:
+    value: TFT LCD by BigTreeTech
+    confidence: sourced
+    sources:
+      - micro-repo
+electronics:
+  mainboard:
+    value: BigTreeTech SKR mini E3
+    confidence: sourced
+    sources:
+      - micro-repo
+      - micro-guide
+    note: The README links to the USB driver for this board. The assembly guide calls it "the SKR board".
+  drivers:
+    value: TMC2209
+    confidence: sourced
+    sources:
+      - micro-repo
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - micro-start
+  psu:
+    value: 12 V
+    confidence: sourced
+    sources:
+      - micro-repo
+firmware:
+  mainboard:
+    name: Marlin
+    version: 2.0.9.1
+    confidence: sourced
+    sources:
+      - micro-repo
+    note: From the README. The firmware source was not read.
+model:
+  status: wanted
+  note: GitHub MakerGear/MakerGear_Micro (commit 0c49585834cc9efa770df9566b58d725a6f6af04, GPL-3.0) has a STEP file for every printed
+    part in Hardware/STEP_Files, such as MICRO_Base.STEP, plus MICRO_LaserCutBed.DXF. There is no assembly file.
+sources:
+  - id: micro-page
+    title: 'makergear.com: MakerGear Micro 3D Printer Kit (archived 26 May 2022)'
+    url: https://web.archive.org/web/20220526080604/https://makergear.com/products/micro
+    kind: manufacturer
+    date: '2022-05-26'
+    note: Read 2026-12-24.
+  - id: micro-repo
+    title: 'GitHub: MakerGear/MakerGear_Micro'
+    url: https://github.com/MakerGear/MakerGear_Micro/tree/0c49585834cc9efa770df9566b58d725a6f6af04
+    kind: source-code
+    note: Read 2026-12-24. README and file list. The firmware was not read.
+  - id: micro-guide
+    title: 'MakerGear: Micro Mechanical Assembly Guide (kit)'
+    url: https://github.com/MakerGear/MakerGear_Micro/blob/0c49585834cc9efa770df9566b58d725a6f6af04/Guides/Built_From_Kit/MICRO%20Mechanical%20Assembly%20Guide%20(kit).pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: micro-start
+    title: 'MakerGear: Micro Getting Started Guide (scratch)'
+    url: https://github.com/MakerGear/MakerGear_Micro/blob/0c49585834cc9efa770df9566b58d725a6f6af04/Guides/Built_From_Scratch/MICRO%20Getting%20Started%20Guide%20(scratch).pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

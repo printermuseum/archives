@@ -1,0 +1,200 @@
+id: h1
+brand: seemecnc
+name: H-1
+aliases:
+  - H1
+tagline: SeeMeCNC's first printer, a RepRap Huxley in molded plastic
+summary: A small printer kit that SeeMeCNC crowdfunded in late 2011. It is a RepRap Huxley redrawn for injection-molded plastic parts
+  and inch-size hardware. The first complete kits were driven by CNC software on a PC through a parallel port, not by a RepRap board.
+  The H-1.1 of June 2012 changed the bearings.
+variants:
+  - id: plastic-parts
+    name: Plastic parts only
+    differences: The molded parts, for people who had the rest. US$35 on Indiegogo.
+    sources:
+      - igg-h1
+  - id: complete-mach3
+    name: Complete Kit
+    differences: Everything but the filament and the PC. Parallel-port stepper board for Mach3 or EMC2, with separate heater control.
+      US$351.
+    sources:
+      - h1-kit
+  - id: complete-ramps
+    name: Complete Kit + RAMPS 1.4
+    differences: The same kit with a RAMPS 1.4 board. US$529 (June 2012).
+    sources:
+      - shop-2012-06
+  - id: h1-1
+    name: H-1.1
+    differences: June 2012 redesign. Bronze linear bushings replace the plastic bearing assemblies, and over 150 pieces of hardware
+      are gone. Sold new or as a bolt-on upgrade for the H-1.
+    sources:
+      - igg-h11
+released:
+  value: 2011-12
+  display: December 2011 (planned first shipment, after an Indiegogo campaign)
+  confidence: sourced
+  sources:
+    - igg-h1
+  note: The campaign page says kits were planned to ship in the middle of December 2011. The H-1.1 campaign says all of them shipped
+    by the end of the month after the campaign.
+price:
+  value: 351
+  display: US$351 complete kit (February 2012)
+  unit: USD
+  confidence: sourced
+  sources:
+    - h1-kit
+  note: On Indiegogo the complete kit was US$350, and an assembled and tested one was US$450.
+kinematics: cartesian-bed-y
+kinematics_note: The RepRap wiki files it as "Cartesian-XZ-head", meaning the head moves in X and Z and the bed moves in Y, like the
+  Huxley.
+built_on:
+  relation: derived
+  name: RepRap Huxley
+  machine: reprap/huxley
+  note: SeeMeCNC says the H in the name comes from Huxley.
+  sources:
+    - igg-h11
+    - wiki-h1
+frame: 1/4-20 threaded steel rod with injection-molded plastic corners
+key_facts:
+  - value: US$351
+    label: complete kit, 2012
+  - value: Over 400
+    label: shipped by June 2012
+flags:
+  open_hardware: partial
+  open_hardware_note: The STL files and assembly drawings are on the RepRap wiki. The wiki gives the licence as unknown.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 152.4
+          y: 177.8
+          z: 152.4
+        display: about 6 × 7 × 6 in
+        sources:
+          - wiki-h1
+      - value:
+          x: 160
+          y: 160
+          z: 160
+        display: 160 × 160 × 160 mm
+        sources:
+          - wiki-seemecnc
+    note: Both are RepRap wiki pages about the same machine.
+  bed:
+    value: Not heated in the kit
+    confidence: sourced
+    sources:
+      - h1-kit
+    note: The kit page lists every part and has no bed heater. A US$25 heated bed was sold separately by June 2012.
+  nozzle:
+    value: 0.5
+    display: 0.020 in (0.5 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - h1-barrel
+    note: The drawing calls the part "Extuder Nozzle .020" Dia".
+  filament:
+    value: 1.75
+    display: 1.75 mm; the store page explains how to change it to 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - h1-kit
+  extruder:
+    value: Steve's Extruder, about 6.5:1, with two driven feed rollers
+    confidence: sourced
+    sources:
+      - wiki-h1
+      - h1-kit
+  hotend:
+    value: SeeMeCNC's own, with a PEEK barrel and two 6.8 Ω heating resistors
+    confidence: sourced
+    sources:
+      - wiki-h1
+      - h1-kit
+  weight:
+    value: about 10 lb without electronics
+    confidence: sourced
+    sources:
+      - wiki-h1
+  footprint:
+    value: about 18 × 18 × 12 in
+    confidence: sourced
+    sources:
+      - wiki-h1
+  connectivity:
+    value: Parallel port to a PC running Mach3 or EMC2
+    confidence: sourced
+    sources:
+      - h1-kit
+    note: The PC and the Mach3 licence (US$148) were extra.
+electronics:
+  mainboard:
+    value: Parallel-port 3-axis stepper board, with an EasyDriver for the extruder and separate heater control
+    confidence: sourced
+    sources:
+      - h1-kit
+    note: RAMPS 1.4 was offered from 2012.
+  motion:
+    value: Four NEMA 17 steppers; XL timing belts; 1/4 in smooth rods; 1/4-20 threaded rod for Z
+    confidence: sourced
+    sources:
+      - wiki-h1
+      - h1-kit
+  psu:
+    value: 450 W ATX
+    confidence: sourced
+    sources:
+      - h1-kit
+model:
+  status: wanted
+  note: 'The RepRap wiki page Seemecnc_h1 has the maker''s files: "SeeMeCNC H1 STL FILES.zip", "H1Assembly.pdf" and the assembly drawings,
+    such as "71583 Frame Assembly.pdf". They are STL files and PDF drawings only. SeeMeCNC''s old .org download page for the H-1.1 files
+    was not opened.'
+sources:
+  - id: igg-h1
+    title: 'Indiegogo: SeeMeCNC H-1 (archived 17 February 2012)'
+    url: https://web.archive.org/web/20120217164537/http://www.indiegogo.com/SeeMeCNC-H-1
+    kind: manufacturer
+    date: '2012-02-17'
+    note: Read 2026-12-24.
+  - id: h1-kit
+    title: 'SeeMeCNC store: H-1 Complete Kit (archived 25 February 2012)'
+    url: https://web.archive.org/web/20120225044635/http://shop.seemecnc.com/H-1-Complete-Kit-71599.htm
+    kind: manufacturer
+    date: '2012-02-25'
+    note: Read 2026-12-24.
+  - id: shop-2012-06
+    title: 'SeeMeCNC store: home page (archived 22 June 2012)'
+    url: https://web.archive.org/web/20120622105807/http://shop.seemecnc.com/
+    kind: manufacturer
+    date: '2012-06-22'
+    note: Read 2026-12-24.
+  - id: igg-h11
+    title: 'Indiegogo: H1.1 SeeMeCNC 3D Printer (archived 16 June 2012)'
+    url: https://web.archive.org/web/20120616052332/http://www.indiegogo.com/SeeMeCNC-H-1-1
+    kind: manufacturer
+    date: '2012-06-16'
+    note: Read 2026-12-24.
+  - id: wiki-h1
+    title: 'RepRap wiki: Seemecnc h1'
+    url: https://reprap.org/wiki/Seemecnc_h1
+    kind: community
+    note: Read 2026-12-24. The page author is a SeeMeCNC user account, Johnoly99.
+  - id: wiki-seemecnc
+    title: 'RepRap wiki: SeeMeCNC'
+    url: https://reprap.org/wiki/SeeMeCNC
+    kind: community
+    note: Read 2026-12-24.
+  - id: h1-barrel
+    title: 'SeeMeCNC: 71574 Extruder Barrel Assembly drawing'
+    url: https://reprap.org/wiki/File:71574_Extruder_Barrel_Assembly.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

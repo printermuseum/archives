@@ -1,0 +1,178 @@
+id: rostock-max-v4
+brand: seemecnc
+name: Rostock MAX v4
+aliases:
+  - Rostock MAX v4
+tagline: The last Rostock MAX sold, with a metal enclosure, 2019
+summary: The fourth Rostock MAX, on sale by July 2019 as a kit or assembled. It has a metal enclosure, and the heated bed runs on mains
+  power. It keeps the Duet WiFi board and the SE300 hot end of the v3.2. A v5 kit was announced, but no page read shows it on sale.
+variants:
+  - id: kit
+    name: DIY Kit
+    differences: Unassembled. US$999 (July 2019).
+    sources:
+      - v32-page
+  - id: rtp
+    name: Fully Assembled RTP
+    differences: US$1,349 (July 2019), then US$1,399 (October 2020).
+    sources:
+      - v32-page
+      - v4-page
+released:
+  value: 2019
+  display: 2019 (on sale by July)
+  confidence: sourced
+  sources:
+    - v32-page
+  note: The date comes from the product menu on another SeeMeCNC page, archived 23 July 2019.
+price:
+  value: 1349
+  display: US$1,349 assembled; US$999 kit (July 2019)
+  unit: USD
+  confidence: sourced
+  sources:
+    - v32-page
+predecessor: rostock-max-v3-2
+kinematics: delta
+successor_note: A RostockMAX v5 kit was announced. In June 2023 SeeMeCNC's home page said its release was delayed.
+frame: metal enclosure
+key_facts:
+  - value: 280 × 385 mm
+    label: print diameter and height
+  - value: US$1,349
+    label: assembled, 2019
+flags:
+  open_hardware: full
+  open_hardware_note: CAD is on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 280
+      y: 280
+      z: 385
+    display: 280 mm diameter × 385 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v4-page
+    note: A round build area. The page draws it as a box, so x and y both hold the diameter.
+  bed:
+    value: Mains-powered heated bed with a borosilicate glass plate
+    confidence: sourced
+    sources:
+      - v4-page
+  bed_levelling:
+    value: Automatic, with the SE300 hot end as the probe
+    confidence: sourced
+    sources:
+      - v4-page
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v4-page
+  extruder:
+    value: One EZR Struder with a 0.9° stepper
+    confidence: sourced
+    sources:
+      - v4-page
+    note: A second extruder was an option.
+  hotend:
+    value: SE300
+    confidence: sourced
+    sources:
+      - v4-page
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v4-page
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v4-page
+  max_speed:
+    value: 350
+    display: 350 mm/s travel; 100 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - v4-page
+  layer_height:
+    value: 0.08
+    display: 0.08 to 0.4 mm with the 0.5 mm nozzle
+    unit: mm
+    confidence: sourced
+    sources:
+      - v4-page
+  footprint:
+    value: 430 × 410 × 910 mm; 1,130 mm tall with the spool on top
+    confidence: sourced
+    sources:
+      - v4-page
+  connectivity:
+    value: WiFi, with control from a web browser; SD card
+    confidence: sourced
+    sources:
+      - v4-page
+  screen:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - v4-page
+electronics:
+  mainboard:
+    value: Duet WiFi, 32-bit
+    confidence: sourced
+    sources:
+      - v4-page
+  motion:
+    value: 0.9° steppers; "Cheapskate" bearings on the towers
+    confidence: sourced
+    sources:
+      - v4-page
+  probe:
+    value: SE300 hot end
+    confidence: sourced
+    sources:
+      - v4-page
+  psu:
+    value: 110 V AC, 500 W
+    confidence: sourced
+    sources:
+      - v4-page
+model:
+  status: wanted
+  note: 'Maker CAD is in GitHub seemecnc/RostockMAX-v4 (commit 385718f90c3494cb783883206977f5e417b3896f). Best file: CAD/RostockMAXv4.STEP,
+    the whole machine. The same folder has IGES files of single parts.'
+sources:
+  - id: v32-page
+    title: 'seemecnc.com: RostockMAX v3.2 DIY Kit (archived 23 July 2019)'
+    url: https://web.archive.org/web/20190723220952/https://www.seemecnc.com/products/rostockmax-v3-2-diy-kit-black
+    kind: manufacturer
+    date: '2019-07-23'
+    note: Read 2026-12-24.
+  - id: v4-page
+    title: 'seemecnc.com: RostockMAX v4 Fully Assembled RTP (archived 19 October 2020)'
+    url: https://web.archive.org/web/20201019153501/https://www.seemecnc.com/products/rostockmax-v4-fully-assembled-rtp
+    kind: manufacturer
+    date: '2020-10-19'
+    note: Read 2026-12-24.
+  - id: v4-repo
+    title: 'GitHub: seemecnc/RostockMAX-v4'
+    url: https://github.com/seemecnc/RostockMAX-v4/tree/385718f90c3494cb783883206977f5e417b3896f
+    kind: source-code
+    note: Read 2026-12-24. File list.
+  - id: home-2023
+    title: 'seemecnc.com: home page (archived 8 June 2023)'
+    url: https://web.archive.org/web/20230608064027/https://www.seemecnc.com/
+    kind: manufacturer
+    date: '2023-06-08'
+    note: Read 2026-12-24.

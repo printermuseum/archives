@@ -1,0 +1,148 @@
+id: eris
+brand: seemecnc
+name: ERIS Delta
+aliases:
+  - Eris
+tagline: A small ready-to-print delta for beginners, 2016
+summary: SeeMeCNC's small, low-priced delta, on its store by May 2016. It came ready to print, with a carry handle and a probe in the
+  hot end that calibrates the machine. The build plate is laminated glass and has no heater, and the page calls it a passive surface.
+  SeeMeCNC later sold a kit of ERIS parts.
+variants:
+  - id: parts-kit
+    name: ERIS Parts Kit
+    differences: A later clearance kit of parts, sold without a hot end.
+    sources:
+      - v3-rtp
+released:
+  value: 2016
+  display: 2016 (on the store by May)
+  confidence: sourced
+  sources:
+    - eris-page
+  note: The page was marked sold out on 3 May 2016. No page read gives the first shipping date.
+price:
+  value: 599
+  display: US$599 (May 2016); US$549 by October 2016
+  unit: USD
+  confidence: sourced
+  sources:
+    - eris-page
+    - home-2016
+kinematics: delta
+frame: plastic and composite
+key_facts:
+  - value: 124 × 165 mm
+    label: print diameter and height
+  - value: US$599
+    label: ready to print, 2016
+flags:
+  open_hardware: full
+  open_hardware_note: CAD is on GitHub under the CERN Open Hardware Licence v1.2.
+specs:
+  build_volume:
+    value:
+      x: 124
+      y: 124
+      z: 165
+    display: over 124 mm diameter × 165 mm (4.9 × 6 1/2 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - eris-page
+    note: A round build area. The page draws it as a box, so x and y both hold the diameter.
+  bed:
+    value: Not heated. Plastic-laminated glass
+    confidence: sourced
+    sources:
+      - eris-page
+    note: The page calls it "passive heated".
+  bed_levelling:
+    value: Automatic, with an accelerometer in the hot end
+    confidence: sourced
+    sources:
+      - eris-page
+  nozzle:
+    confidence: needs-source
+    note: The product page does not give the size.
+  filament:
+    confidence: needs-source
+    note: The product page does not give the size.
+  hotend:
+    value: HE280, all metal, quick change
+    confidence: sourced
+    sources:
+      - eris-page
+  weight:
+    value: 13.8 lb boxed, with a 1 lb spool
+    confidence: sourced
+    sources:
+      - eris-page
+    note: The page gives no weight for the machine alone. Its own metric figure, 5.81 kg, does not match 13.8 lb.
+  footprint:
+    value: 240 mm diameter × 444 mm (9 1/2 × 17 1/2 in), without a spool
+    confidence: sourced
+    sources:
+      - eris-page
+  connectivity:
+    value: USB 2.0
+    confidence: sourced
+    sources:
+      - eris-page
+electronics:
+  mainboard:
+    value: UltiMachine mini-RAMBo
+    confidence: sourced
+    sources:
+      - eris-page
+  probe:
+    value: Accelerometer in the hot end
+    confidence: sourced
+    sources:
+      - eris-page
+  psu:
+    value: 100 to 240 V AC, 2 A
+    confidence: sourced
+    sources:
+      - eris-page
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    version: 0.92.2
+    confidence: sourced
+    sources:
+      - eris-repo
+    note: From the README. The firmware source was not read.
+model:
+  status: wanted
+  note: 'Maker CAD is in GitHub seemecnc/eris_delta (commit af734e56e8f4a6ede9f6382fab20418c75c3bd5f, CERN OHL v1.2), folder "ErisRev1
+    CAD Source": IGES files of single parts, 86010BaseTopFinal.STEP and SeeMeCNCErisDeltaRev1.EASM. The later kit has a whole-machine
+    file, "CAD/86089 ERIS KIT.STEP", in seemecnc/ERIS-KIT (commit baf5fbd9ef14f67440ee64e6a6c0525b05e32231).'
+sources:
+  - id: v3-rtp
+    title: 'seemecnc.com: Rostock MAX v3 Desktop 3D Printer RTP (archived 22 August 2025)'
+    url: https://web.archive.org/web/20250822154437/https://www.seemecnc.com/products/rostock-max-v3-desktop-3d-printer-rtp
+    kind: manufacturer
+    date: '2025-08-22'
+    note: Read 2026-12-24.
+  - id: eris-page
+    title: 'seemecnc.com: ERIS Delta Desktop 3D Printer (archived 3 May 2016)'
+    url: https://web.archive.org/web/20160503082722/http://www.seemecnc.com/collections/3d-printers/products/eris-desktop-3d-printer
+    kind: manufacturer
+    date: '2016-05-03'
+    note: Read 2026-12-24.
+  - id: home-2016
+    title: 'seemecnc.com: home page (archived 29 October 2016)'
+    url: https://web.archive.org/web/20161029190152/https://www.seemecnc.com/
+    kind: manufacturer
+    date: '2016-10-29'
+    note: Read 2026-12-24.
+  - id: eris-repo
+    title: 'GitHub: seemecnc/eris_delta'
+    url: https://github.com/seemecnc/eris_delta/tree/af734e56e8f4a6ede9f6382fab20418c75c3bd5f
+    kind: source-code
+    note: Read 2026-12-24. README, licence and file list.
+  - id: eris-kit-repo
+    title: 'GitHub: seemecnc/ERIS-KIT'
+    url: https://github.com/seemecnc/ERIS-KIT/tree/baf5fbd9ef14f67440ee64e6a6c0525b05e32231
+    kind: source-code
+    note: Read 2026-12-24. File list.

@@ -1,0 +1,190 @@
+id: artemis-300
+brand: seemecnc
+name: Artemis 300
+aliases:
+  - Artemis
+tagline: SeeMeCNC's larger, metal-framed delta, 2018
+summary: A larger delta with a powder-coated sheet metal enclosure in place of cut board. It went on sale in 2018 as a kit and later
+  came assembled. The heated bed runs on mains power and the hot end senses the bed with a strain gauge. The first ones had linear rails;
+  the 2020 version has SeeMeCNC's own eSlide motion.
+variants:
+  - id: arp-kit
+    name: ARP Kit
+    differences: Sold in 2018 for US$1,999.
+    sources:
+      - home-2018
+  - id: rtp
+    name: RTP (Ready to Print)
+    differences: Assembled. US$2,450 in May 2019, US$1,899 by July 2019.
+    sources:
+      - col-2019
+      - v32-page
+  - id: eslide
+    name: RTP eSlide Motion
+    differences: The 2020 version, without linear rails. US$1,749 (list US$1,899, September 2020).
+    sources:
+      - art-2020
+released:
+  value: 2018
+  display: 2018 (on sale by September)
+  confidence: sourced
+  sources:
+    - home-2018
+    - art-repo
+price:
+  value: 1999
+  display: US$1,999 kit (September 2018)
+  unit: USD
+  confidence: sourced
+  sources:
+    - home-2018
+kinematics: delta
+frame: powder-coated sheet metal enclosure with T-slot aluminium towers
+key_facts:
+  - value: 290 × 500 mm
+    label: print diameter and height
+  - value: US$1,999
+    label: kit, 2018
+flags:
+  open_hardware: full
+  open_hardware_note: CAD is on GitHub under the CERN Open Hardware Licence v1.2, with extra conditions added by SeeMeCNC.
+specs:
+  build_volume:
+    value:
+      x: 290
+      y: 290
+      z: 500
+    display: 290 mm diameter × 500 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - art-2020
+    note: A round build area. The page draws it as a box, so x and y both hold the diameter.
+  bed:
+    value: Heated, 350 W on mains power, with a 310 mm borosilicate glass plate
+    confidence: sourced
+    sources:
+      - art-2020
+  bed_levelling:
+    value: Automatic, with a strain gauge in the SE300 hot end
+    confidence: sourced
+    sources:
+      - art-2020
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - art-2020
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - art-2020
+  hotend:
+    value: SE300
+    confidence: sourced
+    sources:
+      - art-2020
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - art-2020
+    note: The same page says 110 °C can be reached.
+  max_speed:
+    value: 400
+    display: 400 mm/s travel; 100 mm/s recommended and 150 mm/s maximum for printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - art-2020
+  layer_height:
+    value: 0.1
+    display: 0.1 to 0.4 mm with the 0.5 mm nozzle
+    unit: mm
+    confidence: sourced
+    sources:
+      - art-2020
+  weight:
+    value: 46 lb
+    confidence: sourced
+    sources:
+      - art-2020
+  footprint:
+    value: 17.5 × 20 in; 41.5 in tall
+    confidence: sourced
+    sources:
+      - art-2020
+  connectivity:
+    value: WiFi or Ethernet, by choice of board; SD card
+    confidence: sourced
+    sources:
+      - art-2020
+  screen:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - art-2020
+electronics:
+  mainboard:
+    value: Duet WiFi or Duet Ethernet
+    confidence: sourced
+    sources:
+      - art-2020
+  motion:
+    value: 0.9° NEMA 17 steppers; eSlide carriages in 2020, linear rails before that
+    confidence: sourced
+    sources:
+      - art-2020
+      - art-repo
+  probe:
+    value: Strain gauge in the SE300 hot end
+    confidence: sourced
+    sources:
+      - art-2020
+  psu:
+    value: 110 V AC, 350 W
+    confidence: sourced
+    sources:
+      - art-2020
+electronics_note: The figures here are for the 2020 eSlide version. No full specification page for the 2018 kit was found.
+model:
+  status: wanted
+  note: 'Maker CAD is in GitHub seemecnc/Artemis (commit 6833d99ea1d69f4832104795973d1d7f50394c85). Best files are the IGES assemblies
+    in the CAD folder: 84987 Artemis Lower Assembly.IGS, 84988 (upper assembly) and 84995 (linear motion assembly).'
+sources:
+  - id: home-2018
+    title: 'seemecnc.com: home page (archived 8 September 2018)'
+    url: https://web.archive.org/web/20180908092626/https://www.seemecnc.com/
+    kind: manufacturer
+    date: '2018-09-08'
+    note: Read 2026-12-24.
+  - id: col-2019
+    title: 'seemecnc.com: 3D Printers (archived 3 May 2019)'
+    url: https://web.archive.org/web/20190503221739/https://www.seemecnc.com/collections/3d-printers
+    kind: manufacturer
+    date: '2019-05-03'
+    note: Read 2026-12-24.
+  - id: v32-page
+    title: 'seemecnc.com: RostockMAX v3.2 DIY Kit (archived 23 July 2019)'
+    url: https://web.archive.org/web/20190723220952/https://www.seemecnc.com/products/rostockmax-v3-2-diy-kit-black
+    kind: manufacturer
+    date: '2019-07-23'
+    note: Read 2026-12-24.
+  - id: art-2020
+    title: 'seemecnc.com: Artemis 300 RTP eSlide Motion (archived 19 September 2020)'
+    url: https://web.archive.org/web/20200919225351/https://www.seemecnc.com/collections/3d-printers/products/artemis-300-rtp-eslide-motion
+    kind: manufacturer
+    date: '2020-09-19'
+    note: Read 2026-12-24.
+  - id: art-repo
+    title: 'GitHub: seemecnc/Artemis'
+    url: https://github.com/seemecnc/Artemis/tree/6833d99ea1d69f4832104795973d1d7f50394c85
+    kind: source-code
+    note: Read 2026-12-24. README, licence and file list.

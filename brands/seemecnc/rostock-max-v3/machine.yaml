@@ -1,0 +1,172 @@
+id: rostock-max-v3
+brand: seemecnc
+name: Rostock MAX v3
+tagline: The Rostock MAX with a probe built into the hot end, 2016
+summary: The third version of SeeMeCNC's large delta, released in September 2016. The new HE280 hot end has an accelerometer that feels
+  the nozzle touch the bed, so the printer calibrates itself. The base and top have injection-molded sides between laser-cut plates.
+  It came as a kit or ready to print.
+variants:
+  - id: kit
+    name: DIY Kit
+    differences: Unassembled. US$999.
+    sources:
+      - home-2016
+  - id: rtp
+    name: RTP (Ready to Print)
+    differences: Assembled by SeeMeCNC. US$1,899.
+    sources:
+      - home-2016
+      - v3-rtp
+released:
+  value: 2016-09
+  display: September 2016
+  confidence: sourced
+  sources:
+    - v3-repo
+price:
+  value: 999
+  display: US$999 kit; US$1,899 assembled (October 2016)
+  unit: USD
+  confidence: sourced
+  sources:
+    - home-2016
+predecessor: rostock-max-v2
+successor: rostock-max-v3-2
+kinematics: delta
+frame: laser-cut plates, injection-molded sides and T-slot aluminium towers
+key_facts:
+  - value: 265 × 400 mm
+    label: print diameter and height
+  - value: US$999
+    label: kit, 2016
+flags:
+  open_hardware: full
+  open_hardware_note: CAD is on GitHub under GPL-3.0.
+specs:
+  build_volume:
+    value:
+      x: 265
+      y: 265
+      z: 400
+    display: 265 mm diameter × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3-rtp
+    note: A round build area. The page draws it as a box, so x and y both hold the diameter.
+  bed:
+    value: Heated Onyx board that floats under a removable plate
+    confidence: sourced
+    sources:
+      - v3-rtp
+  bed_levelling:
+    value: Automatic, with an accelerometer in the hot end
+    confidence: sourced
+    sources:
+      - v3-rtp
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3-rtp
+  filament:
+    confidence: needs-source
+    note: The two product pages read do not state the diameter.
+  extruder:
+    value: One EZR Struder, Bowden
+    confidence: sourced
+    sources:
+      - v3-rtp
+      - v3-rtp-guide
+  hotend:
+    value: HE280, all metal, 40 W
+    confidence: sourced
+    sources:
+      - v3-rtp
+      - v3-kit
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v3-rtp
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v3-rtp
+  max_speed:
+    value: 300
+    display: 300 mm/s travel; 100 mm/s recommended for printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - v3-rtp
+  layer_height:
+    value: 0.1
+    display: 0.1 to 0.4 mm with the 0.5 mm nozzle
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3-rtp
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo
+    confidence: sourced
+    sources:
+      - v3-guide
+  probe:
+    value: Accelerometer in the HE280 hot end
+    confidence: sourced
+    sources:
+      - v3-rtp
+  psu:
+    value: 350 W, 110 or 220 V by switch
+    confidence: sourced
+    sources:
+      - v3-rtp
+electronics_note: A Raspberry Pi for network printing was an option.
+model:
+  status: wanted
+  note: 'Maker CAD is in GitHub seemecnc/Rostock-MAX-v3 (commit 7565734bc1b962a3cf26159bd01bd19f8cf28af3, GPL-3.0). Best file: "Solidworks
+    Files/84498_99 Assembled Rostock Max v3.SLDASM". The panels are DXF files, such as "84400 Top Top Plate.DXF". The assembly guide
+    says the plates are laser cut but does not name the material.'
+sources:
+  - id: home-2016
+    title: 'seemecnc.com: home page (archived 29 October 2016)'
+    url: https://web.archive.org/web/20161029190152/https://www.seemecnc.com/
+    kind: manufacturer
+    date: '2016-10-29'
+    note: Read 2026-12-24.
+  - id: v3-rtp
+    title: 'seemecnc.com: Rostock MAX v3 Desktop 3D Printer RTP (archived 22 August 2025)'
+    url: https://web.archive.org/web/20250822154437/https://www.seemecnc.com/products/rostock-max-v3-desktop-3d-printer-rtp
+    kind: manufacturer
+    date: '2025-08-22'
+    note: Read 2026-12-24.
+  - id: v3-repo
+    title: 'GitHub: seemecnc/Rostock-MAX-v3'
+    url: https://github.com/seemecnc/Rostock-MAX-v3/tree/7565734bc1b962a3cf26159bd01bd19f8cf28af3
+    kind: source-code
+    note: Read 2026-12-24. README, licence and file list.
+  - id: v3-rtp-guide
+    title: 'SeeMeCNC: Rostock Max v3 RTP User Guide'
+    url: https://github.com/seemecnc/documents/blob/f9757df433d232028e776a3785359023f4f34a0e/RTP%20(Ready-To-Print)%20Machine%20User%20Guides/Rostock%20Max%20v3%20RTP%20User%20Guide.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: v3-kit
+    title: 'seemecnc.com: Rostock MAX v3 Desktop 3D Printer DIY Kit (archived 20 February 2019)'
+    url: https://web.archive.org/web/20190220065522/https://www.seemecnc.com/products/rostock-max-v3-desktop-3d-printer-diy-kit
+    kind: manufacturer
+    date: '2019-02-20'
+    note: Read 2026-12-24.
+  - id: v3-guide
+    title: 'SeeMeCNC: Rostock MAX v3 Assembly Guide, steps 1 and 2'
+    url: https://github.com/seemecnc/documents/tree/f9757df433d232028e776a3785359023f4f34a0e/Rostock%20Max%20v3%20Assembly%20Guide
+    kind: manufacturer
+    note: Read 2026-12-24.

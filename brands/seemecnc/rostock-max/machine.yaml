@@ -1,0 +1,189 @@
+id: rostock-max
+brand: seemecnc
+name: Rostock MAX
+aliases:
+  - Rostock MAX v1
+tagline: A large delta kit cut from melamine board, 2012
+summary: A delta printer kit that SeeMeCNC crowdfunded in late 2012. It takes Johann Rocholl's RepRap Rostock and makes it larger, with
+  laser-cut panels and T-slot aluminium towers. The bearings run directly on the towers. The panels are melamine-faced board; the campaign
+  also sold an acrylic version.
+variants:
+  - id: melamine
+    name: Melamine frame
+    differences: Laser-cut melamine laminate panels, white or black. US$849 on Indiegogo.
+    sources:
+      - igg-max
+      - max-2013
+  - id: acrylic
+    name: Acrylic frame
+    differences: Laser-cut smoke or clear acrylic panels. US$949 on Indiegogo.
+    sources:
+      - igg-max
+released:
+  value: 2012
+  display: 2012 (Indiegogo; the first 200 were planned to ship before 13 December 2012)
+  confidence: sourced
+  sources:
+    - igg-max
+  note: The campaign page of 30 November 2012 says some backers already had theirs printing.
+price:
+  value: 999.99
+  display: US$999.99 complete kit (May 2013)
+  unit: USD
+  confidence: sourced
+  sources:
+    - max-2013
+  note: The Indiegogo price was US$849 with melamine panels or US$949 with acrylic.
+successor: rostock-max-v2
+kinematics: delta
+built_on:
+  relation: derived
+  name: Rostock (Johann C. Rocholl)
+  note: The RepRap wiki calls it a derivative of the Rostock.
+  sources:
+    - wiki-max
+frame: laser-cut melamine laminate panels (or acrylic) with T-slot aluminium towers
+key_facts:
+  - value: 11 in
+    label: print diameter
+  - value: US$999.99
+    label: complete kit, 2013
+flags:
+  open_hardware: full
+  open_hardware_note: CAD, laser-cut files and manual are on GitHub. The RepRap wiki gives the licence as GPL.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 254
+          y: 254
+          z: 342.9
+        display: over 10 in diameter × over 13 1/2 in
+        sources:
+          - igg-max
+        note: Campaign page, November 2012.
+      - value:
+          x: 279.4
+          y: 279.4
+          z: 374.7
+        display: 11 in diameter × over 14 3/4 in
+        sources:
+          - max-2013
+        note: Store page, May 2013.
+    note: Both are SeeMeCNC's own figures. Neither page says what changed. x and y hold the diameter of the round build area.
+  bed:
+    value: Heated, 300 mm round Onyx board under borosilicate glass
+    confidence: sourced
+    sources:
+      - max-2013
+      - max-manual
+  bed_levelling:
+    value: By hand, with three mechanical endstops
+    confidence: sourced
+    sources:
+      - max-2013
+      - max-manual
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - max-2013
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - max-2013
+  extruder:
+    value: One, Bowden. Steve's Extruder at first; EZStruder in all kits from about 20 May 2013
+    confidence: sourced
+    sources:
+      - max-2013
+      - max-repo
+  hotend:
+    value: SeeMeCNC's own
+    confidence: sourced
+    sources:
+      - max-2013
+  homing:
+    value: Three mechanical endstops
+    confidence: sourced
+    sources:
+      - max-2013
+  max_speed:
+    value: 300
+    display: over 300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - max-2013
+    note: The maker's claim for all directions.
+  connectivity:
+    value: LCD controller for printing without a computer
+    confidence: sourced
+    sources:
+      - max-2013
+    note: The page says the kit "now includes" it, so earlier kits did not.
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo
+    confidence: sourced
+    sources:
+      - max-2013
+      - igg-max
+      - max-manual
+  drivers:
+    value: Allegro A4984
+    confidence: sourced
+    sources:
+      - igg-max
+    note: SeeMeCNC's description of the RAMBo on the campaign page.
+  motion:
+    value: Four NEMA 17 steppers; GT2 belts on 15-tooth pulleys; "Cheapskate" bearings that roll on the T-slot towers
+    confidence: sourced
+    sources:
+      - max-2013
+  psu:
+    value: 450 W ATX
+    confidence: sourced
+    sources:
+      - max-2013
+model:
+  status: wanted
+  note: Maker CAD is in GitHub seemecnc/RostockMAX (commit 6387636202ac739f5bd51ad106bb3e5a9a2755dd). CAD_FILES has IGES, STL and DXF
+    folders. The panels are CAD_FILES/DXFs/SHEET1.DXF to SHEET4.DXF. The whole machine is CAD_FILES/RostockMAX.EASM, an eDrawing that
+    is for viewing only.
+sources:
+  - id: igg-max
+    title: 'Indiegogo: Rostock MAX 3D Printer (archived 30 November 2012)'
+    url: https://web.archive.org/web/20121130194700/http://www.indiegogo.com/RostockMAX
+    kind: manufacturer
+    date: '2012-11-30'
+    note: Read 2026-12-24.
+  - id: max-2013
+    title: 'SeeMeCNC store: Rostock MAX COMPLETE 3D Printer Kit (archived 21 May 2013)'
+    url: https://web.archive.org/web/20130521023020/http://shop.seemecnc.com/Rostock-MAX-COMPLETE-3D-Printer-Kit-68398.htm
+    kind: manufacturer
+    date: '2013-05-21'
+    note: Read 2026-12-24.
+  - id: wiki-max
+    title: 'RepRap wiki: Rostock MAX'
+    url: https://reprap.org/wiki/Rostock_MAX
+    kind: community
+    note: Read 2026-12-24.
+  - id: max-manual
+    title: 'SeeMeCNC: Rostock MAX Assembly Guide, version 1.45'
+    url: https://raw.githubusercontent.com/seemecnc/RostockMAX/master/ASSEMBLY_MANUAL/Rostock-MAX-Assembly-Guide.pdf
+    kind: manufacturer
+    date: '2014-02-25'
+    note: Read 2026-12-24.
+  - id: max-repo
+    title: 'GitHub: seemecnc/RostockMAX'
+    url: https://github.com/seemecnc/RostockMAX/tree/6387636202ac739f5bd51ad106bb3e5a9a2755dd
+    kind: source-code
+    note: Read 2026-12-24. README and file list.

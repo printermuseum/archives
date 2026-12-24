@@ -1,0 +1,166 @@
+id: rostock-max-v3-2
+brand: seemecnc
+name: Rostock MAX v3.2
+aliases:
+  - Rostock MAX v3.2
+tagline: The v3 with a Duet WiFi board and a new hot end, 2018
+summary: The 2018 update of the Rostock MAX v3. It swapped the RAMBo for a 32-bit Duet WiFi board and brought in the SE300 hot end,
+  which senses the bed itself. SeeMeCNC sold it as a kit and said it was limited to 2018 stock.
+released:
+  value: 2018
+  display: 2018 (on sale by September)
+  confidence: sourced
+  sources:
+    - v32-page
+    - home-2018
+price:
+  value: 999
+  display: US$999 kit (list US$1,150, September 2018); US$899 by July 2019
+  unit: USD
+  confidence: sourced
+  sources:
+    - home-2018
+    - v32-page
+predecessor: rostock-max-v3
+successor: rostock-max-v4
+kinematics: delta
+frame: laser-cut melamine plates with T-slot aluminium towers
+key_facts:
+  - value: 275 × 385 mm
+    label: print diameter and height
+  - value: US$999
+    label: kit, 2018
+flags:
+  open_hardware: full
+  open_hardware_note: CAD is on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 275
+      y: 275
+      z: 385
+    display: 275 mm diameter × 385 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v32-page
+    note: A round build area. The page draws it as a box, so x and y both hold the diameter.
+  bed:
+    value: Heated Onyx board with a borosilicate glass plate
+    confidence: sourced
+    sources:
+      - v32-page
+  bed_levelling:
+    value: Automatic, with the SE300 hot end as the probe
+    confidence: sourced
+    sources:
+      - v32-page
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v32-page
+  extruder:
+    value: One EZR Struder with a 0.9° stepper
+    confidence: sourced
+    sources:
+      - v32-page
+    note: A second extruder was an option.
+  hotend:
+    value: SE300
+    confidence: sourced
+    sources:
+      - v32-page
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v32-page
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v32-page
+  max_speed:
+    value: 300
+    display: 300 mm/s travel; 100 mm/s recommended for printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - v32-page
+  layer_height:
+    value: 0.08
+    display: 0.08 to 0.4 mm with the 0.5 mm nozzle
+    unit: mm
+    confidence: sourced
+    sources:
+      - v32-page
+  footprint:
+    value: 430 × 410 × 910 mm; 1,130 mm tall with the spool on top
+    confidence: sourced
+    sources:
+      - v32-page
+  connectivity:
+    value: WiFi, with control from a web browser; USB for setup
+    confidence: sourced
+    sources:
+      - v32-page
+  screen:
+    value: Optional 5 in PanelDue touchscreen
+    confidence: sourced
+    sources:
+      - v32-page
+electronics:
+  mainboard:
+    value: Duet WiFi, 32-bit
+    confidence: sourced
+    sources:
+      - v32-page
+  motion:
+    value: 0.9° steppers on the three axes
+    confidence: sourced
+    sources:
+      - v32-page
+  probe:
+    value: SE300 hot end
+    confidence: sourced
+    sources:
+      - v32-page
+  psu:
+    value: 350 W, 110 or 220 V by switch
+    confidence: sourced
+    sources:
+      - v32-page
+model:
+  status: wanted
+  note: Maker CAD is in GitHub seemecnc/RostockMaxV3.2 (commit 44eba1f0f2e4f9c667f15d76fd5c6a1fadbb7d57), as IGES files of single parts
+    in the CAD folder.
+sources:
+  - id: v32-page
+    title: 'seemecnc.com: RostockMAX v3.2 DIY Kit (archived 23 July 2019)'
+    url: https://web.archive.org/web/20190723220952/https://www.seemecnc.com/products/rostockmax-v3-2-diy-kit-black
+    kind: manufacturer
+    date: '2019-07-23'
+    note: Read 2026-12-24.
+  - id: home-2018
+    title: 'seemecnc.com: home page (archived 8 September 2018)'
+    url: https://web.archive.org/web/20180908092626/https://www.seemecnc.com/
+    kind: manufacturer
+    date: '2018-09-08'
+    note: Read 2026-12-24.
+  - id: v32-guide
+    title: 'SeeMeCNC: Rostock Max v3.2 Build Guide'
+    url: https://github.com/seemecnc/documents/blob/f9757df433d232028e776a3785359023f4f34a0e/Rostock%20Max%20v3.2/Rostock%20Max%20v3.2%20Build%20Guide.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: v32-repo
+    title: 'GitHub: seemecnc/RostockMaxV3.2'
+    url: https://github.com/seemecnc/RostockMaxV3.2/tree/44eba1f0f2e4f9c667f15d76fd5c6a1fadbb7d57
+    kind: source-code
+    note: Read 2026-12-24. File list.

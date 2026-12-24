@@ -1,0 +1,165 @@
+id: bossdelta-500
+brand: seemecnc
+name: BOSSdelta 500
+aliases:
+  - BOSSdelta
+  - BOSSdelta 0505
+tagline: A half-metre-wide delta, also sold 1 m and 2.1 m tall, 2019
+summary: A large delta for businesses, on sale by July 2019. It prints parts half a metre across and has a mains-powered heated bed,
+  two filament feeders and a touchscreen that lifts off. SeeMeCNC also listed two taller floor-standing versions with the same width.
+  The BOSSdelta 500 was still on sale in August 2026.
+variants:
+  - id: '0505'
+    name: 0505 (half metre)
+    differences: Desktop model. US$4,495.
+    sources:
+      - boss500
+  - id: '0510'
+    name: 0510 (1 metre)
+    differences: Floor model, 1 m of print height, 75 in tall. US$5,995.
+    sources:
+      - boss500
+  - id: '0521'
+    name: 0521 (2.1 metre)
+    differences: Floor model, 2.1 m of print height, 118 in tall, one extruder only. Marked sold out, price by quote.
+    sources:
+      - boss500
+released:
+  value: 2019
+  display: 2019 (on sale by July)
+  confidence: sourced
+  sources:
+    - v32-page
+price:
+  value: 4495
+  display: from US$4,495 (October 2019)
+  unit: USD
+  confidence: sourced
+  sources:
+    - boss500
+kinematics: delta
+key_facts:
+  - value: 500 × 580 mm
+    label: print diameter and height
+  - value: US$4,495
+    label: '2019'
+flags:
+  open_hardware: partial
+  open_hardware_note: GitHub has IGES files of single parts, but no 3D file of the whole machine.
+specs:
+  build_volume:
+    value:
+      x: 500
+      y: 500
+      z: 580
+    display: 500 mm diameter × 580 mm at the centre (500 mm at the edge)
+    unit: mm
+    confidence: sourced
+    sources:
+      - boss500
+    note: A round build area. The page draws it as a box, so x and y both hold the diameter.
+  bed:
+    value: Heated, 800 W on mains power, 520 mm across, with an aluminium spreader and borosilicate glass
+    confidence: sourced
+    sources:
+      - boss500
+  bed_levelling:
+    value: Automatic, with a strain gauge in the hot end
+    confidence: sourced
+    sources:
+      - boss500
+  nozzle:
+    value: 0.5
+    display: 0.5, 0.7 or 1.0 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - boss500
+  extruder:
+    value: Two EZR Struders, for dual extrusion
+    confidence: sourced
+    sources:
+      - boss500
+  hotend:
+    value: XST-SE300, with a larger melt zone
+    confidence: sourced
+    sources:
+      - boss500
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - boss500
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - boss500
+    note: The page says the glass handles 110 °C and the bed gets there in about 12 minutes.
+  footprint:
+    value: 31.5 in wide × 29 in deep × 55 in tall
+    confidence: sourced
+    sources:
+      - boss500
+  connectivity:
+    value: Ethernet, with control from a web browser
+    confidence: sourced
+    sources:
+      - boss500
+  screen:
+    value: 7 in touchscreen that can be taken off
+    confidence: sourced
+    sources:
+      - boss500
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The page says only "32 bit control".
+  motion:
+    value: SeeMeCNC's eSlide carriages, with a drive that joins wire cable to belt; carbon fibre arms
+    confidence: sourced
+    sources:
+      - boss500
+  probe:
+    value: Strain gauge in the hot end
+    confidence: sourced
+    sources:
+      - boss500
+  psu:
+    value: 120 V AC, 10 A
+    confidence: sourced
+    sources:
+      - boss500
+electronics_note: No source read names the frame material.
+model:
+  status: wanted
+  note: GitHub seemecnc/BOSSdelta (commit 5cde4ffa7f7d6048ebe429c1365a35976e3eb92e) has IGES files of single parts in the CAD folder,
+    such as "88125 TOP ASSEMBLY INSIDE COVER.IGS". The whole machine is there only as a picture in "BOSSdelta Assembly WITH MANIKIN.PDF".
+sources:
+  - id: boss500
+    title: 'seemecnc.com: BOSSdelta 3D Printer RTP (archived 16 October 2019)'
+    url: https://web.archive.org/web/20191016002459/https://www.seemecnc.com/products/boss-printer-500-rtp
+    kind: manufacturer
+    date: '2019-10-16'
+    note: Read 2026-12-24.
+  - id: v32-page
+    title: 'seemecnc.com: RostockMAX v3.2 DIY Kit (archived 23 July 2019)'
+    url: https://web.archive.org/web/20190723220952/https://www.seemecnc.com/products/rostockmax-v3-2-diy-kit-black
+    kind: manufacturer
+    date: '2019-07-23'
+    note: Read 2026-12-24.
+  - id: boss500-repo
+    title: 'GitHub: seemecnc/BOSSdelta'
+    url: https://github.com/seemecnc/BOSSdelta/tree/5cde4ffa7f7d6048ebe429c1365a35976e3eb92e
+    kind: source-code
+    note: Read 2026-12-24. README and file list.
+  - id: home-2026
+    title: 'seemecnc.com: home page (archived 30 August 2026)'
+    url: https://web.archive.org/web/20260830051016/https://www.seemecnc.com/
+    kind: manufacturer
+    date: '2026-08-30'
+    note: Read 2026-12-24.

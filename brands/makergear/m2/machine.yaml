@@ -1,0 +1,265 @@
+id: m2
+brand: makergear
+name: M2
+tagline: MakerGear's steel-framed desktop printer, 2012
+summary: A desktop printer with a steel frame and machined aluminium parts, which replaced the wooden Mosaic. MakerGear dates it to
+  April 2012; pre-orders were still open that September. It was revised many times and stayed on sale for over ten years. The figures
+  here are mostly for Rev E, sold in 2016 and 2017.
+variants:
+  - id: '2012'
+    name: First version
+    differences: 8 × 10 × 8 in build area, brushed stainless steel frame. US$1,499 assembled on pre-order.
+    sources:
+      - mseries-2012
+  - id: rev-e
+    name: Rev E
+    differences: The fifth version. Four-point bed levelling and 24 V power. US$1,825.
+    sources:
+      - m2-2016
+      - m2-2017
+      - m2-kit
+  - id: dual
+    name: M2 Dual
+    differences: Two extruders. US$2,225 (December 2017).
+    sources:
+      - m3se-page
+  - id: kit
+    name: M2 Kit
+    differences: Rev E parts, not assembled. US$1,550 (2018).
+    sources:
+      - m2-kit
+  - id: rev-g
+    name: Rev G
+    differences: A later version with its own user guide.
+    sources:
+      - m2-guide
+released:
+  value: 2012-04
+  display: April 2012
+  confidence: sourced
+  sources:
+    - founder
+  note: The date is from MakerGear's own history. Its store page of September 2012 still listed the M2 as a pre-order that would ship
+    in four to six weeks.
+price:
+  value: 1499
+  display: US$1,499 assembled (pre-order, 2012)
+  unit: USD
+  confidence: sourced
+  sources:
+    - mseries-2012
+  note: US$1,825 for Rev E in 2016 and 2017, and US$1,999 by July 2019.
+predecessor: mosaic
+successor: m3-se
+kinematics: cartesian-bed-y
+kinematics_note: The bed moves front to back in Y, and the whole Y stage rides up and down in Z. The head moves only in X.
+frame: stainless steel, with machined aluminium mounts
+key_facts:
+  - value: 200 × 250 × 200 mm
+    label: largest part
+  - value: US$1,499
+    label: assembled, 2012
+  - value: 12 kg
+    label: weight
+flags:
+  open_hardware: partial
+  open_hardware_note: The printed parts and the laser-cut case are on GitHub. The steel frame is not.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 250
+      z: 200
+    display: 200 × 250 × 200 mm (8 × 10 × 8 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - m2-2016
+      - m2-2017
+      - mseries-2012
+  bed:
+    value: Heated borosilicate glass with a replaceable print surface
+    confidence: sourced
+    sources:
+      - m2-2016
+      - m2-2017
+  bed_levelling:
+    value: By hand, at four points (Rev E)
+    confidence: sourced
+    sources:
+      - m2-2016
+      - m2-2017
+  nozzle:
+    value: 0.35
+    display: 0.35 mm brass; 0.25, 0.5 and 0.75 mm sold separately
+    unit: mm
+    confidence: sourced
+    sources:
+      - m2-2016
+      - m2-2017
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m2-2016
+      - m2-2017
+  extruder:
+    value: One, direct drive, with a 5.18:1 geared motor. Two on the M2 Dual
+    confidence: sourced
+    sources:
+      - m2-2017
+      - wiki-m2
+  hotend:
+    value: MakerGear's own, easy to swap
+    confidence: sourced
+    sources:
+      - m2-2017
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m2-2016
+      - m2-2017
+    note: The rating of the heater and thermistor, not a promise for every nozzle. MakerGear's wiki gives lower limits for the older
+      hot ends.
+  max_bed_temp:
+    value: 110
+    display: 110 °C or more
+    unit: °C
+    confidence: sourced
+    sources:
+      - m2-2016
+      - m2-2017
+    note: The page says "110 °C and higher".
+  max_speed:
+    value: 450
+    display: 450 mm/s travel; 80 to 200 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - m2-2017
+  layer_height:
+    value: 0.05
+    display: under 0.05 to 0.25 mm with the 0.35 mm nozzle
+    unit: mm
+    confidence: sourced
+    sources:
+      - m2-2017
+  weight:
+    value: 12 kg (26.5 lb)
+    confidence: sourced
+    sources:
+      - m2-2017
+    note: The 2012 page says about 25 lb.
+  footprint:
+    value: 533 × 610 × 420 mm (W × D × H) with the spool and full bed travel
+    confidence: sourced
+    sources:
+      - m2-2017
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+      - m2-2016
+      - m2-2017
+  screen:
+    value: Optional LCD, US$99
+    confidence: sourced
+    sources:
+      - m2-2017
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo
+    confidence: sourced
+    sources:
+      - m2-guide
+      - wiki-m2-elec
+  motion:
+    value: Belts and linear rails on X and Y; 10 mm rods and a 4-start lead screw on Z
+    confidence: sourced
+    sources:
+      - m2-2017
+      - wiki-m2
+  psu:
+    value: 24 V, 15 A (Rev E). Earlier machines used 19.5 V and 12 V
+    confidence: sourced
+    sources:
+      - m2-2017
+      - wiki-m2-elec
+model:
+  status: wanted
+  note: GitHub MakerGear/M2 (commit a4f24df901cfc07f60585eaaba9f391d83aaf82f) has STEP files of the printed parts in "Printed Parts/STEP"
+    and DXF drawings in "Laser Cut Parts", such as M2_Electronics_Case_v2.dxf. The steel frame and the whole machine are not there.
+sources:
+  - id: mseries-2012
+    title: 'makergear.com: M Series 3D Printers (archived 17 September 2012)'
+    url: https://web.archive.org/web/20120917024232/http://www.makergear.com/products/m-series-3d-printers
+    kind: manufacturer
+    date: '2012-09-17'
+    note: Read 2026-12-24.
+  - id: m2-2016
+    title: 'makergear.com: M2 (archived 26 July 2016)'
+    url: https://web.archive.org/web/20160726052923/http://www.makergear.com/products/m2
+    kind: manufacturer
+    date: '2016-07-26'
+    note: Read 2026-12-24.
+  - id: m2-2017
+    title: 'makergear.com: M2 (archived 29 March 2017)'
+    url: https://web.archive.org/web/20170329010157/https://www.makergear.com/products/m2
+    kind: manufacturer
+    date: '2017-03-29'
+    note: Read 2026-12-24.
+  - id: m2-kit
+    title: 'makergear.com: MakerGear M2 3D Printer Kit (archived 6 July 2018)'
+    url: https://web.archive.org/web/20180706210408/https://www.makergear.com/products/m2-kit
+    kind: manufacturer
+    date: '2018-07-06'
+    note: Read 2026-12-24.
+  - id: m3se-page
+    title: 'makergear.com: M3-SE (archived 22 December 2017)'
+    url: https://web.archive.org/web/20171222234920/https://www.makergear.com/products/m3
+    kind: manufacturer
+    date: '2017-12-22'
+    note: Read 2026-12-24.
+  - id: m2-guide
+    title: 'MakerGear: M2 rev G User Guide'
+    url: https://cdn.shopify.com/s/files/1/0030/7372/files/M2_rev_G_User_Guide_893ad205-38de-4bae-8fe2-79730c31fe2b.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: founder
+    title: 'MakerGear: MakerGear''s Founder''s Story'
+    url: https://makergear.com/blogs/stories/makergears-founders-story
+    kind: manufacturer
+    date: '2017-04-04'
+    note: Read 2026-12-24.
+  - id: wiki-m2
+    title: 'MakerGear wiki: M2 Technical Guide'
+    url: http://makergear.wikidot.com/m2-technical-guide
+    kind: community
+    note: Read 2026-12-24.
+  - id: wiki-m2-elec
+    title: 'MakerGear wiki: M2 electronics'
+    url: http://makergear.wikidot.com/m2-electronics
+    kind: community
+    note: Read 2026-12-24.
+  - id: m2-repo
+    title: 'GitHub: MakerGear/M2'
+    url: https://github.com/MakerGear/M2/tree/a4f24df901cfc07f60585eaaba9f391d83aaf82f
+    kind: source-code
+    note: Read 2026-12-24. File list.
+  - id: m2-2025
+    title: 'makergear.com: M2 (archived 19 June 2025)'
+    url: https://web.archive.org/web/20250619094623/https://makergear.com/products/m2
+    kind: manufacturer
+    date: '2025-06-19'
+    note: Read 2026-12-24.
+  - id: m3id-page
+    title: 'makergear.com: M3-ID Rev. 1 (archived 19 July 2019)'
+    url: https://web.archive.org/web/20190719204219/https://www.makergear.com/products/m3-id
+    kind: manufacturer
+    date: '2019-07-19'
+    note: Read 2026-12-24.
