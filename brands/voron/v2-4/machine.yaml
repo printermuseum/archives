@@ -1,0 +1,226 @@
+id: v2-4
+brand: voron
+name: V2.4
+tagline: The flying-gantry Voron, May 2020
+summary: 'The best known Voron. The team drew the Voron 2 again from nothing to make it cheaper, simpler and quieter:
+  motors drive the belts directly, everything runs on 24 V, and one modern board does the work of two. Several companies
+  sell kits of it.'
+variants:
+- id: s250
+  name: '250'
+  differences: 250 × 250 mm bed.
+  sources:
+  - docs
+  - v24-bom
+- id: s300
+  name: '300'
+  differences: 300 × 300 mm bed.
+  sources:
+  - docs
+  - v24-bom
+- id: s350
+  name: '350'
+  differences: 350 × 350 mm bed.
+  sources:
+  - docs
+  - v24-bom
+- id: r1
+  name: 2.4 r1
+  differences: 4 May 2021. Small fixes, new print head parts and the full CAD.
+  sources:
+  - v24r1-rel
+- id: r2
+  name: 2.4 r2
+  differences: 23 February 2022. A wider X rail from the Trident, new Z drives and a new rear skirt.
+  sources:
+  - v24r2-rel
+released:
+  value: '2020-05-13'
+  display: 13 May 2020
+  confidence: sourced
+  sources:
+  - v24-rel
+price:
+  value: 1500
+  display: About US$1,500 to 1,900 to build
+  confidence: sourced
+  sources:
+  - docs
+  note: Voron's own estimate for parts, read in December 2026.
+predecessor: v2-1
+kinematics: corexy
+frame: 20 mm aluminium extrusion, enclosed, with front doors
+key_facts:
+- value: Four
+  label: motors lift and level the gantry
+- value: 350 mm
+  label: largest bed
+- value: 13 May 2020
+  label: released
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 350
+      y: 350
+      z: 330
+    display: 250 × 250 × 230, 300 × 300 × 280 or 350 × 350 × 330 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - docs
+    - v24-bom
+    note: The documentation gives the smallest one 220 mm of height; the configurator gives it 230.
+  extruder:
+    value: Afterburner print head with Clockwork drive, direct or Bowden
+    confidence: sourced
+    sources:
+    - v24-rel
+    - docs
+    note: Stealthburner with Clockwork 2 took its place.
+  hotend:
+    value: Chosen by the builder
+    confidence: sourced
+    sources:
+    - v24-bom
+    note: The parts list says only "Hotend Kit (24V)". The r1 update names the E3D v6 and the Dragon.
+  max_hotend_temp:
+    value: 270
+    display: 270 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - v24-cfg
+    note: The limit in the firmware settings.
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - v24-cfg
+    note: The limit in the firmware settings.
+  max_speed:
+    value: 300
+    display: 300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - v24-cfg
+    note: The limit in the firmware settings.
+  homing:
+    value: Quad gantry levelling; the nozzle touches a switch to find Z
+    confidence: sourced
+    sources:
+    - v24-rel
+    - docs
+  footprint:
+    value:
+      width: 510
+      depth: 510
+      height: 530
+    display: 510 × 510 × 530 mm for the 350
+    unit: mm
+    confidence: sourced
+    sources:
+    - v24-bom
+    note: The frame, without feet and spool. The other two are 410 and 460 mm wide.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v24-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v24-cfg
+electronics:
+  mainboard:
+    value: Any board with 7 or more drivers
+    display: SKR 1.3 at first; now any board with 7 or more drivers
+    confidence: sourced
+    sources:
+    - v24-bom
+    - v24-rel
+    note: There are ready settings for the Octopus, Spider, SKR 1.3 and 1.4, M8P and Kraken.
+  drivers:
+    value: TMC2209
+    display: 7 × TMC2209
+    confidence: sourced
+    sources:
+    - v24-bom
+  display:
+    value: Mini 12864
+    confidence: sourced
+    sources:
+    - v24-rel
+    - v24-bom
+  probe:
+    value: Inductive
+    confidence: sourced
+    sources:
+    - v24-bom
+    note: Voron Tap, which uses the nozzle itself, came later as an upgrade.
+  motion:
+    value: Linear rails on all axes; belts on X, Y and Z
+    confidence: sourced
+    sources:
+    - docs
+  psu:
+    value: 24 V, Mean Well LRS-200-24
+    confidence: sourced
+    sources:
+    - v24-bom
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+    - v24-cfg
+    - v24-bom
+    note: Ready settings for each board, run from a Raspberry Pi.
+model:
+  status: wanted
+  note: 'Original CAD: ''CAD/Voron_2.4r2_Assembly.f3d'' in Voron-2, the whole machine as a Fusion file (61 MB). No STEP
+    of the whole machine is published; it has to be exported first.'
+sources:
+- id: docs
+  title: 'Voron documentation: Choosing a Printer / Toolhead'
+  url: https://docs.vorondesign.com/hardware.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v24-bom
+  title: Voron 2.4 configurator and parts list
+  url: https://vorondesign.com/voron2.4
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v24r1-rel
+  title: 'GitHub: Voron 2.4 r1 release notes'
+  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.4r1
+  kind: manufacturer
+  date: '2021-05-04'
+  note: Read 24 December 2026.
+- id: v24r2-rel
+  title: 'GitHub: Voron 2.4 r2 release notes'
+  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.4r2
+  kind: manufacturer
+  date: '2022-02-23'
+  note: Read 24 December 2026.
+- id: v24-rel
+  title: 'GitHub: Voron 2.4 release notes'
+  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.4
+  kind: manufacturer
+  date: '2020-05-13'
+  note: Read 24 December 2026.
+- id: v24-cfg
+  title: 'GitHub: Voron-2, Klipper settings for the Octopus'
+  url: https://github.com/VoronDesign/Voron-2/tree/Voron2.4/firmware/klipper_configurations
+  kind: source-code
+  note: Read 24 December 2026.

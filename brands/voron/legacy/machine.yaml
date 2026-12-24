@@ -1,0 +1,168 @@
+id: legacy
+brand: voron
+name: Legacy
+tagline: The Voron 1.0 again, December 2020
+summary: 'A tribute to the first Voron: 8 mm rods, an open frame and a small box for the electronics, with a modern print
+  head. It can also be used to upgrade an original kit, a 1.5 or a 1.6.'
+released:
+  value: '2020-12-23'
+  display: 23 December 2020
+  confidence: sourced
+  sources:
+  - vl-rel
+price:
+  value: 600
+  display: About US$600 to 800 to build
+  confidence: sourced
+  sources:
+  - docs
+  note: Voron's own estimate for parts, read in December 2026.
+predecessor: v1-0
+kinematics: corexy
+frame: 20 mm aluminium extrusion, open
+key_facts:
+- value: Rods
+  label: not rails
+- value: 230 × 230
+  label: bed, mm
+- value: 23 December 2020
+  label: released
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 230
+        y: 230
+        z: 230
+      display: 230 × 230 × 230 mm
+      sources:
+      - docs
+    - value:
+        x: 230
+        y: 230
+        z: 240
+      display: 230 × 230 × 240 mm
+      sources:
+      - vl-bom
+      - vl-cfg
+  extruder:
+    value: Afterburner print head with BMG gears
+    confidence: sourced
+    sources:
+    - vl-rel
+    - vl-cfg
+  hotend:
+    value: E3D v6
+    confidence: sourced
+    sources:
+    - vl-bom
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - vl-cfg
+    note: The limit in the firmware settings.
+  max_bed_temp:
+    value: 130
+    display: 130 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - vl-cfg
+    note: The limit in the firmware settings.
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - vl-cfg
+    note: The limit in the firmware settings.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - vl-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - vl-cfg
+electronics:
+  mainboard:
+    value: BIGTREETECH SKR 1.4
+    confidence: sourced
+    sources:
+    - vl-bom
+  drivers:
+    value: TMC2209
+    display: 5 × TMC2209
+    confidence: sourced
+    sources:
+    - vl-bom
+  display:
+    value: Mini 12864
+    confidence: sourced
+    sources:
+    - vl-bom
+  probe:
+    value: Inductive, PL-08N
+    confidence: sourced
+    sources:
+    - vl-bom
+  motion:
+    value: 8 mm shafts with LM8LUU bearings, four shafts for Y; two screws lift the bed
+    confidence: sourced
+    sources:
+    - vl-rel
+    - vl-bom
+    - vl-cfg
+  psu:
+    value: 24 V, Mean Well LRS-200-24
+    confidence: sourced
+    sources:
+    - vl-bom
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+    - vl-cfg
+    - vl-bom
+    note: Settings for the SKR 1.3, run from a Raspberry Pi Zero W.
+model:
+  status: wanted
+  note: 'Original CAD: ''CAD/VORON_Legacy_Assembly.step'' in Voron-Legacy, the whole machine as STEP (69 MB). This is
+    the easiest Voron to rebuild as a model.'
+sources:
+- id: vl-rel
+  title: 'GitHub: Voron Legacy release notes'
+  url: https://github.com/VoronDesign/Voron-Legacy/releases/tag/V1.0
+  kind: manufacturer
+  date: '2020-12-23'
+  note: Read 24 December 2026.
+- id: docs
+  title: 'Voron documentation: Choosing a Printer / Toolhead'
+  url: https://docs.vorondesign.com/hardware.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: vl-bom
+  title: Voron Legacy configurator and parts list
+  url: https://vorondesign.com/voron_legacy
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: vl-cfg
+  title: 'GitHub: Voron-Legacy, Klipper settings'
+  url: https://github.com/VoronDesign/Voron-Legacy/tree/main/Firmware
+  kind: source-code
+  note: Read 24 December 2026.

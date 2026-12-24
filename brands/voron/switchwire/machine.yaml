@@ -1,0 +1,162 @@
+id: switchwire
+brand: voron
+name: Switchwire
+tagline: A Prusa-sized Voron without a Z screw, August 2020
+summary: Voron's answer to the Prusa i3. The bed moves back and forth, but two crossed belts move the head both sideways
+  and up. No screw is needed for Z. It takes a Prusa bed, so parts of an old Prusa can be used.
+released:
+  value: '2020-08-28'
+  display: 28 August 2020
+  confidence: sourced
+  sources:
+  - sw-rel
+price:
+  value: 700
+  display: About US$700 to 900 to build
+  confidence: sourced
+  sources:
+  - docs
+  note: Voron's own estimate for parts, without a donor printer, read in December 2026.
+kinematics: corexz
+kinematics_note: CoreXZ. The bed moves in Y; two motors on the frame share the belts for X and Z.
+frame: 30 mm and 60 × 30 mm aluminium extrusion; the enclosure is optional
+key_facts:
+- value: CoreXZ
+  label: belts for X and Z
+- value: 250 × 210
+  label: Prusa bed, mm
+- value: 28 August 2020
+  label: released
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 210
+      z: 250
+    display: 250 × 210 mm bed, 250 mm Z travel
+    unit: mm
+    confidence: sourced
+    sources:
+    - docs
+    - sw-cfg
+    note: The bed size is from the documentation, the Z travel from the firmware settings. A usable height was not found.
+  extruder:
+    value: Afterburner print head, direct drive with BMG gears
+    confidence: sourced
+    sources:
+    - sw-rel
+    - sw-bom
+  hotend:
+    value: E3D v6
+    confidence: sourced
+    sources:
+    - sw-bom
+  bed:
+    value: Prusa MK52, 24 V
+    confidence: sourced
+    sources:
+    - sw-rel
+    - sw-bom
+  max_hotend_temp:
+    value: 270
+    display: 270 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - sw-cfg
+    note: The limit in the firmware settings.
+  max_bed_temp:
+    value: 130
+    display: 130 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - sw-cfg
+    note: The limit in the firmware settings.
+  max_speed:
+    value: 200
+    display: 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - sw-cfg
+    note: The limit in the firmware settings.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - sw-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - sw-cfg
+electronics:
+  mainboard:
+    value: BIGTREETECH SKR Mini E3 V2
+    confidence: sourced
+    sources:
+    - sw-bom
+    note: There are also settings for the Einsy board of a Prusa MK3.
+  display:
+    value: Mini 12864
+    confidence: sourced
+    sources:
+    - sw-bom
+  probe:
+    value: Inductive, Omron TL-Q5MC2
+    confidence: sourced
+    sources:
+    - sw-bom
+  motion:
+    value: Four 300 mm MGN12H rails; a spring reel carries the weight of the gantry
+    confidence: sourced
+    sources:
+    - sw-bom
+    - sw-rel
+  psu:
+    value: 24 V, Mean Well LRS-350-24
+    confidence: sourced
+    sources:
+    - sw-bom
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+    - sw-cfg
+    - sw-bom
+    note: Settings for the SKR Mini E3 V2 and V3 and the Einsy, run from a Raspberry Pi.
+model:
+  status: wanted
+  note: 'Original CAD: ''CAD/Switchwire_Assembly_v1.f3d'' in Voron-Switchwire, the whole machine as a Fusion file (27
+    MB). It has to be exported to STEP first.'
+sources:
+- id: sw-rel
+  title: 'GitHub: Voron Switchwire release notes'
+  url: https://github.com/VoronDesign/Voron-Switchwire/releases/tag/V1.0
+  kind: manufacturer
+  date: '2020-08-28'
+  note: Read 24 December 2026.
+- id: docs
+  title: 'Voron documentation: Choosing a Printer / Toolhead'
+  url: https://docs.vorondesign.com/hardware.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: sw-cfg
+  title: 'GitHub: Voron-Switchwire, Klipper settings'
+  url: https://github.com/VoronDesign/Voron-Switchwire/tree/master/Firmware
+  kind: source-code
+  note: Read 24 December 2026.
+- id: sw-bom
+  title: Voron Switchwire parts list
+  url: https://vorondesign.com/voron_switchwire
+  kind: manufacturer
+  note: Read 24 December 2026.

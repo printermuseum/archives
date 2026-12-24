@@ -1,0 +1,143 @@
+id: v0-1
+brand: voron
+name: V0.1
+tagline: The Voron 0 with the extruder on the head, 2021
+summary: The second Voron 0. The extruder moved onto the print head, a motor with a built-in screw lifted the bed, and
+  the bed heater dropped to safe 24 V. A clear top box came with the design.
+released:
+  value: 2021-04
+  display: April 2021
+  confidence: sourced
+  sources:
+  - v0-read
+  - v01-bom
+predecessor: v0
+successor: v0-2
+kinematics: corexy
+frame: 15 mm MakerBeam XL extrusion, enclosed, with a top box
+key_facts:
+- value: 120 × 120 × 120
+  label: print area, mm
+- value: 24 V
+  label: bed, with no mains wiring to it
+- value: April 2021
+  label: released
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v0-read
+    - v01-bom
+  extruder:
+    value: Mini Afterburner, direct drive with BMG gears
+    confidence: sourced
+    sources:
+    - v0-cfg
+    - v01-bom
+    - docs
+  hotend:
+    value: Chosen by the builder
+    confidence: sourced
+    sources:
+    - v01-bom
+  max_hotend_temp:
+    value: 270
+    display: 270 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - v0-cfg
+    note: The limit in the firmware settings.
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - v0-cfg
+    note: The limit in the firmware settings.
+  max_speed:
+    value: 200
+    display: 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - v0-cfg
+    note: The limit in the firmware settings.
+  bed:
+    value: 6 mm aluminium with a 60 W, 24 V heater
+    confidence: sourced
+    sources:
+    - v01-bom
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v0-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v0-cfg
+electronics:
+  mainboard:
+    value: BIGTREETECH SKR Mini E3 V2
+    confidence: sourced
+    sources:
+    - v01-bom
+  motion:
+    value: Five 150 mm MGN7H rails; a NEMA 17 with a T8x8 screw for Z
+    confidence: sourced
+    sources:
+    - v01-bom
+  psu:
+    value: 24 V, Mean Well LRS-150-24
+    confidence: sourced
+    sources:
+    - v01-bom
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+    - v0-cfg
+    - v01-bom
+    note: Run from a Raspberry Pi.
+model:
+  status: wanted
+  note: The V0.1 files are in our copy of VoronDesign/Voron-0 under the tag V0.1. No CAD of the whole machine was found
+    under that tag.
+sources:
+- id: v0-read
+  title: 'GitHub: Voron-0 readme with its release history'
+  url: https://github.com/VoronDesign/Voron-0
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v01-bom
+  title: Voron 0.1 configurator and parts list
+  url: https://vorondesign.com/voron0.1
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v0-cfg
+  title: 'GitHub: Voron-0, Klipper settings'
+  url: https://github.com/VoronDesign/Voron-0/tree/Voron0.2r1/Firmware
+  kind: source-code
+  note: Read 24 December 2026.
+- id: docs
+  title: 'Voron documentation: Choosing a Printer / Toolhead'
+  url: https://docs.vorondesign.com/hardware.html
+  kind: manufacturer
+  note: Read 24 December 2026.

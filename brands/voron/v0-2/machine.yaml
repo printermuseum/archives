@@ -1,0 +1,159 @@
+id: v0-2
+brand: voron
+name: V0.2
+tagline: The small Voron with a hinged top, 2023
+summary: The current small Voron. Most printed parts are new, but the frame stayed the same, so a 0.1 can be upgraded.
+  It has a lighter print head, a top box on a hinge, and finds X and Y without switches.
+released:
+  value: 2023-01
+  display: January 2023
+  confidence: sourced
+  sources:
+  - v0-read
+  note: The r1 update of June 2023 added a filament sensor and taller feet.
+price:
+  value: 400
+  display: About US$400 to 600 to build
+  confidence: sourced
+  sources:
+  - docs
+  note: Voron's own estimate for parts, read in December 2026.
+predecessor: v0-1
+kinematics: corexy
+frame: 15 mm MakerBeam XL extrusion, enclosed, with a hinged top box
+key_facts:
+- value: 120 × 120 × 120
+  label: print area, mm
+- value: 'No'
+  label: end switches on X and Y
+- value: January 2023
+  label: released
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v0-read
+    - docs
+  extruder:
+    value: Mini Stealthburner, direct drive with BMG gears
+    confidence: sourced
+    sources:
+    - v0-read
+  hotend:
+    value: Chosen by the builder
+    confidence: sourced
+    sources:
+    - v0-read
+    - v02-bom
+    note: There are mounts for the Revo Voron, Dragon, Dragonfly BMO, DropEffect XG and Creality Spider Pro.
+  max_hotend_temp:
+    value: 270
+    display: 270 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - v0-cfg
+    note: The limit in the firmware settings.
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - v0-cfg
+    note: The limit in the firmware settings.
+  max_speed:
+    value: 200
+    display: 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - v0-cfg
+    note: The limit in the firmware settings.
+  bed:
+    value: 6 mm aluminium with a 60 W, 24 V heater
+    confidence: sourced
+    sources:
+    - v02-bom
+  homing:
+    value: X and Y without switches; a switch for Z
+    confidence: sourced
+    sources:
+    - v0-read
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v0-cfg
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v0-cfg
+electronics:
+  mainboard:
+    value: BIGTREETECH SKR Pico
+    confidence: sourced
+    sources:
+    - v02-bom
+  display:
+    value: V0 Display
+    confidence: sourced
+    sources:
+    - v02-bom
+  motion:
+    value: Five 150 mm MGN7H rails; a NEMA 17 with a T8x8 screw for Z
+    confidence: sourced
+    sources:
+    - v02-bom
+  psu:
+    value: 24 V, Mean Well LRS-150-24
+    confidence: sourced
+    sources:
+    - v02-bom
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+    - v0-cfg
+    - v0-read
+    note: Ready settings for each board, run from a Raspberry Pi.
+model:
+  status: wanted
+  note: 'Original CAD: ''CAD/V0.2R1_Master_Assembly.f3d'' in Voron-0, the whole machine as a Fusion file (51 MB). It has
+    to be exported to STEP first.'
+sources:
+- id: v0-read
+  title: 'GitHub: Voron-0 readme with its release history'
+  url: https://github.com/VoronDesign/Voron-0
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: docs
+  title: 'Voron documentation: Choosing a Printer / Toolhead'
+  url: https://docs.vorondesign.com/hardware.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v02-bom
+  title: Voron 0.2 configurator and parts list
+  url: https://vorondesign.com/voron0.2
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v0-cfg
+  title: 'GitHub: Voron-0, Klipper settings'
+  url: https://github.com/VoronDesign/Voron-0/tree/Voron0.2r1/Firmware
+  kind: source-code
+  note: Read 24 December 2026.

@@ -19,7 +19,7 @@ const F = idx.fields;
 const REPO = idx.repo_url || 'https://github.com/printermuseum/archives';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const apiUrl = (p) => (/^https?:/.test(p) ? p : `${BASE}api/v1/${p}`);
-const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
+const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:)]|$)/g, '$1<em>$2</em>');
 // A small part of Markdown: paragraphs, ### headings, numbered and dashed lists.
 const block = (p) => {
   const h = p.match(/^#{2,4} +(.+)$/);
@@ -254,7 +254,9 @@ async function machine(key) {
   const id = rows({ released: m.released, discontinued: m.discontinued, price: m.price }, F.identity, S);
   const { build_volume: bv, ...specs } = m.specs || {};
   const sp = rows(v && !bv?.note && bv?.confidence === 'sourced' ? specs : m.specs, F.specs, S);
-  const el = rows(m.electronics, F.electronics, S);
+  const fw = Object.fromEntries(['mainboard', 'display'].filter((k) => m.firmware?.[k]).map((k) => { const { name, version, ...rest } = m.firmware[k]; return [k, { ...rest, value: [name, version].filter(Boolean).join(' ') }]; }));
+  const el = rows(m.electronics, F.electronics, S), soft = rows(fw, { mainboard: { label: 'Firmware' }, display: { label: 'Screen firmware' } }, S);
+  el.html += soft.html; el.missing.push(...soft.missing);
   const shape = `${m.kinematics === 'other' ? '' : `<div class="fact"><dt>Motion</dt><dd>${esc(F.kinematics[m.kinematics] || m.kinematics)}</dd></div>`}${m.frame ? `<div class="fact"><dt>Frame</dt><dd>${esc(m.frame)}</dd></div>` : ''}${relatives(m, S)}`;
   let body = `<header class="hero"><div class="plinth">${main ? `<img src="${main[1].url}" width="${main[1].w}" height="${main[1].h}" alt="${esc(main[0].alt || main[0].caption)}">` : '<span class="nopic">No picture yet. <a href="' + REPO + '/issues/new/choose">Have one?</a></span>'}</div>
   <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.15)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div></header>`;
@@ -278,7 +280,7 @@ async function machine(key) {
     body += `<section><h2>Files</h2>${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => `<li>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`}<span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', /^(not|none) stated$/i.test(f.licence) ? 'licence not stated' : f.licence, f.status === 'archived' ? '' : 'not archived yet'].filter(Boolean).map(esc).join(', ')}${f.sha256 ? ` <details><summary>checksum</summary><code>${f.sha256}</code></details>` : ''}</small></li>`).join('')}</ul>`).join('')}</section>`;
   }
   if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
-  if (m.variants.length) body += `<section class="prose"><h2>Versions sold</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
+  if (m.variants.length) body += `<section class="prose"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'Versions' : 'Versions sold'}</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
   if (m.mods.length) body += `<section><h2>Changes people made</h2><p>Everything above is stock. These are not.</p><dl class="facts wide">${m.mods.map((x) => `<div class="fact"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}</dd></div>`).join('')}</dl></section>`;
   const press = COVER.items.filter((i) => i.machines.includes(m.key));
   if (press.length) body += `<section><h2>Reviews and reports</h2>${coverList(press.slice(0, 8), true)}${press.length > 8 ? `<details><summary>${press.length - 8} more</summary>${coverList(press.slice(8), true)}</details>` : ''}</section>`;

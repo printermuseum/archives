@@ -17,9 +17,136 @@ parts:
     url: https://github.com/VoronDesign/Mobius-Extruder
   sources:
   - mob
+- id: jetpack
+  name: Jetpack
+  summary: A Mobius that rides on the X axis, so the Bowden tube to the print head is short. It bridged the gap until the
+    motor moved onto the head.
+  known_by: '2020-04-12'
+  released_note: Date its repository was started.
+  based_on:
+  - name: Mobius (M4)
+    part: voron/mobius
+    sources:
+    - vdocs
+  facts:
+  - label: Motor
+    value: Pancake NEMA 17
+    sources:
+    - vdocs
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: GitHub repository
+    url: https://github.com/VoronDesign/Jetpack-Extruder
+  sources:
+  - vdocs
+  - vjet
+- id: afterburner
+  name: Afterburner and Clockwork
+  summary: Voron's first print head with the motor on it. Hot end holder, extruder and fan duct are separate parts, so you
+    print only the one you change. The 2.4, Trident and Switchwire came out with it.
+  known_by: '2019-12-23'
+  released_note: Date its repository was started, with the test version. The 1.0 is dated December 2021.
+  facts:
+  - label: Drive
+    value: Two gears, BMG parts
+    sources:
+    - swrel
+    - vdocs
+  - label: Use
+    value: Direct or Bowden
+    sources:
+    - v24rel
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: GitHub repository
+    url: https://github.com/VoronDesign/Voron-Afterburner
+  used_in:
+  - voron/v2-4
+  - voron/trident
+  - voron/switchwire
+  - voron/legacy
+  - voron/v1-8
+  note: The Voron 0.1 has a small version, the Mini Afterburner.
+  sources:
+  - vdocs
+  - vab
+  - v24rel
+  - swrel
+  - vtrel
+- id: stealthburner
+  name: Stealthburner and Clockwork 2
+  summary: The next print head, with a better fan duct and lights in the logo. People often call the extruder "Stealthburner",
+    but its name is Clockwork 2.
+  known_by: '2022-07-23'
+  released_note: Date its repository was started. A second revision came out in November 2026.
+  based_on:
+  - name: Afterburner and Clockwork
+    part: voron/afterburner
+    sources:
+    - vdocs
+  facts:
+  - label: Drive
+    value: Two gears, BMG parts
+    sources:
+    - vdocs
+  - label: Motor
+    value: Pancake NEMA 14
+    sources:
+    - vdocs
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: GitHub repository
+    url: https://github.com/VoronDesign/Voron-Stealthburner
+  used_in:
+  - voron/v0-2
+  note: The Voron 0.2 has the Mini Stealthburner. Current files for the 2.4 and Trident are made for the Stealthburner.
+  sources:
+  - vdocs
+  - vsb
 sources:
 - id: mob
   title: 'GitHub: VoronDesign/Mobius-Extruder'
   url: https://github.com/VoronDesign/Mobius-Extruder
+  kind: source-code
+  note: Read 2026-12-24.
+- id: vdocs
+  title: 'Voron documentation: Choosing a Printer / Toolhead'
+  url: https://docs.vorondesign.com/hardware.html
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: vjet
+  title: 'GitHub: VoronDesign/Jetpack-Extruder'
+  url: https://github.com/VoronDesign/Jetpack-Extruder
+  kind: source-code
+  note: Read 2026-12-24.
+- id: vab
+  title: 'GitHub: Voron Afterburner releases'
+  url: https://github.com/VoronDesign/Voron-Afterburner/releases
+  kind: source-code
+  note: Read 2026-12-24.
+- id: v24rel
+  title: 'GitHub: Voron 2.4 release notes'
+  url: https://github.com/VoronDesign/Voron-2/releases/tag/V2.4
+  kind: manufacturer
+  date: '2020-05-13'
+  note: Read 2026-12-24.
+- id: swrel
+  title: 'GitHub: Voron Switchwire release notes'
+  url: https://github.com/VoronDesign/Voron-Switchwire/releases/tag/V1.0
+  kind: manufacturer
+  date: '2020-08-28'
+  note: Read 2026-12-24.
+- id: vtrel
+  title: 'GitHub: Voron Trident release notes'
+  url: https://github.com/VoronDesign/Voron-Trident/releases/tag/Trident
+  kind: manufacturer
+  date: '2021-08-31'
+  note: Read 2026-12-24.
+- id: vsb
+  title: 'GitHub: Voron Stealthburner releases'
+  url: https://github.com/VoronDesign/Voron-Stealthburner/releases
   kind: source-code
   note: Read 2026-12-24.

@@ -39,6 +39,7 @@ const KINEMATICS = {
   'Cartesian, bed on Y': 'cartesian-bed-y',
   'Cartesian, bed on Z': 'cartesian-bed-z',
   CoreXY: 'corexy',
+  'CoreXZ, bed on Y': 'corexz',
   'H-bot': 'hbot',
   Delta: 'delta',
   Polar: 'polar',

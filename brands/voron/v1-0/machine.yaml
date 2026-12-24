@@ -1,0 +1,136 @@
+id: v1-0
+brand: voron
+name: V1.0
+tagline: The first Voron, sold as 18 kits
+summary: The first Voron. Maks Zolin wanted an Ultimaker 2 and decided to build something better. He packed 18 kits in
+  his garage, each with a serial number, and published every file. It is an open black cube on 8 mm rods, with two print
+  heads' worth of Bowden extruders feeding one E3D Chimera.
+released:
+  value: '2016'
+  display: '2016'
+  confidence: sourced
+  sources:
+  - make
+  - about
+  note: Zolin says he showed the prototype in 2015 and released the finished V1 in 2016. The Voron documentation puts
+    the 18 kits in 2015.
+successor: v1-8
+kinematics: corexy
+frame: 20 mm aluminium extrusion, 370 mm long, joined with cube corners
+key_facts:
+- value: '18'
+  label: kits made
+- value: 230 × 230 × 230
+  label: print area, mm
+- value: '2016'
+  label: released
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. CAD, printed parts and manuals are on GitHub.
+specs:
+  build_volume:
+    value:
+      x: 230
+      y: 230
+      z: 230
+    display: 230 × 230 × 230 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - v10-files
+    note: From the firmware settings.
+  extruder:
+    value: Two Voron belted extruders, Bowden
+    confidence: sourced
+    sources:
+    - v10-files
+  hotend:
+    value: E3D Chimera, two nozzles
+    confidence: sourced
+    sources:
+    - v10-files
+  max_hotend_temp:
+    value: 275
+    display: 275 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - v10-files
+    note: The limit in the firmware settings.
+  bed:
+    value: Heated by a 250 W mains pad
+    confidence: sourced
+    sources:
+    - v10-files
+  max_speed:
+    value: 300
+    display: 300 mm/s for travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - v10-files
+    note: The limit in the firmware settings.
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS 1.4
+    confidence: sourced
+    sources:
+    - v10-files
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - v10-files
+  drivers:
+    value: DRV8825
+    confidence: sourced
+    sources:
+    - v10-files
+  display:
+    value: RepRap full graphics display
+    confidence: sourced
+    sources:
+    - v10-files
+  probe:
+    value: Inductive, LJ12A3-4-Z/BX
+    confidence: sourced
+    sources:
+    - v10-files
+  motion:
+    value: 8 mm shafts with LM8UU bearings; two motors with built-in screws lift the bed
+    confidence: sourced
+    sources:
+    - v10-files
+  psu:
+    value: 12 V, 16.7 A
+    confidence: sourced
+    sources:
+    - v10-files
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - v10-files
+    note: Settings for 1.0 and 1.1.8, with a RAMPS pin file for the Voron.
+model:
+  status: wanted
+  note: The V1.0 files are in our copy of VoronDesign/Voron-1 under the tag V1.0, with the kit manual. No CAD of the whole
+    machine was found there.
+sources:
+- id: make
+  title: 'Make: The Story of Voron Design, an interview with Maks Zolin'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/the-story-of-voron-design/
+  kind: review
+  note: Read 24 December 2026.
+- id: about
+  title: 'Voron documentation: About Voron'
+  url: https://docs.vorondesign.com/about.html
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: v10-files
+  title: 'GitHub: Voron-1, tag V1.0'
+  url: https://github.com/VoronDesign/Voron-1/tree/V1.0
+  kind: source-code
+  note: The parts list, the Marlin settings and the readme. The files were first published by MZBot; this repository copies
+    them. Read 24 December 2026.
