@@ -1,0 +1,126 @@
+id: phenom-l
+brand: peopoly
+name: Phenom L
+tagline: Wider Phenom with a colour screen
+summary: "The Phenom L is the wide version of the Phenom, launched in March 2020. Its build volume is 345 × 194 × 400 mm, about 50 % more than the Phenom’s."
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2020-03-10"
+  display: "10 March 2020 (announced)"
+  confidence: sourced
+  sources: [ launch-l-noir ]
+price:
+  value: 2799
+  display: "US$2,799 (August 2020)"
+  confidence: sourced
+  sources: [ phenom-l-page, phenom-series-page ]
+predecessor: phenom
+key_facts:
+  - value: "345.6 × 194.4 × 400"
+    label: build volume, mm
+  - value: "90 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 345.6, y: 194.4, z: 400 }
+    display: "345.6 × 194.4 × 400 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ launch-l-noir ]
+    note: Peopoly’s series page rounds it to 345 × 195 × 400 mm.
+  resin:
+    value: UV resin. Peopoly advised its own Deft resin
+    confidence: sourced
+    sources: [ phenom-l-page ]
+  light_source:
+    value: "100 W UV LEDs behind the LCD"
+    confidence: sourced
+    sources: [ launch-l-noir ]
+  wavelength:
+    confidence: needs-source
+    note: The pages read do not give the wavelength.
+  xy_resolution:
+    value: 90
+    display: "90 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ phenom-l-page, phenom-series-page, launch-l-noir ]
+  screen:
+    value: "4K colour masking LCD"
+    confidence: sourced
+    sources: [ phenom-series-page, phenom-l-parts ]
+    note: The series page says colour. Peopoly’s spare parts call it the original 4K Phenom L.
+  layer_height:
+    confidence: needs-source
+    note: Not on the pages read.
+  max_speed:
+    value: 20
+    display: "15 to 20 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ phenom-series-page ]
+  connectivity:
+    confidence: needs-source
+    note: The pages read do not say how files reach the printer.
+  weight:
+    confidence: needs-source
+    note: Not on the pages read.
+  footprint:
+    value: "525 × 395 × 780 mm"
+    confidence: sourced
+    sources: [ launch-l-noir ]
+electronics_note: Peopoly estimated 400 hours of life for the colour screen. In 2024 it sold a kit to change it for a monochrome one, which also needs a new set of LEDs.
+firmware:
+  mainboard:
+    name: Peopoly Phenom L firmware
+    rollback_file: phenom-l-firmware-2021
+    confidence: sourced
+    sources: [ firmware-page ]
+    note: Peopoly’s 2021 folder. It gives no version number on the page. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox.
+    alive: true
+  - step: Print
+    text: Start the file on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: phenom-l-page
+    title: "peopoly.net: Phenom L (archived 14 Aug 2020)"
+    url: "https://web.archive.org/web/20200814104356/https://peopoly.net/collections/phenom-by-peopoly/products/phenom-l-by-peopoly"
+    kind: manufacturer
+    date: "2020-08-14"
+    note: Read 2026-12-24.
+  - id: phenom-series-page
+    title: "peopoly.net: Phenom series (archived 14 Aug 2020)"
+    url: "https://web.archive.org/web/20200814111318/https://peopoly.net/pages/phenom-by-peopoly"
+    kind: manufacturer
+    date: "2020-08-14"
+    note: Read 2026-12-24.
+  - id: launch-l-noir
+    title: "3D Printing Industry: Peopoly launches the Phenom L and Noir"
+    url: "https://3dprintingindustry.com/news/peopoly-launches-phenom-l-and-noir-msla-3d-printers-technical-specifications-168935/"
+    kind: review
+    date: "2020-03-10"
+    note: Read 2026-12-24.
+  - id: firmware-page
+    title: "peopoly.net: firmware (archived 22 Jun 2021)"
+    url: "https://web.archive.org/web/20210622222359/https://peopoly.net/pages/firmware"
+    kind: manufacturer
+    date: "2021-06-22"
+    note: Read 2026-12-24.
+  - id: future-post
+    title: "peopoly.net: from Phenom to future frontiers (archived 29 Jan 2024)"
+    url: "https://web.archive.org/web/20240129145741/https://peopoly.net/blogs/news/pioneering-path-from-phenom-to-future-frontiers"
+    kind: manufacturer
+    date: "2024-01-29"
+    note: Read 2026-12-24.
+  - id: phenom-l-parts
+    title: "peopoly.net: light engine for the original 4K Phenom L (archived 14 Jun 2025)"
+    url: "https://web.archive.org/web/20250614072716/https://peopoly.net/collections/phenom-l/products/uv-light-engine-for-original-4k-phenom-l"
+    kind: manufacturer
+    date: "2025-06-14"
+    note: Read 2026-12-24.

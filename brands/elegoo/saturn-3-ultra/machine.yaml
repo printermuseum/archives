@@ -1,0 +1,138 @@
+id: saturn-3-ultra
+brand: elegoo
+name: Saturn 3 Ultra
+tagline: Saturn 3 with Wi-Fi, Linux and 150 mm/h
+summary: The Saturn 3 Ultra has the 12K screen of the Saturn 3 and prints up to 260 mm tall. A ball screw and two rails move the plate, and the top speed is 150 mm/h. It runs Linux and takes jobs over Wi-Fi.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2023-05"
+  display: By May 2023
+  confidence: sourced
+  sources: [ saturn-3-ultra-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 499
+  display: "US$499 (sale, May 2023; US$550 regular)"
+  confidence: sourced
+  sources: [ saturn-3-ultra-page ]
+predecessor: saturn-2
+successor: saturn-4-ultra
+key_facts:
+  - value: "218.88 × 122.88 × 260"
+    label: build volume, mm
+  - value: "19 × 24 µm"
+    label: pixel size
+  - value: "150 mm/h"
+    label: top speed
+specs:
+  build_volume:
+    value: { x: 218.88, y: 122.88, z: 260 }
+    display: "218.88 × 122.88 × 260 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-3-ultra-page, saturn-3-ultra-manual ]
+  bed_levelling:
+    value: By hand, with a card on the LCD
+    confidence: sourced
+    sources: [ saturn-3-ultra-manual ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ saturn-3-ultra-manual ]
+  light_source:
+    value: "405 nm COB LED with lenses behind the LCD"
+    confidence: sourced
+    sources: [ saturn-3-ultra-page, saturn-3-ultra-manual ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ saturn-3-ultra-manual ]
+  xy_resolution:
+    value: 19
+    display: "19 × 24 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ saturn-3-ultra-manual ]
+  screen:
+    value: "10 in, 11520 × 5120 (12K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ saturn-3-ultra-page, saturn-3-ultra-manual ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-3-ultra-manual ]
+  max_speed:
+    value: 150
+    display: "150 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ saturn-3-ultra-page, saturn-3-ultra-manual ]
+  connectivity:
+    value: USB port and Wi-Fi
+    confidence: sourced
+    sources: [ saturn-3-ultra-page, saturn-3-ultra-manual ]
+  weight:
+    value: "12 kg"
+    confidence: sourced
+    sources: [ saturn-3-ultra-manual ]
+  footprint:
+    value: "305.9 × 273 × 562.5 mm"
+    confidence: sourced
+    sources: [ saturn-3-ultra-manual ]
+electronics:
+  mainboard:
+    value: Linux system with 4 GB of memory
+    confidence: sourced
+    sources: [ saturn-3-ultra-page ]
+  display:
+    value: "4 in touchscreen, 800 × 480"
+    confidence: sourced
+    sources: [ saturn-3-ultra-page ]
+  motion:
+    value: Ball screw and two linear rails on Z
+    confidence: sourced
+    sources: [ saturn-3-ultra-page ]
+  psu:
+    value: "24 V, 7.5 A"
+    confidence: sourced
+    sources: [ saturn-3-ultra-manual ]
+electronics_note: The printer’s own system is listed as EL3D-4.0.
+firmware:
+  mainboard:
+    name: Elegoo Saturn 3 Ultra firmware
+    version: V1.5.2, V41.25
+    rollback_file: saturn-3-ultra-firmware-1-5-2
+    confidence: sourced
+    sources: [ saturn-3-ultra-firmware-file ]
+    note: The older of the two versions on Elegoo’s server. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Send the file over Wi-Fi or copy it to a USB drive, then start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: saturn-3-ultra-page
+    title: "elegoo.com: Saturn 3 Ultra (archived 27 May 2023)"
+    url: "https://web.archive.org/web/20230527202452/https://www.elegoo.com/products/elegoo-saturn-3-ultra-resin-3d-printer-12k"
+    kind: manufacturer
+    date: "2023-05-27"
+    note: Read 2026-12-24.
+  - id: saturn-3-ultra-manual
+    title: "Elegoo: Saturn 3 Ultra user manual (archived 24 May 2024)"
+    url: "https://web.archive.org/web/20240524065312/https://download.elegoo.com/04%20LCD%20Printer/16%20Saturn%203%20Ultra/English/ELEGOO%20Saturn%203%20Ultra%20MSLA%20Photocuring%203D%20Printer%20User%20Manual%20Version_20230605.pdf"
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: saturn-3-ultra-firmware-file
+    title: "Elegoo download server: Saturn 3 Ultra firmware V1.5.2 (archived 16 May 2025)"
+    url: "https://web.archive.org/web/20250516123139/https://download.elegoo.com/04%20LCD%20Printer/16%20Saturn%203%20Ultra/SATURN%203%20Ultra%20Firmware/01-ELEGOO%20Saturn%203%20Ultra%20Firmware%20V1.5.2-LCDC-11520x5120-V41.25.zip"
+    kind: archive
+    note: Only the file name was read. Read 2026-12-24.

@@ -1,0 +1,155 @@
+id: mars-4-ultra
+brand: elegoo
+name: Mars 4 Ultra
+tagline: Mars 4 with Wi-Fi and a Linux computer inside
+summary: The Mars 4 Ultra has the 9K screen of the Mars 4 in a printer that runs Linux and takes jobs over Wi-Fi. Prints can be 165 mm tall, 10 mm less than on the Mars 4.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2023-06"
+  display: By June 2023
+  confidence: sourced
+  sources: [ mars-4-ultra-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 309
+  display: "US$309 (sale, June 2023; US$330 regular)"
+  confidence: sourced
+  sources: [ mars-4-ultra-page ]
+predecessor: mars-4
+successor: mars-5-ultra
+key_facts:
+  - value: "153.36 × 77.76 × 165"
+    label: build volume, mm
+  - value: "18 µm"
+    label: pixel size
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 153.36, y: 77.76, z: 165 }
+        display: "153.36 × 77.76 × 165 mm"
+        sources: [ mars-4-ultra-manual ]
+      - value: { x: 156.36, y: 77.76, z: 165 }
+        display: "156.36 × 77.76 × 165 mm"
+        sources: [ mars-4-ultra-page ]
+    note: The pixel size times the pixel count (8520 × 18 µm) comes to 153.36 mm.
+  bed_levelling:
+    value: By hand, four screws
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+  light_source:
+    value: "405 nm COB LED with a Fresnel lens behind the LCD"
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+  xy_resolution:
+    value: 18
+    display: "18 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mars-4-ultra-page, mars-4-ultra-manual ]
+  screen:
+    value: "8520 × 4320 (9K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+  max_speed:
+    unit: mm/h
+    confidence: disputed
+    values:
+      - value: 150
+        display: Up to 150 mm/h
+        sources: [ mars-4-ultra-page ]
+        note: With an ACF release film and Elegoo’s fast resin.
+      - value: 70
+        display: "70 mm/h at most"
+        sources: [ mars-4-ultra-manual ]
+  connectivity:
+    confidence: disputed
+    values:
+      - value: USB and Wi-Fi
+        display: USB port and Wi-Fi (2.4 and 5 GHz)
+        sources: [ mars-4-ultra-manual, mars-4-ultra-page ]
+        note: The manual and the text of the page. The manual does not give the bands.
+      - value: USB
+        display: USB only
+        sources: [ mars-4-ultra-page ]
+        note: The spec table of the page.
+  weight:
+    value: "6.5 kg"
+    confidence: sourced
+    sources: [ mars-4-ultra-manual ]
+  footprint:
+    value: "227 × 227 × 443.5 mm"
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+electronics:
+  mainboard:
+    value: Linux system with 4 GB of memory
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+  display:
+    confidence: disputed
+    values:
+      - value: "4 in"
+        display: "4 in IPS touchscreen, 800 × 480"
+        sources: [ mars-4-ultra-page ]
+        note: The text of the page.
+      - value: "3.5 in"
+        display: "3.5 in touchscreen"
+        sources: [ mars-4-ultra-page ]
+        note: The spec table of the page.
+  psu:
+    value: "24 V, 3 A"
+    confidence: sourced
+    sources: [ mars-4-ultra-page ]
+firmware:
+  mainboard:
+    name: Elegoo Mars 4 Ultra firmware
+    version: V1.2.4-F42.21
+    rollback_file: mars-4-ultra-firmware-1-2-4
+    confidence: sourced
+    sources: [ mars-4-ultra-firmware-file ]
+    note: The version of 3 January 2024. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Send the file over Wi-Fi or copy it to a USB drive, then start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mars-4-ultra-page
+    title: "elegoo.com: Mars 4 Ultra (archived 2 Jun 2023)"
+    url: "https://web.archive.org/web/20230602055750/https://www.elegoo.com/products/elegoo-mars-4-ultra-msla-resin-3d-printer-with-9k-mono-lcd"
+    kind: manufacturer
+    date: "2023-06-02"
+    note: Read 2026-12-24.
+  - id: mars-4-ultra-manual
+    title: "Elegoo: Mars 4 Ultra user manual (archived 25 May 2024)"
+    url: "https://web.archive.org/web/20240525092337/https://download.elegoo.com/04%20LCD%20Printer/18%20Mars%204%20Ultra/English/ELEGOO%20Mars%204%20Ultra%20MSLA%20Photocuring%203D%20Printer%20User%20Manual%20Version.pdf"
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: mars-4-ultra-firmware-file
+    title: "Elegoo download server: Mars 4 Ultra firmware V1.2.4 (archived 16 May 2025)"
+    url: "https://web.archive.org/web/20250516123043/https://download.elegoo.com/04%20LCD%20Printer/18%20Mars%204%20Ultra/Mars%204%20Ultra%20Firmware/Mars%204%20Ultra-V1.2.4-F42.21-V3-20240103.zip"
+    kind: archive
+    note: Only the file name was read. Read 2026-12-24.

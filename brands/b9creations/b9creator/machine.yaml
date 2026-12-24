@@ -1,0 +1,225 @@
+id: b9creator
+brand: b9creations
+name: B9Creator
+aliases: [ "B9 Creator" ]
+tagline: DLP resin printer kit with published design files
+summary: The B9Creator is a resin printer built around a DLP projector under a clear vat. It was sold as a kit through Kickstarter in 2012, then in versions 1.1 and 1.2. Moving the projector trades build area for finer pixels. B9Creations published the design files.
+process: resin-dlp
+kinematics: resin-vat
+kinematics_note: The build table lifts on Z. The vat slides on X, past a sweeper, to free each layer.
+variants:
+  - id: v1-0
+    name: Version 1.0 (2012)
+    differences: The first Kickstarter kit. The facts on this page describe this version.
+    sources: [ build-volume-2012 ]
+  - id: v1-1
+    name: Version 1.1 (2013)
+    differences: Deeper vat with no reserve bottle, a flapped sweeper, a lens gasket, machined Delrin X rails and a decoupled Z nut. Pixels of 50, 75 or 100 µm and 206.4 mm of Z travel. Owners of 1.0 could buy the changes as upgrades.
+    sources: [ upgrades-2013, build-volume-2013 ]
+  - id: v1-2
+    name: Version 1.2 (by November 2014)
+    differences: Pixels of 30, 50 or 70 µm. Build area 57.6 × 32.4, 96 × 54 or 104 × 75.6 mm, each by 203.2 mm. Layers from 5 to 200 µm. Later sold as V1.2HD.
+    sources: [ faq-2015, b9creator-page-2017 ]
+  - id: v1-2-kit
+    name: Version 1.2 kit
+    differences: "Sold unassembled and without resin for US$3,490 plus shipping and fees."
+    sources: [ v12-kit ]
+  - id: v1-2-assembled
+    name: Version 1.2 assembled
+    differences: "Built by the maker, with resin, a spare vat and phone help, for US$5,495 plus shipping and fees."
+    sources: [ v12-assembled ]
+released:
+  value: "2012-09"
+  display: September 2012 (first Kickstarter kits delivered)
+  confidence: sourced
+  sources: [ b9-timeline, hackaday-2013 ]
+  note: The timeline calls the 2012 machine v1.1. The maker’s own assembly pages call it 1.0, and v1.1 was offered in the 2013 campaign (source 3dpi-round-2).
+price:
+  value: 2400
+  display: "US$2,400, Kickstarter kit with projector and 1 kg of resin"
+  confidence: sourced
+  sources: [ hackaday-2012 ]
+frame: Metal, Delrin and laser-cut acrylic parts
+key_facts:
+  - value: "50 to 100 µm"
+    label: pixel size, version 1.0
+  - value: "US$2,400"
+    label: kit, 2012
+  - value: "2013"
+    label: design files published
+flags:
+  open_hardware: partial
+  open_hardware_note: CAD, Gerbers, schematics and parts lists are published, but under B9Creations’ own noncommercial licence, which allows no more than five printers a year. The software is GPL-3.0 and the firmware CC BY-SA 3.0.
+specs:
+  build_volume:
+    value: { x: 102.4, y: 76.8, z: 203.2 }
+    display: "102.4 × 76.8 × 203.2 mm at 100 µm pixels"
+    unit: mm
+    confidence: sourced
+    sources: [ build-volume-2012 ]
+    note: At 50 µm pixels it is 51.2 × 38.4 × 203.2 mm. See the variants for later versions.
+  resin:
+    value: B9R-1-Red, a UV resin from the maker
+    confidence: sourced
+    sources: [ faq-2015, v12-assembled ]
+    note: The comparison table on the maker’s 2017 page says other makers’ resins can be used.
+  light_source:
+    value: Vivitek D535 DLP projector with a modified lens, 1024 × 768
+    confidence: sourced
+    sources: [ hardware-source, hackaday-2013 ]
+    note: The projector model is from the source files published in March 2013.
+  wavelength:
+    confidence: needs-source
+    note: A lamp projector, so there is no single wavelength. The maker says its resin reacts to blue and near-UV light (source hackaday-2013) but gives no number.
+  xy_resolution:
+    value: 50
+    display: "50 to 100 µm, set by moving and focusing the projector"
+    unit: "µm"
+    confidence: sourced
+    sources: [ build-volume-2012 ]
+  layer_height:
+    value: 0.01
+    display: under 10 to 100 µm
+    unit: mm
+    confidence: sourced
+    sources: [ build-volume-2012 ]
+    note: The maker gave 6.35 µm as the smallest Z step in 2013 (source build-volume-2013).
+  connectivity:
+    value: USB, plus a video cable (VGA or HDMI) from the computer to the projector
+    confidence: sourced
+    sources: [ faq-2015, controls-2012 ]
+    note: The computer must stay connected while printing.
+  weight:
+    value: about 13.5 kg (30 lb)
+    confidence: sourced
+    sources: [ size-2012 ]
+  footprint:
+    value: "47 × 30.5 × 79 cm (width × depth × height)"
+    confidence: sourced
+    sources: [ size-2012 ]
+electronics:
+  mainboard:
+    value: Arduino Uno with a custom shield (B9Shield)
+    confidence: sourced
+    sources: [ controls-2012, assembly-v1-1 ]
+electronics_note: Static electricity from touching the machine could break the USB connection. Kits shipped after 25 November 2013 include a wire from the enclosure to the negative terminal of the B9Shield. The maker says owners of older kits can add one (source assembly-v1-1).
+firmware:
+  mainboard:
+    name: B9Creator Arduino firmware
+    version: "1.1.2"
+    rollback_file: b9-firmware-1-1-2
+    confidence: needs-source
+    note: Version 1.0.8 was offered in February 2013 (source firmware-2013). The file name of 1.1.2 is in a 2014 web archive capture. Which version shipped with which printer is not known.
+workflow:
+  - step: Slice
+    text: Open an STL in the B9Creator software on Windows, macOS or Linux, add supports and slice it.
+    alive: true
+  - step: Print
+    text: "Keep the computer connected: USB for the motors, VGA or HDMI for the layer images."
+    alive: true
+model:
+  status: wanted
+  note: The maker’s fabricated-part CAD (Parasolid and DXF) is listed in files.yaml. Its licence is noncommercial.
+sources:
+  - id: build-volume-2012
+    title: "b9creator.com FAQ: build volume and resolution (archived 14 Oct 2012)"
+    url: "https://web.archive.org/web/20121014045357/http://b9creator.com:80/faq/how-big-is-the-build-volume/"
+    kind: manufacturer
+    date: "2012-04-27"
+    note: Read 2026-12-24.
+  - id: build-volume-2013
+    title: "b9creator.com FAQ: build volume and resolution (archived 7 Apr 2013)"
+    url: "https://web.archive.org/web/20130407024908/http://b9creator.com:80/faqs/how-big-is-the-build-volume/"
+    kind: manufacturer
+    date: "2013-04-07"
+    note: Read 2026-12-24.
+  - id: size-2012
+    title: "b9creator.com FAQ: weight and dimensions (archived 16 Oct 2012)"
+    url: "https://web.archive.org/web/20121016045701/http://b9creator.com:80/faq/what-is-the-weight-and-external-dimensions/"
+    kind: manufacturer
+    date: "2012-05-09"
+    note: Read 2026-12-24.
+  - id: controls-2012
+    title: "b9creator.com FAQ: what controls the hardware (archived 14 Oct 2012)"
+    url: "https://web.archive.org/web/20121014045431/http://b9creator.com:80/faq/what-controls-the-printer-hardware/"
+    kind: manufacturer
+    date: "2012-05-09"
+    note: Read 2026-12-24.
+  - id: faq-2015
+    title: "b9c.com: FAQ (archived 26 Jul 2015)"
+    url: "https://web.archive.org/web/20150726022021/http://www.b9c.com:80/support/faq"
+    kind: manufacturer
+    date: "2015-07-26"
+    note: Read 2026-12-24.
+  - id: upgrades-2013
+    title: "b9creator.com: v1.1 hardware upgrades (archived 28 Mar 2013)"
+    url: "https://web.archive.org/web/20130328083153/http://b9creator.com:80/hardware-upgrades/"
+    kind: manufacturer
+    date: "2013-03-28"
+    note: Read 2026-12-24.
+  - id: assembly-v1-1
+    title: "b9creator.com: assembly instructions v1.1 (archived 28 Sep 2014)"
+    url: "https://web.archive.org/web/20140928112146/http://b9creator.com:80/assembly-v1-1/"
+    kind: manufacturer
+    date: "2014-09-28"
+    note: Read 2026-12-24.
+  - id: v12-kit
+    title: "b9creator.com: B9Creator v1.2 kit (archived 13 Nov 2014)"
+    url: "https://web.archive.org/web/20141113163147/http://b9creator.com:80/product/b9c-1-2-kit-us/"
+    kind: manufacturer
+    date: "2014-11-13"
+    note: Read 2026-12-24.
+  - id: v12-assembled
+    title: "b9creator.com: B9Creator v1.2 assembled (archived 15 Nov 2014)"
+    url: "https://web.archive.org/web/20141115140535/http://b9creator.com:80/product/b9creator-v1-2-asm-us-delivery/"
+    kind: manufacturer
+    date: "2014-11-15"
+    note: Read 2026-12-24.
+  - id: b9creator-page-2017
+    title: "b9c.com: B9Creator v1.2 (archived 19 Feb 2017)"
+    url: "https://web.archive.org/web/20170219082139/http://www.b9c.com/3d-printers/b9creator"
+    kind: manufacturer
+    date: "2017-02-19"
+    note: Read 2026-12-24.
+  - id: hardware-source
+    title: "b9creator.com: hardware source files (archived 25 Mar 2013)"
+    url: "https://web.archive.org/web/20130325155102/http://b9creator.com:80/hardware-source/"
+    kind: manufacturer
+    date: "2013-03-25"
+    note: Read 2026-12-24.
+  - id: firmware-2013
+    title: "b9creator.com: firmware (archived 16 Feb 2013)"
+    url: "https://web.archive.org/web/20130216064303/http://b9creator.com/firmware/"
+    kind: manufacturer
+    date: "2013-02-16"
+    note: Read 2026-12-24.
+  - id: hardware-licence
+    title: B9Creator noncommercial hardware licence, version 1.0 (archived 22 Jan 2016)
+    url: "https://web.archive.org/web/20160122155140/http://www.b9c.com:80/downloads/hardware/B9C3DPNCHL.pdf"
+    kind: manufacturer
+    date: "2012-06-14"
+    note: Read 2026-12-24.
+  - id: b9-timeline
+    title: "B9Creations: company timeline (archived 12 Aug 2017)"
+    url: "https://web.archive.org/web/20170812204256/http://www.b9c.com/assets/media/files/Press+Kit/timeline.pdf"
+    kind: manufacturer
+    date: "2017-08-12"
+    note: Read 2026-12-24.
+  - id: hackaday-2012
+    title: "Hackaday: And so the deluge of resin-based 3D printers begins"
+    url: "https://hackaday.com/blog/?s=b9creator"
+    kind: review
+    date: "2012-05-10"
+    note: Read as the summary on Hackaday’s search page. Read 2026-12-24.
+  - id: hackaday-2013
+    title: "Hackaday: Interview, another Kickstarter round for the B9Creator"
+    url: "https://hackaday.com/2013/03/30/interview-another-kickstarter-round-for-the-b9creator/"
+    kind: review
+    date: "2013-03-30"
+    note: Answers by the designer. Read 2026-12-24.
+  - id: "3dpi-round-2"
+    title: "3D Printing Industry: B9Creator, round 2 on Kickstarter"
+    url: "https://3dprintingindustry.com/news/b9creator-round-2-on-kickstarter-8288/"
+    kind: review
+    date: "2013-03-27"
+    note: Read 2026-12-24.

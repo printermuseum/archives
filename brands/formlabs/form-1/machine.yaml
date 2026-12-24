@@ -1,0 +1,158 @@
+id: form-1
+brand: formlabs
+name: Form 1
+tagline: Desktop laser stereolithography, funded on Kickstarter in 2012
+summary: The Form 1 was Formlabs’ first printer and one of the first desktop machines to cure resin with a laser. It was launched on Kickstarter in September 2012 and reached backers from May 2013. It prints 125 × 125 × 165 mm parts, pulling them up out of a tank of resin.
+process: resin-laser
+kinematics: resin-vat
+released:
+  value: "2013-05"
+  display: May 2013, first units to Kickstarter backers
+  confidence: sourced
+  sources: [ wiki-formlabs ]
+  note: Announced on 26 September 2012 (source launch-3dpi). Wikipedia gives October 2012 for the announcement.
+discontinued:
+  value: "2014-06"
+  display: June 2014, replaced by the Form 1+
+  confidence: sourced
+  sources: [ wiki-formlabs, form-1-plus-launch ]
+price:
+  value: 3299
+  display: "US$3,299, complete package (May 2014)"
+  confidence: sourced
+  sources: [ form-1-page ]
+  note: "Early Kickstarter backers paid US$2,299 (source launch-3dpi)."
+successor: form-1-plus
+key_facts:
+  - value: "125 × 125 × 165"
+    label: build volume, mm
+  - value: "405 nm"
+    label: laser
+  - value: "25 µm"
+    label: thinnest layer
+flags:
+  open_hardware: none
+  open_hardware_note: Formlabs published an API and a custom firmware for the Form 1 and 1+ (OpenFL, Apache-2.0), but not the hardware design.
+specs:
+  build_volume:
+    value: { x: 125, y: 125, z: 165 }
+    display: "125 × 125 × 165 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ form-1-specs, form-1-page ]
+  resin:
+    value: Formlabs acrylate photopolymer resin, poured in by hand
+    confidence: sourced
+    sources: [ form-1-specs ]
+    note: Sold in clear, grey and white by May 2014.
+  light_source:
+    value: One 120 mW violet laser, steered by two galvanometer mirrors
+    confidence: sourced
+    sources: [ bunnie-form-1 ]
+    note: Power read from the safety label of a beta unit. Formlabs lists the same 120 mW for the later Form 1+ while calling that laser four times more powerful, so the Form 1 figure needs a second source.
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ form-1-specs, bunnie-form-1 ]
+  xy_resolution:
+    confidence: needs-source
+    note: Formlabs gave a minimum feature size of 300 µm (source form-1-specs), not a spot size. A 155 µm spot is only listed for the Form 1+.
+  layer_height:
+    value: 0.025
+    display: "25, 50 or 100 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ form-1-specs ]
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources: [ form-1-page ]
+  weight:
+    value: "8 kg"
+    confidence: sourced
+    sources: [ form-1-specs ]
+  footprint:
+    value: "30 × 28 × 45 cm"
+    confidence: sourced
+    sources: [ form-1-specs ]
+electronics:
+  mcu:
+    value: STM32F103, 72 MHz Cortex-M3
+    confidence: sourced
+    sources: [ bunnie-form-1, bunnie-form-2 ]
+  display:
+    value: Monochrome OLED with one push button
+    confidence: sourced
+    sources: [ bunnie-form-2 ]
+  motion:
+    value: Two stepper motors with lead screws (platform lift and tank tilt) and two galvanometers
+    confidence: sourced
+    sources: [ bunnie-form-1 ]
+  psu:
+    value: "100 to 240 V, 60 W"
+    confidence: sourced
+    sources: [ form-1-specs ]
+electronics_note: The firmware sits on a captive SD card inside the machine (beta unit, source bunnie-form-1).
+firmware:
+  mainboard:
+    name: Formlabs Form 1 firmware
+    rollback_file: form1-firmware-0x140
+    confidence: needs-source
+    note: Version 0x140 of 9 December 2014 is the only file found on Formlabs’ server. The version the first units shipped with is not known.
+workflow:
+  - step: Prepare
+    text: Load an STL or OBJ into PreForm on Windows or macOS. It orients the part, repairs the mesh and adds supports.
+    alive: true
+  - step: Send
+    text: Upload over USB, then unplug the computer. The print runs from the printer.
+    alive: true
+  - step: Finish
+    text: Clean the part with the finishing kit and cut off the supports.
+    alive: true
+workflow_note: Which current PreForm versions still accept a Form 1 was not checked.
+model:
+  status: wanted
+sources:
+  - id: form-1-specs
+    title: "formlabs.com: Form 1 tech specs (archived 9 May 2014)"
+    url: "https://web.archive.org/web/20140509201134/http://formlabs.com/products/form-1/tech-specs/"
+    kind: manufacturer
+    date: "2014-05-09"
+    note: Read 2026-12-24.
+  - id: form-1-page
+    title: "formlabs.com: Form 1 printer (archived 9 May 2014)"
+    url: "https://web.archive.org/web/20140509200656/http://formlabs.com/products/form-1/"
+    kind: manufacturer
+    date: "2014-05-09"
+    note: Read 2026-12-24.
+  - id: launch-3dpi
+    title: "3D Printing Industry: Formlabs launches the Form 1"
+    url: "https://3dprintingindustry.com/news/billed-as-the-first-truly-high-resolution-low-cost-3d-printer-for-design-professionals-formlabs-launches-the-form-1-3d-printer-1501/"
+    kind: review
+    date: "2012-09-26"
+    note: Read 2026-12-24.
+  - id: form-1-plus-launch
+    title: "3D Printing Industry: Introducing the Form 1+"
+    url: "https://3dprintingindustry.com/news/introducing-form-1-formlabs-new-3d-printer-adds-28246/"
+    kind: review
+    date: "2014-06-10"
+    note: Read 2026-12-24.
+  - id: bunnie-form-1
+    title: "bunnie: Formlabs Form 1 teardown"
+    url: "https://www.bunniestudios.com/blog/2013/formlabs-form-1-teardown/"
+    kind: review
+    date: "2013-05-18"
+    note: A pre-release beta unit. Read 2026-12-24.
+  - id: bunnie-form-2
+    title: "bunnie: Formlabs Form 2 teardown"
+    url: "https://www.bunniestudios.com/blog/2016/formlabs-form-2-teardown/"
+    kind: review
+    date: "2016"
+    note: Compares the Form 2 with the Form 1. Read 2026-12-24.
+  - id: wiki-formlabs
+    title: "Wikipedia: Formlabs"
+    url: "https://en.wikipedia.org/wiki/Formlabs"
+    kind: community
+    note: Read 2026-12-24.

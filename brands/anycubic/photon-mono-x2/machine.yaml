@@ -1,0 +1,119 @@
+id: photon-mono-x2
+brand: anycubic
+name: Photon Mono X2
+aliases: [ "Anycubic Photon Mono X2" ]
+tagline: Update of the Mono X with a 9.1 in screen
+summary: The Photon Mono X2 is a lower-cost update of the Mono X. Its 9.1 in screen has 4096 × 2560 pixels, and the build volume is 196 × 122 × 200 mm.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2022-09"
+  display: By September 2022
+  confidence: sourced
+  sources: [ mono-x2-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 429
+  display: "US$429 (September 2022)"
+  confidence: sourced
+  sources: [ mono-x2-page ]
+predecessor: photon-mono-x
+key_facts:
+  - value: "196 × 122 × 200"
+    label: build volume, mm
+  - value: "48 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 196, y: 122, z: 200 }
+    display: "196 × 122 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  bed_levelling:
+    value: By hand, four screws
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  resin:
+    confidence: needs-source
+    note: The maker’s page does not say which resins it takes.
+  light_source:
+    value: LED matrix behind the LCD
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  wavelength:
+    confidence: needs-source
+    note: Anycubic’s page does not give the wavelength of the light.
+  xy_resolution:
+    value: 48
+    display: "48 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  screen:
+    value: "9.1 in, 4096 × 2560 (4K+) monochrome masking LCD, 350:1 contrast"
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  layer_height:
+    confidence: needs-source
+    note: Anycubic’s page does not give the layer height range.
+  max_speed:
+    value: 60
+    display: "60 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  connectivity:
+    value: USB-A 2.0 port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  weight:
+    value: "7 kg"
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  footprint:
+    value: "417 × 290 × 260 mm (height × width × depth)"
+    confidence: sourced
+    sources: [ mono-x2-page ]
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  motion:
+    value: Two linear rails on Z, 10 µm accuracy
+    confidence: sourced
+    sources: [ mono-x2-page ]
+  psu:
+    value: "100 W rated power"
+    confidence: sourced
+    sources: [ mono-x2-page ]
+firmware:
+  mainboard:
+    name: Anycubic Photon Mono X2 firmware
+    version: V0.2.9
+    rollback_file: mono-x2-firmware-0-2-3
+    confidence: sourced
+    sources: [ mono-x2-wiki ]
+    note: The newest version on Anycubic’s wiki in December 2026. V0.2.3 is also offered.
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mono-x2-page
+    title: "anycubic.com: Photon Mono X2 (archived 20 Sep 2022)"
+    url: "https://web.archive.org/web/20220920075525/https://www.anycubic.com/products/photon-mono-x2-sla-3d-printer"
+    kind: manufacturer
+    date: "2022-09-20"
+    note: Read 2026-12-24.
+  - id: mono-x2-wiki
+    title: "Anycubic wiki: Photon Mono X2"
+    url: "https://wiki.anycubic.com/en/resin-3d-printer/photon-mono-x2"
+    kind: manufacturer
+    note: Read 2026-12-24.

@@ -1,0 +1,135 @@
+id: phenom-forge
+brand: peopoly
+name: Phenom Forge
+tagline: Workshop printer with a heated vat and Peopoly’s own board
+summary: The Phenom Forge was made for workshops and small factories. It has a 6K monochrome screen, a vat that can be heated to between 25 and 35 °C, and Wi-Fi with a camera. It uses Peopoly’s Vlare Core board instead of one from Chitu.
+process: resin-lcd
+kinematics: resin-vat
+frame: "2020 aluminium extrusion with removable panels"
+released:
+  value: "2022-04-14"
+  display: "14 April 2022 (announced)"
+  confidence: sourced
+  sources: [ launch-forge ]
+  note: Peopoly’s page of July 2022 expected orders to ship in early August 2022.
+price:
+  value: 1299
+  display: "US$1,299 (pre-order)"
+  confidence: sourced
+  sources: [ phenom-forge-page, launch-forge ]
+  note: "The regular price is US$1,699 in the news article and US$1,899 on Peopoly’s page."
+predecessor: phenom-prime
+key_facts:
+  - value: "288 × 163 × 350"
+    label: build volume, mm
+  - value: "50 µm"
+    label: pixel size
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 288, y: 163, z: 350 }
+        display: "288 × 163 × 350 mm"
+        sources: [ phenom-forge-page ]
+      - value: { x: 288, y: 162, z: 350 }
+        display: "288 × 162 × 350 mm"
+        sources: [ launch-forge ]
+  resin:
+    value: UV resin. Peopoly offered its own Deft resin
+    confidence: sourced
+    sources: [ phenom-forge-page ]
+  light_source:
+    value: Parallel LED array behind the LCD
+    confidence: sourced
+    sources: [ phenom-forge-page, launch-forge ]
+  wavelength:
+    confidence: needs-source
+    note: The pages read do not give the wavelength.
+  xy_resolution:
+    value: 50
+    display: "50 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ phenom-forge-page ]
+  screen:
+    value: "6K monochrome masking LCD"
+    confidence: sourced
+    sources: [ phenom-forge-page, launch-forge ]
+  layer_height:
+    confidence: needs-source
+    note: Not on the pages read.
+  max_speed:
+    confidence: needs-source
+    note: Not on the pages read.
+  connectivity:
+    value: Wi-Fi
+    confidence: sourced
+    sources: [ phenom-forge-page ]
+    note: It also stores files on the board.
+  weight:
+    value: "30 kg"
+    confidence: sourced
+    sources: [ phenom-forge-page ]
+  footprint:
+    value: "470 × 360 × 640 mm"
+    confidence: sourced
+    sources: [ phenom-forge-page ]
+electronics:
+  mainboard:
+    value: Vlare Core
+    confidence: sourced
+    sources: [ phenom-forge-page, launch-forge ]
+  motion:
+    value: Two rails on Z
+    confidence: sourced
+    sources: [ launch-forge ]
+electronics_note: Early firmware could stop a print at random. Peopoly fixed this in the version of 27 December 2022. The screen is expected to last about 1,200 hours.
+firmware:
+  mainboard:
+    name: Peopoly Phenom Forge firmware
+    version: "update_13.3_6K_4.3_5_0_20221227"
+    rollback_file: forge-firmware-guide
+    confidence: sourced
+    sources: [ forge-firmware-jan-2023 ]
+    note: The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in Vlare Slicer, Lychee Slicer or Voxeldance Tango.
+    alive: true
+  - step: Print
+    text: Send the file over Wi-Fi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: phenom-forge-page
+    title: "peopoly.net: Phenom Forge (archived 3 Jul 2022)"
+    url: "https://web.archive.org/web/20220703111744/https://peopoly.net/collections/phenom-forge/products/phenom-forge-by-peopoly"
+    kind: manufacturer
+    date: "2022-07-03"
+    note: Read 2026-12-24.
+  - id: launch-forge
+    title: "3D Printing Industry: Peopoly launches the Phenom Forge"
+    url: "https://3dprintingindustry.com/news/peopoly-launches-new-phenom-forge-3d-printer-technical-specifications-and-pricing-207674/"
+    kind: review
+    date: "2022-04-14"
+    note: Read 2026-12-24.
+  - id: forge-firmware-jan-2023
+    title: "peopoly.net: Forge firmware, January 2023 (archived 19 Jan 2023)"
+    url: "https://web.archive.org/web/20230119061214/https://peopoly.net/blogs/news/new-firmware-for-phenom-forge-jan-2023"
+    kind: manufacturer
+    date: "2023-01-19"
+    note: Read 2026-12-24.
+  - id: forge-firmware-feb-2023
+    title: "peopoly.net: Forge firmware, February 2023 (archived 28 Mar 2023)"
+    url: "https://web.archive.org/web/20230328082849/https://peopoly.net/blogs/news/new-firmware-and-gcode-for-phenom-forge-feb-2023"
+    kind: manufacturer
+    date: "2023-03-28"
+    note: Read 2026-12-24.
+  - id: vlare-2-1-3
+    title: "peopoly.net: Vlare 2.1.3 (archived 3 Feb 2023)"
+    url: "https://web.archive.org/web/20230203170531/https://peopoly.net/blogs/news/vlare-2-1-3-update-and-new-features-improvements"
+    kind: manufacturer
+    date: "2023-02-03"
+    note: Read 2026-12-24.

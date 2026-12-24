@@ -1,0 +1,133 @@
+id: shuffle
+brand: phrozen
+name: Shuffle
+tagline: Phrozen’s 2018 desktop printer with a matrix light
+summary: The Shuffle came out in early 2018 as the simpler follower of the Phrozen Make. It has a 5.5 in 2K screen, a matrix of UV LEDs instead of one lamp, and two rails with a ball screw on Z.
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: shuffle-2019
+    name: Shuffle 2019
+    differences: "New circuit board, software and touch panel, and the second version of the light. 280 × 280 × 420 mm. NT$25,999 in November 2019."
+    sources: [ shuffle-2019-page ]
+released:
+  value: "2018"
+  display: Early 2018
+  confidence: sourced
+  sources: [ shuffle-page ]
+price:
+  value: 21999
+  display: "NT$21,999 (August 2019)"
+  confidence: sourced
+  sources: [ shop-2019 ]
+  note: The page sets prices in New Taiwan dollars. The launch price was not found.
+successor: shuffle-4k
+key_facts:
+  - value: "120 × 68 × 200"
+    label: build volume, mm
+  - value: "47 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 120, y: 68, z: 200 }
+    display: "120 × 68 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ shuffle-page ]
+  resin:
+    value: "405 nm photopolymer resin, also from other makers"
+    confidence: sourced
+    sources: [ shuffle-page ]
+  light_source:
+    value: "50 W matrix of 405 nm LEDs behind the LCD, called ParaLED"
+    confidence: sourced
+    sources: [ shuffle-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ shuffle-page ]
+  xy_resolution:
+    value: 47
+    display: "47 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ shuffle-page ]
+  screen:
+    value: "5.5 in, 2560 × 1440 (2K) masking LCD"
+    confidence: sourced
+    sources: [ shuffle-page, shuffle-4k-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 100 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ shuffle-page ]
+  max_speed:
+    value: 30
+    display: "30 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ shuffle-page ]
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources: [ shuffle-page ]
+  weight:
+    value: "16 kg"
+    confidence: sourced
+    sources: [ shuffle-page ]
+  footprint:
+    value: "270 × 230 × 470 mm"
+    confidence: sourced
+    sources: [ shuffle-page ]
+electronics:
+  display:
+    value: Touch panel
+    confidence: sourced
+    sources: [ shuffle-page ]
+  motion:
+    value: Two linear rails and a ball screw on Z
+    confidence: sourced
+    sources: [ shuffle-page ]
+workflow:
+  - step: Slice
+    text: Slice the model in PZSlice, Phrozen’s slicer.
+    alive: true
+  - step: Print
+    text: Send the file to the printer and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: shuffle-page
+    title: "phrozen3dp.com: Shuffle (archived 23 Jul 2019)"
+    url: "https://web.archive.org/web/20190723013430/https://www.phrozen3dp.com/products/phrozen-shuffle"
+    kind: manufacturer
+    date: "2019-07-23"
+    note: Read 2026-12-24.
+  - id: shuffle-2019-page
+    title: "phrozen3dp.com: Shuffle 2019 (archived 17 Nov 2019)"
+    url: "https://web.archive.org/web/20191117211002/https://www.phrozen3dp.com/products/phrozen-shuffle-2019-msla"
+    kind: manufacturer
+    date: "2019-11-17"
+    note: Read 2026-12-24.
+  - id: shuffle-4k-page
+    title: "phrozen3dp.com: Shuffle 4K (archived 17 Nov 2019)"
+    url: "https://web.archive.org/web/20191117211309/https://www.phrozen3dp.com/products/phrozen-shuffle-4k-msla"
+    kind: manufacturer
+    date: "2019-11-17"
+    note: The specs are pictures, read by eye. Read 2026-12-24.
+  - id: shop-2019
+    title: "phrozen3dp.com: shop (archived 20 Aug 2019)"
+    url: "https://web.archive.org/web/20190820172548/https://www.phrozen3dp.com/pages/products"
+    kind: manufacturer
+    date: "2019-08-20"
+    note: Read 2026-12-24.
+  - id: download-2020
+    title: "phrozen3dp.com: manuals and software (archived 20 May 2020)"
+    url: "https://web.archive.org/web/20200520101157/https://www.phrozen3dp.com/pages/download"
+    kind: manufacturer
+    date: "2020-05-20"
+    note: Read 2026-12-24.

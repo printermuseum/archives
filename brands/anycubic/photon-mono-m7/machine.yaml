@@ -1,0 +1,103 @@
+id: photon-mono-m7
+brand: anycubic
+name: Photon Mono M7
+aliases: [ "Anycubic Photon Mono M7" ]
+tagline: "14K Photon with a COB light"
+summary: The Photon Mono M7 has the same 10.1 in 14K screen and build volume as the M7 Pro. The resin pump of the M7 Pro is not in its box. Anycubic gives 90 mm/h with ordinary resin.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2024-09"
+  display: By September 2024
+  confidence: sourced
+  sources: [ m7-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 399
+  display: "US$399 (sale, September 2024; US$519 regular)"
+  confidence: sourced
+  sources: [ m7-page ]
+predecessor: photon-mono-m5s-pro
+key_facts:
+  - value: "223.64 × 126.48 × 230"
+    label: build volume, mm
+  - value: "14K"
+    label: screen
+specs:
+  build_volume:
+    value: { x: 223.64, y: 126.48, z: 230 }
+    display: "223.64 × 126.48 × 230 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ m7-manual ]
+  resin:
+    confidence: needs-source
+    note: The maker’s page does not say which resins it takes.
+  light_source:
+    value: COB LED light behind the LCD
+    confidence: sourced
+    sources: [ m7-manual ]
+  wavelength:
+    confidence: needs-source
+    note: The manual does not give the wavelength.
+  xy_resolution:
+    confidence: needs-source
+    note: The manual gives the area and the pixels, but no pixel size. The M7 Pro, with the same screen format, is given as 16.8 × 24.8 µm.
+  screen:
+    value: "10.1 in, 13312 × 5120 (14K) masking LCD"
+    confidence: sourced
+    sources: [ m7-manual ]
+  layer_height:
+    value: 0.01
+    display: "10 to 150 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ m7-manual ]
+  max_speed:
+    value: 90
+    display: "90 mm/h with ordinary resin"
+    unit: mm/h
+    confidence: sourced
+    sources: [ m7-page ]
+  connectivity:
+    value: USB drive and Wi-Fi
+    confidence: sourced
+    sources: [ m7-manual ]
+  weight:
+    value: "12 kg"
+    confidence: sourced
+    sources: [ m7-manual ]
+  footprint:
+    value: "310 × 315 × 520 mm"
+    confidence: sourced
+    sources: [ m7-manual ]
+electronics:
+  display:
+    value: "4.3 in capacitive touchscreen"
+    confidence: sourced
+    sources: [ m7-manual ]
+  motion:
+    value: "10 µm Z accuracy"
+    confidence: sourced
+    sources: [ m7-manual ]
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Send the file over Wi-Fi or copy it to a USB drive, then start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: m7-manual
+    title: "Anycubic: Photon Mono M7, V0.0.4 user manual"
+    url: "https://wiki.anycubic.com/photon-mono-m7-pro/photon_mono_m7-en-v0.0.4.pdf"
+    kind: manufacturer
+    note: The spec page is an image, read by eye. Read 2026-12-24.
+  - id: m7-page
+    title: "store.anycubic.com: Photon Mono M7 (archived 11 Sep 2024)"
+    url: "https://web.archive.org/web/20240911032208/https://store.anycubic.com/products/photon-mono-m7"
+    kind: manufacturer
+    date: "2024-09-11"
+    note: Read 2026-12-24.

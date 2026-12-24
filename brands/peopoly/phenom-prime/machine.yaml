@@ -1,0 +1,98 @@
+id: phenom-prime
+brand: peopoly
+name: Phenom Prime
+tagline: Phenom with a sharper monochrome screen
+summary: The Phenom Prime has the build volume of the first Phenom with a 5.5K monochrome screen. The pixels are 51 µm instead of 72 µm.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2021-03-17"
+  display: "17 March 2021 (announced)"
+  confidence: sourced
+  sources: [ launch-prime ]
+  note: Orders opened in April 2021.
+price:
+  value: 2799
+  display: "US$2,799 (December 2021)"
+  confidence: sourced
+  sources: [ phenom-prime-page ]
+predecessor: phenom
+successor: phenom-forge
+key_facts:
+  - value: "277 × 156 × 400"
+    label: build volume, mm
+  - value: "51 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 277, y: 156, z: 400 }
+    display: "277 × 156 × 400 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ phenom-prime-page, launch-prime ]
+  resin:
+    value: UV resin. Peopoly offered its own Deft resin
+    confidence: sourced
+    sources: [ phenom-prime-page, launch-prime ]
+  light_source:
+    value: "75 W UV LEDs behind the LCD"
+    confidence: sourced
+    sources: [ launch-prime ]
+  wavelength:
+    confidence: needs-source
+    note: The pages read do not give the wavelength.
+  xy_resolution:
+    value: 51
+    display: "51 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ phenom-prime-page, launch-prime ]
+  screen:
+    value: "5448 × 3064 (5.5K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ phenom-prime-page, launch-prime ]
+  layer_height:
+    confidence: needs-source
+    note: Not on the pages read.
+  max_speed:
+    confidence: needs-source
+    note: Not on the pages read.
+  connectivity:
+    confidence: needs-source
+    note: The pages read do not say how files reach the printer.
+  weight:
+    value: "42 kg"
+    confidence: sourced
+    sources: [ launch-prime ]
+  footprint:
+    value: "452 × 364 × 780 mm"
+    confidence: sourced
+    sources: [ launch-prime ]
+electronics:
+  mainboard:
+    value: Chitu Systems controller
+    confidence: sourced
+    sources: [ phenom-prime-page, launch-prime ]
+electronics_note: "Peopoly expects about 1,200 hours of life from the screen. The size of the vat differs: 2.5 kg on Peopoly’s page, 1.8 kg in the news article."
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox.
+    alive: true
+  - step: Print
+    text: Start the file on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: phenom-prime-page
+    title: "peopoly.net: Phenom Prime (archived 9 Dec 2021)"
+    url: "https://web.archive.org/web/20211209071935/https://peopoly.net/collections/phenom-prime/products/phenom-prime-by-peopoly"
+    kind: manufacturer
+    date: "2021-12-09"
+    note: Read 2026-12-24.
+  - id: launch-prime
+    title: "3D Printing Industry: Peopoly launches the Phenom Prime"
+    url: "https://3dprintingindustry.com/news/peopoly-launches-phenom-prime-msla-3d-printer-technical-specifications-and-pricing-186441/"
+    kind: review
+    date: "2021-03-17"
+    note: Read 2026-12-24.

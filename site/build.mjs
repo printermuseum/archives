@@ -125,7 +125,7 @@ function rows(group, labels, sources) {
 }
 // Notes sometimes name a source by its id, as "(id)": show it as a citation instead.
 let noteSources = [];
-const note = (s) => inline(s).replace(/\s*\(([a-z0-9][a-z0-9-]*(?:, [a-z0-9-]+)*)\)/g, (all, ids) => {
+const note = (s) => inline(s.replace(/, sources? ([a-z0-9-]+)\)/g, ') ($1)')).replace(/\s*\((?:sources? )?([a-z0-9][a-z0-9-]*(?:, [a-z0-9-]+)*)\)/g, (all, ids) => {
   const list = ids.split(', ');
   return list.every((id) => noteSources.some((x) => x.id === id)) ? cite({ sources: list }, noteSources) : all;
 });
@@ -176,7 +176,7 @@ function page(url, { title, desc, body, image, cls = '' }) {
 async function exhibit(m, by, first) {
   const p = await picture(m.picture?.src, 440);
   const v = m.build_volume?.value;
-  return `<a class="exhibit" href="${BASE}${m.key}/" data-brand="${esc(m.brand)}" data-year="${m.year ?? 'Year not known'}">${first === undefined ? '' : `<span class="yr">${first ? m.year ?? 'Year not known' : ''}</span>`}<span class="stand">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="${esc(m.picture.alt)}" loading="lazy">` : '<span class="nopic">No picture yet</span>'}</span><span class="placard"><b>${esc(by !== 'year' && VAGUE.test(m.name) ? m.full_name : m.name)}</b><span>${by === 'year' ? m.year ?? 'Year not known' : esc(m.brand_name)}</span></span>${v ? `<span class="scale">${volume(v, 0.1)}</span>` : ''}</a>`;
+  return `<a class="exhibit" href="${BASE}${m.key}/" data-brand="${esc(m.brand)}" data-kind="${m.process?.startsWith('resin') ? 'resin' : 'filament'}" data-year="${m.year ?? 'Year not known'}">${first === undefined ? '' : `<span class="yr">${first ? m.year ?? 'Year not known' : ''}</span>`}<span class="stand">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="${esc(m.picture.alt)}" loading="lazy">` : '<span class="nopic">No picture yet</span>'}</span><span class="placard"><b>${esc(by !== 'year' && VAGUE.test(m.name) ? m.full_name : m.name)}</b><span>${by === 'year' ? m.year ?? 'Year not known' : esc(m.brand_name)}</span></span>${v ? `<span class="scale">${volume(v, 0.1)}</span>` : ''}</a>`;
 }
 // Names that say nothing without the maker: "2", "4", "Original+".
 const VAGUE = /^(\d+( \w+)?\+?|original\+?|\d(st|nd|rd|th) generation)$/i;
@@ -192,6 +192,7 @@ const known = years.filter(Boolean);
 
 async function home() {
   let body = `<section class="intro"><h1>${machines.length} printers, ${known[0]} to ${known.at(-1)}, as they were made.</h1><p>Specs with their sources, manuals, firmware and CAD, kept so these machines can be run, repaired and rebuilt.</p>
+  <div class="filter kinds" role="group" aria-label="Show one kind of printer">${[['', 'All printers'], ['filament', 'Filament'], ['resin', 'Resin']].map(([k, n]) => `<button type="button" data-kind-filter="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div>
   <div class="filter" role="group" aria-label="Show one brand"><button type="button" data-filter="" aria-pressed="true">All brands</button>${idx.brands.filter((b) => machines.some((m) => m.brand === b.id)).map((b) => `<button type="button" data-filter="${b.id}" aria-pressed="false">${esc(b.name)}</button>`).join('')}</div></section>`;
   body += `<section class="wall time" aria-label="Printers by year">${(await Promise.all(machines.map((m, i) => exhibit(m, 'brand', m.year !== machines[i - 1]?.year)))).join('')}</section>`;
   body += `<p class="key">${volume({ x: 200, y: 200, z: 200 }, 0.1)}<span>The box beside each name is what it can print, all drawn to one scale. This one is 200 mm on each side.</span></p>`;
@@ -274,7 +275,7 @@ async function machine(key) {
   }
   if (m.files.length) {
     const kinds = [...new Set(m.files.map((f) => f.kind))];
-    body += `<section><h2>Files</h2>${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => `<li>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`}<span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', /^not stated$/i.test(f.licence) ? 'licence not stated' : f.licence, f.status === 'archived' ? '' : 'not archived yet'].filter(Boolean).map(esc).join(', ')}${f.sha256 ? ` <details><summary>checksum</summary><code>${f.sha256}</code></details>` : ''}</small></li>`).join('')}</ul>`).join('')}</section>`;
+    body += `<section><h2>Files</h2>${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => `<li>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`}<span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', /^(not|none) stated$/i.test(f.licence) ? 'licence not stated' : f.licence, f.status === 'archived' ? '' : 'not archived yet'].filter(Boolean).map(esc).join(', ')}${f.sha256 ? ` <details><summary>checksum</summary><code>${f.sha256}</code></details>` : ''}</small></li>`).join('')}</ul>`).join('')}</section>`;
   }
   if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
   if (m.variants.length) body += `<section class="prose"><h2>Versions sold</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
@@ -288,7 +289,7 @@ async function machine(key) {
   body = `${top}<div class="columns${thin ? ' thin' : ''}"><div class="main">${body}`;
   noteSources = S;
   const gaps = [...id.missing, ...sp.missing, ...el.missing];
-  body += `</div><aside class="sheet"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'As designed' : 'As sold'}</h2><dl class="facts">${sp.html}${shape}</dl>${el.html ? `<h2>Electronics</h2><dl class="facts">${el.html}</dl>` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
+  body += `</div><aside class="sheet"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'As designed' : 'As sold'}</h2><dl class="facts">${sp.html}${shape}</dl>${el.html || m.electronics_note ? `<h2>Electronics</h2>${el.html ? `<dl class="facts">${el.html}</dl>` : ''}${m.electronics_note ? `<p class="quiet">${note(m.electronics_note)}</p>` : ''}` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
   if (main?.[0].licence) body += `<p class="quiet">Main picture: ${main[0].caption === 'CAD model' ? 'CAD model, ' : ''}${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
   const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
   body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${m.edit_url ? `<p class="quiet"><a href="${esc(m.edit_url)}">Edit this page's data</a></p>` : ''}`;

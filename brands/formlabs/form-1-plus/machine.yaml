@@ -1,0 +1,165 @@
+id: form-1-plus
+brand: formlabs
+name: Form 1+
+tagline: The Form 1 with a stronger laser
+summary: "The Form 1+ replaced the Form 1 in June 2014. Formlabs kept the size and the build volume, fitted a laser it called four times more powerful, and claimed prints up to 50 % faster. Form 1 owners could send their printer in for an upgrade. It sold out in March 2017."
+process: resin-laser
+kinematics: resin-vat
+released:
+  value: "2014-06-10"
+  display: "10 June 2014"
+  confidence: sourced
+  sources: [ launch-form-1-plus, wiki-formlabs ]
+discontinued:
+  value: "2017-03-15"
+  display: "15 March 2017 (sold out)"
+  confidence: sourced
+  sources: [ wiki-formlabs, farewell ]
+  note: Formlabs’ own farewell post confirms it sold out. The date is from Wikipedia.
+price:
+  value: 3299
+  display: "US$3,299 (€2,799)"
+  confidence: sourced
+  sources: [ form-1-plus-page, launch-form-1-plus ]
+predecessor: form-1
+successor: form-2
+key_facts:
+  - value: "125 × 125 × 165"
+    label: build volume, mm
+  - value: "155 µm"
+    label: laser spot
+  - value: "120 mW"
+    label: laser
+flags:
+  open_hardware: none
+  open_hardware_note: Formlabs published an API and a custom firmware for the Form 1 and 1+ (OpenFL, Apache-2.0), but not the hardware design.
+specs:
+  build_volume:
+    value: { x: 125, y: 125, z: 165 }
+    display: "125 × 125 × 165 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ form-1-plus-specs, specs-2015 ]
+  resin:
+    value: Formlabs methacrylate photopolymer resin from 500 ml to 1 L bottles, poured in by hand
+    confidence: sourced
+    sources: [ form-1-plus-specs, specs-2015 ]
+  light_source:
+    value: One 120 mW violet laser
+    confidence: sourced
+    sources: [ specs-2015 ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ form-1-plus-specs, specs-2015 ]
+  xy_resolution:
+    value: 155
+    display: "155 µm laser spot (FWHM)"
+    unit: "µm"
+    confidence: sourced
+    sources: [ specs-2015 ]
+    note: This is the spot size, not a pixel size.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.025
+        display: "25, 50 or 100 µm"
+        sources: [ form-1-plus-specs ]
+        note: At launch, June 2014.
+      - value: 0.025
+        display: "25, 50, 100 or 200 µm"
+        sources: [ specs-2015 ]
+        note: September 2015.
+    note: The maker added 200 µm layers to its list after launch. The thinnest layer is the same.
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources: [ specs-2015 ]
+  weight:
+    value: "8 kg"
+    confidence: sourced
+    sources: [ form-1-plus-specs, specs-2015 ]
+  footprint:
+    value: "30 × 28 × 45 cm"
+    confidence: sourced
+    sources: [ form-1-plus-specs, specs-2015 ]
+electronics:
+  display:
+    value: Push-button control
+    confidence: sourced
+    sources: [ specs-2015 ]
+  psu:
+    value: "100 to 240 V, 60 W"
+    confidence: sourced
+    sources: [ form-1-plus-specs, specs-2015 ]
+electronics_note: If the printer says the cover is open when it is closed, the magnet and its sensor are out of line. Formlabs’ support page describes the check and the fix (source hardware-issues).
+firmware:
+  mainboard:
+    name: Formlabs Form 1 family firmware
+    rollback_file: form1-firmware-0x140
+    confidence: needs-source
+    note: Version 0x140 of 9 December 2014 is the only file found. The version it shipped with is not known.
+workflow:
+  - step: Prepare
+    text: Load a model into PreForm. It orients the part, repairs the mesh and adds supports.
+    alive: true
+  - step: Send
+    text: Upload over USB. The print then runs from the printer.
+    alive: true
+  - step: Finish
+    text: Wash the part, cure it under UV light if the resin needs it, and remove the supports.
+    alive: true
+workflow_note: Which current PreForm versions still accept a Form 1+ was not checked.
+model:
+  status: wanted
+sources:
+  - id: form-1-plus-specs
+    title: "formlabs.com: Form 1+ tech specs (archived 14 Jun 2014)"
+    url: "https://web.archive.org/web/20140614032021/http://formlabs.com:80/products/form-1-plus/tech-specs/"
+    kind: manufacturer
+    date: "2014-06-14"
+    note: Read 2026-12-24.
+  - id: form-1-plus-page
+    title: "formlabs.com: Form 1+ (archived 13 Jun 2014)"
+    url: "https://web.archive.org/web/20140613012550/http://formlabs.com:80/products/form-1-plus/"
+    kind: manufacturer
+    date: "2014-06-13"
+    note: Read 2026-12-24.
+  - id: specs-2015
+    title: "formlabs.com: tech specs, Form 1+ and Form 2 (archived 24 Sep 2015)"
+    url: "https://web.archive.org/web/20150924170216/http://formlabs.com:80/products/3d-printers/tech-specs/"
+    kind: manufacturer
+    date: "2015-09-24"
+    note: Read 2026-12-24.
+  - id: launch-form-1-plus
+    title: "3D Printing Industry: Introducing the Form 1+"
+    url: "https://3dprintingindustry.com/news/introducing-form-1-formlabs-new-3d-printer-adds-28246/"
+    kind: review
+    date: "2014-06-10"
+    note: Read 2026-12-24.
+  - id: make-form-1-plus
+    title: "Make: Review, the Form 1+"
+    url: "https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-form-1-3d-printer/"
+    kind: review
+    date: "2014-11-23"
+    note: Read 2026-12-24.
+  - id: farewell
+    title: "Formlabs blog: A fond farewell to the Form 1+"
+    url: "https://formlabs.com/blog/farewell-form-1-plus/"
+    kind: manufacturer
+    date: "2017"
+    note: Read 2026-12-24.
+  - id: hardware-issues
+    title: "formlabs.com support: Form 1 hardware issues (archived 3 Dec 2015)"
+    url: "https://web.archive.org/web/20151203172217/http://formlabs.com:80/support/printers/form-1/hardware-issues/"
+    kind: manufacturer
+    date: "2015-12-03"
+    note: Read 2026-12-24.
+  - id: wiki-formlabs
+    title: "Wikipedia: Formlabs"
+    url: "https://en.wikipedia.org/wiki/Formlabs"
+    kind: community
+    note: Read 2026-12-24.

@@ -1,0 +1,120 @@
+id: photon-s
+brand: anycubic
+name: Photon S
+aliases: [ "Anycubic Photon S" ]
+tagline: Photon with two Z rails and a matrix light
+summary: The Photon S is a revised Photon. It has two linear rails on Z instead of one, a matrix of UV LEDs, and an air filter with two fans. The build volume is 115 × 65 × 165 mm, 10 mm taller than the Photon.
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: black
+    name: Black
+    differences: Black case.
+    sources: [ photon-s-page ]
+  - id: white
+    name: White
+    differences: White case.
+    sources: [ photon-s-page ]
+released:
+  value: "2019-09"
+  display: By September 2019
+  confidence: sourced
+  sources: [ photon-s-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 399
+  display: "US$399 (September 2019)"
+  confidence: sourced
+  sources: [ photon-s-page ]
+predecessor: photon
+key_facts:
+  - value: "115 × 65 × 165"
+    label: build volume, mm
+  - value: "47 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 115, y: 65, z: 165 }
+    display: "115 × 65 × 165 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ photon-s-page ]
+  resin:
+    value: "405 nm photosensitive resin"
+    confidence: sourced
+    sources: [ photon-s-page ]
+  light_source:
+    value: UV LED matrix behind the LCD
+    confidence: sourced
+    sources: [ photon-s-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ photon-s-page ]
+  xy_resolution:
+    value: 47
+    display: "47 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ photon-s-page ]
+  screen:
+    value: "2560 × 1440 (2K) masking LCD"
+    confidence: sourced
+    sources: [ photon-s-page ]
+  layer_height:
+    confidence: needs-source
+    note: Anycubic’s page does not give the layer height range.
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ photon-s-page ]
+  weight:
+    value: "5.9 kg, packed"
+    confidence: sourced
+    sources: [ photon-s-page ]
+    note: The page gives this as the package weight.
+  footprint:
+    value: "230 × 200 × 400 mm"
+    confidence: sourced
+    sources: [ photon-s-page ]
+electronics:
+  motion:
+    value: Two linear rails on Z
+    confidence: sourced
+    sources: [ photon-s-page ]
+  psu:
+    value: "50 W rated power"
+    confidence: sourced
+    sources: [ photon-s-page ]
+firmware:
+  mainboard:
+    name: Anycubic Photon S firmware
+    version: V5.0.2
+    rollback_file: photon-s-firmware-5-0-2
+    confidence: sourced
+    sources: [ photon-s-files-page ]
+    note: The version Anycubic offered in 2021. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: photon-s-page
+    title: "anycubic.com: Photon S (archived 19 Sep 2019)"
+    url: "https://web.archive.org/web/20190919061452/https://www.anycubic.com/products/anycubic-photon-s"
+    kind: manufacturer
+    date: "2019-09-19"
+    note: Read 2026-12-24.
+  - id: photon-s-files-page
+    title: "anycubic.com: manual, slicer and firmware for the Photon S (archived 21 Oct 2021)"
+    url: "https://web.archive.org/web/20211021132251/https://www.anycubic.com/blogs/videos/all-you-need-to-know-about-anycubic-photon-s"
+    kind: manufacturer
+    date: "2021-10-21"
+    note: Read 2026-12-24.

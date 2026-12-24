@@ -1,0 +1,112 @@
+id: photon-m3-max
+brand: anycubic
+name: Photon M3 Max
+aliases: [ "Anycubic Photon M3 Max" ]
+tagline: Large Photon with a 13.6 in 7K screen
+summary: The Photon M3 Max is the large model of the M3 series. A 13.6 in screen covers 298 × 164 mm, prints can be 300 mm tall, and a pump tops up the resin.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2022-03-28"
+  display: "28 March 2022"
+  confidence: sourced
+  sources: [ launch-m3 ]
+price:
+  value: 1099
+  display: "US$1,099 (March 2022)"
+  confidence: sourced
+  sources: [ m3-max-page ]
+key_facts:
+  - value: "298 × 164 × 300"
+    label: build volume, mm
+  - value: "7K"
+    label: screen
+specs:
+  build_volume:
+    value: { x: 298, y: 164, z: 300 }
+    display: "298 × 164 × 300 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ m3-max-page, launch-m3 ]
+  resin:
+    confidence: needs-source
+    note: The maker’s page does not say which resins it takes.
+  light_source:
+    value: Matrix of 84 LEDs behind the LCD
+    confidence: sourced
+    sources: [ m3-max-page ]
+  wavelength:
+    confidence: needs-source
+    note: Anycubic’s page does not give the wavelength of the light.
+  xy_resolution:
+    value: 46
+    display: "46 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ compare-2022 ]
+  screen:
+    value: "13.6 in, 6480 × 3600 (7K) monochrome masking LCD, 450:1 contrast"
+    confidence: sourced
+    sources: [ m3-max-page ]
+  layer_height:
+    confidence: needs-source
+    note: Anycubic’s page does not give the layer height range.
+  max_speed:
+    value: 60
+    display: "60 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ m3-max-page ]
+  connectivity:
+    value: USB-A 2.0 port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ m3-max-page ]
+  weight:
+    value: "21 kg"
+    confidence: sourced
+    sources: [ m3-max-page ]
+  footprint:
+    value: "596 × 400 × 408 mm (height × depth × width as listed)"
+    confidence: sourced
+    sources: [ m3-max-page ]
+electronics:
+  display:
+    value: "4.3 in resistive touchscreen"
+    confidence: sourced
+    sources: [ m3-max-page ]
+  motion:
+    value: Ball screw on Z
+    confidence: sourced
+    sources: [ m3-max-page ]
+  psu:
+    value: "120 W rated power"
+    confidence: sourced
+    sources: [ m3-max-page ]
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: m3-max-page
+    title: "anycubic.com: Photon M3 Max (archived 29 Mar 2022)"
+    url: "https://web.archive.org/web/20220329100409/https://www.anycubic.com/products/photon-m3-max"
+    kind: manufacturer
+    date: "2022-03-29"
+    note: Read 2026-12-24.
+  - id: launch-m3
+    title: "3D Printing Industry: Anycubic unveils the Kobra and Photon M3 series"
+    url: "https://3dprintingindustry.com/news/anycubic-unveils-kobra-series-and-anycubic-photon-m3-series-of-3d-printers-206761/"
+    kind: review
+    date: "2022-03-27"
+    note: Read 2026-12-24.
+  - id: compare-2022
+    title: "anycubic.com: Photon D2 page, with a Photon Mono comparison table (archived 2 Sep 2022)"
+    url: "https://web.archive.org/web/20220902170415/https://www.anycubic.com/products/photon-d2-dlp-3d-printer"
+    kind: manufacturer
+    date: "2022-09-02"
+    note: Read 2026-12-24.

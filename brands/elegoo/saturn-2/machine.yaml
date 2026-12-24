@@ -1,0 +1,122 @@
+id: saturn-2
+brand: elegoo
+name: Saturn 2
+tagline: "8K Saturn with 250 mm of height"
+summary: The Saturn 2 has the 8K screen of the Saturn 8K in a new, taller body. Prints can be 250 mm tall.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2022-11"
+  display: By November 2022
+  confidence: sourced
+  sources: [ saturn-2-files-page ]
+  note: No dated launch notice was found. This is the oldest page read. Elegoo’s manual is dated 15 June 2022, so sales may have begun earlier.
+price:
+  value: 600
+  display: "US$600"
+  confidence: sourced
+  sources: [ saturn-2-page, "3dpi-saturn-2" ]
+  note: "On sale for US$549.99 in January 2023 (source saturn-2-page)."
+predecessor: saturn-s
+successor: saturn-3
+key_facts:
+  - value: "218.88 × 123.12 × 250"
+    label: build volume, mm
+  - value: "28.5 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 218.88, y: 123.12, z: 250 }
+    display: "218.88 × 123.12 × 250 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  light_source:
+    value: "48 LEDs (405 nm) with a Fresnel lens behind the LCD"
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  xy_resolution:
+    value: 28.5
+    display: "28.5 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  screen:
+    value: "10 in, 7680 × 4320 (8K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  max_speed:
+    value: 70
+    display: "30 to 70 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ saturn-2-page ]
+  weight:
+    value: "10.9 kg"
+    confidence: sourced
+    sources: [ "3dpi-saturn-2" ]
+  footprint:
+    value: "305.9 × 273 × 567.3 mm"
+    confidence: sourced
+    sources: [ saturn-2-page ]
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ saturn-2-page ]
+firmware:
+  mainboard:
+    name: Elegoo Saturn 2 firmware
+    version: "V4.5.0-1.1-EL03_LCDE1_7680X4320_F32.20"
+    rollback_file: saturn-2-firmware-4-5-0
+    confidence: sourced
+    sources: [ saturn-2-files-page ]
+    note: The version Elegoo offered in November 2022. It fixes a touchscreen fault. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: saturn-2-page
+    title: "elegoo.com: Saturn 2 (archived 2 Jan 2023)"
+    url: "https://web.archive.org/web/20230102195826/https://www.elegoo.com/products/elegoo-saturn-2-8k-10-inches-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2023-01-02"
+    note: Read 2026-12-24.
+  - id: "3dpi-saturn-2"
+    title: "3D Printing Industry: Review, the Elegoo Saturn 2"
+    url: "https://3dprintingindustry.com/news/review-the-elegoo-saturn-2-a-new-8k-resin-3d-printer-with-a-mono-lcd-screen-221788/"
+    kind: review
+    date: "2023-05-02"
+    note: Read 2026-12-24.
+  - id: saturn-2-files-page
+    title: "elegoo.com: Saturn 2 support files (archived 26 Nov 2022)"
+    url: "https://web.archive.org/web/20221126092811/https://www.elegoo.com/blogs/3d-printing/elegoo-saturn-2-8k-lcd-3d-printer-support-files"
+    kind: manufacturer
+    date: "2022-11-26"
+    note: Read 2026-12-24.

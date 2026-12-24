@@ -1,0 +1,130 @@
+id: form-4l
+brand: formlabs
+name: Form 4L
+tagline: Large Form 4 with 145 LEDs
+summary: The Form 4L is the large version of the Form 4, launched in October 2024. It uses the same LCD mask method with 145 LEDs and two resin cartridges, and prints parts up to 350 mm tall. The Form 4BL is the version for dental and medical resins.
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: form-4bl
+    name: Form 4BL
+    differences: Same specs, accepts Formlabs’ biocompatible resins.
+    sources: [ specs-live, launch-form-4l ]
+released:
+  confidence: disputed
+  values:
+    - value: "2024-10-15"
+      display: "15 October 2024"
+      sources: [ launch-form-4l ]
+    - value: "2024-10-17"
+      display: "17 October 2024"
+      sources: [ wiki-formlabs ]
+price:
+  value: 9999
+  display: "US$9,999"
+  confidence: sourced
+  sources: [ launch-form-4l ]
+predecessor: form-3l
+key_facts:
+  - value: "353 × 196 × 350"
+    label: build volume, mm
+  - value: "46 µm"
+    label: pixel size
+  - value: "80 mm/h"
+    label: top speed
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value: { x: 353, y: 196, z: 350 }
+    display: "353 × 196 × 350 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs-live ]
+  resin:
+    value: "Formlabs cartridges, two at a time, dispensed by the printer; other makers’ resin in Open Material Mode"
+    confidence: sourced
+    sources: [ specs-live ]
+  light_source:
+    value: "Backlight of 145 LEDs with a lens array, 16 mW/cm² at the print plane"
+    confidence: sourced
+    sources: [ specs-live ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ specs-live ]
+  xy_resolution:
+    value: 46
+    display: "46 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ specs-live ]
+  screen:
+    confidence: needs-source
+    note: Formlabs calls the masking screen its Light Processing Unit and gives the pixel size, but the tech specs do not give its size or pixel count.
+  layer_height:
+    value: 0.025
+    display: "25 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs-live ]
+  max_speed:
+    value: 80
+    display: "80 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ specs-live ]
+    note: The maximum, with Formlabs’ fast resin and thick layers.
+  connectivity:
+    value: Wi-Fi, Ethernet and USB-C
+    confidence: sourced
+    sources: [ specs-live ]
+  weight:
+    value: "58.5 kg"
+    confidence: sourced
+    sources: [ specs-live ]
+  footprint:
+    value: "66.4 × 52.8 × 79.4 cm"
+    confidence: sourced
+    sources: [ specs-live ]
+electronics:
+  display:
+    value: "7 in colour touchscreen, 1280 × 800"
+    confidence: sourced
+    sources: [ specs-live ]
+  psu:
+    value: "100 to 240 V, 900 W"
+    confidence: sourced
+    sources: [ specs-live ]
+workflow:
+  - step: Prepare
+    text: Load a model into PreForm. It orients the part, repairs the mesh and adds supports.
+    alive: true
+  - step: Send
+    text: Upload over Wi-Fi, Ethernet or USB, then confirm on the touchscreen.
+    alive: true
+  - step: Finish
+    text: Wash the part, cure it under UV light if the resin needs it, and remove the supports.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: specs-live
+    title: "formlabs.com: resin printer tech specs"
+    url: "https://formlabs.com/3d-printers/resin/tech-specs/"
+    kind: manufacturer
+    date: "2026-12-24"
+    note: All columns, Form 2 to Form Studio 1. Read 2026-12-24.
+  - id: launch-form-4l
+    title: "3D Printing Industry: Formlabs announces Form 4L"
+    url: "https://3dprintingindustry.com/news/new-formlabs-form-4l-and-its-variant-3d-printer-announced-with-unique-additions-233522/"
+    kind: review
+    date: "2024-10-15"
+    note: Read 2026-12-24.
+  - id: wiki-formlabs
+    title: "Wikipedia: Formlabs"
+    url: "https://en.wikipedia.org/wiki/Formlabs"
+    kind: community
+    note: Read 2026-12-24.

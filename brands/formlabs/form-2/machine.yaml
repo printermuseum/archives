@@ -1,0 +1,180 @@
+id: form-2
+brand: formlabs
+name: Form 2
+tagline: Laser SLA with a heated tank and resin cartridges
+summary: The Form 2 was Formlabs’ 2015 redesign. It added a larger build volume, a heated resin tank with a wiper, a sliding peel, resin cartridges that refill the tank, a touchscreen and Wi-Fi. It cures resin with one 250 mW laser.
+process: resin-laser
+kinematics: resin-vat
+released:
+  value: "2015-09-22"
+  display: "22 September 2015 (announced)"
+  confidence: sourced
+  sources: [ make-form-2, wiki-formlabs ]
+discontinued:
+  confidence: needs-source
+  note: Wikipedia says the Form 2 was due to be retired in 2023. No Formlabs notice was found on formlabs.com or in its web archive captures.
+price:
+  value: 3499
+  display: "US$3,499"
+  confidence: sourced
+  sources: [ make-form-2 ]
+predecessor: form-1-plus
+successor: form-3
+key_facts:
+  - value: "145 × 145 × 175"
+    label: build volume, mm
+  - value: "140 µm"
+    label: laser spot
+  - value: "US$3,499"
+    label: at launch
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value: { x: 145, y: 145, z: 175 }
+    display: "145 × 145 × 175 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs-2015, form-2-page, make-form-2 ]
+  resin:
+    value: "Formlabs 1 L cartridges, dispensed by the printer; Open Mode takes other makers’ resin poured by hand"
+    confidence: sourced
+    sources: [ specs-2015, open-mode ]
+    note: Open Mode turns off the heater, the wiper, and cartridge and tank detection.
+  light_source:
+    value: One 250 mW violet laser, steered by galvanometers
+    confidence: sourced
+    sources: [ specs-2015, form-2-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ specs-2015 ]
+  xy_resolution:
+    value: 140
+    display: "140 µm laser spot (FWHM)"
+    unit: "µm"
+    confidence: sourced
+    sources: [ specs-2015, form-2-page, specs-2019 ]
+    note: This is the spot size. Formlabs lists XY resolution for the Form 2 as n/a (source specs-2019).
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.025
+        display: "25, 50, 100 or 200 µm"
+        sources: [ specs-2015 ]
+        note: At launch.
+      - value: 0.025
+        display: "25, 50 or 100 µm"
+        sources: [ specs-2018 ]
+      - value: 0.025
+        display: "25 to 300 µm"
+        sources: [ specs-2019 ]
+    note: Formlabs’ own pages changed over the years. The thinnest layer stayed at 25 µm.
+  connectivity:
+    value: Wi-Fi, Ethernet and USB
+    confidence: sourced
+    sources: [ specs-2015, specs-2018 ]
+  weight:
+    value: "13 kg"
+    confidence: sourced
+    sources: [ specs-2015, specs-2018 ]
+  footprint:
+    value: "35 × 33 × 52 cm"
+    confidence: sourced
+    sources: [ specs-2015, specs-2018 ]
+    note: Listed as 34.5 × 33 × 52 cm in 2019 (source specs-2019).
+electronics:
+  mainboard:
+    value: Formlabs board carrying a Variscite computer module, with a separate galvanometer driver board
+    confidence: sourced
+    sources: [ bunnie-form-2 ]
+    note: Seen in an engineering prototype.
+  mcu:
+    value: TI Sitara AM3354 Cortex-A8, 600 MHz, with an STM32F030 and an STM32F373
+    confidence: sourced
+    sources: [ bunnie-form-2 ]
+    note: Seen in an engineering prototype.
+  drivers:
+    value: soldered
+    display: Soldered on the mainboard
+    confidence: sourced
+    sources: [ bunnie-form-2 ]
+  display:
+    value: "4.3 in colour touchscreen, 480 × 272, plus a push button"
+    confidence: sourced
+    sources: [ specs-2019, bunnie-form-2 ]
+  psu:
+    value: "100 to 240 V, 65 W"
+    confidence: sourced
+    sources: [ specs-2015 ]
+electronics_note: A dirty or misaligned tank can cause a sensor or ID chip error. Formlabs’ fix is to clean the chip, or to seat the tank with a slight counter-clockwise twist (source error-messages).
+workflow:
+  - step: Prepare
+    text: Load an STL or OBJ into PreForm and add supports.
+    alive: true
+  - step: Send
+    text: Upload over Wi-Fi, Ethernet or USB, then confirm on the touchscreen.
+    alive: true
+  - step: Print
+    text: The printer heats the resin to 35 °C, fills the tank and wipes it between layers.
+    alive: true
+workflow_note: Which current PreForm versions still accept a Form 2 was not checked.
+model:
+  status: wanted
+sources:
+  - id: specs-2015
+    title: "formlabs.com: tech specs, Form 1+ and Form 2 (archived 24 Sep 2015)"
+    url: "https://web.archive.org/web/20150924170216/http://formlabs.com:80/products/3d-printers/tech-specs/"
+    kind: manufacturer
+    date: "2015-09-24"
+    note: Read 2026-12-24.
+  - id: form-2-page
+    title: "formlabs.com: Form 2 (archived 24 Sep 2015)"
+    url: "https://web.archive.org/web/20150924170211/http://formlabs.com:80/products/3d-printers/form-2/"
+    kind: manufacturer
+    date: "2015-09-24"
+    note: Read 2026-12-24.
+  - id: specs-2018
+    title: "formlabs.com: Form 2 tech specs (archived 12 Nov 2018)"
+    url: "https://web.archive.org/web/20181112030103/https://formlabs.com/3d-printers/form-2/tech-specs/"
+    kind: manufacturer
+    date: "2018-11-12"
+    note: Read 2026-12-24.
+  - id: specs-2019
+    title: "formlabs.com: tech specs, Form 3, Form 3L and Form 2 (archived 13 Apr 2019)"
+    url: "https://web.archive.org/web/20190413235759/https://formlabs.com/3d-printers/form-3/tech-specs/"
+    kind: manufacturer
+    date: "2019-04-13"
+    note: Read 2026-12-24.
+  - id: make-form-2
+    title: "Make: Review, Formlabs’ brand new 3D printer, the Form 2"
+    url: "https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-formlabs-brand-new-3d-printer-the-form-2/"
+    kind: review
+    date: "2015-09-22"
+    note: Tested on a beta unit. Read 2026-12-24.
+  - id: open-mode
+    title: "formlabs.com support: Form 2 Open Mode (archived 7 Feb 2016)"
+    url: "https://web.archive.org/web/20160207020111/http://formlabs.com:80/support/printers/form-2/open-mode/"
+    kind: manufacturer
+    date: "2016-02-07"
+    note: Read 2026-12-24.
+  - id: error-messages
+    title: "formlabs.com support: Form 2 error messages (archived 3 Dec 2015)"
+    url: "https://web.archive.org/web/20151203172243/http://formlabs.com:80/support/printers/form-2/error-messages/"
+    kind: manufacturer
+    date: "2015-12-03"
+    note: Read 2026-12-24.
+  - id: bunnie-form-2
+    title: "bunnie: Formlabs Form 2 teardown"
+    url: "https://www.bunniestudios.com/blog/2016/formlabs-form-2-teardown/"
+    kind: review
+    date: "2016"
+    note: An engineering prototype, not a retail unit. Read 2026-12-24.
+  - id: wiki-formlabs
+    title: "Wikipedia: Formlabs"
+    url: "https://en.wikipedia.org/wiki/Formlabs"
+    kind: community
+    note: Read 2026-12-24.

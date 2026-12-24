@@ -1,0 +1,135 @@
+id: mars-pro
+brand: elegoo
+name: Mars Pro
+tagline: Mars with a stronger light, a better Z rail and a carbon filter
+summary: The Mars Pro is the improved Mars of January 2020. It keeps the 2K colour screen and adds a 50 W matrix of 28 LEDs, a linear rail on Z, a carbon air filter and a USB port on the front.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2020-01"
+  display: By January 2020
+  confidence: sourced
+  sources: [ "3dpi-mars-pro" ]
+  note: The date of the review. No dated launch notice was found.
+price:
+  value: 299
+  display: "US$299 (January 2020, starting price)"
+  confidence: sourced
+  sources: [ "3dpi-mars-pro" ]
+  note: "Elegoo’s own shop listed US$250 in November 2020 (source mars-pro-page)."
+predecessor: mars
+successor: mars-2-pro
+key_facts:
+  - value: "115 × 65 × 150"
+    label: build volume, mm
+  - value: "47 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 115, y: 65, z: 150 }
+    display: "115 × 65 × 150 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-pro-page ]
+    note: The page gives 4.53 × 2.56 × 5.9 in, changed to millimetres here.
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  light_source:
+    value: "50 W matrix of 28 UV LEDs behind the LCD"
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  xy_resolution:
+    value: 47
+    display: "47 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  screen:
+    value: "2560 × 1440 (2K) masking LCD"
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  max_speed:
+    value: 22.5
+    display: "22.5 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  connectivity:
+    value: USB port on the front, prints from a drive without a computer
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  weight:
+    value: "7.5 kg"
+    confidence: sourced
+    sources: [ mars-pro-page, "3dpi-mars-pro" ]
+  footprint:
+    value: "200 × 200 × 410 mm"
+    confidence: sourced
+    sources: [ mars-pro-page ]
+    note: The page gives 7.87 × 7.87 × 16.14 in, changed to millimetres here.
+electronics:
+  motion:
+    value: One linear rail on Z (BGW15CA), 1.25 µm step resolution
+    confidence: sourced
+    sources: [ mars-pro-page ]
+  psu:
+    value: "12 V, 6 A, 72 W"
+    confidence: sourced
+    sources: [ mars-pro-page ]
+electronics_note: Elegoo’s files are .ctb. If the plate keeps pushing on the LCD at the bottom of its travel, check the limit switch on the Z column. If the switch works without the plate fitted, Elegoo’s fix is a 1 to 2 mm spacer under the part that trips it (source home-guide).
+firmware:
+  mainboard:
+    name: Elegoo Mars Pro firmware
+    version: V4.3.4-F2.14
+    rollback_file: mars-pro-firmware-4-3-4
+    confidence: sourced
+    sources: [ support-2020 ]
+    note: The version Elegoo offered in November 2020. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mars-pro-page
+    title: "elegoo.com: Mars Pro (archived 27 Nov 2020)"
+    url: "https://web.archive.org/web/20201127234749/https://www.elegoo.com/products/elegoo-mars-pro-lcd-3d-printer"
+    kind: manufacturer
+    date: "2020-11-27"
+    note: Read 2026-12-24.
+  - id: "3dpi-mars-pro"
+    title: "3D Printing Industry: Review, the Elegoo Mars Pro"
+    url: "https://3dprintingindustry.com/news/review-the-elegoo-mars-pro-spring-cleaning-on-an-already-great-uv-lcd-3d-printer-167878/"
+    kind: review
+    date: "2020-01-29"
+    note: Read 2026-12-24.
+  - id: support-2020
+    title: "elegoo.com: user support files (archived 27 Nov 2020)"
+    url: "https://web.archive.org/web/20201127233332/https://www.elegoo.com/pages/3d-printing-user-suupport"
+    kind: manufacturer
+    date: "2020-11-27"
+    note: Read 2026-12-24.
+  - id: home-guide
+    title: "elegoo.com: build plate keeps pressing on the LCD (archived 16 Jan 2021)"
+    url: "https://web.archive.org/web/20210116074740/https://www.elegoo.com/blogs/3d-printer-user-guide/buildplate-continues-to-press-down-the-lcd"
+    kind: manufacturer
+    date: "2021-01-16"
+    note: Read 2026-12-24.

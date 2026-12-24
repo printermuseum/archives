@@ -1,0 +1,212 @@
+id: moai
+brand: peopoly
+name: Moai
+tagline: Laser resin printer sold as a kit
+summary: The Moai is a laser resin printer that began on Kickstarter in 2017. It came as a kit that took four to six hours to build, with no soldering. It prints ordinary G-code from Cura and lets the user set the laser power.
+process: resin-laser
+kinematics: resin-vat
+variants:
+  - id: kit
+    name: Kit
+    differences: The original version, put together by the buyer. The resin vat is coated with PDMS (a soft silicone).
+    sources: [ moai-page, moai-fep-page, moai-troubleshooting ]
+  - id: kit-fep
+    name: Kit with FEP vat
+    differences: "Comes with a second vat that uses a replaceable FEP film. US$1,345 in September 2019."
+    sources: [ moai-fep-page ]
+  - id: moai-130
+    name: Moai 130
+    differences: "Built at the factory. Adds an FEP vat, an easier plate to level, a heater with a sensor and a UV lamp for curing. US$1,445 in October 2019."
+    sources: [ moai-130-page ]
+released:
+  value: "2017"
+  display: "2017"
+  confidence: sourced
+  sources: [ launch-200, launch-l-noir, moai-next ]
+  note: The Kickstarter campaign ended around April 2017. The news dates the release to July 2017.
+price:
+  value: 1199
+  display: "US$1,199 (kit, August 2019)"
+  confidence: sourced
+  sources: [ moai-page ]
+  note: The launch price was not found. Kickstarter could not be opened.
+successor: moai-200
+key_facts:
+  - value: "130 × 130 × 180"
+    label: build volume, mm
+  - value: "70 µm"
+    label: laser spot
+specs:
+  build_volume:
+    value: { x: 130, y: 130, z: 180 }
+    display: "130 × 130 × 180 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ moai-page, moai-hardware ]
+  bed_levelling:
+    value: By hand, with the Z reset setting and test prints
+    confidence: sourced
+    sources: [ moai-firmware ]
+  resin:
+    value: "405 nm resins of many brands, including Formlabs"
+    confidence: sourced
+    sources: [ moai-troubleshooting ]
+  light_source:
+    value: "150 mW, 405 nm solid-state laser, steered by two galvo mirrors"
+    confidence: sourced
+    sources: [ moai-hardware, moai-checkup ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ moai-hardware, moai-troubleshooting ]
+  xy_resolution:
+    value: 70
+    display: "70 µm laser spot"
+    unit: "µm"
+    confidence: sourced
+    sources: [ moai-page, moai-troubleshooting ]
+    note: The width of the laser spot. A laser printer has no pixels.
+  layer_height:
+    value: 0.005
+    display: From 5 µm
+    unit: mm
+    confidence: sourced
+    sources: [ moai-page ]
+    note: The smallest step the mechanics allow. The usable height depends on the resin.
+  max_speed:
+    confidence: needs-source
+    note: Peopoly’s pages do not give a speed.
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources: [ moai-firmware, moai-sdcard ]
+  weight:
+    value: "15 kg"
+    confidence: sourced
+    sources: [ moai-hardware ]
+  footprint:
+    value: "300 × 300 × 630 mm"
+    confidence: sourced
+    sources: [ moai-hardware ]
+electronics:
+  psu:
+    value: "24 V, 2.5 A"
+    confidence: sourced
+    sources: [ moai-hardware ]
+electronics_note: "Peopoly’s own fixes: format the SD card instead of deleting files from it, because deleting caused read errors. Check the screws on the Z arm and the vat platform from time to time. Do not oil the peel motor. If a firmware update fails, the logo appears after a few seconds; try another SD card (sources moai-sdcard, moai-checkup, moai-firmware)."
+firmware:
+  mainboard:
+    name: Peopoly Moai firmware
+    version: V1.15
+    rollback_file: moai-firmware-2017
+    confidence: sourced
+    sources: [ moai-firmware ]
+    note: "The version of 6 December 2017. In 1.15 the X and Y size settings use a new scale: multiply the old value by 2.5. V1.18 was current in 2019 (source moai-130-wiki)."
+workflow:
+  - step: Slice
+    text: Slice the model in Cura with Peopoly’s Moai profile. It writes plain G-code.
+    alive: true
+  - step: Print
+    text: Copy the file to an SD card and start it on the printer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: moai-page
+    title: "peopoly.net: Moai (archived 22 Aug 2019)"
+    url: "https://web.archive.org/web/20190822232352/https://peopoly.net/collections/frontpage/products/moai"
+    kind: manufacturer
+    date: "2019-08-22"
+    note: Read 2026-12-24.
+  - id: moai-hardware
+    title: "Peopoly wiki: Moai hardware (archived 30 Nov 2017)"
+    url: "https://web.archive.org/web/20171130125141/http://wiki.peopoly.net:80/doku.php?id=moai-hardware"
+    kind: manufacturer
+    date: "2017-11-30"
+    note: Read 2026-12-24.
+  - id: moai-troubleshooting
+    title: "Peopoly wiki: Moai troubleshooting (archived 30 Nov 2017)"
+    url: "https://web.archive.org/web/20171130125201/http://wiki.peopoly.net:80/doku.php?id=moai-troubleshooting"
+    kind: manufacturer
+    date: "2017-11-30"
+    note: Read 2026-12-24.
+  - id: moai-firmware
+    title: "Peopoly wiki: Moai firmware (archived 10 Mar 2018)"
+    url: "https://web.archive.org/web/20180310022743/http://wiki.peopoly.net:80/doku.php?id=moai:firmware"
+    kind: manufacturer
+    date: "2018-03-10"
+    note: Read 2026-12-24.
+  - id: moai-checkup
+    title: "Peopoly wiki: Moai regular checkup (archived 10 Mar 2018)"
+    url: "https://web.archive.org/web/20180310022844/http://wiki.peopoly.net:80/doku.php?id=moai-checkup"
+    kind: manufacturer
+    date: "2018-03-10"
+    note: Read 2026-12-24.
+  - id: moai-sdcard
+    title: "Peopoly wiki: SD card usage (archived 30 Jul 2018)"
+    url: "https://web.archive.org/web/20180730233209/http://wiki.peopoly.net:80/doku.php?id=moai-sdcard"
+    kind: manufacturer
+    date: "2018-07-30"
+    note: Read 2026-12-24.
+  - id: moai-design
+    title: "Peopoly wiki: Moai design files (archived 10 Mar 2018)"
+    url: "https://web.archive.org/web/20180310022723/http://wiki.peopoly.net:80/doku.php?id=moai-design"
+    kind: manufacturer
+    date: "2018-03-10"
+    note: Read 2026-12-24.
+  - id: moai-files
+    title: "Peopoly wiki: Moai files (archived 10 Mar 2018)"
+    url: "https://web.archive.org/web/20180310022854/http://wiki.peopoly.net:80/doku.php?id=moai:files"
+    kind: manufacturer
+    date: "2018-03-10"
+    note: Read 2026-12-24.
+  - id: moai-130-page
+    title: "peopoly.net: Moai 130, assembled (archived 24 Oct 2019)"
+    url: "https://web.archive.org/web/20191024000041/https://peopoly.net/collections/frontpage/products/moai-130-sla-printer-kit"
+    kind: manufacturer
+    date: "2019-10-24"
+    note: Read 2026-12-24.
+  - id: moai-fep-page
+    title: "peopoly.net: Moai kit with FEP vat (archived 21 Sep 2019)"
+    url: "https://web.archive.org/web/20190921201237/https://peopoly.net/collections/frontpage/products/moai-laser-sla-printer-kit-with-fep-vat"
+    kind: manufacturer
+    date: "2019-09-21"
+    note: Read 2026-12-24.
+  - id: moai-130-wiki
+    title: "Peopoly wiki: Moai 130 (archived 22 Aug 2019)"
+    url: "https://web.archive.org/web/20190822202138/http://wiki.peopoly.net/doku.php?id=moai:130"
+    kind: manufacturer
+    date: "2019-08-22"
+    note: Read 2026-12-24.
+  - id: moai-next
+    title: "peopoly.net: What’s next for Moai (archived 16 Jul 2019)"
+    url: "https://web.archive.org/web/20190716105220/https://peopoly.net/blogs/news/whats-next-for-moai"
+    kind: manufacturer
+    date: "2019-07-16"
+    note: Read 2026-12-24.
+  - id: support-2019
+    title: "peopoly.net: support (archived 21 Sep 2019)"
+    url: "https://web.archive.org/web/20190921191519/https://peopoly.net/pages/support"
+    kind: manufacturer
+    date: "2019-09-21"
+    note: Read 2026-12-24.
+  - id: moai-updates-2019
+    title: "peopoly.net: updates to Moai and Moai 200 (archived 22 Aug 2019)"
+    url: "https://web.archive.org/web/20190822222332/https://peopoly.net/blogs/news/latest-updates-to-moai-and-moai-200-project"
+    kind: manufacturer
+    date: "2019-08-22"
+    note: Read 2026-12-24.
+  - id: launch-l-noir
+    title: "3D Printing Industry: Peopoly launches the Phenom L and Noir"
+    url: "https://3dprintingindustry.com/news/peopoly-launches-phenom-l-and-noir-msla-3d-printers-technical-specifications-168935/"
+    kind: review
+    date: "2020-03-10"
+    note: Read 2026-12-24.
+  - id: launch-200
+    title: "3D Printing Industry: Peopoly releases the Moai 200"
+    url: "https://3dprintingindustry.com/news/peopoly-releases-moai-200-3d-printer-technical-specifications-and-pricing-147566/"
+    kind: review
+    date: "2019-01-22"
+    note: Read 2026-12-24.

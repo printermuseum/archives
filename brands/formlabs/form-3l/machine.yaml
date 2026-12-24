@@ -1,0 +1,148 @@
+id: form-3l
+brand: formlabs
+name: Form 3L
+tagline: Large laser SLA with two lasers
+summary: The Form 3L is the large version of the Form 3. Two laser units work side by side under a wide tank, and it draws resin from two cartridges. It was announced with the Form 3 in April 2019 and released in September 2020. The Form 3BL takes biocompatible resins.
+process: resin-laser
+kinematics: resin-vat
+kinematics_note: The laser unit moves under a tank with a flexible film floor, so parts peel off with less force. Formlabs calls this Low Force Stereolithography.
+variants:
+  - id: form-3bl
+    name: Form 3BL
+    differences: Same printer, accepts Formlabs’ biocompatible resins. Announced with the Form 3L release in September 2020.
+    sources: [ specs-live, launch-form-3l ]
+released:
+  value: "2020-09-15"
+  display: "15 September 2020"
+  confidence: sourced
+  sources: [ launch-form-3l ]
+  note: Announced on 2 April 2019 (source launch-form-3).
+discontinued:
+  confidence: needs-source
+  note: No end-of-sale notice for the Form 3L was found on formlabs.com. Its specs are still on the live page.
+price:
+  value: 9999
+  display: "US$9,999, basic package"
+  confidence: sourced
+  sources: [ launch-form-3 ]
+successor: form-4l
+key_facts:
+  - value: "335 × 200 × 300"
+    label: build volume, mm
+  - value: "85 µm"
+    label: laser spot
+  - value: "25 µm"
+    label: thinnest layer
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 335, y: 200, z: 300 }
+        display: "335 × 200 × 300 mm"
+        sources: [ specs-2019 ]
+        note: Announced size.
+      - value: { x: 335, y: 200, z: 320 }
+        display: "335 × 200 × 320 mm"
+        sources: [ specs-2024, specs-live ]
+    note: The launch article gives 33 × 20 × 30 cm. Formlabs’ later pages list 20 mm more height.
+  resin:
+    value: "Formlabs cartridges, two at a time, dispensed by the printer; other makers’ resin in Open Material Mode"
+    confidence: sourced
+    sources: [ specs-live ]
+  light_source:
+    value: Two 250 mW violet lasers, each in a light processing unit
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ specs-live ]
+  xy_resolution:
+    value: 25
+    display: "25 µm, with an 85 µm laser spot"
+    unit: "µm"
+    confidence: sourced
+    sources: [ specs-live, specs-2019 ]
+  layer_height:
+    value: 0.025
+    display: "25 to 300 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs-live, specs-2019 ]
+  max_speed:
+    value: 23
+    display: "23 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ specs-live ]
+    note: With Draft V2 resin and 200 µm layers.
+  connectivity:
+    value: Wi-Fi, Ethernet and USB
+    confidence: sourced
+    sources: [ specs-live ]
+  weight:
+    value: "54.4 kg"
+    confidence: sourced
+    sources: [ specs-live ]
+  footprint:
+    value: "77 × 52 × 74 cm"
+    confidence: sourced
+    sources: [ specs-live ]
+    note: The 2019 page gave preliminary figures of 77.5 × 52 × 73.5 cm and 48 kg.
+electronics:
+  display:
+    value: "5.5 in colour touchscreen, 1280 × 720"
+    confidence: sourced
+    sources: [ specs-live ]
+  psu:
+    value: "100 to 240 V, 650 W"
+    confidence: sourced
+    sources: [ specs-live ]
+workflow:
+  - step: Prepare
+    text: Load a model into PreForm. It orients the part, repairs the mesh and adds supports.
+    alive: true
+  - step: Send
+    text: Upload over Wi-Fi, Ethernet or USB, then confirm on the touchscreen.
+    alive: true
+  - step: Finish
+    text: Wash the part, cure it under UV light if the resin needs it, and remove the supports.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: specs-2019
+    title: "formlabs.com: tech specs, Form 3, Form 3L and Form 2 (archived 13 Apr 2019)"
+    url: "https://web.archive.org/web/20190413235759/https://formlabs.com/3d-printers/form-3/tech-specs/"
+    kind: manufacturer
+    date: "2019-04-13"
+    note: Read 2026-12-24.
+  - id: specs-2024
+    title: "formlabs.com: resin printer tech specs (archived 6 May 2024)"
+    url: "https://web.archive.org/web/20240506034704/https://formlabs.com/3d-printers/resin/tech-specs/"
+    kind: manufacturer
+    date: "2024-05-06"
+    note: Read 2026-12-24.
+  - id: specs-live
+    title: "formlabs.com: resin printer tech specs"
+    url: "https://formlabs.com/3d-printers/resin/tech-specs/"
+    kind: manufacturer
+    date: "2026-12-24"
+    note: All columns, Form 2 to Form Studio 1. Read 2026-12-24.
+  - id: launch-form-3
+    title: "3D Printing Industry: Formlabs announces Form 3, enters large-scale SLA with Form 3L"
+    url: "https://3dprintingindustry.com/news/formlabs-announces-form-3-3d-printer-enters-large-scale-sla-with-form-3l-152452/"
+    kind: review
+    date: "2019-04-02"
+    note: Read 2026-12-24.
+  - id: launch-form-3l
+    title: "3D Printing Industry: Formlabs launches Form 3L"
+    url: "https://3dprintingindustry.com/news/formlabs-launches-form-3l-large-format-desktop-sla-3d-printer-announces-bio-compatible-3bl-175732/"
+    kind: review
+    date: "2020-09-15"
+    note: Read 2026-12-24.

@@ -1,0 +1,130 @@
+id: photon-m3
+brand: anycubic
+name: Photon M3
+aliases: [ "Anycubic Photon M3" ]
+tagline: Entry model of the 2022 M3 series
+summary: The Photon M3 is the entry model of the M3 series of March 2022. Its 7.6 in screen covers 164 × 102 mm with 40 µm pixels.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2022-03-28"
+  display: "28 March 2022"
+  confidence: sourced
+  sources: [ m3-page-2022, launch-m3 ]
+price:
+  value: 299
+  display: "US$299"
+  confidence: sourced
+  sources: [ m3-page-2022, m3-page ]
+key_facts:
+  - value: "164 × 102 × 180"
+    label: build volume, mm
+  - value: "US$299"
+    label: at launch
+specs:
+  build_volume:
+    value: { x: 164, y: 102, z: 180 }
+    display: "164 × 102 × 180 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ m3-page, launch-m3 ]
+  bed_levelling:
+    value: By hand, four screws
+    confidence: sourced
+    sources: [ m3-page ]
+  resin:
+    confidence: needs-source
+    note: The maker’s page does not say which resins it takes.
+  light_source:
+    value: LED matrix behind the LCD
+    confidence: sourced
+    sources: [ m3-page ]
+  wavelength:
+    confidence: needs-source
+    note: Anycubic’s page does not give the wavelength of the light.
+  xy_resolution:
+    value: 40
+    display: "40 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ compare-2022 ]
+  screen:
+    confidence: disputed
+    values:
+      - value: "4096 × 2560"
+        display: "7.6 in, 4096 × 2560 monochrome"
+        sources: [ launch-m3, m3-page ]
+        note: The page’s introduction. The article gives only the size and 4K+.
+      - value: "4098 × 2560"
+        display: "7.6 in, 4098 × 2560 monochrome"
+        sources: [ m3-page, compare-2022 ]
+        note: The page’s spec table.
+    note: Anycubic’s own page gives both numbers.
+  layer_height:
+    confidence: needs-source
+    note: Anycubic’s page does not give the layer height range.
+  max_speed:
+    value: 50
+    display: "50 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ m3-page ]
+  connectivity:
+    value: USB-A 2.0 port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ m3-page ]
+  weight:
+    value: "7 kg"
+    confidence: sourced
+    sources: [ m3-page ]
+  footprint:
+    value: "425 × 269 × 256 mm (height × width × depth)"
+    confidence: sourced
+    sources: [ m3-page ]
+electronics:
+  display:
+    value: "2.8 in resistive touchscreen"
+    confidence: sourced
+    sources: [ m3-page ]
+  motion:
+    value: One linear rail on Z
+    confidence: sourced
+    sources: [ m3-page ]
+  psu:
+    value: "55 W rated power"
+    confidence: sourced
+    sources: [ m3-page ]
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: m3-page-2022
+    title: "anycubic.com: Photon M3 (archived 26 Mar 2022)"
+    url: "https://web.archive.org/web/20220326102737/https://www.anycubic.com/products/photon-m3"
+    kind: manufacturer
+    date: "2022-03-26"
+    note: Read 2026-12-24.
+  - id: m3-page
+    title: "store.anycubic.com: Photon M3 (archived 29 Feb 2024)"
+    url: "https://web.archive.org/web/20240229011245/https://store.anycubic.com/products/photon-m3"
+    kind: manufacturer
+    date: "2024-02-29"
+    note: Read 2026-12-24.
+  - id: launch-m3
+    title: "3D Printing Industry: Anycubic unveils the Kobra and Photon M3 series"
+    url: "https://3dprintingindustry.com/news/anycubic-unveils-kobra-series-and-anycubic-photon-m3-series-of-3d-printers-206761/"
+    kind: review
+    date: "2022-03-27"
+    note: Read 2026-12-24.
+  - id: compare-2022
+    title: "anycubic.com: Photon D2 page, with a Photon Mono comparison table (archived 2 Sep 2022)"
+    url: "https://web.archive.org/web/20220902170415/https://www.anycubic.com/products/photon-d2-dlp-3d-printer"
+    kind: manufacturer
+    date: "2022-09-02"
+    note: Read 2026-12-24.

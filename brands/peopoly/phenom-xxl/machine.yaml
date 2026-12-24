@@ -1,0 +1,107 @@
+id: phenom-xxl
+brand: peopoly
+name: Phenom XXL
+tagline: Resin printer with a 527 mm wide plate
+summary: The Phenom XXL is a giant version of the Phenom with a 527 × 296 × 550 mm build volume, about five times the volume of the first one. It weighs 115 kg and its vat holds 6.5 kg of resin.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2020-08-26"
+  display: "26 August 2020 (announced)"
+  confidence: sourced
+  sources: [ launch-xxl ]
+  note: Peopoly expected to ship from mid-October 2020.
+price:
+  value: 7499
+  display: "US$7,499 (February 2021)"
+  confidence: sourced
+  sources: [ phenom-xxl-page ]
+  note: "A news article of November 2020 put the whole series between US$1,999 and US$3,299. That does not fit this printer."
+predecessor: phenom-l
+successor: phenom-xxl-v2
+key_facts:
+  - value: "527 × 296 × 550"
+    label: build volume, mm
+  - value: "137 µm"
+    label: pixel size
+  - value: "115 kg"
+    label: weight
+specs:
+  build_volume:
+    value: { x: 527, y: 296, z: 550 }
+    display: "527 × 296 × 550 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ phenom-xxl-page, launch-xxl ]
+  resin:
+    value: UV resin. Peopoly advised its own Deft and Neo resins
+    confidence: sourced
+    sources: [ launch-xxl, phenom-xxl-page ]
+  light_source:
+    value: "340 W UV LEDs behind the LCD"
+    confidence: sourced
+    sources: [ launch-xxl ]
+  wavelength:
+    confidence: needs-source
+    note: The pages read do not give the wavelength.
+  xy_resolution:
+    value: 137
+    display: "137 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ phenom-xxl-page, launch-xxl ]
+  screen:
+    value: "4K masking LCD"
+    confidence: sourced
+    sources: [ phenom-xxl-page, launch-xxl ]
+    note: The pages read do not say if it is colour or monochrome.
+  layer_height:
+    confidence: needs-source
+    note: Not on the pages read.
+  max_speed:
+    confidence: needs-source
+    note: Not on the pages read.
+  connectivity:
+    confidence: needs-source
+    note: The pages read do not say how files reach the printer.
+  weight:
+    value: "115 kg"
+    confidence: sourced
+    sources: [ launch-xxl ]
+  footprint:
+    value: "780 × 570 × 1120 mm"
+    confidence: sourced
+    sources: [ launch-xxl ]
+electronics:
+  display:
+    value: "4.5 in touchscreen"
+    confidence: sourced
+    sources: [ launch-xxl-v2 ]
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox.
+    alive: true
+  - step: Print
+    text: Start the file on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: phenom-xxl-page
+    title: "peopoly.net: Phenom XXL (archived 18 Feb 2021)"
+    url: "https://web.archive.org/web/20210218065321/https://peopoly.net/collections/phenom-xxl/products/phenom-xxl-by-peopoly"
+    kind: manufacturer
+    date: "2021-02-18"
+    note: Read 2026-12-24.
+  - id: launch-xxl
+    title: "3D Printing Industry: Peopoly debuts the Phenom XXL"
+    url: "https://3dprintingindustry.com/news/peopoly-debuts-phenom-xxl-3d-printer-technical-specifications-and-pricing-174946/"
+    kind: review
+    date: "2020-08-26"
+    note: Read 2026-12-24.
+  - id: launch-xxl-v2
+    title: "3D Printing Industry: Peopoly unveils the Phenom XXL V2"
+    url: "https://3dprintingindustry.com/news/peopoly-unveils-phenom-xxl-v2-msla-3d-printer-technical-specifications-and-pricing-219504/"
+    kind: review
+    date: "2023-01-06"
+    note: Read 2026-12-24.

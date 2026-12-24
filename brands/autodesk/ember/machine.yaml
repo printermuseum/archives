@@ -1,0 +1,231 @@
+id: ember
+brand: autodesk
+name: Ember
+tagline: Autodesk’s open-source DLP resin printer
+summary: The Ember is the only 3D printer Autodesk made. It cures resin with a 405 nm LED projector and turns the resin tray to free each layer. Autodesk published its CAD, electronics, firmware and resin formula in 2015, and stopped making it in 2017.
+process: resin-dlp
+kinematics: resin-vat
+kinematics_note: The build head lifts on Z. The resin tray rotates to peel each layer off its window.
+released:
+  value: "2015-02"
+  display: February 2015 (public sale)
+  confidence: sourced
+  sources: [ "3dpi-public-sale", ember-shop-2015 ]
+  note: Orders opened to approved buyers of the Explorer Edition on 2 December 2014 (source 3dprint-orders).
+discontinued:
+  value: "2017-04"
+  display: "7 April 2017 (notice that production had ended)"
+  confidence: sourced
+  sources: [ ember-end ]
+  note: Sales of resin, trays and build heads moved to Colorado Photopolymer Solutions.
+price:
+  value: 5995
+  display: "US$5,995, Explorer Edition"
+  confidence: sourced
+  sources: [ "3dprint-orders", ember-shop-2015 ]
+  note: "The Production Package cost US$7,495 in April 2016 (source ember-shop-2016)."
+key_facts:
+  - value: "64 × 40 × 134"
+    label: build volume, mm
+  - value: "50 µm"
+    label: pixel size
+  - value: "2015"
+    label: design files published
+flags:
+  open_hardware: full
+  open_hardware_note: CAD, electronics and the PR48 resin formula are CC BY-SA 4.0. The firmware is under the GNU GPL. Autodesk said the projector CAD shows its shape but is not enough to build one.
+  cloud_dead: true
+  cloud_note: Jobs could be sent through emberprinter.com. That site did not answer on 24 December 2026. The printer also takes jobs over USB and the local network.
+specs:
+  build_volume:
+    value: { x: 64, y: 40, z: 134 }
+    display: "64 × 40 × 134 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ ember-specs-2015, ember-overview, ember-support-overview ]
+  bed_levelling:
+    value: Kinematic coupling on the build head, calibrated by hand
+    confidence: sourced
+    sources: [ ember-specs-2015, ember-overview ]
+  resin:
+    value: "Acrylate resin; other makers’ resins allowed"
+    confidence: sourced
+    sources: [ ember-overview ]
+    note: The standard clear resin is called PR48. Its formula is published (source resin-release).
+  light_source:
+    value: DLP projector with a 5 W, 405 nm LED
+    confidence: sourced
+    sources: [ ember-overview ]
+    note: "0.45 in WXGA mirror chip, mirrors 7.6 µm apart, all-glass lens. Autodesk gives the LED a life of 20,000 hours."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ ember-overview ]
+  xy_resolution:
+    value: 50
+    display: "50 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ ember-specs-2015, ember-overview, ember-support-overview ]
+  layer_height:
+    value: 0.01
+    display: "10 to 100 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ ember-specs-2015, ember-overview, ember-support-overview ]
+    note: The 2015 page also says 5 to 100 µm in its text, but its table says 10 to 100.
+  max_speed:
+    unit: mm/h
+    confidence: disputed
+    values:
+      - value: 18
+        display: "18 mm/h at 25 µm layers"
+        sources: [ ember-specs-2015, ember-overview ]
+      - value: 15
+        display: "15 mm/h at 25 µm layers"
+        sources: [ "3dpi-public-sale" ]
+    note: Autodesk later reached 440 mm/h in its lab with a special resin and settings (source high-speed).
+  connectivity:
+    value: Wi-Fi, Ethernet and USB
+    confidence: sourced
+    sources: [ ember-overview ]
+  weight:
+    value: "10 kg"
+    confidence: sourced
+    sources: [ ember-specs-2015, ember-overview ]
+  footprint:
+    value: "325 × 340 × 434 mm (depth × width × height)"
+    confidence: sourced
+    sources: [ ember-specs-2015, ember-overview ]
+electronics:
+  mainboard:
+    value: Autodesk six-layer board based on the BeagleBone Black, with a USB hub and 8 GB of flash
+    confidence: sourced
+    sources: [ electronics-release, "3dpi-electronics" ]
+  mcu:
+    value: TI Sitara running Linux, plus two AVRs (motors, front panel)
+    confidence: sourced
+    sources: [ electronics-release, firmware-repo ]
+  display:
+    value: OLED with a ring of LEDs, on its own board
+    confidence: sourced
+    sources: [ electronics-release ]
+  psu:
+    value: "12 V, 8.5 A (100 W)"
+    confidence: sourced
+    sources: [ ember-overview ]
+    note: "The 2015 page prints “2V 8.5A”, which looks like a typing error."
+firmware:
+  mainboard:
+    name: smith
+    version: "3.2.20160930.1"
+    rollback_file: ember-firmware-3-2
+    confidence: sourced
+    sources: [ firmware-repo ]
+    note: "The last release in the change log. It turns the fans back on: they were off by mistake in every version from 3.0. Going from version 2 to 3 needs a special procedure (source firmware-version)."
+workflow:
+  - step: Prepare
+    text: Prepare the model in Autodesk Print Studio.
+    alive: false
+  - step: Send
+    text: Send the job through emberprinter.com.
+    alive: false
+  - step: Send locally
+    text: Send the job over USB or the local network, or load it from a USB drive (firmware 2.1 and later).
+    alive: true
+workflow_note: Autodesk ended development of Print Studio in April 2017 and pointed owners to Netfabb.
+model:
+  status: wanted
+  note: Autodesk’s own CAD of the whole machine was published in Fusion 360. The links are listed in files.yaml.
+sources:
+  - id: ember-overview
+    title: "ember.autodesk.com: overview and tech specs (archived 28 Apr 2016)"
+    url: "https://web.archive.org/web/20160428025547/https://ember.autodesk.com/overview"
+    kind: manufacturer
+    date: "2016-04-28"
+    note: Read 2026-12-24.
+  - id: ember-specs-2015
+    title: "spark.autodesk.com: Ember specs (archived 24 Apr 2015)"
+    url: "https://web.archive.org/web/20150424063550/http://spark.autodesk.com:80/ember/specs"
+    kind: manufacturer
+    date: "2015-04-24"
+    note: Read 2026-12-24.
+  - id: ember-support-overview
+    title: "Ember support: overview (archived 17 Aug 2016)"
+    url: "https://web.archive.org/web/20160817160951/https://support.ember.autodesk.com/hc/en-us/articles/209663258-Ember-Overview"
+    kind: manufacturer
+    date: "2016-08-17"
+    note: Read 2026-12-24.
+  - id: ember-shop-2015
+    title: "spark.autodesk.com: Ember shop (archived 21 Mar 2015)"
+    url: "https://web.archive.org/web/20150321062032/http://spark.autodesk.com/ember/shop/printer"
+    kind: manufacturer
+    date: "2015-03-21"
+    note: Read 2026-12-24.
+  - id: ember-shop-2016
+    title: "ember.autodesk.com: shop (archived 28 Apr 2016)"
+    url: "https://web.archive.org/web/20160428000653/https://ember.autodesk.com/shop"
+    kind: manufacturer
+    date: "2016-04-28"
+    note: Read 2026-12-24.
+  - id: "3dprint-orders"
+    title: "3DPrint.com: Autodesk begins taking orders for the Ember"
+    url: "https://3dprint.com/28250/autodesk-ember-3d-printer/"
+    kind: review
+    date: "2014-12-02"
+    note: Read 2026-12-24.
+  - id: "3dpi-public-sale"
+    title: "3D Printing Industry: Ember opens up for public purchase"
+    url: "https://3dprintingindustry.com/news/autodesk-ember-3d-printer-opens-public-purchase-tomorrow-42328/"
+    kind: review
+    date: "2015-02-13"
+    note: Read 2026-12-24.
+  - id: cad-release
+    title: "Autodesk: Ember source CAD design files (archived 16 May 2015)"
+    url: "https://web.archive.org/web/20150516091158/http://spark.autodesk.com:80/blog/autodesk-ember-3d-printer-source-cad-design-files"
+    kind: manufacturer
+    date: "2015-05-16"
+    note: Read 2026-12-24.
+  - id: electronics-release
+    title: "Ember blog: electronics and firmware are now open source (archived 24 Sep 2015)"
+    url: "https://web.archive.org/web/20150924193414/http://learn.ember.autodesk.com:80/blog/ember-open-source-electronics-and-firmware"
+    kind: manufacturer
+    date: "2015-09-21"
+    note: Read 2026-12-24.
+  - id: "3dpi-electronics"
+    title: "3D Printing Industry: Autodesk opens up electronics and firmware for Ember"
+    url: "https://3dprintingindustry.com/news/autodesk-opens-up-electronics-firmware-for-ember-3d-printer-57997/"
+    kind: review
+    date: "2015-09-21"
+    note: Read 2026-12-24.
+  - id: resin-release
+    title: "Autodesk: Ember’s resin is now open source (archived 12 Mar 2015)"
+    url: "https://web.archive.org/web/20150312155846/http://spark.autodesk.com:80/blog/embers-resin-now-open-source"
+    kind: manufacturer
+    date: "2015-03-12"
+    note: Read 2026-12-24.
+  - id: high-speed
+    title: "Ember blog: high speed printing (archived 7 Apr 2016)"
+    url: "https://web.archive.org/web/20160407071049/http://learn.ember.autodesk.com:80/announcing-high-speed-printing-on-ember"
+    kind: manufacturer
+    date: "2016-03-09"
+    note: Read 2026-12-24.
+  - id: firmware-repo
+    title: "spark3dp/ember-firmware (3964eaf): readme and change log"
+    url: "https://github.com/spark3dp/ember-firmware"
+    kind: source-code
+    note: "Readme and change log only; the source code was not read. Read 2026-12-24."
+  - id: firmware-version
+    title: "Ember support: current firmware version (archived 17 Aug 2016)"
+    url: "https://web.archive.org/web/20160817161236/https://support.ember.autodesk.com/hc/en-us/articles/209663168-What-is-Ember-s-current-firmware-version-"
+    kind: manufacturer
+    date: "2016-08-17"
+    note: Read 2026-12-24.
+  - id: ember-end
+    title: "Ember blog: availability update (archived 15 Apr 2017)"
+    url: "https://web.archive.org/web/20170415075451/http://learn.ember.autodesk.com:80/ember-availability-update"
+    kind: manufacturer
+    date: "2017-04-07"
+    note: Read 2026-12-24.

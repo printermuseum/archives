@@ -1,0 +1,128 @@
+id: moai-200
+brand: peopoly
+name: Moai 200
+tagline: Large Moai, sold assembled, with a heated chamber
+summary: The Moai 200 is a larger Moai with a 200 × 200 × 250 mm build volume. It was only sold assembled. It has a heated chamber, two linear rails on Z and a vat with a replaceable FEP film.
+process: resin-laser
+kinematics: resin-vat
+released:
+  confidence: disputed
+  values:
+    - value: "2018-09"
+      display: September 2018
+      sources: [ launch-l-noir ]
+    - value: "2019-01-22"
+      display: By 22 January 2019
+      sources: [ launch-200 ]
+      note: The date of the news article.
+  note: The same news site gives both.
+price:
+  value: 2799
+  display: "From US$2,799 (January 2019)"
+  confidence: sourced
+  sources: [ launch-200 ]
+predecessor: moai
+key_facts:
+  - value: "200 × 200 × 250"
+    label: build volume, mm
+  - value: "70 µm"
+    label: laser spot
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 250 }
+    display: "200 × 200 × 250 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ moai-200-page, launch-200 ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ moai-200-page ]
+  light_source:
+    value: "150 mW, 405 nm solid-state laser, steered by two galvo mirrors"
+    confidence: sourced
+    sources: [ moai-200-page, launch-200 ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ moai-200-page, launch-200 ]
+  xy_resolution:
+    value: 70
+    display: "70 µm laser spot"
+    unit: "µm"
+    confidence: sourced
+    sources: [ moai-200-page, launch-200 ]
+    note: The width of the laser spot. A laser printer has no pixels.
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ launch-200 ]
+  max_speed:
+    confidence: needs-source
+    note: Peopoly’s pages do not give a speed.
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources: [ moai-200-guide ]
+  weight:
+    confidence: needs-source
+    note: Not on the pages read.
+  footprint:
+    confidence: needs-source
+    note: Not on the pages read.
+electronics:
+  motion:
+    value: Two linear rails on Z
+    confidence: sourced
+    sources: [ launch-200 ]
+electronics_note: If the heater warms up slowly on an early printer, Peopoly says to swap the power adapters, because the two sockets may be wired the wrong way round (source moai-200-guide).
+workflow:
+  - step: Slice
+    text: Slice the model in Asura, Peopoly’s own software. Its download page was on the old wiki.
+    alive: false
+  - step: Print
+    text: Copy the file to an SD card and start it on the printer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: moai-200-page
+    title: "peopoly.net: Moai 200 (archived 14 Nov 2019)"
+    url: "https://web.archive.org/web/20191114090233/https://peopoly.net/pages/moai-200-sla-printer"
+    kind: manufacturer
+    date: "2019-11-14"
+    note: Read 2026-12-24.
+  - id: moai-200-guide
+    title: "Peopoly wiki: Moai 200 start page (archived 22 Aug 2019)"
+    url: "https://web.archive.org/web/20190822202337/http://wiki.peopoly.net/doku.php?id=moai200:start"
+    kind: manufacturer
+    date: "2019-08-22"
+    note: Read 2026-12-24.
+  - id: moai-200-vat
+    title: "Peopoly wiki: Moai 200 vat (archived 22 Aug 2019)"
+    url: "https://web.archive.org/web/20190822202008/http://wiki.peopoly.net/doku.php?id=moai200:vat"
+    kind: manufacturer
+    date: "2019-08-22"
+    note: Read 2026-12-24.
+  - id: launch-200
+    title: "3D Printing Industry: Peopoly releases the Moai 200"
+    url: "https://3dprintingindustry.com/news/peopoly-releases-moai-200-3d-printer-technical-specifications-and-pricing-147566/"
+    kind: review
+    date: "2019-01-22"
+    note: Read 2026-12-24.
+  - id: launch-l-noir
+    title: "3D Printing Industry: Peopoly launches the Phenom L and Noir"
+    url: "https://3dprintingindustry.com/news/peopoly-launches-phenom-l-and-noir-msla-3d-printers-technical-specifications-168935/"
+    kind: review
+    date: "2020-03-10"
+    note: Read 2026-12-24.
+  - id: moai-updates-2019
+    title: "peopoly.net: updates to Moai and Moai 200 (archived 22 Aug 2019)"
+    url: "https://web.archive.org/web/20190822222332/https://peopoly.net/blogs/news/latest-updates-to-moai-and-moai-200-project"
+    kind: manufacturer
+    date: "2019-08-22"
+    note: Read 2026-12-24.

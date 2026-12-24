@@ -1,0 +1,139 @@
+id: mars-4
+brand: elegoo
+name: Mars 4
+tagline: Small Mars with a 9K screen
+summary: The Mars 4 is a small printer with a 6.7 in 9K screen and 18 µm pixels, about half the size of those on the Mars 3. It prints from a USB drive.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2023-06"
+  display: By June 2023
+  confidence: sourced
+  sources: [ mars-4-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 259
+  display: "US$259 (sale, June 2023; US$280 regular)"
+  confidence: sourced
+  sources: [ mars-4-page ]
+predecessor: mars-3
+successor: mars-5
+key_facts:
+  - value: "153.36 × 77.76 × 175"
+    label: build volume, mm
+  - value: "18 µm"
+    label: pixel size
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 153.36, y: 77.76, z: 175 }
+        display: "153.36 × 77.76 × 175 mm"
+        sources: [ mars-4-manual, mars-4-page ]
+        note: The manual and the text of the page.
+      - value: { x: 156.36, y: 77.76, z: 175 }
+        display: "156.36 × 77.76 × 175 mm"
+        sources: [ mars-4-page ]
+        note: The spec table of the page.
+    note: Elegoo’s own page gives both widths. The pixel size times the pixel count (8520 × 18 µm) comes to 153.36 mm.
+  bed_levelling:
+    value: By hand, with a card on the LCD
+    confidence: sourced
+    sources: [ mars-4-manual ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ mars-4-page ]
+  light_source:
+    value: "405 nm COB LED behind the LCD"
+    confidence: sourced
+    sources: [ mars-4-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ mars-4-page ]
+  xy_resolution:
+    value: 18
+    display: "18 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mars-4-page, mars-4-manual ]
+  screen:
+    value: "6.7 in, 8520 × 4320 (9K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ mars-4-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-4-page ]
+  max_speed:
+    value: 70
+    display: "30 to 70 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ mars-4-page, mars-4-manual ]
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ mars-4-page ]
+  weight:
+    confidence: disputed
+    values:
+      - value: "5.2 kg"
+        display: "5.2 kg"
+        sources: [ mars-4-page ]
+      - value: "5.5 kg"
+        display: "5.5 kg"
+        sources: [ mars-4-manual ]
+  footprint:
+    value: "227 × 227 × 438.5 mm"
+    confidence: sourced
+    sources: [ mars-4-page ]
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ mars-4-page ]
+  psu:
+    value: "24 V, 3 A"
+    confidence: sourced
+    sources: [ mars-4-page ]
+firmware:
+  mainboard:
+    name: Elegoo Mars 4 firmware
+    version: V2.1.23-F3
+    rollback_file: mars-4-firmware-2-1-23
+    confidence: sourced
+    sources: [ mars-4-firmware-file ]
+    note: The file name calls it the original issue, 19 June 2023.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mars-4-page
+    title: "elegoo.com: Mars 4 (archived 4 Jun 2023)"
+    url: "https://web.archive.org/web/20230604221110/https://www.elegoo.com/products/elegoo-mars-4-msla-resin-3d-printer-with-9k-mono-lcd"
+    kind: manufacturer
+    date: "2023-06-04"
+    note: Read 2026-12-24.
+  - id: mars-4-manual
+    title: "Elegoo: Mars 4 user manual (archived 24 May 2024)"
+    url: "https://web.archive.org/web/20240524065437/https://download.elegoo.com/04%20LCD%20Printer/17%20Mars%204/English/ELEGOO%20MARS%204%20MSLA%20Photocuring%203D%20Printer%20User%20Manual%20Version.pdf"
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: mars-4-firmware-file
+    title: "Elegoo download server: Mars 4 firmware V2.1.23 (archived 16 May 2025)"
+    url: "https://web.archive.org/web/20250516123319/https://download.elegoo.com/04%20LCD%20Printer/17%20Mars%204/Firmware/MARS%204-V2.1.23-F3-Original%20Issue-V1-2023.06.19.zip"
+    kind: archive
+    note: Only the file name was read. Read 2026-12-24.

@@ -1,0 +1,145 @@
+id: mars-3
+brand: elegoo
+name: Mars 3
+aliases: [ "Mars 3 Ultra 4K" ]
+tagline: "4K Mars with published design files"
+summary: The Mars 3 has a 4K monochrome screen with 35 µm pixels over 143 × 90 mm. Elegoo published its mechanical drawings and most of its small circuit boards. It is certified as open source hardware, number CN000010.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2021-06"
+  display: June 2021 (pre-order)
+  confidence: sourced
+  sources: [ mars-3-page ]
+price:
+  value: 350
+  display: "US$350 (March 2022)"
+  confidence: sourced
+  sources: [ saturn-s-page ]
+  note: The price on Elegoo’s own shop nine months after launch. The pre-order price was not found.
+predecessor: mars-2-pro
+successor: mars-4
+flags:
+  open_hardware: partial
+  open_hardware_note: Certified by the Open Source Hardware Association on 8 October 2021 (CN000010). Elegoo’s repository has the mechanical drawings, the wiring, and the power, LED driver and limit switch boards. The mainboard’s design is not in it, and the firmware is compiled files only.
+key_facts:
+  - value: "143 × 89.6 × 175"
+    label: build volume, mm
+  - value: "35 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 143, y: 89.6, z: 175 }
+    display: "143 × 89.6 × 175 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-3-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ mars-3-page ]
+  light_source:
+    value: "405 nm COB LED behind the LCD"
+    confidence: sourced
+    sources: [ mars-3-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ mars-3-page ]
+  xy_resolution:
+    value: 35
+    display: "35 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mars-3-page ]
+  screen:
+    value: "4098 × 2560 (4K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ mars-3-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-3-page ]
+  max_speed:
+    value: "1.5 to 3 s per layer"
+    confidence: sourced
+    sources: [ mars-3-page ]
+    note: The page gives the time for a layer, not a speed in mm/h.
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ mars-3-page ]
+  weight:
+    value: "5.2 kg"
+    confidence: sourced
+    sources: [ mars-3-page ]
+  footprint:
+    value: "227 × 227 × 438.5 mm"
+    confidence: sourced
+    sources: [ mars-3-page ]
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ mars-3-page ]
+electronics_note: The printer’s system is listed as EL3D-3.0.1. The first firmware only took .ctb files written by ChiTuBox. In August 2021 Elegoo said ChiTuBox would release a kit so other slicers could write them too.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mars-3-page
+    title: "elegoo.com: Mars 3 Ultra 4K (archived 16 Jun 2021)"
+    url: "https://web.archive.org/web/20210616033334/https://www.elegoo.com/products/elegoo-mars-3-lcd-3d-printer"
+    kind: manufacturer
+    date: "2021-06-16"
+    note: Read 2026-12-24.
+  - id: mars-3-manual
+    title: "Elegoo: Mars 3 and Mars 3 Pro user manual (archived 2 Apr 2023)"
+    url: "https://web.archive.org/web/20230402054602/https://download.elegoo.com/04%20LCD%20Printer/05%20Mars%203/Manual/ELEGOO%20MARS%203&MARS%203%20PRO-Manual%20Book-English-20220614.pdf"
+    kind: manufacturer
+    note: The manual has no text layer, read by eye. Read 2026-12-24.
+  - id: mars-3-files-page
+    title: "elegoo.com: Mars 3 support files (archived 30 Nov 2021)"
+    url: "https://web.archive.org/web/20211130034912/https://www.elegoo.com/blogs/3d-printing/mars-3-3d-printer-support-files"
+    kind: manufacturer
+    date: "2021-11-30"
+    note: Read 2026-12-24.
+  - id: chitubox-statement-1
+    title: "elegoo.com: statement on the ChiTuBox firmware of the Mars 3 (archived 3 Aug 2021)"
+    url: "https://web.archive.org/web/20210803202901/https://www.elegoo.com/blogs/news/elegoo-official-statement-of-the-chitubox-board-firmware-on-mars-3"
+    kind: manufacturer
+    date: "2021-08-03"
+    note: Read 2026-12-24.
+  - id: chitubox-statement-2
+    title: "elegoo.com: second statement on the ChiTuBox firmware (archived 12 Aug 2021)"
+    url: "https://web.archive.org/web/20210812175110/https://www.elegoo.com/blogs/news/newest-statement-of-the-chitubox-board-firmware-on-mars-3"
+    kind: manufacturer
+    date: "2021-08-12"
+    note: Read 2026-12-24.
+  - id: oshwa
+    title: "Open Source Hardware Association: certificate CN000010, Mars 3"
+    url: "https://certification.oshwa.org/cn000010.html"
+    kind: archive
+    date: "2021-10-08"
+    note: Read 2026-12-24.
+  - id: mars-3-repo
+    title: "GitHub: elegooofficial/Mars3"
+    url: "https://github.com/elegooofficial/Mars3"
+    kind: source-code
+    note: Only the file list and licence were read. Read 2026-12-24.
+  - id: saturn-s-page
+    title: "elegoo.com: Saturn S, with other prices (archived 25 Mar 2022)"
+    url: "https://web.archive.org/web/20220325220622/https://www.elegoo.com/products/elegoo-saturn-s-msla-9-1-4k-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2022-03-25"
+    note: Read 2026-12-24.

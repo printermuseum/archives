@@ -1,0 +1,115 @@
+id: mars-4-dlp
+brand: elegoo
+name: Mars 4 DLP
+tagline: The Mars with a projector instead of a screen
+summary: The Mars 4 DLP uses a Texas Instruments projector instead of an LCD. It draws 12 W, about a seventh of what Elegoo says an LCD printer needs, and has no cooling fan. The projector covers 132.8 × 74.7 mm with 52 µm pixels.
+process: resin-dlp
+kinematics: resin-vat
+released:
+  value: "2023-04"
+  display: By April 2023
+  confidence: sourced
+  sources: [ mars-4-dlp-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 500
+  display: "US$500 (April 2023)"
+  confidence: sourced
+  sources: [ mars-4-dlp-page ]
+key_facts:
+  - value: "132.8 × 74.7 × 150"
+    label: build volume, mm
+  - value: "52 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 132.8, y: 74.7, z: 150 }
+    display: "132.8 × 74.7 × 150 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-4-dlp-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ mars-4-dlp-page ]
+  light_source:
+    value: "405 nm Texas Instruments DLP projector, 2560 × 1440"
+    confidence: sourced
+    sources: [ mars-4-dlp-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ mars-4-dlp-page ]
+  xy_resolution:
+    value: 52
+    display: "52 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mars-4-dlp-page, mars-compare-2023 ]
+  layer_height:
+    confidence: needs-source
+    note: Not on the pages read.
+  max_speed:
+    value: 70
+    display: "30 to 70 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ mars-4-dlp-page ]
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ mars-4-dlp-page ]
+  weight:
+    confidence: needs-source
+    note: Not on the pages read.
+  footprint:
+    confidence: needs-source
+    note: Not on the pages read.
+electronics:
+  psu:
+    value: "12 W while printing"
+    confidence: sourced
+    sources: [ mars-4-dlp-page ]
+firmware:
+  mainboard:
+    name: Elegoo Mars 4 DLP firmware
+    version: V1.2.3
+    rollback_file: mars-4-dlp-firmware-1-2-3
+    confidence: sourced
+    sources: [ mars-4-dlp-firmware-file ]
+    note: The version of 27 April 2023. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in Voxeldance Tango, which Elegoo supplied with an activation guide.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mars-4-dlp-page
+    title: "elegoo.com: Mars 4 DLP (archived 28 Apr 2023)"
+    url: "https://web.archive.org/web/20230428144240/https://www.elegoo.com/products/elegoo-mars-4-dlp-resin-3d-printer"
+    kind: manufacturer
+    date: "2023-04-28"
+    note: Read 2026-12-24.
+  - id: mars-compare-2023
+    title: "elegoo.com: Mars 4 Max, Mars 4 DLP and Mars 3 Pro compared (archived 1 Jun 2023)"
+    url: "https://web.archive.org/web/20230601053357/https://www.elegoo.com/blogs/news/mars-4-max-vs-mars-4-dlp-vs-mars-3-pro"
+    kind: manufacturer
+    date: "2023-06-01"
+    note: Read 2026-12-24.
+  - id: mars-4-dlp-files-page
+    title: "elegoo.com: Mars 4 DLP support files (archived 1 Jun 2023)"
+    url: "https://web.archive.org/web/20230601064325/https://www.elegoo.com/blogs/3d-printing/elegoo-mars-4-dlp-3d-printer-support-files"
+    kind: manufacturer
+    date: "2023-06-01"
+    note: Read 2026-12-24.
+  - id: mars-4-dlp-firmware-file
+    title: "Elegoo download server: Mars 4 DLP firmware V1.2.3 (archived 16 May 2025)"
+    url: "https://web.archive.org/web/20250516123100/https://download.elegoo.com/04%20LCD%20Printer/13%20Mars%204%20DLP/Firmware/ELEGOO%20MARS%204%20DLP%20Firmware-V1.2.3-20230427.zip"
+    kind: archive
+    note: Only the file name was read. Read 2026-12-24.

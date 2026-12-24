@@ -1,0 +1,119 @@
+id: saturn-3
+brand: elegoo
+name: Saturn 3
+tagline: "12K Saturn that prints from USB"
+summary: The Saturn 3 raised the 10 in screen to 12K, which gives pixels 19 µm wide and 24 µm long. It has two Z rails and prints up to 250 mm tall.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2023-05"
+  display: By May 2023
+  confidence: sourced
+  sources: [ saturn-3-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 399
+  display: "US$399 (sale, May 2023; US$450 regular)"
+  confidence: sourced
+  sources: [ saturn-3-page ]
+predecessor: saturn-2
+successor: saturn-4
+key_facts:
+  - value: "218.88 × 122.88 × 250"
+    label: build volume, mm
+  - value: "19 × 24 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 218.88, y: 122.88, z: 250 }
+    display: "218.88 × 122.88 × 250 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-3-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ saturn-3-page ]
+  light_source:
+    value: COB LED with a Fresnel lens behind the LCD
+    confidence: sourced
+    sources: [ saturn-3-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ saturn-3-page ]
+  xy_resolution:
+    value: 19
+    display: "19 × 24 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ saturn-3-us-page ]
+  screen:
+    value: "10 in, 11520 × 5120 (12K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ saturn-3-page ]
+  layer_height:
+    confidence: needs-source
+    note: Not on the pages read.
+  max_speed:
+    value: 70
+    display: Up to 70 mm/h
+    unit: mm/h
+    confidence: sourced
+    sources: [ saturn-3-page ]
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ saturn-3-page ]
+  weight:
+    confidence: needs-source
+    note: Not on the pages read.
+  footprint:
+    confidence: needs-source
+    note: Not on the pages read.
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ saturn-3-page ]
+  motion:
+    value: Two linear rails on Z
+    confidence: sourced
+    sources: [ saturn-3-page ]
+firmware:
+  mainboard:
+    name: Elegoo Saturn 3 firmware
+    version: "V466_2.1-F4120"
+    rollback_file: saturn-3-firmware-f4120
+    confidence: sourced
+    sources: [ saturn-3-firmware-file ]
+    note: The version of 18 September 2023. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: saturn-3-page
+    title: "elegoo.com: Saturn 3 (archived 29 May 2023)"
+    url: "https://web.archive.org/web/20230529073956/https://www.elegoo.com/products/elegoo-saturn-3-resin-3d-printer-12k"
+    kind: manufacturer
+    date: "2023-05-29"
+    note: Read 2026-12-24.
+  - id: saturn-3-us-page
+    title: "elegoo.com: Saturn 3, US shop (archived 26 Jan 2025)"
+    url: "https://web.archive.org/web/20250126082222/https://us.elegoo.com/products/elegoo-saturn-3-amz"
+    kind: manufacturer
+    date: "2025-01-26"
+    note: Read 2026-12-24.
+  - id: saturn-3-firmware-file
+    title: "Elegoo download server: Saturn 3 firmware V466_2.1-F4120 (archived 16 May 2025)"
+    url: "https://web.archive.org/web/20250516123142/https://download.elegoo.com/04%20LCD%20Printer/15%20Saturn%203/Firmware/ELEGOO%20Saturn%203%20Firmware%20(V466_2.1-F4120)20230918.zip"
+    kind: archive
+    note: Only the file name was read. Read 2026-12-24.

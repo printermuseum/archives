@@ -1,0 +1,128 @@
+id: form-3-plus
+brand: formlabs
+name: Form 3+
+tagline: A faster Form 3 with a flexible build platform
+summary: "The Form 3+ replaced the Form 3 in January 2022. Formlabs fitted a stronger laser unit, claimed prints up to 40 % faster, and added Build Platform 2, whose flexible steel surface lets parts snap off without tools. The Form 3B+ is the dental and medical version."
+process: resin-laser
+kinematics: resin-vat
+kinematics_note: The laser unit moves under a tank with a flexible film floor, so parts peel off with less force. Formlabs calls this Low Force Stereolithography.
+variants:
+  - id: form-3b-plus
+    name: Form 3B+
+    differences: "For dental and medical work. Same specs, accepts Formlabs’ biocompatible resins. US$4,850 at launch."
+    sources: [ specs-live, launch-form-3-plus ]
+released:
+  value: "2022-01-05"
+  display: "5 January 2022 (announced at CES)"
+  confidence: sourced
+  sources: [ launch-form-3-plus ]
+discontinued:
+  confidence: needs-source
+  note: No end-of-sale notice for the Form 3+ was found on formlabs.com. Its specs are still on the live page.
+price:
+  value: 3499
+  display: "US$3,499"
+  confidence: sourced
+  sources: [ launch-form-3-plus ]
+predecessor: form-3
+successor: form-4
+key_facts:
+  - value: "145 × 145 × 193"
+    label: build volume, mm
+  - value: "85 µm"
+    label: laser spot
+  - value: "25 µm"
+    label: thinnest layer
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value: { x: 145, y: 145, z: 193 }
+    display: "145 × 145 × 193 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs-live ]
+  resin:
+    value: "Formlabs cartridges, one at a time, dispensed by the printer; other makers’ resin in Open Material Mode"
+    confidence: sourced
+    sources: [ specs-live ]
+  light_source:
+    value: One 250 mW violet laser in a light processing unit
+    confidence: sourced
+    sources: [ specs-live, launch-form-3-plus ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ specs-live ]
+  xy_resolution:
+    value: 25
+    display: "25 µm, with an 85 µm laser spot"
+    unit: "µm"
+    confidence: sourced
+    sources: [ specs-live, launch-form-3-plus ]
+  layer_height:
+    value: 0.025
+    display: "25 to 300 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs-live ]
+  max_speed:
+    value: 31
+    display: "31 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ specs-live ]
+    note: With Draft V2 resin and 200 µm layers.
+  connectivity:
+    value: Wi-Fi, Ethernet and USB
+    confidence: sourced
+    sources: [ specs-live ]
+  weight:
+    value: "17.5 kg"
+    confidence: sourced
+    sources: [ specs-live ]
+  footprint:
+    value: "40.5 × 37.5 × 53 cm"
+    confidence: sourced
+    sources: [ specs-live ]
+electronics:
+  display:
+    value: "5.5 in colour touchscreen, 1280 × 720"
+    confidence: sourced
+    sources: [ specs-live ]
+  psu:
+    value: "100 to 240 V, 220 W"
+    confidence: sourced
+    sources: [ specs-live ]
+workflow:
+  - step: Prepare
+    text: Load a model into PreForm. It orients the part, repairs the mesh and adds supports.
+    alive: true
+  - step: Send
+    text: Upload over Wi-Fi, Ethernet or USB, then confirm on the touchscreen.
+    alive: true
+  - step: Finish
+    text: Wash the part, cure it under UV light if the resin needs it, and remove the supports.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: specs-live
+    title: "formlabs.com: resin printer tech specs"
+    url: "https://formlabs.com/3d-printers/resin/tech-specs/"
+    kind: manufacturer
+    date: "2026-12-24"
+    note: All columns, Form 2 to Form Studio 1. Read 2026-12-24.
+  - id: launch-form-3-plus
+    title: "3D Printing Industry: Formlabs launches Form 3+ and Form 3B+"
+    url: "https://3dprintingindustry.com/news/formlabs-launches-new-form-3-and-form-3b-3d-printers-new-esd-resin-at-ces-2022-201796/"
+    kind: review
+    date: "2022-01-05"
+    note: Read 2026-12-24.
+  - id: wiki-formlabs
+    title: "Wikipedia: Formlabs"
+    url: "https://en.wikipedia.org/wiki/Formlabs"
+    kind: community
+    note: Read 2026-12-24.

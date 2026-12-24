@@ -1,0 +1,125 @@
+id: mars-2
+brand: elegoo
+name: Mars 2
+tagline: Mars 2 Pro with a plastic tank and less height
+summary: The Mars 2 is the cheaper sister of the Mars 2 Pro. It has the same 6.08 in monochrome screen, a plastic resin tank, and 150 mm of print height instead of 160 mm.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2021-02"
+  display: By February 2021
+  confidence: sourced
+  sources: [ mars-2-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 230
+  display: "US$230 (February 2021)"
+  confidence: sourced
+  sources: [ mars-2-page ]
+predecessor: mars
+successor: mars-3
+key_facts:
+  - value: "129 × 80 × 150"
+    label: build volume, mm
+  - value: "50 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 129, y: 80, z: 150 }
+    display: "129 × 80 × 150 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-2-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ mars-2-page ]
+  light_source:
+    value: "405 nm COB LED behind the LCD, focused by a lens"
+    confidence: sourced
+    sources: [ mars-2-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ mars-2-page ]
+  xy_resolution:
+    value: 50
+    display: "50 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mars-2-page ]
+  screen:
+    value: "6.08 in, 2560 × 1620 (2K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ mars-2-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-2-page ]
+  max_speed:
+    value: "30 to 50 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ mars-2-page ]
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ mars-2-page ]
+  weight:
+    value: "6.2 kg"
+    confidence: sourced
+    sources: [ mars-2-page ]
+  footprint:
+    value: "200 × 200 × 410 mm"
+    confidence: sourced
+    sources: [ mars-2-page ]
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ mars-2-page ]
+  motion:
+    value: "1.25 µm Z step resolution"
+    confidence: sourced
+    sources: [ mars-2-page ]
+electronics_note: The printer’s system is listed as EL3D-3.0.2. If the plate keeps pushing on the LCD at the bottom of its travel, check the limit switch on the Z column. If the switch works without the plate fitted, Elegoo’s fix is a 1 to 2 mm spacer under the part that trips it (source home-guide).
+firmware:
+  mainboard:
+    name: Elegoo Mars 2 firmware
+    version: V4.3.13-F2.23
+    rollback_file: mars-2-firmware-4-3-13-f2-23
+    confidence: sourced
+    sources: [ support-2020 ]
+    note: The newest version Elegoo offered in November 2020. An older F2.19 was offered beside it.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mars-2-page
+    title: "elegoo.com: Mars 2 (archived 16 Feb 2021)"
+    url: "https://web.archive.org/web/20210216044220/https://www.elegoo.com/products/elegoo-mars-2-mono-lcd-3d-printer"
+    kind: manufacturer
+    date: "2021-02-16"
+    note: Read 2026-12-24.
+  - id: support-2020
+    title: "elegoo.com: user support files (archived 27 Nov 2020)"
+    url: "https://web.archive.org/web/20201127233332/https://www.elegoo.com/pages/3d-printing-user-suupport"
+    kind: manufacturer
+    date: "2020-11-27"
+    note: Read 2026-12-24.
+  - id: home-guide
+    title: "elegoo.com: build plate keeps pressing on the LCD (archived 16 Jan 2021)"
+    url: "https://web.archive.org/web/20210116074740/https://www.elegoo.com/blogs/3d-printer-user-guide/buildplate-continues-to-press-down-the-lcd"
+    kind: manufacturer
+    date: "2021-01-16"
+    note: Read 2026-12-24.

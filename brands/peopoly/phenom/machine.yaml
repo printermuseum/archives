@@ -1,0 +1,148 @@
+id: phenom
+brand: peopoly
+name: Phenom
+tagline: Peopoly’s first LCD printer, 400 mm tall inside
+summary: The Phenom was Peopoly’s first printer with an LCD mask instead of a laser. Its 12.5 in 4K colour screen covers 276 × 155 mm, and prints can be 400 mm tall.
+process: resin-lcd
+kinematics: resin-vat
+frame: Metal and acrylic
+released:
+  value: "2019-10-02"
+  display: "2 October 2019 (announced)"
+  confidence: sourced
+  sources: [ launch-phenom ]
+price:
+  confidence: disputed
+  values:
+    - value: 1799
+      display: "US$1,799"
+      sources: [ launch-phenom ]
+      note: October 2019.
+    - value: 1999
+      display: "US$1,999"
+      sources: [ phenom-page, phenom-series-page ]
+      note: August 2020.
+  note: The dates differ, so the price may have gone up.
+successor: phenom-prime
+key_facts:
+  - value: "276 × 155 × 400"
+    label: build volume, mm
+  - value: "72 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 276, y: 155, z: 400 }
+    display: "276 × 155 × 400 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ phenom-page, launch-phenom, phenom-wiki ]
+    note: The wiki gives 276.48 × 155.52 × 400 mm.
+  resin:
+    value: UV resin. Peopoly advised its own Deft resin
+    confidence: sourced
+    sources: [ phenom-page ]
+  light_source:
+    value: "75 W UV LEDs behind the LCD"
+    confidence: sourced
+    sources: [ phenom-wiki ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ phenom-self-support ]
+  xy_resolution:
+    value: 72
+    display: "72 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ phenom-page, launch-phenom, phenom-wiki ]
+  screen:
+    value: "12.5 in, 3840 × 2160 (4K) colour masking LCD"
+    confidence: sourced
+    sources: [ phenom-wiki, future-post, phenom-series-page ]
+  layer_height:
+    confidence: needs-source
+    note: "The pages read do not give a range. The 2019 news table prints “72um – 20um” under resolution."
+  max_speed:
+    value: 15
+    display: "10 to 15 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ phenom-series-page ]
+  connectivity:
+    confidence: needs-source
+    note: The pages read do not say how files reach the printer.
+  weight:
+    value: "40 kg"
+    confidence: sourced
+    sources: [ phenom-wiki ]
+  footprint:
+    value: "452 × 364 × 780 mm"
+    confidence: sourced
+    sources: [ phenom-wiki ]
+electronics:
+  psu:
+    value: "24 V, 6 A"
+    confidence: sourced
+    sources: [ phenom-wiki ]
+electronics_note: Peopoly estimated 400 hours of life for the colour screen. In January 2024 it said good spare 12.5 in colour panels were hard to get, and that it had made a kit to fit a monochrome one.
+firmware:
+  mainboard:
+    name: Peopoly Phenom firmware
+    rollback_file: phenom-firmware-2021
+    confidence: sourced
+    sources: [ firmware-page ]
+    note: Peopoly’s 2021 folder. It gives no version number on the page. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox.
+    alive: true
+  - step: Print
+    text: Start the file on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: phenom-page
+    title: "peopoly.net: Phenom (archived 14 Aug 2020)"
+    url: "https://web.archive.org/web/20200814104031/https://peopoly.net/collections/phenom-by-peopoly/products/phenom"
+    kind: manufacturer
+    date: "2020-08-14"
+    note: Read 2026-12-24.
+  - id: phenom-series-page
+    title: "peopoly.net: Phenom series (archived 14 Aug 2020)"
+    url: "https://web.archive.org/web/20200814111318/https://peopoly.net/pages/phenom-by-peopoly"
+    kind: manufacturer
+    date: "2020-08-14"
+    note: Read 2026-12-24.
+  - id: phenom-wiki
+    title: "Peopoly wiki: Phenom main page (archived 12 Feb 2020)"
+    url: "https://web.archive.org/web/20200212113432/http://wiki.peopoly.net:80/doku.php?id=phenom:main"
+    kind: manufacturer
+    date: "2020-02-12"
+    note: Read 2026-12-24.
+  - id: phenom-self-support
+    title: "Peopoly wiki: Phenom self-support guide (archived 24 Sep 2020)"
+    url: "https://web.archive.org/web/20200924132352/http://wiki.peopoly.net/doku.php?id=phenom:selfsupportguide"
+    kind: manufacturer
+    date: "2020-09-24"
+    note: Read 2026-12-24.
+  - id: launch-phenom
+    title: "3D Printing Industry: Peopoly debuts the Phenom"
+    url: "https://3dprintingindustry.com/news/peopoly-debuts-phenom-msla-3d-printer-technical-specifications-and-pricing-162633/"
+    kind: review
+    date: "2019-10-02"
+    note: Read 2026-12-24.
+  - id: firmware-page
+    title: "peopoly.net: firmware (archived 22 Jun 2021)"
+    url: "https://web.archive.org/web/20210622222359/https://peopoly.net/pages/firmware"
+    kind: manufacturer
+    date: "2021-06-22"
+    note: Read 2026-12-24.
+  - id: future-post
+    title: "peopoly.net: from Phenom to future frontiers (archived 29 Jan 2024)"
+    url: "https://web.archive.org/web/20240129145741/https://peopoly.net/blogs/news/pioneering-path-from-phenom-to-future-frontiers"
+    kind: manufacturer
+    date: "2024-01-29"
+    note: Read 2026-12-24.

@@ -1,0 +1,127 @@
+id: sonic-mini-8k
+brand: phrozen
+name: Sonic Mini 8K
+tagline: "7.1 in printer with 22 µm pixels"
+summary: The Sonic Mini 8K was Phrozen’s sharpest printer when it came out in October 2021. Its 7.1 in 8K screen has 22 µm pixels, and two rails carry the plate.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2021-10-07"
+  display: "7 October 2021 (announced)"
+  confidence: sourced
+  sources: [ launch-mini-8k ]
+price:
+  value: 349.99
+  display: "US$349.99 (first pre-orders; US$599.99 after)"
+  confidence: sourced
+  sources: [ launch-mini-8k ]
+  note: "The page of November 2021 gives US$599.99."
+predecessor: sonic-mini-4k
+successor: sonic-mini-8k-s
+key_facts:
+  - value: "165 × 72 × 180"
+    label: build volume, mm
+  - value: "22 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 165, y: 72, z: 180 }
+    display: "165 × 72 × 180 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ sonic-mini-8k-page, launch-mini-8k ]
+  resin:
+    value: Photopolymer resin. Phrozen made its Aqua-Gray 8K resin for it
+    confidence: sourced
+    sources: [ launch-mini-8k ]
+  light_source:
+    value: LED module behind the LCD, called Linear Projection
+    confidence: sourced
+    sources: [ sonic-mini-8k-page ]
+  wavelength:
+    confidence: needs-source
+    note: The pages read do not give the wavelength.
+  xy_resolution:
+    value: 22
+    display: "22 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ sonic-mini-8k-page, launch-mini-8k ]
+  screen:
+    value: "7.1 in, 8K monochrome masking LCD"
+    confidence: sourced
+    sources: [ sonic-mini-8k-page, launch-mini-8k ]
+    note: The pages do not give the pixel count.
+  layer_height:
+    value: 0.01
+    display: "10 to 300 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ sonic-mini-8k-page, launch-mini-8k ]
+  max_speed:
+    value: 80
+    display: Up to 80 mm/h
+    unit: mm/h
+    confidence: sourced
+    sources: [ sonic-mini-8k-page, launch-mini-8k ]
+  connectivity:
+    value: USB port on the front
+    confidence: sourced
+    sources: [ sonic-mini-8k-page, launch-mini-8k, sonic-mini-8k-s-page ]
+  weight:
+    confidence: disputed
+    values:
+      - value: "15 kg"
+        display: "15 kg"
+        sources: [ sonic-mini-8k-page ]
+      - value: "13 kg"
+        display: "13 kg"
+        sources: [ sonic-mini-8k-s-page ]
+    note: Both are Phrozen’s own pages.
+  footprint:
+    confidence: disputed
+    values:
+      - value: "290 × 290 × 420 mm"
+        display: "290 × 290 × 420 mm"
+        sources: [ sonic-mini-8k-page ]
+      - value: "290 × 290 × 430 mm"
+        display: "290 × 290 × 430 mm"
+        sources: [ sonic-mini-8k-s-page ]
+    note: Both are Phrozen’s own pages.
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ sonic-mini-8k-page, launch-mini-8k ]
+  motion:
+    value: Two linear rails on Z
+    confidence: sourced
+    sources: [ sonic-mini-8k-s-page ]
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sonic-mini-8k-page
+    title: "phrozen3d.com: Sonic Mini 8K (archived 25 Nov 2021)"
+    url: "https://web.archive.org/web/20211125134510/https://phrozen3d.com/products/phrozen-sonic-mini-8k-resin-3d-printer"
+    kind: manufacturer
+    date: "2021-11-25"
+    note: Read 2026-12-24.
+  - id: launch-mini-8k
+    title: "3D Printing Industry: Phrozen launches the Sonic Mini 8K"
+    url: "https://3dprintingindustry.com/news/phrozen-launches-its-sonic-mini-8k-3d-printer-and-new-resin-technical-specifications-and-pricing-197275/"
+    kind: review
+    date: "2021-10-07"
+    note: Read 2026-12-24.
+  - id: sonic-mini-8k-s-page
+    title: "phrozen3d.com: Sonic Mini 8K S (archived 24 Sep 2023)"
+    url: "https://web.archive.org/web/20230924040516/https://phrozen3d.com/pages/sonic-mini-8k-s"
+    kind: manufacturer
+    date: "2023-09-24"
+    note: Read 2026-12-24.

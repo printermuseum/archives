@@ -1,0 +1,132 @@
+id: saturn-4
+brand: elegoo
+name: Saturn 4
+tagline: "12K Saturn that levels itself"
+summary: The Saturn 4 keeps the 12K screen of the Saturn 3 and adds automatic levelling. Prints can be 220 mm tall, 30 mm less than before.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2024-04"
+  display: April 2024 (pre-order)
+  confidence: sourced
+  sources: [ saturn-4-page, saturn-4-intro ]
+price:
+  value: 299
+  display: "US$299 (pre-order; US$374 regular)"
+  confidence: sourced
+  sources: [ saturn-4-page ]
+predecessor: saturn-3
+key_facts:
+  - value: "218.88 × 122.88 × 220"
+    label: build volume, mm
+  - value: "19 × 24 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 218.88, y: 122.88, z: 220 }
+    display: "218.88 × 122.88 × 220 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual ]
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [ saturn-4-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ saturn-4-page ]
+  light_source:
+    value: "405 nm COB LED with a Fresnel lens behind the LCD"
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual, saturn-4-intro ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ saturn-4-page ]
+  xy_resolution:
+    value: 19
+    display: "19 × 24 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual ]
+  screen:
+    value: "10 in, 11520 × 5120 (12K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual ]
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-4-page ]
+  max_speed:
+    value: 70
+    display: "70 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual ]
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ saturn-4-page ]
+  weight:
+    value: "13.5 kg"
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual ]
+  footprint:
+    value: "327.4 × 329.2 × 548 mm"
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual ]
+electronics:
+  display:
+    value: "3.5 in resistive touchscreen"
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual ]
+  psu:
+    value: "24 V, 6 A"
+    confidence: sourced
+    sources: [ saturn-4-page, saturn-4-manual ]
+electronics_note: The printer’s own system is listed as EL3D-3.0.1.
+firmware:
+  mainboard:
+    name: Elegoo Saturn 4 firmware
+    version: V2.3.60
+    rollback_file: saturn-4-firmware-2-3-60
+    confidence: sourced
+    sources: [ saturn-4-firmware-file ]
+    note: The version of 6 June 2024. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: saturn-4-page
+    title: "elegoo.com: Saturn 4 (archived 23 Apr 2024)"
+    url: "https://web.archive.org/web/20240423092230/https://www.elegoo.com/products/saturn-4-12k-10inch-monochrome-lcd-resin-3d-printer"
+    kind: manufacturer
+    date: "2024-04-23"
+    note: Read 2026-12-24.
+  - id: saturn-4-intro
+    title: "elegoo.com: Saturn 4 introduction (archived 16 Apr 2024)"
+    url: "https://web.archive.org/web/20240416005215/https://www.elegoo.com/pages/elegoo-saturn-4"
+    kind: manufacturer
+    date: "2024-04-16"
+    note: Read 2026-12-24.
+  - id: saturn-4-manual
+    title: "Elegoo: Saturn 4 user manual (archived 6 Aug 2025)"
+    url: "https://web.archive.org/web/20250806125950/https://download.elegoo.com//04%20LCD%20Printer/19%20Saturn%204/ELEGOO%20SATURN%204%20User%20Manual%20Version-20240319-V1.pdf"
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: saturn-4-firmware-file
+    title: "Elegoo download server: Saturn 4 firmware V2.3.60 (archived 16 May 2025)"
+    url: "https://web.archive.org/web/20250516123333/https://download.elegoo.com/04%20LCD%20Printer/19%20Saturn%204/Firmware/Saturn%204%20-V2.3.60-20240606-V7.zip"
+    kind: archive
+    note: Only the file name was read. Read 2026-12-24.

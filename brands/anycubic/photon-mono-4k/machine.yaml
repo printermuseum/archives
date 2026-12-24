@@ -1,0 +1,114 @@
+id: photon-mono-4k
+brand: anycubic
+name: Photon Mono 4K
+aliases: [ "Anycubic Photon Mono 4K" ]
+tagline: Small Photon with 35 µm pixels
+summary: The Photon Mono 4K keeps the size of the Photon Mono and raises the screen to 3840 × 2400, for 35 µm pixels. Anycubic changed the Z arm during production, and the two versions need different firmware.
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: machined-arm
+    name: Machined Z arm
+    differences: The first version. It has its own firmware download.
+    sources: [ mono-4k-firmware-page ]
+  - id: cast-arm
+    name: Die-cast Z arm
+    differences: The updated version, sold by March 2022.
+    sources: [ mono-4k-firmware-page ]
+released:
+  value: "2021-11"
+  display: By November 2021
+  confidence: sourced
+  sources: [ mono-4k-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 269
+  display: "US$269 (starting price; US$289 regular)"
+  confidence: sourced
+  sources: [ mono-4k-page ]
+key_facts:
+  - value: "132 × 80 × 165"
+    label: build volume, mm
+  - value: "35 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 132, y: 80, z: 165 }
+    display: "132 × 80 × 165 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  resin:
+    value: "405 nm UV resin; the light power can be set for other types"
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  light_source:
+    value: "Matrix of 15 LEDs behind the LCD, 30 to 100 % power"
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  wavelength:
+    confidence: needs-source
+    note: Anycubic’s page does not give the wavelength of the light.
+  xy_resolution:
+    value: 35
+    display: "35 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  screen:
+    value: "6.23 in, 3840 × 2400 (4K) monochrome masking LCD, 400:1 contrast"
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  layer_height:
+    confidence: needs-source
+    note: Anycubic’s page does not give the layer height range.
+  max_speed:
+    value: 50
+    display: "50 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  connectivity:
+    value: USB-A 2.0 port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  weight:
+    value: "4.3 kg"
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  footprint:
+    value: "383 × 227 × 222 mm (height × width × depth)"
+    confidence: sourced
+    sources: [ mono-4k-page ]
+electronics:
+  display:
+    value: "2.8 in touchscreen"
+    confidence: sourced
+    sources: [ mono-4k-page ]
+  psu:
+    value: "45 W"
+    confidence: sourced
+    sources: [ mono-4k-page ]
+electronics_note: Check which Z arm is fitted before flashing. The firmware on Anycubic’s upgrade page is only for the machined arm.
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mono-4k-page
+    title: "anycubic.com: Photon Mono 4K (archived 15 Nov 2021)"
+    url: "https://web.archive.org/web/20211115200521/https://www.anycubic.com/products/photon-mono-4k"
+    kind: manufacturer
+    date: "2021-11-15"
+    note: Read 2026-12-24.
+  - id: mono-4k-firmware-page
+    title: "anycubic.com: Photon Mono 4K firmware upgrade (archived 16 Mar 2022)"
+    url: "https://web.archive.org/web/20220316145501/https://www.anycubic.com/pages/photon-mono-4k-firmware-upgrade"
+    kind: manufacturer
+    date: "2022-03-16"
+    note: Read 2026-12-24.

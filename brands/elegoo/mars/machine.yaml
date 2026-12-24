@@ -1,0 +1,190 @@
+id: mars
+brand: elegoo
+name: Mars
+tagline: Elegoo’s first printer of its own, with a 2K LCD mask
+summary: "The Mars was the first 3D printer Elegoo developed itself. It cures 405 nm resin through a 2560 × 1440 LCD and prints from a USB drive. Its build volume is 120 × 68 × 155 mm and reviewers paid US$259 for it in 2019."
+process: resin-lcd
+kinematics: resin-vat
+frame: Aluminium body with an acrylic cover
+variants:
+  - id: mars-c
+    name: Mars C
+    differences: "ABS plastic body and a plastic resin tank instead of aluminium, and a 2.8 in touchscreen instead of 3.5 in. Uses .ctb files. US$175 in November 2020."
+    sources: [ mars-c-page ]
+released:
+  value: "2019-01"
+  display: By January 2019
+  confidence: sourced
+  sources: [ newstack-mars ]
+  note: No dated launch notice was found. A review of 18 January 2019 calls it new.
+price:
+  value: 259
+  display: "US$259 (November 2019 and January 2020)"
+  confidence: sourced
+  sources: [ toms-mars, "3dpi-mars" ]
+  note: "Elegoo’s own shop listed US$369 in November 2019 (source mars-page-2019) and US$190 in November 2020 (source mars-page). The launch price was not found."
+successor: mars-pro
+key_facts:
+  - value: "120 × 68 × 155"
+    label: build volume, mm
+  - value: "47 µm"
+    label: pixel size
+  - value: "US$259"
+    label: in late 2019
+specs:
+  build_volume:
+    value: { x: 120, y: 68, z: 155 }
+    display: "120 × 68 × 155 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ toms-mars, "3dpi-mars", mars-page ]
+    note: Elegoo’s page gives 4.72 × 2.68 × 6.1 in, which is the same.
+  bed_levelling:
+    value: By hand, one screw on a steel ball joint
+    confidence: sourced
+    sources: [ mars-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ mars-page, "3dpi-mars" ]
+  light_source:
+    value: "40 W UV LEDs with mirrors behind the LCD"
+    confidence: sourced
+    sources: [ mars-page, "3dpi-mars" ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ mars-page, "3dpi-mars" ]
+  xy_resolution:
+    value: 47
+    display: "47 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mars-page, toms-mars ]
+  screen:
+    value: "5.5 in, 2560 × 1440 (2K) masking LCD"
+    confidence: sourced
+    sources: [ mars-page ]
+    note: The size comes from Elegoo’s listing for the spare screen on the same page.
+  layer_height:
+    value: 0.01
+    display: "10 to 200 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ mars-page ]
+  max_speed:
+    value: 22.5
+    display: "22.5 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ mars-page ]
+  connectivity:
+    value: USB port on the back, prints from a drive without a computer
+    confidence: sourced
+    sources: [ mars-page, "3dpi-mars" ]
+  weight:
+    value: "5 kg"
+    confidence: sourced
+    sources: [ "3dpi-mars" ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: "200 × 200 × 410 mm"
+        display: "200 × 200 × 410 mm"
+        sources: [ toms-mars ]
+      - value: "195 × 195 × 405 mm"
+        display: "195 × 195 × 405 mm"
+        sources: [ "3dpi-mars" ]
+    note: The archived Elegoo pages do not give the size of the printer.
+electronics:
+  mainboard:
+    value: ChiTu L5.5 series
+    confidence: sourced
+    sources: [ mars-page ]
+  display:
+    value: "3.5 in colour touchscreen"
+    confidence: sourced
+    sources: [ mars-page ]
+  motion:
+    value: "1.25 µm Z step resolution"
+    confidence: sourced
+    sources: [ mars-page ]
+  psu:
+    value: "12 V, 5 A, 60 W"
+    confidence: sourced
+    sources: [ mars-page ]
+electronics_note: "Mars printers were built with a B or a C version mainboard. Elegoo’s 2020 firmware is only for the C version, so check the board first. If an update stops with a “no authorization” error, put the two original firmware files on an empty USB drive, fit it with the power off, then switch on (source no-authorization-guide)."
+firmware:
+  mainboard:
+    name: Elegoo Mars firmware
+    version: V4.3.4-F2.13
+    rollback_file: mars-firmware-4-3-4
+    confidence: sourced
+    sources: [ support-2020 ]
+    note: For the C version mainboard only. Offered in November 2020. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mars-page
+    title: "elegoo.com: Mars (archived 27 Nov 2020)"
+    url: "https://web.archive.org/web/20201127231832/https://www.elegoo.com/products/elegoo-mars-lcd-3d-printer"
+    kind: manufacturer
+    date: "2020-11-27"
+    note: Read 2026-12-24.
+  - id: mars-page-2019
+    title: "elegoo.com: Mars (archived 24 Nov 2019)"
+    url: "https://web.archive.org/web/20191124112230/https://www.elegoo.com/product/elegoo-mars-uv-photocuring-lcd-3d-printer/"
+    kind: manufacturer
+    date: "2019-11-24"
+    note: Read 2026-12-24.
+  - id: support-2020
+    title: "elegoo.com: user support files (archived 27 Nov 2020)"
+    url: "https://web.archive.org/web/20201127233332/https://www.elegoo.com/pages/3d-printing-user-suupport"
+    kind: manufacturer
+    date: "2020-11-27"
+    note: Read 2026-12-24.
+  - id: no-authorization-guide
+    title: "elegoo.com: fixing the “no authorization” firmware error (archived 17 May 2021)"
+    url: "https://web.archive.org/web/20210517120245/https://www.elegoo.com/blogs/3d-printer-user-guide/elegoo-mars-correct-the-no-authorization-error-when-updating-the-firmware"
+    kind: manufacturer
+    date: "2021-05-17"
+    note: Read 2026-12-24.
+  - id: b-board-guide
+    title: "elegoo.com: replacing the B version motherboard (archived 17 May 2021)"
+    url: "https://web.archive.org/web/20210517122757/https://www.elegoo.com/blogs/3d-printer-user-guide/elegoo-mars-how-to-replace-b-version-motherboard"
+    kind: manufacturer
+    date: "2021-05-17"
+    note: Read 2026-12-24.
+  - id: mars-c-page
+    title: "elegoo.com: Mars C (archived 27 Nov 2020)"
+    url: "https://web.archive.org/web/20201127234635/https://www.elegoo.com/products/elegoo-mars-c-lcd-3d-printer"
+    kind: manufacturer
+    date: "2020-11-27"
+    note: Read 2026-12-24.
+  - id: toms-mars
+    title: "Tom’s Hardware: Elegoo Mars review"
+    url: "https://www.tomshardware.com/reviews/elegoo-mars-3d-printer"
+    kind: review
+    date: "2019-11-14"
+    note: Read 2026-12-24.
+  - id: "3dpi-mars"
+    title: "3D Printing Industry: Review, the Elegoo Mars"
+    url: "https://3dprintingindustry.com/news/review-the-elegoo-mars-a-hobbyist-suitable-uv-3d-printer-in-a-nifty-package-167458/"
+    kind: review
+    date: "2020-01-21"
+    note: Read 2026-12-24.
+  - id: newstack-mars
+    title: "The New Stack: Making parts with a resin 3D printer"
+    url: "https://thenewstack.io/off-the-shelf-hacker-making-parts-with-a-resin-3d-printer/"
+    kind: review
+    date: "2019-01-18"
+    note: Found through 3dprint.wiki. Read 2026-12-24.

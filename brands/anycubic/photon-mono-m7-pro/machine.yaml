@@ -1,0 +1,118 @@
+id: photon-mono-m7-pro
+brand: anycubic
+name: Photon Mono M7 Pro
+aliases: [ "Anycubic Photon Mono M7 Pro" ]
+tagline: "14K Photon with a heated vat and a resin pump"
+summary: The Photon Mono M7 Pro heats its resin vat and pumps resin in and out of a bottle. It has a 10.1 in 14K screen, and Anycubic gives 130 mm/h with ordinary resin.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2024-05-07"
+  display: "7 May 2024"
+  confidence: sourced
+  sources: [ m7-pro-page ]
+  note: Deposits opened on 22 April 2024.
+price:
+  value: 499
+  display: "US$499 (early price)"
+  confidence: sourced
+  sources: [ m7-pro-page, launch-m7-pro ]
+key_facts:
+  - value: "223.64 × 126.48 × 230"
+    label: build volume, mm
+  - value: "16.8 × 24.8 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 223.64, y: 126.48, z: 230 }
+    display: "223.64 × 126.48 × 230 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ m7-pro-manual ]
+  resin:
+    confidence: needs-source
+    note: The maker’s page does not say which resins it takes.
+  light_source:
+    value: COB LED light behind the LCD
+    confidence: sourced
+    sources: [ m7-pro-manual ]
+  wavelength:
+    confidence: needs-source
+    note: The manual does not give the wavelength.
+  xy_resolution:
+    value: 16.8
+    display: "16.8 × 24.8 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ launch-m7-pro ]
+  screen:
+    confidence: disputed
+    values:
+      - value: "13312 × 5120"
+        display: "10.1 in, 13312 × 5120 (14K)"
+        sources: [ m7-pro-manual, launch-m7-pro ]
+      - value: "13320 × 5120"
+        display: "10.1 in, 13320 × 5120 (14K)"
+        sources: [ m7-pro-page ]
+    note: Anycubic’s shop page and its manual differ by eight pixels.
+  layer_height:
+    value: 0.01
+    display: "10 to 150 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ m7-pro-manual ]
+  max_speed:
+    value: 130
+    display: "130 mm/h with ordinary resin"
+    unit: mm/h
+    confidence: sourced
+    sources: [ m7-pro-page, launch-m7-pro ]
+    note: "170 mm/h with high-speed resin and 0.1 mm layers (source m7-pro-page)."
+  connectivity:
+    value: USB drive and Wi-Fi
+    confidence: sourced
+    sources: [ m7-pro-manual ]
+  weight:
+    value: "12.8 kg"
+    confidence: sourced
+    sources: [ m7-pro-manual ]
+  footprint:
+    value: "310 × 315 × 520 mm"
+    confidence: sourced
+    sources: [ m7-pro-manual ]
+electronics:
+  display:
+    value: "5 in capacitive touchscreen"
+    confidence: sourced
+    sources: [ m7-pro-manual ]
+  motion:
+    value: "10 µm Z accuracy"
+    confidence: sourced
+    sources: [ m7-pro-manual ]
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Send the file over Wi-Fi or copy it to a USB drive, then start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: m7-pro-manual
+    title: "Anycubic: Photon Mono M7 Pro, V0.0.6 user manual"
+    url: "https://wiki.anycubic.com/m7/Photon%20Mono%20M7%20Pro-EN-V0.0.6.pdf"
+    kind: manufacturer
+    note: The spec page is an image, read by eye. Read 2026-12-24.
+  - id: m7-pro-page
+    title: "store.anycubic.com: Photon Mono M7 Pro (archived 28 Apr 2024)"
+    url: "https://web.archive.org/web/20240428233713/https://store.anycubic.com/products/photon-mono-m7-pro"
+    kind: manufacturer
+    date: "2024-04-28"
+    note: Read 2026-12-24.
+  - id: launch-m7-pro
+    title: "3D Printing Industry: Anycubic unveils the Kobra 3 Combo and Photon Mono M7 Pro"
+    url: "https://3dprintingindustry.com/news/anycubic-unveils-its-new-kobra-3-combo-and-photon-mono-m7-pro-3d-printers-229880/"
+    kind: review
+    date: "2024"
+    note: Read 2026-12-24.

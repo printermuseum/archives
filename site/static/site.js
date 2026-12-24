@@ -1,18 +1,39 @@
-// Extras only: brand filter, table sorting and search. Every page reads fine without this file.
+// Extras only: kind and brand filters, table sorting and search. Every page reads fine without this file.
 const base = document.body.dataset.base;
 const filters = [...document.querySelectorAll('[data-filter]')];
-function show(brand) {
-  for (const b of filters) b.setAttribute('aria-pressed', String(b.dataset.filter === brand));
+const kinds = [...document.querySelectorAll('[data-kind-filter]')];
+const exhibits = [...document.querySelectorAll('.time .exhibit')];
+const shown = { kind: '', brand: '' };
+function show(change) {
+  Object.assign(shown, change);
+  const ofKind = (e) => !shown.kind || e.dataset.kind === shown.kind;
+  const has = new Set(exhibits.filter(ofKind).map((e) => e.dataset.brand));
+  if (shown.brand && !has.has(shown.brand)) shown.brand = '';
+  for (const b of kinds) b.setAttribute('aria-pressed', String(b.dataset.kindFilter === shown.kind));
+  for (const b of filters) {
+    b.setAttribute('aria-pressed', String(b.dataset.filter === shown.brand));
+    b.hidden = Boolean(b.dataset.filter) && !has.has(b.dataset.filter);
+  }
   let last;
-  for (const e of document.querySelectorAll('.time .exhibit')) {
-    e.hidden = Boolean(brand) && e.dataset.brand !== brand;
+  for (const e of exhibits) {
+    e.hidden = !ofKind(e) || (Boolean(shown.brand) && e.dataset.brand !== shown.brand);
     if (e.hidden) continue;
     e.querySelector('.yr').textContent = e.dataset.year === last ? '' : e.dataset.year; // the first one shown carries the year
     last = e.dataset.year;
   }
 }
-for (const b of filters) b.addEventListener('click', () => { show(b.dataset.filter); history.replaceState(null, '', b.dataset.filter ? `#${b.dataset.filter}` : location.pathname); });
-if (filters.length && filters.some((b) => b.dataset.filter === location.hash.slice(1))) show(location.hash.slice(1));
+// The address keeps the choice: #resin, #wanhao or #resin/wanhao.
+function pick(change) {
+  show(change);
+  const hash = [shown.kind, shown.brand].filter(Boolean).join('/');
+  history.replaceState(null, '', hash ? `#${hash}` : location.pathname);
+}
+for (const b of kinds) b.addEventListener('click', () => pick({ kind: b.dataset.kindFilter }));
+for (const b of filters) b.addEventListener('click', () => pick({ brand: b.dataset.filter }));
+if (filters.length && location.hash) {
+  const want = location.hash.slice(1).split('/');
+  show({ kind: want.find((w) => kinds.some((b) => b.dataset.kindFilter === w)) || '', brand: want.find((w) => filters.some((b) => b.dataset.filter === w)) || '' });
+}
 
 for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('click', () => {
   const th = b.closest('th'); const body = b.closest('table').tBodies[0]; const i = Number(b.dataset.sort);

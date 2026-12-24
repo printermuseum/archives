@@ -1,0 +1,139 @@
+id: form-4
+brand: formlabs
+name: Form 4
+tagline: Formlabs’ first printer with an LCD mask instead of a laser
+summary: The Form 4 was Formlabs’ first resin printer without a laser. It lights a whole layer at once through an LCD mask, using 60 LEDs and a lens array. It launched in April 2024. The Form 4B is the version for dental and medical resins.
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: form-4b
+    name: Form 4B
+    differences: "Same specs, accepts Formlabs’ biocompatible resins. US$6,299 at launch."
+    sources: [ specs-live, launch-form-4 ]
+released:
+  value: "2024-04-17"
+  display: "17 April 2024"
+  confidence: sourced
+  sources: [ launch-form-4, wiki-formlabs ]
+price:
+  value: 4499
+  display: "US$4,499"
+  confidence: sourced
+  sources: [ launch-form-4 ]
+predecessor: form-3-plus
+key_facts:
+  - value: "200 × 125 × 210"
+    label: build volume, mm
+  - value: "50 µm"
+    label: pixel size
+  - value: "100 mm/h"
+    label: top speed
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value: { x: 200, y: 125, z: 210 }
+    display: "200 × 125 × 210 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+  resin:
+    value: "Formlabs cartridges, one at a time, dispensed by the printer; other makers’ resin in Open Material Mode"
+    confidence: sourced
+    sources: [ specs-live ]
+  light_source:
+    value: "Backlight of 60 LEDs with a lens array, 16 mW/cm² at the print plane"
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+  xy_resolution:
+    value: 50
+    display: "50 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+  screen:
+    confidence: needs-source
+    note: Formlabs calls the masking screen its Light Processing Unit and gives the pixel size, but the tech specs do not give its size or pixel count.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.025
+        display: "25 to 300 µm"
+        sources: [ specs-2024 ]
+        note: At launch.
+      - value: 0.025
+        display: "25 to 200 µm"
+        sources: [ specs-live ]
+        note: On the live page in December 2026.
+    note: Formlabs lowered the thickest layer on its page. The thinnest is the same.
+  max_speed:
+    value: 100
+    display: "100 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+    note: The maximum, with Formlabs’ fast resin and thick layers.
+  connectivity:
+    value: Wi-Fi, Ethernet and USB-C
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+  weight:
+    value: "18.3 kg"
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+  footprint:
+    value: "39.8 × 36.7 × 55.4 cm"
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+electronics:
+  display:
+    value: "7 in colour touchscreen, 1280 × 800"
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+  psu:
+    value: "100 to 240 V, 480 W"
+    confidence: sourced
+    sources: [ specs-live, specs-2024 ]
+workflow:
+  - step: Prepare
+    text: Load a model into PreForm. It orients the part, repairs the mesh and adds supports.
+    alive: true
+  - step: Send
+    text: Upload over Wi-Fi, Ethernet or USB, then confirm on the touchscreen.
+    alive: true
+  - step: Finish
+    text: Wash the part, cure it under UV light if the resin needs it, and remove the supports.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: specs-2024
+    title: "formlabs.com: resin printer tech specs (archived 6 May 2024)"
+    url: "https://web.archive.org/web/20240506034704/https://formlabs.com/3d-printers/resin/tech-specs/"
+    kind: manufacturer
+    date: "2024-05-06"
+    note: Read 2026-12-24.
+  - id: specs-live
+    title: "formlabs.com: resin printer tech specs"
+    url: "https://formlabs.com/3d-printers/resin/tech-specs/"
+    kind: manufacturer
+    date: "2026-12-24"
+    note: All columns, Form 2 to Form Studio 1. Read 2026-12-24.
+  - id: launch-form-4
+    title: "3D Printing Industry: Formlabs launches Form 4 and Form 4B"
+    url: "https://3dprintingindustry.com/news/formlabs-launches-new-3d-printers-form-4-and-form-4b-229801/"
+    kind: review
+    date: "2024-04-17"
+    note: Read 2026-12-24.
+  - id: wiki-formlabs
+    title: "Wikipedia: Formlabs"
+    url: "https://en.wikipedia.org/wiki/Formlabs"
+    kind: community
+    note: Read 2026-12-24.

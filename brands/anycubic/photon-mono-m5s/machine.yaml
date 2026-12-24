@@ -1,0 +1,112 @@
+id: photon-mono-m5s
+brand: anycubic
+name: Photon Mono M5s
+aliases: [ "Anycubic Photon Mono M5s" ]
+tagline: "12K Photon that needs no levelling"
+summary: The Photon Mono M5s was sold as the first consumer resin printer with a 12K screen. A sensor finds the screen, so the plate needs no levelling by hand. With high-speed resin Anycubic gives an average of 105 mm/h.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2023-05-22"
+  display: "22 May 2023"
+  confidence: sourced
+  sources: [ launch-m5s ]
+price:
+  value: 539
+  display: "US$539 (May 2023; US$499 on pre-order)"
+  confidence: sourced
+  sources: [ mono-m5s-page ]
+successor: photon-mono-m5s-pro
+key_facts:
+  - value: "218 × 123 × 200"
+    label: build volume, mm
+  - value: "19 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 218, y: 123, z: 200 }
+    display: "218 × 123 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  bed_levelling:
+    value: Automatic, with a force sensor
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  resin:
+    confidence: needs-source
+    note: The maker’s page does not say which resins it takes.
+  light_source:
+    value: UV LED matrix behind the LCD
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  wavelength:
+    confidence: needs-source
+    note: Anycubic’s page does not give the wavelength of the light.
+  xy_resolution:
+    value: 19
+    display: "19 µm (horizontal)"
+    unit: "µm"
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  screen:
+    value: "10.1 in, 11520 × 5120 (12K) monochrome masking LCD, 480:1 contrast"
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  layer_height:
+    confidence: needs-source
+    note: Anycubic’s page does not give the layer height range.
+  max_speed:
+    value: 105
+    display: "105 mm/h on average with high-speed resin"
+    unit: mm/h
+    confidence: sourced
+    sources: [ mono-m5s-page, launch-m5s ]
+    note: "70 mm/h with ordinary resin. Both at 0.1 mm layers on hollow parts."
+  connectivity:
+    value: USB-A 2.0 and Wi-Fi
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  weight:
+    value: "8.9 kg"
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  footprint:
+    value: "290 × 270 × 460 mm"
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+electronics:
+  display:
+    value: "4.3 in touchscreen"
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  motion:
+    value: Two linear rails on Z, 10 µm accuracy
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+  psu:
+    value: "100 W rated power"
+    confidence: sourced
+    sources: [ mono-m5s-page ]
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Send the file over Wi-Fi or copy it to a USB drive, then start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mono-m5s-page
+    title: "anycubic.com: Photon Mono M5s (archived 26 May 2023)"
+    url: "https://web.archive.org/web/20230526131708/https://www.anycubic.com/products/photon-mono-m5s"
+    kind: manufacturer
+    date: "2023-05-26"
+    note: Read 2026-12-24.
+  - id: launch-m5s
+    title: "3D Printing Industry: Anycubic launches first consumer-grade 12K resin printer"
+    url: "https://3dprintingindustry.com/news/anycubic-launches-first-consumer-grade-12k-resin-printer-222194/"
+    kind: review
+    date: "2023-05-22"
+    note: Read 2026-12-24.

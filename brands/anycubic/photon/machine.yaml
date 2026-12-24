@@ -1,0 +1,141 @@
+id: photon
+brand: anycubic
+name: Photon
+aliases: [ "Anycubic Photon" ]
+tagline: Small resin printer with a 2K colour screen as its mask
+summary: The Photon was Anycubic’s first resin printer. It cures 405 nm resin through a 2560 × 1440 LCD, one whole layer at a time, and prints from a USB drive. Its build volume is 115 × 65 × 155 mm.
+process: resin-lcd
+kinematics: resin-vat
+variants:
+  - id: upgraded-board
+    name: Upgraded board
+    differences: "A later Photon with a new motherboard. Anycubic lists firmware V5.0.2 for the “Photon Upgraded” only, and V4.2.19 separately, so check the board before flashing. The date of the change is not known."
+    sources: [ photon-files-page ]
+released:
+  value: 2017
+  display: "2017"
+  confidence: sourced
+  sources: [ ouyang-interview ]
+  note: Anycubic’s vice president gives 2017 for the start of the Photon series. No dated launch page was found.
+price:
+  value: 419.99
+  display: "US$419.99 regular price (August 2019)"
+  confidence: sourced
+  sources: [ photon-page ]
+  note: "On sale at US$279 on the same page. The launch price was not found."
+successor: photon-s
+key_facts:
+  - value: "115 × 65 × 155"
+    label: build volume, mm
+  - value: "47 µm"
+    label: pixel size
+  - value: "2560 × 1440"
+    label: LCD mask
+specs:
+  build_volume:
+    value: { x: 115, y: 65, z: 155 }
+    display: "115 × 65 × 155 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ photon-page ]
+  resin:
+    value: "405 nm photosensitive resin"
+    confidence: sourced
+    sources: [ photon-page ]
+  light_source:
+    value: UV LED lamp behind the LCD, with a diffuser
+    confidence: sourced
+    sources: [ photon-page ]
+    note: "The page calls it “UV integrated light” and compares its “diffusion” light with the matrix light of the Photon S."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ photon-page ]
+  xy_resolution:
+    value: 47
+    display: "47 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ photon-page ]
+  screen:
+    value: "2560 × 1440 (2K) masking LCD"
+    confidence: sourced
+    sources: [ photon-page ]
+    note: The page does not give the size. Elegoo sells its 5.5 in Mars screen as fitting the Photon.
+  layer_height:
+    value: 0.025
+    display: "25 to 100 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ photon-page ]
+  max_speed:
+    value: 20
+    display: "20 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ photon-page ]
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ photon-page ]
+  weight:
+    value: "6.6 kg, packed"
+    confidence: sourced
+    sources: [ photon-page ]
+    note: The page gives this as the package weight.
+  footprint:
+    value: "220 × 200 × 400 mm"
+    confidence: sourced
+    sources: [ photon-page ]
+electronics:
+  display:
+    value: "2.8 in colour touchscreen"
+    confidence: sourced
+    sources: [ photon-page ]
+  motion:
+    value: One Z rail, 1.25 µm step resolution
+    confidence: sourced
+    sources: [ photon-page ]
+    note: "The page labels the 1.25 µm figure “Y axis”."
+  psu:
+    value: "40 W rated power"
+    confidence: sourced
+    sources: [ photon-page ]
+firmware:
+  mainboard:
+    name: Anycubic Photon firmware
+    version: V4.2.19 (first board), V5.0.2 (upgraded board)
+    rollback_file: photon-firmware-4-2-19
+    confidence: sourced
+    sources: [ photon-files-page ]
+    note: These are the versions Anycubic offered in 2021, not the version of the first units.
+workflow:
+  - step: Slice
+    text: Slice the model in Photon Workshop on Windows or macOS.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: photon-page
+    title: "anycubic.com: Photon (archived 19 Aug 2019)"
+    url: "https://web.archive.org/web/20190819202144/https://www.anycubic.com/products/anycubic-photon"
+    kind: manufacturer
+    date: "2019-08-19"
+    note: Read 2026-12-24.
+  - id: photon-files-page
+    title: "anycubic.com: manual, slicer and firmware for the Photon (archived 22 Oct 2021)"
+    url: "https://web.archive.org/web/20211022035945/https://www.anycubic.com/blogs/videos/videosall-you-need-to-know-about-photon"
+    kind: manufacturer
+    date: "2021-10-22"
+    note: Read 2026-12-24.
+  - id: ouyang-interview
+    title: "3D Printing Industry: James Ouyang on the rise of Anycubic"
+    url: "https://3dprintingindustry.com/news/interview-james-ouyang-on-the-rise-of-anycubic-224609/"
+    kind: review
+    date: "2023-09-12"
+    note: Read 2026-12-24.

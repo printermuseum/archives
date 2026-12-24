@@ -1,0 +1,119 @@
+id: saturn
+brand: elegoo
+name: Saturn
+tagline: Elegoo’s first large resin printer, with a 4K screen
+summary: The Saturn is the larger brother of the Mars. Its 4K monochrome screen covers 192 × 120 mm and prints can be 200 mm tall. The first batch was sold out in November 2020.
+process: resin-lcd
+kinematics: resin-vat
+released:
+  value: "2020-11"
+  display: By November 2020
+  confidence: sourced
+  sources: [ saturn-page ]
+  note: No dated launch notice was found. This is the oldest page read.
+price:
+  value: 500
+  display: "US$500 (November 2020)"
+  confidence: sourced
+  sources: [ saturn-page ]
+successor: saturn-s
+key_facts:
+  - value: "192 × 120 × 200"
+    label: build volume, mm
+  - value: "50 µm"
+    label: pixel size
+specs:
+  build_volume:
+    value: { x: 192, y: 120, z: 200 }
+    display: "192 × 120 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-page ]
+  resin:
+    value: "405 nm photopolymer resin"
+    confidence: sourced
+    sources: [ saturn-page ]
+  light_source:
+    value: "405 nm LEDs behind the LCD"
+    confidence: sourced
+    sources: [ saturn-page ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ saturn-page ]
+  xy_resolution:
+    value: 50
+    display: "50 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ saturn-page ]
+  screen:
+    value: "3840 × 2400 (4K) monochrome masking LCD"
+    confidence: sourced
+    sources: [ saturn-page ]
+  layer_height:
+    value: 0.01
+    display: "10 to 150 µm"
+    unit: mm
+    confidence: sourced
+    sources: [ saturn-page ]
+  max_speed:
+    value: 30
+    display: "30 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ saturn-page ]
+  connectivity:
+    value: USB port, prints from a drive without a computer
+    confidence: sourced
+    sources: [ saturn-page ]
+  weight:
+    value: "13.5 kg"
+    confidence: sourced
+    sources: [ saturn-page ]
+  footprint:
+    value: "280 × 240 × 446 mm"
+    confidence: sourced
+    sources: [ saturn-page ]
+electronics:
+  display:
+    value: "3.5 in touchscreen"
+    confidence: sourced
+    sources: [ saturn-page ]
+  psu:
+    value: "24 V, 4 A, 96 W"
+    confidence: sourced
+    sources: [ saturn-page ]
+electronics_note: The printer’s own system is listed as EL3D-3.0.1. After a new LCD is fitted, the printer needs a separate firmware file. It is in the file list.
+firmware:
+  mainboard:
+    name: Elegoo Saturn firmware
+    version: V4.3.14
+    rollback_file: saturn-firmware-4-3-14
+    confidence: sourced
+    sources: [ support-2020 ]
+    note: The version Elegoo offered in November 2020. The first version is not known.
+workflow:
+  - step: Slice
+    text: Slice the model in ChiTuBox or another slicer that writes the printer’s format.
+    alive: true
+  - step: Print
+    text: Copy the file to a USB drive and start it on the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: saturn-page
+    title: "elegoo.com: Saturn (archived 23 Nov 2020)"
+    url: "https://web.archive.org/web/20201123065216/https://www.elegoo.com/products/elegoo-saturn-msla-4k-monochrome-lcd-3d-printer"
+    kind: manufacturer
+    date: "2020-11-23"
+    note: Read 2026-12-24.
+  - id: support-2020
+    title: "elegoo.com: user support files (archived 27 Nov 2020)"
+    url: "https://web.archive.org/web/20201127233332/https://www.elegoo.com/pages/3d-printing-user-suupport"
+    kind: manufacturer
+    date: "2020-11-27"
+    note: Read 2026-12-24.
