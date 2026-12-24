@@ -98,7 +98,7 @@ def one(src, name, without=()):
         cmds.append((o or ZERO, s, r)); n[1 if o else 0] += 1
     if main: cmds.sort(key=lambda c: c[2] != 'refs/heads/' + main)
     errs = push_all(name, cmds, have) if cmds else []
-    if main: subprocess.run(['gh', 'api', '-X', 'PATCH', f'repos/{ORG}/{name}', '-f', 'default_branch=' + main], capture_output=True)
+    if main: subprocess.run(['gh', 'api', '-X', 'PATCH', f'repos/{ORG}/{name}', '-f', 'default_branch=' + main, '-F', 'has_issues=false'], capture_output=True)
     if cmds: print(f'{name}: {n[0]} new, {n[1]} updated, {n[2]} rewritten (old kept)' + (f', {len(errs)} refused: {errs[0]}' if errs else ''), flush=True)
     return bool(errs)
 far(f'mkdir -p {base}'); bad = 0; rows = [l.split('\t') for l in open(tsv).read().split('\n') if l and not l.startswith(('#', 'source\t'))]

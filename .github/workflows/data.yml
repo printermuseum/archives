@@ -45,7 +45,9 @@ jobs:
             if grep -q '^::error' build/validate.txt 2>/dev/null; then
               echo '### To fix'; echo; grep '^::error' build/validate.txt | head -40 | sed -E 's/^::error file=([^:]*)::(.*)/- `\1`: \2/'; echo
             fi
-            [ -f build/data-changes.md ] && cat build/data-changes.md || echo 'The checks did not finish. The log of the **Data** check says why.'
+            if [ -f build/data-changes.md ]; then cat build/data-changes.md
+            elif grep -q '^::error' build/validate.txt 2>/dev/null; then echo 'Push a fix and this comment updates itself. Not sure how? Leave it, and a maintainer will help.'
+            else echo 'The checks did not finish. The log of the **Data** check says why.'; fi
           } > build/report/report.md
           cat build/report/report.md >> "$GITHUB_STEP_SUMMARY"
       - if: always() && github.event_name == 'pull_request'
