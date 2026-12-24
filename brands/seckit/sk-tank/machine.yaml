@@ -1,0 +1,135 @@
+id: sk-tank
+brand: seckit
+name: SK-Tank
+tagline: A frame of folded stainless steel, April 2021
+summary: A CoreXY kit with a frame of stainless steel sheet in place of profiles, which has fewer parts and lines itself
+  up. Three belt drives level the bed. SecKit warned that it was not for beginners and took 1 to 3 days to build. At launch
+  it came with an 8 mm bed and a Mellow Fly board. Later kits have a 1/4 inch cast bed, motors with closed-loop control
+  and a carbon fibre gantry by choice.
+released:
+  value: 2021-04
+  display: April 2021
+  confidence: sourced
+  sources: [home, ptank21]
+price:
+  confidence: needs-source
+  note: The page works out the price in the browser and shows none in the saved text.
+successor: sk-tank-v2
+kinematics: corexy
+frame: Folded 304 stainless steel sheet, with a composite back panel
+key_facts:
+- value: 350 × 350 × 400
+  label: mm of space
+- value: 24 kg
+  label: weight
+- value: '3'
+  label: belt-driven Z axes
+flags:
+  open_hardware: partial
+  open_hardware_note: SecKit shares files for the printed parts, manuals and firmware settings at github.com/SecKit/SK-Tank.
+    No licence is given.
+specs:
+  build_volume:
+    value: {x: 350, y: 350, z: 400}
+    display: 350 × 350 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [home, ptank21, ptank]
+  bed:
+    confidence: disputed
+    values:
+    - value: 8 mm 5083 aluminium, 400 W mains heater
+      sources: [ptank21]
+      note: April 2021.
+    - value: 1/4 inch MIC-6 cast aluminium, 400 W mains heater
+      sources: [ptank]
+      note: The later page.
+    note: The bed changed during the life of the kit.
+  bed_levelling:
+    value: By three separate Z drives, with an inductive probe
+    confidence: sourced
+    sources: [ptank21, ptank]
+  extruder:
+    value: Clone of the Bondtech BMG
+    confidence: sourced
+    sources: [ptank21, ptank]
+  hotend:
+    value: V6 heatsink with a Volcano heat block
+    confidence: sourced
+    sources: [ptank]
+  weight:
+    value: 24
+    display: About 24 kg
+    unit: kg
+    confidence: sourced
+    sources: [ptank21, ptank]
+  footprint:
+    value: {width: 560, depth: 530, height: 710}
+    display: 560 × 530 × 710 mm
+    unit: mm
+    confidence: sourced
+    sources: [ptank21, ptank]
+electronics:
+  mainboard:
+    value: Mellow Fly CDY v2 at launch; later BigTreeTech Octopus Pro or Fly CDY v3
+    confidence: sourced
+    sources: [ptank21, ptank]
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2225
+    confidence: sourced
+    sources: [ptank21, ptank]
+  probe:
+    value: Inductive
+    confidence: sourced
+    sources: [ptank21, ptank]
+  motion:
+    value: Six linear guides, 10 mm 2GT belts
+    confidence: sourced
+    sources: [ptank21, ptank]
+  psu:
+    value: Mean Well
+    confidence: sourced
+    sources: [ptank21]
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    config: As sold in 2021. Klipper settings are in the repository
+    confidence: sourced
+    sources: [ptank21]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and STL files of the printed parts are in the repository, in the folder v1.
+sources:
+- id: home
+  title: 'SecKit: home page'
+  url: https://seckit3dp.design/
+  kind: manufacturer
+  note: Sizes, frames and launch months of the printers on sale. Read 24 December 2026.
+- id: ptank21
+  title: 'SecKit shop: SK-Tank, first version of the page'
+  url: https://seckit3dp.design/price/sk-tank
+  archived_url: https://web.archive.org/web/20210421171652/https://seckit3dp.design/price/sk-tank
+  kind: manufacturer
+  date: '2021-04-21'
+  note: Read 24 December 2026.
+- id: ptank
+  title: 'SecKit shop: SK-Tank'
+  url: https://seckit3dp.design/price/sk-tank
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: wiki
+  title: SecKit wiki
+  url: https://sites.google.com/view/seckit-wiki/
+  kind: manufacturer
+  note: The list of manuals and printers. Read 24 December 2026.
+- id: ghtank
+  title: 'GitHub: SecKit/SK-Tank'
+  url: https://github.com/SecKit/SK-Tank
+  kind: source-code
+  date: '2025-03-25'
+  note: Read me file and list of folders. Read 24 December 2026.

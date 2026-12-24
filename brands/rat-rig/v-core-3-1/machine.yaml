@@ -1,0 +1,145 @@
+id: v-core-3-1
+brand: rat-rig
+name: V-Core 3.1
+tagline: The V-Core 3 with the EVA 3 head, 2022
+summary: The second version of the V-Core 3. It has the EVA 3 print head with a stronger fan, new joints between the X and
+  Y rails, and couplers on the leadscrews that keep their wobble away from the bed. A 200 mm size joined the 300, 400 and
+  500. Owners of a V-Core 3 could buy an upgrade kit. The usual electronics changed from a Duet board to a BigTreeTech Octopus
+  with RatOS, which is built on Klipper.
+variants:
+- id: standard
+  name: Standard kit
+  differences: A complete kit with one set of parts.
+  sources: [shop-vc3cat, gh-vc3]
+- id: configurable
+  name: Configurable kit
+  differences: The buyer picks board, extruder and hotend.
+  sources: [shop-vc31]
+- id: upgrade
+  name: Upgrade kit from 3.0
+  differences: Turns a V-Core 3 into a 3.1.
+  sources: [shop-vc3cat, gh-vc3]
+released:
+  value: 2022-07
+  display: July 2022
+  confidence: sourced
+  sources: [gh-vc3-rel, gh-vc3]
+  note: Rat Rig closed the 3.0 design on 1 July 2022 and put the 3.1 on its project page the same day.
+price:
+  value: 1040.4
+  display: From €1,040.40 for the standard kit, March 2023
+  confidence: sourced
+  sources: [shop-vc3cat]
+  note: On offer at €884.00 that day. The 300 mm mechanical kit was €559.57 on its offer price.
+predecessor: v-core-3
+successor: v-core-4
+kinematics: corexy
+frame: Black 3030 T-slot aluminium, with 4 mm aluminium plates
+key_facts:
+- value: '4'
+  label: sizes, 200 to 500 mm
+- value: EVA 3
+  label: print head
+- value: 6 mm
+  label: cast bed plate
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-SA 4.0 up to release 1.0.2. CC BY-NC-SA 4.0 since release 1.0.3 of 7 February 2022; Rat Rig
+    grants licences for commercial use on request. Designed by Rat Rig with Paweł Kucmus. Source: github.com/Rat-Rig/V-core-3.'
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 300}
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [gh-vc3]
+    note: Sold as 200, 300, 400 and 500 mm cubes.
+  bed:
+    value: Cast tooling plate, 6 mm, with a heater mat and a PEI steel sheet
+    confidence: sourced
+    sources: [gh-vc3, shop-vc31]
+  bed_levelling:
+    value: By three Z motors
+    confidence: sourced
+    sources: [gh-vc3]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-vc31]
+  extruder:
+    value: LGX Lite, LGX or Orbiter 2.0, by choice
+    confidence: sourced
+    sources: [shop-vc31]
+  hotend:
+    value: Phaetus Rapido or Slice Mosquito, by choice
+    confidence: sourced
+    sources: [shop-vc31]
+electronics:
+  mainboard:
+    value: BigTreeTech Octopus V1.1
+    confidence: sourced
+    sources: [gh-vc3, shop-vc31]
+    note: The preferred board. A Duet 3 Mini 5+ was the other choice.
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2209
+    confidence: sourced
+    sources: [shop-vc31]
+  motion:
+    value: Five NEMA 17 motors
+    confidence: sourced
+    sources: [shop-vc31]
+    note: LDO-42STH48-2504AC.
+safety:
+- text: The stock 4028 part fan runs on 12 V. Rat Rig warns that a 24 V supply destroys it.
+  sources: [gh-vc3]
+firmware:
+  mainboard:
+    name: Klipper
+    config: RatOS, on a Raspberry Pi. RepRapFirmware on a Duet
+    confidence: sourced
+    sources: [gh-vc3]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and STL files of the printed parts, commit 4f5d91f42c9a9f7ec346c73728fa6329491aad8c. The parts list is docs/src/bom/vcore31_bom.csv.
+    The whole model was shared on Fusion 360.
+sources:
+- id: shop-vc3cat
+  title: 'Rat Rig shop: V-Core 3 kits'
+  url: https://ratrig.com/3d-printers/rat-rig-kits/v-core-3.html
+  archived_url: https://web.archive.org/web/20230315053709/https://ratrig.com/3d-printers/rat-rig-kits/v-core-3.html
+  kind: manufacturer
+  date: '2023-03-15'
+  note: Read 24 December 2026.
+- id: gh-vc3
+  title: 'GitHub: Rat-Rig/V-core-3, documentation and parts lists'
+  url: https://github.com/Rat-Rig/V-core-3
+  kind: source-code
+  date: '2023-07-25'
+  note: Read 24 December 2026.
+- id: shop-vc31
+  title: 'Rat Rig shop: V-Core 3.1, configurable kit'
+  url: https://ratrig.com/3d-printers/rat-rig-kits/v-core3configurable.html
+  archived_url: https://web.archive.org/web/20230314195131/https://ratrig.com/3d-printers/rat-rig-kits/v-core3configurable.html
+  kind: manufacturer
+  date: '2023-03-14'
+  note: Read 24 December 2026.
+- id: gh-vc3-rel
+  title: 'GitHub: Rat-Rig/V-core-3, releases'
+  url: https://github.com/Rat-Rig/V-core-3/releases
+  kind: manufacturer
+  date: '2022-07-01'
+  note: Release notes 1.0.0 (23 April 2021) to 1.0.4 (1 July 2022). Read 24 December 2026.
+- id: docs-vc31
+  title: 'Rat Rig docs: V-Core 3.1'
+  url: https://docs.ratrig.com/product-details/v-core3-1
+  archived_url: https://web.archive.org/web/20230917101622/https://docs.ratrig.com/product-details/v-core3-1
+  kind: manufacturer
+  date: '2023-09-17'
+  note: Read 24 December 2026.

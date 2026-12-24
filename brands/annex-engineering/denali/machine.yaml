@@ -1,0 +1,94 @@
+id: denali
+brand: annex-engineering
+name: Denali
+tagline: A simpler CoreXY with a bed on three ball screws, 2020
+summary: A closed CoreXY printer meant to be simpler than the K series. The bed stands on three ball screws with a motor
+  each, so the printer can level it. Two rails carry the X axis. The builder picks a size from about 200 mm to 350 mm; the
+  parts list is for 250 × 250 × 200 mm. The repository was closed in April 2022.
+released:
+  value: '2020-09-06'
+  display: 6 September 2020 (release 1.02)
+  confidence: sourced
+  sources: [den]
+  note: Release 1.1 followed on 15 January 2021.
+price:
+  confidence: needs-source
+  note: No price is given in the read me file. The parts list is a spreadsheet that did not open without a sign-in.
+kinematics: corexy
+frame: Aluminium extrusion, closed
+key_facts:
+- value: '3'
+  label: ball screws
+- value: 200–350
+  label: mm wide
+- value: '2'
+  label: rails on X
+flags:
+  open_hardware: partial
+  open_hardware_note: Its own licence. You may build, change and share the design for no money. You may not sell it.
+specs:
+  build_volume:
+    value: {x: 250, y: 250, z: 200}
+    display: 250 × 250 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [den]
+    note: The size in the parts list. About 200 × 200 × 200 to 350 × 350 × 300 mm is possible.
+  bed:
+    value: Mains heater with a thermal fuse
+    confidence: sourced
+    sources: [den]
+  bed_levelling:
+    value: The printer tilts the bed with three motors
+    confidence: sourced
+    sources: [den]
+  extruder:
+    value: Direct drive, one
+    confidence: sourced
+    sources: [den]
+  hotend:
+    value: E3D V6, Dragon or Mosquito
+    confidence: sourced
+    sources: [den]
+electronics:
+  mainboard:
+    value: Two BigTreeTech SKR boards or one FYSETC S6
+    confidence: sourced
+    sources: [den]
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2209
+    confidence: sourced
+    sources: [den]
+  psu:
+    value: 24 V
+    confidence: sourced
+    sources: [den]
+  motion:
+    value: 6 mm belts; MGN9H linear rails; 1204 ball screws
+    confidence: sourced
+    sources: [den]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [den]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+sources:
+- id: den
+  title: 'GitHub: Annex-Engineering/Denali'
+  url: https://github.com/Annex-Engineering/Denali
+  kind: source-code
+  date: '2022-04-25'
+  note: Read me file and releases. Read 24 December 2026.
+- id: lic
+  title: 'GitHub: Annex-Engineering/ANNEX-Engineering-License-Agreement'
+  url: https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement
+  kind: source-code
+  note: The licence text. Read 24 December 2026.

@@ -1,0 +1,140 @@
+id: v3
+brand: hangprinter
+name: v3
+aliases: [HP3]
+tagline: Motors in the ceiling, a light mover below, 2017
+summary: The Hangprinter in two parts. The motors, spools and board are screwed to a sheet on the ceiling, and only the
+  extruder hangs. Alexander Osika suggested the split in March 2017 and drew the first version. It is easier to build and
+  prints better than versions 1 and 2. Version 3.3, of autumn 2017, is the one most people built. Tom's 3D built one with
+  the designer in December 2017. A choice of smarter motors added calibration helped by the machine itself.
+variants:
+- id: steppers
+  name: Plain stepper motors
+  differences: Four driver boards on the RAMPS, one for each axis.
+  sources: [toms-hp, hp-doc3]
+- id: smart-stepper
+  name: Smart Stepper or Mechaduino
+  differences: A small board behind each motor closes the loop and helps with calibration. Dearer and harder to wire.
+  sources: [bom3, blog-goals]
+released:
+  value: 2017-11
+  display: November 2017 (v3.3)
+  confidence: sourced
+  sources: [blog-2017]
+  note: The first dual unit was shown in April 2017 and v3.2 in August. On 15 November the designer pointed all builders
+    to v3.3.
+price:
+  confidence: needs-source
+  note: The parts lists give no total.
+predecessor: v2
+successor: v4
+kinematics: other
+kinematics_note: 'Lines wound on four motor-driven spools hold the head: three sets pull to the sides (A, B, C) and one
+  lifts (D). Doubled parallel lines keep it from turning. The motors stay on the ceiling.'
+frame: 'None: the room is the frame. The ceiling unit is a 50 × 50 cm wooden sheet'
+key_facts:
+- value: 50 × 50 cm
+  label: ceiling unit
+- value: 60 m
+  label: of fishing line
+- value: '4'
+  label: winch motors
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPLv2 for the design, by the project''s FAQ and the licence file. Designer: Torbjørn Ludvigsen (tobben).
+    Source: gitlab.com/tobben/hangprinter, with a copy at github.com/tobbelobb/hangprinter.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: There is no fixed size. It follows from the room and from where the anchors go. The manual uses three 4 m lines
+      and six 7.5 m lines.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [toms-hp]
+    note: As built by Tom's 3D. The design leaves the extruder to the builder.
+  extruder:
+    value: The builder's choice, on a NEMA 17 mount
+    confidence: sourced
+    sources: [blog-2017, bom3]
+  hotend:
+    value: The builder's choice; an E3D Volcano in the Tom's 3D build
+    confidence: sourced
+    sources: [toms-hp]
+  homing:
+    value: By hand
+    confidence: sourced
+    sources: [blog-goals]
+electronics:
+  mainboard:
+    value: RAMPS with an Arduino Mega 2560
+    confidence: sourced
+    sources: [bom3, toms-hp]
+  motion:
+    value: Four NEMA 17 motors for the lines and one for the extruder
+    confidence: sourced
+    sources: [bom3]
+  psu:
+    value: 12 V, 12.5 A or more
+    confidence: sourced
+    sources: [bom3]
+    note: Tom's 3D used 7.5 A without Smart Steppers.
+firmware:
+  mainboard:
+    name: Marlin
+    config: Kept in the version 3 branch
+    confidence: sourced
+    sources: [github-hp]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: OpenSCAD source, STL files and a layout to print on paper in the branch Openscad_version_3, commit c35ea8af6df8c336517547a7e964d4ef623b1c97.
+    The bill of materials is a public Google spreadsheet.
+sources:
+- id: toms-hp
+  title: 'Tom''s 3D: Building a Hangprinter'
+  url: https://toms3d.org/2017/12/11/building-a-hangprinter/
+  kind: review
+  date: '2017-12-17'
+  note: A build with the designer, with a full list of the parts used. Read 24 December 2026.
+- id: hp-doc3
+  title: 'hangprinter.org: Hangprinter v3 manual'
+  url: https://hangprinter.org/doc/v3/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: bom3
+  title: Bill of materials for the Smart Stepper driven Hangprinter v3
+  url: https://docs.google.com/spreadsheets/d/1lOPZoF1P2OSdJcijZRVrwAEVFh3LLAnf6-s6k-hlbZU/edit
+  kind: manufacturer
+  date: '2020-09-22'
+  note: Read 24 December 2026.
+- id: blog-goals
+  title: 'tobben''s blog: Design goals and electronics (1 July 2018)'
+  url: https://torbjornludvigsen.com/blog/2018
+  kind: manufacturer
+  date: '2018-07-01'
+  note: A history of the goals from v0 to v4. The post on the first v4 prototype, of 17 October 2018, is on the same page.
+    Read 24 December 2026.
+- id: blog-2017
+  title: tobben's blog, 2017
+  url: https://torbjornludvigsen.com/blog/2017
+  kind: manufacturer
+  date: '2017-08-07'
+  note: Versions 3.2 and 3.3. Read 24 December 2026.
+- id: github-hp
+  title: 'GitHub: tobbelobb/hangprinter'
+  url: https://github.com/tobbelobb/hangprinter
+  kind: source-code
+  date: '2025-01-14'
+  note: The readme files and dates of the branches Version_2, Openscad_version_3, version_4 and version_5. The source files
+    were not opened. Read 24 December 2026.
+- id: hp-home
+  title: 'hangprinter.org: home page'
+  url: https://hangprinter.org/
+  kind: manufacturer
+  note: Read 24 December 2026.

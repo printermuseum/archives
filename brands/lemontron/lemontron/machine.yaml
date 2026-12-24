@@ -1,0 +1,124 @@
+id: lemontron
+brand: lemontron
+name: Lemontron
+tagline: A folding upside-down printer with a printed body, 2024
+summary: A printer by James that folds up and fits in a filament box, like the Positron. The nozzle points up and the bed
+  is above it. The body is one printed part, and the extruder and power supply are inside it. There are no custom machined
+  parts, which cut the cost to about US$413. It began as a change to the JourneyMaker and became a new design. The files
+  came out on 24 December 2024. Rev E, of November 2025, has a geared extruder and much stronger cooling.
+variants:
+- id: rev-a
+  name: Rev A
+  differences: December 2024. The build guide is for this one.
+  sources: [reve, open]
+- id: rev-e
+  name: Rev E
+  differences: 20 November 2025. Extruder with a 4.5 to 1 gear, four larger fans, stiffer body.
+  sources: [end, reve]
+released:
+  value: '2024-12-24'
+  display: 24 December 2024
+  confidence: sourced
+  sources: [open]
+price:
+  value: 413
+  display: US$413 in parts
+  confidence: sourced
+  sources: [home, hadn]
+  note: Hackaday wrote "somewhat north of $400" in December 2024.
+kinematics: corexy
+frame: Printed body in one piece
+key_facts:
+- value: 180 × 180
+  label: mm print area
+- value: US$413
+  label: in parts
+- value: '1'
+  label: filament box holds it
+flags:
+  open_hardware: unknown
+  open_hardware_note: The site calls it open source and free to change. No named licence was found.
+specs:
+  build_volume:
+    value: {x: 180, y: 180, z: 165}
+    display: 180 × 180 × 165 mm
+    unit: mm
+    confidence: sourced
+    sources: [home]
+  bed_levelling:
+    value: Automatic, with a probe
+    confidence: sourced
+    sources: [home]
+  extruder:
+    value: Bowden, inside the body
+    confidence: sourced
+    sources: [home]
+  hotend:
+    value: Positron 90-degree hotend
+    confidence: sourced
+    sources: [reve]
+electronics:
+  psu:
+    value: Inside the body
+    confidence: sourced
+    sources: [home]
+electronics_note: Hackaday says a custom circuit board has to be ordered.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: A Fusion project and a 3MF file can be downloaded from the site.
+built_on:
+  relation: derived
+  name: JourneyMaker
+  note: It started as a change to the JourneyMaker by McFazio, which is a new take on the Positron. James calls the result
+    a redesign from the ground up.
+  sources: [jm, hadn]
+sources:
+- id: reve
+  title: 'Lemontron: Rev E'
+  url: https://lemontron.com/lemontron-rev-e/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: open
+  title: 'Lemontron: open source printer is ready to download'
+  url: https://lemontron.com/news/lemontron-open-source-annoucement/
+  kind: manufacturer
+  date: '2024-12-24'
+  note: Read 24 December 2026.
+- id: end
+  title: 'Lemontron: Endgame Revision'
+  url: https://lemontron.com/news/lemontron-endgame-revision-announcement/
+  kind: manufacturer
+  date: '2025-11-20'
+  note: Read 24 December 2026.
+- id: home
+  title: 'Lemontron: home page'
+  url: https://lemontron.com/
+  kind: manufacturer
+  note: Has a table that compares it with the Positron V3.2 and the JourneyMaker. Read 24 December 2026.
+- id: hadn
+  title: 'Hackaday: If Life Gives You Lemons, Build This Lemontron'
+  url: https://hackaday.com/2024/11/20/if-life-gives-you-lemons-build-this-lemontron/
+  kind: review
+  date: '2024-11-20'
+  note: Read 24 December 2026.
+- id: jm
+  title: 'Lemontron: JourneyMaker'
+  url: https://lemontron.com/news/journeymaker/
+  kind: manufacturer
+  date: '2025-01-06'
+  note: Read 24 December 2026.
+- id: hadd
+  title: 'Hackaday: Open Source Lemontron 3D Printer Is Ready To Build'
+  url: https://hackaday.com/2024/12/26/open-source-lemontron-3d-printer-is-ready-to-build/
+  kind: review
+  date: '2024-12-26'
+  note: Read 24 December 2026.
+- id: about
+  title: 'Lemontron: about'
+  url: https://lemontron.com/about/
+  kind: manufacturer
+  note: Read 24 December 2026.

@@ -1,0 +1,82 @@
+id: lisa-simpson
+brand: reprap
+name: LISA Simpson
+tagline: Arms on three screws, 2013
+summary: The second open Simpson design, built in 2013 by Nicholas Seward and students in Hot Springs, Arkansas. Three
+  fast-pitch screws stand between the plates. Nuts ride up and down them and move the arms that hold the head. The posts
+  are PVC pipe. The wiki calls it experimental.
+released:
+  value: 2013
+  confidence: sourced
+  sources: [wiki-lisa]
+price:
+  confidence: needs-source
+  note: Self-sourced. The parts list gives shop links but no total.
+predecessor: gus-simpson
+kinematics: delta
+kinematics_note: Three vertical screws move the arms, which have simple hinges and no ball joints.
+frame: Three half-inch plates on PVC pipe posts
+key_facts:
+- value: '3'
+  label: fast-pitch screws, 1 inch per turn
+- value: 200 mm
+  label: round heater
+- value: 2 inch
+  label: PVC pipe posts
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL-3.0 licence file in the repository. Designer: Nicholas Seward (ConceptFORGE). Source: github.com/NicholasSeward/ConceptFORGE,
+    folder LISA Simpson.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The specifications section of the wiki page is empty. The parts list has a round 200 mm heater.
+  bed:
+    value: Basalt plate on a round 200 mm silicone heater, 24 V
+    confidence: sourced
+    sources: [github-cf]
+  extruder:
+    value: Separate drive with a PTFE feed tube
+    confidence: sourced
+    sources: [github-cf]
+    note: The parts list says any other filament drive can be used for now.
+  homing:
+    value: Arms pushed to the top by hand
+    confidence: sourced
+    sources: [wiki-lisa]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Left to the builder on the wiki page.
+firmware:
+  mainboard:
+    name: Any firmware with X, Y and Z
+    config: A small program rewrites the G-code first. The designer used Repetier
+    confidence: sourced
+    sources: [wiki-lisa]
+model:
+  status: wanted
+  note: STL files and BOM.csv are in the LISA Simpson folder of github.com/NicholasSeward/ConceptFORGE, commit cc9d8b2ba5983f390387ecadc83c4d553883cfae.
+sources:
+- id: wiki-lisa
+  title: 'RepRap wiki: LISA Simpson'
+  url: https://reprap.org/wiki/LISA_Simpson
+  kind: community
+  note: Read 24 December 2026.
+- id: github-cf
+  title: 'GitHub: NicholasSeward/ConceptFORGE'
+  url: https://github.com/NicholasSeward/ConceptFORGE/tree/cc9d8b2ba5983f390387ecadc83c4d553883cfae
+  kind: source-code
+  date: '2015-02-06'
+  note: The file list and the two BOM.csv files, at commit cc9d8b2. Read 24 December 2026.
+- id: wiki-simpson
+  title: 'RepRap wiki: Simpson'
+  url: https://reprap.org/wiki/Simpson
+  kind: community
+  note: Read 24 December 2026.
+- id: had-helios
+  title: 'Hackaday: Hackaday Prize entry, RepRap Helios'
+  url: https://hackaday.com/2017/05/07/hackaday-prize-entry-reprap-helios/
+  kind: review
+  date: '2017-05-07'
+  note: Read 24 December 2026.

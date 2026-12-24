@@ -1,0 +1,112 @@
+id: sk-go-3
+brand: seckit
+name: SK-Go³
+aliases: [SK-Go3]
+tagline: Stacked bearings and three Z screws, August 2022
+summary: The third SK-Go. The belts now run over stacked ball bearings and are up to 10 mm wide. The X gantry is aluminium
+  or carbon fibre. A Triple-Z set gives the bed three screws, each with a joint that stops a bent screw from showing in
+  the print. SecKit sells only its own metal parts; the rest is on a public list.
+variants:
+- id: carbon
+  name: Carbon fibre gantry
+  differences: Lighter than the aluminium one, for US$40 more.
+  sources: [pgo3]
+- id: triple-z
+  name: Triple-Z
+  differences: Three separate Z screws, so the printer can level its own bed.
+  sources: [pgo3]
+released:
+  value: 2022-08
+  display: August 2022
+  confidence: sourced
+  sources: [home]
+price:
+  value: 99
+  display: US$99 for the aluminium X and Y parts
+  confidence: sourced
+  sources: [pgo3]
+  note: The carbon fibre set is US$139, the full Triple-Z US$119 and the cast bed set US$89. Seen on 24 December 2026.
+predecessor: sk-go-2
+kinematics: corexy
+frame: 2020 and 2040 aluminium extrusion
+key_facts:
+- value: US$99
+  label: X and Y parts
+- value: 6.35 mm
+  label: cast bed
+- value: '3'
+  label: Z screws, by choice
+flags:
+  open_hardware: partial
+  open_hardware_note: SecKit shares files for the printed parts, manuals and firmware settings at github.com/SecKit/SK-Go_SK-Mini.
+    No licence is given.
+specs:
+  build_volume:
+    value: {x: 310, y: 310, z: 350}
+    display: 310 × 310 × 350 mm
+    unit: mm
+    confidence: sourced
+    sources: [home, pgo3]
+    note: It can be larger if the builder cuts longer profiles.
+  bed:
+    value: MIC-6 cast aluminium, 330 × 330 × 6.35 mm, with a 400 W mains heater
+    confidence: sourced
+    sources: [pgo3]
+  extruder:
+    value: BMG, or the builder's choice
+    confidence: sourced
+    sources: [bom3]
+  weight:
+    value: 16
+    display: About 16 kg
+    unit: kg
+    confidence: sourced
+    sources: [pgo3]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR V1.3, or the builder's choice
+    confidence: sourced
+    sources: [bom3]
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2209
+    confidence: sourced
+    sources: [bom3]
+  psu:
+    value: Mean Well, 24 V, 200 W
+    confidence: sourced
+    sources: [bom3]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: SecKit gives a STEP file of the bed on its shop page. The files in the repository are for the SK-Go².
+sources:
+- id: pgo3
+  title: 'SecKit shop: SK-Go³ Essential Kit'
+  url: https://seckit3dp.design/price/sk-go
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: home
+  title: 'SecKit: home page'
+  url: https://seckit3dp.design/
+  kind: manufacturer
+  note: Sizes, frames and launch months of the printers on sale. Read 24 December 2026.
+- id: bom3
+  title: SK-Go³ BOM list
+  url: https://docs.google.com/spreadsheets/d/1bCrU8cPFiklvQ25lt26oGqoYkCtcPoMWwFsFi49lv90/edit
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: wiki
+  title: SecKit wiki
+  url: https://sites.google.com/view/seckit-wiki/
+  kind: manufacturer
+  note: The list of manuals and printers. Read 24 December 2026.
+- id: ghgo
+  title: 'GitHub: SecKit/SK-Go_SK-Mini'
+  url: https://github.com/SecKit/SK-Go_SK-Mini
+  kind: source-code
+  date: '2024-07-28'
+  note: Read me file and list of folders. Read 24 December 2026.

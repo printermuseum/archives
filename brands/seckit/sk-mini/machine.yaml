@@ -1,0 +1,117 @@
+id: sk-mini
+brand: seckit
+name: SK-Mini
+tagline: The small sister of the SK-Go, 2019
+summary: A CoreXY kit with the same parts as the SK-Go in a smaller frame. It prints 220 × 220 mm and stands on a footprint
+  of 41 by 38 cm. It came with the board, screen, extruder and hotend. The bed heater runs on 24 V. By September 2020 SecKit
+  had stopped selling it.
+released:
+  value: 2019-10
+  display: On sale by 23 October 2019
+  confidence: sourced
+  sources: [pgo]
+price:
+  confidence: needs-source
+  note: The page works out the price in the browser and shows none in the saved text.
+kinematics: corexy
+frame: 2020 aluminium extrusion, black or silver
+key_facts:
+- value: 220 × 220
+  label: mm bed
+- value: 10 kg
+  label: weight
+- value: '2019'
+  label: on sale
+flags:
+  open_hardware: partial
+  open_hardware_note: SecKit shares files for the printed parts, manuals and firmware settings at github.com/SecKit/SK-Go_SK-Mini.
+    No licence is given.
+specs:
+  build_volume:
+    value: {x: 220, y: 220, z: 250}
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources: [pgo]
+    note: Or 300 mm high, by choice.
+  bed:
+    value: Aluminium, 3 mm, with a 24 V heater
+    confidence: sourced
+    sources: [pgo]
+  bed_levelling:
+    value: Automatic, with force sensors under the bed
+    confidence: sourced
+    sources: [pgo]
+  extruder:
+    value: Clone of the E3D Titan
+    confidence: sourced
+    sources: [pgo]
+  hotend:
+    value: E3D V6
+    confidence: sourced
+    sources: [pgo]
+  weight:
+    value: 10
+    display: About 10 kg
+    unit: kg
+    confidence: sourced
+    sources: [pgo]
+  footprint:
+    value: {width: 410, depth: 380, height: 350}
+    display: 410 × 380 × 350 mm
+    unit: mm
+    confidence: sourced
+    sources: [pgo]
+    note: Without levers and screen.
+electronics:
+  mainboard:
+    value: BigTreeTech SKR V1.3
+    confidence: sourced
+    sources: [pgo]
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2130
+    confidence: sourced
+    sources: [pgo]
+  display:
+    value: 12864 LCD
+    confidence: sourced
+    sources: [pgo]
+  psu:
+    value: Mean Well, 350 W
+    confidence: sourced
+    sources: [pgo]
+firmware:
+  mainboard:
+    name: Marlin
+    config: Marlin 2.0
+    confidence: sourced
+    sources: [pgo]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: The repository is named after this printer too, but the files there now are for the later SK-Go².
+sources:
+- id: pgo
+  title: 'SecKit shop: SK-Go and SK-Mini'
+  url: https://seckit3dp.design/price/sk-go
+  archived_url: https://web.archive.org/web/20191023133957/https://seckit3dp.design/price/sk-go
+  kind: manufacturer
+  date: '2019-10-23'
+  note: Read 24 December 2026.
+- id: pgo1
+  title: 'SecKit shop: SK-Go, no longer sold'
+  url: https://seckit3dp.design/price/sk-go1
+  archived_url: https://web.archive.org/web/20200922150049/https://seckit3dp.design/price/sk-go1
+  kind: manufacturer
+  date: '2020-09-22'
+  note: Says the SK-Go was inspired by core[X,Y] and the BLV mgn Cube. Read 24 December 2026.
+- id: ghgo
+  title: 'GitHub: SecKit/SK-Go_SK-Mini'
+  url: https://github.com/SecKit/SK-Go_SK-Mini
+  kind: source-code
+  date: '2024-07-28'
+  note: Read me file and list of folders. Read 24 December 2026.

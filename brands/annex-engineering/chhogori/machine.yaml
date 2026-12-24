@@ -1,0 +1,102 @@
+id: chhogori
+brand: annex-engineering
+name: Chhogori (K2)
+aliases: [K2]
+tagline: The K1 with a bed that moves and a gantry that stays, 2020
+summary: The sister of the Masherbrum (K1). It has the same four motors and 20 mm belts for X and Y, but the gantry stays
+  at the top and the bed moves up and down. It is closed, and the builder picks a size from about 250 mm to 500 mm. An open
+  version, the Basecamp Edition, had narrower belts and ended in November 2021. Work on the K2 ended in April 2024.
+variants:
+- id: summit
+  name: Summit Edition
+  differences: The closed printer. The name was used in the releases up to 2021.
+  sources: [k2]
+- id: basecamp
+  name: Basecamp Edition
+  differences: Open, with 12 mm belts and more printed parts. Ended on 29 November 2021.
+  sources: [bc]
+released:
+  value: '2020-10-14'
+  display: 14 October 2020 (release 1)
+  confidence: sourced
+  sources: [k2]
+  note: The first test version is from 5 March 2020.
+price:
+  confidence: needs-source
+  note: No price is given in the read me file. The parts list is a spreadsheet that did not open without a sign-in.
+kinematics: other
+kinematics_note: Two motors pull the X axis and two pull the Y axis, each with a short belt. The page calls it a new design
+  after the Hypercube Overkill project. The bed moves in Z.
+frame: 2020, 2040 and 4040 aluminium extrusion, closed, not heated
+key_facts:
+- value: '4'
+  label: XY motors
+- value: 20 mm
+  label: belts
+- value: 250–500
+  label: mm cube sizes
+flags:
+  open_hardware: partial
+  open_hardware_note: Its own licence. You may build, change and share the design for no money. You may not sell it.
+specs:
+  build_volume:
+    value: {x: 250, y: 250, z: 250}
+    display: 250 × 250 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources: [k2]
+    note: The size in the parts list. About 250 to 500 mm is possible.
+  bed:
+    value: Mains heater
+    confidence: sourced
+    sources: [k2]
+  extruder:
+    value: Direct drive, Sherpa Mini
+    confidence: sourced
+    sources: [k2]
+  hotend:
+    confidence: needs-source
+    note: The read me file names many hotends and does not set one.
+electronics:
+  mainboard:
+    value: FYSETC Spider or S6, with a BigTreeTech expander board
+    confidence: sourced
+    sources: [k2]
+  psu:
+    value: 24 V, or 48 V by choice
+    confidence: sourced
+    sources: [k2]
+  motion:
+    value: 20 mm 2GT belts; MGN12H and MGN15H linear rails; belts with 20:1 worm drives on Z
+    confidence: sourced
+    sources: [k2]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [k2]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD, STL files and drawings are in the repository.
+sources:
+- id: k2
+  title: 'GitHub: Annex-Engineering/Chhogori-K2'
+  url: https://github.com/Annex-Engineering/Chhogori-K2
+  kind: source-code
+  date: '2024-04-17'
+  note: Read me file, releases and list of files. Read 24 December 2026.
+- id: bc
+  title: 'GitHub: Annex-Engineering/Chhogori-K2-Basecamp-Edition'
+  url: https://github.com/Annex-Engineering/Chhogori-K2-Basecamp-Edition
+  kind: source-code
+  date: '2021-11-29'
+  note: Read me file. Read 24 December 2026.
+- id: lic
+  title: 'GitHub: Annex-Engineering/ANNEX-Engineering-License-Agreement'
+  url: https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement
+  kind: source-code
+  note: The licence text. Read 24 December 2026.

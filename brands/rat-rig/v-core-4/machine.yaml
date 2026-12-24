@@ -1,0 +1,127 @@
+id: v-core-4
+brand: rat-rig
+name: V-Core 4
+aliases: [V-Core 4.0]
+tagline: One frame, three ways to move, 2024
+summary: 'A CoreXY kit on milled 3030 profiles that line themselves up. One frame takes three setups: plain CoreXY, a hybrid
+  with two more motors on the Y axis, and two separate print heads. Going from one to the next is an add-on, not a rebuild.
+  Reservations opened in 2024 with a wait of 12 weeks or more. The 300 mm kit cost €1,199.99 before tax.'
+variants:
+- id: hybrid
+  name: Hybrid
+  differences: Two more motors for the Y axis. Rat Rig says this doubles the acceleration on Y.
+  sources: [shop-vc4, docs-vc4]
+- id: idex
+  name: IDEX
+  differences: Two print heads that move on their own. Needs the hybrid kit.
+  sources: [shop-vc4-oct, docs-vc4]
+released:
+  value: '2024'
+  display: '2024'
+  confidence: sourced
+  sources: [shop-vc4]
+  note: The reservation page has a note of 3 May 2024. By October 2024 kits could be ordered, with a wait of 6 weeks.
+price:
+  value: 1199.99
+  display: €1,199.99 for the 300 mm kit, without tax
+  confidence: sourced
+  sources: [shop-vc4]
+  note: €1,349.99 for 400 mm and €1,499.99 for 500 mm. In October 2024 the 300 mm kit was shown at €1,476.00.
+predecessor: v-core-3-1
+kinematics: corexy
+kinematics_note: The hybrid and IDEX add-ons turn it into a hybrid CoreXY.
+frame: Milled 3030 T-slot aluminium with quick connectors and a steel base plate
+key_facts:
+- value: '3'
+  label: setups on one frame
+- value: €1,199.99
+  label: 300 mm kit, before tax
+- value: 300–500 mm
+  label: cube
+flags:
+  open_hardware: partial
+  open_hardware_note: 'CC BY-NC-SA 4.0. Rat Rig grants licences for commercial use on request. Designer: Rat Rig. The files
+    are on its wiki; no public repository of the whole design was found.'
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 300}
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-vc4-oct]
+    note: Also 400 mm and 500 mm cubes.
+  bed:
+    value: Milled cast plate with a mains heater mat and a PEI steel sheet
+    confidence: sourced
+    sources: [shop-vc4]
+    note: 6 mm thick on the 300, 8 mm on the 400 and 500.
+  filament:
+    confidence: needs-source
+    note: The pages read name the extruder and hotend but not the filament size.
+  extruder:
+    value: LDO Orbiter V2.0
+    confidence: sourced
+    sources: [shop-vc4]
+  hotend:
+    value: Phaetus Rapido 2.0 Plus UHF
+    confidence: sourced
+    sources: [shop-vc4]
+electronics:
+  mainboard:
+    value: BigTreeTech Octopus V1.1
+    confidence: sourced
+    sources: [shop-vc4]
+    note: With an EBB42 board on the print head.
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2209
+    confidence: sourced
+    sources: [shop-vc4]
+  probe:
+    value: Beacon Rev H
+    confidence: sourced
+    sources: [shop-vc4, docs-vc4]
+  psu:
+    value: 24 V, 250 W, no fan
+    confidence: sourced
+    sources: [shop-vc4]
+firmware:
+  mainboard:
+    name: Klipper
+    config: RatOS 2.1, on a Raspberry Pi 4
+    confidence: sourced
+    sources: [docs-vc4, shop-vc4-oct]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: Rat Rig links a bill of materials, a CAD model and STL files from its documentation. They were not opened.
+sources:
+- id: shop-vc4
+  title: 'Rat Rig shop: V-Core 4, reservations and price list'
+  url: https://ratrig.com/3d-printers/v-core-4-category/v-core-4-printer-kits/vcore4-configurable.html
+  archived_url: https://web.archive.org/web/20240605172800/https://ratrig.com/3d-printers/v-core-4-category/v-core-4-printer-kits/vcore4-configurable.html
+  kind: manufacturer
+  date: '2024-05-03'
+  note: Read 24 December 2026.
+- id: docs-vc4
+  title: 'Rat Rig docs: V-Core 4'
+  url: https://docs.ratrig.com/product-details/v-core4
+  archived_url: https://web.archive.org/web/20240805212036/https://docs.ratrig.com/product-details/v-core4
+  kind: manufacturer
+  date: '2024-08-05'
+  note: Read 24 December 2026.
+- id: shop-vc4-oct
+  title: 'Rat Rig shop: V-Core 4.0, pre-configured kit'
+  url: https://ratrig.com/3d-printers/v-core-4-category/v-core-4-printer-kits/rat-rig-v-core-4-0-all-sizes-pre-configured-kit.html
+  archived_url: https://web.archive.org/web/20241004010327/https://ratrig.com/3d-printers/v-core-4-category/v-core-4-printer-kits/rat-rig-v-core-4-0-all-sizes-pre-configured-kit.html
+  kind: manufacturer
+  date: '2024-10-04'
+  note: Read 24 December 2026.
+- id: wiki-rr
+  title: Rat Rig wiki
+  url: https://wiki.ratrig.com/
+  kind: manufacturer
+  note: The home page and its licence. The old project addresses now lead here. Read 24 December 2026.

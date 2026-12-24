@@ -1,0 +1,127 @@
+id: jubilee
+brand: jubilee
+name: Jubilee
+tagline: An open tool-changing machine to build yourself, 2019
+summary: A motion machine by Sonya Vasquez that changes tools by itself. The tools wait in a rack at the front and lock
+  onto the carriage. It comes set up for printing with several materials and for drawing with pens; others have added tools
+  for lab work. Tool plates by E3D fit as well. The bed stands on three points that the machine can level, and it lifts
+  off. Most parts can be printed at home; three parts must be machined. The designer puts the parts at about US$1,400, plus
+  US$200 for each extruder.
+variants:
+- id: v1-0
+  name: '1.0'
+  differences: First version.
+  sources: [vers]
+- id: v2-0
+  name: 2.0 and 2.0.1
+  differences: Second version.
+  sources: [vers]
+- id: v2-1
+  name: '2.1'
+  differences: 29 May 2020. The specifications here are for 2.1.
+  sources: [gh, specs]
+- id: v2-2
+  name: '2.2'
+  differences: From 2 December 2020. The last release, 2.2.2, is from 16 October 2021.
+  sources: [gh]
+released:
+  value: '2019-11-14'
+  display: 14 November 2019
+  confidence: sourced
+  sources: [had]
+price:
+  value: 1400
+  display: About US$1,400 in parts
+  confidence: sourced
+  sources: [specs]
+  note: Bought part by part. Each extruder tool is about US$200 more.
+kinematics: corexy
+frame: Aluminium extrusion
+key_facts:
+- value: '4'
+  label: extruder tools fit
+- value: 300 mm
+  label: cube
+- value: US$1,400
+  label: in parts
+flags:
+  open_hardware: full
+  open_hardware_note: Creative Commons BY 4.0.
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 300}
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [specs]
+    note: With the default extruder. The height can be changed.
+  bed:
+    value: Machined plate that lifts off, on kinematic mounts
+    confidence: sourced
+    sources: [specs, parts]
+  bed_levelling:
+    value: Automatic, on three points
+    confidence: sourced
+    sources: [specs]
+  extruder:
+    value: Direct drive; one on each tool
+    confidence: sourced
+    sources: [specs]
+  max_speed:
+    value: 500
+    display: 500 mm/s for travel (30,000 mm/min)
+    unit: mm/s
+    confidence: sourced
+    sources: [specs]
+    note: 20,000 to 30,000 mm/min, depending on motors and cooling.
+electronics:
+  mainboard:
+    value: Duet
+    confidence: sourced
+    sources: [specs]
+  motion:
+    value: Two belts, one above the other, that never cross
+    confidence: sourced
+    sources: [specs]
+electronics_note: 'Three parts have to be machined: the bed plate, the crossbar and the lock of the tool changer. The wiki
+  notes that the machine is hard to close in, because the crossbar sticks out of the frame.'
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and SolidWorks files of the whole machine are in the repository.
+sources:
+- id: vers
+  title: 'Jubilee wiki: versions'
+  url: https://jubilee3d.com/index.php?title=Versions
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: gh
+  title: 'GitHub: machineagency/jubilee'
+  url: https://github.com/machineagency/jubilee
+  kind: source-code
+  date: '2023-01-05'
+  note: Changelog, licence file, releases and list of folders. Read 24 December 2026.
+- id: specs
+  title: 'Jubilee wiki: specs'
+  url: https://jubilee3d.com/index.php?title=Specs
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: had
+  title: 'Hackaday: Jubilee, a toolchanging homage to 3D printer hackers everywhere, by Sonya Vasquez'
+  url: https://hackaday.com/2019/11/14/jubilee-a-toolchanging-homage-to-3d-printer-hackers-everywhere/
+  kind: manufacturer
+  date: '2019-11-14'
+  note: Written by the designer. Read 24 December 2026.
+- id: parts
+  title: 'Jubilee wiki: getting parts'
+  url: https://jubilee3d.com/index.php?title=Getting_Parts
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: faq
+  title: 'Jubilee wiki: frequently asked questions'
+  url: https://jubilee3d.com/index.php?title=FAQs
+  kind: manufacturer
+  note: Read 24 December 2026.

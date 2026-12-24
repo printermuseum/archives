@@ -1,0 +1,102 @@
+id: mendelmax-3
+brand: reprap
+name: MendelMax 3
+tagline: Maker's Tool Works kit in sheet metal, November 2014
+summary: The third MendelMax, announced by Maker's Tool Works on 26 November 2014. It has powder-coated sheet metal parts
+  on V-slot extrusion, and every axis runs on wheels. Tom's 3D built one in 13.5 hours. The review praised the mechanics
+  and found missing parts, thin instructions and open mains wiring under the frame. It said the design was not open source
+  at the time, unlike the two before it.
+variants:
+- id: single
+  name: Single extruder
+  differences: US$1,495.
+  sources: [toms-mm3]
+- id: dual
+  name: Dual extruder
+  differences: US$1,645, with two E3D v6 hot ends.
+  sources: [toms-mm3]
+released:
+  value: '2014-11-26'
+  display: 26 November 2014, announced
+  confidence: sourced
+  sources: [mm3-announce]
+price:
+  value: 1495
+  display: US$1,495 single, US$1,645 dual (May 2015)
+  confidence: sourced
+  sources: [toms-mm3]
+  note: The maker said it cost US$100 less than the MendelMax 2.
+predecessor: mendelmax-2
+kinematics: cartesian-bed-y
+kinematics_note: The review describes the bed platform and a Z axis on two spindles, and calls the layout that of the high-end
+  RepRaps. It does not use the word Cartesian.
+frame: Powder-coated sheet metal and V-slot extrusion
+key_facts:
+- value: 250 × 315 × 200
+  label: build volume, mm, about
+- value: 13.5 hours
+  label: to build, in one review
+- value: US$1,495
+  label: single extruder
+flags:
+  open_hardware: unknown
+  open_hardware_note: Tom's 3D wrote in May 2015 that it was not an open source design at that point.
+specs:
+  build_volume:
+    value: {x: 250, y: 315, z: 200}
+    display: About 250 × 315 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [toms-mm3]
+    note: The review says "almost 200" mm high. It had the dual version.
+  bed:
+    value: Glass on an aluminium spreader with a Kapton heater, 24 V
+    confidence: sourced
+    sources: [toms-mm3]
+  bed_levelling:
+    value: 'By hand: one fixed and two adjustable clamps, reached from below'
+    confidence: sourced
+    sources: [toms-mm3]
+  hotend:
+    value: E3D v6
+    confidence: sourced
+    sources: [toms-mm3]
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo
+    confidence: sourced
+    sources: [toms-mm3]
+  psu:
+    value: 24 V
+    confidence: sourced
+    sources: [toms-mm3]
+electronics_note: Open mains wiring under the frame, within reach of fingers, on the kit Tom's 3D built in May 2015. The
+  instructions did not mention covering it.
+firmware:
+  mainboard:
+    name: Marlin
+    config: A version changed by the maker, with a second small board for the LED strips
+    confidence: sourced
+    sources: [toms-mm3]
+workflow:
+- step: Host
+  text: A licensed Repetier-Host from Maker's Tool Works, with a Slic3r profile.
+  alive: false
+workflow_note: The maker's site is offline, so its download is marked as gone. The Slic3r profile also works by itself,
+  according to the review.
+model:
+  status: wanted
+  note: No maker's CAD was found on the pages read.
+sources:
+- id: toms-mm3
+  title: 'Tom''s 3D: Review, the Makertoolworks MendelMax 3'
+  url: https://toms3d.org/2015/05/27/review-the-makertoolworks-mendelmax-3/
+  kind: review
+  date: '2015-05-27'
+  note: Built from a review kit with two hot ends. Read 24 December 2026.
+- id: mm3-announce
+  title: 'Maker''s Tool Works: Announcing the MendelMax 3 (archived 29 November 2014)'
+  url: https://web.archive.org/web/20141129032816/http://www.makerstoolworks.com:80/announcing-mendel-max-3/
+  kind: manufacturer
+  date: '2014-11-26'
+  note: Read 24 December 2026.

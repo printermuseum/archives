@@ -1,0 +1,107 @@
+id: hevort
+brand: hevort
+name: HevORT
+tagline: CoreXY with a bed that levels itself on three ball screws
+summary: A large CoreXY printer to build yourself, designed by MirageC. The bed stands on three ball screws, each with its
+  own motor, so the printer can tilt it level. The motors sit at the back, outside the hot part of the machine, and the
+  front is open. The builder picks the size, from about 315 mm to 615 mm, and one of four XY gantries. MirageC had built
+  a HyperCube Evolution first and started from the changes made to it.
+variants:
+- id: std
+  name: STD gantry
+  differences: 6 mm belts.
+  sources: [comp]
+- id: ht
+  name: HT gantry
+  differences: 6 mm belts, pulleys with a 5 mm bore.
+  sources: [comp]
+- id: hd
+  name: HD gantry
+  differences: 9 mm belts and MGN12H rails, for NEMA 17 or NEMA 23 motors or servos. The print area is about 35 mm smaller.
+  sources: [comp]
+- id: spawd
+  name: SPAWD gantry
+  differences: Four motors and a short belt path.
+  sources: [comp]
+released:
+  value: '2020-03-15'
+  display: March 2020 (repository started)
+  confidence: sourced
+  sources: [gh]
+price:
+  confidence: needs-source
+  note: No price is given in the repository or the documentation pages that were read.
+kinematics: corexy
+frame: Aluminium extrusion; a calculator gives the lengths for each size
+key_facts:
+- value: '3'
+  label: bed motors
+- value: 315–615
+  label: mm cube sizes
+- value: '4'
+  label: XY gantries
+flags:
+  open_hardware: full
+  open_hardware_note: 'The repository holds two licence files that differ: LICENSE is the GPL 3.0 and LICENSE.md is Creative
+    Commons BY-NC 4.0.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Set by the builder. The guide names sizes from a 315 mm to a 615 mm cube and calls 415 mm the best balance.
+  bed_levelling:
+    value: The printer tilts the bed with three motors
+    confidence: sourced
+    sources: [intro]
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources: [intro]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The builder chooses. The guide covers Duet boards, and says at least six motor drivers are needed.
+  motion:
+    value: Linear rails; three ball screws lift the bed
+    confidence: sourced
+    sources: [intro, comp]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository, for each gantry.
+built_on:
+  relation: derived
+  name: HyperCube Evolution
+  machine: hypercube-evolution/hypercube-evolution
+  note: MirageC built a 300 mm HyperCube Evolution, then changed it. The name stands for Hypercube Evolution Olivier RT.
+  sources: [intro]
+sources:
+- id: comp
+  title: 'HevORT documentation: component selection'
+  url: https://github.com/MirageC79/HevORT/blob/c17c4e8344f55450bd1ffb4825a4d5f7f6487a2d/docs/pages/component-selection.md
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: gh
+  title: 'GitHub: MirageC79/HevORT'
+  url: https://github.com/MirageC79/HevORT
+  kind: source-code
+  date: '2024-09-18'
+  note: Read me file, both licence files and list of files. The repository was started on 15 March 2020. Read 24 December
+    2026.
+- id: intro
+  title: 'HevORT documentation: introduction'
+  url: https://github.com/MirageC79/HevORT/blob/c17c4e8344f55450bd1ffb4825a4d5f7f6487a2d/docs/pages/intro.md
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: size
+  title: 'HevORT documentation: printer size'
+  url: https://github.com/MirageC79/HevORT/blob/c17c4e8344f55450bd1ffb4825a4d5f7f6487a2d/docs/pages/printer-size.md
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: docs
+  title: HevORT documentation
+  url: https://docs.hevort.com/
+  kind: manufacturer
+  note: Read 24 December 2026.

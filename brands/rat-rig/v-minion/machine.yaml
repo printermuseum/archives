@@ -1,0 +1,104 @@
+id: v-minion
+brand: rat-rig
+name: V-Minion
+tagline: A small bed-slinger on 3060 profiles, 2021
+summary: A small and stiff printer with a bed that moves on Y. Linear rails guide all three axes and a printed case holds
+  the electronics. It prints a 180 mm cube. The files came out at the end of 2021. It uses the EVA print head by Paweł Kucmus,
+  so it takes many extruders and hotends.
+released:
+  value: 2021-12
+  display: December 2021
+  confidence: sourced
+  sources: [gh-minion]
+  note: First files on 26 December 2021. The project page was in the Internet Archive by 6 January 2022.
+price:
+  value: 210.99
+  display: €210.99 for the mechanical kit, March 2023
+  confidence: sourced
+  sources: [shop-minion]
+  note: On offer at €158.25 that day. Electronics, motors, bed heater and printed parts cost extra.
+kinematics: cartesian-bed-y
+frame: Black 3060 T-slot aluminium
+key_facts:
+- value: 180 mm
+  label: cube
+- value: '3060'
+  label: aluminium frame
+- value: €210.99
+  label: mechanical kit
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC-SA 4.0. Designer: Rat Rig. Source: github.com/Rat-Rig/V-Minion.'
+specs:
+  build_volume:
+    value: {x: 180, y: 180, z: 180}
+    display: 180 × 180 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [gh-minion]
+  bed:
+    value: Milled cast plate, 5 mm, with a 24 V 180 W heater mat
+    confidence: sourced
+    sources: [gh-minion, shop-minion]
+  extruder:
+    value: LGX Lite
+    confidence: sourced
+    sources: [shop-minion]
+    note: An extra in the configurable kit.
+  hotend:
+    value: Phaetus Dragonfly BMO
+    confidence: sourced
+    sources: [shop-minion]
+    note: An extra in the configurable kit.
+electronics:
+  mainboard:
+    value: BigTreeTech SKRat 1.0, SKR 2 or Octopus 1.1
+    confidence: sourced
+    sources: [gh-minion]
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2209
+    confidence: sourced
+    sources: [shop-minion]
+    note: For the Octopus board.
+  motion:
+    value: Three NEMA 17 motors, without the extruder
+    confidence: sourced
+    sources: [shop-minion]
+    note: LDO-42STH40-1684AC.
+  probe:
+    value: Inductive probe
+    confidence: sourced
+    sources: [shop-minion]
+  psu:
+    value: 24 V, 350 W
+    confidence: sourced
+    sources: [shop-minion]
+firmware:
+  mainboard:
+    name: Klipper
+    config: RatOS, on a Raspberry Pi
+    confidence: sourced
+    sources: [gh-minion]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and STL files of the printed parts and panels, commit 6811558082d6a1797dac160ca027692cd7904a4b. The parts list
+    is docs/src/bom/vminion_20042023_1212.csv. The whole model was shared on Fusion 360.
+sources:
+- id: gh-minion
+  title: 'GitHub: Rat-Rig/V-Minion, documentation and parts lists'
+  url: https://github.com/Rat-Rig/V-Minion
+  kind: source-code
+  date: '2023-04-20'
+  note: Read 24 December 2026.
+- id: shop-minion
+  title: 'Rat Rig shop: V-Minion, configurable kit'
+  url: https://ratrig.com/3d-printers/rat-rig-kits/vminion-configurable.html
+  archived_url: https://web.archive.org/web/20230315053709/https://ratrig.com/3d-printers/rat-rig-kits/vminion-configurable.html
+  kind: manufacturer
+  date: '2023-03-15'
+  note: Read 24 December 2026.

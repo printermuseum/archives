@@ -1,0 +1,131 @@
+id: folger-tech-2020-i3
+brand: reprap
+name: Folger Tech 2020 i3
+aliases: [Folger Tech RepRap 2020 Prusa i3]
+tagline: A US$270 i3 kit on aluminium extrusion, May 2015
+summary: A Prusa i3 kit by Folger Technologies on a frame of 20 mm aluminium extrusion. It was due to ship after 20 May
+  2015 at US$269.99. The buyer adds a glass plate. Make reviewed it in the test for its 2017 guide. It liked the heated
+  bed at this price. It found the print quality lacking with the maker's settings and much better with a plain i3 profile,
+  and said a fan to cool the print was badly needed for PLA.
+released:
+  value: '2015-05-20'
+  display: Kits to ship after 20 May 2015
+  confidence: sourced
+  sources: [folger-2020]
+price:
+  value: 269.99
+  display: US$269.99
+  confidence: sourced
+  sources: [folger-2020]
+  note: Make gives US$270 in 2017.
+kinematics: cartesian-bed-y
+kinematics_note: 'An i3 layout: the maker calls it a 2020 Prusa i3 and gives the bed its own stronger motor.'
+frame: 20 mm aluminium extrusion, with acrylic and steel mounts
+key_facts:
+- value: US$269.99
+  label: at launch
+- value: 20 mm
+  label: aluminium extrusion
+- value: 360 W
+  label: power supply
+flags:
+  open_hardware: partial
+  open_hardware_note: Make lists it as open hardware with no licence given.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value: {x: 200, y: 200, z: 150}
+      display: 200 × 200 × 150 mm
+      sources: [make-folger]
+    - value: {x: 203, y: 203, z: 178}
+      display: 8 × 8 × 7 in
+      sources: [folger-2020]
+  bed:
+    value: Heated, 12/24 V, sold without a build surface
+    confidence: sourced
+    sources: [folger-2020, make-folger]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [folger-2020, make-folger]
+  extruder:
+    value: Direct drive with moulded parts
+    confidence: sourced
+    sources: [folger-2020]
+  max_hotend_temp:
+    value: 230
+    display: 230 °C
+    unit: °C
+    confidence: sourced
+    sources: [make-folger, folger-2020]
+  max_bed_temp:
+    confidence: disputed
+    values:
+    - value: 120
+      display: 120 °C
+      sources: [make-folger]
+    - value: 110
+      display: 110 °C
+      sources: [folger-2020]
+      note: 'In the maker''s safety text: the temperature it runs at.'
+  homing:
+    value: Three end stop boards with an LED
+    confidence: sourced
+    sources: [folger-2020]
+  connectivity:
+    confidence: disputed
+    values:
+    - value: USB; SD card with the optional screen
+      sources: [folger-2020]
+      note: The screen with card reader was sold separately in 2015.
+    - value: SD card and a screen with a knob
+      sources: [make-folger]
+      note: The machine tested in 2017.
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega 2560 R3 clone
+    confidence: sourced
+    sources: [folger-2020]
+  drivers:
+    value: stepstick
+    display: Plug-in A4988
+    confidence: sourced
+    sources: [folger-2020]
+  motion:
+    value: Five NEMA 17 motors, a stronger one for the bed
+    confidence: sourced
+    sources: [folger-2020]
+  psu:
+    value: 12 V, 30 A, 360 W
+    confidence: sourced
+    sources: [folger-2020]
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources: [make-folger]
+model:
+  status: wanted
+  note: No CAD from the maker was found on the pages read. The maker's build guide was a Google Drive folder.
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: '"A take on the classic Prusa i3", according to Make, and sold under that name.'
+  sources: [make-folger, folger-2020]
+sources:
+- id: folger-2020
+  title: 'Folger Tech: RepRap 2020 Prusa i3 full aluminum kit (archived 18 May 2015)'
+  url: https://web.archive.org/web/20150518112135/http://folgertech.com:80/collections/2020-beam/products/folger-tech-reprap-2020-prusa-i3-full-aluminum-3d-printer-kit
+  kind: manufacturer
+  date: '2015-05-18'
+  note: Read 24 December 2026.
+- id: make-folger
+  title: 'Make: Reviewed, Folger Tech 2020 Prusa i3'
+  url: https://makezine.com/products/3dprinters/2020-prusa-i3/
+  kind: review
+  date: '2017-02-14'
+  note: Read 24 December 2026.

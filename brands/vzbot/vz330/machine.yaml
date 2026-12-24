@@ -1,0 +1,104 @@
+id: vz330
+brand: vzbot
+name: Vz330
+tagline: The first VzBot, a fast CoreXY with a 330 mm bed
+summary: A CoreXY printer by Simon Vez, made for speed. It started from the frame of the Tronxy X5S or X5SA; later builders
+  make the frame from new aluminium extrusion. The bed is 330 mm square and the top cover lifts off. It can be built with
+  printed parts, or from a kit by Mellow with machined aluminium parts. The team put the cost at US$800 to US$1,500 in early
+  2022.
+variants:
+- id: printed
+  name: Printed version
+  differences: Most parts are printed. The builder finds the rest.
+  sources: [which, p330]
+- id: mellow
+  name: Mellow kit
+  differences: A kit with machined aluminium parts.
+  sources: [which, kit]
+released:
+  value: '2021-10-22'
+  display: 22 October 2021 (first release on GitHub)
+  confidence: sourced
+  sources: [g330]
+price:
+  value: 1000
+  display: About US$1,000 in parts
+  confidence: sourced
+  sources: [faq]
+  note: An average build in early 2022. A careful buyer paid about US$800; one with aluminium parts and 48 V paid about
+    US$1,500. Panels were US$100 to US$150 more.
+kinematics: corexy
+frame: 2020 and 2040 aluminium extrusion
+key_facts:
+- value: 330 × 330
+  label: mm bed
+- value: US$1,000
+  label: parts, 2022
+- value: '2021'
+  label: first release
+flags:
+  open_hardware: partial
+  open_hardware_note: Creative Commons BY-NC 4.0 for the design. The footer of the documentation site says BY-NC-SA 4.0.
+    The aluminium parts are not open source.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The bed is 330 × 330 mm. No height is given on the pages that were read.
+  bed:
+    value: 330 × 330 mm; the Mellow kit has a 750 W silicone heater
+    confidence: sourced
+    sources: [p330, kit]
+electronics:
+  mainboard:
+    value: Mellow Fly Super8 Pro in the Mellow kit
+    confidence: sourced
+    sources: [kit]
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2209 in the Mellow kit
+    confidence: sourced
+    sources: [kit]
+  psu:
+    value: 24 V and 48 V supplies in the Mellow kit
+    confidence: sourced
+    sources: [kit]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD and STL files of the printed parts are in the repository.
+built_on:
+  relation: derived
+  name: Tronxy X5S and X5SA
+  machine: tronxy/x5s
+  note: The first builds used the frame of an X5S or X5SA.
+  sources: [p330]
+sources:
+- id: which
+  title: 'VzBot documentation: which VzBot do I want?'
+  url: https://docs.vzbot.org/general/misc-info/which-vzbot
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: p330
+  title: 'VzBot documentation: Vz330 printed version'
+  url: https://docs.vzbot.org/vz330_printed
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: kit
+  title: 'VzBot documentation: Vz330 Mellow kit contents'
+  url: https://docs.vzbot.org/vz330_mellow/kit_contents
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: g330
+  title: 'GitHub: VzBoT3D/VzBoT-Vz330'
+  url: https://github.com/VzBoT3D/VzBoT-Vz330
+  kind: source-code
+  date: '2025-10-08'
+  note: Read me file, releases and list of files. First release, 1.1 CU1, on 22 October 2021. Read 24 December 2026.
+- id: faq
+  title: 'VzBot documentation: frequently asked questions'
+  url: https://docs.vzbot.org/faq
+  kind: manufacturer
+  note: Read 24 December 2026.

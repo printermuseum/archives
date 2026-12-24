@@ -1,0 +1,105 @@
+id: helios
+brand: reprap
+name: Helios
+aliases: [RepRap HELIOS]
+tagline: A SCARA with every motor in the base, 2017
+summary: Nicholas Seward's SCARA printer, shown in spring 2017 as an entry for the Hackaday Prize. Two belts turn the arm
+  from motors that stay in the base, so the machine is small next to the area it reaches. It prints on almost any flat surface.
+  The designer shared the prototype files on 1 May 2017 and asked people not to build from them. A second version was still
+  being worked on in December 2017.
+released:
+  value: '2017-05-01'
+  display: 1 May 2017, prototype files shared
+  confidence: sourced
+  sources: [github-helios, io-helios]
+  note: Not a finished release.
+price:
+  confidence: needs-source
+  note: Hackaday expected it to cost less than most RepRaps. No figure was found.
+kinematics: scara
+kinematics_note: The motors do not move with the arm.
+frame: Printed arm on a small base
+key_facts:
+- value: 5 times
+  label: the area of a 200 × 200 mm bed
+- value: 100 mm
+  label: build height
+- value: 30 mm/s
+  label: good print speed
+flags:
+  open_hardware: partial
+  open_hardware_note: 'No licence file in the repository. Designer: Nicholas Seward. Source: github.com/NicholasSeward/proto_RepRap_HELIOS.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value: 5 × (200 × 200 mm), 100 mm high
+      display: Five times a 200 × 200 mm area, 100 mm high
+      sources: [io-helios]
+      note: The designer's figure.
+    - value: at least 3 × (200 × 200 mm)
+      display: At least three 200 × 200 mm squares
+      sources: [had-helios]
+    note: The reach of the arm is not a rectangle.
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [io-helios]
+    note: An accelerometer measures the machine. There are no end stops.
+  homing:
+    value: No end stops
+    confidence: sourced
+    sources: [io-helios]
+  max_speed:
+    value: 90
+    display: 30 mm/s good, 90 mm/s acceptable
+    unit: mm/s
+    confidence: sourced
+    sources: [io-helios]
+  extruder:
+    value: E3D Titan
+    confidence: sourced
+    sources: [io-helios]
+  hotend:
+    value: E3D v6 Lite
+    confidence: sourced
+    sources: [io-helios]
+electronics:
+  mainboard:
+    value: Cohesion3D Mini
+    confidence: sourced
+    sources: [io-helios]
+  display:
+    value: Mini Viki
+    confidence: sourced
+    sources: [io-helios]
+firmware:
+  mainboard:
+    name: Smoothieware
+    config: Heavily changed by the designer
+    confidence: sourced
+    sources: [io-helios]
+model:
+  status: wanted
+  note: STEP files, layout drawings and firmware of the first prototype at github.com/NicholasSeward/proto_RepRap_HELIOS,
+    commit a2ad0bf84a451329e68cebc8a80523c9d71cfa49. The readme says nobody should build it directly. No parts list was
+    found beyond the four parts on Hackaday.io.
+sources:
+- id: github-helios
+  title: 'GitHub: NicholasSeward/proto_RepRap_HELIOS'
+  url: https://github.com/NicholasSeward/proto_RepRap_HELIOS/tree/a2ad0bf84a451329e68cebc8a80523c9d71cfa49
+  kind: source-code
+  date: '2017-05-01'
+  note: The readme and file list, at commit a2ad0bf. Read 24 December 2026.
+- id: io-helios
+  title: 'Hackaday.io: RepRap HELIOS'
+  url: https://hackaday.io/project/21355-reprap-helios
+  kind: manufacturer
+  date: '2017-12-18'
+  note: The designer's project page, begun 22 April 2017. Read 24 December 2026.
+- id: had-helios
+  title: 'Hackaday: Hackaday Prize entry, RepRap Helios'
+  url: https://hackaday.com/2017/05/07/hackaday-prize-entry-reprap-helios/
+  kind: review
+  date: '2017-05-07'
+  note: Read 24 December 2026.

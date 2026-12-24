@@ -1,0 +1,124 @@
+id: micron-maus
+brand: reprap
+name: RepRapMicron Maus
+aliases: [μRepRap Maus, Maus C]
+tagline: A 3D-printed machine for work a few microns wide
+summary: A kit of printed parts by Vik Olliver for building machines that work at the scale of microns. The name stands
+  for Micron Accurate Universal System. Printed plastic flexes in place of rails, and ordinary stepper motors move a fine
+  probe over a glass slide. It was shown on 20 November 2024 and its files came out on 29 December. The project now advises
+  building the later PIKA.
+process: other
+variants:
+- id: maus-c
+  name: Maus C, V0.03 and V0.04
+  differences: The documented version. V0.04 came out on 29 August 2025 and is a corrected V0.03.
+  sources: [blog-maus-v004, github-micron-wiki]
+- id: maus-l
+  name: Maus L, V0.05
+  differences: Longer, straighter axis drivers that also fit PIKA V0.02.
+  sources: [github-micron-wiki, github-micron]
+released:
+  value: '2024-12-29'
+  display: 29 December 2024, files published
+  confidence: sourced
+  sources: [blog-maus-github]
+price:
+  confidence: needs-source
+  note: Self-sourced. The parts list gives no prices.
+successor: micron-pika
+kinematics: other
+kinematics_note: Three printed axis drivers push a stage and a probe on flexures. There are no rails or bearings.
+frame: Printed parts on a base with holes every 10 mm
+key_facts:
+- value: 5 μm
+  label: positioning, best case
+- value: 4 × 4 mm
+  label: area for that figure
+- value: '253'
+  label: fasteners in the V0.03 list
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL-3.0 licence file. Designer: Vik Olliver. Source: github.com/VikOlliver/RepRapMicron, folder maus.'
+specs:
+  build_volume:
+    value: About 4 × 4 mm
+    confidence: sourced
+    sources: [github-micron-wiki]
+    note: The square over which the best positioning was reached. The V0.05 drivers move about 8 mm.
+  resin:
+    value: UV-setting resin, put down by a probe tip
+    confidence: sourced
+    sources: [github-micron]
+    note: The readme names a nail art gel.
+  xy_resolution:
+    value: 5
+    display: About 5 μm positioning, best case
+    unit: μm
+    confidence: sourced
+    sources: [github-micron-wiki]
+electronics:
+  mainboard:
+    value: A CNC controller for three 400-step NEMA 17 motors
+    confidence: sourced
+    sources: [github-micron]
+  motion:
+    value: Three NEMA 17 motors, 400 steps per turn
+    confidence: sourced
+    sources: [github-micron]
+  probe:
+    value: Touch input for Z; two USB microscopes to watch
+    confidence: sourced
+    sources: [github-micron]
+  display:
+    value: None; seen through USB microscopes
+    confidence: sourced
+    sources: [github-micron]
+firmware:
+  mainboard:
+    name: GRBL
+    confidence: sourced
+    sources: [github-micron, blog-maus]
+workflow:
+- step: Slicer
+  text: PrusaSlicer or a similar program. A Python script then cuts the lines into dots for the probe.
+  alive: true
+model:
+  status: wanted
+  note: OpenSCAD source in the maus folder of github.com/VikOlliver/RepRapMicron, commit b8e00b3408d36e5b24e5c5c0c51ccab95eee705e.
+    The bill of materials is maus/Maus_C_V003_BOM.csv. Ready STL files are on Printables, model 1286343.
+sources:
+- id: blog-maus-v004
+  title: 'RepRap blog: V0.04 released'
+  url: http://blog.reprap.org/2025/08/v004-released-on-github-and-printables.html
+  kind: manufacturer
+  date: '2025-08-29'
+  note: Read 24 December 2026.
+- id: github-micron-wiki
+  title: 'GitHub wiki: RepRapMicron'
+  url: https://github.com/VikOlliver/RepRapMicron/wiki
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: github-micron
+  title: 'GitHub: VikOlliver/RepRapMicron'
+  url: https://github.com/VikOlliver/RepRapMicron/tree/b8e00b3408d36e5b24e5c5c0c51ccab95eee705e
+  kind: source-code
+  date: '2026-12-07'
+  note: The readme and maus/Maus_C_V003_BOM.csv, at commit b8e00b3. Read 24 December 2026.
+- id: blog-maus-github
+  title: 'RepRap blog: Maus 3D model files on GitHub'
+  url: http://blog.reprap.org/2024/12/maus-3d-model-files-on-github.html
+  kind: manufacturer
+  date: '2024-12-29'
+  note: Read 24 December 2026.
+- id: blog-maus
+  title: 'RepRap blog: Introducing the Maus prototype'
+  url: http://blog.reprap.org/2024/11/introducing-maus-prototype.html
+  kind: manufacturer
+  date: '2024-11-20'
+  note: Read 24 December 2026.
+- id: blog-maus-bom
+  title: 'RepRap blog: Maus C V0.03 bill of materials'
+  url: http://blog.reprap.org/2025/05/maus-c-v003-bill-of-materials.html
+  kind: manufacturer
+  date: '2025-05-06'
+  note: Read 24 December 2026.

@@ -1,0 +1,85 @@
+id: wallace
+brand: reprap
+name: Wallace
+tagline: A Printrbot-style printer redrawn from scratch, December 2011
+summary: A small free design by whosawhatsis, first published on 2 December 2011. It is loosely based on the Printrbot but
+  was drawn again from nothing in OpenSCAD, so a builder can change the rod and motor sizes. It was planned around 6 mm
+  rods and small NEMA 14 motors. It is named after Alfred Russel Wallace. The designer's page still marked it as a work
+  in progress in 2013.
+released:
+  value: '2011-12-02'
+  display: 2 December 2011, files published
+  confidence: sourced
+  sources: [thing-wallace]
+price:
+  confidence: needs-source
+  note: The wiki estimates about US$200 for materials but leaves the total cost open. No kit from the designer was found
+    on the pages read.
+kinematics: cartesian-bed-y
+kinematics_note: The wiki parts list has bed mounts and a Y belt, X ends that ride on the Z rods, and two Z motors.
+frame: Printed parts on smooth and threaded rods, on a flat base
+key_facts:
+- value: '26'
+  label: printed parts
+- value: 6 mm
+  label: rods, as first planned
+- value: NEMA 14
+  label: motors
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL, on the designer''s Thingiverse page. Designer: whosawhatsis. Source: github.com/whosawhatsis/RepRap-Wallace.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value: {x: 200, y: 200, z: 140}
+      display: 200 × 200 × 140 mm
+      sources: [wiki-wallace]
+      note: The size given under Specifications.
+    - value: {x: 200, y: 200, z: 95}
+      display: 200 × 200 × 95 mm
+      sources: [wiki-wallace-build]
+      note: Worked out by the design files for one builder's rods.
+    note: The size follows from the rods the builder cuts. The wiki also says 350, 320 and 350 mm rods give about 200 ×
+      200 × 170 mm.
+electronics:
+  motion:
+    value: Four NEMA 14 motors, two of them for Z, plus the extruder
+    confidence: sourced
+    sources: [wiki-wallace]
+    note: Bearings are 11 LM6UU.
+  mainboard:
+    confidence: needs-source
+    note: The design leaves the electronics to the builder ("1 set of electronics" on the wiki).
+model:
+  status: wanted
+  note: The design is OpenSCAD source at github.com/whosawhatsis/RepRap-Wallace, commit 22788bdad7114b5d66fb84c0653973bc2ed760f2,
+    and STL files on Thingiverse. The parts list is on the RepRap wiki page and is marked as tentative.
+built_on:
+  relation: derived
+  name: Printrbot
+  note: '"Based loosely on the Printrbot design", in the designer''s words, and a complete redesign according to the wiki.'
+  sources: [thing-wallace, wiki-wallace]
+sources:
+- id: thing-wallace
+  title: 'Thingiverse: RepRap Wallace by whosawhatsis (archived 5 November 2013)'
+  url: https://web.archive.org/web/20131105062948/http://www.thingiverse.com:80/thing:14208/
+  kind: manufacturer
+  date: '2013-11-05'
+  note: The designer's own page. Read 24 December 2026.
+- id: wiki-wallace
+  title: 'RepRap wiki: Wallace'
+  url: https://reprap.org/wiki/Wallace
+  kind: community
+  note: Has the parts list and sizes, marked tentative. Read 24 December 2026.
+- id: wiki-wallace-build
+  title: 'RepRap wiki: Wallace Build Manual'
+  url: https://reprap.org/wiki/Wallace_Build_Manual
+  kind: community
+  note: One builder's notes, begun 3 February 2012. Read 24 December 2026.
+- id: github-wallace
+  title: 'GitHub: whosawhatsis/RepRap-Wallace'
+  url: https://github.com/whosawhatsis/RepRap-Wallace/tree/22788bdad7114b5d66fb84c0653973bc2ed760f2
+  kind: source-code
+  date: '2012-02-10'
+  note: The description and file list, at commit 22788bd. The source files were not opened. Read 24 December 2026.

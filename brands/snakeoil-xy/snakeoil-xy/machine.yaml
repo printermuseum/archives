@@ -1,0 +1,108 @@
+id: snakeoil-xy
+brand: snakeoil-xy
+name: SnakeOil-XY
+tagline: A fast CoreXY that needs no machined parts, 2021
+summary: 'A CoreXY printer by ChipCE, who made the HevORT-lite before it. It needs no parts made to order: the frame is
+  stock extrusion and the rest is printed or bought. There are parts lists for a 180 mm and a 250 mm size. The bed is lifted
+  by belts at three points and levels itself. The third beta, of January 2023, added a version with two separate heads and
+  one with four motors for X and Y. The page names the HevORT, Voron, Annex Engineering and the EVA toolhead as ideas behind
+  it.'
+variants:
+- id: standard
+  name: Standard
+  differences: CoreXY with two motors.
+  sources: [gh]
+- id: 4pr
+  name: 4PR
+  differences: A mix of CoreXY and cartesian drive that can square the gantry by itself. Needs an add-on for Klipper.
+  sources: [gh]
+- id: idex
+  name: IDEX
+  differences: Two heads that move apart from each other. By Charles.
+  sources: [gh]
+released:
+  value: '2021-06-07'
+  display: June 2021 (repository started)
+  confidence: sourced
+  sources: [gh]
+  note: Beta 3 is from 28 January 2023. No final release was found.
+price:
+  confidence: needs-source
+  note: The parts lists give no total.
+kinematics: corexy
+frame: 3030 aluminium extrusion; 1515 or 2020 for the bed and gantry
+key_facts:
+- value: 180 or 250
+  label: mm sizes
+- value: '3'
+  label: motors for the bed
+- value: '2023'
+  label: beta 3
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 3.0.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The parts lists are named 180 and 250 mm. No exact print volume was found on the pages that were read.
+  bed:
+    value: 150 × 150 mm silicone heater in the electronics list
+    confidence: sourced
+    sources: [bomel]
+  bed_levelling:
+    value: Automatic, on three points
+    confidence: sourced
+    sources: [gh]
+  extruder:
+    confidence: needs-source
+    note: Any that fits the EVA toolhead.
+electronics:
+  psu:
+    value: 24 V Mean Well; a 48 V supply by choice
+    confidence: sourced
+    sources: [bomel]
+  motion:
+    value: Belts lift the bed; crossed CoreXY belts
+    confidence: sourced
+    sources: [gh]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [gh]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+sources:
+- id: gh
+  title: 'GitHub: SnakeOilXY/SnakeOil-XY'
+  url: https://github.com/SnakeOilXY/SnakeOil-XY
+  kind: source-code
+  date: '2025-10-22'
+  note: Read me file and list of files. Started on 7 June 2021. Read 24 December 2026.
+- id: bomel
+  title: SnakeOil-XY parts list, electronics
+  url: https://github.com/SnakeOilXY/SnakeOil-XY/blob/a98641cf6d199b7557ccc511e57664eac0d34243/Doc/BOM/src/bom-electronic.md
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: lite
+  title: 'GitHub: ChipCE/HevORT-lite'
+  url: https://github.com/ChipCE/HevORT-lite
+  kind: source-code
+  note: Read me file. Says the project was replaced by the SnakeOil-XY. Read 24 December 2026.
+- id: bom250
+  title: SnakeOil-XY parts list, 250 mm
+  url: https://github.com/SnakeOilXY/SnakeOil-XY/blob/a98641cf6d199b7557ccc511e57664eac0d34243/Doc/BOM/bom-250.md
+  kind: manufacturer
+  date: '2022-02-17'
+  note: Read 24 December 2026.
+- id: bom180
+  title: SnakeOil-XY parts list, 180 mm
+  url: https://github.com/SnakeOilXY/SnakeOil-XY/blob/a98641cf6d199b7557ccc511e57664eac0d34243/Doc/BOM/bom-180.md
+  kind: manufacturer
+  date: '2022-02-17'
+  note: Read 24 December 2026.

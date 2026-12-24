@@ -1,0 +1,89 @@
+id: micron
+brand: printers-for-ants
+name: Micron
+aliases: [Micron+]
+tagline: A small closed CoreXY with a gantry that climbs
+summary: A small closed CoreXY printer, inspired by the Voron 2.4. The bed stays still and the gantry moves up and down
+  on belts. The frame is 15 mm extrusion. There are two sizes, 120 mm and 180 mm; the larger one is also called Micron+.
+  LDO, Formbot and Funssor sell kits, mostly without the printed parts and the hotend. The present version is R1, with a
+  new gantry, new Z drives, new panels and the AntHead toolhead.
+variants:
+- id: '120'
+  name: 120 mm
+  differences: 4 × 300 mm uprights and 160 mm rails.
+  sources: [gm, mic]
+- id: '180'
+  name: 180 mm (Micron+)
+  differences: 4 × 350 mm uprights and 220 mm rails.
+  sources: [gm, mic]
+released:
+  value: '2021-05-02'
+  display: May 2021 (repository started)
+  confidence: sourced
+  sources: [gm]
+price:
+  confidence: needs-source
+  note: The kits are sold by several shops. No price was found on the pages that opened.
+kinematics: corexy
+kinematics_note: The bed is fixed. The gantry moves in Z.
+frame: 1515 aluminium extrusion, closed
+key_facts:
+- value: 120 or 180
+  label: mm bed
+- value: '1515'
+  label: extrusion
+- value: R1
+  label: present version
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 3.0.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The page names the sizes 120 mm and 180 mm. It gives no height.
+  bed:
+    value: 120 × 120 mm or 180 × 180 mm
+    confidence: sourced
+    sources: [gm]
+electronics:
+  display:
+    value: BigTreeTech TFT35, Waveshare 4.3 inch or BigTreeTech 4.3 inch, by choice
+    confidence: sourced
+    sources: [gm]
+  probe:
+    value: Klicky, Beacon, Cartographer or BIQU Microprobe, by choice
+    confidence: sourced
+    sources: [gm]
+  motion:
+    value: MGN7H linear rails, and one MGN9 rail on X; NEMA 14 or NEMA 17 motors on Z
+    confidence: sourced
+    sources: [gm, mic]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [mic]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD, STL files and drawings are in the repository.
+sources:
+- id: gm
+  title: 'GitHub: PrintersForAnts/Micron'
+  url: https://github.com/PrintersForAnts/Micron
+  kind: source-code
+  date: '2026-12-23'
+  note: Read me file, list of changes for R1 and list of files. Started on 2 May 2021. Read 24 December 2026.
+- id: mic
+  title: 'Printers for Ants: Micron R1'
+  url: https://printersforants.com/Micron/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: site
+  title: Printers for Ants
+  url: https://printersforants.com/
+  kind: manufacturer
+  note: Read 24 December 2026.

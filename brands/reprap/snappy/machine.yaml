@@ -1,0 +1,118 @@
+id: snappy
+brand: reprap
+name: Snappy
+aliases: [Snappy RepRap, Snappy 1.1]
+tagline: A printer that snaps together, 2015
+summary: A free design by Revar Desmera, known as RevarBat, drawn between July 2014 and December 2015. The frame is made
+  of printed pieces that snap into each other. Printed racks and gears move X and Y, so there are no belts, no metal rails
+  and only one bearing. About 72 percent of its parts are printed. The wiki says Guinness World Records listed it in 2017
+  as the most 3D-printed 3D printer.
+released:
+  value: 2015-09
+  display: September 2015
+  confidence: sourced
+  sources: [had-snappy]
+  note: When Hackaday reported the release. Version 1.1j is dated 11 July 2016 on GitHub.
+price:
+  value: 292
+  display: About US$292 in parts, US$310 with a heated bed
+  confidence: sourced
+  sources: [bom-snappy, wiki-snappy]
+  note: The designer's own estimate. There was no kit.
+successor: snappy-3
+kinematics: cartesian-bed-y
+kinematics_note: X and Y run on printed racks and gears, Z on two ACME screws. The bed moving on Y is read from the parts
+  list and pictures and is not stated in words.
+frame: Printed pieces that snap together
+key_facts:
+- value: 72%
+  label: printed, by number of parts
+- value: '1'
+  label: bearing
+- value: US$292
+  label: in parts
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL-2.0 licence file. Designer: Revar Desmera (RevarBat). Source: github.com/revarbat/snappy-reprap,
+    release 1.1j.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value: {x: 185, y: 185, z: 180}
+      display: 185 × 185 × 180 mm
+      sources: [wiki-snappy]
+      note: In the fact box.
+    - value: {x: 190, y: 190, z: 190}
+      display: About 190 × 190 × 190 mm
+      sources: [wiki-snappy]
+      note: Under Specifications, on the same page.
+  bed:
+    value: Glass, about 200 × 200 mm; heater optional
+    confidence: sourced
+    sources: [bom-snappy, wiki-snappy]
+  hotend:
+    value: J-Head Mk V
+    confidence: sourced
+    sources: [wiki-snappy, bom-snappy]
+  max_speed:
+    value: 60
+    display: 60 mm/s printing, 100 mm/s moving
+    unit: mm/s
+    confidence: sourced
+    sources: [wiki-snappy]
+  homing:
+    value: Three microswitches
+    confidence: sourced
+    sources: [wiki-snappy, bom-snappy]
+  footprint:
+    value: 480 × 530 × 550 mm
+    confidence: sourced
+    sources: [wiki-snappy]
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega 2560
+    confidence: sourced
+    sources: [bom-snappy]
+    note: Recommended. The builder can use another.
+  drivers:
+    value: stepstick
+    display: Plug-in Pololu type
+    confidence: sourced
+    sources: [bom-snappy]
+  motion:
+    value: Five NEMA 17 motors, 40 mm long
+    confidence: sourced
+    sources: [bom-snappy]
+  psu:
+    value: 12 V, 120 W; 300 W with a heated bed
+    confidence: sourced
+    sources: [bom-snappy, wiki-snappy]
+model:
+  status: wanted
+  note: OpenSCAD source and STL files at github.com/revarbat/snappy-reprap, release_1.1j, commit 59c399aaa8df13c2bf3b5c60cf53ab711616b539.
+    The bill of materials is on the project wiki.
+sources:
+- id: had-snappy
+  title: 'Hackaday: The most self-replicating RepRap yet'
+  url: https://hackaday.com/2015/09/12/the-most-self-replicating-reprap-yet/
+  kind: review
+  date: '2015-09-12'
+  note: Read 24 December 2026.
+- id: bom-snappy
+  title: 'GitHub wiki: Bill of materials for Snappy v1.1'
+  url: https://github.com/revarbat/snappy-reprap/wiki/BOM
+  kind: manufacturer
+  date: '2018-01-10'
+  note: The designer's own list. Read 24 December 2026.
+- id: wiki-snappy
+  title: 'RepRap wiki: Snappy'
+  url: https://reprap.org/wiki/Snappy
+  kind: community
+  note: Describes version 1.1j. Read 24 December 2026.
+- id: github-snappy
+  title: 'GitHub: revarbat/snappy-reprap'
+  url: https://github.com/revarbat/snappy-reprap/tree/6f06297fe2cdeaf7bfb595e402420ff1bcab714d
+  kind: source-code
+  date: '2019-02-23'
+  note: The readme, licence and release dates, at commit 6f06297. Read 24 December 2026.

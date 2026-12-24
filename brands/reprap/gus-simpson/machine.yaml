@@ -1,0 +1,96 @@
+id: gus-simpson
+brand: reprap
+name: GUS Simpson
+tagline: A delta with arms on the ground, 2013
+summary: An experimental printer by Nicholas Seward, built in Hot Springs, Arkansas, in 2013. Three jointed arms stand on
+  the base and carry the head from below, so it needs no towers, rails or ball joints. Hackaday wrote that it can print
+  all of its own components inside its own build volume. It is named after the biologist George Gaylord Simpson. The Simpson
+  family took second place in the interim Gada prize of July 2013.
+released:
+  value: 2013
+  confidence: sourced
+  sources: [wiki-gus]
+  note: The first design to the first print took one month.
+price:
+  confidence: needs-source
+  note: Self-sourced. The parts list gives links to shops but no total.
+kinematics: delta
+kinematics_note: 'The "grounded delta": three arms with simple hinges, pulled by lines, standing on the bottom plate.'
+frame: Printed arms between two half-inch plates
+key_facts:
+- value: '2013'
+  label: first print
+- value: '19'
+  label: 608 bearings
+- value: 200 mm
+  label: round heater
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL-3.0 licence file in the repository. Designer: Nicholas Seward (ConceptFORGE). Source: github.com/NicholasSeward/ConceptFORGE,
+    folder GUS Simpson.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The specifications section of the wiki page is empty. The parts list has a round 200 mm heater under a basalt
+      plate.
+  bed:
+    value: Basalt plate on a round 200 mm silicone heater, 24 V
+    confidence: sourced
+    sources: [github-cf]
+  extruder:
+    value: Printed drive with a stainless MK7 gear, feeding a PTFE tube
+    confidence: sourced
+    sources: [github-cf]
+  homing:
+    value: Three limit switches
+    confidence: sourced
+    sources: [github-cf]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Left open. The wiki says any board that drives three axes will do.
+electronics_note: The RepRap wiki warns that it is precise but not very accurate, that no full firmware does bed levelling
+  or calibration, and that assembly is tricky.
+firmware:
+  mainboard:
+    name: Any firmware with X, Y and Z
+    config: A small program rewrites the G-code for the arms first. The designer used Repetier
+    confidence: sourced
+    sources: [wiki-gus]
+workflow:
+- step: Slicer
+  text: Any slicer. Its G-code must go through the designer's preprocessor before printing.
+  alive: true
+model:
+  status: wanted
+  note: STEP files of every part, an exploded view and BOM.csv are in the GUS Simpson folder of github.com/NicholasSeward/ConceptFORGE,
+    commit cc9d8b2ba5983f390387ecadc83c4d553883cfae.
+sources:
+- id: wiki-gus
+  title: 'RepRap wiki: GUS Simpson'
+  url: https://reprap.org/wiki/GUS_Simpson
+  kind: community
+  note: Read 24 December 2026.
+- id: github-cf
+  title: 'GitHub: NicholasSeward/ConceptFORGE'
+  url: https://github.com/NicholasSeward/ConceptFORGE/tree/cc9d8b2ba5983f390387ecadc83c4d553883cfae
+  kind: source-code
+  date: '2015-02-06'
+  note: The file list and the two BOM.csv files, at commit cc9d8b2. Read 24 December 2026.
+- id: wiki-simpson
+  title: 'RepRap wiki: Simpson'
+  url: https://reprap.org/wiki/Simpson
+  kind: community
+  note: Read 24 December 2026.
+- id: blog-gada
+  title: 'RepRap blog: RepRap Morgan wins the Gada Prize'
+  url: http://blog.reprap.org/2013/07/reprap-morgan-by-quentin-harley-wins.html
+  kind: manufacturer
+  date: '2013-07-04'
+  note: Read 24 December 2026.
+- id: had-helios
+  title: 'Hackaday: Hackaday Prize entry, RepRap Helios'
+  url: https://hackaday.com/2017/05/07/hackaday-prize-entry-reprap-helios/
+  kind: review
+  date: '2017-05-07'
+  note: Read 24 December 2026.

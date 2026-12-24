@@ -1,0 +1,152 @@
+id: v4
+brand: hangprinter
+name: v4
+aliases: [HP4]
+tagline: Strong servo motors, belts and its own eyes, 2018 to 2022
+summary: The current full design. Four brushless motors turn the spools through belts, so it is quieter, faster and stronger.
+  It can find its own anchor positions, allow for lines that stretch and, with an optional camera, measure where the head
+  is. The first prototype was shown on 17 October 2018. The designer called it good enough for everyday use in September
+  2021. A parts list for builders followed. Parts cost about US$2,350.
+variants:
+- id: plotter
+  name: Pen plotter
+  differences: A pen holder in place of the extruder.
+  sources: [hp-faq, bom4]
+released:
+  value: '2018-10-17'
+  display: 17 October 2018, first prototype shown
+  confidence: sourced
+  sources: [blog-goals]
+  note: It never had one release day. In November 2020 the designer wrote that no official version 4 was out. In September
+    2021 it was working well enough for everyday use.
+price:
+  value: 2350
+  display: About US$2,350 in parts
+  confidence: sourced
+  sources: [hp-faq]
+  note: All new parts sent to Sweden, with tax, shipping and every option.
+predecessor: v3
+kinematics: other
+kinematics_note: 'Lines wound on four motor-driven spools hold the head: three sets pull to the sides (A, B, C) and one
+  lifts (D). Doubled parallel lines keep it from turning. Pulleys halve the pull on each line.'
+frame: 'None: the room is the frame. The ceiling unit is a 50 × 60 cm wooden sheet'
+key_facts:
+- value: 100 kg
+  label: the ceiling mount must hold
+- value: 600 W
+  label: power draw
+- value: US$2,350
+  label: in parts
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPLv2 for the design, by the project''s FAQ and the licence file. Designer: Torbjørn Ludvigsen (tobben).
+    Source: gitlab.com/tobben/hangprinter, with a copy at github.com/tobbelobb/hangprinter.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: There is no fixed size. It follows from the room and from where the anchors go.
+  extruder:
+    value: The builder's choice; one with a high flow is advised
+    confidence: sourced
+    sources: [bom4]
+  homing:
+    value: Pushed to the origin by hand in torque mode
+    confidence: sourced
+    sources: [blog-2021]
+  connectivity:
+    value: Web page through a Raspberry Pi 4
+    confidence: sourced
+    sources: [bom4, hp-doc4]
+electronics:
+  mainboard:
+    value: Duet 3 6HC with four 1XD boards and two ODrive v3.6
+    confidence: sourced
+    sources: [bom4, hp-doc4]
+  drivers:
+    value: external
+    display: 'External: two ODrive v3.6'
+    confidence: sourced
+    sources: [bom4]
+  motion:
+    value: Four D5212s/D5312s brushless motors with encoders
+    confidence: sourced
+    sources: [bom4]
+    note: CUI AMT102-V encoders, 8192 counts per turn.
+  probe:
+    value: BLTouch, optional
+    confidence: sourced
+    sources: [bom4]
+  psu:
+    value: 24 V, 25 A or more
+    confidence: sourced
+    sources: [bom4]
+electronics_note: The parts list says the ceiling mount must hold at least 100 kg and never come loose. The manual warns
+  that a wrong order of motor wires makes the motors run backwards in torque mode.
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    config: Hangprinter support is part of the normal release. Klipper is supported too, in the designer's version
+    confidence: sourced
+    sources: [hp-doc4, hp-faq]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: OpenSCAD source, STL files and a layout to print on paper in the branch version_4, commit c76fa1bae37c7f763d4ce143fcbcbf7f36275c0b.
+    The bill of materials is a public Google spreadsheet, last changed on 10 November 2022.
+sources:
+- id: hp-faq
+  title: 'hangprinter.org: FAQ'
+  url: https://hangprinter.org/FAQ/
+  kind: manufacturer
+  note: The licence, the cost of a v4 and what the machine can do. Read 24 December 2026.
+- id: bom4
+  title: Bill of materials for Hangprinter v4
+  url: https://docs.google.com/spreadsheets/d/1_mMTEF9ZFapn_3FrBvEydh70IPTaQG9gKZ7IVj9G2uM/edit
+  kind: manufacturer
+  date: '2022-11-10'
+  note: Read 24 December 2026.
+- id: blog-goals
+  title: 'tobben''s blog: Design goals and electronics (1 July 2018)'
+  url: https://torbjornludvigsen.com/blog/2018
+  kind: manufacturer
+  date: '2018-07-01'
+  note: A history of the goals from v0 to v4. The post on the first v4 prototype, of 17 October 2018, is on the same page.
+    Read 24 December 2026.
+- id: blog-2021
+  title: tobben's blog, 2021
+  url: https://torbjornludvigsen.com/blog/2021
+  kind: manufacturer
+  date: '2021-09-26'
+  note: Read 24 December 2026.
+- id: hp-doc4
+  title: 'hangprinter.org: Hangprinter v4 manual'
+  url: https://hangprinter.org/doc/v4/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: hp-status
+  title: 'hangprinter.org: Status, updated 9 November 2026'
+  url: https://hangprinter.org/status/
+  kind: manufacturer
+  date: '2026-11-09'
+  note: Read 24 December 2026.
+- id: blog-2020
+  title: tobben's blog, 2020
+  url: https://torbjornludvigsen.com/blog/2020
+  kind: manufacturer
+  date: '2020-11-11'
+  note: Says that no official version 4 was out yet. Read 24 December 2026.
+- id: hp-home
+  title: 'hangprinter.org: home page'
+  url: https://hangprinter.org/
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: github-hp
+  title: 'GitHub: tobbelobb/hangprinter'
+  url: https://github.com/tobbelobb/hangprinter
+  kind: source-code
+  date: '2025-01-14'
+  note: The readme files and dates of the branches Version_2, Openscad_version_3, version_4 and version_5. The source files
+    were not opened. Read 24 December 2026.
