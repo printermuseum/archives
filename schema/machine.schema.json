@@ -428,6 +428,36 @@
               },
               "note": {
                 "type": "string"
+              },
+              "camera": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Only when the standard corner view shows the wrong side. Millimetres and radians; yaw 0 looks from -Y, pi from +Y.",
+                "required": [
+                  "target",
+                  "yaw",
+                  "pitch",
+                  "distance"
+                ],
+                "properties": {
+                  "target": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "yaw": {
+                    "type": "number"
+                  },
+                  "pitch": {
+                    "type": "number"
+                  },
+                  "distance": {
+                    "type": "number"
+                  }
+                }
               }
             }
           }

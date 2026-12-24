@@ -32,12 +32,12 @@ for (const b of loadAll()) {
       const sc = path.join(m.dir, v.file);
       const base = sc.replace(/\.sc$/, '');
       // A whole printer takes minutes to render, so results are kept by content: the .sc file and the CLI version.
-      const key = crypto.createHash('sha256').update(version).update(fs.readFileSync(sc)).digest('hex');
+      const key = crypto.createHash('sha256').update(version).update(fs.readFileSync(sc)).update(v.camera ? JSON.stringify(v.camera) : '').digest('hex');
       const kept = (ext) => path.join(CACHE, `${key}.${ext}`);
       used.add(`${key}.png`).add(`${key}.step`);
       try {
         if (!['png', 'step'].every((ext) => fs.existsSync(kept(ext)))) {
-          execFileSync(cli, ['snapshot', '--in', sc, '--out', `${base}.png`, '--view', 'iso', '--width', '1600', '--height', '1100', '--no-grid', '--no-axes', '--transparent'], { stdio: ['ignore', 'ignore', 'inherit'] });
+          execFileSync(cli, ['snapshot', '--in', sc, '--out', `${base}.png`, ...(v.camera ? ['--camera', JSON.stringify(v.camera)] : ['--view', 'iso']), '--width', '1600', '--height', '1100', '--no-grid', '--no-axes', '--transparent'], { stdio: ['ignore', 'ignore', 'inherit'] });
           execFileSync(cli, ['run', '--in', sc, '--out', `${base}.step`, '--quiet'], { stdio: 'inherit' });
           for (const ext of ['png', 'step']) fs.copyFileSync(`${base}.${ext}`, kept(ext));
           n++;

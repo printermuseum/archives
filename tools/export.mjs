@@ -91,7 +91,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       const photos = photoList(m.photos, m.dir);
       let model = md.model ? { ...md.model } : { status: 'wanted' };
       if (model.versions) {
-        model.versions = model.versions.map(({ file, ...v }) => {
+        model.versions = model.versions.map(({ file, camera, ...v }) => {
           const abs = path.join(m.dir, file);
           const download = addAsset(abs);
           const url = absolute(download);

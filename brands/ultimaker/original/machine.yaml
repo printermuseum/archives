@@ -279,12 +279,18 @@ workflow:
     text: Over USB, or from SD card with the UltiController.
     alive: true
 model:
-  status: wanted
-  note: 'Ultimaker''s own CAD exists: a STEP file and a drawing for nearly every part, a numbered parts list, and
-    the whole machine in one STEP file, "Total UMOr.STEP", which sits in the Ultimaker 2 repository. Licence, quoted
-    from the repository: "All files are released according to the following license unless specified differently in
-    the file or directory: CC-by-NC: http://creativecommons.org/licenses/by-nc/3.0/". That is CC BY-NC 3.0: a model
-    made from these files must credit Ultimaker and stay non-commercial.'
+  status: in-progress
+  note: The factory CAD is ready. A version with working axes is next, then a complete one.
+  versions:
+    - id: factory
+      kind: factory
+      name: Factory CAD
+      file: model/original-factory.sc
+      summary: Ultimaker's own CAD of the whole Original, imported as published, with its reel and Bowden tube. All 798 bodies came in as closed solids. 121 of Ultimaker's 141 numbered parts are in the file. It leaves out the cables, the power supply leads, the extended feeder plates and eight small parts.
+      camera: { target: [150, 150, 230], yaw: 2.5, pitch: 0.45, distance: 1100 }
+      based_on: assembly-step
+      licence: CC-BY-NC-3.0
+      credit: Ultimaker (original CAD)
 sources:
   - id: shop-2011
     title: 'Ultimaker shop: Complete Ultimaker Kit (Beta) (archived 25 October 2011)'
