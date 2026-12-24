@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printermuseum.github.io/archives/schema/boards.schema.json",
+  "title": "Controller boards: boards/{maker}.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "maker",
+    "boards",
+    "sources"
+  ],
+  "properties": {
+    "maker": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "boards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "summary",
+          "open",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "name": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "released": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+          },
+          "mcu": {
+            "type": "string"
+          },
+          "drivers": {
+            "type": "string"
+          },
+          "firmware": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "open": {
+            "enum": [
+              "full",
+              "partial",
+              "no",
+              "unknown"
+            ],
+            "description": "full: schematic and board source published. partial: schematic, PDF or Gerbers only."
+          },
+          "licence": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "url"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "$ref": "common.schema.json#/$defs/url"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "used_in": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    }
+  }
+}

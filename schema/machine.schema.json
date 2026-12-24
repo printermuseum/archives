@@ -154,6 +154,7 @@
         "polar",
         "scara",
         "belt",
+        "resin-vat",
         "other"
       ]
     },
@@ -264,6 +265,25 @@
         },
         "connectivity": {
           "$ref": "#/$defs/fact"
+        },
+        "resin": {
+          "$ref": "#/$defs/fact"
+        },
+        "light_source": {
+          "$ref": "#/$defs/fact",
+          "description": "what cures the resin"
+        },
+        "wavelength": {
+          "$ref": "#/$defs/fact",
+          "description": "value: nm"
+        },
+        "xy_resolution": {
+          "$ref": "#/$defs/fact",
+          "description": "value: pixel or spot size in microns"
+        },
+        "screen": {
+          "$ref": "#/$defs/fact",
+          "description": "masking screen: size, pixels, mono or colour"
         }
       }
     },
@@ -458,6 +478,16 @@
     },
     "sources": {
       "$ref": "common.schema.json#/$defs/sources"
+    },
+    "process": {
+      "enum": [
+        "filament",
+        "resin-laser",
+        "resin-dlp",
+        "resin-lcd",
+        "other"
+      ],
+      "description": "How it makes parts. Left out means filament."
     }
   }
 }

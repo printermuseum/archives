@@ -69,6 +69,23 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
     if (!v(data)) for (const e of v.errors) err(file, `${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? `: ${e.params.additionalProperty}` : ''}`);
   };
 
+  // Boards and coverage lists: one file per maker or author, each source or link in order.
+  for (const kind of ['boards', 'coverage']) {
+    const dir = path.join(ROOT, kind);
+    for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /\.ya?ml$/.test(n)) : []) {
+      const file = path.join(dir, f);
+      const data = readYaml(file);
+      check(kind, data, file);
+      if (kind === 'boards') {
+        const ids = new Set((data.sources || []).map((x) => x.id));
+        for (const b of data.boards || []) for (const id of b.sources || []) if (!ids.has(id)) err(file, `board "${b.id}": unknown source "${id}"`);
+      } else {
+        const seen = new Set();
+        for (const i of data.items || []) { if (seen.has(i.url)) err(file, `listed twice: ${i.url}`); seen.add(i.url); }
+      }
+    }
+  }
+
   // Photos (machine or brand): each one exists, says where it came from, and every image in photos/ is listed.
   const checkPhotos = (ph, dir, sources) => {
     check('photos', ph.data, ph.file);

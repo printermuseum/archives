@@ -122,6 +122,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('ARCHIVES_SITE_URL'
         released: md.released || null,
         discontinued: md.discontinued || null,
         kinematics: md.kinematics,
+        process: md.process || 'filament',
         build_volume: md.specs?.build_volume || null,
         flags: md.flags || {},
         model_status: model.status,

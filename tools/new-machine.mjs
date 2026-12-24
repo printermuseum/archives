@@ -32,7 +32,7 @@ summary: >-
   TODO: two or three plain sentences on what this machine is and why it matters.
 released:
   confidence: needs-source
-kinematics: other   # cartesian-bed-y | cartesian-bed-z | corexy | hbot | delta | polar | scara | belt | other
+kinematics: other   # cartesian-bed-y | cartesian-bed-z | corexy | hbot | delta | polar | scara | belt | resin-vat | other
 specs:
   build_volume:
     confidence: needs-source
