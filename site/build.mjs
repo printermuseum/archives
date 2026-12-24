@@ -244,8 +244,13 @@ async function machine(key) {
   const vs = m.model.versions || [];
   if (vs.length) {
     body += `<section><h2>3D model</h2>${m.model.note ? `<p>${esc(m.model.note)}</p>` : ''}<div class="models">`;
+    // The same parts in the same pose give the same picture: show each picture once per page.
+    const hash = (s) => crypto.createHash('sha256').update(fs.readFileSync(path.join(api, s))).digest('hex');
+    const seen = new Set(main ? [hash(src(main[0]))] : []);
     for (const x of vs) {
-      const pv = x.preview && fs.existsSync(path.join(api, x.preview)) ? await picture(x.preview, 700) : null;
+      const has = x.preview && fs.existsSync(path.join(api, x.preview));
+      const pv = has && !seen.has(hash(x.preview)) ? await picture(x.preview, 700) : null;
+      if (has) seen.add(hash(x.preview));
       body += `<article>${pv ? `<img src="${pv.url}" width="${pv.w}" height="${pv.h}" loading="lazy" alt="${esc(`${m.full_name}, ${x.name}`)}">` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><p class="acts">${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a>` : ''}<a href="${apiUrl(x.download)}">Download .sc</a>${x.exports?.step ? `<a href="${apiUrl(x.exports.step)}">Download STEP</a>` : ''}</p>${x.assumed?.length || x.note ? `<details><summary>What we assumed</summary>${x.assumed?.length ? `<ul>${x.assumed.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}</details>` : ''}<p class="quiet">${esc(KIND[x.kind] || x.kind)}. ${esc(x.licence || '')}${x.credit ? `, ${esc(x.credit)}` : ''}</p></article>`;
     }
     body += '</div></section>';

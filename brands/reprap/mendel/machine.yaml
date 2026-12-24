@@ -166,8 +166,21 @@ electronics:
       - paper-2011
 model:
   status: in-progress
-  note: The factory CAD is ready. A version with working axes is next, then a complete one.
+  note: The axes work. A complete version, with the parts the project's file leaves out, is next.
   versions:
+    - id: constrained
+      kind: constrained
+      name: Working axes
+      file: model/mendel-constrained.sc
+      summary: The project's CAD with joints added, so X, Y and Z move. X travels 205.7 mm, Y 218.9 mm and Z 164.9 mm before parts meet. All 776 bodies start where the project's file has them, and none were added. That file leaves out the X and Z motors, the X and Z belt idlers and some long screws.
+      based_on: general-assembly-step
+      assumed:
+        - The joints are ours, worked out from where parts touch in the project's STEP file. The file has none.
+        - Which end of each axis counts as plus is taken from where the opto switches sit.
+        - Z moves 1.25 mm per turn, the pitch of the M8 rod on the project's data sheet. The rod is taken as right-handed.
+      note: The belts do not move. The frame narrows near the top, so X has 167 mm of travel at the full 140 mm height, less than the published 200 mm.
+      licence: GPL-2.0-or-later
+      credit: Ed Sells and the RepRap project (original CAD)
     - id: factory
       kind: factory
       name: Factory CAD
