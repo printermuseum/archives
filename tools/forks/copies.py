@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Keeps plain copies of projects that can't be GitHub forks: an account gets one fork per family, so once we hold
 Marlin, another project's Marlin has to be a copy.   copies.py <copies.tsv> <ssh host:dir> [--only NAME]
-copies.tsv: source (owner/name on GitHub, or a full https address without .git), name here, family. A git mirror on the storage host fetches the source; what GitHub lacks is
+copies.tsv: source (owner/name on GitHub, or a full https address without .git), name here, family,
+and files left out because GitHub refuses anything over 100 MB (separated by |; the storage host keeps them). A git mirror on the storage host fetches the source; what GitHub lacks is
 streamed from there, with nothing written on this machine. Nothing is ever lost: deleted branches stay, moved tags stay
 as they were, and a rewritten branch is first kept as archive/<date>/<branch>."""
 import base64, http.client, json, os, subprocess, sys, time
 tsv, store = sys.argv[1:3]; host, base = store.split(':'); only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
 ORG, ZERO = 'printermuseum', '0' * 40
+DIR = {}  # name -> mirror to push from, when it isn't {name}.git
+def at(name): return f'{base}/{DIR.get(name, name)}.git'
 SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=3', host]
 def far(cmd, data=None):
     r = subprocess.run(SSH + [cmd], input=data or '', capture_output=True, text=True)
@@ -18,7 +21,7 @@ def ours(name):
     env = dict(os.environ, GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.extraHeader', GIT_CONFIG_VALUE_0='AUTHORIZATION: ' + auth(), GIT_TERMINAL_PROMPT='0')
     return refs(subprocess.run(['git', 'ls-remote', '--heads', '--tags', '--refs', f'https://github.com/{ORG}/{name}.git'], capture_output=True, text=True, check=True, env=env).stdout)
 def push(name, cmds, have):
-    git = f'git -C {base}/{name}.git'; want = '\n'.join(sorted({n for _, n, _ in cmds}))
+    git = f'git -C {at(name)}'; want = '\n'.join(sorted({n for _, n, _ in cmds}))
     known = '\n'.join(sorted(set(have.values())))
     keep = far(f'{git} cat-file --batch-check="%(objectname) %(objecttype)" ', known + '\n') if known else ''
     revs = want + '\n' + ''.join('^' + l.split()[0] + '\n' for l in keep.split('\n') if l and not l.endswith('missing'))
@@ -38,6 +41,33 @@ def push(name, cmds, have):
     a = c.getresponse(); t = a.read(); c.close()
     if a.status != 200 or b'unpack ok' not in t: raise RuntimeError(f'{a.status} {t[:300]!r}')
     return [x[:160].decode('utf8', 'replace') for x in t.split(b'\n') if b'ng refs' in x]
+LIMIT = 1_200_000_000  # GitHub takes at most 2 GB in one push
+def usage(name, new, known):
+    return int(far(f'git -C {at(name)} rev-list --objects --disk-usage --stdin', new + '\n' + ''.join(f'^{k}\n' for k in known)) or 0)
+def push_all(name, cmds, have):
+    """Pushes in one go when it fits, else ref by ref, and a branch too big for one push a stretch of its history at a time."""
+    git = f'git -C {at(name)}'
+    known = [l.split()[0] for l in far(f'{git} cat-file --batch-check="%(objectname) %(objecttype)"', '\n'.join(sorted(set(have.values()))) + '\n').split('\n') if l and not l.endswith('missing')] if have else []
+    if usage(name, '\n'.join(sorted({n for _, n, _ in cmds})), known) < LIMIT: return push(name, cmds, have)
+    errs, group, size, held = [], [], 0, dict(have)
+    def flush():
+        nonlocal group, size
+        if group: errs.extend(push(name, group, held)); held.update({r: n for _, n, r in group}); known.extend(n for _, n, _ in group)
+        group, size = [], 0
+    for o, n, r in cmds:
+        u = usage(name, n, known)
+        if size + u > LIMIT: flush(); u = usage(name, n, known)
+        while u > LIMIT:
+            line = far(f'{git} rev-list --first-parent --reverse --stdin', n + '\n' + ''.join(f'^{k}\n' for k in known)).split()
+            lo, hi = 0, len(line) - 1  # the last commit that still fits
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                if usage(name, line[mid], known) <= LIMIT: lo = mid
+                else: hi = mid - 1
+            if line[lo] == n: break
+            print(f'{name}: {r} up to {line[lo][:9]}', flush=True); group = [(o, line[lo], r)]; flush(); o = line[lo]; u = usage(name, n, known)
+        group.append((o, n, r)); size += u
+    flush(); return errs
 def about(src, d):
     """(description, default branch) of the source."""
     if '://' in src:
@@ -45,15 +75,21 @@ def about(src, d):
         return '', head[1].replace('refs/heads/', '') if head[:1] == ['ref:'] else 'main'
     i = json.loads(subprocess.run(['gh', 'api', f'repos/{src}'], capture_output=True, text=True, check=True).stdout)
     return i['description'] or '', i['default_branch']
-def one(src, name):
+def trim(name, d, without):
+    """The same history without some files. The same input always gives the same commits, so repeats change nothing."""
+    DIR[name] = f'{name}.trimmed'; x = at(name); files = ' '.join("'" + f + "'" for f in without)
+    far(f'rm -rf {x} && git clone -q --bare --shared {d} {x} && cd {x} && FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --index-filter "git rm -q --cached --ignore-unmatch {files}" --tag-name-filter cat -- --all >/dev/null && git for-each-ref --format="delete %(refname)" refs/original | git update-ref --stdin')
+    return x
+def one(src, name, without=()):
     url = f'{src}.git' if '://' in src else f'https://github.com/{src}.git'; d = f'{base}/{name}.git'
     far(f"test -d {d} || {{ git init -q --bare {d} && git -C {d} config remote.origin.url {url} && git -C {d} config gc.auto 0; }}; git -C {d} fetch -q --no-tags origin '+refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*' 2>/dev/null || git -C {d} fetch -q --no-tags origin '+refs/heads/*:refs/heads/*'")
+    if without: d = trim(name, d, without)
     theirs = refs(far(f"git -C {d} for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags"))
     if subprocess.run(['gh', 'repo', 'view', f'{ORG}/{name}'], capture_output=True).returncode:
         subprocess.run(['gh', 'repo', 'create', f'{ORG}/{name}', '--public', '--description', (f'Copy of {src.split("://")[-1]}, kept up to date. ' + about(src, d)[0])[:340]], check=True, capture_output=True)
         subprocess.run(['gh', 'api', '-X', 'PUT', f'repos/{ORG}/{name}/actions/permissions', '-F', 'enabled=false'], capture_output=True); time.sleep(3)
     have = ours(name); cmds, n = [], [0, 0, 0]
-    main = about(src, d)[1] if not have else None
+    main = about(src, f'{base}/{name}.git')[1] if not have else None
     for r, s in theirs.items():
         o = have.get(r)
         if o == s or (o and r.startswith('refs/tags/')): continue
@@ -61,13 +97,13 @@ def one(src, name):
             cmds.append((ZERO, o, r.replace('refs/heads/', f'refs/heads/archive/{time.strftime("%Y-%m-%d")}/', 1))); n[2] += 1
         cmds.append((o or ZERO, s, r)); n[1 if o else 0] += 1
     if main: cmds.sort(key=lambda c: c[2] != 'refs/heads/' + main)
-    errs = push(name, cmds, have) if cmds else []
+    errs = push_all(name, cmds, have) if cmds else []
     if main: subprocess.run(['gh', 'api', '-X', 'PATCH', f'repos/{ORG}/{name}', '-f', 'default_branch=' + main], capture_output=True)
     if cmds: print(f'{name}: {n[0]} new, {n[1]} updated, {n[2]} rewritten (old kept)' + (f', {len(errs)} refused: {errs[0]}' if errs else ''), flush=True)
     return bool(errs)
 far(f'mkdir -p {base}'); bad = 0; rows = [l.split('\t') for l in open(tsv).read().split('\n') if l and not l.startswith(('#', 'source\t'))]
 for r in rows:
     if only in (None, r[1]):
-        try: bad += one(r[0], r[1])
+        try: bad += one(r[0], r[1], [f for f in (r[3] if len(r) > 3 else '').strip().split('|') if f])
         except Exception as e: bad += 1; print(f'FAILED {r[1]}: {str(e)[:300]}', flush=True)
 print(f'{len(rows)} copies checked, {bad} with problems'); sys.exit(1 if bad else 0)
