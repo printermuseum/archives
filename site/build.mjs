@@ -202,7 +202,7 @@ async function brand(id) {
 }
 
 const KIND = { factory: 'Factory CAD, untouched', constrained: 'Factory CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
-const FILEKIND = { hardware: 'Hardware', source: 'Firmware source', profile: 'Slicer profiles', drawing: 'Drawings', firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
+const FILEKIND = { docs: 'Guides and data sheets', image: 'System images', hardware: 'Hardware', source: 'Firmware source', profile: 'Slicer profiles', drawing: 'Drawings', firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
 const fileUrl = (f) => (f.download ? apiUrl(f.download) : f.download_url || f.origin_url);
 async function machine(key) {
   const m = read(`machines/${key}.json`);
