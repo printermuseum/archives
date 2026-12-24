@@ -1,0 +1,24 @@
+{
+  "name": "printer-museum-archives",
+  "private": true,
+  "type": "module",
+  "description": "An open, structured archive of 3D printers, stock first.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "export": "node tools/export.mjs",
+    "new-machine": "node tools/new-machine.mjs",
+    "test": "node --test tools/test/*.test.mjs",
+    "site": "node tools/export.mjs build/www/archives/api/v1 && node site/build.mjs build/www/archives/api/v1 build/www/archives",
+    "serve": "npm run site && python3 -m http.server -b 127.0.0.1 -d build/www 18790"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,54 @@
+# main → GitHub Pages: the JSON API under /api/v1/ and the site, built from that API.
+name: Pages
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # page history comes from git
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: pages
+        if: ${{ !github.event.repository.private }}
+        uses: actions/configure-pages@v5
+      - uses: ./.github/actions/solidcraft-cli
+      - uses: actions/cache@v4
+        with:
+          path: .cache/cad
+          key: cad-${{ hashFiles('brands/**/model/*.sc') }}
+          restore-keys: cad-
+      - uses: actions/cache@v4
+        with:
+          path: .cache/img
+          key: img-${{ hashFiles('brands/**/photos/*', 'brands/**/model/*.sc') }}
+          restore-keys: img-
+      - name: Render SolidCraft models (preview, STEP)
+        run: node tools/render-cad.mjs
+      - name: Export the API
+        env:
+          ARCHIVES_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          ARCHIVES_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: node tools/export.mjs _site/api/v1
+      - name: Build the site
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}/
+        run: node site/build.mjs _site/api/v1 _site
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

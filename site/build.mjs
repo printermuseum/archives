@@ -1,0 +1,278 @@
+#!/usr/bin/env node
+// Builds the website from the JSON API. It reads only the API (never the YAML), so the site can be redesigned or
+// replaced without touching the data.   node site/build.mjs <api dir> <out dir>
+// SITE_BASE: path the site is served under (default /archives/). Pages are plain HTML; site.js only adds filtering,
+// sorting and search.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import sharp from 'sharp';
+
+const [api, out] = process.argv.slice(2);
+if (!api || !out) throw new Error('usage: build.mjs <api dir> <out dir>');
+const BASE = process.env.SITE_BASE || '/archives/';
+const here = import.meta.dirname;
+const read = (p) => JSON.parse(fs.readFileSync(path.join(api, p), 'utf8'));
+const readIf = (p) => (fs.existsSync(path.join(api, p)) ? read(p) : null);
+const idx = read('index.json');
+const F = idx.fields;
+const REPO = idx.repo_url || 'https://github.com/printermuseum/archives';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const apiUrl = (p) => (/^https?:/.test(p) ? p : `${BASE}api/v1/${p}`);
+const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
+const paras = (s) => (s || '').split(/\n\s*\n/).filter((p) => p.trim()).map((p) => `<p>${inline(p.trim())}</p>`).join('');
+const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
+const kb = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
+
+// ---- Pictures: trimmed to the printer itself, so every machine stands on the same floor line.
+const cut = new Map();
+async function picture(src, size) {
+  if (!src) return null;
+  const key = `${src}@${size}`;
+  if (cut.has(key)) return cut.get(key);
+  const file = path.join(api, src);
+  const name = `img/${src.replace(/^assets\/brands\//, '').replace(/\/photos\//, '-').replace(/\//g, '-').replace(/\.\w+$/, '')}-${size}.webp`;
+  fs.mkdirSync(path.join(out, 'img'), { recursive: true });
+  const kept = path.join(here, '..', '.cache', 'img', `${crypto.createHash('sha256').update(`1:${size}:`).update(fs.readFileSync(file)).digest('hex').slice(0, 24)}.webp`);
+  if (fs.existsSync(kept)) {
+    fs.copyFileSync(kept, path.join(out, name));
+    const d = await sharp(kept).metadata();
+    const p = { url: BASE + name, w: d.width, h: d.height };
+    cut.set(key, p);
+    return p;
+  }
+  let img = sharp(file).rotate().flatten({ background: '#fff' });
+  try {
+    // A light, even studio background becomes plain white; anything else is left alone.
+    const { data, info } = await sharp(file).rotate().flatten({ background: '#fff' }).resize(60, 60, { fit: 'fill' }).toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+    const at = (x, y) => [0, 1, 2].map((c) => data[(y * info.width + x) * info.channels + c]);
+    const corners = [at(1, 1), at(58, 1), at(1, 58), at(58, 58)];
+    const low = [0, 1, 2].map((c) => Math.min(...corners.map((q) => q[c])));
+    const high = [0, 1, 2].map((c) => Math.max(...corners.map((q) => q[c])));
+    if (Math.min(...low) > 185 && Math.min(...low) < 250 && low.every((v, c) => high[c] - v < 40)) img = sharp(await img.linear(low.map((v) => 255 / (v - 4)), [0, 0, 0]).toBuffer());
+    img = sharp(await img.trim({ background: '#ffffff', threshold: 14 }).toBuffer());
+  } catch { img = sharp(await sharp(file).rotate().flatten({ background: '#fff' }).toBuffer()); }
+  const r = await img.resize({ width: size, height: size, fit: 'inside', withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(out, name));
+  fs.mkdirSync(path.dirname(kept), { recursive: true });
+  fs.copyFileSync(path.join(out, name), kept);
+  const p = { url: BASE + name, w: r.width, h: r.height };
+  cut.set(key, p);
+  return p;
+}
+
+// ---- Build volumes, all drawn at one scale so sizes can be compared by eye.
+const C = Math.cos(Math.PI / 6);
+const n1 = (v) => Math.round(v * 10) / 10;
+function box(x, y, z, s, ox, oy, cls) {
+  const P = (a, b, c) => [n1(ox + (a - b) * C * s), n1(oy + (a + b) * 0.5 * s - c * s)].join(' ');
+  return `<g class="${cls}"><path d="M${P(0, 0, z)}L${P(x, 0, z)}L${P(x, y, z)}L${P(0, y, z)}Z" class="top"/><path d="M${P(0, y, z)}L${P(x, y, z)}L${P(x, y, 0)}L${P(0, y, 0)}Z" class="left"/><path d="M${P(x, 0, z)}L${P(x, y, z)}L${P(x, y, 0)}L${P(x, 0, 0)}Z" class="right"/></g>`;
+}
+function volume(v, s) {
+  if (!v || typeof v !== 'object') return '';
+  const { x, y, z } = v;
+  const p = 1.5;
+  const w = n1((x + y) * C * s + 2 * p); const h = n1((z + (x + y) / 2) * s + 2 * p);
+  return `<svg class="vol" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Build volume ${x} by ${y} by ${z} mm">${box(x, y, z, s, y * C * s + p, z * s + p, 'v')}</svg>`;
+}
+
+// ---- Facts
+function text(f) {
+  if (!f) return '';
+  if (f.values) return f.values.map((v) => esc(v.display ?? (typeof v.value === 'object' ? Object.values(v.value).join(' × ') : v.value))).join(' <i>or</i> ');
+  if (f.display) return esc(f.display);
+  if (f.value === undefined || f.value === null) return '';
+  if (typeof f.value === 'object') return `${esc(Object.values(f.value).join(' × '))} ${esc(f.unit || '')}`.trim();
+  return `${esc(f.value)}${f.unit ? ` ${esc(f.unit)}` : ''}`;
+}
+const yearOf = (f) => {
+  if (!f) return null;
+  const v = f.values ? f.values.map((x) => x.value) : [f.value];
+  const y = v.map((x) => parseInt(String(x ?? '').slice(0, 4), 10)).filter((x) => x > 1980);
+  return y.length ? y[0] : null;
+};
+const cite = (f, sources) => {
+  const ids = [...new Set(f?.values ? f.values.flatMap((v) => v.sources || []) : f?.sources || [])];
+  return ids.map((id) => {
+    const i = sources.findIndex((s) => s.id === id);
+    return i < 0 ? '' : `<a class="cite" href="#s${i + 1}" title="${esc(sources[i].title)}">${i + 1}</a>`;
+  }).join('');
+};
+const MARK = { measured: 'measured on a real one', disputed: 'sources disagree' };
+function rows(group, labels, sources) {
+  let html = ''; const missing = [];
+  for (const [k, l] of Object.entries(labels)) {
+    const f = group?.[k];
+    if (!f) continue;
+    const t = text(f);
+    if (!t) { missing.push([l.label, f.note]); continue; }
+    html += `<div class="fact"><dt>${esc(l.label)}</dt><dd>${t}${MARK[f.confidence] ? ` <span class="mark">${MARK[f.confidence]}</span>` : ''}${cite(f, sources)}${f.note ? `<small>${inline(f.note)}</small>` : ''}</dd></div>`;
+  }
+  return { html, missing };
+}
+const sourceList = (S) => (S.length ? `<section id="sources"><h2>Sources</h2><ol class="sources">${S.map((s, i) => `<li id="s${i + 1}">${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}${s.archived_url ? ` <a class="quiet" href="${esc(s.archived_url)}">archived copy</a>` : ''}${s.date ? ` <span class="quiet">read ${esc(s.date)}</span>` : ''}</li>`).join('')}</ol></section>` : '');
+
+// ---- Page frame
+const NAV = [['', 'Timeline'], ['brands/', 'Brands'], ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['about/', 'About']];
+const pages = [];
+function page(url, { title, desc, body, image, cls = '' }) {
+  const at = NAV.find(([u]) => u && url.startsWith(u))?.[0] ?? (url === '' ? '' : null);
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title ? `${title} | Printer Museum Archives` : 'Printer Museum Archives')}</title><meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(title || 'Printer Museum Archives')}"><meta property="og:description" content="${esc(desc)}">${image && idx.site_url ? `<meta property="og:image" content="${esc(new URL(image, idx.site_url).href)}">` : ''}
+<meta name="color-scheme" content="light"><link rel="icon" href="${BASE}icon.svg"><link rel="preload" href="${BASE}archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css"><script src="${BASE}site.js" defer></script></head>
+<body class="${cls}" data-base="${BASE}"><a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="name" href="${BASE}">Printer Museum <span>Archives</span></a>
+<nav aria-label="Main">${NAV.map(([u, l]) => `<a href="${BASE}${u}"${at === u ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+<form action="${BASE}search/" role="search"><input type="search" name="q" placeholder="Find a printer" aria-label="Find a printer, brand or file"></form></header>
+<main id="main">${body}</main>
+<footer><p>Printer Museum Archives. Data under <a href="${REPO}/blob/main/LICENSE-DATA.md">CC BY-SA 4.0</a>; archived files keep their makers' licences.</p><p><a href="${REPO}">Source on GitHub</a> <a href="${REPO}/issues/new/choose">Add or correct something</a> <a href="${BASE}api/v1/index.json">JSON API</a></p></footer></body></html>`;
+  const dir = path.join(out, url);
+  if (url.endsWith('.html')) fs.writeFileSync(dir, html);
+  else { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), html); }
+  pages.push(url);
+}
+
+// ---- The wall: printers on a floor line, a placard under each.
+async function exhibit(m, by, first) {
+  const p = await picture(m.picture?.src, 440);
+  const v = m.build_volume?.value;
+  return `<a class="exhibit" href="${BASE}${m.key}/" data-brand="${esc(m.brand)}" data-year="${m.year ?? 'Year not known'}">${first === undefined ? '' : `<span class="yr">${first ? m.year ?? 'Year not known' : ''}</span>`}<span class="stand">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="${esc(m.picture.alt)}" loading="lazy">` : '<span class="nopic">No picture yet</span>'}</span><span class="placard"><b>${esc(m.name)}</b><span>${by === 'year' ? m.year ?? 'Year not known' : esc(m.brand_name)}</span></span>${v ? `<span class="scale">${volume(v, 0.1)}</span>` : ''}</a>`;
+}
+const wall = async (list, by) => `<div class="wall">${(await Promise.all(list.map((m) => exhibit(m, by)))).join('')}</div>`;
+
+const machines = idx.machines.map((m) => ({ ...m, year: yearOf(m.released) }));
+const byKey = new Map(machines.map((m) => [m.key, m]));
+const place = new Map(idx.brands.flatMap((b) => read(`brands/${b.id}.json`).series.flatMap((s) => s.models)).filter((f) => f.machine).map((f, i) => [f.machine, i]));
+const order = (a, b) => (a.year ?? 9999) - (b.year ?? 9999) || String(a.released?.value ?? '').localeCompare(String(b.released?.value ?? '')) || (place.get(a.key) ?? 0) - (place.get(b.key) ?? 0) || a.full_name.localeCompare(b.full_name);
+machines.sort(order);
+const years = [...new Set(machines.map((m) => m.year))];
+const known = years.filter(Boolean);
+
+async function home() {
+  let body = `<section class="intro"><h1>${machines.length} printers, ${known[0]} to ${known.at(-1)}, as they were sold.</h1><p>Specs with their sources, manuals, firmware and CAD, kept so these machines can be run, repaired and rebuilt.</p>
+  <div class="filter" role="group" aria-label="Show one brand"><button type="button" data-filter="" aria-pressed="true">All brands</button>${idx.brands.filter((b) => machines.some((m) => m.brand === b.id)).map((b) => `<button type="button" data-filter="${b.id}" aria-pressed="false">${esc(b.name)}</button>`).join('')}</div></section>`;
+  body += `<section class="wall time" aria-label="Printers by year">${(await Promise.all(machines.map((m, i) => exhibit(m, 'brand', m.year !== machines[i - 1]?.year)))).join('')}</section>`;
+  body += `<p class="key">${volume({ x: 200, y: 200, z: 200 }, 0.1)}<span>The box beside each name is what it can print, all drawn to one scale. This one is 200 mm on each side.</span></p>`;
+  page('', { title: '', desc: `${machines.length} desktop 3D printers as they were sold: sourced specs, manuals, firmware and CAD.`, body, cls: 'home' });
+}
+
+async function brands() {
+  let body = '<h1>Brands</h1>';
+  for (const b of idx.brands) {
+    const list = machines.filter((m) => m.brand === b.id);
+    body += `<section class="brandrow"><h2><a href="${BASE}${b.id}/">${esc(b.name)}</a></h2><p>${esc(b.summary)}</p>${await wall(list.filter((m) => m.picture).slice(0, 6), 'year')}<p><a href="${BASE}${b.id}/">All ${esc(b.name)} printers</a> <span class="quiet">${plural(b.machine_count, 'page')}, ${plural(b.family_count, 'model')} known</span></p></section>`;
+  }
+  page('brands/', { title: 'Brands', desc: 'The makers in the archive.', body });
+}
+
+async function brand(id) {
+  const b = read(`brands/${id}.json`);
+  const L = { founded: { label: 'Founded' }, closed: { label: 'Closed' }, country: { label: 'Country' }, city: { label: 'City' }, founders: { label: 'Founders' }, successor: { label: 'Successor' } };
+  const r = rows(b, L, b.sources);
+  const groups = [];
+  const series = b.series.length ? b.series : [{ name: '', group: '', models: b.family }];
+  for (const s of series) {
+    let g = groups.find((x) => x.name === s.group);
+    if (!g) groups.push((g = { name: s.group, series: [] }));
+    g.series.push(s);
+  }
+  let body = `<header class="head"><h1>${esc(b.name)}</h1><p class="lead">${esc(b.summary)}</p><dl class="facts wide">${r.html}</dl></header>`;
+  for (const g of groups) {
+    body += `<section class="family">${g.name ? `<h2>${esc(g.name)}</h2>` : ''}`;
+    for (const s of g.series) {
+      const have = s.models.filter((x) => x.machine && byKey.has(x.machine)).map((x) => byKey.get(x.machine));
+      const want = s.models.filter((x) => !x.machine);
+      body += `${s.name && s.name !== g.name ? `<h3>${esc(s.name)}</h3>` : ''}${s.summary ? `<p>${esc(s.summary)}</p>` : ''}${have.length ? await wall(have, 'year') : ''}${want.length ? `<p class="wanted"><b>No page yet:</b> ${want.map((x) => `${esc(x.name)}${x.year ? ` (${x.year})` : ''}`).join(', ')}</p>` : ''}`;
+    }
+    body += '</section>';
+  }
+  body += `<section class="prose"><h2>Story</h2>${paras(b.story)}</section>`;
+  if (b.mirror?.note && b.mirror.status === 'complete') body += `<section class="prose"><h2>Complete file archive</h2><p>${esc(b.mirror.note)}${/^https?:/.test(b.mirror.manifest || '') ? ` <a href="${esc(b.mirror.manifest)}">Browse the files</a>.` : ''}</p></section>`;
+  const links = [...b.links, ...(b.community_repos || [])];
+  if (links.length) body += `<section class="prose"><h2>Links</h2><ul>${links.map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`).join('')}</ul></section>`;
+  page(`${id}/`, { title: b.name, desc: b.summary, body: body + sourceList(b.sources) });
+}
+
+const KIND = { factory: 'Factory CAD, untouched', constrained: 'Factory CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
+const FILEKIND = { firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
+const fileUrl = (f) => (f.download ? apiUrl(f.download) : f.download_url || f.origin_url);
+async function machine(key) {
+  const m = read(`machines/${key}.json`);
+  const S = m.sources;
+  const stock = m.photos.filter((p) => p.stock);
+  const src = (p) => p.src || `assets/brands/${key}/photos/${p.file}`;
+  const shots = [];
+  for (const p of stock) if (fs.existsSync(path.join(api, src(p)))) shots.push([p, await picture(src(p), 1100)]);
+  const main = shots.find(([p]) => src(p) === m.picture?.src) || shots[0];
+  const v = m.build_volume?.value;
+  const chips = [m.flags.maker_closed, m.flags.cloud_dead ? 'Cloud service is offline' : '', m.flags.open_hardware_note || (m.flags.open_hardware ? 'Open hardware' : '')].filter((x) => typeof x === 'string' && x);
+  const id = rows({ released: m.released, discontinued: m.discontinued, price: m.price }, F.identity, S);
+  const { build_volume: bv, ...specs } = m.specs || {};
+  const sp = rows(v && !bv?.note && bv?.confidence === 'sourced' ? specs : m.specs, F.specs, S);
+  const el = rows(m.electronics, F.electronics, S);
+  const shape = `<div class="fact"><dt>Motion</dt><dd>${esc(F.kinematics[m.kinematics] || m.kinematics)}</dd></div>${m.frame ? `<div class="fact"><dt>Frame</dt><dd>${esc(m.frame)}</dd></div>` : ''}`;
+  let body = `<header class="hero"><div class="plinth">${main ? `<img src="${main[1].url}" width="${main[1].w}" height="${main[1].h}" alt="${esc(main[0].alt || main[0].caption)}">` : '<span class="nopic">No picture yet. <a href="' + REPO + '/issues/new/choose">Have one?</a></span>'}</div>
+  <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.2)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div></header>`;
+  body += `<div class="columns"><div class="main"><section class="prose">${paras(m.summary)}</section>`;
+  const vs = m.model.versions || [];
+  if (vs.length) {
+    body += `<section><h2>3D model</h2>${m.model.note ? `<p>${esc(m.model.note)}</p>` : ''}<div class="models">`;
+    for (const x of vs) {
+      const pv = x.preview && fs.existsSync(path.join(api, x.preview)) ? await picture(x.preview, 700) : null;
+      body += `<article>${pv ? `<img src="${pv.url}" width="${pv.w}" height="${pv.h}" loading="lazy" alt="${esc(`${m.full_name}, ${x.name}`)}">` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><p class="acts">${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a>` : ''}<a href="${apiUrl(x.download)}">Download .sc</a>${x.exports?.step ? `<a href="${apiUrl(x.exports.step)}">Download STEP</a>` : ''}</p>${x.assumed?.length || x.note ? `<details><summary>What we assumed</summary>${x.assumed?.length ? `<ul>${x.assumed.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}</details>` : ''}<p class="quiet">${esc(KIND[x.kind] || x.kind)}. ${esc(x.licence || '')}${x.credit ? `, ${esc(x.credit)}` : ''}</p></article>`;
+    }
+    body += '</div></section>';
+  }
+  if (m.files.length) {
+    const kinds = [...new Set(m.files.map((f) => f.kind))];
+    body += `<section><h2>Files</h2>${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => `<li>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`}<span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', f.licence, f.status === 'archived' ? '' : 'not archived yet'].filter(Boolean).map(esc).join(', ')}${f.sha256 ? ` <details><summary>checksum</summary><code>${f.sha256}</code></details>` : ''}</small></li>`).join('')}</ul>`).join('')}</section>`;
+  }
+  if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
+  if (m.variants.length) body += `<section class="prose"><h2>Versions sold</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
+  if (m.mods.length) body += `<section><h2>Changes people made</h2><p>Everything above is stock. These are not.</p><dl class="facts wide">${m.mods.map((x) => `<div class="fact"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}</dd></div>`).join('')}</dl></section>`;
+  if (shots.length > 1) body += `<section><h2>Pictures</h2><div class="shots">${shots.filter((x) => x !== main).map(([p, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(p.alt || p.caption)}"><figcaption>${esc(p.caption)}${p.licence ? `. ${esc(p.credit || 'Unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
+  const gaps = [...id.missing, ...sp.missing, ...el.missing];
+  body += `</div><aside class="sheet"><h2>As sold</h2><dl class="facts">${sp.html}${shape}</dl>${el.html ? `<h2>Electronics</h2><dl class="facts">${el.html}</dl>` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${esc(n)}` : ''}</li>`).join('')}</ul><p><a href="${REPO}/issues/new/choose">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
+  if (main?.[0].licence) body += `<p class="quiet">Main picture: ${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
+  const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
+  body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${m.edit_url ? `<p class="quiet"><a href="${esc(m.edit_url)}">Edit this page's data</a></p>` : ''}`;
+  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main?.[1].url });
+}
+
+function compare() {
+  const row = (m) => { const v = m.build_volume?.value; const l = v ? (v.x * v.y * v.z) / 1e6 : null; const price = read(`machines/${m.key}.json`).price;
+    return `<tr><th scope="row"><a href="${BASE}${m.key}/">${esc(m.full_name)}</a></th><td data-v="${m.year ?? ''}">${m.year ?? ''}</td><td data-v="${price?.value ?? ''}">${typeof price?.value === 'number' ? `$${price.value.toLocaleString('en')}` : ''}</td><td data-v="${l ?? ''}">${v ? `${[v.x, v.y, v.z].map(Math.round).join(' × ')}` : ''}</td><td data-v="${l ?? ''}">${l ? l.toFixed(1) : ''}</td><td class="g">${v ? volume(v, 0.06) : ''}</td><td>${esc(F.kinematics[m.kinematics] || '')}</td></tr>`; };
+  page('compare/', { title: 'Compare', desc: 'Every printer in one table: year, price, build volume and motion.', body: `<h1>Compare</h1><p>Choose a column heading to sort. Blank means we have no source for it yet.</p><div class="scroll"><table class="compare"><thead><tr>${['Printer', 'Year', 'Launch price', 'Build volume, mm', 'Litres', 'To scale', 'Motion'].map((h, i) => `<th scope="col">${i === 5 ? h : `<button type="button" data-sort="${i}">${h}</button>`}</th>`).join('')}</tr></thead><tbody>${machines.map(row).join('')}</tbody></table></div>` });
+}
+function files() {
+  const all = read('files.json').files;
+  const by = new Map(); for (const f of all) { if (!by.has(f.machine)) by.set(f.machine, []); by.get(f.machine).push(f); }
+  const big = idx.brands.map((b) => read(`brands/${b.id}.json`)).filter((b) => /^https?:/.test(b.mirror?.manifest || ''));
+  page('files/', { title: 'Files', desc: 'Firmware, CAD and manuals in the archive.', body: `<h1>Files</h1>${big.length ? `<section class="prose"><h2>Complete collections</h2>${big.map((b) => `<p><a href="${esc(b.mirror.manifest)}"><b>${esc(b.name)}</b></a>: ${esc(b.mirror.note)}</p>`).join('')}</section>` : ''}<section><h2>By printer</h2>${[...by].sort((a, b) => order(byKey.get(a[0]), byKey.get(b[0]))).map(([k, fs_]) => `<h3><a href="${BASE}${k}/">${esc(byKey.get(k)?.full_name || k)}</a></h3><ul class="files">${fs_.map((f) => `<li>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : esc(f.name)}<span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', f.licence].filter(Boolean).map(esc).join(', ')}</small></li>`).join('')}</ul>`).join('')}</section>` });
+}
+function software() {
+  const s = readIf('software.json');
+  if (!s) return page('software/', { title: 'Software', desc: 'Firmware and software for 3D printers.', body: '<h1>Software</h1><p>The list is being built.</p>' });
+  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
+}
+function rest() {
+  page('search/', { title: 'Search', desc: 'Search the archive.', body: '<h1>Search</h1><form class="bigsearch" role="search"><input type="search" name="q" aria-label="Search the archive" autofocus></form><div id="results" aria-live="polite"><noscript>Search needs JavaScript. The timeline and brand pages work without it.</noscript></div>' });
+  page('about/', { title: 'About', desc: 'What the Printer Museum Archives keep, and how to help.', body: `<article class="prose"><h1>About</h1><p>Desktop 3D printers outlive the companies that made them. Then the manuals, firmware and cloud services go. The Printer Museum Archives keep what is needed to run, repair and rebuild them.</p>
+<h2>What is on a page</h2><p>Each printer is shown as it was sold. Changes people made later are listed apart. Every fact has a numbered source. Where sources disagree, both answers are shown, and where we found none, the page says so.</p>
+<h2>3D models</h2><p>Models open in SolidCraft in your browser, or download as STEP. Where a maker published its own CAD, that comes first, untouched.</p>
+<h2>Add something</h2><p>A missing printer, a better source, a manual from a drawer: <a href="${REPO}/issues/new/choose">open an issue</a>. No coding needed. To edit the data yourself, see <a href="${REPO}/blob/main/CONTRIBUTING.md">how to contribute</a>.</p>
+<h2>Files and licences</h2><p>Archived files belong to their makers and keep their own licences, shown beside each one. If something here shouldn't be, <a href="${REPO}/blob/main/TAKEDOWN.md">ask for it to be removed</a>.</p>
+<h2>Use the data</h2><p>Everything on this site comes from a <a href="${BASE}api/v1/index.json">JSON API</a> you can use too. <a href="${REPO}/blob/main/docs/API.md">How it works</a>.</p></article>` });
+  page('404.html', { title: 'Page not found', desc: 'Page not found', body: `<h1>There is no page here</h1><p><a href="${BASE}">Go to the timeline</a>, or search for the printer above.</p>` });
+}
+
+fs.mkdirSync(out, { recursive: true });
+for (const f of fs.readdirSync(path.join(here, 'static'))) fs.copyFileSync(path.join(here, 'static', f), path.join(out, f));
+await home(); await brands();
+await Promise.all(idx.brands.map((b) => brand(b.id)));
+for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
+compare(); files(); software(); rest();
+fs.writeFileSync(path.join(out, '.nojekyll'), '');
+if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
+console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);

@@ -1,0 +1,212 @@
+id: play
+brand: printrbot
+name: Play
+tagline: Entry-level assembled metal printer for schools, 4 × 4 × 5 inch
+summary: The Play (model 1505) was an assembled metal printer for beginners and schools. It had a 100 × 100 × 130 mm
+  build volume, an unheated aluminium bed and an auto-levelling probe, and cost US$399. Make named it best printer for
+  schools in its 2015 digital fabrication shootout.
+released:
+  value: 2015-05
+  display: May 2015 (on sale 14 May, shipping from 1 June)
+  confidence: sourced
+  sources:
+    - threedprint-pro-play
+price:
+  value: 399
+  display: US$399 assembled
+  confidence: sourced
+  sources:
+    - threedprint-pro-play
+    - play-page
+variants:
+  - id: heated-bed
+    name: Heated bed
+    differences: Printrbot's heated bed upgrade, US$49 (September 2015).
+    sources:
+      - threedprint-upgrades
+  - id: extended-bed
+    name: Extended bed
+    differences: Printrbot's longer Y axis, about US$75 (September 2015). Doubles Y for a 4 × 8 × 5 in build volume; heated bed optional.
+    sources:
+      - threedprint-upgrades
+  - id: play-hb
+    name: Extended heated bed
+    differences: Both upgrades together, Printrbot's own extended heated bed. Printrbot's Adaptrboard repo carries a separate Play HB
+      machine configuration for it (thermistor type 7, bed max 120 °C), next to the plain Play.
+    sources:
+      - adaptrboard
+      - threedprint-upgrades
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: powder-coated steel and aluminium
+key_facts:
+  - value: 100 × 100 × 130
+    label: build volume, mm
+  - value: US$399
+    label: assembled
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 130
+    display: 100 × 100 × 130 mm (about 4 × 4 × 5 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - play-page
+      - threedprint-pro-play
+  bed:
+    value: Unheated, 1/8 in 6061 aluminium; heated bed was an upgrade
+    confidence: sourced
+    sources:
+      - play-page
+      - compare-2016
+  bed_levelling:
+    value: Auto-levelling probe
+    confidence: sourced
+    sources:
+      - play-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - play-page
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - play-page
+  hotend:
+    value: Ubis 13S, 0.4 mm nozzle
+    confidence: sourced
+    sources:
+      - play-page
+  max_speed:
+    value: 80
+    display: 80 mm/s recommended maximum
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - play-page
+  layer_height:
+    value: 0.05
+    display: 50 microns
+    unit: mm
+    confidence: sourced
+    sources:
+      - play-page
+  connectivity:
+    value: Micro-USB and micro SD slot
+    confidence: sourced
+    sources:
+      - play-page
+  weight:
+    value: 17 lb, shipping
+    confidence: sourced
+    sources:
+      - play-page
+  footprint:
+    value: 14 × 11 × 12 in including travel
+    confidence: sourced
+    sources:
+      - play-page
+electronics:
+  mainboard:
+    value: Printrbot Rev F Printrboard
+    confidence: sourced
+    sources:
+      - play-page
+  motion:
+    value: 80 steps/mm on X and Y, 2020 on Z, 96 on the extruder (M503)
+    confidence: measured
+    sources:
+      - play-stock-settings
+    note: Read from a Play with the extended heated bed (variant play-hb).
+  usb:
+    value: USB ID 2974:0503, "Printrbot Printrbot"
+    confidence: measured
+    sources:
+      - play-stock-settings
+  probe:
+    value: Inductive, 20 mm right of the nozzle; Z homes on it (probe offset M212 Z-1.20)
+    confidence: measured
+    sources:
+      - play-stock-settings
+    note: Position measured; offset from M503.
+model:
+  status: in-progress
+  note: The factory import and a version with working axes are ready. A complete version, with the missing fasteners and belts, is next.
+  versions:
+    - id: constrained
+      kind: constrained
+      name: Working axes
+      file: model/play-constrained.sc
+      summary: The factory CAD with joints added, so X, Y and Z move and turning a motor shaft moves its axis. X travels 100 mm, Y 103 mm and Z 136 mm. All 292 bodies start where Printrbot's file has them, and no parts were added.
+      based_on: play-step
+      assumed:
+        - The joints are ours, worked out from the shapes in Printrbot's STEP. Its file has none.
+        - The Z screw moves 1.584 mm per turn, worked out from the published steps per mm. The file shows a plain rod.
+        - The belt clamp is taken as fixed to the bed. The file shows no fastener there.
+        - The X carriage plate and the two fans are open surfaces in the file, so they are left out of the travel limits.
+      note: The yellow mark on the first History step is SolidCraft's note about seams it adds to round faces on import. No body moved or changed size.
+      licence: CC-BY-SA-3.0
+      credit: Printrbot (original CAD)
+    - id: factory
+      kind: factory
+      name: Factory CAD
+      file: model/play-factory.sc
+      summary: Printrbot's own CAD of the Play, imported as published and stood upright. The X carriage and both fans came in as open surfaces, not solids.
+      based_on: play-step
+      licence: CC-BY-SA-3.0
+      credit: Printrbot (original CAD)
+sources:
+  - id: threedprint-upgrades
+    title: '3DPrint.com: Printrbot upgrades and features'
+    url: https://3dprint.com/96235/printrbot-upgrades-features/
+    kind: review
+    date: '2015-09-17'
+  - id: threedprint-pro-play
+    title: '3DPrint.com: Printrbot Pro and Printrbot Play'
+    url: https://3dprint.com/65607/printrbot-pro-printrbot-play/
+    kind: review
+    date: '2015-05-15'
+  - id: play-page
+    title: 'printrbot.com: Assembled Printrbot Play, model 1505 (archived 13 May 2016)'
+    url: https://web.archive.org/web/20160513110412/https://printrbot.com/shop/assembled-printrbot-play/
+    kind: manufacturer
+    date: 2016-05-13
+  - id: compare-2016
+    title: 'printrbot.com: Compare Printers (archived 1 May 2016)'
+    url: https://web.archive.org/web/20160501191338/https://printrbot.com/compare-printers/
+    kind: manufacturer
+    date: 2016-05-01
+  - id: play-stock-settings
+    title: "Measured on a stock Play (extended heated bed), 2026"
+    kind: measured
+    date: 2026-12-20
+    note: "Firmware and settings read over USB, archived as files/play-stock-settings.txt."
+  - id: firmware-updater
+    title: "Printrbot/firmware-updater (gh-pages): stock firmware images"
+    url: https://github.com/Printrbot/firmware-updater/tree/gh-pages
+    kind: manufacturer
+  - id: adaptrboard
+    title: "Printrbot/Adaptrboard (806dd92): Play and Play HB configurations"
+    url: https://github.com/Printrbot/Adaptrboard/tree/806dd92a8b54106d18c2d31e5b2661109a40df76
+    kind: manufacturer
+firmware:
+  mainboard:
+    name: Marlin (Printrbot fork)
+    version: Marlin V1, Printrbot Play build (play-0.6.hex)
+    rollback_file: play-0-6-hex
+    confidence: sourced
+    sources:
+      - firmware-updater
+    note: A stock heated-bed Play reports "PB Marlin Rev F v5" (M115), a different Printrbot build from play-0.6.hex; which build shipped on
+      heated-bed Plays is still open.

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printermuseum.github.io/archives/schema/photos.schema.json",
+  "title": "Photos of a machine or brand (brands/<brand>/[<machine>/]photos/photos.yaml). The first stock photo with a plain background is the card picture.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "photos"
+  ],
+  "properties": {
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "caption",
+          "licence"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "credit": {
+            "$ref": "common.schema.json#/$defs/credit"
+          },
+          "stock": {
+            "type": "boolean",
+            "default": true,
+            "description": "false for a photo of a modded unit; those show only in Mods."
+          },
+          "source": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "licence_url": {
+            "$ref": "common.schema.json#/$defs/url"
+          },
+          "origin_url": {
+            "$ref": "common.schema.json#/$defs/url",
+            "description": "Where the photo came from (for Commons, the file page). Required unless the contributor took it."
+          },
+          "background": {
+            "enum": [
+              "plain",
+              "scene"
+            ],
+            "default": "scene",
+            "description": "plain = a catalog-style shot on a white, light or seamless background; only plain photos become card pictures. scene = anything else (a room, a bench, an event); shown on the machine page only."
+          },
+          "edit": {
+            "type": "string",
+            "description": "What was changed from the original (e.g. background removed). CC BY and CC BY-SA require saying so."
+          },
+          "manufacturer": {
+            "type": "boolean",
+            "description": "A maker's own catalog photo, used without a free licence (Ray, 2026-12-21). No credit or source is shown on the site or in the API; origin_url stays in this file so a takedown can find it."
+          }
+        }
+      }
+    }
+  }
+}

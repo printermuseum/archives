@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printermuseum.github.io/archives/schema/api/v1/brand.schema.json",
+  "title": "Printer Museum Archives API v1: brands/{brand}.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "api_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "accent": {
+      "type": "string"
+    },
+    "accent_dark": {
+      "type": "string"
+    },
+    "founded": {
+      "anyOf": [
+        {
+          "$ref": "https://printermuseum.github.io/archives/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "closed": {
+      "anyOf": [
+        {
+          "$ref": "https://printermuseum.github.io/archives/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "machine_count": {
+      "type": "integer"
+    },
+    "family_count": {
+      "type": "integer"
+    },
+    "years": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "logo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "country": {
+      "anyOf": [
+        {
+          "$ref": "https://printermuseum.github.io/archives/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "city": {
+      "anyOf": [
+        {
+          "$ref": "https://printermuseum.github.io/archives/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "founders": {
+      "anyOf": [
+        {
+          "$ref": "https://printermuseum.github.io/archives/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "successor": {
+      "anyOf": [
+        {
+          "$ref": "https://printermuseum.github.io/archives/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "story": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array"
+    },
+    "community_repos": {
+      "type": "array"
+    },
+    "family": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "machine": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "years": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "series": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picture": {
+            "$ref": "https://printermuseum.github.io/archives/schema/api/v1/defs.schema.json#/$defs/picture"
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The machine page's own preview (model render, photo or drawing) when it has one."
+          },
+          "larger": {
+            "type": "boolean",
+            "description": "A bigger machine than the rest of its series. Listed after them."
+          }
+        },
+        "required": [
+          "name",
+          "machine",
+          "years",
+          "year",
+          "series",
+          "picture",
+          "thumbnail"
+        ]
+      }
+    },
+    "machines": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printermuseum.github.io/archives/schema/api/v1/defs.schema.json#/$defs/machineSummary"
+      }
+    },
+    "mirror": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "$ref": "https://printermuseum.github.io/archives/schema/common.schema.json#/$defs/sources"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printermuseum.github.io/archives/schema/api/v1/defs.schema.json#/$defs/commit"
+      }
+    },
+    "edit_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "picture": {
+      "$ref": "https://printermuseum.github.io/archives/schema/api/v1/defs.schema.json#/$defs/picture"
+    },
+    "series": {
+      "description": "Product lines in display order; each lists its models sorted by year, then name.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "group",
+          "summary",
+          "models"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "machine": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "years": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "series": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "picture": {
+                  "$ref": "https://printermuseum.github.io/archives/schema/api/v1/defs.schema.json#/$defs/picture"
+                },
+                "thumbnail": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The machine page's own preview (model render, photo or drawing) when it has one."
+                },
+                "larger": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "machine",
+                "years",
+                "year",
+                "series",
+                "picture",
+                "thumbnail"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "caption",
+          "src",
+          "stock",
+          "background"
+        ]
+      }
+    }
+  },
+  "required": [
+    "api_version",
+    "generated",
+    "id",
+    "name",
+    "summary",
+    "kind",
+    "status",
+    "accent",
+    "accent_dark",
+    "founded",
+    "closed",
+    "machine_count",
+    "family_count",
+    "years",
+    "logo",
+    "url",
+    "aliases",
+    "country",
+    "city",
+    "founders",
+    "successor",
+    "story",
+    "links",
+    "community_repos",
+    "family",
+    "machines",
+    "mirror",
+    "maintainers",
+    "sources",
+    "history",
+    "edit_url",
+    "picture",
+    "series",
+    "photos"
+  ]
+}
