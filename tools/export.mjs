@@ -24,6 +24,7 @@ const SOLIDCRAFT_APP = 'https://docs.solidcraft.io/app/';
 const env = (k, d = '') => (process.env[k] || d).replace(/\/+$/, '');
 
 export function buildApi({ brands = loadAll(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true } = {}) {
+  const allKeys = new Set(brands.flatMap((b) => b.machines.map((m) => `${b.id}/${m.id}`)));
   const fields = readYaml(path.join(ROOT, 'schema', 'fields.yaml'));
   const generated = new Date().toISOString();
   const apiBase = siteUrl ? `${siteUrl}/api/v${API_VERSION}` : '';
@@ -145,6 +146,8 @@ export function buildApi({ brands = loadAll(), siteUrl = env('ARCHIVES_SITE_URL'
         predecessor: md.predecessor ? `${b.id}/${md.predecessor}` : null,
         successor: md.successor ? `${b.id}/${md.successor}` : null,
         successor_note: md.successor_note || null,
+        built_on: md.built_on ? { machine: null, note: null, ...md.built_on, ...(md.built_on.machine && !allKeys.has(md.built_on.machine) ? { machine: null } : {}) } : null,
+        sold_as: brands.flatMap((x) => x.machines.filter((y) => y.data?.built_on?.machine === key).map((y) => ({ relation: y.data.built_on.relation, name: `${x.data.name} ${y.data.name}`, machine: `${x.id}/${y.id}` }))),
         frame: md.frame || null,
         key_facts: md.key_facts || [],
         specs: md.specs || {},

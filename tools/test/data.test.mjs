@@ -80,6 +80,17 @@ test('the export matches the v1 API contract', () => {
   assert.equal(sp.edit_url, 'https://github.com/example/archives/edit/main/brands/printrbot/simple-pro/machine.yaml');
 });
 
+test('a rebrand points to its original, and the original lists it', () => {
+  const brands = loadAll();
+  const [a, b] = brands.flatMap((x) => x.machines.map((m) => ({ x, m })));
+  a.m.data.built_on = { relation: 'rebrand', name: 'Original', machine: `${b.x.id}/${b.m.id}`, sources: [a.m.data.sources[0].id] };
+  const api = buildApi({ brands, history: false });
+  const get = (y) => api.files.get(`machines/${y.x.id}/${y.m.id}.json`);
+  assert.equal(get(a).built_on.machine, `${b.x.id}/${b.m.id}`);
+  assert.equal(get(b).sold_as[0].machine, `${a.x.id}/${a.m.id}`);
+  assert.deepEqual(checkApi(api.files), []);
+});
+
 test('the API never exposes local filesystem paths', () => {
   const api = buildApi({ history: false });
   const text = JSON.stringify([...api.files.values()]);

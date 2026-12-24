@@ -118,6 +118,16 @@ const note = (s) => inline(s).replace(/\s*\(([a-z0-9][a-z0-9-]*(?:, [a-z0-9-]+)*
 });
 const sourceList = (S) => (S.length ? `<section id="sources"><h2>Sources</h2><ol class="sources">${S.map((s, i) => `<li id="s${i + 1}">${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}${s.archived_url ? ` <a class="quiet" href="${esc(s.archived_url)}">archived copy</a>` : ''}${s.date ? ` <span class="quiet">${esc(s.date)}</span>` : ''}</li>`).join('')}</ol></section>` : '');
 
+// ---- The same machine under another name
+const machineLink = (r) => (r.machine ? `<a href="${BASE}${r.machine}/">${esc(r.name)}</a>` : esc(r.name));
+function relatives(m, S) {
+  const row = (label, body) => `<div class="fact"><dt>${label}</dt><dd>${body}</dd></div>`;
+  const b = m.built_on;
+  const up = b ? row(b.relation === 'rebrand' ? 'Same machine as' : 'Based on', machineLink(b) + cite(b, S) + (b.note ? `. ${esc(b.note)}` : '')) : '';
+  const same = m.sold_as.filter((x) => x.relation === 'rebrand'), later = m.sold_as.filter((x) => x.relation !== 'rebrand');
+  return up + (same.length ? row('Also sold as', same.map(machineLink).join(', ')) : '') + (later.length ? row('Led to', later.map(machineLink).join(', ')) : '');
+}
+
 // ---- Page frame
 const NAV = [['', 'Timeline'], ['brands/', 'Brands'], ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['about/', 'About']];
 const pages = [];
@@ -219,7 +229,7 @@ async function machine(key) {
   const { build_volume: bv, ...specs } = m.specs || {};
   const sp = rows(v && !bv?.note && bv?.confidence === 'sourced' ? specs : m.specs, F.specs, S);
   const el = rows(m.electronics, F.electronics, S);
-  const shape = `<div class="fact"><dt>Motion</dt><dd>${esc(F.kinematics[m.kinematics] || m.kinematics)}</dd></div>${m.frame ? `<div class="fact"><dt>Frame</dt><dd>${esc(m.frame)}</dd></div>` : ''}`;
+  const shape = `<div class="fact"><dt>Motion</dt><dd>${esc(F.kinematics[m.kinematics] || m.kinematics)}</dd></div>${m.frame ? `<div class="fact"><dt>Frame</dt><dd>${esc(m.frame)}</dd></div>` : ''}${relatives(m, S)}`;
   let body = `<header class="hero"><div class="plinth">${main ? `<img src="${main[1].url}" width="${main[1].w}" height="${main[1].h}" alt="${esc(main[0].alt || main[0].caption)}">` : '<span class="nopic">No picture yet. <a href="' + REPO + '/issues/new/choose">Have one?</a></span>'}</div>
   <div class="label"><p class="crumb"><a href="${BASE}${m.brand}/">${esc(m.brand_name)}</a></p><h1>${esc(m.name)}</h1><p class="lead">${esc(m.tagline || '')}</p><dl class="facts">${id.html}</dl>${v ? `<div class="size">${volume(v, 0.15)}<p><b>${text(m.build_volume)}</b>${cite(m.build_volume, S)}<br>Build volume</p></div>` : ''}${chips.length ? `<ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div></header>`;
   const top = body; body = `<section class="prose">${paras(m.summary)}</section>`; const start = body.length;

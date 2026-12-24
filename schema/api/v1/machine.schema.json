@@ -372,6 +372,83 @@
     },
     "process": {
       "type": "string"
+    },
+    "built_on": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "relation",
+        "name",
+        "machine"
+      ],
+      "properties": {
+        "relation": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "machine": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sold_as": {
+      "type": "array",
+      "description": "Other makers' machines that are this one, or came from it.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relation",
+          "name",
+          "machine"
+        ],
+        "properties": {
+          "relation": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "machine": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   },
   "required": [
@@ -419,6 +496,8 @@
     "history",
     "edit_url",
     "data_url",
-    "picture"
+    "picture",
+    "built_on",
+    "sold_as"
   ]
 }

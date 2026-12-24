@@ -488,6 +488,40 @@
         "other"
       ],
       "description": "How it makes parts. Left out means filament."
+    },
+    "built_on": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Another maker's machine underneath this one.",
+      "required": [
+        "relation",
+        "name",
+        "sources"
+      ],
+      "properties": {
+        "relation": {
+          "enum": [
+            "rebrand",
+            "derived"
+          ],
+          "description": "rebrand: the same machine under another name. derived: a changed version of another maker's design."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name with the maker, e.g. Wanhao Duplicator i3"
+        },
+        "machine": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+          "description": "brand/id, when we have a page for it"
+        },
+        "note": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sourceRefs"
+        }
+      }
     }
   }
 }

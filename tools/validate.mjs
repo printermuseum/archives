@@ -201,6 +201,7 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
   const sources = new Set(sourceIds);
   for (const ref of factRefs({ ...d, sources: undefined })) if (!sources.has(ref)) err(m.file, `unknown source "${ref}"`);
   for (const k of ['predecessor', 'successor']) if (d[k] && !machineIndex.has(`${b.id}/${d[k]}`)) err(m.file, `${k} "${d[k]}" has no machine folder in ${b.id}`);
+  if (d.built_on?.machine && !machineIndex.has(d.built_on.machine)) warn(m.file, `built_on "${d.built_on.machine}" has no page yet`);
   if (d.drawing && !fs.existsSync(path.join(m.dir, d.drawing))) err(m.file, `drawing ${d.drawing} does not exist`);
   else if (d.drawing && /\.svg$/.test(d.drawing) && !/<svg[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(fs.readFileSync(path.join(m.dir, d.drawing), 'utf8'))) err(m.file, `drawing ${d.drawing} needs xmlns="http://www.w3.org/2000/svg" on <svg>, or it won't load as an image`);
   // CAD models: every version's file exists, every .sc in model/ is listed, and references resolve.
