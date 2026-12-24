@@ -20,10 +20,145 @@ parts:
   files:
   - title: Thingiverse 2221
     url: https://www.thingiverse.com/thing:2221
-  note: The drives on the Ultimaker 2, 3 and S series are later designs without entries here yet.
   sources:
   - erik
   - erikw
+- id: original-feeder
+  name: Ultimaker Original feeder
+  summary: The first Ultimaker sent the filament through a long tube from a geared drive on the frame. That kept the motor
+    off the print head.
+  released: '2011-05-13'
+  released_note: Date the first kits shipped.
+  based_on:
+  - name: Erik's Bowden Extruder
+    part: ultimaker/erik-bowden
+    note: Its designer, Erik de Bruijn, was one of the founders.
+    sources:
+    - erikw
+  facts:
+  - label: Drive
+    value: Geared
+    sources:
+    - umo-shop
+  - label: Tube
+    value: PFA, picked as tougher than PTFE
+    sources:
+    - umo-shop
+  - label: Parts
+    value: Laser-cut Delrin, 3 mm
+    sources:
+    - umo-shop
+  open: full
+  licence: CC BY-NC 3.0
+  files:
+  - title: Ultimaker Original on GitHub
+    url: https://github.com/Ultimaker/UltimakerOriginal
+    note: Has STEP files of the feeder parts. Not for commercial use.
+  used_in:
+  - ultimaker/original
+  - ultimaker/original-plus
+  sources:
+  - umo-shop
+  - umo-ship
+  - umo-git
+  - erikw
+- id: um2-feeder
+  name: Ultimaker 2 feeder
+  summary: Ultimaker took the gears out and put the drive wheel straight on the motor. It lacked torque, and Make names
+    that as a cause of failed prints.
+  known_by: '2013-09-30'
+  released_note: Date Ultimaker opened the repository with its files. The printer came out in the same month.
+  based_on:
+  - name: Ultimaker Original feeder
+    part: ultimaker/original-feeder
+    note: It took its place on the next printer.
+    sources:
+    - um2-git
+  facts:
+  - label: Drive
+    value: Straight on the motor, no gears
+    sources:
+    - mk-um
+  open: full
+  licence: CC BY-NC 3.0
+  files:
+  - title: Ultimaker 2 on GitHub
+    url: https://github.com/Ultimaker/Ultimaker2
+    note: Feeder parts are among the numbered folders. Not for commercial use.
+  used_in:
+  - ultimaker/ultimaker-2
+  - ultimaker/ultimaker-2-extended
+  - ultimaker/ultimaker-2-go
+  sources:
+  - um2-git
+  - mk-um
+- id: geared-feeder
+  name: Ultimaker geared feeder
+  summary: Ultimaker brought the gears back. A lever frees the filament, and you can set the pressure for soft filament.
+  released: '2016-01-05'
+  released_note: Launch of the Ultimaker 2+.
+  based_on:
+  - name: Ultimaker 2 feeder
+    part: ultimaker/um2-feeder
+    note: Make says it cures the lack of torque in the older one.
+    sources:
+    - mk-um
+  facts:
+  - label: Drive
+    value: Geared
+    sources:
+    - um2p
+  - label: Count
+    value: One on the 2+; two on the Ultimaker 3
+    sources:
+    - um2p
+    - um3s
+  open: full
+  licence: CC BY-NC 3.0
+  files:
+  - title: Ultimaker 2+ on GitHub
+    url: https://github.com/Ultimaker/Ultimaker2Plus
+    note: Published 25 July 2016. Not for commercial use.
+  - title: Ultimaker 3 on GitHub
+    url: https://github.com/Ultimaker/Ultimaker3
+    note: Published 17 October 2017. Not for commercial use.
+  used_in:
+  - ultimaker/ultimaker-2-plus
+  - ultimaker/ultimaker-2-extended-plus
+  - ultimaker/ultimaker-2-plus-connect
+  - ultimaker/ultimaker-3
+  - ultimaker/ultimaker-3-extended
+  sources:
+  - um2p
+  - mk-um
+  - um2ps
+  - um3s
+- id: s-feeder
+  name: Ultimaker S-line feeder
+  summary: The geared feeder with a sensor that notices when filament stops moving, so the printer can pause in time.
+  released: '2018-05-15'
+  released_note: Release of the Ultimaker S5. It was announced on 23 April 2018.
+  based_on:
+  - name: Ultimaker geared feeder
+    part: ultimaker/geared-feeder
+    sources:
+    - s5
+  facts:
+  - label: Drive gear
+    value: Tool steel with a hard coating
+    sources:
+    - s5
+  - label: Senses
+    value: Filament that stops or runs out
+    sources:
+    - s5
+  used_in:
+  - ultimaker/s3
+  - ultimaker/s5
+  - ultimaker/s7
+  note: No design files for the S line were found.
+  sources:
+  - s5
 sources:
 - id: erik
   title: 'Erik de Bruijn, 16 September 2009: Bowden extruder (archived 2011-09-08)'
@@ -37,3 +172,57 @@ sources:
   kind: community
   date: '2015-11-20'
   note: First written 2010-02-11. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: umo-shop
+  title: 'Ultimaker shop: Ultimaker kit (archived 2011-10-25)'
+  url: https://web.archive.org/web/20111025150516/https://shop.ultimaker.com/en/ultimaker-kits/ultimaker-kit-new.html
+  kind: manufacturer
+  date: '2011-10-25'
+  note: Read 2026-12-24.
+- id: umo-ship
+  title: 'Ultimaker blog: The first Ultimakers shipped today (archived 2011-05-17)'
+  url: https://web.archive.org/web/20110517100418/http://blog.ultimaker.com:80/2011/05/13/the-first-ultimakers-shipped-today/?
+  kind: manufacturer
+  date: '2011-05-13'
+  note: Read 2026-12-24.
+- id: umo-git
+  title: 'GitHub: Ultimaker/UltimakerOriginal'
+  url: https://github.com/Ultimaker/UltimakerOriginal
+  kind: manufacturer
+  date: '2013-09-23'
+  note: Read 2026-12-24.
+- id: um2-git
+  title: 'GitHub: Ultimaker/Ultimaker2'
+  url: https://github.com/Ultimaker/Ultimaker2
+  kind: manufacturer
+  date: '2013-09-30'
+  note: Read 2026-12-24.
+- id: mk-um
+  title: 'Make: Ultimaker unveils new line'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/ultimaker-unveils-new-line/
+  kind: review
+  date: '2016-01-05'
+  note: Read 2026-12-24.
+- id: um2p
+  title: 'Ultimaker blog: Launch of the Ultimaker 2+ and Ultimaker 2 Extended+ (archived 2016-02-13)'
+  url: https://web.archive.org/web/20160213052141/https://ultimaker.com/en/blog/18697-launch-of-the-ultimaker-2-plus-and-ultimaker-2-extended-plus
+  kind: manufacturer
+  date: '2016-01-05'
+  note: Read 2026-12-24.
+- id: um2ps
+  title: 'ultimaker.com: Ultimaker 2+ specifications (archived 2016-05-27)'
+  url: https://web.archive.org/web/20160527133139/https://ultimaker.com/en/products/ultimaker-2-plus/specifications
+  kind: manufacturer
+  date: '2016-05-27'
+  note: Read 2026-12-24.
+- id: um3s
+  title: 'ultimaker.com: Ultimaker 3 specifications (archived 2017-01-31)'
+  url: https://web.archive.org/web/20170131165220/https://ultimaker.com/en/products/ultimaker-3/specifications
+  kind: manufacturer
+  date: '2017-01-31'
+  note: Read 2026-12-24.
+- id: s5
+  title: 'Ultimaker blog: The Ultimaker S5 is here (archived 2018-04-23)'
+  url: https://web.archive.org/web/20180423140805/https://ultimaker.com/en/blog/52554-the-ultimaker-s5-is-here
+  kind: manufacturer
+  date: '2018-04-23'
+  note: Read 2026-12-24.

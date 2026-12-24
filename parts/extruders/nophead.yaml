@@ -1,0 +1,108 @@
+maker: Nophead (Chris Palmer)
+about: Chris Palmer tested ways to grip filament on his HydraRaptor machine and wrote the results up on his blog.
+parts:
+- id: worm-pulley
+  name: Worm pulley drive
+  designer: Chris Palmer, with a pulley idea from Andy Kirby
+  summary: A wheel with a groove of teeth cut to the shape of the filament. Palmer measured that it grips almost as well
+    as a screw and wastes far less effort. The hobbed bolt works the same way.
+  released: '2009-04-04'
+  released_note: Date of the test results. The first tests are from 20 March 2009.
+  based_on:
+  - name: Thermoplast Extruder 2.0
+    part: reprap/pinch-wheel
+    note: He tested the toothed wheel of this design first and set out to beat it.
+    sources:
+    - nh-pull
+  - name: Andy Kirby's worm wheel
+    note: He made his pulley the way Kirby described.
+    sources:
+    - nh-pull
+    - nh-torque
+  facts:
+  - label: Pull
+    value: More than 12.5 kg in HDPE, ABS and PLA
+    sources:
+    - nh-torque
+  - label: Pull of a plain splined shaft
+    value: 3 to 7.5 kg
+    sources:
+    - nh-torque
+  open: unknown
+  note: He found that the grooved wheel also marks the filament least, but it needs a lathe. The bolt in Wade's extruder
+    can be made with a drill.
+  sources:
+  - nh-pull
+  - nh-torque
+- id: no-compromise
+  name: '"No compromise" worm-drive extruder'
+  designer: Chris Palmer
+  summary: A stepper turns the grooved wheel through a metal worm gear. It gripped so well that it still fed PLA with the
+    pressure roller taken off.
+  released: 2009-10
+  released_note: The drive is in a post of 25 October 2009. The whole extruder follows on 4 November and was running well
+    by 21 December.
+  based_on:
+  - name: Worm pulley drive
+    part: nophead/worm-pulley
+    sources:
+    - nh-worm
+  facts:
+  - label: Gears
+    value: Metal worm and wheel from Meccano
+    sources:
+    - nh-worm
+  - label: Grip
+    value: More than 100 N
+    sources:
+    - nh-worm
+  open: unknown
+  note: He made it for his own machine. The Zesty Nimble and the Flex3Drive use worm gears too.
+  sources:
+  - nh-worm
+  - nh-nc
+  - nh-pinchless
+  - nh-rel
+  - orb-story
+sources:
+- id: nh-pull
+  title: 'HydraRaptor blog: Pulling power'
+  url: https://hydraraptor.blogspot.com/2009/03/pulling-power.html
+  kind: community
+  date: '2009-03-20'
+  note: Read 2026-12-24.
+- id: nh-torque
+  title: 'HydraRaptor blog: All torque and no traction?'
+  url: https://hydraraptor.blogspot.com/2009/04/all-torque-and-no-traction.html
+  kind: community
+  date: '2009-04-04'
+  note: Read 2026-12-24.
+- id: nh-worm
+  title: 'HydraRaptor blog: Worm drive'
+  url: https://hydraraptor.blogspot.com/2009/10/worm-drive.html
+  kind: community
+  date: '2009-10-25'
+  note: Read 2026-12-24.
+- id: nh-nc
+  title: 'HydraRaptor blog: No compromise extruder'
+  url: https://hydraraptor.blogspot.com/2009/11/no-compromise-extruder.html
+  kind: community
+  date: '2009-11-04'
+  note: Read 2026-12-24.
+- id: nh-pinchless
+  title: 'HydraRaptor blog: Pinchless Extruder'
+  url: https://hydraraptor.blogspot.com/2009/11/pinchless-extruder.html
+  kind: community
+  date: '2009-11-30'
+  note: Read 2026-12-24.
+- id: orb-story
+  title: 'Orbiter Projects: The true story of the Orbiter extruder'
+  url: https://www.orbiterprojects.com/stories/the-true-story-of-the-orbiter-extruder/
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: nh-rel
+  title: 'HydraRaptor blog: Reliable extruder at last?'
+  url: https://hydraraptor.blogspot.com/2009/12/reliable-extruder-at-last.html
+  kind: community
+  date: '2009-12-21'
+  note: Read 2026-12-24.

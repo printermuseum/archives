@@ -1,0 +1,91 @@
+maker: Bambu Lab
+about: A Chinese printer maker whose first printer came with a filament changer as an option.
+parts:
+- id: ams
+  name: AMS (Automatic Material System)
+  summary: A closed box that holds four spools and feeds the one the printer asks for. With it, colour printing came as
+    an option from the printer's own maker.
+  released: '2022-05-24'
+  released_note: It was launched on Kickstarter with the X1.
+  facts:
+  - label: Filaments
+    value: Four; four boxes together give 16
+    sources:
+    - bl-x1
+  - label: Feed
+    value: In two stages, with a buffer at the printer
+    sources:
+    - bl-x1
+    - bl-wiki
+  - label: Senses
+    value: Humidity; reads RFID tags on spools
+    sources:
+    - bl-wp
+  open: 'no'
+  used_in:
+  - bambu-lab/x1-carbon
+  note: The AMS is an extra for the X1. Changing colour through one nozzle means pushing out the old colour as waste.
+  sources:
+  - bl-x1
+  - bl-wiki
+  - bl-wp
+- id: ams-lite
+  name: AMS lite
+  summary: The changer without the box, with four spools on an open stand. It came out with the small A1 mini.
+  released: '2023-09-20'
+  based_on:
+  - name: AMS
+    part: bambu-lab/ams
+    sources:
+    - bl-wp
+  facts:
+  - label: Filaments
+    value: Four
+    sources:
+    - bl-a1
+  - label: Price
+    value: US$249
+    sources:
+    - bl-a1
+  open: 'no'
+  used_in:
+  - bambu-lab/a1-mini
+  - bambu-lab/a1
+  sources:
+  - bl-a1
+  - bl-wp
+- id: ams-2-pro
+  name: AMS 2 Pro and AMS HT
+  summary: The next boxes, which also dry the filament. The HT holds one spool and dries hotter.
+  known_by: '2025-03-25'
+  released_note: Release date of the H2D, which Wikipedia says they came with. No page by Bambu Lab was read for a date.
+  based_on:
+  - name: AMS
+    part: bambu-lab/ams
+    sources:
+    - bl-wp
+  open: 'no'
+  sources:
+  - bl-wp
+sources:
+- id: bl-x1
+  title: 'Bambu Lab: X1 series product page'
+  url: https://bambulab.com/en/x1
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: bl-wiki
+  title: 'Bambu Lab wiki: Introduction to X1/X1C'
+  url: https://wiki.bambulab.com/en/x1/manual/intro-x1
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: bl-wp
+  title: 'Wikipedia: Bambu Lab'
+  url: https://en.wikipedia.org/wiki/Bambu_Lab
+  kind: community
+  note: Read 2026-12-24.
+- id: bl-a1
+  title: '3D Printing Industry: Bambu Lab launches A1 mini and AMS lite'
+  url: https://3dprintingindustry.com/news/bambu-lab-launches-a1-mini-and-ams-lite-for-accessible-multi-color-3d-printing-technical-specifications-and-pricing-224795/
+  kind: review
+  date: '2023-09-20'
+  note: Read 2026-12-24.

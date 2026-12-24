@@ -1,0 +1,264 @@
+maker: LulzBot (Aleph Objects)
+about: LulzBot sold whole tool heads that swap on and off the printer, and shared their files. Its first printers used "Greg's
+  Wade reloaded", which is on the Wade page.
+parts:
+- id: flexystruder
+  name: Flexystruder
+  summary: A tool head made for rubbery filament. The standard extruder of the day could not print it.
+  released: '2014-03-12'
+  released_note: Date of the report. A second version with an all-metal hot end came in April 2016.
+  based_on:
+  - name: Greg's Wade reloaded
+    part: wade/reloaded
+    note: It fitted the TAZ, whose standard extruder this was. The report does not describe the drive.
+    sources:
+    - lb-flexy
+  facts:
+  - label: Filament
+    value: NinjaFlex and other flexible filament
+    sources:
+    - lb-flexy
+  - label: Nozzle size of the time
+    value: 0.5 mm
+    sources:
+    - lb-dual
+  open: full
+  licence: GPL-3.0 or CC BY-SA 4.0
+  files:
+  - title: Printer museum copy of LulzBot's files
+    url: https://github.com/printermuseum/lulzbot
+  sources:
+  - lb-flexy
+  - lb-dually2
+  - lb-mirror
+- id: dual
+  name: LulzBot Dual Extruder
+  summary: Two standard LulzBot extruders side by side on one tool head, for the TAZ.
+  released: '2014-11-10'
+  released_note: Date of the report, which says it was on sale.
+  based_on:
+  - name: Greg's Wade reloaded
+    part: wade/reloaded
+    note: Both halves are "the standard LulzBot extruder".
+    sources:
+    - lb-dual
+  facts:
+  - label: Price
+    value: US$494.95
+    sources:
+    - lb-dual
+  open: full
+  licence: GPL-3.0 or CC BY-SA 4.0
+  files:
+  - title: Printer museum copy of LulzBot's files
+    url: https://github.com/printermuseum/lulzbot
+  sources:
+  - lb-dual
+  - lb-mirror
+- id: flexydually
+  name: FlexyDually
+  summary: One extruder for hard plastic and one for soft, so that a part can have a built-in grip or seal.
+  released: '2014-11-10'
+  released_note: Date of the report, which says it was on sale. Version 2 came on 12 April 2016.
+  based_on:
+  - name: Flexystruder
+    part: lulzbot/flexystruder
+    note: One of its two heads is for flexible filament.
+    sources:
+    - lb-dual
+  - name: LulzBot Dual Extruder
+    part: lulzbot/dual
+    note: The other head is the standard one.
+    sources:
+    - lb-dual
+  facts:
+  - label: Price
+    value: US$494.95
+    sources:
+    - lb-dual
+  - label: Hot end
+    value: 300 °C, all metal, on version 2
+    sources:
+    - lb-dually2
+  open: full
+  licence: GPL-3.0 or CC BY-SA 4.0
+  files:
+  - title: Printer museum copy of LulzBot's files
+    url: https://github.com/printermuseum/lulzbot
+  sources:
+  - lb-dual
+  - lb-dually2
+  - lb-mirror
+- id: single-v2-1
+  name: TAZ Single Extruder Tool Head v2.1
+  summary: The standard tool head of the TAZ 6. It lifts off its mount, so another can take its place.
+  known_by: '2021-01-22'
+  released_note: Date of the archived page that was read. The TAZ 6 it came with is older.
+  facts:
+  - label: Hot end
+    value: Hexagon
+    sources:
+    - lb-taz6
+  open: full
+  licence: GPL-3.0 or CC BY-SA 4.0
+  files:
+  - title: Printer museum copy of LulzBot's files
+    url: https://github.com/printermuseum/lulzbot-taz
+    note: See the folder TAZ/6.0.
+  used_in:
+  - lulzbot/taz-6
+  sources:
+  - lb-taz6
+  - lb-mirror
+- id: aerostruder
+  name: Aerostruder
+  summary: An E3D Titan Aero on a LulzBot mount. One head now did hard and soft filament, and it became standard on the
+    next printers.
+  released: '2017-11-23'
+  released_note: Date of the announcement, which says it would be out shortly.
+  based_on:
+  - name: Titan Aero
+    part: e3d/titan-aero
+    note: LulzBot names it as the extruder and hot end inside.
+    sources:
+    - lb-aero
+  facts:
+  - label: Fits
+    value: TAZ and Mini
+    sources:
+    - lb-aero
+  used_in:
+  - lulzbot/mini-2
+  - lulzbot/taz-workhorse
+  - lulzbot/taz-pro
+  note: A Micro version for fine detail came in August 2018. The TAZ Pro has two Titan Aeros on one tool head.
+  sources:
+  - lb-aero
+  - lb-mini2
+  - lb-micro
+  - lb-pro
+  - lb-work
+- id: hs
+  name: HS and HS+ tool heads
+  summary: Hardened steel parts for filament filled with carbon or glass, which wears softer parts away.
+  released: '2018-11-14'
+  released_note: Date of the report.
+  based_on:
+  - name: Aerostruder
+    part: lulzbot/aerostruder
+    note: The TAZ Pro XT page names a Titan Aero in its HS+ head.
+    sources:
+    - lb-xt
+  facts:
+  - label: Drive wheel
+    value: Hardened steel
+    sources:
+    - lb-hs
+  - label: Nozzle
+    value: 0.8 mm on the HS
+    sources:
+    - lb-hs
+  used_in:
+  - lulzbot/taz-pro-xt
+  note: Sources disagree on the HS+ nozzle. The 2018 report says 1.25 mm; LulzBot's TAZ Pro XT page says 1.2 mm.
+  sources:
+  - lb-hs
+  - lb-xt
+- id: m175
+  name: M175
+  summary: LulzBot's tool head for the thinner 1.75 mm filament. Its earlier heads took 2.85 or 3 mm.
+  known_by: '2020-10-20'
+  released_note: Date on the TAZ Pro S page.
+  facts:
+  - label: Filament
+    value: 1.75 mm
+    sources:
+    - lb-pros
+  - label: Nozzle
+    value: 0.5 mm
+    sources:
+    - lb-pros
+  used_in:
+  - lulzbot/taz-pro-s
+  sources:
+  - lb-pros
+  - lb-xt
+  - lb-dually2
+sources:
+- id: lb-flexy
+  title: '3D Printing Industry: Lulzbot Ninjaflexes its Extruder''s Muscle'
+  url: https://3dprintingindustry.com/news/3d-printer-lulzbot-extruder-24763/
+  kind: review
+  date: '2014-03-12'
+  note: Read 2026-12-24.
+- id: lb-dual
+  title: '3D Printing Industry: LulzBot releases advanced 3D printer heads'
+  url: https://3dprintingindustry.com/news/lulzbot-releases-advanced-3d-printer-heads-36148/
+  kind: review
+  date: '2014-11-10'
+  note: Read 2026-12-24.
+- id: lb-dually2
+  title: '3D Printing Industry: Aleph Objects Releases FlexyDually Multi-Material Extruder'
+  url: https://3dprintingindustry.com/news/aleph-objects-releases-flexydually-multi-material-extruder-76193/
+  kind: review
+  date: '2016-04-12'
+  note: Read 2026-12-24.
+- id: lb-taz6
+  title: 'LulzBot: TAZ 6 specifications (archived 2021-01-22)'
+  url: https://web.archive.org/web/20210122125018/https://www.lulzbot.com/store/printers/lulzbot-taz-6/specifications
+  kind: manufacturer
+  date: '2021-01-22'
+  note: Read 2026-12-24.
+- id: lb-aero
+  title: '3D Printing Industry: 10 new LulzBot 3D printer products from Aleph Objects'
+  url: https://3dprintingindustry.com/news/free-software-among-10-new-lulzbot-3d-printer-products-aleph-objects-125044/
+  kind: review
+  date: '2017-11-23'
+  note: Read 2026-12-24.
+- id: lb-mini2
+  title: '3D Printing Industry: New LulzBot Mini 2 3D printer launched at RAPID'
+  url: https://3dprintingindustry.com/news/new-lulzbot-mini-2-3d-printer-launched-rapid-132616/
+  kind: review
+  date: '2018-04-24'
+  note: Read 2026-12-24.
+- id: lb-micro
+  title: '3D Printing Industry: LulzBot releases 3D Aerostruder Micro Tool Head'
+  url: https://3dprintingindustry.com/news/lulzbot-releases-3d-aerostruder-micro-tool-head-for-penny-scale-3d-printed-parts-138144/
+  kind: review
+  date: '2018-08-14'
+  note: Read 2026-12-24.
+- id: lb-hs
+  title: '3D Printing Industry: LulzBot releases HS-Series Tool Heads'
+  url: https://3dprintingindustry.com/news/lulzbot-releases-hs-series-tool-heads-for-high-strength-3d-printing-143335/
+  kind: review
+  date: '2018-11-14'
+  note: Read 2026-12-24.
+- id: lb-pro
+  title: 'LulzBot: TAZ Pro specifications (archived 2020-11-26)'
+  url: https://web.archive.org/web/20201126124643/https://www.lulzbot.com/store/printers/lulzbot-taz-pro/specifications
+  kind: manufacturer
+  date: '2020-11-26'
+  note: Read 2026-12-24.
+- id: lb-work
+  title: 'LulzBot: TAZ Workhorse specifications (archived 2020-11-27)'
+  url: https://web.archive.org/web/20201127120220/https://www.lulzbot.com/store/printers/lulzbot-taz-workhorse/specifications
+  kind: manufacturer
+  date: '2020-11-27'
+  note: Read 2026-12-24.
+- id: lb-xt
+  title: 'LulzBot: TAZ Pro XT product page (archived 2022-07-05)'
+  url: https://web.archive.org/web/20220705091433/https://lulzbot.com/store/lulzbot-taz-3d-printer-pro-xt-boxed-for-retail-na-kt-pr0056na
+  kind: manufacturer
+  date: '2022-07-05'
+  note: Read 2026-12-24.
+- id: lb-pros
+  title: 'LulzBot: TAZ Pro S (archived 2020-11-28)'
+  url: https://web.archive.org/web/20201128171749/https://www.lulzbot.com/store/printers/lulzbot-taz-pro-s
+  kind: manufacturer
+  date: '2020-10-20'
+  note: Read 2026-12-24.
+- id: lb-mirror
+  title: 'GitHub: printermuseum/lulzbot'
+  url: https://github.com/printermuseum/lulzbot
+  kind: archive
+  note: Read 2026-12-24.

@@ -69,9 +69,41 @@ parts:
   designer: Richard Horne (RichRap)
   summary: RichRap made the whole extruder clip on and off the carriage, so that you could swap tools.
   released: '2012-03-20'
+  based_on:
+  - name: Greg's Accessible Extruder
+    part: wade/greg
+    note: He used it before and disliked unbolting it for every change.
+    sources:
+    - rq
   open: full
+  note: A mini version for a small Huxley printer followed on 4 June 2012, with a direct 1.75 mm drive and a NEMA 14 motor.
   sources:
   - rq
+  - rmini
+- id: universal-paste
+  name: Universal Paste Extruder
+  designer: Richard Horne (RichRap)
+  summary: A geared motor and a belt press down a syringe, so an ordinary RepRap could print clay, food paste or chocolate.
+    No compressed air was needed.
+  released: '2012-04-06'
+  based_on:
+  - name: Quick-fit extruder
+    part: community/quick-fit
+    note: It clips onto the same carriage.
+    sources:
+    - rpaste
+  facts:
+  - label: Holds
+    value: A 10 ml syringe
+    sources:
+    - rpaste
+  - label: Motor
+    value: NEMA 17
+    sources:
+    - rpaste
+  open: unknown
+  sources:
+  - rpaste
 - id: three-way
   name: 3-way Quick-fit extruder
   designer: Richard Horne (RichRap)
@@ -117,16 +149,125 @@ parts:
   - air3
   - airb
   - airbsp
+- id: flexion
+  name: Flexion
+  designer: Diabase Engineering
+  summary: A short, closed path for soft filament, from the people who invented NinjaFlex. It stops the strand from bending
+    out of the drive.
+  known_by: '2016-11-28'
+  released_note: Listed by Make on this date. No launch date was found.
+  facts:
+  - label: For
+    value: Flexible filament
+    sources:
+    - mk54
+  sources:
+  - mk54
+- id: ascender
+  name: Folded Ascender
+  designer: Trails and RentableSocks, Annex Engineering
+  summary: A worm-gear direct drive from the group that later made the Sherpa.
+  known_by: '2019-12-24'
+  released_note: Date its repository was started. The designers date the first idea to about March 2019.
+  facts:
+  - label: Gears
+    value: Worm, 20:1
+    sources:
+    - asc
+  open: unknown
+  files:
+  - title: GitHub repository
+    url: https://github.com/Annex-Engineering/Folded_Ascender-Extruder
+  sources:
+  - asc
+- id: orbiter
+  name: Orbiter v1
+  designer: Róbert Lőrincz
+  summary: Planetary gears and a small motor made a direct drive of 140 g, light enough for fast printers.
+  released: 2020-03
+  released_note: Hackaday wrote on 5 November 2020 that it had been around since March.
+  based_on:
+  - name: His own worm-gear extruders
+    note: He gave up worm gears because they waste force and take up speed slowly. He says the same of the Zesty Nimble
+      and the Flex3Drive.
+    sources:
+    - orb-story
+  facts:
+  - label: Weight
+    value: 140 g with motor
+    sources:
+    - had-orb
+  - label: Gears
+    value: Planetary, 7.5:1
+    sources:
+    - had-orb
+  - label: Drive
+    value: Two gears, 12 mm across
+    sources:
+    - orb1
+  open: full
+  licence: CC BY-NC-SA
+  files:
+  - title: Thingiverse 4223085
+    url: https://www.thingiverse.com/thing:4223085
+    note: Version 1.0. Not for commercial use, except by agreement.
+  - title: Thingiverse 4725897
+    url: https://www.thingiverse.com/thing:4725897
+    note: Version 1.5, a moulded version by Vivedino and LDO Motors.
+  - title: Designer's page
+    url: https://www.orbiterprojects.com/orbiter-v1-0/
+    note: Links to the Fusion 360 source.
+  note: The name came from the Voron community. Teaching Tech reviewed it on 15 January 2021.
+  sources:
+  - had-orb
+  - orb1
+  - orb-story
+  - ttorb
+- id: sherpa
+  name: Sherpa
+  designer: Anlin and Annex Engineering
+  summary: The first of a family of small printed extruders with two driven gears, for Bowden or direct use.
+  known_by: '2020-04-27'
+  released_note: Date its repository was started.
+  based_on:
+  - name: Folded Ascender
+    part: community/ascender
+    note: Hackaday calls the Sherpa designs successors to the Ascender.
+    sources:
+    - had-orb
+  facts:
+  - label: Gears
+    value: '6:1'
+    sources:
+    - sh1
+  - label: Drive
+    value: Two gears
+    sources:
+    - sh1
+  open: unknown
+  files:
+  - title: GitHub repository
+    url: https://github.com/Annex-Engineering/Sherpa-Extruder
+  sources:
+  - sh1
+  - had-orb
 - id: galileo
   name: Galileo
   designer: JaredC01
-  summary: A printed extruder with planetary gears that fits Voron's Afterburner.
+  summary: The Orbiter's planetary drive in a body that drops into Voron's Afterburner print head.
   known_by: '2020-05-11'
   released_note: Date its repository was started. Galileo 2 followed in September 2023.
+  based_on:
+  - name: Orbiter v1
+    part: community/orbiter
+    note: Its designer credits Robert Lorincz. He first called his version Orbiter, then changed the name out of respect.
+    sources:
+    - gal
   facts:
   - label: Gears
-    value: Planetary, 9:1 in Galileo 2
+    value: Planetary, 7.5:1; 9:1 in Galileo 2
     sources:
+    - gal
     - gal2
   open: full
   licence: GPL-3.0
@@ -139,6 +280,7 @@ parts:
   - gal
   - gal2
   - vdocs
+  - orb-story
 - id: sherpa-mini
   name: Sherpa Mini
   designer: Anlin and Annex Engineering
@@ -146,6 +288,10 @@ parts:
   known_by: '2020-08-23'
   released_note: Date its repository was started.
   based_on:
+  - name: Sherpa
+    part: community/sherpa
+    sources:
+    - had-orb
   - name: BMG
     part: bondtech/bmg
     note: It is made to take Bondtech's gears.
@@ -164,30 +310,11 @@ parts:
   files:
   - title: GitHub repository
     url: https://github.com/Annex-Engineering/Sherpa_Mini-Extruder
+  note: A Sherpa Heavy followed in June 2021 and a Sherpa Micro in December 2021. The date is the start of each repository.
   sources:
   - sherpa
-- id: orbiter
-  name: Orbiter
-  designer: Robert Lorincz
-  summary: A direct extruder light enough for fast printers, with a planetary gear and two driven gears. LDO Motors makes
-    it.
-  known_by: '2021-01-15'
-  released_note: Teaching Tech reviewed it on 15 January 2021. Version 2.0 came later that year.
-  facts:
-  - label: Weight
-    value: About 135 g with motor, version 2.0
-    sources:
-    - orb
-  - label: Drive
-    value: Two hardened gears
-    sources:
-    - orb
-  files:
-  - title: Designer's page
-    url: https://www.orbiterprojects.com/orbiter-v2-0/
-  sources:
-  - ttorb
-  - orb
+  - had-orb
+  - shmicro
 - id: ercf
   name: Enraged Rabbit Project
   designer: EtteGit
@@ -203,6 +330,103 @@ parts:
     url: https://github.com/Carrot-collective/ERCF_v2
   sources:
   - ercf
+- id: orbiter-2
+  name: Orbiter v2.0
+  designer: Róbert Lőrincz
+  summary: The Orbiter drawn again with parts of its own instead of shop parts. You buy it from LDO Motors; it is no longer
+    a kit to build from scratch.
+  released: '2021'
+  released_note: Its designer began it in summer 2020 and told its story on 1 December 2021. Version 2.5, with a better
+    shaft and gears, came in November 2024.
+  based_on:
+  - name: Orbiter v1
+    part: community/orbiter
+    sources:
+    - orb2
+  facts:
+  - label: Weight
+    value: About 135 g with motor
+    sources:
+    - orb
+  - label: Drive
+    value: Two hardened gears
+    sources:
+    - orb
+  open: partial
+  licence: CC BY-NC-SA for the shared files
+  files:
+  - title: Designer's page
+    url: https://www.orbiterprojects.com/orbiter-v2-0/
+  sources:
+  - orb
+  - orb2
+  - orb25
+- id: belt-drive
+  name: Belt-drive extruder
+  designer: Jón Schone (Proper Printing)
+  summary: Two tiny belts hold the filament along a length instead of at one point. The belts are springy, so it needs no
+    spring.
+  known_by: '2021-12-23'
+  released_note: Date of Hackaday's report.
+  facts:
+  - label: Drive
+    value: Two timing belts back to back
+    sources:
+    - had-belt
+  open: unknown
+  note: A test of an idea, taken from the machines that make filament. Belts have not replaced gears.
+  sources:
+  - had-belt
+- id: hextrudort
+  name: HextrudORT
+  designer: MirageC, with the VzBoT team
+  summary: A light, compact two-gear extruder used on the fast VzBoT printers. It began as a printed part and is now also
+    sold machined from metal.
+  known_by: '2021-10-27'
+  released_note: Bondtech names it in an article of this date. The VzBoT version has its own repository from November 2022.
+  based_on:
+  - name: BMG
+    part: bondtech/bmg
+    note: The printed versions take BMG-type gears.
+    sources:
+    - vz
+  facts:
+  - label: Drive
+    value: Two gears
+    sources:
+    - vz
+  - label: Motor
+    value: Round NEMA 14
+    sources:
+    - vz
+  open: partial
+  licence: CC BY-NC 4.0 for the printed version
+  files:
+  - title: GitHub repository
+    url: https://github.com/VzBoT3D/Vz-HextrudORT
+    note: The files of the metal version are not shared.
+  sources:
+  - vz
+  - bdlite
+- id: smart-orbiter
+  name: Smart Orbiter v3
+  designer: Róbert Lőrincz
+  summary: The first Orbiter with its electronics built in, and with the hot end as part of it.
+  released: 2023-09
+  released_note: Its designer's article is of 18 September 2023. Version 3.5 followed in February 2026.
+  based_on:
+  - name: Orbiter v2.0
+    part: community/orbiter-2
+    sources:
+    - orb3s
+  open: partial
+  licence: CC BY-NC-SA for the shared files
+  files:
+  - title: Designer's page
+    url: https://www.orbiterprojects.com/smart-orbiter-v3-0/
+  sources:
+  - orb3s
+  - orb3
 sources:
 - id: herr
   title: 'RepRap wiki: Herringbone Extruder Driver'
@@ -288,3 +512,93 @@ sources:
   url: https://github.com/EtteGit/EnragedRabbitProject
   kind: source-code
   note: Its creation date and licence were read on 2026-12-24.
+- id: rmini
+  title: 'Richard Horne (RichRap): Mini Quick-Fit Huxley sized extruder'
+  url: https://richrap.blogspot.com/2012/06/mini-quick-fit-huxley-sized-extruder.html
+  kind: community
+  date: '2012-06-04'
+  note: Read 2026-12-24.
+- id: rpaste
+  title: 'Richard Horne (RichRap): Universal Paste extruder'
+  url: https://richrap.blogspot.com/2012/04/universal-paste-extruder-ceramic-food.html
+  kind: community
+  date: '2012-04-06'
+  note: Read 2026-12-24.
+- id: mk54
+  title: 'Make: 54 3D printing hacks and mods'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/54-3dp-hacks-mods/
+  kind: review
+  date: '2016-11-28'
+  note: Read 2026-12-24.
+- id: asc
+  title: 'GitHub: Annex-Engineering/Folded_Ascender-Extruder'
+  url: https://github.com/Annex-Engineering/Folded_Ascender-Extruder
+  kind: source-code
+  note: Read 2026-12-24.
+- id: had-orb
+  title: 'Hackaday: A Featherweight Direct Drive Extruder In A Class Of Its Own'
+  url: https://hackaday.com/2020/11/05/a-featherweight-direct-drive-extruder-in-a-class-of-its-own/
+  kind: review
+  date: '2020-11-05'
+  note: Read 2026-12-24.
+- id: orb1
+  title: 'Orbiter Projects: Orbiter v1.0'
+  url: https://www.orbiterprojects.com/orbiter-v1-0/
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: orb-story
+  title: 'Orbiter Projects: The true story of the Orbiter extruder'
+  url: https://www.orbiterprojects.com/stories/the-true-story-of-the-orbiter-extruder/
+  kind: manufacturer
+  date: '2021-11-13'
+  note: Read 2026-12-24.
+- id: orb2
+  title: 'Orbiter Projects: The true story of Orbiter v2.0'
+  url: https://www.orbiterprojects.com/stories/the-true-story-of-orbiter-v2-0/
+  kind: manufacturer
+  date: '2021-12-01'
+  note: Read 2026-12-24.
+- id: orb25
+  title: 'Orbiter Projects: Orbiter v2.5'
+  url: https://www.orbiterprojects.com/orbiter-v2-5/
+  kind: manufacturer
+  date: '2024-11-17'
+  note: Read 2026-12-24.
+- id: orb3s
+  title: 'Orbiter Projects: Smart Orbiter 3 story'
+  url: https://www.orbiterprojects.com/stories/so3_story/
+  kind: manufacturer
+  date: '2023-09-18'
+  note: Read 2026-12-24.
+- id: orb3
+  title: 'Orbiter Projects: Smart Orbiter v3.0'
+  url: https://www.orbiterprojects.com/smart-orbiter-v3-0/
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: sh1
+  title: 'GitHub: Annex-Engineering/Sherpa-Extruder'
+  url: https://github.com/Annex-Engineering/Sherpa-Extruder
+  kind: source-code
+  note: Read 2026-12-24.
+- id: shmicro
+  title: 'GitHub: Annex-Engineering/Sherpa_Micro-Extruder'
+  url: https://github.com/Annex-Engineering/Sherpa_Micro-Extruder
+  kind: source-code
+  note: Read 2026-12-24.
+- id: had-belt
+  title: 'Hackaday: Back-to-Back Belts Drive Filament In This Unique Extruder Design'
+  url: https://hackaday.com/2021/12/23/back-to-back-belts-drive-filament-in-this-unique-extruder-design/
+  kind: review
+  date: '2021-12-23'
+  note: Read 2026-12-24.
+- id: vz
+  title: 'GitHub: VzBoT3D/Vz-HextrudORT'
+  url: https://github.com/VzBoT3D/Vz-HextrudORT
+  kind: source-code
+  note: Read 2026-12-24.
+- id: bdlite
+  title: 'Bondtech: About the new ultra compact Bondtech extruder'
+  url: https://www.bondtech.se/2021/10/27/ultra-compact-bondtech-large-gears-extruder/
+  kind: manufacturer
+  date: '2021-10-27'
+  note: Read 2026-12-24.

@@ -19,6 +19,33 @@ parts:
   sources:
   - mmu1
   - mmu2
+- id: mk3-extruder
+  name: Prusa i3 MK3 extruder
+  summary: Prusa put Bondtech's two gears on its main printer. Dual drive was now standard, not an upgrade.
+  released: '2017-09-22'
+  released_note: Launch of the MK3.
+  based_on:
+  - name: Bondtech dual drive
+    part: bondtech/v2
+    note: Prusa calls it the "Bondtech extruder" and does not name a model.
+    sources:
+    - pr-mk3
+  facts:
+  - label: Drive
+    value: Two Bondtech gears
+    sources:
+    - pr-mk3
+  - label: Senses
+    value: Filament and its movement with an optical sensor
+    sources:
+    - pr-mk3
+  used_in:
+  - prusa/mk3
+  - prusa/mk3s
+  - prusa/mk3s-plus
+  sources:
+  - pr-mk3
+  - pr-mini
 - id: mmu2
   name: Multi Material Upgrade 2.0
   summary: One motorised selector took the place of the row of motors, with a sensor and a blade for stuck tips.
@@ -30,6 +57,14 @@ parts:
     sources:
     - mmu2
   facts:
+  - label: Filaments
+    value: Five
+    sources:
+    - pr-mmu2
+  - label: Motors
+    value: One for the filament, where the first MMU had four
+    sources:
+    - pr-mmu2
   - label: Drive
     value: Direct feed with a moving selector
     sources:
@@ -40,6 +75,27 @@ parts:
     - mmu2
   sources:
   - mmu2
+  - pr-mmu2
+- id: mini-extruder
+  name: Prusa MINI extruder
+  summary: The MINI has a thin arm, so Prusa moved the motor onto the frame and used gears to push the filament through
+    a tube.
+  released: '2019-10-12'
+  released_note: Announcement of the MINI.
+  facts:
+  - label: Gears
+    value: '3:1'
+    sources:
+    - pr-mini
+  - label: Use
+    value: Bowden
+    sources:
+    - pr-mini
+  used_in:
+  - prusa/mini
+  - prusa/mini-plus
+  sources:
+  - pr-mini
 - id: nextruder
   name: Nextruder
   summary: Prusa's own extruder with a planetary gearbox, on the XL, the MK4 and the CORE One.
@@ -57,6 +113,28 @@ parts:
   - prusa/core-one
   sources:
   - nex
+- id: mmu3
+  name: Multi Material Upgrade 3
+  summary: The third filament changer, which Prusa said was more reliable and easier to control than the ones before.
+  released: '2023-04-13'
+  released_note: Date of the report of its announcement. Shipping was planned for June 2023.
+  based_on:
+  - name: Multi Material Upgrade 2.0
+    part: prusa/mmu2
+    sources:
+    - pr-mk4
+  facts:
+  - label: Filaments
+    value: Up to five
+    sources:
+    - pr-mk4
+  - label: Fits
+    value: i3 MK3S+ and MK4
+    sources:
+    - pr-mk4
+  note: It is an extra for the printer, not part of it.
+  sources:
+  - pr-mk4
 sources:
 - id: mmu1
   title: 'Prusa: release of a 4 material upgrade for the Original Prusa i3 MK2'
@@ -75,3 +153,27 @@ sources:
   kind: manufacturer
   date: '2024-04-03'
   note: Feature list and a table comparing the XL and the MK4. Read 2026-12-24.
+- id: pr-mk3
+  title: 'Prusa blog: Original Prusa i3 MK3, bloody smart! (archived 2022-05-17)'
+  url: https://web.archive.org/web/20220517052048/https://blog.prusa3d.com/original-prusa-i3-mk3-bloody-smart_7201/
+  kind: manufacturer
+  date: '2017-09-22'
+  note: Read 2026-12-24.
+- id: pr-mini
+  title: 'Prusa blog: Original Prusa MINI is here (archived 2022-05-19)'
+  url: https://web.archive.org/web/20220519113359/https://blog.prusa3d.com/original-prusa-mini-is-here-smart-and-compact-3d-printer_30887/
+  kind: manufacturer
+  date: '2019-10-12'
+  note: Read 2026-12-24.
+- id: pr-mmu2
+  title: '3D Printing Industry: Prusa releases MK3 upgrade to enable 5-material 3D printing'
+  url: https://3dprintingindustry.com/news/prusa-releases-mk3-upgrade-to-enable-5-material-3d-printing-and-improved-firmware-139906/
+  kind: review
+  date: '2018-09-17'
+  note: Read 2026-12-24.
+- id: pr-mk4
+  title: '3D Printing Industry: Prusa Research unveils the Original Prusa MK4'
+  url: https://3dprintingindustry.com/news/prusa-research-unveils-its-newest-desktop-3d-printer-the-original-prusa-mk4-technical-specifications-and-pricing-221601/
+  kind: review
+  date: '2023-04-13'
+  note: Read 2026-12-24.

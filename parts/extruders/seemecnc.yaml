@@ -27,28 +27,44 @@ parts:
     url: https://reprap.org/wiki/StevesExtruder
   used_in:
   - seemecnc/rostock-max
+  - seemecnc/h1
   sources:
   - steve
+  - h1
 - id: ezstruder
   name: EZStruder
-  summary: A simple moulded cold end. It replaced Steve's Extruder in every kit.
-  known_by: '2013-05-20'
-  released_note: In all Rostock MAX kits from about 20 May 2013.
+  summary: A simple moulded cold end, straight on the motor. It replaced Steve's Extruder in every kit.
+  released: '2013-05-08'
+  released_note: SeeMeCNC opened its files on this date. It was in all Rostock MAX kits from about 20 May 2013.
   based_on:
   - name: Steve's Extruder
     part: seemecnc/steves
-    note: It took its place; the drive is a new design.
+    note: SeeMeCNC called it "the answer to all the issues with the original Steve's Extruder".
     sources:
-    - rmax
+    - ezgit
   facts:
+  - label: Drive
+    value: Straight on the motor, no gears
+    sources:
+    - ezgit
+  - label: Use
+    value: Bowden or direct
+    sources:
+    - ezgit
   - label: Price
     value: US$35 without motor, January 2015
     sources:
     - ez
+  open: full
+  files:
+  - title: GitHub repository
+    url: https://github.com/seemecnc/EZStruder
+    note: CAD files, drawing and parts list.
   used_in:
   - seemecnc/rostock-max
   - seemecnc/rostock-max-v2
   sources:
+  - ezgit
   - rmax
   - ez
 - id: ezr
@@ -102,3 +118,15 @@ sources:
   kind: review
   date: '2018-11-18'
   note: Only the title and date were used.
+- id: ezgit
+  title: 'GitHub: seemecnc/EZStruder'
+  url: https://github.com/seemecnc/EZStruder
+  kind: manufacturer
+  date: '2013-05-08'
+  note: Read 2026-12-24.
+- id: h1
+  title: 'SeeMeCNC store: H-1 Complete Kit (archived 2012-02-25)'
+  url: https://web.archive.org/web/20120225044635/http://shop.seemecnc.com/H-1-Complete-Kit-71599.htm
+  kind: manufacturer
+  date: '2012-02-25'
+  note: Read 2026-12-24.

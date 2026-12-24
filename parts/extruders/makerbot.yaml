@@ -52,11 +52,11 @@ parts:
   - mb5
   - mb5w
 - id: stepstruder
-  name: StepStruder MK6 and MK7
-  summary: A stepper motor took over from the DC motor, so the printer knew how much filament it pushed. The MK7 was made
-    for 1.75 mm filament.
+  name: StepStruder MK6
+  summary: A stepper motor took over from the DC motor, so the printer knew how much filament it pushed. RepRap builders
+    had already begun to do the same.
   known_by: '2011-04-10'
-  released_note: The MK6 is on a shop page of 10 April 2011. The MK7 came in September 2011.
+  released_note: On a shop page of 10 April 2011.
   based_on:
   - name: Plastruder MK5
     part: makerbot/mk5
@@ -68,16 +68,152 @@ parts:
     sources:
     - mb7
   - label: Filament
-    value: 1.75 mm on the MK7
+    value: 3 mm
     sources:
     - mb7
   used_in:
   - makerbot/thing-o-matic
-  note: Cheap printers still use drives called MK7, MK8 and MK10. Most have nothing to do with MakerBot but the name and
-    the layout.
   sources:
   - mb6
   - mb7
+- id: mk7
+  name: StepStruder MK7
+  summary: The StepStruder for 1.75 mm filament, where earlier MakerBot extruders took 3 mm. MakerBot shared its files,
+    and others built on them.
+  released: '2011-09-16'
+  released_note: Date of Make's report. MakerBot spoke of fitting two side by side.
+  based_on:
+  - name: StepStruder MK6
+    part: makerbot/stepstruder
+    sources:
+    - mb7
+  facts:
+  - label: Motor
+    value: Stepper, no gears
+    sources:
+    - mb7
+  - label: Filament
+    value: 1.75 mm
+    sources:
+    - mb7
+  open: unknown
+  used_in:
+  - makerbot/thing-o-matic
+  note: QU-BD made its own extruder from MakerBot's MK7 files on Thingiverse. That page was not read, so its licence is
+    not given here.
+  sources:
+  - mb7
+  - qb-stl
+- id: mk8
+  name: StepStruder MK8
+  summary: The extruder of the first Replicator, which carried one or two of them. Many makers copied it, and its name is
+    still used for their versions.
+  released: 2012-03
+  released_note: MakerBot put its Replicator files online on 12 March 2012 and named the "new MakerBot Stepstruder MK8".
+    The printer was announced in January 2012.
+  based_on:
+  - name: StepStruder MK7
+    part: makerbot/mk7
+    sources:
+    - mb-rep
+    - qb-page
+  facts:
+  - label: Heads
+    value: One or two
+    sources:
+    - mb-rep
+  open: full
+  licence: CC BY-SA 3.0
+  files:
+  - title: Thingiverse 18813
+    url: https://www.thingiverse.com/thing:18813
+    note: The whole Replicator in CAD, with two MK8 extruders.
+  used_in:
+  - makerbot/replicator
+  sources:
+  - mb-rep
+  - qb-page
+- id: rep2-arm
+  name: Replicator 2 spring-loaded drive block
+  designer: Henry Thomas, Emmett Lalish and Rich Cameron
+  summary: Users fixed the Replicator 2's extruder with a spring-loaded arm. MakerBot sold their idea as a kit and then
+    built it into the printer.
+  known_by: '2013-02-28'
+  released_note: The kit was in MakerBot's shop on 28 February 2013.
+  based_on:
+  - name: StepStruder MK8
+    part: makerbot/mk8
+    note: It is a change to the drive of the Replicator 2, the printer after the Replicator.
+    sources:
+    - mk-rep2
+  facts:
+  - label: Pressure
+    value: Spring arm with a bearing
+    sources:
+    - mk-rep2
+  open: full
+  used_in:
+  - makerbot/replicator-2
+  note: The design files were on Thingiverse. The first Replicator 2 printers often failed to feed. The three designers
+    are known there as whpthomas, emmett and whosawhatsis.
+  sources:
+  - mk-rep2
+  - mb-block
+- id: smart
+  name: Smart Extruder
+  summary: Drive, hot end and sensors in one closed block that you swap in seconds. It clogged so often that owners complained
+    and investors sued. The case was dismissed.
+  released: 2014-01
+  released_note: Shown at CES on 6 January 2014.
+  based_on:
+  - name: StepStruder MK8
+    part: makerbot/mk8
+    note: It took the place of MakerBot's open extruders on its fifth-generation printers.
+    sources:
+    - tpi-5th
+  facts:
+  - label: Senses
+    value: Missing filament; it pauses the print
+    sources:
+    - mb-smart
+  - label: Price
+    value: US$175
+    sources:
+    - had-suit
+  - label: Life
+    value: Between 200 and 500 hours before failure, as Hackaday reports
+    sources:
+    - had-suit
+  open: 'no'
+  used_in:
+  - makerbot/replicator-5th-gen
+  - makerbot/replicator-mini
+  - makerbot/replicator-z18
+  sources:
+  - mb-smart
+  - tpi-5th
+  - had-suit
+  - tpi-suit
+  - had-dismiss
+- id: smart-plus
+  name: Smart Extruder+
+  summary: The repaired version. MakerBot said it had tested it for more than 160,000 hours.
+  released: '2016-02-29'
+  released_note: Date it began to ship. It was announced on 4 January 2016.
+  based_on:
+  - name: Smart Extruder
+    part: makerbot/smart
+    sources:
+    - tpi-smartplus
+  facts:
+  - label: Tested
+    value: More than 160,000 hours, as MakerBot states
+    sources:
+    - mb-smartplus
+  open: 'no'
+  sources:
+  - tpi-smartplus
+  - mb-smartplus
 sources:
 - id: mbpre
   title: 'MakerBot store: Plastruder Kit Presale (archived 2009-03-21)'
@@ -107,4 +243,76 @@ sources:
   title: 'Make: MakerBot Releases MK7 Stepstruder'
   url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/makerbot-releases-mk7-stepstruder
   kind: review
+  date: '2011-09-16'
+  note: Read 2026-12-24.
+- id: qb-stl
+  title: 'QU-BD: Dual extruder STL files (archived 2012-10-25)'
+  url: https://web.archive.org/web/20121025124051/http://www.qu-bd.com:80/resources/qu-bd-dual-extruder-stl-files/
+  kind: manufacturer
+  date: '2012-06-16'
+  note: Read 2026-12-24.
+- id: qb-page
+  title: 'QU-BD: MBG Extruder (archived 2012-06-18)'
+  url: https://web.archive.org/web/20120618202702/http://www.qu-bd.com:80/portfolio-view/mbg-extruder/
+  kind: manufacturer
+  date: '2012-06-18'
+  note: Read 2026-12-24.
+- id: mb-rep
+  title: 'Thingiverse 18813: The MakerBot Replicator (archived 2012-03-16)'
+  url: https://web.archive.org/web/20120316015200/http://www.thingiverse.com:80/thing:18813
+  kind: manufacturer
+  date: '2012-03-12'
+  note: Read 2026-12-24.
+- id: mk-rep2
+  title: 'Make: Replicator 2 review'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/replicator-2/
+  kind: review
+  note: Read 2026-12-24.
+- id: mb-block
+  title: 'MakerBot store: Replicator 2 Drive Block Hardware Kit (archived 2014-01-18)'
+  url: https://web.archive.org/web/20140118013557/http://store.makerbot.com:80/drive-block-hardware-kit
+  kind: manufacturer
+  date: '2014-01-18'
+  note: Read 2026-12-24. The archive also has a copy of the page from 28 February 2013.
+- id: mb-smart
+  title: 'MakerBot store: Replicator Smart Extruder (archived 2014-07-22)'
+  url: https://web.archive.org/web/20140722125528/http://store.makerbot.com:80/makerbot-replicator-smart-extruder
+  kind: manufacturer
+  date: '2014-07-22'
+  note: Read 2026-12-24.
+- id: tpi-5th
+  title: '3D Printing Industry: Triple whammy, MakerBot reveals three new 3D printers'
+  url: https://3dprintingindustry.com/news/triple-whammy-makerbot-rep-3-3-new-3d-printers-21936/
+  kind: review
+  date: '2014-01-07'
+  note: Read 2026-12-24.
+- id: had-suit
+  title: 'Hackaday: The MakerBot class action suit'
+  url: https://hackaday.com/2015/07/12/3d-printering-the-makerbot-class-action-suit/
+  kind: review
+  date: '2015-07-12'
+  note: Read 2026-12-24.
+- id: tpi-suit
+  title: '3D Printing Industry: Court docs allege Stratasys misled investors about Smart Extruder issues'
+  url: https://3dprintingindustry.com/news/court-docs-allege-stratasys-mislead-investors-despite-smart-extruder-issues-53320/
+  kind: review
+  date: '2015-07-13'
+  note: Read 2026-12-24.
+- id: had-dismiss
+  title: 'Hackaday: MakerBot''s class action suit dismissed'
+  url: https://hackaday.com/2016/07/09/3d-printering-makerbots-class-action-suit-dismissed/
+  kind: review
+  date: '2016-07-09'
+  note: Read 2026-12-24.
+- id: tpi-smartplus
+  title: '3D Printing Industry: MakerBot''s Smart Extruder gets smart for CES 2016'
+  url: https://3dprintingindustry.com/news/makerbots-smart-extruder-gets-smart-ces-2016-64055/
+  kind: review
+  date: '2016-01-04'
+  note: Read 2026-12-24.
+- id: mb-smartplus
+  title: 'MakerBot blog: The new MakerBot Smart Extruder+ is now shipping (archived 2016-03-05)'
+  url: https://web.archive.org/web/20160305013056/http://www.makerbot.com/blog/2016/02/29/the-new-makerbot-smart-extruder-is-now-shipping
+  kind: manufacturer
+  date: '2016-02-29'
   note: Read 2026-12-24.

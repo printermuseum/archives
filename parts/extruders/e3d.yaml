@@ -5,7 +5,8 @@ parts:
   summary: The push of a Wade extruder in a body the size of a direct drive. Several printer makers fitted one, or a copy
     of it.
   released: 2016-03
-  released_note: Month given by E3D.
+  released_note: Month given by E3D. It was at the Midwest RepRap Festival that month, and E3D's technical post is of 8
+    April 2016.
   based_on:
   - name: Greg's Accessible Extruder
     part: wade/greg
@@ -27,29 +28,75 @@ parts:
     - titans
   used_in:
   - e3d/toolchanger
-  note: In 2017 the Titan Aero joined it to a hot end; see the hotends page.
+  - e3d/bigbox
+  note: E3D chose 3:1 because the usual 5:1 slowed the motor for no useful gain in push. Some bearings and lids failed,
+    and E3D changed both in February 2018. For copies of it, see "Titan type".
   sources:
   - titan
   - titans
   - e3dabout
   - tomtitan
-- id: hemera
-  name: Hemera
-  summary: Extruder, motor and hot end in one block, with two driven gears.
-  known_by: '2019-12-08'
-  released_note: Thomas Sanladerer's full review is of 8 December 2019. E3D's history page says 2020.
+  - titan16
+  - had16
+  - bgate
+- id: titan-aero
+  name: Titan Aero
+  summary: A Titan with the hot end built into its body. Taking out the space between them made it shorter and gave a very
+    short path for soft filament.
+  released: 2017-03
+  released_note: E3D's own page address is dated 7 March 2017. Hackaday (25 March) and 3D Printing Industry (24 March) both
+    report it as new that week.
   based_on:
   - name: Titan
     part: e3d/titan
-    note: Through the Titan Aero.
+    sources:
+    - aero
+  facts:
+  - label: Length
+    value: 25 mm shorter than a Titan with a V6
+    sources:
+    - aero
+  used_in:
+  - lulzbot/mini-2
+  - lulzbot/taz-workhorse
+  - lulzbot/taz-pro
+  - lulzbot/taz-pro-xt
+  - ultibots/d300vs-plus
+  note: E3D has since stopped making it. The hot end half is on the hotends page.
+  sources:
+  - aero
+  - bgate
+  - had-aero
+  - tpi-aero
+  - e3dabout
+- id: hemera
+  name: Hemera
+  aliases:
+  - Hermes
+  summary: Extruder, motor and hot end in one block, with two driven gears.
+  released: '2019-11-29'
+  released_note: Date of E3D's launch post. E3D's own history page says 2020.
+  based_on:
+  - name: Titan Aero
+    part: e3d/titan-aero
     sources:
     - e3dabout
   facts:
   - label: Drive
-    value: Two gears
+    value: Two hardened stainless steel gears
     sources:
-    - e3dabout
+    - hem
+  - label: Push
+    value: Up to 10 kg, as E3D states
+    sources:
+    - hem
+  - label: Use
+    value: Direct or Bowden
+    sources:
+    - hem
+  note: It was shown as "Hermes" and renamed less than a day before the launch, after a legal challenge.
   sources:
+  - hem
   - e3dabout
   - tomhem
 - id: roto
@@ -109,3 +156,45 @@ sources:
   kind: review
   date: '2023-12-01'
   note: Only the title and date were used.
+- id: titan16
+  title: 'E3D blog: Titan, The Lightweight, Powerful, Easy-to-Use Extruder (archived 2016-04-11)'
+  url: https://web.archive.org/web/20160411101452/http://e3d-online.com:80/blog/titan
+  kind: manufacturer
+  date: '2016-04-08'
+  note: Read 2026-12-24.
+- id: had16
+  title: 'Hackaday: MRRF: Innovating Extruders And Dissolvable Filament'
+  url: https://hackaday.com/2016/03/30/mrrf-innovating-extruders-and-dissolvable-filament/
+  kind: review
+  date: '2016-03-30'
+  note: Read 2026-12-24.
+- id: bgate
+  title: 'E3D blog: Bringing an end to BearingGate (archived 2019-10-23)'
+  url: https://web.archive.org/web/20191023102501/https://e3d-online.com/blog/2018/02/05/bringing-an-end-to-bearinggate-improving-titan-and-titan-aero/
+  kind: manufacturer
+  date: '2018-02-05'
+  note: Read 2026-12-24.
+- id: aero
+  title: 'E3D blog: Titan Aero, what do you get if you cross a Titan with a V6? (archived 2019-09-21)'
+  url: https://web.archive.org/web/20190921043937/https://e3d-online.com/blog/2017/03/07/titan-aero/
+  kind: manufacturer
+  date: '2017-03-07'
+  note: Read 2026-12-24.
+- id: had-aero
+  title: 'Hackaday: MRRF 17: E3D Introduces Combination Extruder and Hotend'
+  url: https://hackaday.com/2017/03/25/mrrf-17-e3d-introduces-combination-extruder-and-hotend/
+  kind: review
+  date: '2017-03-25'
+  note: Read 2026-12-24.
+- id: tpi-aero
+  title: '3D Printing Industry: E3D announces 2-in-1 Titan Aero hotend extruder combo'
+  url: https://3dprintingindustry.com/news/e3d-announces-2-1-titan-aero-hotend-extruder-combo-109105/
+  kind: review
+  date: '2017-03-24'
+  note: Read 2026-12-24.
+- id: hem
+  title: 'E3D: Hemera, A Next Generation Extrusion System'
+  url: https://e3d-online.com/blogs/news/e3d-hemera-a-next-generation-extrusion-system
+  kind: manufacturer
+  date: '2019-11-29'
+  note: Read 2026-12-24.

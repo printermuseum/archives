@@ -1,12 +1,12 @@
 maker: Bondtech
 parts:
 - id: v2
-  name: Bondtech V2 and QR
+  name: Bondtech extruder (first version, V2)
   designer: Martin Bondéus
   summary: Two driven gears grip the filament from both sides, so it can't slip or grind. Martin Bondéus built it because
-    his own home-made printer kept failing. The QR added a quick release.
-  known_by: '2015-07-31'
-  released_note: Thomas Sanladerer reviewed the Bondtech extruder on 31 July 2015.
+    his own home-made printer kept failing. This is the part that brought dual drive to desktop printers.
+  known_by: '2015-03-25'
+  released_note: Shown at the Midwest RepRap Festival in March 2015. Thomas Sanladerer reviewed it on 31 July 2015.
   facts:
   - label: Drive
     value: Two gears, one on each side
@@ -20,18 +20,56 @@ parts:
     value: 1.75 and 2.85 mm
     sources:
     - bondi
+  note: To take filament out you had to run the motor. SeeMeCNC's Steve's Extruder drove from both sides with rollers in
+    2011.
   sources:
   - bondi
   - bondf
+  - had15
+  - had16
   - tombond
+- id: qr
+  name: Bondtech QR
+  aliases:
+  - Quick Release
+  designer: Martin Bondéus
+  summary: The same drive with a lever that lets go of the filament. Bondtech says its hinge and thumbscrew were later taken
+    up by nearly everyone.
+  known_by: '2016-03-30'
+  released_note: Shown at the Midwest RepRap Festival in March 2016.
+  based_on:
+  - name: Bondtech extruder
+    part: bondtech/v2
+    sources:
+    - had16
+  facts:
+  - label: Drive
+    value: Two gears
+    sources:
+    - had16
+  - label: Drive gears
+    value: 12 mm across
+    sources:
+    - orb2
+  - label: Filament
+    value: 1.75 or 2.85 mm
+    sources:
+    - bondi
+  note: Sold left or right handed, for two side by side.
+  sources:
+  - had16
+  - bdx
+  - bdlite
+  - orb2
+  - mk54
 - id: bmg
   name: BMG
   designer: Martin Bondéus
   summary: The dual drive in a small, light, moulded body. Many others copied it, and "BMG type" is now a kind of extruder.
   released: '2017-03-24'
   based_on:
-  - name: Bondtech V2 and QR
-    part: bondtech/v2
+  - name: Bondtech QR
+    part: bondtech/qr
     sources:
     - bmgp
   facts:
@@ -39,18 +77,52 @@ parts:
     value: Two gears
     sources:
     - bmg
+  - label: Drive gears
+    value: 8 mm across
+    sources:
+    - orb2
+  - label: Gears
+    value: '3:1'
+    sources:
+    - bmgp
   - label: Use
     value: Bowden or direct
     sources:
     - bmgp
-  note: Several Prusa, Anycubic and FLSUN printers use Bondtech gears or a BMG type extruder.
+  note: Voron's print heads and the Sherpa Mini use its gears in bodies of their own. The Prusa i3 MK3 has Bondtech gears
+    too. Bondtech changed the BMG in September 2019. For copies of it, see "BMG type".
   sources:
   - bmg
   - bmgp
+  - bmg19
+  - orb2
+- id: ddx
+  name: DDX
+  summary: A BMG drive and hot end mount that turns a Creality Bowden printer into a direct drive one. The first 50 sold
+    out in a day.
+  released: '2020-05-12'
+  based_on:
+  - name: BMG
+    part: bondtech/bmg
+    note: Through the DDS, a kit for the CR-10S from June 2019 that joined a BMG to an E3D V6.
+    sources:
+    - dds
+  facts:
+  - label: Fits
+    value: Creality Ender and CR printers
+    sources:
+    - ddx
+  sources:
+  - ddx
+  - dds
 - id: lgx
   name: LGX
+  aliases:
+  - Large Gears eXtruder
   summary: Larger gears put more teeth into the filament. A lever with fixed steps took the place of the spring screw.
-  released_note: No dated announcement was found.
+  known_by: '2021-03-16'
+  released_note: Bondtech gives the year 2021 for its large gears. The first post about a part for it is of 16 March 2021.
+    No dated announcement was found.
   based_on:
   - name: BMG
     part: bondtech/bmg
@@ -62,12 +134,56 @@ parts:
     value: Two large gears
     sources:
     - lgx
+  - label: Drive gears
+    value: 18 mm across
+    sources:
+    - orb2
   - label: Pressure
     value: Lever with six positions
     sources:
     - lgx
   sources:
   - lgx
+  - lgxfan
+  - bdlite
+  - orb2
+- id: lgx-lite
+  name: LGX Lite
+  summary: The LGX made small, with a round pancake motor. Bondtech writes that it was its answer to the Orbiter, the HextrudORT
+    and the Sherpa Mini.
+  released: '2021-10-27'
+  based_on:
+  - name: LGX
+    part: bondtech/lgx
+    sources:
+    - bdlite
+  - name: Orbiter
+    part: community/orbiter
+    note: Named by Bondtech as one of the designs it wanted an alternative to, with the HextrudORT and the Sherpa Mini.
+    sources:
+    - bdlite
+  facts:
+  - label: Motor
+    value: Round NEMA 14, 20 mm long
+    sources:
+    - bdlite
+  sources:
+  - bdlite
+- id: indx
+  name: INDX
+  summary: One motor both drives the filament and picks up the next tool. The tools have no motor of their own, so a printer
+    can hold many of them and waste little when it changes colour.
+  released: '2025'
+  released_note: Year given by Bondtech. Its first article on the name is of 4 April 2025.
+  facts:
+  - label: Heads
+    value: Eight on the Prusa CORE One+ kit
+    sources:
+    - hadindx
+  note: Hackaday reported in October 2026 on a test of the Prusa kit that found several faults.
+  sources:
+  - bdx
+  - hadindx
 sources:
 - id: bondi
   title: '3DPrint.com: Interview with Martin Bondéus of Bondtech'
@@ -103,4 +219,69 @@ sources:
   title: 'Bondtech: All About The LGX Large Gears eXtruder'
   url: https://www.bondtech.se/about-the-lgx-large-gears-extruder/
   kind: manufacturer
+  note: Read 2026-12-24.
+- id: had15
+  title: 'Hackaday: MRRF: Hot Ends, Extruders, Extremely Posh Brits, And Stoic Swedes'
+  url: https://hackaday.com/2015/03/25/mrrf-hot-ends-extruders-extremely-posh-brits-and-stoic-swedes/
+  kind: review
+  date: '2015-03-25'
+  note: Read 2026-12-24.
+- id: had16
+  title: 'Hackaday: MRRF: Innovating Extruders And Dissolvable Filament'
+  url: https://hackaday.com/2016/03/30/mrrf-innovating-extruders-and-dissolvable-filament/
+  kind: review
+  date: '2016-03-30'
+  note: Read 2026-12-24.
+- id: bdx
+  title: 'Bondtech: What DX means, in Bondtech INDX'
+  url: https://www.bondtech.se/2025/04/04/what-dx-means-in-bondtech-indx/
+  kind: manufacturer
+  date: '2025-04-04'
+  note: Read 2026-12-24.
+- id: orb2
+  title: 'Orbiter Projects: The true story of Orbiter v2.0'
+  url: https://www.orbiterprojects.com/stories/the-true-story-of-orbiter-v2-0/
+  kind: manufacturer
+  note: Compares gear sizes of the BMG, QR, LGX and Orbiter. Read 2026-12-24.
+- id: mk54
+  title: 'Make: 54 3D printing hacks and mods'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/54-3dp-hacks-mods/
+  kind: review
+  date: '2016-11-28'
+  note: Read 2026-12-24.
+- id: bmg19
+  title: 'Bondtech: The BMG is Dead! Long Live the BMG!'
+  url: https://www.bondtech.se/2019/09/13/the-bmg-is-dead-long-live-the-bmg/
+  kind: manufacturer
+  date: '2019-09-13'
+  note: Read 2026-12-24.
+- id: dds
+  title: '3D Printing Industry: Bondtech launches Direct Drive System upgrade kit for Creality CR-10S'
+  url: https://3dprintingindustry.com/news/bondtech-launches-direct-drive-system-upgrade-kit-for-creality-cr-10s-3d-printer-156584/
+  kind: review
+  date: '2019-06-05'
+  note: Read 2026-12-24.
+- id: ddx
+  title: 'Bondtech: About Bondtech DDX Direct Drive eXtruder for Creality'
+  url: https://www.bondtech.se/2020/05/21/about-bondtech-ddx-direct-drive-extruder-for-creality/
+  kind: manufacturer
+  date: '2020-05-21'
+  note: Read 2026-12-24.
+- id: lgxfan
+  title: 'Bondtech: 40x40x10 fan shroud for LGX FF'
+  url: https://www.bondtech.se/2021/03/16/40x40x10-fan-shroud-for-lgx-ff/
+  kind: manufacturer
+  date: '2021-03-16'
+  note: Read 2026-12-24.
+- id: bdlite
+  title: 'Bondtech: About the new ultra compact Bondtech extruder'
+  url: https://www.bondtech.se/2021/10/27/ultra-compact-bondtech-large-gears-extruder/
+  kind: manufacturer
+  date: '2021-10-27'
+  note: The page also lists the year of each Bondtech invention. Read 2026-12-24.
+- id: hadindx
+  title: 'Hackaday: The Prusa Core One+ INDX, A Troubled Multi-Extruder Upgrade?'
+  url: https://hackaday.com/2026/10/12/the-prusa-core-one-indx-a-troubled-multi-extruder-upgrade/
+  kind: review
+  date: '2026-10-12'
   note: Read 2026-12-24.

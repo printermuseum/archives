@@ -1,8 +1,81 @@
 maker: Creality
 parts:
+- id: mk8-plastic
+  name: Creality plastic extruder
+  aliases:
+  - MK8 extruder
+  summary: A drive wheel on the motor, a moulded arm and a spring, at the end of a Bowden tube. Creality put it on one cheap
+    printer after another.
+  known_by: '2020-06-23'
+  released_note: Date of the oldest page read that tells the plastic and metal frames apart. The CR-10 and Ender-3 that
+    use it are older.
+  facts:
+  - label: Drive
+    value: One gear
+    sources:
+    - cr-mh
+  - label: Body
+    value: Injection-moulded
+    sources:
+    - cr-mh
+  - label: Use
+    value: Bowden
+    sources:
+    - cr-mh
+  open: unknown
+  used_in:
+  - creality/cr-10
+  - creality/cr-10s
+  - creality/ender-3
+  - creality/ender-3-pro
+  - creality/ender-3-v2
+  - creality/ender-5
+  - creality/ender-5-plus
+  note: The Ender-3 V2 has a knob on it for feeding by hand. Creality and shops call it an MK8 extruder.
+  sources:
+  - cr-mh
+  - cr-e5
+  - cr-cr10
+- id: mk8-metal
+  name: Creality metal extruder
+  aliases:
+  - All Metal MK-8 extruder
+  summary: The same extruder with an aluminium frame, sold as an upgrade and fitted to the dearer printers.
+  known_by: '2020-06-23'
+  released_note: Creality describes it on this date as part of the Ender-5 Pro. No launch date was found.
+  based_on:
+  - name: Creality plastic extruder
+    part: creality/mk8-plastic
+    note: The shop page sells it as the better version of the plastic one.
+    sources:
+    - cr-metal
+    - cr-e5
+  facts:
+  - label: Pressure
+    value: Set with a bolt
+    sources:
+    - cr-e5
+  - label: Drive gear
+    value: 40 teeth
+    sources:
+    - cr-metal
+  - label: Price
+    value: US$16, June 2022
+    sources:
+    - cr-metal
+  open: unknown
+  used_in:
+  - creality/ender-5-pro
+  - creality/cr-10-v2
+  note: The Ender-3 Neo printers of August 2022 also have a full-metal Bowden extruder.
+  sources:
+  - cr-e5
+  - cr-metal
+  - cr-cr10
+  - cr-neo
 - id: sprite
   name: Sprite
-  summary: Creality's move from Bowden tubes to direct drive.
+  summary: Creality's own direct drive, with two gears. After years of Bowden tubes, the motor moved onto the print head.
   known_by: '2021'
   released_note: It came with the Ender-3 S1 of 2021.
   facts:
@@ -10,14 +83,50 @@ parts:
     value: Two gears, 3.5:1
     sources:
     - ende
+  - label: Push
+    value: Up to 80 N, as Creality states
+    sources:
+    - ende
   used_in:
   - creality/ender-3-s1
+  note: The Ender-3 S1 Pro and S1 Plus have it too. The CR-10 V3 had a Titan direct drive before it.
   sources:
   - ende
+  - cr-neo
+  - cr-cr10
 sources:
 - id: ende
   title: 'Creality: Ender-3 S1 product page (archived 14 March 2023)'
   url: https://web.archive.org/web/20230314023844/https://www.creality.com/ae/products/creality-ender-3-s1-3d-printer
   kind: manufacturer
   date: '2023-03-14'
+  note: Read 2026-12-24.
+- id: cr-mh
+  title: 'MatterHackers: Creality Comparison Guide'
+  url: https://www.matterhackers.com/articles/Creality%20Comparison%20Guide
+  kind: review
+  note: Read 2026-12-24.
+- id: cr-e5
+  title: 'Creality blog: The difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+  url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+  kind: manufacturer
+  date: '2020-06-23'
+  note: Read 2026-12-24.
+- id: cr-cr10
+  title: 'Creality blog: CR-10 vs CR-10 V2 vs CR-10 V3 (archived 2020-09-25)'
+  url: https://web.archive.org/web/20200925024203/https://www.creality.com/blog-detail/creality-cr-10-vs-cr-10-v2-vs-cr-10-v3-differences
+  kind: manufacturer
+  date: '2020-09-25'
+  note: Read 2026-12-24.
+- id: cr-metal
+  title: 'Creality shop: All Metal MK-8 Extruder (archived 2022-06-01)'
+  url: https://web.archive.org/web/20220601185208/https://creality3d.shop/a/l/de/products/creality-3d-all-metal-mk-8-extruder-feeder-drive-aluminum-1-75mm-for-cr-10-cr-10s-ender-3
+  kind: manufacturer
+  date: '2022-06-01'
+  note: Read 2026-12-24.
+- id: cr-neo
+  title: '3D Printing Industry: Ender-3 Neo, Ender-3 V2 Neo and Ender-3 Max Neo'
+  url: https://3dprintingindustry.com/news/ender-3-neo-ender-3-v2-neo-and-ender-3-max-neo-which-creality-is-the-right-one-for-you-214121/
+  kind: review
+  date: '2022-08-29'
   note: Read 2026-12-24.
