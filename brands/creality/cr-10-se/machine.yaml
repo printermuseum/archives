@@ -1,0 +1,149 @@
+id: cr-10-se
+brand: creality
+name: CR-10 SE
+tagline: A 220 mm CR-10 with linear rails and Klipper, 2023
+summary: A small and heavy CR-10. It has linear rails on X and Y, two linked Z motors, the Sprite direct extruder and a
+  hardened steel nozzle. It runs Creality OS, a version of Klipper that hides some settings.
+released:
+  value: '2023'
+  confidence: sourced
+  sources:
+    - wiki-creality
+price:
+  value: 459
+  display: US$459
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-cr10se
+  note: The normal price in February 2024. It was on sale for US$386.
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 600 mm/s
+    label: claimed top speed
+  - value: Klipper
+    label: firmware
+  - value: US$459
+    label: price, 2024
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality's GitHub pages were not searched for this model.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 260
+    display: 220 × 220 × 260 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  bed:
+    value: Heated, PEI spring steel plate
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  bed_levelling:
+    value: Automatic, with a CR Touch and a pressure sensor at the nozzle
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-cr10se
+    note: Hardened steel.
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: CR10 SE review.'
+  extruder:
+    value: Direct drive (Sprite)
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: CR10 SE review.'
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - toms-cr10se
+    note: 200 to 300 mm/s in practice, says the review.
+  weight:
+    value: 9.57
+    display: 9.57 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  footprint:
+    value: 490 × 470 × 625 mm
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  connectivity:
+    value: USB stick and Wi-Fi
+    confidence: sourced
+    sources:
+      - toms-cr10se
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: CR10 SE review.'
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  probe:
+    value: CR Touch, and a pressure sensor
+    confidence: sourced
+    sources:
+      - toms-cr10se
+  motion:
+    value: Linear rails on X and Y. Two Z motors linked by a belt
+    confidence: sourced
+    sources:
+      - toms-cr10se
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-cr10se
+    note: Creality OS, a version of Klipper without full access to the settings.
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network, from a USB stick, or through Creality Cloud.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wiki-creality
+    title: 'Wikipedia: Creality'
+    url: https://en.wikipedia.org/wiki/Creality
+    kind: community
+    note: Used for model years. Read 2026-12-24.
+  - id: toms-cr10se
+    title: 'Tom''s Hardware: CR10 SE review'
+    url: https://www.tomshardware.com/3d-printing/creality-cr10-se-review
+    kind: review
+    date: '2024-02-07'
+    note: Read 2026-12-24.

@@ -1,0 +1,188 @@
+id: sovol
+name: Sovol
+aliases:
+  - Sovol 3D
+  - Sovol3d
+summary: A 3D printer maker founded in 2018. It sells low-cost direct-drive printers, and since 2023 fast printers that
+  run Klipper. It publishes files for most of its models.
+accent: '#0e8a94'
+accent_dark: '#4fc3cc'
+kind: company
+status: active
+country:
+  value: China
+  confidence: needs-source
+  note: The shop pages list a +86 phone number and a China warehouse. No page read gives the address of the company.
+founded:
+  value: 2018
+  confidence: sourced
+  sources:
+    - wiki-home
+founders:
+  confidence: needs-source
+  note: Not on Sovol's wiki, its shop pages or its GitHub page.
+story: 'Sovol''s first printer, the **SV01**, went on sale in 2019 with the extruder on the print head. The **SV02** took
+  two filaments into one nozzle, the **SV03** was a large version, and the **SV04** had two separate heads.
+
+
+  The **SV06** of October 2022 cost US$299 and had a planetary extruder. The **SV07** of 2023 came with Klipper on a separate
+  touchscreen.
+
+
+  In 2024 Sovol sold the **SV08**, a factory-made printer based on the open Voron 2.4. The **Zero** of 2025 follows the
+  smaller Voron 0.
+
+  '
+links:
+  - title: sovol3d.com
+    url: https://www.sovol3d.com/
+    kind: official
+  - title: Sovol wiki
+    url: https://wiki.sovol3d.com/en/home
+    kind: docs
+  - title: Sovol3d on GitHub
+    url: https://github.com/Sovol3d
+    kind: repo
+series:
+  - id: sv01
+    name: SV01 to SV05
+    summary: Direct-drive printers from 2019 to 2022.
+  - id: sv06
+    name: SV06
+  - id: sv07
+    name: SV07
+  - id: sv08
+    name: SV08 and Zero
+    summary: CoreXY printers based on open Voron designs.
+family:
+  - name: SV01
+    machine: sv01
+    years: '2019'
+    series: sv01
+  - name: SV01 Pro
+    machine: sv01-pro
+    years: '2022'
+    series: sv01
+  - name: SV02
+    machine: sv02
+    years: '2020'
+    series: sv01
+    note: Two filaments, one nozzle
+  - name: SV04
+    machine: sv04
+    years: '2021'
+    series: sv01
+    note: Two independent heads
+  - name: SV05
+    machine: sv05
+    years: '2022'
+    series: sv01
+    note: Box frame
+  - name: SV03
+    machine: sv03
+    years: '2020'
+    series: sv01
+    larger: true
+  - name: SV06
+    machine: sv06
+    years: '2022'
+    series: sv06
+  - name: SV06 ACE
+    machine: sv06-ace
+    years: '2024'
+    series: sv06
+    note: Klipper
+  - name: SV06 Plus
+    machine: sv06-plus
+    years: '2023'
+    series: sv06
+    larger: true
+  - name: SV06 Plus ACE
+    machine: sv06-plus-ace
+    years: '2025'
+    series: sv06
+    note: Klipper
+    larger: true
+  - name: SV07
+    machine: sv07
+    years: '2023'
+    series: sv07
+  - name: SV07 Plus
+    machine: sv07-plus
+    years: '2023'
+    series: sv07
+    larger: true
+  - name: Zero
+    machine: zero
+    years: '2025'
+    series: sv08
+    note: After the Voron 0
+  - name: SV08
+    machine: sv08
+    years: '2024'
+    series: sv08
+    note: After the Voron 2.4
+  - name: SV08 Max
+    machine: sv08-max
+    years: '2025'
+    series: sv08
+    larger: true
+sources:
+  - id: wiki-home
+    title: 'Sovol: wiki home page, About Sovol'
+    url: https://wiki.sovol3d.com/en/home
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.
+  - id: sv01-page
+    title: 'Sovol: SV01 shop page (archived)'
+    url: https://web.archive.org/web/20190717002140/https://sovol3d.com/products/sovol-sv01-direct-drive-extrusion-3d-printers
+    kind: manufacturer
+    date: '2019-07-17'
+    note: The page data gives 5 May 2019 as its publish date. Read 2026-12-24.
+  - id: sv02-page
+    title: 'Sovol: SV02 shop page (archived)'
+    url: https://web.archive.org/web/20200814072248/https://sovol3d.com/products/sovol-sv02-dual-extrusion-3d-printer
+    kind: manufacturer
+    date: '2020-08-14'
+    note: The page data gives 4 July 2020 as its publish date. Read 2026-12-24.
+  - id: sv03-page
+    title: 'Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03 (archived)'
+    url: https://web.archive.org/web/20201126124639/https://sovol3d.com/products/sv03
+    kind: manufacturer
+    date: '2020-11-26'
+    note: The page data gives 24 November 2020 as its publish date. Read 2026-12-24.
+  - id: sv04-page
+    title: 'Sovol: SV04 invitation page (archived)'
+    url: https://web.archive.org/web/20210302040438/https://sovol3d.com/products/sv04
+    kind: manufacturer
+    date: '2021-03-02'
+    note: An early page for five invited buyers. Read 2026-12-24.
+  - id: sv06-page
+    title: 'Sovol: SV06 shop page (archived)'
+    url: https://web.archive.org/web/20221006125723/https://sovol3d.com/products/sovol-sv06-direct-drive-3d-printer
+    kind: manufacturer
+    date: '2022-10-06'
+    note: Read 2026-12-24.
+  - id: toms-sv07
+    title: 'Tom''s Hardware: Sovol SV07 review'
+    url: https://www.tomshardware.com/reviews/sovol-sv07
+    kind: review
+    date: '2023-07-30'
+    note: Read 2026-12-24.
+  - id: toms-sv08
+    title: 'Tom''s Hardware: Sovol SV08 review'
+    url: https://www.tomshardware.com/3d-printing/sovol-sv08-review
+    kind: review
+    date: '2024-05-24'
+    note: Read 2026-12-24.
+  - id: toms-zero
+    title: 'Tom''s Hardware: Sovol Zero review'
+    url: https://www.tomshardware.com/3d-printing/sovol-zero-review
+    kind: review
+    date: '2025-04-06'
+    note: Read 2026-12-24.

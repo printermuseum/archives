@@ -1,0 +1,171 @@
+id: sv02
+brand: sovol
+name: SV02
+tagline: Two filaments into one nozzle, 2020
+summary: A two-colour version of the SV01 size. Two extruders feed one nozzle, so it changes filament without a second hot
+  end. It has quiet TMC2208 drivers and an upright 4.3 in touchscreen.
+released:
+  value: 2020-07
+  display: July 2020
+  confidence: sourced
+  sources:
+    - sv02-page
+  note: The publish date of the shop page. No launch notice was found.
+price:
+  value: 449
+  display: US$449
+  unit: USD
+  confidence: sourced
+  sources:
+    - sv02-page
+  note: The shop price in August 2020.
+predecessor: sv01
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 2 in, 1 out
+    label: hot end
+  - value: 280 × 240 × 300
+    label: build volume, mm
+  - value: US$449
+    label: shop price, 2020
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol publishes files for this printer on GitHub. Each repository has its own licence, and some name
+    none.
+specs:
+  build_volume:
+    value:
+      x: 280
+      y: 240
+      z: 300
+    display: 280 × 240 × 300 mm with one colour
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv02-page
+    note: Two-colour prints are limited to 240 × 220 × 300 mm.
+  bed:
+    value: Heated, 220 W
+    confidence: sourced
+    sources:
+      - sv02-page
+  bed_levelling:
+    value: By hand. A BLTouch probe was an optional extra
+    confidence: sourced
+    sources:
+      - sv02-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv02-page
+    note: One nozzle for both filaments.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv02-page
+  extruder:
+    value: Two extruders
+    confidence: sourced
+    sources:
+      - sv02-page
+      - sv03-page
+  hotend:
+    value: Two filament inputs, one nozzle
+    confidence: sourced
+    sources:
+      - sv02-page
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv02-page
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv02-page
+  max_speed:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV02 shop page; Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03;
+      Sovol: list of repositories on GitHub.'
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - sv02-page
+  weight:
+    value: 11.86
+    display: 11.86 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sv02-page
+  footprint:
+    value: 539 × 493 × 710 mm
+    confidence: sourced
+    sources:
+      - sv02-page
+  connectivity:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV02 shop page; Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03;
+      Sovol: list of repositories on GitHub.'
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV02 shop page; Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03;
+      Sovol: list of repositories on GitHub.'
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+      - sv02-page
+  display:
+    value: 4.3 in colour touchscreen, upright
+    confidence: sourced
+    sources:
+      - sv02-page
+  motion:
+    value: Two Z screws, each with its own motor
+    confidence: sourced
+    sources:
+      - sv02-page
+  psu:
+    value: Meanwell, 24 V, 270 W
+    confidence: sourced
+    sources:
+      - sv02-page
+    note: 270 W is the power in the table.
+workflow:
+  - step: Slicing
+    text: Cura, Simplify3D or PrusaSlicer, as Sovol lists.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sv02-page
+    title: 'Sovol: SV02 shop page (archived)'
+    url: https://web.archive.org/web/20200814072248/https://sovol3d.com/products/sovol-sv02-dual-extrusion-3d-printer
+    kind: manufacturer
+    date: '2020-08-14'
+    note: The page data gives 4 July 2020 as its publish date. Read 2026-12-24.
+  - id: sv03-page
+    title: 'Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03 (archived)'
+    url: https://web.archive.org/web/20201126124639/https://sovol3d.com/products/sv03
+    kind: manufacturer
+    date: '2020-11-26'
+    note: The page data gives 24 November 2020 as its publish date. Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

@@ -1,0 +1,169 @@
+id: k2
+brand: creality
+name: K2
+aliases:
+  - K2 Standard
+tagline: The 260 mm K2 with a filament box, 2025
+summary: The smallest of the enclosed K2 printers, with a 260 mm cube of space. It has servo motors on X and Y, a camera
+  and automatic levelling. Four filament boxes give 16 colours. The chamber has no heater.
+variants:
+  - id: k2-combo
+    name: K2 Combo
+    differences: Comes with the CFS box for four filaments.
+    sources:
+      - fab-k2
+released:
+  value: '2025'
+  display: By October 2025
+  confidence: sourced
+  sources:
+    - fab-k2
+    - wiki-creality
+  note: Fabbaloo tested it in October 2025.
+price:
+  confidence: needs-source
+  note: 'Not on the pages read: Fabbaloo: K2 Combo, hands on, part 1; Wikipedia: Creality; creality.com: K2 series, with
+    a table of the K2, K2 Pro and K2 Plus; Tom''s Hardware: K2 Pro Combo review.'
+successor_note: The K2 Pro and K2 Plus are the larger models.
+kinematics: corexy
+kinematics_note: CoreXY is named in Tom's Hardware's review of the K2 Pro, the next model up. The pages read for the K2
+  do not say it.
+frame: Metal
+key_facts:
+  - value: 260 mm
+    label: build cube
+  - value: 600 mm/s
+    label: claimed top speed
+  - value: 300 °C
+    label: hot end
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality's GitHub pages were not searched for this model.
+specs:
+  build_volume:
+    value:
+      x: 260
+      y: 260
+      z: 260
+    display: 260 × 260 × 260 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - k2-table
+      - fab-k2
+  bed:
+    value: Heated, coated steel plate, two sides
+    confidence: sourced
+    sources:
+      - fab-k2
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - k2-table
+      - fab-k2
+  nozzle:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: K2 Combo, hands on, part 1; Wikipedia: Creality; creality.com: K2 series, with
+      a table of the K2, K2 Pro and K2 Plus; Tom''s Hardware: K2 Pro Combo review.'
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: K2 Combo, hands on, part 1; Wikipedia: Creality; creality.com: K2 series, with
+      a table of the K2, K2 Pro and K2 Plus; Tom''s Hardware: K2 Pro Combo review.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - fab-k2
+  hotend:
+    value: Hardened steel nozzle, 40 mm³/s
+    confidence: sourced
+    sources:
+      - fab-k2
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - k2-table
+      - fab-k2
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - k2-table
+      - fab-k2
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - k2-table
+      - fab-k2
+    note: About 300 mm/s in practice, says Fabbaloo.
+  weight:
+    value: 18.3
+    display: 18.3 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - k2-table
+  footprint:
+    value: 404 × 436 × 545 mm
+    confidence: sourced
+    sources:
+      - k2-table
+  connectivity:
+    value: Wi-Fi, USB stick and Creality's port for the filament box
+    confidence: sourced
+    sources:
+      - k2-table
+      - fab-k2
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: K2 Combo, hands on, part 1; Wikipedia: Creality; creality.com: K2 series, with
+      a table of the K2, K2 Pro and K2 Plus; Tom''s Hardware: K2 Pro Combo review.'
+  display:
+    value: 4 in touchscreen
+    confidence: sourced
+    sources:
+      - k2-table
+  motion:
+    value: Step-servo motors on X, Y and the extruder
+    confidence: sourced
+    sources:
+      - k2-table
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fab-k2
+    title: 'Fabbaloo: K2 Combo, hands on, part 1'
+    url: https://www.fabbaloo.com/news/hands-on-with-the-creality-k2-combo-3d-printer-part-1
+    kind: review
+    date: '2025-10-23'
+    note: Read 2026-12-24.
+  - id: wiki-creality
+    title: 'Wikipedia: Creality'
+    url: https://en.wikipedia.org/wiki/Creality
+    kind: community
+    note: Used for model years. Read 2026-12-24.
+  - id: k2-table
+    title: 'creality.com: K2 series, with a table of the K2, K2 Pro and K2 Plus'
+    url: https://www.creality.com/products/k2-series
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: toms-k2pro
+    title: 'Tom''s Hardware: K2 Pro Combo review'
+    url: https://www.tomshardware.com/3d-printing/creality-k2-pro-combo-review
+    kind: review
+    date: '2025-12-08'
+    note: Read 2026-12-24.

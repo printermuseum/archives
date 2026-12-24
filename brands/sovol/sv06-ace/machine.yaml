@@ -1,0 +1,157 @@
+id: sv06-ace
+brand: sovol
+name: SV06 ACE
+tagline: The SV06 with Klipper, a touchscreen and a camera, 2024
+summary: A faster SV06 that runs Klipper. It has thicker Z rods, a pressure sensor in the hot end that finds the bed, a
+  4.3 in touchscreen and a camera. Tom's Hardware tested it at US$299 in December 2024.
+released:
+  value: 2024-10
+  display: October 2024
+  confidence: sourced
+  sources:
+    - ace-page
+  note: The page data gives 30 October 2024 as its publish date.
+price:
+  value: 299
+  display: US$299
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-ace
+  note: On sale for US$269 at the time of the review.
+predecessor: sv06
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 600 mm/s
+    label: claimed top speed
+  - value: Klipper
+    label: firmware
+  - value: US$299
+    label: price, 2024
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol says the printer is open source. Its GitHub repository names no licence.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The review gives the bed as 220 × 220 mm. The height was not on the pages read.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+      - ace-page
+  bed_levelling:
+    value: Automatic, with a pressure sensor in the hot end
+    confidence: sourced
+    sources:
+      - ace-page
+      - toms-ace
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - ace-page
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE; Tom''s Hardware: Sovol
+      SV06 ACE review; Sovol: list of repositories on GitHub.'
+  extruder:
+    value: Direct drive, planetary gears, 1:7.5
+    confidence: sourced
+    sources:
+      - ace-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - ace-page
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - ace-page
+    note: The table times the heat-up to 100 °C.
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - ace-page
+    note: Sovol suggests 250 to 300 mm/s.
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE; Tom''s Hardware: Sovol
+      SV06 ACE review; Sovol: list of repositories on GitHub.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE; Tom''s Hardware: Sovol
+      SV06 ACE review; Sovol: list of repositories on GitHub.'
+  connectivity:
+    value: Wi-Fi (2.4 GHz)
+    confidence: sourced
+    sources:
+      - ace-page
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE; Tom''s Hardware: Sovol
+      SV06 ACE review; Sovol: list of repositories on GitHub.'
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - ace-page
+      - toms-ace
+  probe:
+    value: Pressure sensor in the hot end
+    confidence: sourced
+    sources:
+      - ace-page
+      - toms-ace
+  motion:
+    value: 10 mm Z rods, two Z motors
+    confidence: sourced
+    sources:
+      - ace-page
+      - toms-ace
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - ace-page
+      - toms-ace
+workflow:
+  - step: Slicing
+    text: OrcaSlicer, as Sovol lists.
+    alive: true
+  - step: Printing
+    text: Over Wi-Fi from the web page the printer serves, or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ace-page
+    title: 'Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE (archived)'
+    url: https://web.archive.org/web/20241105055924/https://sovol3d.com/products/sovol-sv06-ace
+    kind: manufacturer
+    date: '2024-11-05'
+    note: Read 2026-12-24.
+  - id: toms-ace
+    title: 'Tom''s Hardware: Sovol SV06 ACE review'
+    url: https://www.tomshardware.com/3d-printing/sovol-sv06-ace-review
+    kind: review
+    date: '2024-12-13'
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

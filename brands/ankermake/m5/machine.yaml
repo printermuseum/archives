@@ -1,0 +1,171 @@
+id: m5
+brand: ankermake
+name: M5
+tagline: A fast printer with a camera that checks the print, 2022
+summary: The first printer from Anker, sold on Kickstarter. It prints at 250 mm/s as its normal speed, with two belts on
+  a strong Y motor. A camera compares the print with the sliced file and sends an alert. A pressure sensor levels the bed.
+released:
+  value: 2022-04
+  display: April 2022 (Kickstarter)
+  confidence: sourced
+  sources:
+    - fab-m5
+    - fab-m5-more
+  note: The Kickstarter began in April 2022.
+price:
+  confidence: needs-source
+  note: 'Not on the pages read: Fabbaloo: Anker launches a desktop 3D printer; Fabbaloo: more questions about the Anker
+    M5; Tom''s Hardware: AnkerMake M5 review.'
+successor: m5c
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 250 mm/s
+    label: normal speed
+  - value: 235 × 235 × 250
+    label: build volume, mm
+  - value: 7 × 7
+    label: levelling points
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
+  cloud_note: The phone app watches and stops prints over the internet. Files can also be loaded over USB-C. If the online
+    service still runs in 2026 was not checked.
+specs:
+  build_volume:
+    value:
+      x: 235
+      y: 235
+      z: 250
+    display: 235 × 235 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-m5
+      - toms-m5
+  bed:
+    value: Heated, PEI-coated spring steel plate, magnetic
+    confidence: sourced
+    sources:
+      - fab-m5
+      - toms-m5
+  bed_levelling:
+    value: Automatic, 49 points, with a pressure sensor at the nozzle
+    confidence: sourced
+    sources:
+      - fab-m5
+      - toms-m5
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-m5
+      - toms-m5
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-m5
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - fab-m5
+      - toms-m5
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - fab-m5
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - fab-m5
+  max_speed:
+    value: 250
+    display: 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - toms-m5
+      - fab-m5-more
+    note: AnkerMake calls this the normal speed, not the top speed.
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Anker launches a desktop 3D printer; Fabbaloo: more questions about the Anker
+      M5; Tom''s Hardware: AnkerMake M5 review.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Anker launches a desktop 3D printer; Fabbaloo: more questions about the Anker
+      M5; Tom''s Hardware: AnkerMake M5 review.'
+  connectivity:
+    value: Wi-Fi and USB-C
+    confidence: sourced
+    sources:
+      - fab-m5
+      - toms-m5
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Anker launches a desktop 3D printer; Fabbaloo: more questions about the Anker
+      M5; Tom''s Hardware: AnkerMake M5 review.'
+  mcu:
+    value: 'Two processors: one runs Marlin, one runs Linux for the camera and Wi-Fi'
+    confidence: sourced
+    sources:
+      - toms-m5
+  display:
+    value: 4.3 in colour touchscreen
+    confidence: sourced
+    sources:
+      - fab-m5
+      - toms-m5
+  probe:
+    value: Pressure sensor at the hot end
+    confidence: sourced
+    sources:
+      - toms-m5
+  motion:
+    value: Y axis with a stronger motor, a drive shaft and two belts
+    confidence: sourced
+    sources:
+      - toms-m5
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - toms-m5
+workflow:
+  - step: Slicing
+    text: AnkerMake's own slicer. The camera check needs it.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fab-m5
+    title: 'Fabbaloo: Anker launches a desktop 3D printer'
+    url: https://www.fabbaloo.com/news/anker-launches-desktop-3d-printer-but-we-have-questions
+    kind: review
+    date: '2022-04-08'
+    note: Read 2026-12-24.
+  - id: fab-m5-more
+    title: 'Fabbaloo: more questions about the Anker M5'
+    url: https://www.fabbaloo.com/news/more-questions-about-the-anker-m5-3d-printer
+    kind: review
+    date: '2022-04-19'
+    note: Read 2026-12-24.
+  - id: toms-m5
+    title: 'Tom''s Hardware: AnkerMake M5 review'
+    url: https://www.tomshardware.com/reviews/ankermake-m5
+    kind: review
+    date: '2022-10-24'
+    note: Read 2026-12-24.

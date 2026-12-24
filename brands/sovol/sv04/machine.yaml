@@ -1,0 +1,163 @@
+id: sv04
+brand: sovol
+name: SV04
+tagline: Two independent print heads on one X rail, 2021
+summary: A printer with two separate heads that share the X axis (IDEX). It can print two materials, two copies at once,
+  or a mirrored pair. Sovol offered five to invited buyers in early 2021.
+variants:
+  - id: sv04-pro
+    name: SV04 Pro
+    differences: A machined extruder, a metal nozzle brush, a BLTouch probe and a Meanwell power supply. Sovol showed it
+      at US$599 as coming soon. No proof was found that it shipped.
+    sources:
+      - sv04pro-page
+released:
+  value: '2021'
+  display: 2021 (first five by invitation)
+  confidence: sourced
+  sources:
+    - sv04-page
+  note: The invitation page was public in March 2021. General sale followed; its date was not found.
+price:
+  confidence: needs-source
+  note: The invitation page shows US$249 for the first five invited buyers. A normal price in the 2021 pages read was not
+    found; the SV04 Pro is US$599 on its page.
+kinematics: cartesian-bed-y
+key_facts:
+  - value: '2'
+    label: independent heads
+  - value: 300 × 300 × 400
+    label: build volume, mm
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol publishes files for this printer on GitHub. Each repository has its own licence, and some name
+    none.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv04-page
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV04 invitation page; Sovol: SV04 Pro page, with a table of the SV04 and SV04 Pro;
+      Sovol: list of repositories on GitHub.'
+  bed_levelling:
+    confidence: disputed
+    values:
+      - value: Automatic, with a BLTouch probe
+        sources:
+          - sv04-page
+        note: The invitation page of early 2021.
+      - value: Automatic, with a 3D Touch probe
+        sources:
+          - sv04pro-page
+        note: Autumn 2021.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv04-page
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV04 invitation page; Sovol: SV04 Pro page, with a table of the SV04 and SV04 Pro;
+      Sovol: list of repositories on GitHub.'
+  extruder:
+    value: Two direct-drive extruders, one on each head
+    confidence: sourced
+    sources:
+      - sv04-page
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv04-page
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV04 invitation page; Sovol: SV04 Pro page, with a table of the SV04 and SV04 Pro;
+      Sovol: list of repositories on GitHub.'
+  max_speed:
+    value: 120
+    display: 20 to 120 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - sv04-page
+  weight:
+    value: 13.8
+    display: 13.8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sv04-page
+  footprint:
+    value: 587 × 675 × 840 mm
+    confidence: sourced
+    sources:
+      - sv04-page
+  connectivity:
+    value: SD card and data cable
+    confidence: sourced
+    sources:
+      - sv04-page
+electronics:
+  mainboard:
+    value: 32-bit board
+    confidence: sourced
+    sources:
+      - sv04-page
+  drivers:
+    value: TMC2209
+    confidence: sourced
+    sources:
+      - sv04-page
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - sv04-page
+  motion:
+    value: Two Z screws, each with its own motor
+    confidence: sourced
+    sources:
+      - sv04-page
+  psu:
+    confidence: disputed
+    values:
+      - value: Meanwell, 500 W
+        sources:
+          - sv04-page
+        note: Early 2021.
+      - value: Chengliang, 500 W
+        sources:
+          - sv04pro-page
+        note: Autumn 2021.
+model:
+  status: wanted
+sources:
+  - id: sv04pro-page
+    title: 'Sovol: SV04 Pro page, with a table of the SV04 and SV04 Pro (archived)'
+    url: https://web.archive.org/web/20211008022525/https://sovol3d.com/products/sv04-pro-idex-3d-printer
+    kind: manufacturer
+    date: '2021-10-08'
+    note: Read 2026-12-24.
+  - id: sv04-page
+    title: 'Sovol: SV04 invitation page (archived)'
+    url: https://web.archive.org/web/20210302040438/https://sovol3d.com/products/sv04
+    kind: manufacturer
+    date: '2021-03-02'
+    note: An early page for five invited buyers. Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

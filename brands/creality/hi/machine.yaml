@@ -1,0 +1,171 @@
+id: hi
+brand: creality
+name: Hi
+aliases:
+  - Hi Combo
+tagline: A 260 mm open printer with a filament box, 2025
+summary: An open printer with a die-cast metal body and 300 mm of height. It was shown at the CES fair in January 2025.
+  The Combo set has the CFS box for four filaments.
+released:
+  value: 2025-01
+  display: January 2025 (shown)
+  confidence: sourced
+  sources:
+    - fab-ces25
+  note: Shown at CES in January 2025.
+price:
+  value: 599
+  display: US$599
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-hi
+  note: The set with the filament box. It was on sale for US$449 in September 2025.
+kinematics: cartesian-bed-y
+kinematics_note: The pages read do not name the motion system. Tom's Hardware groups it with the Ender 3 printers.
+frame: Die-cast aluminium
+key_facts:
+  - value: 260 × 260 × 300
+    label: build volume, mm
+  - value: '16'
+    label: colours with four boxes
+  - value: US$599
+    label: price of the set
+flags:
+  open_hardware: none
+  open_hardware_note: Creality had not made it open source by September 2025, says Tom's Hardware.
+specs:
+  build_volume:
+    value:
+      x: 260
+      y: 260
+      z: 300
+    display: 260 × 260 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hi-page
+      - toms-hi
+  bed:
+    value: Heated, epoxy-coated plate, two sides
+    confidence: sourced
+    sources:
+      - hi-page
+      - toms-hi
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - hi-page
+      - toms-hi
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hi-page
+      - toms-hi
+    note: 0.6 and 0.8 mm nozzles also fit.
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Creality at CES 2025; Tom''s Hardware: Hi Combo review; creality.com: Hi Combo.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - toms-hi
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - hi-page
+      - toms-hi
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - hi-page
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - hi-page
+    note: 300 mm/s is typical.
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 9.2
+        display: 9.2 kg
+        sources:
+          - hi-page
+        note: Without the filament box.
+      - value: 11.58
+        display: 11.58 kg
+        sources:
+          - toms-hi
+  footprint:
+    value: 409 × 392 × 477 mm
+    confidence: sourced
+    sources:
+      - hi-page
+      - toms-hi
+  connectivity:
+    value: USB stick, Wi-Fi and Creality Cloud
+    confidence: sourced
+    sources:
+      - hi-page
+      - toms-hi
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Creality at CES 2025; Tom''s Hardware: Hi Combo review; creality.com: Hi Combo.'
+  display:
+    value: 3.2 in colour touchscreen
+    confidence: sourced
+    sources:
+      - hi-page
+  motion:
+    value: Step-servo motors on X and Y
+    confidence: sourced
+    sources:
+      - hi-page
+  psu:
+    value: 1150 W at 220 V, 390 W at 110 V
+    confidence: sourced
+    sources:
+      - hi-page
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network, from a USB stick, or through Creality Cloud.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fab-ces25
+    title: 'Fabbaloo: Creality at CES 2025'
+    url: https://www.fabbaloo.com/news/creality-showcases-multicolor-3d-printing-with-cfs-and-new-products-at-ces
+    kind: review
+    date: '2025-01-13'
+    note: Read 2026-12-24.
+  - id: toms-hi
+    title: 'Tom''s Hardware: Hi Combo review'
+    url: https://www.tomshardware.com/3d-printing/creality-hi-combo-review
+    kind: review
+    date: '2025-09-07'
+    note: Read 2026-12-24.
+  - id: hi-page
+    title: 'creality.com: Hi Combo'
+    url: https://www.creality.com/products/creality-hi-combo
+    kind: manufacturer
+    note: Read 2026-12-24.

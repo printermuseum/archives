@@ -1,0 +1,154 @@
+id: lk1
+brand: longer
+name: LK1
+tagline: A 300 × 300 × 400 mm printer, by 2021
+summary: The large printer of the first LK line, with a 24 V supply and a glass bed. The maker says it takes 15 minutes
+  to put together.
+released:
+  value: 2021-04
+  display: By April 2021
+  confidence: sourced
+  sources:
+    - lk1-page
+  note: In the shop on 10 April 2021. When it first went on sale is not on that page.
+price:
+  value: 239
+  display: US$239
+  unit: USD
+  confidence: sourced
+  sources:
+    - lk1-page
+  note: In April 2021. The list price was US$279.
+kinematics: cartesian-bed-y
+kinematics_note: The shop page speaks of a gantry and a heated bed but does not name the motion. The LK4 PRO, tested by
+  CNC Kitchen under its Alfawise name, moves its bed back and forth.
+frame: Aluminium
+key_facts:
+  - value: 300 × 300 × 400
+    label: build volume, mm
+  - value: US$239
+    label: price in 2021
+  - value: 360 W
+    label: power supply
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker publishes firmware source on GitHub. No drawings were found.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk1-page
+  bed:
+    value: Heated, tempered glass
+    confidence: sourced
+    sources:
+      - lk1-page
+  bed_levelling:
+    confidence: needs-source
+    note: 'Not on the pages read: longer3d.com: LK1.'
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk1-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk1-page
+  extruder:
+    confidence: needs-source
+    note: 'Not on the pages read: longer3d.com: LK1.'
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - lk1-page
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: longer3d.com: LK1.'
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - lk1-page
+    note: The maker suggests 60 to 80 mm/s.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - lk1-page
+  weight:
+    value: 10.2
+    display: 10.2 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - lk1-page
+  footprint:
+    value: 470 × 572 × 610 mm
+    confidence: sourced
+    sources:
+      - lk1-page
+  connectivity:
+    value: TF card or USB cable
+    confidence: sourced
+    sources:
+      - lk1-page
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: longer3d.com: LK1.'
+  display:
+    value: 2.8 in colour touchscreen
+    confidence: sourced
+    sources:
+      - lk1-page
+  probe:
+    value: Filament sensor
+    confidence: sourced
+    sources:
+      - lk1-page
+  psu:
+    value: 24 V, 360 W
+    confidence: sourced
+    sources:
+      - lk1-page
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - gh-lgt
+workflow:
+  - step: Slicing
+    text: Cura or Repetier-Host.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: lk1-page
+    title: 'longer3d.com: LK1 (archived)'
+    url: https://web.archive.org/web/20210410143426/https://www.longer3d.com/products/lk1-fdm-3d-printer
+    kind: manufacturer
+    date: '2021-04-10'
+    note: Read 2026-12-24.
+  - id: gh-lgt
+    title: 'GitHub: LONGER3D/Marlin2.0-lgt'
+    url: https://github.com/LONGER3D/Marlin2.0-lgt
+    kind: source-code
+    note: The project page only. The code was not opened. Read 2026-12-24.

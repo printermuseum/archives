@@ -1,0 +1,153 @@
+id: sv06-plus-ace
+brand: sovol
+name: SV06 Plus ACE
+tagline: The 300 mm SV06 ACE, 2025
+summary: The larger SV06 ACE, with a 300 mm bed. It runs Klipper on a built-in computer with 8 GB of storage and has a camera
+  and a 4.3 in touchscreen.
+released:
+  value: 2025-02
+  display: February 2025
+  confidence: sourced
+  sources:
+    - acep-page
+  note: The page data gives 17 February 2025 as its publish date.
+price:
+  confidence: needs-source
+  note: The archived shop page has a placeholder price of US$9,999.
+predecessor: sv06-plus
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 500 mm/s
+    label: claimed top speed
+  - value: 300 mm
+    label: square bed
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol says the hardware and software can be changed and links its files. The repository names no licence.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 300
+          y: 300
+          z: 350
+        display: 300 × 300 × 350 mm
+        sources:
+          - acep-page
+        note: In the comparison line.
+      - value:
+          x: 300
+          y: 300
+          z: 300
+        display: 300 × 300 × 300 mm
+        sources:
+          - acep-page
+        note: In the table.
+    note: One page gives both heights.
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 Plus ACE shop page; Sovol: list of repositories on GitHub.'
+  bed_levelling:
+    value: Automatic, with a sensor and two Z motors
+    confidence: sourced
+    sources:
+      - acep-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - acep-page
+    note: 0.6 and 0.8 mm were options.
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 Plus ACE shop page; Sovol: list of repositories on GitHub.'
+  extruder:
+    value: Direct drive, planetary gears, 1:7.5
+    confidence: sourced
+    sources:
+      - acep-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - acep-page
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - acep-page
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - acep-page
+    note: Acceleration up to 15,000 mm/s².
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 Plus ACE shop page; Sovol: list of repositories on GitHub.'
+  footprint:
+    value: 510 × 575 × 710 mm with the screen and spool holder
+    confidence: sourced
+    sources:
+      - acep-page
+  connectivity:
+    value: Wi-Fi (2.4 GHz), network cable and USB stick
+    confidence: sourced
+    sources:
+      - acep-page
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 Plus ACE shop page; Sovol: list of repositories on GitHub.'
+  mcu:
+    value: 3308 chip, 8 GB of storage
+    confidence: sourced
+    sources:
+      - acep-page
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - acep-page
+  psu:
+    value: 24 V, 500 W
+    confidence: sourced
+    sources:
+      - acep-page
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - acep-page
+workflow:
+  - step: Slicing
+    text: OrcaSlicer comes with it. PrusaSlicer and Cura also work, says Sovol.
+    alive: true
+  - step: Printing
+    text: Over Wi-Fi from the web page the printer serves, or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: acep-page
+    title: 'Sovol: SV06 Plus ACE shop page (archived)'
+    url: https://web.archive.org/web/20250218141000/https://sovol3d.com/products/sovol-sv06-plus-ace-3d-printer
+    kind: manufacturer
+    date: '2025-02-18'
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

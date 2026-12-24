@@ -1,0 +1,170 @@
+id: sv01-pro
+brand: sovol
+name: SV01 Pro
+tagline: The SV01 with a 32-bit board and a touchscreen, 2022
+summary: A later version of the SV01 with the same build volume. It has the extruder of the SV04, a 32-bit board with quiet
+  drivers and a 4.3 in touchscreen. Sovol set the release for 10 April 2022.
+released:
+  value: '2022-04-10'
+  display: 10 April 2022
+  confidence: sourced
+  sources:
+    - sv01pro-page
+  note: The release time given on the shop page.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 309
+      display: US$309
+      sources:
+        - sv01pro-page
+      note: The price shown before release.
+    - value: 329
+      display: US$329
+      sources:
+        - toms-sv01pro
+      note: July 2022.
+predecessor: sv01
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 280 × 240 × 300
+    label: build volume, mm
+  - value: US$309
+    label: shop price, 2022
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol publishes files for this printer on GitHub. Each repository has its own licence, and some name
+    none.
+specs:
+  build_volume:
+    value:
+      x: 280
+      y: 240
+      z: 300
+    display: 280 × 240 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  bed:
+    value: Heated. The plate is 300 × 255 mm
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  bed_levelling:
+    value: Automatic, with a CR Touch probe, and knobs under the bed
+    confidence: sourced
+    sources:
+      - toms-sv01pro
+      - sv01pro-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  extruder:
+    value: Direct drive, the same one as on the SV04
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  max_speed:
+    value: 80
+    display: 50 to 80 mm/s suggested
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - sv01pro-page
+    note: The suggested range is 50 to 80 mm/s. No maximum is given.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  weight:
+    value: 9.8
+    display: 9.8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  footprint:
+    value: 520 × 509 × 647 mm
+    confidence: sourced
+    sources:
+      - sv01pro-page
+      - toms-sv01pro
+  connectivity:
+    value: Micro SD and micro USB
+    confidence: sourced
+    sources:
+      - toms-sv01pro
+electronics:
+  mainboard:
+    value: Creality V4.2.2, 32-bit
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  display:
+    value: 4.3 in touchscreen
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  probe:
+    value: CR Touch
+    confidence: sourced
+    sources:
+      - toms-sv01pro
+  psu:
+    value: Creality, 24 V, 350 W
+    confidence: sourced
+    sources:
+      - sv01pro-page
+model:
+  status: wanted
+sources:
+  - id: sv01pro-page
+    title: 'Sovol: SV01 Pro shop page (archived)'
+    url: https://web.archive.org/web/20220331092228/https://sovol3d.com/products/sv01-pro-direct-drive-3d-printer
+    kind: manufacturer
+    date: '2022-03-31'
+    note: Read 2026-12-24.
+  - id: toms-sv01pro
+    title: 'Tom''s Hardware: Sovol SV01 Pro review'
+    url: https://www.tomshardware.com/reviews/sovol-sv01-pro
+    kind: review
+    date: '2022-07-21'
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

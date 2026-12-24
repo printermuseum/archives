@@ -1,0 +1,166 @@
+id: sidewinder-x3-pro
+brand: artillery
+name: Sidewinder X3 Pro
+tagline: The 240 mm Sidewinder of the X3 line, 2023
+summary: The smaller X3. Fabbaloo reached good results at 150 to 200 mm/s, and printed a test boat in 29 minutes close to
+  the claimed 300 mm/s. Tuning took time, because it had to be done by hand.
+released:
+  value: 2023-12
+  display: By December 2023
+  confidence: sourced
+  sources:
+    - x3pro-fab1
+  note: Fabbaloo tested it on 28 December 2023.
+price:
+  confidence: needs-source
+  note: 'Not on the pages read: Fabbaloo: Sidewinder X3 Pro, hands on, part 1; artillery3d.com: Sidewinder X3 Pro; Fabbaloo:
+    Sidewinder X3 Pro, hands on, part 2.'
+successor: sidewinder-x4-pro
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion
+key_facts:
+  - value: 240 × 240 × 260
+    label: build volume, mm
+  - value: 300 mm/s
+    label: top speed
+  - value: 300 °C
+    label: hot end
+flags:
+  open_hardware: unknown
+  open_hardware_note: No design files were found on the pages read.
+specs:
+  build_volume:
+    value:
+      x: 240
+      y: 240
+      z: 260
+    display: 240 × 240 × 260 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - x3pro-shop
+      - x3pro-fab1
+  bed:
+    value: Heated in zones, two-sided PEI spring steel plate, magnetic
+    confidence: sourced
+    sources:
+      - x3pro-fab1
+  bed_levelling:
+    value: Automatic, 49 points, after setting four screws by hand
+    confidence: sourced
+    sources:
+      - x3pro-shop
+      - x3pro-fab1
+      - x3pro-fab2
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - x3pro-shop
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Sidewinder X3 Pro, hands on, part 1; artillery3d.com: Sidewinder X3 Pro; Fabbaloo:
+      Sidewinder X3 Pro, hands on, part 2.'
+  extruder:
+    value: Direct drive, dual gear
+    confidence: sourced
+    sources:
+      - x3pro-shop
+      - x3pro-fab1
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - x3pro-fab1
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - x3pro-fab1
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - x3pro-shop
+      - x3pro-fab1
+  max_speed:
+    value: 300
+    display: 300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - x3pro-shop
+      - x3pro-fab1
+    note: 150 to 200 mm/s works best, says Fabbaloo.
+  weight:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Sidewinder X3 Pro, hands on, part 1; artillery3d.com: Sidewinder X3 Pro; Fabbaloo:
+      Sidewinder X3 Pro, hands on, part 2.'
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Sidewinder X3 Pro, hands on, part 1; artillery3d.com: Sidewinder X3 Pro; Fabbaloo:
+      Sidewinder X3 Pro, hands on, part 2.'
+  connectivity:
+    value: microSD and USB-C
+    confidence: sourced
+    sources:
+      - x3pro-fab1
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Fabbaloo: Sidewinder X3 Pro, hands on, part 1; artillery3d.com: Sidewinder X3 Pro; Fabbaloo:
+      Sidewinder X3 Pro, hands on, part 2.'
+  mcu:
+    value: STM32, 32-bit
+    confidence: sourced
+    sources:
+      - x3pro-fab1
+  display:
+    value: 4.3 in colour touchscreen, detachable
+    confidence: sourced
+    sources:
+      - x3pro-shop
+      - x3pro-fab1
+  motion:
+    value: Rollers
+    confidence: sourced
+    sources:
+      - x3pro-shop
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - x3pro-fab1
+    note: With input shaping and linear advance.
+workflow:
+  - step: Slicing
+    text: PrusaSlicer with the maker's profiles, or Cura.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: x3pro-fab1
+    title: 'Fabbaloo: Sidewinder X3 Pro, hands on, part 1'
+    url: https://www.fabbaloo.com/news/hands-on-with-the-artillery-sidewinder-x3-pro-3d-printer-part-1
+    kind: review
+    date: '2023-12-28'
+    note: Read 2026-12-24.
+  - id: x3pro-shop
+    title: 'artillery3d.com: Sidewinder X3 Pro (archived)'
+    url: https://web.archive.org/web/20241202162618/https://artillery3d.com/products/sidewinder-x3-pro
+    kind: manufacturer
+    date: '2024-12-02'
+    note: Read 2026-12-24.
+  - id: x3pro-fab2
+    title: 'Fabbaloo: Sidewinder X3 Pro, hands on, part 2'
+    url: https://www.fabbaloo.com/news/hands-on-with-the-artillery-sidewinder-x3-pro-3d-printer-part-2
+    kind: review
+    date: '2023-12-28'
+    note: Read 2026-12-24.

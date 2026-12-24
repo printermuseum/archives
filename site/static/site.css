@@ -40,10 +40,13 @@ button{font:inherit;cursor:pointer}
 .filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 /* The wall */
 .wall.time{margin-top:clamp(2rem,3.5vw,3rem);grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
-.yr{grid-column:1/-1;height:2.6rem;font-size:2.1rem;font-weight:300;font-stretch:88%;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:2.25rem 0;margin:1rem 0}
-.exhibit{display:grid;grid-template-columns:minmax(0,1fr) auto;color:inherit;text-decoration:none;align-content:start}
-.stand{grid-column:1/-1;height:12.5rem;display:flex;align-items:flex-end;justify-content:center;padding:0 .9rem;border-bottom:3px solid var(--ink)}
+.yr{grid-column:1/-1;height:2.6rem;font-size:2.1rem;font-weight:300;font-stretch:88%;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}.yr:empty{height:0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));margin:1rem 0 -1.25rem}
+/* Rows are shared across a shelf: the floor line stays level, and a row without pictures stays low */
+.exhibit{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-row:span 2;grid-template-rows:subgrid;padding-bottom:2.25rem;color:inherit;text-decoration:none}
+.exhibit:has(>.yr){grid-row:span 3}
+.stand{grid-column:1/-1;min-height:3.5rem;display:flex;align-items:flex-end;justify-content:center;padding:0 .9rem;border-bottom:3px solid var(--ink)}
+.stand:has(img){height:12.5rem}
 .stand img{max-height:100%;width:auto;object-fit:contain;transition:transform .18s ease-out;transform-origin:50% 100%}
 .exhibit:hover img{transform:scale(1.045)}
 .exhibit:hover .stand{border-color:var(--tape)}.exhibit:hover b{color:var(--tape);text-decoration:underline;text-underline-offset:.18em}
@@ -104,7 +107,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem var(--edge) 2.5rem;displa
 footer p{margin:0}footer a{margin-right:1.1rem}footer p:first-child a{margin:0}
 [hidden]{display:none!important}
 @media(max-width:62rem){.thin .facts{columns:1}.hero,.columns{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:44rem){.filter{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1*var(--edge));padding-right:var(--edge);scrollbar-width:none}.filter button{flex:none}.wall,.wall.time{grid-template-columns:repeat(2,minmax(0,1fr))}.stand{height:9.5rem;padding:0 .4rem}.fact{grid-template-columns:7rem minmax(0,1fr)}.bar form,.bar input{width:100%}.bar nav{gap:0 .9rem;order:3;font-size:.97rem}.name{width:100%}}
+@media(max-width:44rem){.filter{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1*var(--edge));padding-right:var(--edge);scrollbar-width:none}.filter button{flex:none}.wall,.wall.time{grid-template-columns:repeat(2,minmax(0,1fr))}.stand{padding:0 .4rem}.stand:has(img){height:9.5rem}.fact{grid-template-columns:7rem minmax(0,1fr)}.bar form,.bar input{width:100%}.bar nav{gap:0 .9rem;order:3;font-size:.97rem}.name{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Parts timelines */
@@ -114,8 +117,6 @@ footer p{margin:0}footer a{margin-right:1.1rem}footer p:first-child a{margin:0}
 .part:last-child{border-bottom:0}.part h3{margin:0;font-size:1.35rem}.part .quiet{margin:.1rem 0 .75rem}
 .part:target h3{color:var(--tape)}
 @media (max-width:44rem){.partyear{grid-template-columns:1fr}.partyear>h2{margin-bottom:.75rem}}
-/* A shelf where nothing has a picture yet stays low */
-.wall:not(:has(.stand img)) .stand{height:3.5rem}
 /* Years, and dated posts and videos */
 .cover{list-style:none;padding:0;margin:.6rem 0 0;max-width:60rem}
 .cover li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:0 1rem;padding:.5rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}

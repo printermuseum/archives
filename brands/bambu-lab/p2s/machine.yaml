@@ -1,0 +1,176 @@
+id: p2s
+brand: bambu-lab
+name: P2S
+tagline: The P1S with a touchscreen and a new hot end, 2025
+summary: The follow-up to the P1S with the same 256 mm cube. It has a colour touchscreen, nozzles that change without tools,
+  a stronger extruder and a vent that draws in cool air for PLA. US buyers waited about five weeks longer than others.
+released:
+  value: '2025-10-14'
+  display: 14 October 2025
+  confidence: sourced
+  sources:
+    - toms-p2s
+    - fab-p2s
+  note: It went on sale in the US about five weeks later.
+price:
+  value: 549
+  display: US$549
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-p2s
+    - fab-p2s
+  note: US$799 with the AMS colour box.
+predecessor: p1s
+kinematics: corexy
+frame: Plastic and steel, with plastic and glass panels
+key_facts:
+  - value: 256 mm
+    label: build cube
+  - value: 600 mm/s
+    label: claimed top speed
+  - value: US$549
+    label: launch price
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+specs:
+  build_volume:
+    value:
+      x: 256
+      y: 256
+      z: 256
+    display: 256 × 256 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - p2s-specs
+      - toms-p2s
+  bed:
+    value: Heated, textured PEI spring steel
+    confidence: sourced
+    sources:
+      - p2s-specs
+      - toms-p2s
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - toms-p2s
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - p2s-specs
+    note: 0.2, 0.6 and 0.8 mm also fit.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - p2s-specs
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources:
+      - p2s-specs
+      - toms-p2s
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - p2s-specs
+      - fab-p2s
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - p2s-specs
+      - fab-p2s
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - p2s-specs
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 14.9
+    display: 14.9 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - p2s-specs
+      - toms-p2s
+  footprint:
+    value: 392 × 406 × 478 mm
+    confidence: sourced
+    sources:
+      - p2s-specs
+      - toms-p2s
+  connectivity:
+    value: Wi-Fi and USB port. No network cable
+    confidence: sourced
+    sources:
+      - p2s-specs
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: Bambu Lab P2S review; Fabbaloo: Bambu Lab launches the P2S; Bambu Lab:
+      P2S technical specifications; Fabbaloo: P2S cleared for US sales after a delay.'
+  mcu:
+    value: Dual-core Cortex-M4 and Cortex-M7 for motion, quad-core ARM A7 for the rest
+    confidence: sourced
+    sources:
+      - p2s-specs
+  display:
+    value: 5 in touchscreen, 854 × 480
+    confidence: sourced
+    sources:
+      - p2s-specs
+  psu:
+    value: 1200 W at 220 V, 1000 W at 110 V, at most
+    confidence: sourced
+    sources:
+      - p2s-specs
+workflow:
+  - step: Slicing
+    text: Bambu Studio. Other slicers that write G-code also work, but some functions may be missing, says Bambu Lab.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, the phone app or the computer program.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-p2s
+    title: 'Tom''s Hardware: Bambu Lab P2S review'
+    url: https://www.tomshardware.com/3d-printing/bambu-lab-p2s-review
+    kind: review
+    date: '2025-10-14'
+    note: Read 2026-12-24.
+  - id: fab-p2s
+    title: 'Fabbaloo: Bambu Lab launches the P2S'
+    url: https://www.fabbaloo.com/news/bambu-lab-officially-launches-p2s-3d-printer-with-ai-detection-servo-extruder-and-adaptive-cooling
+    kind: review
+    date: '2025-10-14'
+    note: Read 2026-12-24.
+  - id: p2s-specs
+    title: 'Bambu Lab: P2S technical specifications'
+    url: https://bambulab.com/en/p2s/specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.
+  - id: fab-p2s-us
+    title: 'Fabbaloo: P2S cleared for US sales after a delay'
+    url: https://www.fabbaloo.com/news/bambu-lab-p2s-cleared-for-u-s-sales-after-delay-ending-weeks-of-speculation
+    kind: review
+    note: Read 2026-12-24.

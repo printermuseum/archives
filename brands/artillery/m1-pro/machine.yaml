@@ -1,0 +1,165 @@
+id: m1-pro
+brand: artillery
+name: M1 Pro
+tagline: A closed CoreXY with a heated chamber, 2025
+summary: Artillery's first closed CoreXY printer. It heats its chamber to 60 °C, has a 320 °C hot end and a camera. The
+  S1 version has a mains-powered aluminium bed that reaches 60 °C in under a minute.
+variants:
+  - id: s1
+    name: M1 Pro S1
+    differences: A mains-powered bed, a new chamber sensor and a changed extruder.
+    sources:
+      - m1s1-shop
+released:
+  value: 2025-07
+  display: July 2025 (planned)
+  confidence: sourced
+  sources:
+    - m1-shop
+  note: On pre-order in April 2025, to be available in July.
+price:
+  value: 349
+  display: US$349
+  unit: USD
+  confidence: sourced
+  sources:
+    - m1s1-shop
+  note: The M1 Pro S1 in March 2026. The pre-order price was 349 euros.
+kinematics: corexy
+frame: Closed
+key_facts:
+  - value: 60 °C
+    label: heated chamber
+  - value: 600 mm/s
+    label: claimed top speed
+  - value: 260 × 260 × 260
+    label: build volume, mm
+flags:
+  open_hardware: none
+  open_hardware_note: The maker calls Artillery OS a closed system.
+specs:
+  build_volume:
+    value:
+      x: 260
+      y: 260
+      z: 260
+    display: 260 × 260 × 260 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m1-shop
+      - m1s1-shop
+  bed:
+    value: Heated, textured plate
+    confidence: sourced
+    sources:
+      - m1-shop
+    note: On the S1 a 2 mm aluminium bed on mains power.
+  bed_levelling:
+    value: Automatic, with a pressure sensor
+    confidence: sourced
+    sources:
+      - m1s1-shop
+  nozzle:
+    value: Hardened steel
+    unit: mm
+    confidence: sourced
+    sources:
+      - m1-shop
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m1-shop
+  extruder:
+    confidence: needs-source
+    note: Not described on the pages read.
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - m1-shop
+  max_hotend_temp:
+    value: 320
+    display: 320 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m1-shop
+      - m1s1-shop
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - m1-shop
+      - m1s1-shop
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - m1-shop
+      - m1s1-shop
+  weight:
+    confidence: needs-source
+    note: 'Only the weight of the package is given: 21.5 kg.'
+  footprint:
+    value: 437 × 389 × 494 mm
+    confidence: sourced
+    sources:
+      - m1-shop
+      - m1s1-shop
+  connectivity:
+    value: Wi-Fi and SD card
+    confidence: sourced
+    sources:
+      - m1-shop
+electronics:
+  mainboard:
+    value: GD32F425 for the motion, RK3308B as the main processor
+    confidence: sourced
+    sources:
+      - m1s1-shop
+  display:
+    value: 4.3 in colour touchscreen
+    confidence: sourced
+    sources:
+      - m1s1-shop
+  motion:
+    value: Linear rail on X, two motors for Y, Z on rods
+    confidence: sourced
+    sources:
+      - m1-shop
+  psu:
+    value: 150 W for the electronics
+    confidence: sourced
+    sources:
+      - m1s1-shop
+    note: The bed runs on mains power.
+firmware:
+  mainboard:
+    name: Artillery OS, based on Klipper
+    confidence: sourced
+    sources:
+      - m1s1-shop
+    note: Closed, and without SSH access.
+model:
+  status: wanted
+sources:
+  - id: m1s1-shop
+    title: 'artillery3d.com: M1 Pro S1 (archived)'
+    url: https://web.archive.org/web/20260306174801/https://artillery3d.com/products/m1-pro-s1
+    kind: manufacturer
+    date: '2026-03-06'
+    note: Read 2026-12-24.
+  - id: m1-shop
+    title: 'artillery3d.com: M1 Pro pre-order (archived)'
+    url: https://web.archive.org/web/20250405081548/https://de.artillery3d.com/en/products/m1-carbon?shpxid=1d9bdcaf-935a-42bd-be97-441761b58304
+    kind: manufacturer
+    date: '2025-04-05'
+    note: Read 2026-12-24.

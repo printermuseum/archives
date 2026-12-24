@@ -1,0 +1,181 @@
+id: ender-3-v3
+brand: creality
+name: Ender 3 V3
+tagline: An Ender 3 with a CoreXZ gantry, 2024
+summary: An open printer whose X and Z motors both stand in the base and share belts (CoreXZ). The moving parts are lighter
+  that way. It has a metal frame, a quick-swap nozzle and Klipper with root access.
+released:
+  value: '2024'
+  confidence: sourced
+  sources:
+    - wiki-creality
+price:
+  value: 389
+  display: US$389
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-v3
+  note: The normal price in August 2024. It was on sale for US$299.
+kinematics: corexz
+kinematics_note: The bed moves on Y. Two motors drive X and Z together.
+frame: Metal
+key_facts:
+  - value: CoreXZ
+    label: motion
+  - value: 600 mm/s
+    label: claimed top speed
+  - value: US$389
+    label: price, 2024
+flags:
+  open_hardware: partial
+  open_hardware_note: Tom's Hardware calls the printer open source and says it gives root access. The files were not looked
+    for.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+  bed:
+    value: Heated, PEI plate that bends
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+    note: Copper with a hardened steel tip, in one piece with the heat break.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - v3-page
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - v3-page
+  max_speed:
+    value: 600
+    display: 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - v3-page
+    note: Acceleration up to 20,000 mm/s².
+  layer_height:
+    value: 0.1 to 0.35 mm
+    confidence: sourced
+    sources:
+      - v3-page
+  weight:
+    value: 7.83
+    display: 7.83 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - v3-page
+  footprint:
+    value: 358 × 374 × 498 mm
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+  connectivity:
+    value: USB stick, Wi-Fi and Creality Cloud
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+electronics:
+  mainboard:
+    value: 32-bit board
+    confidence: sourced
+    sources:
+      - v3-page
+  display:
+    value: 4.3 in colour touchscreen
+    confidence: sourced
+    sources:
+      - v3-page
+      - toms-v3
+  motion:
+    value: Rods on X
+    confidence: sourced
+    sources:
+      - toms-v3
+  psu:
+    value: 350 W
+    confidence: sourced
+    sources:
+      - v3-page
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - toms-v3
+    note: Creality's version, with root access.
+workflow:
+  - step: Slicing
+    text: Creality Print, from the maker.
+    alive: true
+  - step: Printing
+    text: Over the home network, from a USB stick, or through Creality Cloud.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wiki-creality
+    title: 'Wikipedia: Creality'
+    url: https://en.wikipedia.org/wiki/Creality
+    kind: community
+    note: Used for model years. Read 2026-12-24.
+  - id: toms-v3
+    title: 'Tom''s Hardware: Ender 3 V3 review'
+    url: https://www.tomshardware.com/3d-printing/creality-ender-3-v3-review
+    kind: review
+    date: '2024-08-24'
+    note: Read 2026-12-24.
+  - id: v3-page
+    title: 'creality.com: Ender-3 V3'
+    url: https://www.creality.com/products/creality-ender-3-v3
+    kind: manufacturer
+    note: Read 2026-12-24.

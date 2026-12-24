@@ -1,0 +1,176 @@
+id: sv06
+brand: sovol
+name: SV06
+tagline: A US$299 printer with a planetary extruder and smooth rods, 2022
+summary: A small direct-drive printer with a planetary gear extruder, an all-metal hot end and automatic levelling. Maker's
+  Muse asked in a video title if it was a Prusa MK3 for a third of the price. Sovol published its parts as STL and STEP
+  files.
+released:
+  value: '2022-10-10'
+  display: 10 October 2022
+  confidence: sourced
+  sources:
+    - sv06-page
+  note: The release time given on the shop page.
+price:
+  value: 299
+  display: US$299
+  unit: USD
+  confidence: sourced
+  sources:
+    - sv06-page
+successor: sv06-ace
+kinematics: cartesian-bed-y
+key_facts:
+  - value: US$299
+    label: launch price
+  - value: 300 °C
+    label: hot end
+  - value: 220 × 220 × 250
+    label: build volume, mm
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol publishes the STL and STEP files on GitHub and calls the printer fully open source. The parts
+    repository names no licence.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv06-page
+  bed:
+    value: Heated, PEI plate, 235 × 235 mm
+    confidence: sourced
+    sources:
+      - sv06-page
+  bed_levelling:
+    value: Automatic, with a proximity sensor
+    confidence: sourced
+    sources:
+      - sv06-page
+      - ace-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv06-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv06-page
+  extruder:
+    value: Direct drive, planetary gears
+    confidence: sourced
+    sources:
+      - sv06-page
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - sv06-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv06-page
+    note: Sovol suggests staying under 260 °C for beginners.
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv06-page
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 80 mm/s suggested
+        sources:
+          - sv06-page
+        note: The launch page.
+      - value: 100 to 200 mm/s
+        sources:
+          - ace-page
+        note: Sovol's 2024 table.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - sv06-page
+  weight:
+    value: 9
+    display: 9 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sv06-page
+  footprint:
+    value: 520 × 509 × 647 mm
+    confidence: sourced
+    sources:
+      - sv06-page
+    note: The same numbers as on the SV01 Pro page, so they may be a copy.
+  connectivity:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV06 shop page; Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE;
+      Sovol: list of repositories on GitHub.'
+electronics:
+  mainboard:
+    value: 32-bit board
+    confidence: sourced
+    sources:
+      - sv06-page
+  display:
+    value: Blue LCD with a knob
+    confidence: sourced
+    sources:
+      - ace-page
+  probe:
+    value: Proximity sensor
+    confidence: sourced
+    sources:
+      - ace-page
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - ace-page
+    note: Sovol's 2024 table.
+workflow:
+  - step: Slicing
+    text: Cura, as Sovol lists. Any slicer that writes G-code can be set up for it.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sv06-page
+    title: 'Sovol: SV06 shop page (archived)'
+    url: https://web.archive.org/web/20221006125723/https://sovol3d.com/products/sovol-sv06-direct-drive-3d-printer
+    kind: manufacturer
+    date: '2022-10-06'
+    note: Read 2026-12-24.
+  - id: ace-page
+    title: 'Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE (archived)'
+    url: https://web.archive.org/web/20241105055924/https://sovol3d.com/products/sovol-sv06-ace
+    kind: manufacturer
+    date: '2024-11-05'
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

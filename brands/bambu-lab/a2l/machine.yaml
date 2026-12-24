@@ -1,0 +1,173 @@
+id: a2l
+brand: bambu-lab
+name: A2L
+tagline: A larger A1 with weights inside to calm it, 2026
+summary: A large open printer with a moving bed. Loose grains inside the frame absorb the shaking. It has most of the space
+  of the H2 series for much less money. A cutter and pen holder were extras.
+variants:
+  - id: combo
+    name: A2L Combo
+    differences: With the AMS lite box for four colours, US$569.
+    sources:
+      - toms-a2l
+released:
+  value: '2026-06-01'
+  display: 1 June 2026
+  confidence: sourced
+  sources:
+    - toms-a2l
+    - fab-a2l
+price:
+  value: 469
+  display: US$469
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-a2l
+  note: US$569 with the AMS lite colour box.
+predecessor: a1
+kinematics: cartesian-bed-y
+frame: Aluminium and steel, with a plastic shell
+key_facts:
+  - value: 330 × 320 × 325
+    label: build volume, mm
+  - value: US$469
+    label: launch price
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+specs:
+  build_volume:
+    value:
+      x: 330
+      y: 320
+      z: 325
+    display: 330 × 320 × 325 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - a2l-specs
+      - toms-a2l
+      - fab-a2l
+  bed:
+    value: Heated, textured PEI spring steel
+    confidence: sourced
+    sources:
+      - a2l-specs
+      - toms-a2l
+  bed_levelling:
+    value: Automatic. The nozzle touches the bed
+    confidence: sourced
+    sources:
+      - toms-a2l
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-a2l
+    note: Stainless steel. 0.2, 0.6 and 0.8 mm also fit.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - a2l-specs
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources:
+      - a2l-specs
+      - toms-a2l
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - a2l-specs
+  max_bed_temp:
+    value: 80
+    display: 80 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - a2l-specs
+  max_speed:
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - a2l-specs
+    note: Acceleration up to 10 m/s².
+  weight:
+    value: 12.8
+    display: 12.8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - a2l-specs
+      - toms-a2l
+  footprint:
+    value: 544 × 529 × 505 mm
+    confidence: sourced
+    sources:
+      - a2l-specs
+      - toms-a2l
+  connectivity:
+    value: Wi-Fi and micro SD card. No network cable
+    confidence: sourced
+    sources:
+      - a2l-specs
+      - toms-a2l
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: Bambu Lab A2L review; Fabbaloo: Bambu Lab unveils the A2L; Bambu Lab:
+      A2L technical specifications.'
+  mcu:
+    value: Cortex-M4 and Cortex-M7
+    confidence: sourced
+    sources:
+      - a2l-specs
+  display:
+    value: 3.5 in touchscreen, 240 × 320
+    confidence: sourced
+    sources:
+      - a2l-specs
+  motion:
+    value: Metal rails with linear bearings, two Z rods
+    confidence: sourced
+    sources:
+      - toms-a2l
+workflow:
+  - step: Slicing
+    text: Bambu Studio. Other slicers that write G-code also work, but some functions may be missing, says Bambu Lab.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, the phone app or the computer program.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-a2l
+    title: 'Tom''s Hardware: Bambu Lab A2L review'
+    url: https://www.tomshardware.com/3d-printing/bambu-lab-a2l-3d-printer-review
+    kind: review
+    date: '2026-06-27'
+    note: Read 2026-12-24.
+  - id: fab-a2l
+    title: 'Fabbaloo: Bambu Lab unveils the A2L'
+    url: https://www.fabbaloo.com/news/bambu-lab-unveils-a2l-large-format-desktop-3d-printer
+    kind: review
+    date: '2026-06-01'
+    note: Read 2026-12-24.
+  - id: a2l-specs
+    title: 'Bambu Lab: A2L technical specifications'
+    url: https://bambulab.com/en/a2l/specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

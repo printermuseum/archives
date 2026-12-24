@@ -1,0 +1,180 @@
+id: h2c
+brand: bambu-lab
+name: H2C
+tagline: Seven hot ends that swap to save filament, 2025
+summary: An H2 printer with one fixed nozzle and a second place that takes any of six hot ends from a rack. Each colour
+  keeps its own hot end, so less filament is thrown away. Tom's Hardware says it is not a full tool changer.
+released:
+  value: '2025-11-18'
+  display: 18 November 2025
+  confidence: sourced
+  sources:
+    - toms-h2c
+    - fab-h2c
+price:
+  value: 2399
+  display: US$2,399
+  unit: USD
+  confidence: sourced
+  sources:
+    - toms-h2c
+predecessor: h2d
+kinematics: corexy
+kinematics_note: The reviews do not name the motion in words. Bambu Lab builds it on the same body as the H2D.
+frame: Aluminium and steel, with plastic and glass panels
+key_facts:
+  - value: '7'
+    label: hot ends
+  - value: 350 °C
+    label: nozzle limit
+  - value: US$2,399
+    label: launch price
+flags:
+  open_hardware: none
+  open_hardware_note: The pages read name no released design files.
+specs:
+  build_volume:
+    value:
+      x: 325
+      y: 320
+      z: 320
+    display: 325 × 320 × 320 mm (left nozzle)
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2c-specs
+      - toms-h2c
+    note: The right nozzle reaches 305 × 320 × 325 mm. Both together reach 300 × 320 × 320 mm.
+  bed:
+    value: Heated, textured PEI spring steel
+    confidence: sourced
+    sources:
+      - h2c-specs
+      - toms-h2c
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - toms-h2c
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-h2c
+    note: Hardened steel. 0.2, 0.6 and 0.8 mm also fit.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - h2c-specs
+  extruder:
+    value: Direct drive, hardened steel gears
+    confidence: sourced
+    sources:
+      - h2c-specs
+      - toms-h2c
+  hotend:
+    value: One fixed, six in a rack that heat without wires (Vortek)
+    confidence: sourced
+    sources:
+      - fab-h2c
+      - toms-h2c
+  max_hotend_temp:
+    value: 350
+    display: 350 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - h2c-specs
+      - toms-h2c
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - h2c-specs
+      - toms-h2c
+  max_speed:
+    value: 1000
+    display: 1000 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - h2c-specs
+    note: Acceleration up to 20,000 mm/s².
+  weight:
+    value: 32.5
+    display: 32.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - h2c-specs
+      - toms-h2c
+  footprint:
+    value: 492 × 514 × 626 mm
+    confidence: sourced
+    sources:
+      - h2c-specs
+      - toms-h2c
+  connectivity:
+    confidence: disputed
+    values:
+      - value: Wi-Fi and USB port. No network cable
+        sources:
+          - h2c-specs
+      - value: Wi-Fi, network cable and USB stick
+        sources:
+          - toms-h2c
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Tom''s Hardware: Bambu Lab H2C review; Fabbaloo: Bambu Lab launches the H2C; Bambu Lab:
+      H2C technical specifications.'
+  mcu:
+    value: Dual-core Cortex-M4 and Cortex-M7 for motion, quad-core ARM for the rest
+    confidence: sourced
+    sources:
+      - h2c-specs
+  display:
+    value: 5 in touchscreen, 720 × 1280
+    confidence: sourced
+    sources:
+      - h2c-specs
+  psu:
+    value: 1800 W at 220 V, 1250 W at 110 V, at most
+    confidence: sourced
+    sources:
+      - h2c-specs
+workflow:
+  - step: Slicing
+    text: Bambu Studio. Other slicers that write G-code also work, but some functions may be missing, says Bambu Lab.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, the phone app or the computer program.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-h2c
+    title: 'Tom''s Hardware: Bambu Lab H2C review'
+    url: https://www.tomshardware.com/3d-printing/bambu-lab-h2c-review
+    kind: review
+    date: '2026-01-14'
+    note: Read 2026-12-24.
+  - id: fab-h2c
+    title: 'Fabbaloo: Bambu Lab launches the H2C'
+    url: https://www.fabbaloo.com/news/bambu-lab-launches-h2c-with-new-vortek-hot-end-swapping-system
+    kind: review
+    date: '2025-11-18'
+    note: Read 2026-12-24.
+  - id: h2c-specs
+    title: 'Bambu Lab: H2C technical specifications'
+    url: https://bambulab.com/en/h2c/specs
+    kind: manufacturer
+    date: '2026-12-24'
+    note: Read 2026-12-24.

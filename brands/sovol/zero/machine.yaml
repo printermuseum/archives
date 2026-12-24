@@ -1,0 +1,147 @@
+id: zero
+brand: sovol
+name: Zero
+tagline: A 152 mm CoreXY printer after the Voron 0, 2025
+summary: A very small, heavy and fast CoreXY printer in a closed steel and glass case. Tom's Hardware says it is based on
+  the open Voron 0 design. It comes mostly built.
+built_on:
+  relation: derived
+  name: Voron 0.2
+  machine: voron/v0-2
+  note: Tom's Hardware says it is based on the open Voron 0 design, technically the 0.2, which has a smaller 120 mm cube.
+  sources:
+    - toms-zero
+released:
+  value: 2025-03
+  display: By March 2025
+  confidence: sourced
+  sources:
+    - zero-page
+  note: On sale in the shop on 18 March 2025. No launch notice was read.
+price:
+  value: 499
+  display: US$499
+  unit: USD
+  confidence: sourced
+  sources:
+    - zero-page
+    - toms-zero
+  note: On sale for US$429 at the time of the review.
+kinematics: corexy
+frame: Steel plates and glass panels
+key_facts:
+  - value: 152 mm
+    label: build cube
+  - value: 1200 mm/s
+    label: claimed top speed
+  - value: US$499
+    label: price, 2025
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol links open files. The GitHub repository names no licence.
+specs:
+  build_volume:
+    value:
+      x: 152.4
+      y: 152.4
+      z: 152.5
+    display: 152.4 × 152.4 × 152.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - zero-page
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
+      on GitHub.'
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - zero-page
+  nozzle:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
+      on GitHub.'
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
+      on GitHub.'
+  extruder:
+    value: Direct drive, two gears
+    confidence: sourced
+    sources:
+      - toms-zero
+  max_hotend_temp:
+    value: 350
+    display: 350 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - zero-page
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - zero-page
+  max_speed:
+    value: 1200
+    display: 1200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - zero-page
+    note: Acceleration up to 40,000 mm/s².
+  weight:
+    value: 13.6
+    display: 30 lb (about 13.6 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - toms-zero
+    note: The review says 30 pounds.
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
+      on GitHub.'
+  connectivity:
+    value: Wi-Fi and USB stick
+    confidence: sourced
+    sources:
+      - toms-zero
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
+      on GitHub.'
+  motion:
+    value: Linear rails on X, Y and Z
+    confidence: sourced
+    sources:
+      - zero-page
+workflow:
+  - step: Slicing
+    text: OrcaSlicer comes on the USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-zero
+    title: 'Tom''s Hardware: Sovol Zero review'
+    url: https://www.tomshardware.com/3d-printing/sovol-zero-review
+    kind: review
+    date: '2025-04-06'
+    note: Read 2026-12-24.
+  - id: zero-page
+    title: 'Sovol: Zero shop page (archived)'
+    url: https://web.archive.org/web/20250318164833/https://sovol3d.com/products/sovol-zero-3d-printer
+    kind: manufacturer
+    date: '2025-03-18'
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.

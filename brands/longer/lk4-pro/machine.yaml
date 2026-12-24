@@ -1,0 +1,184 @@
+id: lk4-pro
+brand: longer
+name: LK4 PRO
+tagline: The LK4 with quiet drivers and a bigger screen, 2020
+summary: The LK4 with TMC2208 motor drivers, a 4.3 inch touchscreen and a glass bed. The same printer was sold as the Alfawise
+  U30 Pro, and CNC Kitchen tested it under that name.
+released:
+  value: 2020-05
+  display: By May 2020
+  confidence: sourced
+  sources:
+    - u30-ck
+  note: CNC Kitchen named it on 10 May 2020.
+price:
+  value: 199
+  display: US$199
+  unit: USD
+  confidence: sourced
+  sources:
+    - lk4p-page
+  note: In April 2021. The list price was US$259.
+predecessor: lk4
+kinematics: cartesian-bed-y
+kinematics_note: 'CNC Kitchen compares its motion with the Ender 3: V-slot rollers, belts on X and Y and a screw on Z.'
+frame: Aluminium
+key_facts:
+  - value: 220 × 220 × 250
+    label: build volume, mm
+  - value: TMC2208
+    label: motor drivers
+  - value: US$199
+    label: price in 2021
+flags:
+  open_hardware: partial
+  open_hardware_note: The shop calls it fully open source. The maker publishes firmware source on GitHub. No drawings were
+    found.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk4p-page
+  bed:
+    value: Heated, tempered glass
+    confidence: sourced
+    sources:
+      - lk4p-page
+  bed_levelling:
+    value: By hand, four nuts, with help on the screen
+    confidence: sourced
+    sources:
+      - u30-ck
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk4p-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lk4p-page
+  extruder:
+    value: Bowden, one gear
+    confidence: sourced
+    sources:
+      - u30-ck
+  hotend:
+    value: PTFE tube down to the nozzle
+    confidence: sourced
+    sources:
+      - u30-ck
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - lk4p-page
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - u30-ck
+    note: Measured on the Alfawise version.
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - lk4p-page
+    note: The maker suggests 60 to 80 mm/s.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - lk4p-page
+  weight:
+    value: 7.8
+    display: 7.8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - lk4p-page
+  footprint:
+    value: 425 × 402 × 505 mm
+    confidence: sourced
+    sources:
+      - lk4p-page
+  connectivity:
+    value: TF card or USB cable
+    confidence: sourced
+    sources:
+      - lk4p-page
+electronics:
+  mainboard:
+    value: 8-bit board
+    confidence: sourced
+    sources:
+      - u30-ck
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+      - lk4p-page
+      - u30-ck
+  display:
+    value: 4.3 in colour touchscreen
+    confidence: sourced
+    sources:
+      - lk4p-page
+  probe:
+    value: Filament sensor
+    confidence: sourced
+    sources:
+      - lk4p-page
+  motion:
+    value: V-slot rollers
+    confidence: sourced
+    sources:
+      - u30-ck
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - gh-lgt
+      - u30-ck
+workflow:
+  - step: Slicing
+    text: Cura or Repetier-Host.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: u30-ck
+    title: 'CNC Kitchen: Ender-3 Pro against Alfawise U30 Pro'
+    url: https://www.cnckitchen.com/blog/creality-ender-3-pro-vs-alfawise-u30-pro-which-is-the-better-budget-3d-printer
+    kind: review
+    date: '2020-05-10'
+    note: Read 2026-12-24.
+  - id: lk4p-page
+    title: 'longer3d.com: LK4 PRO (archived)'
+    url: https://web.archive.org/web/20210410141359/https://www.longer3d.com/products/lk4-pro-fdm-3d-printer
+    kind: manufacturer
+    date: '2021-04-10'
+    note: Read 2026-12-24.
+  - id: gh-lgt
+    title: 'GitHub: LONGER3D/Marlin2.0-lgt'
+    url: https://github.com/LONGER3D/Marlin2.0-lgt
+    kind: source-code
+    note: The project page only. The code was not opened. Read 2026-12-24.

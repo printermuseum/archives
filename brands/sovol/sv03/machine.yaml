@@ -1,0 +1,143 @@
+id: sv03
+brand: sovol
+name: SV03
+tagline: A 350 mm direct-drive printer with a bed probe, 2020
+summary: The large direct-drive Sovol of late 2020. It has a 350 mm square bed and 400 mm of height. A BLTouch probe came
+  fitted. The first buyers waited one to four weeks.
+released:
+  value: 2020-11
+  display: November 2020
+  confidence: sourced
+  sources:
+    - sv03-page
+  note: Early pre-sale. The page gives shipping dates from 30 November 2020.
+price:
+  value: 449
+  display: US$449
+  unit: USD
+  confidence: sourced
+  sources:
+    - sv03-page
+  note: The pre-sale price. The page also shows US$459.99.
+kinematics: cartesian-bed-y
+key_facts:
+  - value: 350 × 350 × 400
+    label: build volume, mm
+  - value: US$449
+    label: pre-sale price, 2020
+flags:
+  open_hardware: partial
+  open_hardware_note: Sovol publishes files for this printer on GitHub. Each repository has its own licence, and some name
+    none.
+specs:
+  build_volume:
+    value:
+      x: 350
+      y: 350
+      z: 400
+    display: 350 × 350 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv03-page
+      - sv01pro-page
+  bed:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03; Sovol: SV01 Pro shop page;
+      Sovol: list of repositories on GitHub.'
+  bed_levelling:
+    value: Automatic, with a BLTouch probe
+    confidence: sourced
+    sources:
+      - sv03-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sv03-page
+  filament:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03; Sovol: SV01 Pro shop page;
+      Sovol: list of repositories on GitHub.'
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - sv03-page
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sv03-page
+  max_bed_temp:
+    confidence: needs-source
+    note: 'Not on the pages read: Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03; Sovol: SV01 Pro shop page;
+      Sovol: list of repositories on GitHub.'
+  max_speed:
+    value: 120
+    display: 20 to 120 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - sv03-page
+    note: 60 mm/s is suggested.
+  weight:
+    value: 13.8
+    display: 13.8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sv03-page
+    note: The SV04 page gives the same number.
+  footprint:
+    value: 504 × 396 × 607 mm
+    confidence: sourced
+    sources:
+      - sv03-page
+    note: The width is hard to square with the 350 mm bed. The page says it.
+  connectivity:
+    value: SD card and data cable
+    confidence: sourced
+    sources:
+      - sv03-page
+electronics:
+  mainboard:
+    value: Creality V2.2.1, 8-bit
+    confidence: sourced
+    sources:
+      - sv01pro-page
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+      - sv03-page
+      - sv01pro-page
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - sv03-page
+model:
+  status: wanted
+sources:
+  - id: sv03-page
+    title: 'Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03 (archived)'
+    url: https://web.archive.org/web/20201126124639/https://sovol3d.com/products/sv03
+    kind: manufacturer
+    date: '2020-11-26'
+    note: The page data gives 24 November 2020 as its publish date. Read 2026-12-24.
+  - id: sv01pro-page
+    title: 'Sovol: SV01 Pro shop page (archived)'
+    url: https://web.archive.org/web/20220331092228/https://sovol3d.com/products/sv01-pro-direct-drive-3d-printer
+    kind: manufacturer
+    date: '2022-03-31'
+    note: Read 2026-12-24.
+  - id: github
+    title: 'Sovol: list of repositories on GitHub'
+    url: https://github.com/Sovol3d
+    kind: manufacturer
+    note: Only the list and its descriptions were read, not the code. Read 2026-12-24.
