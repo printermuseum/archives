@@ -1,0 +1,119 @@
+id: cadet
+brand: monoprice
+name: MP Cadet
+aliases:
+  - Monoprice 40108
+tagline: The 100 mm beginner printer
+summary: >-
+  A very small assembled printer for beginners and schools, item 40108. The build volume is 100 x 105 x 100 mm, it
+  levels itself, and the bed is not heated, so it prints PLA. PCMag gives a list price of US$249.99. Its slicer is
+  Weedo's WiiBuilder, and Weedo sells a very similar printer, the TINA2. No source that was read says outright that
+  Weedo makes it.
+released:
+  value: 2020
+  display: "2020"
+  confidence: sourced
+  sources: [ mm-40108 ]
+  note: From the manual, dated 17 January 2020.
+price:
+  value: 249.99
+  display: US$249.99 list price
+  unit: USD
+  confidence: sourced
+  sources: [ pc-cadet ]
+  note: US$199.99 at Monoprice in November 2021.
+kinematics: cartesian-bed-y
+kinematics_note: The manual does not name the layout.
+frame: White frame with a grey top and base
+key_facts:
+  - value: 100 × 105 × 100
+    label: build volume, mm
+  - value: 3 kg
+    label: weight
+  - value: "40108"
+    label: Monoprice item number
+specs:
+  build_volume:
+    value: { x: 100, y: 105, z: 100 }
+    display: 100 × 105 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-40108 ]
+  bed:
+    value: Not heated
+    confidence: sourced
+    sources: [ pc-cadet ]
+    note: The manual lists PLA only.
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [ mm-40108, pc-cadet ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-40108 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm, PLA
+    unit: mm
+    confidence: sourced
+    sources: [ mm-40108 ]
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mm-40108 ]
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources: [ mm-40108 ]
+  weight:
+    value: 3
+    display: 3 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mm-40108 ]
+  footprint:
+    value: 215 × 200 × 270 mm
+    confidence: sourced
+    sources: [ mm-40108 ]
+  connectivity:
+    value: Micro SD card, Wi-Fi and USB
+    confidence: sourced
+    sources: [ mm-40108 ]
+workflow:
+  - step: Slicer
+    text: WiiBuilder or Cura.
+    alive: true
+  - step: Printing
+    text: Micro SD card, Wi-Fi or USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mm-40108
+    title: "Monoprice: MP Cadet manual, January 2020 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/40108_Manual_200117.pdf
+    kind: manufacturer
+    date: "2020-01-17"
+    note: Uses the WiiBuilder slicer. Read 2026-12-24.
+  - id: pc-cadet
+    title: "PCMag review: Monoprice Cadet"
+    url: https://www.pcmag.com/reviews/monoprice-cadet-3d-printer
+    kind: review
+    note: Read 2026-12-24.
+  - id: mp-40108
+    title: "Monoprice: MP Cadet, item 40108 product page (archived)"
+    url: https://web.archive.org/web/20211130042157/https://www.monoprice.com/product?p_id=40108
+    kind: listing
+    date: "2021-11-30"
+    note: Read 2026-12-24.
+  - id: weedo-tina2
+    title: "Weedo: TINA2 product page (archived)"
+    url: https://web.archive.org/web/20210303182054/http://www.weedo.ltd/?products=tina2
+    kind: manufacturer
+    date: "2021-03-03"
+    note: Read 2026-12-24.

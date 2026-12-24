@@ -1,0 +1,192 @@
+id: 3d-pro
+brand: powerspec
+name: 3D Pro
+aliases:
+  - PowerSpec Pro
+  - PowerSpec 3D Pro 2
+  - Micro Center 343855
+tagline: Micro Center's dual-extruder box, made by FlashForge
+summary: >-
+  An assembled dual-extruder printer sold in Micro Center stores from 2014 under the store's PowerSpec name. It is a
+  steel box with a 225 x 145 x 150 mm build volume, a heated aluminium bed, and a clear door and hood that keep the
+  heat in. Its manual is the PowerSpec 3D X manual with the name changed, and that one still calls the printer Creator
+  X, a FlashForge machine. The size and features match FlashForge's Creator Pro.
+built_on:
+  relation: rebrand
+  name: FlashForge Creator Pro
+  machine: flashforge/creator-pro
+  note: >-
+    No paper names the Creator Pro outright. The Pro guide is the 3D X guide with the name Creator X taken out, and
+    the build size, 0.4 mm nozzle, steel case and clear covers match FlashForge's own Creator Pro listing.
+  sources: [ ps-pro-man, ps-x-man, ff-pro, mc-pro ]
+variants:
+  - id: pro-2
+    name: PowerSpec 3D Pro 2
+    differences: >-
+      A second version with its own manual and software folder on the PowerSpec site in 2016. The manual text is word
+      for word the same as the Pro guide. What changed inside was not found.
+    sources: [ ps-pro2-man ]
+released:
+  value: 2014
+  display: "2014"
+  confidence: sourced
+  sources: [ mc-pro ]
+  note: Listed at Micro Center by 22 August 2014. The PowerSpec 3D X was already on sale on 5 July 2014.
+discontinued:
+  confidence: needs-source
+  note: Marked as not carried at one store in February 2018. No end date was found.
+price:
+  value: 499.99
+  display: US$499.99 list, US$399.99 on sale, February 2018
+  unit: USD
+  confidence: sourced
+  sources: [ mc-pro18 ]
+  note: The 2014 page hides the price, so the launch price is not known.
+predecessor: 3d-x
+successor: ultra-3d
+kinematics: cartesian-bed-z
+kinematics_note: >-
+  The bed moves in Z only and the head moves in X and Y, as in the MakerBot Replicator. The manual tells the owner to
+  choose The Replicator Dual in ReplicatorG.
+frame: Closed steel case, with a clear acrylic door and hood
+key_facts:
+  - value: 225 × 145 × 150
+    label: build volume, mm
+  - value: "2"
+    label: extruders
+  - value: FlashForge
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 225, y: 145, z: 150 }
+    display: 225 × 145 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mc-pro, ff-pro ]
+    note: "Micro Center gives inches: 8.9 x 5.7 x 5.9."
+  bed:
+    value: Heated aluminium plate with a heat-resistant tape cover
+    confidence: sourced
+    sources: [ ps-pro-man, ff-pro ]
+  bed_levelling:
+    value: Manual, three knobs, with a guide on the screen
+    confidence: sourced
+    sources: [ ps-pro-man ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, two nozzles
+    unit: mm
+    confidence: sourced
+    sources: [ mc-pro ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mc-pro ]
+  extruder:
+    value: Direct drive, dual, on the print head
+    confidence: sourced
+    sources: [ ps-pro-man, mc-pro18 ]
+  max_hotend_temp:
+    confidence: needs-source
+    note: The guide heats the nozzles to 220 °C. No limit is given in the guide or on the store pages.
+  max_bed_temp:
+    confidence: needs-source
+    note: >-
+      The guide heats the bed to 110 or 115 °C for ABS. No limit is given in the guide or on the store pages.
+  max_speed:
+    confidence: needs-source
+    note: The store page gives only 24 cc an hour. The guide suggests feed rates, not a limit.
+  layer_height:
+    confidence: disputed
+    values:
+      - value: 0.1 to 0.5 mm
+        sources: [ mc-pro ]
+      - value: 0.1 to 0.3 mm
+        sources: [ ff-pro ]
+        note: FlashForge, for the Creator Pro.
+  weight:
+    value: 14.5
+    display: 14.5 kg (32 lb)
+    unit: kg
+    confidence: sourced
+    sources: [ mc-pro ]
+  footprint:
+    value: 480 × 338 × 386 mm (18.9 × 13.3 × 15.2 in)
+    confidence: sourced
+    sources: [ mc-pro ]
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ mc-pro, ps-pro-man ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: >-
+      The guide does not name the board. It says the printer may carry factory or Sailfish firmware, which points to a
+      MightyBoard type, but no source read says so.
+  display:
+    value: Monochrome character LCD with buttons
+    confidence: sourced
+    sources: [ mc-pro18 ]
+  psu:
+    value: 110 to 240 V AC input
+    confidence: sourced
+    sources: [ mc-pro ]
+firmware:
+  mainboard:
+    name: Factory firmware or Sailfish
+    confidence: sourced
+    sources: [ ps-pro-man ]
+    note: The guide gives one levelling method for factory firmware and another for Sailfish.
+workflow:
+  - step: Slicer
+    text: ReplicatorG 0040, set to The Replicator Dual. The manual says it came on the card.
+    alive: true
+  - step: Printing
+    text: S3G or X3G files from an SD card, or over USB.
+    alive: true
+workflow_note: The PowerSpec support files are gone from powerspec.com. Copies are in the Internet Archive.
+model:
+  status: wanted
+sources:
+  - id: ps-pro-man
+    title: "PowerSpec: PowerSpec Pro 3D printer start-up guide (archived PDF)"
+    url: https://web.archive.org/web/20150320020106/http://www.powerspec.com:80/support/3DPrinters/PowerSpecPro/PowerSpec_Pro_3D_Printer_Manual.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: ps-x-man
+    title: "PowerSpec: PowerSpec X 3D printer manual (archived PDF)"
+    url: https://web.archive.org/web/20150504051634/http://www.powerspec.com/support/3DPrinters/PowerSpecX/PowerSpecX_3D_Printer_Manual.pdf
+    kind: manufacturer
+    note: The levelling chapter still calls the printer Creator X. Read 2026-12-24.
+  - id: ff-pro
+    title: "FlashForge USA shop: Creator Pro (archived)"
+    url: https://web.archive.org/web/20151231143003/http://www.flashforge-usa.com/shop/3d-printers/flashforge-creator-pro-dual-extrusion-3d-printer.html
+    kind: manufacturer
+    date: "2015-12-31"
+    note: Read 2026-12-24.
+  - id: mc-pro
+    title: "Micro Center: PowerSpec 3D Pro (archived)"
+    url: https://web.archive.org/web/20140822110418/http://www.microcenter.com:80/product/435491/3D_Pro
+    kind: listing
+    date: "2014-08-22"
+    note: SKU 343855, manufacturer part 339333. The price is hidden. Read 2026-12-24.
+  - id: ps-pro2-man
+    title: "PowerSpec: PowerSpec Pro 2 3D printer manual (archived PDF)"
+    url: https://web.archive.org/web/20160824122815/http://www.powerspec.com:80/support/3DPrinters/PowerSpecPro2/PowerSpec_Pro2_3D_Printer_Manual.pdf
+    kind: manufacturer
+    note: The text is the same as the Pro start-up guide. Read 2026-12-24.
+  - id: mc-pro18
+    title: "Micro Center: PowerSpec 3D Pro (archived)"
+    url: https://web.archive.org/web/20180219021516/http://www.microcenter.com:80/product/435491/-
+    kind: listing
+    date: "2018-02-19"
+    note: Read 2026-12-24.
+  - id: ps-index
+    title: "PowerSpec: 3D printers page (archived)"
+    url: https://web.archive.org/web/20150129012918/http://www.powerspec.com:80/3D_printers/3Dindex.phtml
+    kind: manufacturer
+    date: "2015-01-29"
+    note: Read 2026-12-24.

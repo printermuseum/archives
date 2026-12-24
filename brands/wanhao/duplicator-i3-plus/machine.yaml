@@ -1,0 +1,228 @@
+id: duplicator-i3-plus
+brand: wanhao
+name: Duplicator i3 Plus
+aliases:
+  - Wanhao i3 Plus
+  - Di3 Plus
+  - Duplicator i3 Plus Mark II
+tagline: The Duplicator i3 with the electronics in the base
+summary: >-
+  Wanhao's 2016 redesign of the Duplicator i3. The control box is gone: the electronics and a colour touch screen are
+  in the base. The build volume is still 200 x 200 x 180 mm. The heated bed runs on 24 V. It cost US$499 at launch.
+  Monoprice sold it as the Maker Select Plus and Micro Center sold it under the PowerSpec name. The Mark II of 2018
+  added a levelling sensor and could carry on after a power cut.
+variants:
+  - id: mark-1
+    name: Duplicator i3 Plus
+    differences: The 2016 version, levelled by hand.
+    sources: [ wh-plus-cat ]
+  - id: mark-2
+    name: Duplicator i3 Plus Mark II
+    differences: >-
+      The 2018 version, with automatic levelling by a sensor, resume after a power cut, a listed weight of 11 kg and a
+      12-month warranty.
+    sources: [ wh-mk2-cat ]
+released:
+  value: "2016-07"
+  display: July 2016
+  confidence: sourced
+  sources: [ tpi-plus ]
+price:
+  value: 499
+  display: US$499, July 2016
+  unit: USD
+  confidence: sourced
+  sources: [ tpi-plus ]
+predecessor: duplicator-i3
+kinematics: cartesian-bed-y
+frame: Folded sheet steel, with the electronics in the base
+key_facts:
+  - value: 200 × 200 × 180
+    label: build volume, mm
+  - value: US$499
+    label: price in July 2016
+  - value: 24 V
+    label: heated bed supply
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 180 }
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+  bed:
+    value: Heated plate, 24 V
+    confidence: sourced
+    sources: [ wk-plusfaq, wh-plus-insul ]
+  bed_levelling:
+    value: Manual; automatic with a sensor on the Mark II
+    confidence: sourced
+    sources: [ wh-plus-man, wh-mk2-cat ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+  extruder:
+    value: Direct drive, single, MK10 type
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+  max_hotend_temp:
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 260
+        display: 260 °C (catalogue)
+        sources: [ wh-plus-cat ]
+      - value: 240
+        display: 240 °C (manual range 170 to 240 °C)
+        sources: [ wh-plus-man ]
+    note: Both numbers are from Wanhao. The catalogue recommends 190 to 210 °C.
+  max_bed_temp:
+    value: 70
+    display: 70 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-plus-cat, wh-plus-man ]
+  max_speed:
+    value: 70
+    display: 70 mm/s (range 10 to 70 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+  layer_height:
+    value: 0.1 mm at the finest
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+  weight:
+    value: 10
+    display: 10 kg
+    unit: kg
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+    note: The Mark II is listed at 11 kg.
+  footprint:
+    value: 400 × 410 × 400 mm
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+electronics:
+  mainboard:
+    value: Wanhao board built into the base
+    confidence: sourced
+    sources: [ tpi-plus, wh-plus-cat ]
+  display:
+    value: 3.25 inch colour touch screen
+    confidence: sourced
+    sources: [ tpi-plus ]
+    note: The screen has its own firmware, loaded from a card.
+  probe:
+    value: None on the first version; a levelling sensor on the Mark II
+    confidence: sourced
+    sources: [ wh-mk2-cat ]
+  psu:
+    value: 240 W, 24 V bed
+    confidence: sourced
+    sources: [ wh-plus-cat, wk-plusfaq ]
+electronics_note: >-
+  Known fault. Wanhao's bulletin of 20 September 2016 says the springs under the bed can touch the bed's contacts and
+  short. It covers printers made before 19 September 2016 and tells owners to insulate the bed and springs. The 3D
+  Printer Wiki carries the same safety notice.
+firmware:
+  mainboard:
+    name: Wanhao i3 Plus firmware (Marlin-based)
+    confidence: needs-source
+    note: >-
+      The Internet Archive has Wanhao files marked V2.1.1, 2.1.7 and V2.1.8. The source was not read, so the base is
+      not confirmed here.
+  display:
+    name: Display firmware
+    version: "2.1.7"
+    confidence: sourced
+    sources: [ wk-plusdocs ]
+    note: Matches the 2.1.7 main firmware.
+workflow:
+  - step: Slicer
+    text: Cura, Wanhao edition, or any slicer that writes G-code.
+    alive: true
+  - step: Printing
+    text: G-code from an SD card or over USB.
+    alive: true
+  - step: Firmware
+    text: >-
+      Wanhao's site no longer answers. Its files are in the Internet Archive. The community firmware ADVi3++ is an
+      alternative, not stock.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wh-plus-cat
+    title: "Wanhao: Duplicator i3 Plus catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160804052757/http://www.wanhao3dprinter.com:80/xiazai/i3plus_catalogue.rev.A.pdf
+    kind: manufacturer
+    date: "2016"
+    note: Also gives an overall size for the D6. Read 2026-12-24.
+  - id: wh-mk2-cat
+    title: "Wanhao: Duplicator i3 Plus Mark II user manual, rev. B (archived PDF)"
+    url: https://web.archive.org/web/20190819034723/http://www.wanhao3dprinter.com:80/xiazai/I3PlusMark2REVB.pdf
+    kind: manufacturer
+    date: "2018"
+    note: Read 2026-12-24.
+  - id: tpi-plus
+    title: "3D Printing Industry: Wanhao releases the Duplicator i3 Plus"
+    url: https://3dprintingindustry.com/news/wanhao-releases-latest-printer-500-85321/
+    kind: review
+    date: "2016-07-11"
+    note: Read 2026-12-24.
+  - id: wk-plusfaq
+    title: "3D Printer Wiki: Duplicator i3 Plus FAQs"
+    url: https://3dprinterwiki.info/di3-plus-faqs/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-plus-insul
+    title: "Wanhao service bulletin OQD0106002: insulating the i3 Plus bed and springs (archived PDF)"
+    url: https://web.archive.org/web/20170702070517/http://www.wanhao3dprinter.com/xiazai/OQD0106002.A.insulate.pdf
+    kind: manufacturer
+    date: "2016-09-20"
+    note: Read 2026-12-24.
+  - id: wh-plus-man
+    title: "Wanhao: Duplicator i3 Plus user manual, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20170702212928/http://www.wanhao3dprinter.com/xiazai/I3_Plus_user_manual_REV.A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wk-plusdocs
+    title: "3D Printer Wiki: i3 Plus documentation and factory files"
+    url: https://3dprinterwiki.info/wanhao-i3-plus-documentation-factory-files/
+    kind: community
+    note: Read 2026-12-24.
+  - id: gh-gary-plus
+    title: garychen99/Duplicator-i3-plus (Wanhao)
+    url: https://github.com/garychen99/Duplicator-i3-plus
+    kind: manufacturer
+    note: File list only; no code read. Read 2026-12-24.
+  - id: gh-andrivet
+    title: andrivet/Duplicator-i3-Plus-firmware-collection
+    url: https://github.com/andrivet/Duplicator-i3-Plus-firmware-collection
+    kind: community
+    note: Stock firmware for the i3 Plus and its clones. README and file list only. Read 2026-12-24.
+  - id: wk-plusbed
+    title: "3D Printer Wiki: Duplicator i3 Plus safety notice, bed"
+    url: https://3dprinterwiki.info/wanhao-i3-safety-notice-bed/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-plus-lcd
+    title: "Wanhao service bulletin OQD0106003: formatting the i3 Plus display (archived PDF)"
+    url: https://web.archive.org/web/20170702024433/http://www.wanhao3dprinter.com/xiazai/OQD0106003_LCD_formating.A.pdf
+    kind: manufacturer
+    date: "2016-10-28"
+    note: Read 2026-12-24.

@@ -1,0 +1,132 @@
+id: duplicator-i3-mini
+brand: wanhao
+name: Duplicator i3 Mini
+aliases:
+  - Wanhao i3 Mini
+  - Di3 Mini
+tagline: The small US$199 Duplicator, with no bed heater
+summary: >-
+  A small assembled printer that Wanhao brought out in 2017 for about US$199. The build volume is 120 x 135 x 100 mm
+  and the bed is not heated, so it is mainly for PLA. It uses the same MK10 type of extruder as the bigger i3 models.
+  Micro Center sold it under the PowerSpec name, and that manual says Powered by Wanhao on its cover.
+released:
+  value: 2017
+  display: "2017"
+  confidence: sourced
+  sources: [ wk-mini ]
+  note: The 3D Printer Wiki wrote on 11 July 2017 that it was coming on 20 July 2017.
+price:
+  value: 199
+  display: US$199
+  unit: USD
+  confidence: sourced
+  sources: [ a3-mini ]
+  note: A shop price given by All3DP, not a launch price.
+kinematics: cartesian-bed-y
+frame: Folded sheet steel, with the electronics in the base
+key_facts:
+  - value: 120 × 135 × 100
+    label: build volume, mm
+  - value: US$199
+    label: shop price
+  - value: None
+    label: bed heater
+specs:
+  build_volume:
+    value: { x: 120, y: 135, z: 100 }
+    display: 120 × 135 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources: [ a3-mini, ps-mini-man ]
+  bed:
+    value: Not heated
+    display: Not heated
+    confidence: sourced
+    sources: [ ps-mini-man ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ps-mini-man ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ps-mini-man ]
+  extruder:
+    value: Direct drive, single, MK10 type
+    confidence: sourced
+    sources: [ a3-mini ]
+  max_hotend_temp:
+    value: 260
+    display: 260 °C for short prints, 240 °C for long ones
+    unit: "°C"
+    confidence: sourced
+    sources: [ a3-mini ]
+  max_speed:
+    value: 70
+    display: 70 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ a3-mini ]
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources: [ ps-mini-man ]
+  weight:
+    value: 7
+    display: 7 kg
+    unit: kg
+    confidence: sourced
+    sources: [ a3-mini ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: 385 × 435 × 330 mm
+        sources: [ a3-mini ]
+      - value: 325 × 240 × 380 mm
+        sources: [ ps-mini-man ]
+    note: All3DP and the PowerSpec manual disagree.
+  connectivity:
+    value: Micro SD card and USB
+    confidence: sourced
+    sources: [ ps-mini-man ]
+    note: The PowerSpec manual says USB is only for loading firmware.
+electronics:
+  display:
+    value: Screen on the front of the base
+    confidence: sourced
+    sources: [ a3-mini ]
+  mainboard:
+    confidence: needs-source
+    note: >-
+      Not named in the PowerSpec manual, the All3DP page or the 3D Printer Wiki page. The firmware source was not
+      read.
+workflow:
+  - step: Slicer
+    text: Cura, Wanhao edition.
+    alive: true
+  - step: Printing
+    text: G-code from a micro SD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wk-mini
+    title: "3D Printer Wiki: Wanhao Duplicator i3 Mini"
+    url: https://3dprinterwiki.info/wanhao/wanhao-duplicator-i3-mini/
+    kind: community
+    note: Read 2026-12-24.
+  - id: a3-mini
+    title: "All3DP: Wanhao Duplicator i3 Mini (archived)"
+    url: https://web.archive.org/web/20191018094139/https://all3dp.com/1/wanhao-duplicator-i3-mini-3d-printer-review/
+    kind: review
+    date: "2019-02-15"
+    note: Read 2026-12-24.
+  - id: ps-mini-man
+    title: "PowerSpec: Duplicator i3 Mini user manual (archived PDF)"
+    url: https://web.archive.org/web/20180820110832/http://powerspec.com:80/support/3DPrinters/i3mini/i3-Mini_UserManual.pdf
+    kind: manufacturer
+    note: The cover says Powered by Wanhao, model number Duplicator i3 Mini. Read 2026-12-24.

@@ -1,0 +1,236 @@
+id: duplicator-6
+brand: wanhao
+name: Duplicator 6
+aliases:
+  - Wanhao D6
+  - Duplicator i6
+  - Duplicator 6 Plus
+tagline: The Ultimaker 2 layout with a direct-drive extruder
+summary: >-
+  Wanhao's 2016 box printer. The catalogue says it is based on the Ultimaker 2: the head moves in X and Y and the bed
+  only moves down. The MK11 extruder sits on the head. The build volume is 200 x 200 x 180 mm. Monoprice sold it as
+  the Maker Ultimate. Wanhao put out bulletins in August 2016 about a bed that keeps heating and a bed sensor that
+  breaks. The main 24 V relay on the board is also known to fail.
+built_on:
+  relation: derived
+  name: Ultimaker 2
+  note: >-
+    Wanhao's catalogue says based on Ultimaker 2 core. The extruder is on the head instead of at the back.
+  sources: [ wh-d6-cat, had-ult, pw-d6 ]
+variants:
+  - id: plus
+    name: Duplicator 6 Plus
+    differences: >-
+      A later version. An owner on 3dprint.wiki found that its board has connections ready for a levelling sensor and
+      a filament sensor. No Wanhao data sheet for it was found.
+    sources: [ pw-d6plus ]
+released:
+  value: 2016
+  display: "2016"
+  confidence: sourced
+  sources: [ wh-d6-cat ]
+price:
+  value: 800
+  display: About US$800, August 2016
+  unit: USD
+  confidence: sourced
+  sources: [ had-ult ]
+  note: Given by Hackaday for the Wanhao version, when the Monoprice version cost US$700.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on crossed rods in X and Y, as in the Ultimaker 2. The bed moves in Z.
+frame: Metal box frame, with clear side and top panels
+key_facts:
+  - value: 200 × 200 × 180
+    label: build volume, mm
+  - value: MK11
+    label: direct-drive extruder
+  - value: "2016"
+    label: first sold
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 180 }
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+    note: Monoprice gives 175 mm in Z for its version.
+  bed:
+    value: Heated plate
+    confidence: sourced
+    sources: [ wh-d6-cat, had-ult ]
+  bed_levelling:
+    value: Manual, three points
+    confidence: sourced
+    sources: [ wh-d6-man, wh-d6-heat ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+  extruder:
+    value: Direct drive, MK11, on the print head
+    confidence: sourced
+    sources: [ had-ult ]
+  max_hotend_temp:
+    value: 260
+    display: 260 °C (range 180 to 260 °C)
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+  max_bed_temp:
+    value: 100
+    display: 100 °C (range 50 to 100 °C)
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 150
+        display: 150 mm/s (catalogue)
+        sources: [ wh-d6-cat ]
+      - value: 300
+        display: 300 mm/s (user manual)
+        sources: [ wh-d6-man ]
+    note: Both numbers are from Wanhao.
+  layer_height:
+    value: 0.02 to 0.2 mm
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+  weight:
+    value: 13.9
+    display: 13.9 kg
+    unit: kg
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+  footprint:
+    value: 348 × 364 × 480 mm
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ wh-d6-cat ]
+electronics:
+  mainboard:
+    value: Wanhao D6 board, 24 V
+    confidence: sourced
+    sources: [ pw-d6board ]
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources: [ pw-d6board ]
+  drivers:
+    value: A4988
+    confidence: sourced
+    sources: [ pw-d6board ]
+  psu:
+    value: 24 V, 221 W
+    confidence: sourced
+    sources: [ wh-d6-cat, pw-d6spec ]
+electronics_note: >-
+  Known faults. Bed keeps heating: Wanhao's bulletin OQD0107001 of 2 August 2016 says the bed can heat to 120 °C
+  without stopping, because the bolts scratch the heater board; the cure is insulation under the bolts. 3dprint.wiki
+  lists the same fault as a fire hazard. Bed sensor: bulletin OQD0107002 of the same day covers a sensor that breaks.
+  Relay: the main 24 V relay on the board can burn out and stop the printer. Wanhao published a bypass; New
+  Screwdriver thinks the relay is a safety part and fitted a new one instead.
+firmware:
+  mainboard:
+    name: Wanhao D6 firmware
+    version: "3.1"
+    confidence: sourced
+    sources: [ gh-gary-d6 ]
+    note: >-
+      The version in the name of the repository. The Internet Archive also has files marked V2.3, V2.4, V2.5 and
+      V3.01.
+workflow:
+  - step: Slicer
+    text: Cura, Wanhao edition, or Simplify3D.
+    alive: true
+  - step: Printing
+    text: G-code from an SD card or over USB.
+    alive: true
+  - step: Firmware
+    text: Loaded over USB. Wanhao's site no longer answers. Its files are in the Internet Archive.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wh-d6-cat
+    title: "Wanhao: Duplicator 6 catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20170918112154/http://www.wanhao3dprinter.com:80/xiazai/D6_REV.A.pdf
+    kind: manufacturer
+    date: "2016"
+    note: Read 2026-12-24.
+  - id: had-ult
+    title: "Hackaday review: Monoprice Maker Ultimate"
+    url: https://hackaday.com/2016/08/30/review-monoprice-maker-ultimate-3d-printer/
+    kind: review
+    date: "2016-08-30"
+    note: Read 2026-12-24.
+  - id: pw-d6
+    title: "3dprint.wiki: Duplicator 6"
+    url: https://3dprint.wiki/printers/wanhao/duplicator6
+    kind: community
+    note: Read 2026-12-24.
+  - id: pw-d6plus
+    title: "3dprint.wiki: Duplicator 6 Plus"
+    url: https://3dprint.wiki/printers/wanhao/duplicator6plus
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-d6-man
+    title: "Wanhao: Duplicator 6 user manual, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160910072649/http://www.wanhao3dprinter.com:80/xiazai/D6_User_Manual_REV_A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wh-d6-heat
+    title: "Wanhao service bulletin OQD0107001: D6 bed keeps heating (archived PDF)"
+    url: https://web.archive.org/web/20170704104942/http://www.wanhao3dprinter.com/xiazai/OQD0107001.A.pdf
+    kind: manufacturer
+    date: "2016-08-02"
+    note: Read 2026-12-24.
+  - id: pw-d6board
+    title: "3dprint.wiki: Duplicator 6 motherboard"
+    url: https://3dprint.wiki/printers/wanhao/duplicator6/major_components/motherboard
+    kind: community
+    note: Read 2026-12-24.
+  - id: pw-d6spec
+    title: "3dprint.wiki: Duplicator 6 specifications"
+    url: https://3dprint.wiki/printers/wanhao/duplicator6/specifications
+    kind: community
+    note: Read 2026-12-24.
+  - id: gh-gary-d6
+    title: garychen99/Duplicator-6-firmware-version-3.1 (Wanhao)
+    url: https://github.com/garychen99/Duplicator-6-firmware-version-3.1
+    kind: manufacturer
+    note: Name and licence only; no code read. Read 2026-12-24.
+  - id: nsd-relay
+    title: "New Screwdriver: the failing 24 V relay of the Maker Ultimate"
+    url: https://newscrewdriver.com/2017/10/24/investigating-the-infamous-relay-of-monoprice-maker-ultimate-wanhao-duplicator-6/
+    kind: review
+    date: "2017-10-24"
+    note: Read 2026-12-24.
+  - id: pw-d6fire
+    title: "3dprint.wiki: Duplicator 6 fire hazard"
+    url: https://3dprint.wiki/printers/wanhao/duplicator6/fire_hazard
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-d6-relay
+    title: "Wanhao: Duplicator 6 relay bypass (archived PDF)"
+    url: https://web.archive.org/web/20170704080146/http://www.wanhao3dprinter.com/xiazai/D6_Bypass_relay.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wh-d6-therm
+    title: "Wanhao service bulletin OQD0107002: D6 bed sensor (archived PDF)"
+    url: https://web.archive.org/web/20170505094040/http://www.wanhao3dprinter.com/xiazai/OQD0107002.A.pdf
+    kind: manufacturer
+    date: "2016-08-02"
+    note: Read 2026-12-24.

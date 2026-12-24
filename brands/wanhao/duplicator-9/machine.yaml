@@ -1,0 +1,154 @@
+id: duplicator-9
+brand: wanhao
+name: Duplicator 9
+aliases:
+  - Wanhao D9
+  - D9 Mark I
+  - D9/300
+  - D9/400
+  - D9/500
+tagline: The big bed-slinger, sold in three sizes
+summary: >-
+  A large printer that Wanhao says was developed from the Prusa i3. It came in three sizes, 300, 400 and 500 mm
+  across, for about US$650, US$850 and US$1150. It has an MK10 extruder with an all-metal hot end, a touch screen, and
+  carries on printing after a power cut. All3DP says many people saw it as inspired by Creality's CR-10. Monoprice
+  sold the 300 mm size as the Maker Pro Mk.1.
+built_on:
+  relation: derived
+  name: Prusa i3
+  note: Wanhao's brochure says it was developed from the Prusa i3.
+  sources: [ wh-d9-cat ]
+variants:
+  - id: d9-300
+    name: D9/300
+    differences: 300 × 300 × 400 mm build volume, about US$650.
+    sources: [ wh-d9-cat, a3-d9 ]
+  - id: d9-400
+    name: D9/400
+    differences: 400 × 400 × 400 mm build volume, about US$850.
+    sources: [ wh-d9-cat, a3-d9 ]
+  - id: d9-500
+    name: D9/500
+    differences: 500 × 500 × 500 mm build volume, about US$1150.
+    sources: [ wh-d9-cat, a3-d9 ]
+released:
+  confidence: needs-source
+  note: >-
+    The catalogue was archived on 27 January 2018 and the 3D Printer Wiki had its page on 6 January 2018. No page that
+    was read gives the release date.
+price:
+  value: 650
+  display: About US$650 for the 300 mm size
+  unit: USD
+  confidence: sourced
+  sources: [ a3-d9 ]
+  note: About US$850 for the 400 and US$1150 for the 500.
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion frame with a separate base for the electronics
+key_facts:
+  - value: 300 to 500
+    label: mm, three sizes
+  - value: 300 °C
+    label: hot end limit
+  - value: US$650
+    label: smallest size
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 400 }
+    display: 300 × 300 × 400 mm (D9/300)
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d9-cat, a3-d9 ]
+    note: The 400 is 400 × 400 × 400 mm and the 500 is 500 × 500 × 500 mm.
+  bed:
+    value: Heated aluminium plate
+    confidence: sourced
+    sources: [ wh-d9-cat ]
+  bed_levelling:
+    confidence: disputed
+    values:
+      - value: Four-point levelling
+        sources: [ wh-d9-cat, wk-d9 ]
+      - value: Automatic levelling
+        sources: [ a3-d9 ]
+    note: Wanhao's brochure lists four points and does not mention a sensor in its table.
+  nozzle:
+    confidence: needs-source
+    note: Not in the brochure table, on the 3D Printer Wiki page or on the All3DP page.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d9-cat ]
+  extruder:
+    value: Single, MK10
+    confidence: sourced
+    sources: [ wh-d9-cat ]
+  hotend:
+    value: All-metal
+    confidence: sourced
+    sources: [ wh-d9-cat ]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d9-cat, a3-d9 ]
+  max_speed:
+    value: 70
+    display: 70 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ wh-d9-cat ]
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources: [ wh-d9-cat ]
+  weight:
+    value: 20
+    display: 20 kg
+    unit: kg
+    confidence: sourced
+    sources: [ wh-d9-cat ]
+    note: >-
+      The brochure does not say which size. All3DP gives 22 kg, which the brochure lists as the packed weight.
+electronics:
+  display:
+    value: Touch screen
+    confidence: sourced
+    sources: [ wh-d9-cat, a3-d9 ]
+  psu:
+    value: Inside the base, 110 or 250 V, 4 A input
+    confidence: sourced
+    sources: [ wh-d9-cat ]
+workflow:
+  - step: Slicer
+    text: Cura, Repetier-Host or Simplify3D.
+    alive: true
+  - step: Printing
+    text: G-code from a card, started on the touch screen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wh-d9-cat
+    title: "Wanhao: Duplicator 9 Mark 1 catalogue (archived PDF)"
+    url: https://web.archive.org/web/20180127062903/http://www.wanhao3dprinter.com:80/xiazai/D9Mark1.rev.a.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: a3-d9
+    title: "All3DP: Wanhao Duplicator 9 (archived)"
+    url: https://web.archive.org/web/20191018113032/https://all3dp.com/1/wanhao-duplicator-9-d9-3d-printer-review/
+    kind: review
+    note: Read 2026-12-24.
+  - id: wk-d9
+    title: "3D Printer Wiki: Wanhao Duplicator 9 series"
+    url: https://3dprinterwiki.info/wanhao-duplicator-9-series/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-d9-start
+    title: "Wanhao: Duplicator 9 getting started guide (archived PDF)"
+    url: https://web.archive.org/web/20180712191508/http://www.wanhao3dprinter.com:80/xiazai/D9_Getting_Started_Guidance_rev.A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

@@ -1,0 +1,113 @@
+id: fully-enclosed-dual-230
+brand: monoprice
+name: MP Fully Enclosed Dual Extruder 230
+aliases:
+  - Monoprice 30526
+  - MP Education Inventor
+tagline: FlashForge's Inventor under another name
+summary: >-
+  A closed printer with two extruders and a 230 x 150 x 160 mm build volume, item 30526. The cover of the manual calls
+  it the MP Education Inventor, after FlashForge's Inventor. A firmware project for FlashForge boards also lists a
+  Monoprice Inventor 1. It has a 3.5 inch touch screen, a camera, an SD slot and Wi-Fi.
+built_on:
+  relation: rebrand
+  name: FlashForge Inventor
+  machine: flashforge/inventor
+  note: >-
+    The cover of Monoprice's manual uses FlashForge's model name, and the slicer is FlashForge's FlashPrint.
+  sources: [ mm-30526, gh-moon ]
+released:
+  value: 2018
+  display: "2018"
+  confidence: sourced
+  sources: [ mm-30526 ]
+  note: From the manual, dated 12 October 2018.
+price:
+  confidence: needs-source
+  note: Not in the manual. The archived product page only leads to Monoprice's front page.
+kinematics: cartesian-bed-z
+kinematics_note: The manual does not name the layout.
+frame: Closed case with a door
+key_facts:
+  - value: 230 × 150 × 160
+    label: build volume, mm
+  - value: "2"
+    label: extruders
+  - value: FlashForge
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 230, y: 150, z: 160 }
+    display: 230 × 150 × 160 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-30526 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-30526 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-30526 ]
+  extruder:
+    value: Two
+    confidence: sourced
+    sources: [ mm-30526 ]
+  weight:
+    value: 10.7
+    display: 10.7 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mm-30526 ]
+  footprint:
+    value: 485 × 344 × 402 mm
+    confidence: sourced
+    sources: [ mm-30526 ]
+  connectivity:
+    value: USB cable, SD card and Wi-Fi
+    confidence: sourced
+    sources: [ mm-30526 ]
+  max_speed:
+    value: 200
+    display: 200 mm/s (range 10 to 200 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources: [ mm-30526 ]
+  layer_height:
+    value: 0.05 to 0.4 mm
+    confidence: sourced
+    sources: [ mm-30526 ]
+electronics:
+  display:
+    value: 3.5 inch colour touch screen
+    confidence: sourced
+    sources: [ mm-30526 ]
+workflow:
+  - step: Slicer
+    text: MP FlashPrint.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mm-30526
+    title: "Monoprice: MP Fully Enclosed Dual Extruder 230 manual, October 2018 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/30526_Manual_181012.pdf
+    kind: manufacturer
+    date: "2018-10-12"
+    note: The cover says MP Education Inventor. Read 2026-12-24.
+  - id: gh-moon
+    title: moonglow/FlashForge_Marlin
+    url: https://github.com/moonglow/FlashForge_Marlin
+    kind: community
+    note: README only. Its list of supported printers has the Monoprice Inventor 1. Read 2026-12-24.
+  - id: mp-cat18
+    title: "Monoprice: 3D printer category page (archived)"
+    url: https://web.archive.org/web/20180913175958/https://www.monoprice.com/category?c_id=107&cp_id=10724
+    kind: listing
+    date: "2018-09-13"
+    note: Lists every 3D printer on sale that day with its item number. Read 2026-12-24.

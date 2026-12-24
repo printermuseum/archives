@@ -1,0 +1,391 @@
+id: duplicator-i3
+brand: wanhao
+name: Duplicator i3
+aliases:
+  - Wanhao i3
+  - Di3
+  - Duplicator i3 V1
+  - Duplicator i3 V2
+  - Duplicator i3 V2.1
+tagline: The folded-steel i3 that was sold under many names
+summary: >-
+  Wanhao's low-cost bed-slinger from 2015, with a folded sheet-steel frame, a separate control box and a 200 x 200 x
+  180 mm build volume. It is based on the Prusa i3. Monoprice sold it as the Maker Select, Aldi in Australia sold it
+  as the Cocoon Create, and Micro Center sold the V2.1 under its PowerSpec name. Wanhao revised it twice, as the V2
+  and the V2.1. Early units had a heater cable fault that Wanhao called back.
+built_on:
+  relation: derived
+  name: Prusa i3
+  note: A sheet-steel version of the open Prusa i3 layout, with a Melzi board and an MK10-type extruder.
+  sources: [ wk-i3, had-i3 ]
+variants:
+  - id: v1
+    name: Duplicator i3 (V1)
+    differences: >-
+      The first version, early 2015. Melzi board, motors rated 1.3 A, wing nuts under the bed. Wanhao says every unit
+      shipped before 27 August 2015 has the heater cable crimp inside the drag chain. Late V1 units already have some
+      of the V2 parts.
+    sources: [ wk-i3, wk-parts, wk-faq, wh-i3-to-v2 ]
+  - id: v2
+    name: Duplicator i3 V2
+    differences: >-
+      Listed by Wanhao on 17 November 2015. The SD slot moved 3 mm outward, the heater hole and heater match at 6.35
+      mm, nickel wire is used for the heater, the bed has a BuildTak-type sheet, the spool holder sits on top, and the
+      screen leans back 45 degrees. The motors changed to lower-current ones and the Melzi harness plugs changed.
+    sources: [ wh-i3-to-v2, wk-parts ]
+  - id: v2-1
+    name: Duplicator i3 V2.1
+    differences: >-
+      Listed by Wanhao on 14 April 2016. The Z endstop is upright, there is a hole to reach the reset button, thumb
+      screws replace the wing nuts, and nuts were added that stop the bed bolts slipping. The bed plate is flat to 0.2
+      mm instead of 0.3 mm. A plastic bearing housing with a 45 mm bearing replaces the steel one that rubbed the X
+      belt. A levelling card and a 0.4 mm drill bit are in the box.
+    sources: [ wh-v2-to-v21, wh-v21-list ]
+released:
+  value: 2015
+  display: Early 2015
+  confidence: sourced
+  sources: [ wk-i3 ]
+  note: >-
+    Wanhao's i3 warranty sheet is dated 1 May 2015. The V2 list of changes is dated 17 November 2015 and the V2.1 list
+    14 April 2016.
+price:
+  value: 399
+  display: US$399 (€495), December 2015
+  unit: USD
+  confidence: sourced
+  sources: [ tpi-i3 ]
+  note: >-
+    A review price, not a launch price. Hackaday wrote in September 2016 that the printer sold for US$300 to US$500
+    under its different names.
+successor: duplicator-i3-plus
+successor_note: The i3 Plus of 2016 put the electronics in the base and added a touch screen.
+kinematics: cartesian-bed-y
+frame: Folded sheet steel, bolted, with a separate control box
+key_facts:
+  - value: 200 × 200 × 180
+    label: build volume, mm
+  - value: "2015"
+    label: first sold
+  - value: "3"
+    label: factory versions
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    Wanhao put firmware on GitHub (Duplicator-i3-firmware, LGPL-2.1, and i3V2.1, GPL-3.0). No frame drawings were
+    found on Wanhao's archived site.
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 180 }
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-i3-cat, wh-i3v2-cat ]
+  bed:
+    value: Heated aluminium plate, 214 × 214 × 3 mm, 12 V, 1.4 to 1.6 ohm
+    confidence: sourced
+    sources: [ wk-parts ]
+    note: >-
+      The V2 list of changes gives a BuildTak-type sheet on top. V2.1 plates are flat to 0.2 mm; earlier ones to 0.3
+      mm, by Wanhao's own list.
+  bed_levelling:
+    value: Manual, four corner nuts and springs
+    confidence: sourced
+    sources: [ wh-v2-to-v21 ]
+    note: Wing nuts up to the V2, thumb screws on the V2.1.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-i3-cat, wh-i3v2-cat ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-i3-cat, wh-i3v2-cat ]
+  extruder:
+    value: Direct drive, single, MK10 type
+    confidence: sourced
+    sources: [ wh-i3-cat, wk-parts ]
+    note: Wanhao sells it as its own MK10 design. Hackaday calls it a clone of the MK10.
+  hotend:
+    value: MK10 type, 0.4 mm nozzle, heater cartridge and glass-bead thermistor
+    confidence: sourced
+    sources: [ wk-parts, wh-thermistor ]
+    note: >-
+      Early units have a 6 mm heater in a 6.35 mm hole, by the wiki; the V2 list of changes gives a 6.35 mm heater.
+  max_hotend_temp:
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 260
+        display: 260 °C (highest setting)
+        sources: [ wh-i3-cat, wh-i3v2-cat ]
+      - value: 240
+        display: 240 °C (top of the working range)
+        sources: [ ps-i3-man ]
+        note: The V2.1 manual gives 170 to 240 °C.
+    note: Both numbers are Wanhao's own. The catalogue recommends 190 to 210 °C.
+  max_bed_temp:
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 100
+        display: "100 °C (V1 catalogue: 60 to 100 °C)"
+        sources: [ wh-i3-cat ]
+      - value: 70
+        display: "70 °C (V2 catalogue: 40 to 70 °C)"
+        sources: [ wh-i3v2-cat, ps-i3-man ]
+        note: The V2.1 manual also stops at 70 °C.
+    note: Wanhao lowered its own number after the first catalogue.
+  homing:
+    value: Microswitch endstops
+    confidence: sourced
+    sources: [ wk-endstop, wh-v2-to-v21 ]
+    note: >-
+      The V2.1 turns the Z switch upright. Late V1 and V2 frames have a second set of holes for the Z switch.
+  max_speed:
+    value: 70
+    display: 70 mm/s (range 10 to 70 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources: [ wh-i3-cat, wh-i3v2-cat ]
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources: [ wh-i3v2-cat ]
+    note: The first catalogue gives 0.1 mm as the finest.
+  weight:
+    value: 10
+    display: 10 kg
+    unit: kg
+    confidence: sourced
+    sources: [ wh-i3-cat, wh-i3v2-cat ]
+  footprint:
+    value: 400 × 410 × 400 mm
+    confidence: sourced
+    sources: [ wh-i3-cat, wh-i3v2-cat ]
+  connectivity:
+    value: Micro SD card and USB
+    confidence: sourced
+    sources: [ wh-i3-cat, ps-i3-man ]
+electronics:
+  mainboard:
+    value: Melzi, modified by Wanhao
+    display: Melzi (Wanhao version)
+    confidence: sourced
+    sources: [ wk-parts, wk-melzi, wh-warranty ]
+    note: The V2 board has different harness plugs. The wiki lists board version 4.3 as a later one.
+  mcu:
+    value: ATmega1284P, 16 MHz
+    confidence: sourced
+    sources: [ wk-parts, wh-flash ]
+  drivers:
+    value: A4988, four on the board
+    confidence: sourced
+    sources: [ wk-parts, wk-faq ]
+    note: The wiki gives 1.5 A as the driver limit.
+  display:
+    value: Character LCD with a dial, in the control box
+    confidence: sourced
+    sources: [ ps-i3-man ]
+  probe:
+    value: None
+    display: None; levelled by hand
+    confidence: sourced
+    sources: [ wh-v2-to-v21 ]
+  motion:
+    value: Z 405 steps/mm from the factory; extruder 96 to 105 steps/mm
+    confidence: sourced
+    sources: [ wk-zsteps, wk-slicer ]
+    note: The wiki works out 400 steps/mm as the correct Z value.
+  motor_current:
+    value: V1 motors 1.3 A; V2 motors 0.95 A on X, Y and extruder, 1.2 A on Z
+    confidence: sourced
+    sources: [ wk-parts ]
+    note: The wiki says the V2 left the factory with the drivers still set for the older, higher current.
+  psu:
+    value: 12 V, 240 W
+    confidence: sourced
+    sources: [ wk-parts, wh-i3v2-cat ]
+  usb:
+    value: FTDI serial chip on the Melzi
+    confidence: sourced
+    sources: [ wk-parts ]
+electronics_note: >-
+  Known faults. Heater cable: Wanhao's notice says all units shipped before 27 August 2015 have the heater cable crimp
+  inside the moving drag chain, where it can break, short or start a fire; the cure is to pull the crimp out of the
+  chain. Bed terminals: the wiki reports that the bed connector on the main board runs hot and burns, because it is
+  too small for the current. Temperature readings: the wiki says the first boards had jumping readings, cured on the
+  V2 with jumper wires on the board. Thermistor: Wanhao's bulletin says the clamp screw can cut the sleeve of the
+  hot-end thermistor and stop heating with the message DEF.
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    version: V2.1 rev. A (last image on Wanhao's site)
+    confidence: sourced
+    sources: [ wk-parts, wh-flash ]
+    note: >-
+      Wanhao's own bulletin first loads a Marlin_v1 folder to add the board to the Arduino program, then uploads a
+      file named Repetier-wanhao-i3V2.1_REV.A.
+workflow:
+  - step: Slicer
+    text: >-
+      Cura, Wanhao edition, came on the card. Any slicer that writes G-code for a 200 x 200 x 180 mm bed works.
+    alive: true
+  - step: Printing
+    text: G-code from a micro SD card, or over USB at 115200 baud.
+    alive: true
+  - step: Firmware
+    text: >-
+      Loaded over USB with the Arduino tools. Wanhao's site no longer answers; copies are in the Internet Archive.
+    alive: true
+workflow_note: >-
+  The upright frame is held by four screws and can flex. A Z-brace is the usual owner's fix. One owner measured the
+  bend and found its effect on prints small.
+model:
+  status: wanted
+sources:
+  - id: wk-i3
+    title: "3D Printer Wiki: Wanhao Duplicator i3"
+    url: https://3dprinterwiki.info/wanhao/wanhao-duplicator-i3/
+    kind: community
+    note: Read 2026-12-24.
+  - id: had-i3
+    title: "Hackaday: Wanhao Duplicator i3 should put an end to cheapest printer Kickstarters"
+    url: https://hackaday.com/2016/09/14/wanhao-duplicator-i3-should-put-an-end-to-cheapest-printer-kickstarters/
+    kind: review
+    date: "2016-09-14"
+    note: Read 2026-12-24.
+  - id: wk-parts
+    title: "3D Printer Wiki: Duplicator i3 part specifications"
+    url: https://3dprinterwiki.info/wanhao/part-specifications/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-faq
+    title: "3D Printer Wiki: Duplicator i3 FAQs"
+    url: https://3dprinterwiki.info/di3-faqs/
+    kind: community
+    note: Carries Wanhao's notice about the heater cable crimp. Read 2026-12-24.
+  - id: wh-i3-to-v2
+    title: "Wanhao: i3 to i3 V2 list of changes (archived PDF)"
+    url: https://web.archive.org/web/20160705210311/http://www.wanhao3dprinter.com:80/xiazai/I3_To_I3V2.pdf
+    kind: manufacturer
+    date: "2015-11-17"
+    note: A table with a column for each version. Read 2026-12-24.
+  - id: wh-v2-to-v21
+    title: "Wanhao: i3 V2 to i3 V2.1 list of changes (archived PDF)"
+    url: https://web.archive.org/web/20161121155812/http://www.wanhao3dprinter.com/xiazai/I3V2_to_I3V2.1.pdf
+    kind: manufacturer
+    date: "2016-04-14"
+    note: Read 2026-12-24.
+  - id: wh-v21-list
+    title: "Wanhao: i3 V2.1 feature list, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20170617065926/http://www.wanhao3dprinter.com/xiazai/I3V2.1_feature_list_REV.A.pdf
+    kind: manufacturer
+    date: "2016-04-14"
+    note: Read 2026-12-24.
+  - id: tpi-i3
+    title: "3D Printing Industry: Wanhao Duplicator i3 review, December 2015"
+    url: https://3dprintingindustry.com/news/vewy-vewy-quiet-wanhao-duplicator-i3-great-walue-61798/
+    kind: review
+    date: "2015-12-01"
+    note: Read 2026-12-24.
+  - id: wh-i3-cat
+    title: "Wanhao: Duplicator i3 catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160625042729/http://www.wanhao3dprinter.com/xiazai/Wanhao_Duplicator_i3_rev.A.pdf
+    kind: manufacturer
+    note: First i3 specification table. Read 2026-12-24.
+  - id: wh-i3v2-cat
+    title: "Wanhao: Duplicator i3 V2 catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160207202422/http://www.wanhao3dprinter.com:80/xiazai/i3v2_rev.A.pdf
+    kind: manufacturer
+    note: Also has a chart comparing the i3 V2, D4S, D5S Mini and D5S. Read 2026-12-24.
+  - id: wh-thermistor
+    title: "Wanhao service bulletin OQD03201: i3 thermistor faults (archived PDF)"
+    url: https://web.archive.org/web/20160624163903/http://www.wanhao3dprinter.com/xiazai/OQD03201.A.pdf
+    kind: manufacturer
+    date: "2015-05-21"
+    note: Read 2026-12-24.
+  - id: ps-i3-man
+    title: "PowerSpec: Duplicator i3 V2.1 user manual (archived PDF)"
+    url: https://web.archive.org/web/20180413155856/http://www.powerspec.com:80/support/3DPrinters/i3/i3-UserManual.pdf
+    kind: manufacturer
+    note: The cover says Powered by Wanhao, Duplicator i3 V2.1. Read 2026-12-24.
+  - id: wk-endstop
+    title: "3D Printer Wiki: Adjustable Z endstops"
+    url: https://3dprinterwiki.info/di3-mods/adjustable-z-endstops/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-melzi
+    title: "3D Printer Wiki: Melzi board information"
+    url: https://3dprinterwiki.info/printer-board-melzi-info/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-warranty
+    title: "Wanhao: Duplicator i3 warranty, rev. B (archived PDF)"
+    url: https://web.archive.org/web/20160327094726/http://www.wanhao3dprinter.com:80/Unboxin/UploadFiles_6892/201505/2015050615454644.pdf
+    kind: manufacturer
+    date: "2015-05-01"
+    note: Three-month warranty. Calls the electronics RepRap Melzi. Read 2026-12-24.
+  - id: wh-flash
+    title: "Wanhao service bulletin OQD03202: flashing the i3 Melzi board (archived PDF)"
+    url: https://web.archive.org/web/20170505103358/http://www.wanhao3dprinter.com/xiazai/OQD03202.B.pdf
+    kind: manufacturer
+    date: "2016-05-05"
+    note: Read 2026-12-24.
+  - id: wk-zsteps
+    title: "3D Printer Wiki: Setting the correct Z steps per mm"
+    url: https://3dprinterwiki.info/duplicatori3/setting-the-correct-z-steps-per-mm/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-slicer
+    title: "3D Printer Wiki: Printer specs for slicers"
+    url: https://3dprinterwiki.info/printer-specs-for-slicers/
+    kind: community
+    note: Read 2026-12-24.
+  - id: had-recall
+    title: "Hackaday: Possible fire hazard, Wanhao recalls the Duplicator i3"
+    url: https://hackaday.com/2016/09/17/possible-fire-hazard-wanhao-recalls-duplicator-i3-3d-printer/
+    kind: review
+    date: "2016-09-17"
+    note: Read 2026-12-24.
+  - id: nsd-flex
+    title: "New Screwdriver: Z-axis chassis flex of the Maker Select (Duplicator i3)"
+    url: https://newscrewdriver.com/2018/07/07/z-axis-chassis-flex-of-monoprice-maker-select-wanhao-duplicator-i3/
+    kind: review
+    date: "2018-07-07"
+    note: One owner measured the flex. Read 2026-12-24.
+  - id: tdp-cocoon
+    title: "3DPrint.com: Aldi sells the Cocoon Create"
+    url: https://3dprint.com/119854/aldi-cocoon-3d-printer/
+    kind: review
+    date: "2016-02-16"
+    note: Read 2026-12-24.
+  - id: wk-docs
+    title: "3D Printer Wiki: Duplicator i3 factory documentation and files"
+    url: https://3dprinterwiki.info/wanhao/duplicator-i3-factory-documentation-files/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-zbrace
+    title: "3D Printer Wiki: Z-brace"
+    url: https://3dprinterwiki.info/duplicatori3/z-brace/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-bedterm
+    title: "3D Printer Wiki: Heated bed terminal burning fix"
+    url: https://3dprinterwiki.info/di3-mods/heat-bed-terminal-burning-fix/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-mosfet
+    title: "3D Printer Wiki: Heated bed terminal fix with a MOSFET board"
+    url: https://3dprinterwiki.info/heatbed-terminal-burning-fix-with-mosfet-board/
+    kind: community
+    note: Read 2026-12-24.
+  - id: gh-gary-i3
+    title: garychen99/Duplicator-i3-firmware (Wanhao)
+    url: https://github.com/garychen99/Duplicator-i3-firmware
+    kind: manufacturer
+    note: File list and licence only; no code read. Read 2026-12-24.

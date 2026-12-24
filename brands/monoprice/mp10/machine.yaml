@@ -1,0 +1,89 @@
+id: mp10
+brand: monoprice
+name: MP10
+aliases:
+  - Monoprice 34437
+  - Monoprice 34577
+  - Monoprice 34578
+tagline: The 300 mm bed-slinger with a magnetic bed
+summary: >-
+  A large printer with a 300 x 300 mm heated bed, item 34437, sold for US$349.99. The print sheet is held by magnets,
+  a touch screen helps with levelling, and it can carry on after a power cut. It comes in parts that bolt together. An
+  answer on Monoprice's page calls it a rebadged Malyan MA10, and Malyan sells an MA10 with the same features. No
+  better proof was found, so the maker is not listed as fact.
+released:
+  value: 2019
+  display: "2019"
+  confidence: sourced
+  sources: [ mm-34437 ]
+  note: From the manual dated 29 March 2019. An earlier one is marked 4 December 2018.
+price:
+  value: 349.99
+  display: US$349.99, October 2021
+  unit: USD
+  confidence: sourced
+  sources: [ mp-34437 ]
+  note: Not a launch price.
+kinematics: cartesian-bed-y
+frame: Steel frame, bolted together by the buyer
+key_facts:
+  - value: 300 × 300
+    label: bed, mm
+  - value: US$349.99
+    label: price in 2021
+  - value: "34437"
+    label: Monoprice item number
+specs:
+  build_volume:
+    confidence: needs-source
+    note: >-
+      Monoprice's page and manual give the 300 × 300 mm bed. No height was found in the text that was read. Malyan's
+      shop gives 300 × 300 × 400 mm for its MA10.
+  bed:
+    value: Heated, 300 × 300 mm, with a magnetic sheet
+    confidence: sourced
+    sources: [ mp-34437 ]
+  bed_levelling:
+    value: Assisted, from the touch screen, with a live Z offset
+    confidence: sourced
+    sources: [ mm-34437, mp-34437 ]
+  filament:
+    confidence: needs-source
+    note: Not in the text of the manual.
+  connectivity:
+    value: Micro SD card, USB and Wi-Fi
+    confidence: sourced
+    sources: [ mm-34437 ]
+    note: USB and Wi-Fi cannot be used together.
+electronics:
+  display:
+    value: Touch screen
+    confidence: sourced
+    sources: [ mp-34437 ]
+workflow:
+  - step: Slicer
+    text: Cura 3.3.1 came on the card.
+    alive: true
+  - step: Printing
+    text: Micro SD card, USB or Wi-Fi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mm-34437
+    title: "Monoprice: MP10 manual, March 2019 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/34437_Manual_190329.pdf
+    kind: manufacturer
+    date: "2019-03-29"
+    note: Read 2026-12-24.
+  - id: mp-34437
+    title: "Monoprice: MP10, item 34437 product page (archived)"
+    url: https://web.archive.org/web/20211027005534/https://www.monoprice.com/product?p_id=34437
+    kind: listing
+    date: "2021-10-27"
+    note: Read 2026-12-24.
+  - id: ml-shop
+    title: Malyan Systems shop, product list (JSON)
+    url: https://malyansys.com/products.json
+    kind: manufacturer
+    note: "Lists parts by model: M200, M200 V2, M200 V3 and M300. Read 2026-12-24."

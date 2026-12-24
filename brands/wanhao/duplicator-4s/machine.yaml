@@ -1,0 +1,165 @@
+id: duplicator-4s
+brand: wanhao
+name: Duplicator 4S
+aliases:
+  - Wanhao D4S
+  - D4S Iron Man
+tagline: The Duplicator 4 in a closed steel case
+summary: >-
+  The Duplicator 4 in a full steel case, which Wanhao nicknamed Iron Man. The chamber is closed and has side windows,
+  to keep ABS prints from curling. The bed carrier is steel. The build volume stays 225 x 145 x 150 mm and it uses the
+  same Sailfish firmware as the Duplicator 4. Wanhao's later chart rates it at up to 120 mm/s.
+built_on:
+  relation: derived
+  name: MakerBot Replicator
+  note: A steel-cased version of Wanhao's Replicator-style Duplicator 4.
+  sources: [ tpi-d4 ]
+released:
+  confidence: needs-source
+  note: The catalogue has no date. The service bulletins that cover the D4S are from January 2015.
+price:
+  confidence: needs-source
+  note: Not in the Wanhao catalogues or service bulletins that were read.
+predecessor: duplicator-4
+kinematics: cartesian-bed-z
+kinematics_note: The head moves in X and Y and the bed moves in Z.
+frame: Closed steel case with windows
+key_facts:
+  - value: 225 × 145 × 150
+    label: build volume, mm
+  - value: Steel
+    label: case and bed carrier
+  - value: Closed
+    label: chamber
+specs:
+  build_volume:
+    value: { x: 225, y: 145, z: 150 }
+    display: 225 × 145 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d4s ]
+  bed:
+    value: Heated, with a glass plate
+    confidence: sourced
+    sources: [ wh-d4s ]
+  bed_levelling:
+    value: Manual
+    confidence: sourced
+    sources: [ wh-level ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d4s ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d4s ]
+  max_hotend_temp:
+    value: 230
+    display: 230 °C (highest recommended)
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d4s ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d4s ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 40
+        display: 40 mm/s (own catalogue)
+        sources: [ wh-d4s ]
+      - value: 120
+        display: 120 mm/s (i3 V2 comparison chart)
+        sources: [ wh-i3v2-cat ]
+    note: Both numbers are from Wanhao catalogues.
+  layer_height:
+    value: 0.1 to 0.5 mm
+    confidence: sourced
+    sources: [ wh-d4s ]
+  footprint:
+    value: 320 × 466 × 382 mm
+    confidence: sourced
+    sources: [ wh-d4s ]
+    note: The comparison chart gives 490 × 470 × 410 mm.
+  weight:
+    value: 14
+    display: 14 kg
+    unit: kg
+    confidence: sourced
+    sources: [ wh-i3v2-cat ]
+    note: The D4S catalogue gives 25 kg as the shipping weight.
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ wh-d4s ]
+electronics:
+  mainboard:
+    value: Single board with five motor drivers at 1/16 step
+    confidence: sourced
+    sources: [ wh-d4s ]
+  mcu:
+    value: ATmega1280, with an 8U2 for USB
+    confidence: sourced
+    sources: [ wh-d4-flash ]
+  display:
+    value: 4 × 20 character LCD with a control pad
+    confidence: sourced
+    sources: [ wh-d4s ]
+  psu:
+    value: 115 to 250 V, 4 A input
+    confidence: sourced
+    sources: [ wh-d4s ]
+firmware:
+  mainboard:
+    name: Sailfish
+    version: "7.7"
+    confidence: sourced
+    sources: [ wh-d4-flash, wh-level ]
+    note: The version in the bulletins of 21 January 2015.
+workflow:
+  - step: Slicer
+    text: ReplicatorG. Simplify3D was optional.
+    alive: true
+  - step: Printing
+    text: X3G file from an SD card, or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-d4
+    title: "3D Printing Industry: Wanhao's Replicator-style Duplicators"
+    url: https://3dprintingindustry.com/news/wanhaos-bargain-bin-replicators-23274/
+    kind: review
+    date: "2014-02-06"
+    note: Read 2026-12-24.
+  - id: wh-d4s
+    title: "Wanhao: Duplicator 4S catalogue (archived PDF)"
+    url: https://web.archive.org/web/20160624155908/http://www.wanhao3dprinter.com/xiazai/D4S.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wh-level
+    title: "Wanhao service bulletin OQD00001: levelling with Sailfish 7.7 (archived PDF)"
+    url: https://web.archive.org/web/20160624222814/http://www.wanhao3dprinter.com/xiazai/OQD00001.A.pdf
+    kind: manufacturer
+    date: "2015-01-21"
+    note: Read 2026-12-24.
+  - id: wh-i3v2-cat
+    title: "Wanhao: Duplicator i3 V2 catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160207202422/http://www.wanhao3dprinter.com:80/xiazai/i3v2_rev.A.pdf
+    kind: manufacturer
+    note: Also has a chart comparing the i3 V2, D4S, D5S Mini and D5S. Read 2026-12-24.
+  - id: wh-d4-flash
+    title: "Wanhao service bulletin OQD00004: flashing Sailfish 7.7 on the D4 series (archived PDF)"
+    url: https://web.archive.org/web/20160625030619/http://www.wanhao3dprinter.com/xiazai/OQD00004.pdf
+    kind: manufacturer
+    date: "2015-01-21"
+    note: Read 2026-12-24.

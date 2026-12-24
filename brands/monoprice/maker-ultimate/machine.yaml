@@ -1,0 +1,235 @@
+id: maker-ultimate
+brand: monoprice
+name: Maker Ultimate
+aliases:
+  - Ultimate 3D Printer
+  - Monoprice 15710
+tagline: Monoprice's Wanhao Duplicator 6, item 15710
+summary: >-
+  Monoprice's version of the Wanhao Duplicator 6, item 15710, sold from 2016 for US$699.99. The layout follows the
+  Ultimaker 2: the print head moves in X and Y and the bed only moves down. Unlike the Ultimaker it has a direct-drive
+  extruder. The build volume is 200 x 200 x 175 mm. Hackaday found that the Wanhao version came with acrylic side and
+  top panels that the Monoprice does not have.
+built_on:
+  relation: rebrand
+  name: Wanhao Duplicator 6
+  machine: wanhao/duplicator-6
+  note: A rebadge of the Duplicator 6, without the clear side and top panels.
+  sources: [ had-ult, nsd-relay, nsd-relay2 ]
+released:
+  value: 2016
+  display: "2016"
+  confidence: sourced
+  sources: [ had-ult, mm-15710a ]
+  note: The first manual is dated 22 June 2016. Hackaday reviewed it on 30 August 2016.
+price:
+  value: 699.99
+  display: US$699.99 list, 2016 to 2018
+  unit: USD
+  confidence: sourced
+  sources: [ mp-15710a, mp-15710b, had-ult ]
+  note: US$599.99 on sale on 27 November 2016. Hackaday gave US$800 for the Wanhao version.
+successor: maker-ultimate-2
+successor_note: The Maker Ultimate 2 has a similar name but is a different machine that uses the WiiBuilder slicer.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on crossed rods in X and Y, in the style of the Ultimaker 2. The bed moves in Z.
+frame: Metal box frame, open at the sides and top
+key_facts:
+  - value: 200 × 200 × 175
+    label: build volume, mm
+  - value: "15710"
+    label: Monoprice item number
+  - value: Wanhao
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 175 }
+    display: 200 × 200 × 175 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-15710a, had-ult ]
+    note: Wanhao's own sheet for the Duplicator 6 says 180 mm in Z.
+  bed:
+    value: Heated plate, 1/4 inch thick
+    confidence: sourced
+    sources: [ had-ult, mp-15710a ]
+  bed_levelling:
+    value: Manual, three points with thumb screws and steps on the screen
+    confidence: sourced
+    sources: [ mm-15710, wh-d6-heat ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-15710a ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-15710 ]
+  extruder:
+    value: Direct drive, MK11, on the print head
+    confidence: sourced
+    sources: [ mp-15710b, had-ult ]
+  max_hotend_temp:
+    value: 260
+    display: 260 °C (range 180 to 260 °C)
+    unit: "°C"
+    confidence: sourced
+    sources: [ mm-15710, mp-13860b ]
+  max_bed_temp:
+    value: 100
+    display: 100 °C (range 50 to 100 °C)
+    unit: "°C"
+    confidence: sourced
+    sources: [ mp-15710a, mm-15710 ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 150
+        display: 150 mm/s (product page and manual)
+        sources: [ mp-15710a, mm-15710 ]
+      - value: 300
+        display: 300 mm/s (the manual Hackaday used)
+        sources: [ had-ult, wh-d6-man ]
+        note: Wanhao's own manual also gives 30 to 300 mm/s.
+  layer_height:
+    value: 0.02 to 0.2 mm
+    confidence: sourced
+    sources: [ mm-15710 ]
+  weight:
+    value: 13.9
+    display: 13.9 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mp-15710a, mm-15710 ]
+  footprint:
+    value: 360 × 440 × 480 mm assembled
+    confidence: sourced
+    sources: [ mp-15710a, mm-15710 ]
+    note: Monoprice gives 348 × 264 × 430 mm for the frame alone.
+  connectivity:
+    value: SD card for printing (up to 8 GB, not SDHC); USB for firmware
+    confidence: sourced
+    sources: [ mm-15710 ]
+electronics:
+  mainboard:
+    value: Wanhao Duplicator 6 board, close to the Ultimaker 2 design
+    confidence: sourced
+    sources: [ pw-d6board ]
+    note: From the community wiki on the Wanhao machine.
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources: [ pw-d6board, pw-d6spec ]
+  display:
+    value: LCD with a push dial
+    confidence: sourced
+    sources: [ mm-15710 ]
+  psu:
+    value: 24 V, 221 W
+    confidence: sourced
+    sources: [ mp-15710b, mm-15710 ]
+electronics_note: >-
+  Known faults. The relay that switches the 24 V supply on the board is overloaded and fails. New Screwdriver looked
+  it up: it is rated for 10 A and the machine can draw more than 12.5 A. Wanhao published a bypass. The same owner
+  found the PTFE liner in the hot end charred. Wanhao's bulletins for the Duplicator 6 also cover a bed that heats
+  without stopping, because a screw cuts the bed's coating.
+firmware:
+  mainboard:
+    name: Wanhao Duplicator 6 firmware
+    confidence: needs-source
+    note: Wanhao's archived site has D6 images V2.3 to V3.01. Which one Monoprice shipped was not found.
+workflow:
+  - step: Slicer
+    text: Cura. Monoprice also lists Repetier-Host, ReplicatorG and Simplify3D.
+    alive: true
+  - step: Printing
+    text: G-code from an SD card. The USB port is for firmware.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: had-ult
+    title: "Hackaday review: Monoprice Maker Ultimate"
+    url: https://hackaday.com/2016/08/30/review-monoprice-maker-ultimate-3d-printer/
+    kind: review
+    date: "2016-08-30"
+    note: Read 2026-12-24.
+  - id: nsd-relay
+    title: "New Screwdriver: the failing 24 V relay of the Maker Ultimate"
+    url: https://newscrewdriver.com/2017/10/24/investigating-the-infamous-relay-of-monoprice-maker-ultimate-wanhao-duplicator-6/
+    kind: review
+    date: "2017-10-24"
+    note: Read 2026-12-24.
+  - id: nsd-relay2
+    title: "New Screwdriver: Maker Ultimate (Duplicator 6) dead again, not the relay"
+    url: https://newscrewdriver.com/2019/12/20/monoprice-maker-ultimate-wanhao-duplicator-6-dead-again-but-this-time-it-was-not-the-relay/
+    kind: review
+    date: "2019-12-20"
+    note: Read 2026-12-24.
+  - id: mm-15710a
+    title: "Monoprice: Maker Ultimate manual, June 2016 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/15710_Manual_160622.pdf
+    kind: manufacturer
+    date: "2016-06-22"
+    note: Read 2026-12-24.
+  - id: mp-15710a
+    title: "Monoprice: Maker Ultimate, item 15710 product page (archived)"
+    url: https://web.archive.org/web/20161127094825/http://www.monoprice.com/product?p_id=15710
+    kind: listing
+    date: "2016-11-27"
+    note: Read 2026-12-24.
+  - id: mp-15710b
+    title: "Monoprice: Maker Ultimate, item 15710 product page (archived)"
+    url: https://web.archive.org/web/20180201010748/https://www.monoprice.com/Product?p_id=15710
+    kind: listing
+    date: "2018-02-01"
+    note: The page title says MK11 direct drive extruder and 24 V power. Read 2026-12-24.
+  - id: mm-15710
+    title: "Monoprice: Maker Ultimate manual, April 2019 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/15710_Manual_190419.pdf
+    kind: manufacturer
+    date: "2019-04-19"
+    note: Names Wanhao once. Read 2026-12-24.
+  - id: wh-d6-heat
+    title: "Wanhao service bulletin OQD0107001: D6 bed keeps heating (archived PDF)"
+    url: https://web.archive.org/web/20170704104942/http://www.wanhao3dprinter.com/xiazai/OQD0107001.A.pdf
+    kind: manufacturer
+    date: "2016-08-02"
+    note: Read 2026-12-24.
+  - id: mp-13860b
+    title: "Monoprice: Maker Select v2, item 13860 product page (archived)"
+    url: https://web.archive.org/web/20170107150441/https://www.monoprice.com/product?p_id=13860
+    kind: listing
+    date: "2017-01-07"
+    note: Has a table comparing the Select Mini, Maker Select and Ultimate. Read 2026-12-24.
+  - id: wh-d6-man
+    title: "Wanhao: Duplicator 6 user manual, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160910072649/http://www.wanhao3dprinter.com:80/xiazai/D6_User_Manual_REV_A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: pw-d6board
+    title: "3dprint.wiki: Duplicator 6 motherboard"
+    url: https://3dprint.wiki/printers/wanhao/duplicator6/major_components/motherboard
+    kind: community
+    note: Read 2026-12-24.
+  - id: pw-d6spec
+    title: "3dprint.wiki: Duplicator 6 specifications"
+    url: https://3dprint.wiki/printers/wanhao/duplicator6/specifications
+    kind: community
+    note: Read 2026-12-24.
+  - id: nsd-liner
+    title: "New Screwdriver: charred liner in the Maker Ultimate"
+    url: https://newscrewdriver.com/2018/07/19/charred-liner-needs-to-be-replaced-in-monoprice-maker-ultimate-wanhao-duplicator-i6/
+    kind: review
+    date: "2018-07-19"
+    note: Read 2026-12-24.
+  - id: wh-d6-relay
+    title: "Wanhao: Duplicator 6 relay bypass (archived PDF)"
+    url: https://web.archive.org/web/20170704080146/http://www.wanhao3dprinter.com/xiazai/D6_Bypass_relay.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.

@@ -1,0 +1,144 @@
+id: maker-ultimate-2
+brand: monoprice
+name: MP Maker Ultimate 2
+aliases:
+  - Monoprice 36045
+  - Ultimate 2
+tagline: A closed printer from Weedo, not a Duplicator 6
+summary: >-
+  A closed metal printer from 2019, item 36045. It shares its name with the Maker Ultimate but not its maker: Weedo of
+  Nanjing keeps the factory firmware for it. The build volume is 200 x 150 x 150 mm. It has a door sensor and a
+  filament sensor that pause the print. There are two versions, and the firmware notes give each a different Z height.
+built_on:
+  relation: rebrand
+  name: Weedo
+  note: >-
+    Weedo publishes the factory firmware. Weedo's F150S matches it in layout and sensors, but no source that was read
+    says they are the same model.
+  sources: [ gh-weedo-u2, mm-36045 ]
+variants:
+  - id: v1
+    name: V1
+    differences: The first version. Factory firmware V1.6. The firmware sets a Z height of 165 mm.
+    sources: [ gh-weedo-u2 ]
+  - id: v2
+    name: V2
+    differences: The later version. Factory firmware V2.2.8. The firmware sets a Z height of 170 mm.
+    sources: [ gh-weedo-u2 ]
+released:
+  value: 2019
+  display: "2019"
+  confidence: sourced
+  sources: [ mm-36045 ]
+  note: The manual is dated 15 July 2019 and an earlier one 20 May 2019.
+price:
+  value: 549.99
+  display: US$549.99, November 2020
+  unit: USD
+  confidence: sourced
+  sources: [ mp-36045 ]
+  note: Not a launch price.
+predecessor: maker-ultimate
+kinematics: cartesian-bed-z
+kinematics_note: A buyer's review on Monoprice's page says it homes in the back corner with the bed fully down.
+frame: Closed metal case with a door
+key_facts:
+  - value: 200 × 150 × 150
+    label: build volume, mm
+  - value: Weedo
+    label: the real maker
+  - value: "36045"
+    label: Monoprice item number
+specs:
+  build_volume:
+    value: { x: 200, y: 150, z: 150 }
+    display: 200 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-36045 ]
+  bed:
+    value: Heated, with a glass plate that comes off
+    confidence: sourced
+    sources: [ mm-36045 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-36045 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-36045 ]
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mp-36045 ]
+  max_speed:
+    value: 150
+    display: 150 mm/s (range 20 to 150 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources: [ mm-36045 ]
+  weight:
+    value: 15
+    display: 15 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mm-36045 ]
+  footprint:
+    value: 380 × 340 × 420 mm
+    confidence: sourced
+    sources: [ mm-36045 ]
+  connectivity:
+    value: USB and micro SD card
+    confidence: sourced
+    sources: [ mm-36045 ]
+electronics:
+  psu:
+    value: 24 V, 10 A adapter
+    confidence: sourced
+    sources: [ mm-36045 ]
+firmware:
+  mainboard:
+    name: Marlin 1.1.x (Weedo build)
+    version: V2.2.8 on the V2, V1.6 on the V1
+    confidence: sourced
+    sources: [ gh-weedo-u2 ]
+workflow:
+  - step: Slicer
+    text: WiiBuilder, Cura, Simplify3D or Slic3r.
+    alive: true
+  - step: Printing
+    text: Micro SD card or USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gh-weedo-u2
+    title: WEEDO3DTECH/MonopriceUltimate2_Marlin
+    url: https://github.com/WEEDO3DTECH/MonopriceUltimate2_Marlin
+    kind: manufacturer
+    note: Weedo's own account. README only; no code read. Read 2026-12-24.
+  - id: mm-36045
+    title: "Monoprice: Maker Ultimate 2 manual, July 2019 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/36045_Manual_190715.pdf
+    kind: manufacturer
+    date: "2019-07-15"
+    note: Uses the WiiBuilder slicer. Read 2026-12-24.
+  - id: mp-36045
+    title: "Monoprice: MP Maker Ultimate 2, item 36045 product page (archived)"
+    url: https://web.archive.org/web/20201111210036/https://www.monoprice.com/product?p_id=36045
+    kind: listing
+    date: "2020-11-11"
+    note: Read 2026-12-24.
+  - id: weedo-f150
+    title: "Weedo: F150S product page (archived)"
+    url: https://web.archive.org/web/20210124034123/http://www.weedo.ltd/?products=f150s
+    kind: manufacturer
+    date: "2021-01-24"
+    note: Read 2026-12-24.

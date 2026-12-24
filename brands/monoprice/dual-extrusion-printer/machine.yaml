@@ -1,0 +1,129 @@
+id: dual-extrusion-printer
+brand: monoprice
+name: Dual Extrusion 3D Printer
+aliases:
+  - Monoprice 11614
+tagline: Monoprice's first 3D printer, item 11614
+summary: >-
+  The printer Monoprice started with, sold from June 2014 as item 11614 for US$1199. It is a steel box printer with
+  two MK-8 extruders, a heated bed and a 225 x 145 x 150 mm build volume. 3D Printing Industry wrote that a third
+  party makes it. No source that was read names that maker. The build volume and layout are the same as Wanhao's
+  Duplicator 4 series, but that alone does not prove it.
+released:
+  value: "2014-06"
+  display: June 2014
+  confidence: sourced
+  sources: [ tpi-11614 ]
+price:
+  value: 1199
+  display: US$1199, June 2014
+  unit: USD
+  confidence: sourced
+  sources: [ tpi-11614 ]
+kinematics: cartesian-bed-z
+kinematics_note: The bed moves in Z only and the head moves in X and Y. The manual does not name the layout.
+frame: Steel box
+key_facts:
+  - value: 225 × 145 × 150
+    label: build volume, mm
+  - value: "2"
+    label: extruders
+  - value: US$1199
+    label: price in June 2014
+specs:
+  build_volume:
+    value: { x: 225, y: 145, z: 150 }
+    display: 225 × 145 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-11614, mp-13860a ]
+  bed:
+    value: Heated aluminium
+    confidence: sourced
+    sources: [ mp-11614 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-11614 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-13860a ]
+  extruder:
+    value: Two, MK-8 type
+    confidence: sourced
+    sources: [ mp-11614, mp-13860a ]
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mp-13860a ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mp-13860a ]
+  max_speed:
+    value: 150
+    display: 150 mm/s (range 40 to 150 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources: [ mp-13860a ]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 13
+        display: 13 kg
+        sources: [ mp-11614 ]
+      - value: 19.5
+        display: 19.5 kg
+        sources: [ mp-13860a ]
+    note: Both are Monoprice's own pages, from 2014 and 2016.
+  footprint:
+    value: 476 × 322 × 383 mm
+    confidence: sourced
+    sources: [ mp-11614 ]
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ mp-11614 ]
+electronics:
+  display:
+    value: LCD with five buttons
+    confidence: sourced
+    sources: [ mp-11614 ]
+workflow:
+  - step: Slicer
+    text: ReplicatorG.
+    alive: true
+  - step: Printing
+    text: SD card or USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-11614
+    title: "3D Printing Industry: Monoprice product number 11614"
+    url: https://3dprintingindustry.com/news/monoprice-wants-3d-printing-action-product-number-11614-28041/
+    kind: review
+    date: "2014-06-05"
+    note: Read 2026-12-24.
+  - id: mp-11614
+    title: "Monoprice: Dual Extrusion 3D Printer, item 11614 product page (archived)"
+    url: https://web.archive.org/web/20141218000556/http://www.monoprice.com/Product/?p_id=11614
+    kind: listing
+    date: "2014-12-18"
+    note: Read 2026-12-24.
+  - id: mp-13860a
+    title: "Monoprice: Maker Select, item 13860 product page (archived)"
+    url: https://web.archive.org/web/20160104212653/http://www.monoprice.com/product?p_id=13860
+    kind: listing
+    date: "2016-01-04"
+    note: Has a table comparing items 13860, 13861 and 11614. Read 2026-12-24.

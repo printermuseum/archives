@@ -1,0 +1,214 @@
+id: duplicator-12
+brand: wanhao
+name: Duplicator 12
+aliases:
+  - Wanhao D12
+  - D12/230
+  - D12/300
+  - D12/400
+  - D12/500
+tagline: One or two extruders, in four sizes
+summary: >-
+  Wanhao's bed-slinger from around 2020 and 2021, in sizes from 230 to 500 mm. The buyer chose one or two extruders;
+  on the D12/230 the second one added about US$10. It has a touch screen, Wi-Fi, quiet TMC2209 drivers, a filament
+  sensor and a magnetic print sheet, and it carries on after a power cut. All3DP gave US$249 for the single D12/230 in
+  January 2021.
+variants:
+  - id: d12-230
+    name: D12/230
+    differences: 230 × 230 × 250 mm build volume, 8.56 kg.
+    sources: [ wh-d12-man, wh-d12-cat ]
+  - id: d12-300
+    name: D12/300
+    differences: 300 × 300 × 400 mm build volume, 13.2 kg.
+    sources: [ wh-d12l-man ]
+  - id: d12-400
+    name: D12/400
+    differences: 400 × 400 × 400 mm build volume, 19.4 kg.
+    sources: [ wh-d12l-man ]
+  - id: d12-500
+    name: D12/500
+    differences: 500 × 500 × 500 mm build volume, 20.5 kg.
+    sources: [ wh-d12l-man ]
+  - id: dual
+    name: Dual extruder
+    differences: Two extruders feeding one print head, offered on every size.
+    sources: [ wh-d12-cat, wh-d12l-cat, a3-d12 ]
+released:
+  confidence: disputed
+  values:
+    - value: "2021-01"
+      display: Early January 2021 (D12/230)
+      sources: [ a3-d12 ]
+    - value: 2020
+      display: "2020"
+      sources: [ wh-d12-dl ]
+      note: Pictures on Wanhao's own D12 pages are filed under July and August 2020.
+price:
+  value: 249
+  display: US$249 for the D12/230 with one extruder
+  unit: USD
+  confidence: sourced
+  sources: [ a3-d12 ]
+  note: US$259 with two extruders.
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion frame
+key_facts:
+  - value: 230 to 500
+    label: mm, four sizes
+  - value: 1 or 2
+    label: extruders
+  - value: US$249
+    label: D12/230, January 2021
+specs:
+  build_volume:
+    value: { x: 230, y: 230, z: 250 }
+    display: 230 × 230 × 250 mm (D12/230)
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d12-cat, wh-d12-man ]
+    note: The larger sizes are 300 × 300 × 400, 400 × 400 × 400 and 500 × 500 × 500 mm.
+  bed:
+    value: Heated aluminium plate with a magnetic sheet
+    confidence: sourced
+    sources: [ wh-d12-cat, a3-d12 ]
+  bed_levelling:
+    value: Manual, five points, with mesh
+    confidence: sourced
+    sources: [ wh-d12-cat ]
+    note: Wanhao has separate firmware for owners who add a BLTouch probe.
+  nozzle:
+    confidence: needs-source
+    note: Not in the brochures or in the spec tables of the two manuals.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d12-cat ]
+  extruder:
+    value: MK12, one or two
+    confidence: sourced
+    sources: [ wh-d12-cat ]
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d12-cat, a3-d12 ]
+  max_bed_temp:
+    value: 105
+    display: 105 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ a3-d12 ]
+  max_speed:
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ wh-d12-cat, wh-d12-man ]
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources: [ wh-d12-cat ]
+  weight:
+    value: 8.56
+    display: 8.56 kg (D12/230)
+    unit: kg
+    confidence: sourced
+    sources: [ wh-d12-man ]
+  footprint:
+    value: 330 × 520 × 500 mm (D12/230)
+    confidence: sourced
+    sources: [ wh-d12-cat ]
+  connectivity:
+    value: Micro SD card, USB and Wi-Fi
+    confidence: sourced
+    sources: [ wh-d12-cat, wh-d12-man ]
+electronics:
+  mainboard:
+    value: MKS Robin Nano
+    confidence: sourced
+    sources: [ wh-d12-dl, gh-orelio ]
+    note: >-
+      Read from the name of Wanhao's firmware file. A community firmware project lists MKS board versions 1.2, 1.3 and
+      3.0.
+  drivers:
+    value: TMC2209
+    confidence: sourced
+    sources: [ wh-d12-cat, a3-d12 ]
+  display:
+    confidence: disputed
+    values:
+      - value: 5 inch touch screen
+        sources: [ a3-d12 ]
+      - value: Touch screen, 75 × 51 mm
+        sources: [ wh-d12-man ]
+    note: Wanhao's size works out at about 3.6 inches.
+  psu:
+    confidence: disputed
+    values:
+      - value: 24 V, 4.5 A output
+        display: 24 V, 4.5 A
+        sources: [ wh-d12-man ]
+      - value: 350 W
+        display: 350 W
+        sources: [ wh-d12-man ]
+    note: The same line of the manual gives both. 24 V at 4.5 A is only 108 W.
+firmware:
+  mainboard:
+    name: Wanhao Robin Nano firmware
+    version: 1.0.6 (D12/230)
+    confidence: sourced
+    sources: [ wh-d12-dl ]
+    note: Read from the file name.
+workflow:
+  - step: Slicer
+    text: Cura, Wanhao edition 4.6.2 or 18.061. Newer Cura needs the printer added by hand.
+    alive: true
+  - step: Printing
+    text: Micro SD card, USB or Wi-Fi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wh-d12-man
+    title: "Wanhao: D12 230 user manual, rev. 1.6 (PDF)"
+    url: https://www.dropbox.com/s/gx63a3ku8q969gs/D12_230Manualrev1.6.pdf?dl=0
+    kind: manufacturer
+    note: On Wanhao's own Dropbox, linked from its site. Read 2026-12-24.
+  - id: wh-d12-cat
+    title: "Wanhao: D12 230 product brochure (PDF)"
+    url: https://www.dropbox.com/s/vaeyiln3z37wo3k/D12%20230Catalog.pdf?dl=0
+    kind: manufacturer
+    note: On Wanhao's own Dropbox, linked from its site. Read 2026-12-24.
+  - id: wh-d12l-man
+    title: "Wanhao: D12 300, 400 and 500 user manual, rev. 1.2 (PDF)"
+    url: https://www.dropbox.com/s/zcmyyl0gz8pzuxo/D12_300UserManualrev1.2.pdf?dl=0
+    kind: manufacturer
+    note: On Wanhao's own Dropbox, linked from its site. Read 2026-12-24.
+  - id: wh-d12l-cat
+    title: "Wanhao: D12 300, 400 and 500 product brochure (PDF)"
+    url: https://www.dropbox.com/s/jkmae4067z5yg40/D12_300%20catalog1.0.pdf?dl=0
+    kind: manufacturer
+    note: >-
+      On Wanhao's own Dropbox, linked from its site. The machine size and weight in it are copied from the 230. Read
+      2026-12-24.
+  - id: a3-d12
+    title: "All3DP: Wanhao D12/230 (archived)"
+    url: https://web.archive.org/web/20210509210845/https://all3dp.com/1/wanhao-d12-230-duplictor-12-review-3d-printer-specs/?critical=1
+    kind: review
+    date: "2021-01-28"
+    note: Read 2026-12-24.
+  - id: wh-d12-dl
+    title: "Wanhao: Duplicator 12 downloads page (archived)"
+    url: https://web.archive.org/web/20210413013723/http://wanhao3dprinter.com/Down/ShowArticle.asp?ArticleID=194
+    kind: manufacturer
+    date: "2021-04-13"
+    note: Lists slicer versions, firmware by size, and separate firmware for a BLTouch. Read 2026-12-24.
+  - id: gh-orelio
+    title: ORelio/Wanhao-Marlin-Firmware
+    url: https://github.com/ORelio/Wanhao-Marlin-Firmware
+    kind: community
+    note: README only; no code read. Read 2026-12-24.

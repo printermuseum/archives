@@ -1,0 +1,216 @@
+id: duplicator-7
+brand: wanhao
+name: Duplicator 7
+aliases:
+  - Wanhao D7
+  - D7 V1.4
+  - D7 V1.5
+tagline: The resin printer for under US$500, from early 2017
+summary: >-
+  Wanhao's first resin printer, sold from early 2017 for under US$500. A 405 nm lamp shines through a 5.5 inch LCD of
+  2560 x 1440 pixels. The build volume is about 120 x 68 x 180 mm. It is run from a computer, which stays connected
+  for the whole print. Wanhao changed it often in the first year: V1.1 to V1.5 dealt with heat, a short at the lamp,
+  and a wobbly Z axis. Monoprice sold it as the Mini SLA.
+variants:
+  - id: v1-0
+    name: V1.0
+    differences: >-
+      The first version. Wanhao lists scratches from the hood, no upper stop on the Z axis and film broken in shipping
+      as its faults.
+    sources: [ wh-d7-v11 ]
+  - id: v1-1
+    name: V1.1
+    differences: >-
+      From 1 March 2017. Rubber and foam hold the hood, a cover stops the platform at the top, and foam protects the
+      vat film in shipping.
+    sources: [ wh-d7-v11 ]
+  - id: v1-3
+    name: V1.3
+    differences: >-
+      From 13 April 2017. A 60 mm fan above the main board joins the 40 mm one, and the power switch has no light.
+    sources: [ wh-d7-v13 ]
+  - id: v1-4
+    name: V1.4
+    differences: >-
+      From 22 May 2017. The lamp wires are soldered straight on, the 70 W power supply is inside, the switch is at the
+      back, the Z nut is brass, and the build plate is machined flat.
+    sources: [ wh-d7-v14, wk-d7v14 ]
+  - id: v1-5
+    name: V1.5
+    differences: >-
+      December 2017. Two Z rails, a machined Z carriage, a new Z stop and a machined build plate without coating
+      underneath.
+    sources: [ wk-d7v15, a3-d7 ]
+released:
+  value: 2017
+  display: Early 2017
+  confidence: sourced
+  sources: [ a3-d7 ]
+price:
+  value: 500
+  display: Under US$500, 2017
+  unit: USD
+  confidence: sourced
+  sources: [ a3-d7 ]
+  note: That is how All3DP puts it. The same page also gives a price of roughly $400 in February 2019.
+successor: duplicator-7-plus
+kinematics: resin-vat
+process: resin-lcd
+frame: Steel case with a lift-off hood
+key_facts:
+  - value: 120 × 68 × 180
+    label: build volume, mm
+  - value: 2560 × 1440
+    label: screen pixels
+  - value: "5"
+    label: listed versions
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 120.96, y: 68.5, z: 180 }
+        display: 120.96 × 68.5 × 180 mm
+        sources: [ wh-d7-v15, a3-d7 ]
+      - value: { x: 120, y: 70, z: 200 }
+        display: 120 × 70 × 200 mm
+        sources: [ wk-d7 ]
+        note: An early figure, from before the printer was on sale.
+  resin:
+    value: 405 nm resin
+    confidence: sourced
+    sources: [ wh-d7-v15 ]
+  light_source:
+    value: UV lamp through an LCD
+    confidence: sourced
+    sources: [ wh-d7-v15, wk-d7 ]
+  wavelength:
+    value: 405
+    display: 405 nm
+    unit: nm
+    confidence: sourced
+    sources: [ wh-d7-v15, wk-d7 ]
+  screen:
+    value: 5.5 inch LCD, 2560 × 1440
+    confidence: sourced
+    sources: [ wh-d7-v15, wk-d7docs ]
+  xy_resolution:
+    value: About 0.047 mm (47.25 µm pixel)
+    confidence: sourced
+    sources: [ wk-d7docs ]
+    note: All3DP rounds it to 0.05 mm.
+  layer_height:
+    value: 0.035 to 0.1 mm
+    confidence: sourced
+    sources: [ wh-d7-v15 ]
+  max_speed:
+    value: Up to 30 mm per hour
+    confidence: sourced
+    sources: [ wh-d7-v15 ]
+  bed_levelling:
+    value: Four bolts on the platform holder
+    confidence: sourced
+    sources: [ wh-d7-v15 ]
+  weight:
+    value: 9
+    display: 9 kg
+    unit: kg
+    confidence: sourced
+    sources: [ wh-d7-v15 ]
+  connectivity:
+    value: VGA cable for the picture and USB for control
+    confidence: sourced
+    sources: [ wh-d7-man ]
+    note: >-
+      The printer is run from a computer, which has to stay connected. The community wiki describes an HDMI board
+      inside.
+electronics:
+  mcu:
+    value: ATmega2560 with an ATmega16U2 for USB
+    confidence: sourced
+    sources: [ wk-d7docs ]
+  psu:
+    value: 12 V; inside the case from V1.4
+    confidence: sourced
+    sources: [ wh-d7-v14, wk-d7v14 ]
+    note: V1.4 has a 70 W supply. Earlier versions use an outside adapter.
+electronics_note: >-
+  Known fault. On V1.0 and V1.2 the positive tab of the UV lamp can touch its cooling block. The power supply and main
+  board lights then blink. Wanhao's bulletin OQD08003 says to bend the tab away. V1.4 removes the tabs. Owners also
+  fitted bigger fans to the early versions, and V1.3 and V1.4 did the same at the factory.
+workflow:
+  - step: Slicer
+    text: >-
+      Creation Workshop, Wanhao version, on a computer. NanoDLP on a Raspberry Pi is a common community choice.
+    alive: true
+  - step: Printing
+    text: The computer sends each layer as a picture and moves the Z axis over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wh-d7-v11
+    title: "Wanhao: Duplicator 7 V1.1 changes (archived PDF)"
+    url: https://web.archive.org/web/20170708025820/http://www.wanhao3dprinter.com/xiazai/D7_V1.1.pdf
+    kind: manufacturer
+    date: "2017-03-01"
+    note: Read 2026-12-24.
+  - id: wh-d7-v13
+    title: "Wanhao: Duplicator 7 V1.3 changes (archived PDF)"
+    url: https://web.archive.org/web/20170708040802/http://www.wanhao3dprinter.com/xiazai/D7_V1.3_improvement.pdf
+    kind: manufacturer
+    date: "2017-04-13"
+    note: Read 2026-12-24.
+  - id: wh-d7-v14
+    title: "Wanhao: Duplicator 7 V1.4 changes (archived PDF)"
+    url: https://web.archive.org/web/20170918113044/http://www.wanhao3dprinter.com:80/xiazai/D7_V1.4_improvement.pdf
+    kind: manufacturer
+    date: "2017-05-22"
+    note: Read 2026-12-24.
+  - id: wk-d7v14
+    title: "3D Printer Wiki: Changes to the D7 V1.4"
+    url: https://3dprinterwiki.info/d7/changes-to-the-v1-4-beta-version/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-d7v15
+    title: "3D Printer Wiki: D7 V1.5 changes"
+    url: https://3dprinterwiki.info/d7/d7-v1-5-changes/
+    kind: community
+    note: Read 2026-12-24.
+  - id: a3-d7
+    title: "All3DP: Wanhao Duplicator 7 (archived)"
+    url: https://web.archive.org/web/20210505230916/https://all3dp.com/1/wanhao-duplicator-7-d7-3d-printer-review/?critical=1
+    kind: review
+    date: "2019-02-15"
+    note: Read 2026-12-24.
+  - id: wh-d7-v15
+    title: "Wanhao: Duplicator 7 V1.5 catalogue (archived PDF)"
+    url: https://web.archive.org/web/20180127062611/http://www.wanhao3dprinter.com:80/xiazai/D7V1.5_REV.A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wk-d7
+    title: "3D Printer Wiki: Wanhao Duplicator 7"
+    url: https://3dprinterwiki.info/d7/wanhao-duplicator-d7-sla/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wk-d7docs
+    title: "3D Printer Wiki: Duplicator 7 factory documentation and files"
+    url: https://3dprinterwiki.info/d7/duplicator-7-factory-documentation-and-files/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-d7-man
+    title: "Wanhao: Duplicator 7 user manual, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20170706040254/http://www.wanhao3dprinter.com/xiazai/Duplicator7_USER_MANUAL_REV.A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wh-d7-blink
+    title: "Wanhao service bulletin OQD08003: D7 power supply blinking (archived PDF)"
+    url: https://web.archive.org/web/20170707160605/http://www.wanhao3dprinter.com/xiazai/OQD08003.A.pdf
+    kind: manufacturer
+    date: "2017-04-12"
+    note: Read 2026-12-24.
+  - id: wk-d7fan
+    title: "3D Printer Wiki: D7 fan upgrade"
+    url: https://3dprinterwiki.info/d7/d7-fan-upgrade/
+    kind: community
+    note: Read 2026-12-24.

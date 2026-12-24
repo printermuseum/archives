@@ -1,0 +1,105 @@
+id: mini-sla
+brand: monoprice
+name: MP Mini SLA
+aliases:
+  - MP Cadet LCD Resin Printer
+  - Monoprice 21824
+tagline: Monoprice's Wanhao Duplicator 7
+summary: >-
+  A resin printer sold as item 21824, with a manual from November 2017. It is the Wanhao Duplicator 7: the packing
+  list in Monoprice's own manual still says Duplicator 7 LCD printer. The build volume is 121 x 68 x 180 mm. A
+  computer has to stay connected by HDMI and USB for the whole print. By July 2020 it was discontinued, at US$149.99.
+  The manual's cover calls it the MP Cadet, a name Monoprice later gave to another printer.
+built_on:
+  relation: rebrand
+  name: Wanhao Duplicator 7
+  machine: wanhao/duplicator-7
+  note: The packing list in Monoprice's manual says Duplicator 7, and All3DP calls the two identical.
+  sources: [ mm-21824, a3-minisla ]
+released:
+  value: 2017
+  display: "2017"
+  confidence: sourced
+  sources: [ mm-21824 ]
+  note: From the manual, dated 3 November 2017.
+discontinued:
+  value: 2020
+  display: By July 2020
+  confidence: sourced
+  sources: [ mp-21824 ]
+price:
+  value: 499.99
+  display: US$499.99
+  unit: USD
+  confidence: sourced
+  sources: [ a3-minisla ]
+  note: List price US$399.99 and sale price US$149.99 in July 2020.
+successor: mini-deluxe-sla
+kinematics: resin-vat
+process: resin-lcd
+frame: Steel case with a lift-off hood
+key_facts:
+  - value: 121 × 68 × 180
+    label: build volume, mm
+  - value: Wanhao
+    label: the real maker
+  - value: "21824"
+    label: Monoprice item number
+specs:
+  build_volume:
+    value: { x: 121, y: 68, z: 180 }
+    display: 121 × 68 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [ a3-minisla ]
+  resin:
+    value: 405 nm resin
+    confidence: sourced
+    sources: [ a3-minisla ]
+  light_source:
+    value: UV lamp through an LCD
+    confidence: sourced
+    sources: [ mm-21824 ]
+  wavelength:
+    value: 405
+    display: 405 nm
+    unit: nm
+    confidence: sourced
+    sources: [ a3-minisla ]
+  layer_height:
+    value: 0.02 mm at the finest
+    confidence: sourced
+    sources: [ a3-minisla ]
+    note: Wanhao gives 0.035 mm for the Duplicator 7.
+  connectivity:
+    value: HDMI for the picture and USB for control
+    confidence: sourced
+    sources: [ mm-21824 ]
+workflow:
+  - step: Slicer
+    text: Creation Workshop on a computer that stays connected.
+    alive: true
+  - step: Printing
+    text: The computer sends each layer over HDMI and moves the Z axis over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mm-21824
+    title: "Monoprice: MP Mini SLA manual, November 2017 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/21824_Manual_171103.pdf
+    kind: manufacturer
+    date: "2017-11-03"
+    note: The cover says MP Cadet LCD Resin Printer. Read 2026-12-24.
+  - id: a3-minisla
+    title: "All3DP: Monoprice Mini SLA (archived)"
+    url: https://web.archive.org/web/20190922075907/https://all3dp.com/1/monoprice-mini-sla-3d-printer-review/
+    kind: review
+    date: "2018"
+    note: Read 2026-12-24.
+  - id: mp-21824
+    title: "Monoprice: MP Mini SLA, item 21824 product page (archived)"
+    url: https://web.archive.org/web/20200712093616/https://www.monoprice.com/product?p_id=21824
+    kind: listing
+    date: "2020-07-12"
+    note: Marked as discontinued. Read 2026-12-24.

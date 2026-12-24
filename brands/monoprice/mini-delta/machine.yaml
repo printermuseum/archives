@@ -1,0 +1,142 @@
+id: mini-delta
+brand: monoprice
+name: MP Mini Delta
+aliases:
+  - Mini Delta
+  - Monoprice 21666
+tagline: The US$160 delta printer that began on Indiegogo
+summary: >-
+  A small assembled delta printer, item 21666. Monoprice first sold it through Indiegogo in May 2017 for US$159 and
+  US$169. The case is steel and aluminium, the bed is heated, and it levels itself. The build volume is a cylinder 110
+  mm across and 120 mm tall. Malyan makes it as the M300. Monoprice later used the same item number for the V2, which
+  is a different printer made by Weedo.
+built_on:
+  relation: rebrand
+  name: Malyan M300
+  note: Malyan's own shop sells the M300 and lists its parts and print sheets for the MP Mini Delta.
+  sources: [ ml-shop, mm-21666 ]
+released:
+  value: 2017
+  display: May 2017 on Indiegogo
+  confidence: sourced
+  sources: [ had-delta ]
+  note: Delivery was planned for August 2017, the month on the manual.
+price:
+  value: 159
+  display: US$159, May 2017
+  unit: USD
+  confidence: sourced
+  sources: [ had-delta ]
+  note: The first offer; the next was US$169. Monoprice asked US$159.99 in July 2019.
+successor: mini-delta-v2
+kinematics: delta
+frame: Steel and aluminium
+key_facts:
+  - value: "⌀110 × 120"
+    label: build volume, mm
+  - value: US$159
+    label: first price
+  - value: Malyan
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 110, y: 110, z: 120 }
+    display: "⌀110 × 120 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mp-21666, a3-delta ]
+    note: A round bed 110 mm across.
+  bed:
+    value: Heated, round
+    confidence: sourced
+    sources: [ mp-21666, a3-delta ]
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources: [ a3-delta, mp-21666 ]
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mp-21666, a3-delta ]
+  max_bed_temp:
+    value: 60
+    display: 60 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ a3-delta ]
+    note: An owner's question on Monoprice's page speaks of higher settings.
+  max_speed:
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ mp-21666 ]
+  layer_height:
+    value: 0.05 mm at the finest
+    confidence: sourced
+    sources: [ mp-21666 ]
+  connectivity:
+    value: Wi-Fi, micro SD card, USB
+    confidence: sourced
+    sources: [ mp-21666, a3-delta ]
+electronics:
+  mainboard:
+    value: Malyan 32-bit board with Wi-Fi
+    confidence: sourced
+    sources: [ had-ces17 ]
+    note: Hackaday calls it a slightly improved Select Mini board.
+electronics_note: >-
+  Reported fault. All3DP says some buyers had trouble with the USB and Wi-Fi connections, while the card slot works.
+workflow:
+  - step: Slicer
+    text: Cura, Repetier-Host or another G-code slicer.
+    alive: true
+  - step: Printing
+    text: G-code from a micro SD card, USB or Wi-Fi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ml-shop
+    title: Malyan Systems shop, product list (JSON)
+    url: https://malyansys.com/products.json
+    kind: manufacturer
+    note: "Lists parts by model: M200, M200 V2, M200 V3 and M300. Read 2026-12-24."
+  - id: mm-21666
+    title: "Monoprice: MP Mini Delta manual, August 2017 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/21666_Manual_170825.pdf
+    kind: manufacturer
+    date: "2017-08-25"
+    note: The slicer chapter says M200 models. Read 2026-12-24.
+  - id: had-delta
+    title: "Hackaday: the MP Mini Delta on Indiegogo"
+    url: https://hackaday.com/2017/05/17/monoprice-releases-their-mini-delta-printer-on-indiegogo/
+    kind: review
+    date: "2017-05-17"
+    note: Read 2026-12-24.
+  - id: mp-21666
+    title: "Monoprice: MP Mini Delta, item 21666 product page (archived)"
+    url: https://web.archive.org/web/20190715054117/https://www.monoprice.com/product?p_id=21666
+    kind: listing
+    date: "2019-07-15"
+    note: Read 2026-12-24.
+  - id: a3-delta
+    title: "All3DP: Monoprice MP Mini Delta (archived)"
+    url: https://web.archive.org/web/20210502140305/https://all3dp.com/1/monoprice-mini-delta-review-specs/?critical=1
+    kind: review
+    date: "2019-04-09"
+    note: Read 2026-12-24.
+  - id: had-ces17
+    title: "Hackaday: Monoprice at CES 2017"
+    url: https://hackaday.com/2017/01/07/ces2017-monoprice-unveils-expanded-line-of-3d-printers/
+    kind: review
+    date: "2017-01-07"
+    note: Read 2026-12-24.
+  - id: mp-cat18
+    title: "Monoprice: 3D printer category page (archived)"
+    url: https://web.archive.org/web/20180913175958/https://www.monoprice.com/category?c_id=107&cp_id=10724
+    kind: listing
+    date: "2018-09-13"
+    note: Lists every 3D printer on sale that day with its item number. Read 2026-12-24.

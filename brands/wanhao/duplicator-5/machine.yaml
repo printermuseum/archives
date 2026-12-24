@@ -1,0 +1,170 @@
+id: duplicator-5
+brand: wanhao
+name: Duplicator 5
+aliases:
+  - Wanhao D5
+  - Duplicator 5S
+  - Duplicator 5S Mini
+tagline: Wanhao's tall printer for 3 mm filament
+summary: >-
+  Wanhao's large box printer, sold as the Duplicator 5, the steel-framed 5S and the shorter 5S Mini. The 5S prints up
+  to 590 mm tall and uses 3 mm filament. Wanhao claimed up to 300 mm/s and supplied its own slicer, Wanhao Maker. It
+  left the factory without a heated bed; Wanhao later explained how to add one. A bulletin covers shifted layers
+  caused by loose set screws.
+variants:
+  - id: d5
+    name: Duplicator 5
+    differences: The first version. The 3D Printer Wiki says the S in the later names stands for the steel frame.
+    sources: [ wk-d5 ]
+  - id: d5s
+    name: Duplicator 5S
+    differences: Steel frame, up to 590 mm tall prints.
+    sources: [ wh-d5s, wk-d5 ]
+  - id: d5s-mini
+    name: Duplicator 5S Mini
+    differences: The 5S with a build height of 205 mm.
+    sources: [ wh-d5smini ]
+released:
+  confidence: needs-source
+  note: >-
+    The 5S catalogue was archived on 13 May 2015 and the bulletins that cover the 5S are from January 2015. No release
+    date was found.
+price:
+  confidence: needs-source
+  note: Not in the Wanhao catalogues or service bulletins that were read, or on the 3D Printer Wiki page.
+kinematics: other
+kinematics_note: >-
+  Wanhao's catalogue says Core XY. No drawing or photo of the belts was checked, so it is not filed as CoreXY here.
+frame: Steel frame (5S and 5S Mini)
+key_facts:
+  - value: 590 mm
+    label: build height, 5S
+  - value: 3 mm
+    label: filament
+  - value: 300 mm/s
+    label: top speed claimed
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 295, y: 195, z: 590 }
+        display: 295 × 195 × 590 mm
+        sources: [ wh-d5s ]
+      - value: { x: 290, y: 190, z: 590 }
+        display: 290 × 190 × 590 mm
+        sources: [ wh-i3v2-cat ]
+      - value: { x: 305, y: 205, z: 590 }
+        display: 305 × 205 × 590 mm
+        sources: [ wh-d5s ]
+        note: From the comparison chart in the same catalogue.
+    note: >-
+      All three are for the 5S and all are from Wanhao. The 5S Mini is 205 mm tall in its own catalogue and 190 mm in
+      the chart.
+  bed:
+    value: Not heated
+    confidence: sourced
+    sources: [ wh-d5-bed ]
+    note: Wanhao's bulletin says the standard acrylic plate bends at 60 °C, and shows how to add a heated bed.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d5s ]
+  filament:
+    value: 3
+    display: 3.0 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d5s ]
+  max_hotend_temp:
+    value: 230
+    display: 200 to 230 °C (highest recommended)
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d5s ]
+  max_speed:
+    value: 300
+    display: 300 mm/s (range 20 to 300 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources: [ wh-d5s ]
+  layer_height:
+    value: 0.02 to 0.4 mm
+    confidence: sourced
+    sources: [ wh-d5s ]
+  weight:
+    value: 28.8
+    display: 28.8 kg (5S)
+    unit: kg
+    confidence: sourced
+    sources: [ wh-i3v2-cat ]
+    note: 39 kg shipping weight. The 5S Mini is 25 kg in the same chart.
+  footprint:
+    value: 460 × 530 × 830 mm (5S)
+    confidence: sourced
+    sources: [ wh-i3v2-cat ]
+    note: The 5S Mini is 460 × 530 × 480 mm.
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ wh-d5s ]
+electronics:
+  mainboard:
+    value: Board with four motor drivers at 1/16 step
+    confidence: sourced
+    sources: [ wh-d5s ]
+  display:
+    value: 4 × 20 character LCD with a dial
+    confidence: sourced
+    sources: [ wh-d5s ]
+  psu:
+    value: 19 V, 120 W outside adapter
+    confidence: sourced
+    sources: [ wk-d5 ]
+electronics_note: >-
+  Known fault. Wanhao's bulletin OQD00002 of 21 January 2015 says shifted prints on the 5S and 5S Mini come from set
+  screws that have worked loose.
+workflow:
+  - step: Slicer
+    text: Wanhao Maker, from Wanhao. Whether it still runs was not checked.
+    alive: true
+  - step: Printing
+    text: G-code from an SD card or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wk-d5
+    title: "3D Printer Wiki: Wanhao D5 series FAQs"
+    url: https://3dprinterwiki.info/duplicator-5/wanhao-d5-series-faqs/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-d5s
+    title: "Wanhao: Duplicator 5S catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20150513153308/http://www.wanhao3dprinter.com:80/xiazai/D5Srev.A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wh-d5smini
+    title: "Wanhao: Duplicator 5S Mini catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160624224032/http://www.wanhao3dprinter.com/xiazai/D5SMinirev.A.pdf
+    kind: manufacturer
+    note: Also tells the company history. Read 2026-12-24.
+  - id: wh-i3v2-cat
+    title: "Wanhao: Duplicator i3 V2 catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160207202422/http://www.wanhao3dprinter.com:80/xiazai/i3v2_rev.A.pdf
+    kind: manufacturer
+    note: Also has a chart comparing the i3 V2, D4S, D5S Mini and D5S. Read 2026-12-24.
+  - id: wh-d5-bed
+    title: "Wanhao service bulletin OQD00003: adding a heated bed to the D5 series (archived PDF)"
+    url: https://web.archive.org/web/20160624165629/http://www.wanhao3dprinter.com/xiazai/OQD00003.A.pdf
+    kind: manufacturer
+    date: "2015-01-21"
+    note: Read 2026-12-24.
+  - id: wh-d5-shift
+    title: "Wanhao service bulletin OQD00002: shifted prints on the D5S and D5S Mini (archived PDF)"
+    url: https://web.archive.org/web/20160624224049/http://www.wanhao3dprinter.com/xiazai/OQD00002.A.pdf
+    kind: manufacturer
+    date: "2015-01-21"
+    note: Read 2026-12-24.

@@ -1,0 +1,210 @@
+id: maker-select-plus
+brand: monoprice
+name: Maker Select Plus
+aliases:
+  - Monoprice 15711
+  - Monoprice i3 Plus
+tagline: Monoprice's Wanhao Duplicator i3 Plus, item 15711
+summary: >-
+  Monoprice's version of the Wanhao Duplicator i3 Plus, item 15711. It keeps the 200 x 200 x 180 mm build volume of
+  the Maker Select, but the electronics sit under the bed instead of in a separate box, and a colour touch screen
+  replaces the knob. It came in two parts. Wanhao's bed insulation notice for i3 Plus units made before 19 September
+  2016 also covers machines sold under other names.
+built_on:
+  relation: rebrand
+  name: Wanhao Duplicator i3 Plus
+  machine: wanhao/duplicator-i3-plus
+  note: >-
+    All3DP calls it a white-label rebadge. Monoprice's manual lists Cura Wanhao Edition 16.01 as the slicer.
+  sources: [ a3-plus, mm-15711, gh-andrivet ]
+released:
+  value: "2017-04"
+  display: On sale by April 2017
+  confidence: sourced
+  sources: [ mp-21711a ]
+  note: >-
+    It is in the comparison table on a Monoprice page of 26 April 2017 but not in the one of 7 January 2017. The exact
+    day was not found.
+price:
+  value: 399
+  display: US$399.00, October 2017
+  unit: USD
+  confidence: sourced
+  sources: [ mp-15711a ]
+  note: US$289.99 in June 2019. The launch price was not found.
+predecessor: maker-select
+kinematics: cartesian-bed-y
+frame: Folded steel, with the electronics under the bed
+key_facts:
+  - value: 200 × 200 × 180
+    label: build volume, mm
+  - value: "15711"
+    label: Monoprice item number
+  - value: Wanhao
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 180 }
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-15711a, mp-21711a ]
+  bed:
+    value: Heated plate
+    confidence: sourced
+    sources: [ mp-21711a, mm-15711 ]
+  bed_levelling:
+    value: Manual, corner nuts
+    confidence: sourced
+    sources: [ mm-15711 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm brass
+    unit: mm
+    confidence: sourced
+    sources: [ mp-15711a, a3-plus ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-21711a ]
+  extruder:
+    value: Direct drive, single, MK10 type
+    confidence: sourced
+    sources: [ wh-plus-cat ]
+    note: From Wanhao's own i3 Plus catalogue.
+  max_hotend_temp:
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 260
+        display: 260 °C (product page)
+        sources: [ mp-21711a, a3-plus ]
+      - value: 240
+        display: "240 °C (manual: 170 to 240 °C)"
+        sources: [ mm-15711 ]
+  max_bed_temp:
+    value: 70
+    display: 70 °C (range 30 to 70 °C)
+    unit: "°C"
+    confidence: sourced
+    sources: [ mm-15711 ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 150
+        display: 150 mm/s (comparison table)
+        sources: [ mp-21711a, a3-plus ]
+      - value: 70
+        display: 70 mm/s (spec table and manual)
+        sources: [ mp-15711a, mm-15711 ]
+    note: Both numbers are Monoprice's own.
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources: [ mp-15711a ]
+  weight:
+    value: 10
+    display: 10 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mp-15711a, mm-15711 ]
+  footprint:
+    value: 400 × 410 × 400 mm
+    confidence: sourced
+    sources: [ mm-15711, a3-plus ]
+  connectivity:
+    value: Full-size SD card and USB
+    confidence: sourced
+    sources: [ mp-15711a, mm-15711 ]
+electronics:
+  display:
+    value: 3.25 inch colour touch screen
+    confidence: sourced
+    sources: [ a3-plus ]
+  mainboard:
+    value: Wanhao i3 Plus board, 24 V bed
+    confidence: sourced
+    sources: [ wk-plusbed ]
+    note: From the wiki page on the Wanhao machine.
+  psu:
+    value: 100 to 120 V AC, 60 Hz, 3.5 A input
+    confidence: sourced
+    sources: [ mm-15711 ]
+electronics_note: >-
+  Known fault. The bed springs can cut into the bed's circuit board and short it. Wanhao's bulletin covers machines
+  made before 19 September 2016 and the cure is an insulating washer under each spring. The wiki says the notice
+  includes machines sold under other names.
+firmware:
+  mainboard:
+    name: Wanhao i3 Plus firmware (name not given)
+    version: 2.1 (file name)
+    confidence: sourced
+    sources: [ gh-andrivet ]
+    note: >-
+      The collection holds a file named Monoprice-IIIP-i3-Plus-firmware-2.1.zip. Only the file list and README were
+      read.
+workflow:
+  - step: Slicer
+    text: Cura is recommended by Monoprice; Repetier-Host, ReplicatorG and Simplify3D are listed too.
+    alive: true
+  - step: Printing
+    text: G-code from a full-size SD card or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: a3-plus
+    title: "All3DP: Monoprice Maker Select Plus (archived)"
+    url: https://web.archive.org/web/20210502213607/https://all3dp.com/1/monoprice-maker-select-plus-3d-printer-review/?critical=1
+    kind: review
+    date: "2019-03-05"
+    note: Read 2026-12-24.
+  - id: mm-15711
+    title: "Monoprice: Maker Select Plus manual, May 2017 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/15711_Manual_170509.pdf
+    kind: manufacturer
+    date: "2017-05-09"
+    note: Names Cura Wanhao Edition 16.01 as the slicer. Read 2026-12-24.
+  - id: gh-andrivet
+    title: andrivet/Duplicator-i3-Plus-firmware-collection
+    url: https://github.com/andrivet/Duplicator-i3-Plus-firmware-collection
+    kind: community
+    note: Stock firmware for the i3 Plus and its clones. README and file list only. Read 2026-12-24.
+  - id: mp-21711a
+    title: "Monoprice: MP Select Mini V2 black, item 21711 product page (archived)"
+    url: https://web.archive.org/web/20170426201545/https://www.monoprice.com/product?p_id=21711
+    kind: listing
+    date: "2017-04-26"
+    note: Has a full spec table and a table comparing five Monoprice printers. Read 2026-12-24.
+  - id: mp-15711a
+    title: "Monoprice: Maker Select Plus, item 15711 product page (archived)"
+    url: https://web.archive.org/web/20171030003218/https://www.monoprice.com/product?p_id=15711
+    kind: listing
+    date: "2017-10-30"
+    note: Read 2026-12-24.
+  - id: wh-plus-cat
+    title: "Wanhao: Duplicator i3 Plus catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20160804052757/http://www.wanhao3dprinter.com:80/xiazai/i3plus_catalogue.rev.A.pdf
+    kind: manufacturer
+    date: "2016"
+    note: Also gives an overall size for the D6. Read 2026-12-24.
+  - id: wk-plusbed
+    title: "3D Printer Wiki: Duplicator i3 Plus safety notice, bed"
+    url: https://3dprinterwiki.info/wanhao-i3-safety-notice-bed/
+    kind: community
+    note: Read 2026-12-24.
+  - id: wh-plus-insul
+    title: "Wanhao service bulletin OQD0106002: insulating the i3 Plus bed and springs (archived PDF)"
+    url: https://web.archive.org/web/20170702070517/http://www.wanhao3dprinter.com/xiazai/OQD0106002.A.insulate.pdf
+    kind: manufacturer
+    date: "2016-09-20"
+    note: Read 2026-12-24.
+  - id: mp-15711b
+    title: "Monoprice: Maker Select Plus, item 15711 product page (archived)"
+    url: https://web.archive.org/web/20190604221114/https://www.monoprice.com/product?p_id=15711
+    kind: listing
+    date: "2019-06-04"
+    note: Read 2026-12-24.

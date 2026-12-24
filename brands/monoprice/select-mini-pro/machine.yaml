@@ -1,0 +1,158 @@
+id: select-mini-pro
+brand: monoprice
+name: MP Select Mini Pro
+aliases:
+  - Select Mini V3
+  - MP Select Mini V3
+  - Monoprice 33012
+tagline: The aluminium Select Mini with a probe and a touch screen
+summary: >-
+  The third Select Mini, sold from 2018 as item 33012 for US$249.99. Malyan calls it the M200 V3. The case is brushed
+  aluminium, the heated bed comes off and is held by magnets, a probe on the print head measures the bed, and a 3.3
+  inch touch screen replaces the dial. The build volume stays 120 x 120 x 120 mm, and the hot end is rated to 280 °C.
+built_on:
+  relation: rebrand
+  name: Malyan M200 V3
+  note: >-
+    The same machine with Monoprice's name on it. Malyan's own shop lists the parts as fitting both the M200 and the
+    Select Mini.
+  sources: [ ml-shop ]
+released:
+  value: 2018
+  display: "2018"
+  confidence: sourced
+  sources: [ a3-smpro, tpi-ces18 ]
+  note: Shown at CES in January 2018 as the Select Mini V3. Its manual is dated October 2018.
+price:
+  value: 249.99
+  display: US$249.99 at launch
+  unit: USD
+  confidence: sourced
+  sources: [ a3-smpro ]
+  note: US$199.99 in December 2019 (Monoprice).
+predecessor: select-mini-v2
+kinematics: cartesian-bed-y
+frame: Brushed aluminium body with a single upright tower
+key_facts:
+  - value: 120 × 120 × 120
+    label: build volume, mm
+  - value: 280 °C
+    label: hot end limit
+  - value: Malyan
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 120, y: 120, z: 120 }
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-33012, a3-smpro ]
+  bed:
+    value: Heated aluminium plate, removable, held by magnets
+    confidence: sourced
+    sources: [ mm-33012, a3-smpro ]
+    note: All3DP thought the heater covers only the middle of the plate, judging from pictures.
+  bed_levelling:
+    value: Automatic, with a probe on the print head
+    confidence: sourced
+    sources: [ a3-smpro ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ a3-smpro ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-33012 ]
+  extruder:
+    value: Bowden, single
+    confidence: sourced
+    sources: [ ml-shop, a3-smpro ]
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mm-33012, a3-smpro ]
+  max_bed_temp:
+    value: 70
+    display: 70 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mm-33012, a3-smpro ]
+  max_speed:
+    value: 75
+    display: 75 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ mm-33012, a3-smpro ]
+  layer_height:
+    value: 0.1 to 0.3 mm
+    confidence: sourced
+    sources: [ mm-33012 ]
+  weight:
+    value: 3.8
+    display: 3.8 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mm-33012, a3-smpro ]
+  connectivity:
+    value: Wi-Fi, micro SD card, USB
+    confidence: sourced
+    sources: [ mm-33012 ]
+electronics:
+  display:
+    value: 3.3 inch touch screen
+    confidence: sourced
+    sources: [ mm-33012, a3-smpro ]
+  probe:
+    value: Inductive probe
+    confidence: sourced
+    sources: [ a3-smpro ]
+  psu:
+    value: 12 V adapter
+    confidence: sourced
+    sources: [ mm-33012 ]
+workflow:
+  - step: Slicer
+    text: Cura, Repetier-Host or another G-code slicer.
+    alive: true
+  - step: Printing
+    text: G-code from a micro SD card, USB or Wi-Fi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ml-shop
+    title: Malyan Systems shop, product list (JSON)
+    url: https://malyansys.com/products.json
+    kind: manufacturer
+    note: "Lists parts by model: M200, M200 V2, M200 V3 and M300. Read 2026-12-24."
+  - id: a3-smpro
+    title: "All3DP: Monoprice MP Select Mini Pro (archived)"
+    url: https://web.archive.org/web/20191018110755/https://all3dp.com/1/monoprice-mp-select-mini-pro-review-3d-printer/
+    kind: review
+    date: "2018"
+    note: Read 2026-12-24.
+  - id: tpi-ces18
+    title: "3D Printing Industry: Monoprice launches new 3D printers at CES 2018"
+    url: https://3dprintingindustry.com/news/monoprice-launches-new-3d-printers-ces-2018-127197/
+    kind: review
+    date: "2018-01-10"
+    note: Read 2026-12-24.
+  - id: mm-33012
+    title: "Monoprice: MP Select Mini Pro manual, October 2018 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/33012_Manual_181012.pdf
+    kind: manufacturer
+    date: "2018-10-12"
+    note: Read 2026-12-24.
+  - id: mp-33012
+    title: "Monoprice: MP Select Mini Pro, item 33012 product page (archived)"
+    url: https://web.archive.org/web/20191210115250/https://www.monoprice.com/product?p_id=33012
+    kind: listing
+    date: "2019-12-10"
+    note: Read 2026-12-24.

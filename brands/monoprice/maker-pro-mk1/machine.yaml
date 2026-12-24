@@ -1,0 +1,132 @@
+id: maker-pro-mk1
+brand: monoprice
+name: MP Maker Pro Mk.1
+aliases:
+  - Monoprice 33013
+tagline: Monoprice's Wanhao Duplicator 9, the 300 mm size
+summary: >-
+  A large bed-slinger, item 33013, sold from the summer of 2018. It is the 300 mm size of Wanhao's Duplicator 9. The
+  build volume is 300 x 300 x 400 mm. It has a heated aluminium bed, an all-metal hot end, a touch screen, and resumes
+  after a power cut. The manual names an MK12 extruder, while Wanhao's brochure for the D9 says MK10. Monoprice had
+  stopped selling it by November 2020.
+built_on:
+  relation: rebrand
+  name: Wanhao Duplicator 9
+  machine: wanhao/duplicator-9
+  note: All3DP calls it a rebadged Duplicator 9 and says the specs are identical.
+  sources: [ a3-mk1 ]
+released:
+  confidence: disputed
+  values:
+    - value: "2018-06"
+      display: June 2018 (spec list)
+      sources: [ a3-mk1 ]
+    - value: "2018-07"
+      display: July 2018 (text)
+      sources: [ a3-mk1 ]
+  note: All3DP gives both. The manual is dated 5 June 2018.
+discontinued:
+  value: 2020
+  display: By November 2020
+  confidence: sourced
+  sources: [ mp-33013 ]
+price:
+  value: 399.99
+  display: US$399.99, 2020
+  unit: USD
+  confidence: sourced
+  sources: [ mp-33013 ]
+  note: The last price shown, not the launch price.
+kinematics: cartesian-bed-y
+frame: Aluminium, open
+key_facts:
+  - value: 300 × 300 × 400
+    label: build volume, mm
+  - value: Wanhao
+    label: the real maker
+  - value: "33013"
+    label: Monoprice item number
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 400 }
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-33013, a3-mk1 ]
+  bed:
+    value: Heated aluminium plate
+    confidence: sourced
+    sources: [ mm-33013 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ a3-mk1 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-33013 ]
+  extruder:
+    value: MK12
+    confidence: sourced
+    sources: [ mm-33013 ]
+  hotend:
+    value: All-metal
+    confidence: sourced
+    sources: [ mm-33013 ]
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mm-33013, a3-mk1 ]
+    note: Wanhao's brochure for the D9 says 300 °C.
+  max_speed:
+    value: 70
+    display: 70 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ mm-33013, a3-mk1 ]
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources: [ mm-33013 ]
+  weight:
+    value: 20
+    display: 20 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mm-33013, a3-mk1 ]
+electronics:
+  display:
+    value: Touch screen
+    confidence: sourced
+    sources: [ a3-mk1 ]
+workflow:
+  - step: Slicer
+    text: Cura, Repetier-Host or Simplify3D.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: a3-mk1
+    title: "All3DP: Monoprice Maker Pro Mk.1 (archived)"
+    url: https://web.archive.org/web/20210501225755/https://all3dp.com/1/monoprice-maker-pro-mk-1-review-3d-printer/?critical=1
+    kind: review
+    date: "2019-05-12"
+    note: Read 2026-12-24.
+  - id: mp-33013
+    title: "Monoprice: MP Maker Pro Mk.1, item 33013 product page (archived)"
+    url: https://web.archive.org/web/20201112015834/https://www.monoprice.com/product?p_id=33013
+    kind: listing
+    date: "2020-11-12"
+    note: Marked as discontinued. Read 2026-12-24.
+  - id: mm-33013
+    title: "Monoprice: MP Maker Pro Mk.1 manual, June 2018 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/33013_Manual_180605.pdf
+    kind: manufacturer
+    date: "2018-06-05"
+    note: Read 2026-12-24.

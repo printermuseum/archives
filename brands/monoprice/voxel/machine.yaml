@@ -1,0 +1,143 @@
+id: voxel
+brand: monoprice
+name: MP Voxel
+aliases:
+  - Monoprice 33820
+  - Monoprice 35880
+  - Monoprice 35881
+tagline: Monoprice's FlashForge Adventurer 3
+summary: >-
+  A closed printer with a 150 x 150 x 150 mm build volume, item 33820, made by FlashForge as the Adventurer 3. It has
+  a camera, Wi-Fi, 8 GB of storage and a small touch screen. The slicer, MP FlashPrint, is FlashForge's with
+  Monoprice's name. Monoprice's manual also prints the build size as 6.9 inches, which does not match 150 mm.
+built_on:
+  relation: rebrand
+  name: FlashForge Adventurer 3
+  machine: flashforge/adventurer-3
+  note: All3DP calls it a rebranded FlashForge Adventurer 3 with FlashForge's slicer.
+  sources: [ a3-voxel ]
+released:
+  value: 2019
+  display: "2019"
+  confidence: sourced
+  sources: [ mm-33820, pc-voxel ]
+  note: The manual is dated 6 February 2019 and PCMag reviewed it on 24 April 2019.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 399.99
+      display: US$399.99, April 2019
+      sources: [ pc-voxel ]
+    - value: 349
+      display: US$349 at first
+      sources: [ a3-voxel ]
+  note: Monoprice asked US$449.99 in January 2021.
+kinematics: cartesian-bed-y
+kinematics_note: The manual does not name the layout.
+frame: Closed plastic case with a door
+key_facts:
+  - value: 150 × 150 × 150
+    label: build volume, mm
+  - value: FlashForge
+    label: the real maker
+  - value: "33820"
+    label: Monoprice item number
+specs:
+  build_volume:
+    value: { x: 150, y: 150, z: 150 }
+    display: 150 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-33820, a3-voxel ]
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [ mm-33820, a3-voxel ]
+  bed_levelling:
+    value: Assisted, from the screen
+    confidence: sourced
+    sources: [ a3-voxel ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-33820 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-33820 ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 100
+        display: 100 mm/s
+        sources: [ mm-33820 ]
+      - value: 60
+        display: 60 mm/s
+        sources: [ a3-voxel ]
+  layer_height:
+    value: 0.05 to 0.4 mm
+    confidence: sourced
+    sources: [ mm-33820 ]
+  weight:
+    value: 9
+    display: 9 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mm-33820 ]
+  footprint:
+    value: 400 × 380 × 405 mm
+    confidence: sourced
+    sources: [ mm-33820 ]
+  connectivity:
+    value: USB stick, Wi-Fi and Ethernet
+    confidence: sourced
+    sources: [ mm-33820 ]
+electronics:
+  display:
+    value: 2.8 inch colour touch screen
+    confidence: sourced
+    sources: [ mm-33820 ]
+  psu:
+    value: 24 V, 6.5 A; 150 W at most
+    confidence: sourced
+    sources: [ mm-33820 ]
+workflow:
+  - step: Slicer
+    text: MP FlashPrint, which is FlashForge's FlashPrint.
+    alive: true
+  - step: Printing
+    text: USB stick, Wi-Fi or Ethernet.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: a3-voxel
+    title: "All3DP: Monoprice MP Voxel hands on (archived)"
+    url: https://web.archive.org/web/20210427022446/https://all3dp.com/1/monoprice-mp-voxel-review-3d-printer-specs/?critical=1
+    kind: review
+    date: "2020-05-14"
+    note: Read 2026-12-24.
+  - id: mm-33820
+    title: "Monoprice: MP Voxel manual, February 2019 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/33820_Manual_190206.pdf
+    kind: manufacturer
+    date: "2019-02-06"
+    note: Uses MP FlashPrint. Read 2026-12-24.
+  - id: pc-voxel
+    title: "PCMag review: Monoprice Voxel"
+    url: https://www.pcmag.com/reviews/monoprice-voxel-3d-printer
+    kind: review
+    date: "2019-04-24"
+    note: Read 2026-12-24.
+  - id: mp-33820
+    title: "Monoprice: MP Voxel, item 33820 product page (archived)"
+    url: https://web.archive.org/web/20210106215415/https://www.monoprice.com/product?p_id=33820
+    kind: listing
+    date: "2021-01-06"
+    note: Read 2026-12-24.

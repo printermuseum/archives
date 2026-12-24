@@ -1,0 +1,128 @@
+id: duplicator-8
+brand: wanhao
+name: Duplicator 8
+aliases:
+  - Wanhao D8
+  - Duplicator 8 Mark I
+tagline: The large Wanhao resin printer from 2018
+summary: >-
+  A larger resin printer from 2018 that prints from a USB stick with Wanhao's own slicer. The sources do not agree on
+  its size. Wanhao's Mark I manual gives an 8.9 inch LCD and a build volume of 192 x 120 x 180 mm. All3DP, writing in
+  May 2018, gave a 12.5 inch LCD and 277 x 156 x 180 mm. The weight differs too: 22 kg against 12 kg.
+released:
+  value: 2018
+  display: "2018"
+  confidence: sourced
+  sources: [ a3-d8 ]
+price:
+  confidence: needs-source
+  note: Wanhao's manual says the price varies by country. All3DP gives none.
+kinematics: resin-vat
+process: resin-lcd
+frame: Steel case with a tilting hood and UV-safe window
+key_facts:
+  - value: 405 nm
+    label: lamp
+  - value: 180 mm
+    label: build height
+  - value: USB stick
+    label: prints without a computer
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 192, y: 120, z: 180 }
+        display: 192 × 120 × 180 mm
+        sources: [ wh-d8-man ]
+      - value: { x: 277, y: 156, z: 180 }
+        display: 277 × 156 × 180 mm
+        sources: [ a3-d8 ]
+        note: Published in May 2018.
+    note: The manual is for the Mark I. All3DP does not say which version it lists.
+  resin:
+    value: 405 nm resin
+    confidence: sourced
+    sources: [ wh-d8-man ]
+  light_source:
+    value: UV lamp through an LCD
+    confidence: sourced
+    sources: [ wh-d8-man ]
+  wavelength:
+    value: 405
+    display: 405 nm
+    unit: nm
+    confidence: sourced
+    sources: [ wh-d8-man ]
+  screen:
+    confidence: disputed
+    values:
+      - value: 8.9 inch LCD
+        sources: [ wh-d8-man ]
+      - value: 12.5 inch LCD
+        sources: [ a3-d8 ]
+  xy_resolution:
+    confidence: disputed
+    values:
+      - value: 0.075 mm
+        sources: [ wh-d8-man ]
+      - value: 0.05 mm
+        sources: [ a3-d8 ]
+  layer_height:
+    value: 0.035 to 0.1 mm
+    confidence: sourced
+    sources: [ wh-d8-man ]
+  max_speed:
+    value: Up to 30 mm per hour
+    confidence: sourced
+    sources: [ wh-d8-man ]
+  bed_levelling:
+    value: Four bolts on the platform holder
+    confidence: sourced
+    sources: [ wh-d8-man ]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 22
+        display: 22 kg
+        sources: [ wh-d8-man ]
+      - value: 12
+        display: 12 kg
+        sources: [ a3-d8 ]
+  connectivity:
+    value: USB stick
+    confidence: sourced
+    sources: [ wh-d8-man ]
+electronics:
+  psu:
+    value: Inside the case, 110 or 250 V
+    confidence: sourced
+    sources: [ wh-d8-man ]
+workflow:
+  - step: Slicer
+    text: Wanhao D8 slicer 1.2.0, for Windows, Mac and Linux.
+    alive: true
+  - step: Printing
+    text: Sliced file on a USB stick, started from the screen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: a3-d8
+    title: "All3DP: Wanhao Duplicator 8 (archived)"
+    url: https://web.archive.org/web/20210508063057/https://all3dp.com/1/wanhao-duplicator-8-3d-printer-review/?critical=1
+    kind: review
+    date: "2018-05-20"
+    note: Read 2026-12-24.
+  - id: wh-d8-man
+    title: "Wanhao: Duplicator 8 Mark I user manual, rev. A 1.9 (PDF)"
+    url: https://www.dropbox.com/s/7ummv4q7hvt3yam/D8MK1revA1.9.pdf?dl=0
+    kind: manufacturer
+    note: On Wanhao's own Dropbox, linked from its site. Read 2026-12-24.
+  - id: wh-d8-dl
+    title: "Wanhao: Duplicator 8 downloads page (archived)"
+    url: https://web.archive.org/web/20181201134145/http://wanhao3dprinter.com/Down/ShowArticle.asp?ArticleID=118
+    kind: manufacturer
+    date: "2018-12-01"
+    note: Read 2026-12-24.

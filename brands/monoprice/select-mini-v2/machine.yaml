@@ -1,0 +1,231 @@
+id: select-mini-v2
+brand: monoprice
+name: MP Select Mini V2
+aliases:
+  - Select Mini V2
+  - Monoprice 21711
+  - Monoprice 15365 (white)
+tagline: Malyan's M200 V2 under Monoprice's name
+summary: >-
+  The second version of Monoprice's small assembled printer, made by Malyan as the M200 V2. It came in black (item
+  21711) and white (item 15365) for US$219.99. It keeps the 120 x 120 x 120 mm build volume. Compared with the V1 it
+  has an all-metal hot end, a cover sheet and insulation on the bed, a second fan for the main board, a 3.7 inch IPS
+  screen, a bigger dial and working Wi-Fi.
+built_on:
+  relation: rebrand
+  name: Malyan M200 V2
+  note: >-
+    The same machine with Monoprice's name on it. Malyan's own shop lists the parts as fitting both the M200 and the
+    Select Mini.
+  sources: [ ml-shop, a3-sm, mm-21711 ]
+released:
+  confidence: disputed
+  values:
+    - value: "2017-01"
+      display: January 2017
+      sources: [ a3-sm ]
+    - value: "2017-04"
+      display: April 2017
+      sources: [ had-ces17 ]
+      note: Hackaday, writing at CES in January 2017, gave April as the date.
+  note: Monoprice's own page was live by 26 April 2017 and its manual is dated 28 March 2017.
+price:
+  value: 219.99
+  display: US$219.99, April 2017
+  unit: USD
+  confidence: sourced
+  sources: [ mp-21711a ]
+  note: Announced at US$200 (Hackaday, January 2017). US$189.99 in January 2019.
+predecessor: select-mini
+successor: select-mini-pro
+kinematics: cartesian-bed-y
+frame: Sheet-metal body with a single upright tower
+key_facts:
+  - value: 120 × 120 × 120
+    label: build volume, mm
+  - value: US$219.99
+    label: price in April 2017
+  - value: Malyan
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 120, y: 120, z: 120 }
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-21711a, mz-sm2 ]
+  bed:
+    value: Heated and insulated, with a stick-on print sheet
+    confidence: sourced
+    sources: [ mp-21711a, a3-sm ]
+  bed_levelling:
+    value: Manual, four screws and a hex key
+    confidence: sourced
+    sources: [ mp-21711a ]
+    note: Monoprice says it is set at the factory.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-21711a ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-21711a ]
+  extruder:
+    value: Bowden, single
+    confidence: sourced
+    sources: [ ml-shop, a3-smpro ]
+  hotend:
+    value: All-metal, a copy of the E3D V6 by All3DP's account
+    confidence: sourced
+    sources: [ mp-21711a, a3-sm ]
+  max_hotend_temp:
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 250
+        display: 250 °C (spec table)
+        sources: [ mp-21711a, mz-sm2 ]
+      - value: 230
+        display: 230 °C (comparison table on the same page)
+        sources: [ mp-21711a, a3-smpro ]
+    note: Monoprice's page gives both numbers.
+  max_bed_temp:
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 60
+        display: 60 °C
+        sources: [ mz-sm2 ]
+      - value: 80
+        display: 80 (printed as +80°F and +27°C)
+        sources: [ mp-21711a ]
+        note: Monoprice's table mixes the units, so what it meant is not clear.
+  max_speed:
+    value: 55
+    display: 55 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ mp-21711a ]
+  layer_height:
+    value: 0.087 mm (high quality), 0.131 mm (normal), 0.2 mm (fast)
+    confidence: sourced
+    sources: [ mp-21711a ]
+    note: The comparison table says 0.1 mm.
+  weight:
+    value: 4.5
+    display: 4.5 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mp-21711a ]
+  footprint:
+    value: 343 × 287 × 190 mm (H × W × D)
+    confidence: sourced
+    sources: [ mp-21711a ]
+  connectivity:
+    value: Micro SD card, micro USB, 2.4 GHz Wi-Fi
+    confidence: sourced
+    sources: [ mp-21711a, mm-21711 ]
+electronics:
+  mainboard:
+    value: Malyan M200 V2 board
+    confidence: sourced
+    sources: [ ml-shop ]
+    note: Malyan's shop sells one main board for the M200 family and names the Select Mini on it.
+  display:
+    value: 3.7 inch IPS colour screen with a rotary dial
+    confidence: sourced
+    sources: [ mp-21711a, mz-sm2 ]
+  psu:
+    value: 12 V adapter, 120 W at most
+    confidence: sourced
+    sources: [ mp-21711a ]
+firmware:
+  mainboard:
+    name: Malyan firmware
+    confidence: needs-source
+    note: >-
+      The community repository EverlastEngineering/Malyan-M200 says it holds Malyan's original source for the V2. Only
+      the README was read. No version number was found.
+workflow:
+  - step: Slicer
+    text: Cura is recommended by Monoprice; Repetier-Host, ReplicatorG and Simplify3D are listed too.
+    alive: true
+  - step: Printing
+    text: G-code from a micro SD card, or over USB. USB and Wi-Fi cannot be used together.
+    alive: true
+  - step: Wi-Fi
+    text: >-
+      Set up with the MP 3D Printer WiFi Connect phone app. Whether the app can still be downloaded was not checked.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: ml-shop
+    title: Malyan Systems shop, product list (JSON)
+    url: https://malyansys.com/products.json
+    kind: manufacturer
+    note: "Lists parts by model: M200, M200 V2, M200 V3 and M300. Read 2026-12-24."
+  - id: a3-sm
+    title: "All3DP: Monoprice MP Select Mini review (archived)"
+    url: https://web.archive.org/web/20190523195407/https://all3dp.com/1/monoprice-mp-select-mini-3d-printer-review/
+    kind: review
+    note: Read 2026-12-24.
+  - id: mm-21711
+    title: "Monoprice: MP Select Mini V2 manual, June 2018 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/21711_Manual_180622.pdf
+    kind: manufacturer
+    date: "2018-06-22"
+    note: The slicer chapter says M200 models. Read 2026-12-24.
+  - id: had-ces17
+    title: "Hackaday: Monoprice at CES 2017"
+    url: https://hackaday.com/2017/01/07/ces2017-monoprice-unveils-expanded-line-of-3d-printers/
+    kind: review
+    date: "2017-01-07"
+    note: Read 2026-12-24.
+  - id: mp-21711a
+    title: "Monoprice: MP Select Mini V2 black, item 21711 product page (archived)"
+    url: https://web.archive.org/web/20170426201545/https://www.monoprice.com/product?p_id=21711
+    kind: listing
+    date: "2017-04-26"
+    note: Has a full spec table and a table comparing five Monoprice printers. Read 2026-12-24.
+  - id: mz-sm2
+    title: "Make: Monoprice Select Mini V2"
+    url: https://makezine.com/products/3dprinters/monoprice-select-mini-v2/
+    kind: review
+    date: "2018"
+    note: Read 2026-12-24.
+  - id: a3-smpro
+    title: "All3DP: Monoprice MP Select Mini Pro (archived)"
+    url: https://web.archive.org/web/20191018110755/https://all3dp.com/1/monoprice-mp-select-mini-pro-review-3d-printer/
+    kind: review
+    date: "2018"
+    note: Read 2026-12-24.
+  - id: mp-21711b
+    title: "Monoprice: MP Select Mini V2 black, item 21711 product page (archived)"
+    url: https://web.archive.org/web/20190123141056/https://www.monoprice.com/product?p_id=21711
+    kind: listing
+    date: "2019-01-23"
+    note: Read 2026-12-24.
+  - id: mp-15365b
+    title: "Monoprice: MP Select Mini V2 white, item 15365 product page (archived)"
+    url: https://web.archive.org/web/20180214101441/https://www.monoprice.com/product?p_id=15365
+    kind: listing
+    date: "2018-02-14"
+    note: Read 2026-12-24.
+  - id: mm-21711b
+    title: "Monoprice: MP Select Mini V2 manual, May 2022 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/21711_Manual_220505.pdf
+    kind: manufacturer
+    date: "2022-05-05"
+    note: Read 2026-12-24.
+  - id: mp-cat18
+    title: "Monoprice: 3D printer category page (archived)"
+    url: https://web.archive.org/web/20180913175958/https://www.monoprice.com/category?c_id=107&cp_id=10724
+    kind: listing
+    date: "2018-09-13"
+    note: Lists every 3D printer on sale that day with its item number. Read 2026-12-24.

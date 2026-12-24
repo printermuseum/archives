@@ -1,0 +1,114 @@
+id: duplicator-i3-plus
+brand: powerspec
+name: Duplicator i3 Plus
+aliases:
+  - PowerSpec i3 Plus
+tagline: Wanhao's Duplicator i3 Plus, sold by Micro Center
+summary: >-
+  The Wanhao Duplicator i3 Plus as sold under Micro Center's PowerSpec name. The manual on the PowerSpec site says
+  Powered by Wanhao, Duplicator I3 Plus on its cover. The electronics are under the bed and it has a touch screen. The
+  build volume is 200 x 200 x 180 mm.
+built_on:
+  relation: rebrand
+  name: Wanhao Duplicator i3 Plus
+  machine: wanhao/duplicator-i3-plus
+  note: The cover of the PowerSpec manual says Powered by Wanhao and gives Wanhao's model name.
+  sources: [ ps-plus-man ]
+released:
+  confidence: needs-source
+  note: The manual was on the PowerSpec site by 20 August 2018. The first date on sale was not found.
+price:
+  confidence: needs-source
+  note: >-
+    No Micro Center listing for it could be read. The live site refuses automated readers and the archive searches
+    failed.
+kinematics: cartesian-bed-y
+frame: Folded steel
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 180 }
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  bed:
+    value: Heated plate with a print mat
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  bed_levelling:
+    value: Manual, corner screws
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  max_hotend_temp:
+    value: 240
+    display: 240 °C (range 170 to 240 °C)
+    unit: "°C"
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  max_bed_temp:
+    value: 70
+    display: 70 °C (range 30 to 70 °C)
+    unit: "°C"
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  max_speed:
+    value: 70
+    display: 70 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  weight:
+    value: 10
+    display: 10 kg
+    unit: kg
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  footprint:
+    value: 400 × 410 × 400 mm
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  connectivity:
+    value: SD card and mini USB
+    confidence: sourced
+    sources: [ ps-plus-man ]
+electronics:
+  display:
+    value: Touch screen
+    confidence: sourced
+    sources: [ ps-plus-man ]
+  psu:
+    value: 100 to 240 V AC, 3.5 A input
+    confidence: sourced
+    sources: [ ps-plus-man ]
+workflow:
+  - step: Slicer
+    text: Cura Edition 15.04 is named in the manual.
+    alive: true
+  - step: Printing
+    text: G-code from the memory card. The manual says USB is for expert users.
+    alive: true
+workflow_note: The PowerSpec support files are gone from powerspec.com. Copies are in the Internet Archive.
+model:
+  status: wanted
+sources:
+  - id: ps-plus-man
+    title: "PowerSpec: Duplicator i3 Plus user manual (archived PDF)"
+    url: https://web.archive.org/web/20180820110718/http://powerspec.com:80/support/3DPrinters/i3plus/I3-Plus_UserManual.pdf
+    kind: manufacturer
+    note: The cover says Powered by Wanhao, Duplicator i3 Plus. Read 2026-12-24.

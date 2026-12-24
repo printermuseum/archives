@@ -1,0 +1,158 @@
+id: ultra-3d
+brand: powerspec
+name: Ultra 3D
+aliases:
+  - PowerSpec Ultra
+  - Micro Center 705640
+tagline: The touch-screen PowerSpec, built from FlashForge Dreamer parts
+summary: >-
+  A dual-extruder printer from Micro Center with a colour touch screen, Wi-Fi and a closed case with a clear door and
+  hood. The build volume is 225 x 145 x 150 mm. It is FlashForge hardware: the software is FlashForge's, renamed
+  PowerPrint, and the Wi-Fi chapter of the manual still calls the printer Dreamer. An owner's repository describes a
+  Creator-type body with Dreamer electronics and hot end.
+built_on:
+  relation: derived
+  name: FlashForge Dreamer
+  machine: flashforge/dreamer
+  note: >-
+    The manual says Dreamer in three places and Micro Center lists the software as Flashforge PowerPrint. Owners
+    report a Creator Pro body around the Dreamer electronics, so no single FlashForge model matches it.
+  sources: [ ps-ultra-man, mc-ultra, gh-moon, gh-ultra ]
+released:
+  value: 2016
+  display: On sale by 2016
+  confidence: sourced
+  sources: [ ps-ultra-man ]
+  note: The manual was on the PowerSpec site by 4 June 2016. An exact date was not found.
+price:
+  value: 639.99
+  display: US$639.99 list, US$409.59 on sale, December 2017
+  unit: USD
+  confidence: sourced
+  sources: [ mc-ultra ]
+  note: The launch price was not found.
+predecessor: 3d-pro
+kinematics: cartesian-bed-z
+kinematics_note: The bed moves in Z only and the head moves in X and Y.
+frame: Closed steel case, with a clear acrylic door and hood
+key_facts:
+  - value: 225 × 145 × 150
+    label: build volume, mm
+  - value: "2"
+    label: extruders
+  - value: FlashForge
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 225, y: 145, z: 150 }
+    display: 225 × 145 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mc-ultra ]
+    note: "Micro Center gives inches: 8.9 x 5.7 x 5.9."
+  bed:
+    value: Heated aluminium plate with a thin polyimide film
+    confidence: sourced
+    sources: [ ps-ultra-man ]
+  bed_levelling:
+    value: Manual, three screws, with steps on the screen
+    confidence: sourced
+    sources: [ ps-ultra-man ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, two nozzles
+    unit: mm
+    confidence: sourced
+    sources: [ mc-ultra ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mc-ultra ]
+  extruder:
+    value: Direct drive, dual, on the print head
+    confidence: sourced
+    sources: [ mc-ultra, ps-ultra-man ]
+  max_hotend_temp:
+    confidence: needs-source
+    note: No limit is given in the manual or on the store page.
+  max_bed_temp:
+    confidence: needs-source
+    note: No limit is given in the manual or on the store page.
+  max_speed:
+    confidence: needs-source
+    note: The manual suggests 60 to 80 mm/s for printing. No limit is given.
+  layer_height:
+    value: 0.1 to 0.5 mm
+    confidence: sourced
+    sources: [ mc-ultra ]
+  weight:
+    value: 14.5
+    display: 14.5 kg (32 lb)
+    unit: kg
+    confidence: sourced
+    sources: [ mc-ultra ]
+  footprint:
+    value: 480 × 338 × 386 mm (18.9 × 13.3 × 15.2 in)
+    confidence: sourced
+    sources: [ mc-ultra ]
+    note: The same figures as the 3D Pro page.
+  connectivity:
+    value: SD card, USB, Wi-Fi
+    confidence: sourced
+    sources: [ ps-ultra-man, mc-ultra ]
+    note: The SD card cannot be used while Wi-Fi is on. The manual says Wi-Fi, if equipped.
+electronics:
+  mainboard:
+    value: FlashForge Inventor-type board
+    confidence: sourced
+    sources: [ gh-ultra ]
+    note: From an owner's README. No FlashForge or PowerSpec paper names it.
+  mcu:
+    value: STM32F407
+    confidence: sourced
+    sources: [ gh-moon, gh-ultra ]
+  display:
+    value: Colour touch screen
+    confidence: sourced
+    sources: [ mc-ultra, ps-ultra-man ]
+  psu:
+    value: 100 to 240 V AC input
+    confidence: sourced
+    sources: [ mc-ultra ]
+    note: The store page says 100 W, which looks low for this machine.
+workflow:
+  - step: Slicer
+    text: PowerPrint, FlashForge's FlashPrint under another name.
+    alive: true
+  - step: Printing
+    text: From an SD card, over USB, or over Wi-Fi.
+    alive: true
+workflow_note: The PowerSpec support files are gone from powerspec.com. Copies are in the Internet Archive.
+model:
+  status: wanted
+sources:
+  - id: ps-ultra-man
+    title: "PowerSpec: PowerSpec Ultra 3D printer manual (archived PDF)"
+    url: https://web.archive.org/web/20160604052852/http://powerspec.com/support/3DPrinters/PowerSpecUltra/PowerSpec_Ultra3DPrinter_Manual.pdf
+    kind: manufacturer
+    note: The Wi-Fi chapter still calls the printer Dreamer. Read 2026-12-24.
+  - id: mc-ultra
+    title: "Micro Center: PowerSpec Ultra 3D Printer (archived)"
+    url: https://web.archive.org/web/20171214130357/http://www.microcenter.com:80/product/448607/-
+    kind: listing
+    date: "2017-12-14"
+    note: SKU 705640, manufacturer part 702423. Read 2026-12-24.
+  - id: gh-moon
+    title: moonglow/FlashForge_Marlin
+    url: https://github.com/moonglow/FlashForge_Marlin
+    kind: community
+    note: >-
+      README only. Its list of supported printers has the FlashForge Dreamer, the PowerSpec Ultra 3D and the Monoprice
+      Inventor 1. Read 2026-12-24.
+  - id: gh-ultra
+    title: DigitalArtifex/powerspec-ultra-klipper
+    url: https://github.com/DigitalArtifex/powerspec-ultra-klipper
+    kind: community
+    note: README only. Read 2026-12-24.

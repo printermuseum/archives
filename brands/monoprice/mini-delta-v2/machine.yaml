@@ -1,0 +1,138 @@
+id: mini-delta-v2
+brand: monoprice
+name: MP Mini Delta V2
+aliases:
+  - Mini Delta V2
+tagline: Same name and item number, different maker
+summary: >-
+  The second Mini Delta, with a manual from February 2021. It keeps item number 21666 but is a different printer from
+  another maker, Weedo of Nanjing. It is a small assembled delta with a build volume 100 mm across and 120 mm tall, a
+  heated bed and Wi-Fi. Weedo keeps the community firmware for it on GitHub. PCMag gave a price of US$199.99.
+built_on:
+  relation: rebrand
+  name: Weedo
+  note: >-
+    Weedo hosts the firmware and the manual uses Weedo's Wiibuilder slicer. No Weedo model name for it was found.
+  sources: [ gh-weedo-md2, mm-21666b ]
+released:
+  value: 2021
+  display: "2021"
+  confidence: sourced
+  sources: [ mm-21666b ]
+  note: From the date on the manual, 24 February 2021.
+price:
+  value: 199.99
+  display: US$199.99
+  unit: USD
+  confidence: sourced
+  sources: [ pc-delta2 ]
+  note: The list price in the PCMag review.
+predecessor: mini-delta
+kinematics: delta
+frame: Steel and anodised aluminium, open on three sides
+key_facts:
+  - value: "⌀100 × 120"
+    label: build volume, mm
+  - value: US$199.99
+    label: list price
+  - value: Weedo
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 100, y: 100, z: 120 }
+    display: "⌀100 × 120 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ mm-21666b ]
+    note: A round bed. The V1 is 110 mm across.
+  bed:
+    value: Heated, round
+    confidence: sourced
+    sources: [ mm-21666b ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-21666b ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mm-21666b ]
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mm-21666b ]
+  max_bed_temp:
+    value: 50
+    display: 50 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mm-21666b ]
+  max_speed:
+    value: 150
+    display: 150 mm/s (range 20 to 150 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources: [ mm-21666b ]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 3.6
+        display: 3.6 kg
+        sources: [ mm-21666b ]
+      - value: 1.8
+        display: 4 pounds (about 1.8 kg)
+        sources: [ pc-delta2 ]
+  footprint:
+    value: 230 × 215 × 370 mm
+    confidence: sourced
+    sources: [ mm-21666b ]
+  connectivity:
+    value: Wi-Fi and micro SD card
+    confidence: sourced
+    sources: [ mm-21666b ]
+electronics:
+  psu:
+    value: 12 V, 5 A adapter
+    confidence: sourced
+    sources: [ mm-21666b ]
+firmware:
+  mainboard:
+    name: Marlin (Weedo build)
+    version: 2.0.x base
+    confidence: sourced
+    sources: [ gh-weedo-md2 ]
+    note: >-
+      This is what Weedo says of its community version. It cannot be updated from a card; the factory version can.
+workflow:
+  - step: Slicer
+    text: Wiibuilder or Cura.
+    alive: true
+  - step: Printing
+    text: Micro SD card or Wi-Fi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gh-weedo-md2
+    title: weedo3d/MiniDeltaV2firmware
+    url: https://github.com/weedo3d/MiniDeltaV2firmware
+    kind: manufacturer
+    note: Weedo's own account. README only; no code read. Read 2026-12-24.
+  - id: mm-21666b
+    title: "Monoprice: MP Mini Delta V2 manual, February 2021 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/21666_Manual_210224.pdf
+    kind: manufacturer
+    date: "2021-02-24"
+    note: Uses the Wiibuilder slicer. Read 2026-12-24.
+  - id: pc-delta2
+    title: "PCMag review: Monoprice Mini Delta V2"
+    url: https://www.pcmag.com/reviews/monoprice-mini-delta-v2-3d-printer
+    kind: review
+    note: Read 2026-12-24.

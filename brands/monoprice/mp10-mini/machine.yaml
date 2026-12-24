@@ -1,0 +1,83 @@
+id: mp10-mini
+brand: monoprice
+name: MP10 Mini
+aliases:
+  - Monoprice 34438
+tagline: The MP10 with a 200 mm bed
+summary: >-
+  The smaller MP10, item 34438, sold for US$299.99 in November 2020. It has a 200 x 200 mm heated bed with a magnetic
+  sheet, a touch screen, assisted levelling and resume after a power cut. Malyan sells an MA10 mini with the same
+  features, but no source that was read says the two are the same printer.
+released:
+  value: 2019
+  display: By 2019
+  confidence: sourced
+  sources: [ mp-34438 ]
+  note: Monoprice has a quick guide for it from 9 July 2019. The page that was read is from November 2020.
+price:
+  value: 299.99
+  display: US$299.99, November 2020
+  unit: USD
+  confidence: sourced
+  sources: [ mp-34438 ]
+  note: Not a launch price.
+kinematics: cartesian-bed-y
+frame: Steel frame
+key_facts:
+  - value: 200 × 200
+    label: bed, mm
+  - value: US$299.99
+    label: price in 2020
+  - value: "34438"
+    label: Monoprice item number
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The page gives a 200 × 200 mm bed. The height was not found on it.
+  bed:
+    value: Heated, 200 × 200 mm, with a magnetic sheet
+    confidence: sourced
+    sources: [ mp-34438 ]
+  bed_levelling:
+    value: Assisted
+    confidence: sourced
+    sources: [ mp-34438 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-34438 ]
+  layer_height:
+    value: 0.05 to 0.3 mm
+    confidence: sourced
+    sources: [ mp-34438 ]
+    note: Quoted from the spec tab in an answer on the page.
+  footprint:
+    value: 400 × 460 × 420 mm with the spool arm
+    confidence: sourced
+    sources: [ mp-34438 ]
+    note: From an answer on the page.
+electronics:
+  display:
+    value: Touch screen
+    confidence: sourced
+    sources: [ mp-34438 ]
+workflow:
+  - step: Slicer
+    text: Cura.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mp-34438
+    title: "Monoprice: MP10 Mini, item 34438 product page (archived)"
+    url: https://web.archive.org/web/20201111200633/https://www.monoprice.com/product?p_id=34438
+    kind: listing
+    date: "2020-11-11"
+    note: Read 2026-12-24.
+  - id: ml-shop
+    title: Malyan Systems shop, product list (JSON)
+    url: https://malyansys.com/products.json
+    kind: manufacturer
+    note: "Lists parts by model: M200, M200 V2, M200 V3 and M300. Read 2026-12-24."

@@ -1,0 +1,111 @@
+id: maker-architect
+brand: monoprice
+name: Maker Architect
+aliases:
+  - Architect 3D Printer
+  - Monoprice 13861
+tagline: A single-extruder box printer with a wooden case
+summary: >-
+  A box printer in a laser-cut wooden case, item 13861, with a manual from late 2015. It has one MK-8 extruder and
+  room for a second. The acrylic bed is not heated, so Monoprice recommends it for PLA. The build volume is 225 x 145
+  x 150 mm, the same as Monoprice's older Dual Extrusion printer. No source that was read names the maker.
+released:
+  value: 2015
+  display: "2015"
+  confidence: sourced
+  sources: [ mm-13861 ]
+  note: The manual is dated 11 November 2015. No page that was read gives the first day of sale.
+price:
+  confidence: needs-source
+  note: Not in the manual. Monoprice's comparison tables list the specs and no launch price for it.
+kinematics: cartesian-bed-z
+kinematics_note: The bed moves in Z only and the head moves in X and Y. The manual does not name the layout.
+frame: Laser-cut wood
+key_facts:
+  - value: 225 × 145 × 150
+    label: build volume, mm
+  - value: Wood
+    label: case
+  - value: "13861"
+    label: Monoprice item number
+specs:
+  build_volume:
+    value: { x: 225, y: 145, z: 150 }
+    display: 225 × 145 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-13860a ]
+  bed:
+    value: Acrylic, not heated
+    confidence: sourced
+    sources: [ mm-13861, mp-13860a ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-13860a ]
+  extruder:
+    value: One, MK-8 type; a second can be added
+    confidence: sourced
+    sources: [ mm-13861, mp-13860a ]
+  nozzle:
+    confidence: needs-source
+    note: Not found in the manual or in the comparison table that was read.
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mp-13860a ]
+  max_speed:
+    value: 150
+    display: 150 mm/s (range 40 to 150 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources: [ mp-13860a ]
+  weight:
+    value: 12.7
+    display: 12.7 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mp-13860a ]
+  footprint:
+    value: 468 × 320 × 380 mm
+    confidence: sourced
+    sources: [ mp-13860a ]
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ mm-13861 ]
+electronics:
+  display:
+    value: LCD with five buttons
+    confidence: sourced
+    sources: [ mm-13861 ]
+  psu:
+    value: 350 W
+    confidence: sourced
+    sources: [ mp-13860a ]
+workflow:
+  - step: Slicer
+    text: ReplicatorG is recommended. The manual uses its Replicator settings and saves X3G files.
+    alive: true
+  - step: Printing
+    text: SD card or USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mm-13861
+    title: "Monoprice: Maker Architect manual, November 2015 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/13861_Manual_151111.pdf
+    kind: manufacturer
+    date: "2015-11-11"
+    note: Read 2026-12-24.
+  - id: mp-13860a
+    title: "Monoprice: Maker Select, item 13860 product page (archived)"
+    url: https://web.archive.org/web/20160104212653/http://www.monoprice.com/product?p_id=13860
+    kind: listing
+    date: "2016-01-04"
+    note: Has a table comparing items 13860, 13861 and 11614. Read 2026-12-24.

@@ -1,0 +1,132 @@
+id: duplicator-10
+brand: wanhao
+name: Duplicator 10
+aliases:
+  - Wanhao D10
+tagline: Wanhao's small plastic-cased printer for students
+summary: >-
+  A small printer in a plastic case that Wanhao aimed at students and families. The head moves at the top and the bed
+  moves up and down. The bed is not heated and Wanhao only lists its own PLA for it. The build volume is about 116 x
+  116 x 125 mm. It has a touch screen, one MK12 extruder fed through a Bowden tube, and a honeycomb print surface that
+  bends to release the part. It was on Wanhao's site by October 2018.
+released:
+  value: 2018
+  display: By 2018
+  confidence: sourced
+  sources: [ wh-d10-dl ]
+  note: >-
+    The archive has a Wanhao page for it from 13 October 2018, and the firmware file is dated 26 November 2018. No
+    release date was found.
+price:
+  confidence: needs-source
+  note: Not in Wanhao's catalogue or manual, or on its archived pages.
+kinematics: cartesian-bed-z
+kinematics_note: >-
+  Read from the drawings in Wanhao's catalogue: the head hangs from rods at the top and the bed is on an arm that
+  moves in Z. The text does not name the motion.
+frame: Closed plastic case, open at the front and top
+key_facts:
+  - value: 116 × 116 × 125
+    label: build volume, mm
+  - value: None
+    label: bed heater
+  - value: 6 kg
+    label: weight
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 116, y: 116, z: 125 }
+        display: 116 × 116 × 125 mm (catalogue)
+        sources: [ wh-d10-cat ]
+      - value: { x: 116, y: 116, z: 126 }
+        display: 116 × 116 × 126 mm (manual)
+        sources: [ wh-d10-man ]
+  bed:
+    value: Plastic, not heated, with a honeycomb sheet that bends
+    confidence: sourced
+    sources: [ wh-d10-cat, wh-d10-man ]
+  bed_levelling:
+    value: Levelled at the factory
+    confidence: sourced
+    sources: [ wh-d10-cat, wh-d10-man ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d10-cat ]
+  filament:
+    value: 1.75
+    display: 1.75 mm, PLA only
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d10-cat ]
+  extruder:
+    value: Bowden, single, MK12
+    confidence: sourced
+    sources: [ wh-d10-cat ]
+  max_speed:
+    value: 80
+    display: 80 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ wh-d10-cat, wh-d10-man ]
+  layer_height:
+    value: 0.05 to 0.3 mm
+    confidence: sourced
+    sources: [ wh-d10-cat, wh-d10-man ]
+    note: The manual also has a line that says 0.1 to 0.4 mm.
+  weight:
+    value: 6
+    display: 6 kg
+    unit: kg
+    confidence: sourced
+    sources: [ wh-d10-man ]
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ wh-d10-cat, wh-d10-man ]
+electronics:
+  display:
+    value: Touch screen
+    confidence: sourced
+    sources: [ wh-d10-cat ]
+  psu:
+    value: 12 V, 5.42 A, 65 W adapter
+    confidence: sourced
+    sources: [ wh-d10-man ]
+firmware:
+  mainboard:
+    name: Wanhao D10 firmware
+    version: 0.1.013 (26 November 2018)
+    confidence: sourced
+    sources: [ wh-d10-dl ]
+    note: Version and date are read from the file name.
+workflow:
+  - step: Slicer
+    text: Cura, Wanhao edition 18.04, or Repetier-Host.
+    alive: true
+  - step: Printing
+    text: G-code from an SD card or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: wh-d10-dl
+    title: "Wanhao: Duplicator 10 downloads page (archived)"
+    url: https://web.archive.org/web/20210413011118/http://wanhao3dprinter.com/Down/ShowArticle.asp?ArticleID=191
+    kind: manufacturer
+    date: "2021-04-13"
+    note: Read 2026-12-24.
+  - id: wh-d10-cat
+    title: "Wanhao: Duplicator 10 catalogue, rev. A (PDF)"
+    url: https://www.dropbox.com/s/uqp3gdywo5sftqs/D10Catalogue.REV.A.pdf?dl=0
+    kind: manufacturer
+    note: On Wanhao's own Dropbox, linked from its site. Read 2026-12-24.
+  - id: wh-d10-man
+    title: "Wanhao: Duplicator 10 user manual, rev. 1.2 (PDF)"
+    url: https://www.dropbox.com/s/93xvumxvtbrabcd/D10ManualREV1.2.pdf?dl=0
+    kind: manufacturer
+    note: On Wanhao's own Dropbox, linked from its site. Read 2026-12-24.

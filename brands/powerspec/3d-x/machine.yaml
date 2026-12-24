@@ -1,0 +1,137 @@
+id: 3d-x
+brand: powerspec
+name: 3D X
+aliases:
+  - PowerSpec X
+  - PowerSpec 3D X Dual Extruder Printer
+  - Micro Center 225946
+tagline: FlashForge's Creator X, sold at Micro Center
+summary: >-
+  The first PowerSpec 3D printer, on sale at Micro Center by July 2014. It is a dual-extruder machine in a steel case
+  with a 6 mm heated aluminium bed and a 225 x 145 x 150 mm build volume. It is FlashForge's Creator X: the PowerSpec
+  manual still uses that name in its levelling chapter. The later 3D Pro adds a clear door and hood.
+built_on:
+  relation: rebrand
+  name: FlashForge Creator X
+  machine: flashforge/creator-x
+  note: >-
+    The PowerSpec manual says Creator X twice where it should say PowerSpec. No source read ties it to Qidi.
+  sources: [ ps-x-man ]
+released:
+  value: 2014
+  display: On sale by July 2014
+  confidence: sourced
+  sources: [ mc-x ]
+  note: Listed on 5 July 2014. An earlier date was not found.
+price:
+  confidence: needs-source
+  note: The archived Micro Center pages of 2014 and 2015 hide the price.
+successor: 3d-pro
+kinematics: cartesian-bed-z
+kinematics_note: The bed moves in Z only and the head moves in X and Y, as in the MakerBot Replicator.
+frame: Steel case with closed back and bottom panels
+key_facts:
+  - value: 225 × 145 × 150
+    label: build volume, mm
+  - value: "2"
+    label: extruders
+  - value: FlashForge
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 225, y: 145, z: 150 }
+    display: 225 × 145 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mc-x ]
+  bed:
+    value: Heated aluminium plate, 6 mm thick
+    confidence: sourced
+    sources: [ mc-x ]
+  bed_levelling:
+    value: Manual, three knobs, with a guide on the screen
+    confidence: sourced
+    sources: [ ps-x-man ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, two nozzles
+    unit: mm
+    confidence: sourced
+    sources: [ mc-x ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mc-x ]
+  extruder:
+    value: Direct drive, dual, MK8
+    confidence: sourced
+    sources: [ mc-x ]
+  max_hotend_temp:
+    confidence: needs-source
+    note: The manual heats the nozzles to 220 °C. No limit is given.
+  max_bed_temp:
+    confidence: needs-source
+    note: The manual heats the bed to 110 or 115 °C for ABS. No limit is given.
+  layer_height:
+    value: 0.1 to 0.5 mm
+    confidence: sourced
+    sources: [ mc-x ]
+  weight:
+    value: 14.5
+    display: 14.5 kg (32 lb)
+    unit: kg
+    confidence: sourced
+    sources: [ mc-x ]
+  footprint:
+    value: 480 × 338 × 386 mm (18.9 × 13.3 × 15.2 in)
+    confidence: sourced
+    sources: [ mc-x ]
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ mc-x ]
+electronics:
+  display:
+    value: LCD with touch-type buttons
+    confidence: sourced
+    sources: [ mc-x ]
+  psu:
+    value: 100 to 240 V AC, 350 W
+    confidence: sourced
+    sources: [ mc-x ]
+firmware:
+  mainboard:
+    name: Factory firmware or Sailfish
+    confidence: sourced
+    sources: [ ps-x-man ]
+    note: The manual gives one levelling method for each.
+workflow:
+  - step: Slicer
+    text: ReplicatorG 0040, set to The Replicator Dual. The manual says it came on the card.
+    alive: true
+  - step: Printing
+    text: S3G or X3G files from an SD card, or over USB.
+    alive: true
+workflow_note: The PowerSpec support files are gone from powerspec.com. Copies are in the Internet Archive.
+model:
+  status: wanted
+sources:
+  - id: ps-x-man
+    title: "PowerSpec: PowerSpec X 3D printer manual (archived PDF)"
+    url: https://web.archive.org/web/20150504051634/http://www.powerspec.com/support/3DPrinters/PowerSpecX/PowerSpecX_3D_Printer_Manual.pdf
+    kind: manufacturer
+    note: The levelling chapter still calls the printer Creator X. Read 2026-12-24.
+  - id: mc-x
+    title: "Micro Center: PowerSpec 3D X Dual Extruder Printer (archived)"
+    url: https://web.archive.org/web/20140705134642/http://www.microcenter.com:80/product/432552/3D_X_Dual_Extruder_Printer
+    kind: listing
+    date: "2014-07-05"
+    note: SKU 225946, manufacturer part 214338. The price is hidden. Read 2026-12-24.
+  - id: ps-index
+    title: "PowerSpec: 3D printers page (archived)"
+    url: https://web.archive.org/web/20150129012918/http://www.powerspec.com:80/3D_printers/3Dindex.phtml
+    kind: manufacturer
+    date: "2015-01-29"
+    note: Read 2026-12-24.

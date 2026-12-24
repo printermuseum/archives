@@ -1,0 +1,197 @@
+id: select-mini
+brand: monoprice
+name: MP Select Mini V1
+aliases:
+  - MP Select Mini
+  - Select Mini V1
+  - Monoprice 15365
+tagline: The US$200 assembled printer from 2016
+summary: >-
+  A small assembled printer that Monoprice sold for about US$200 from May 2016, item 15365. It is a Malyan M200 with
+  Monoprice's name on it. It has a 120 x 120 x 120 mm build volume, a heated bed, a 32-bit board and a colour screen.
+  All3DP and Hackaday both measured or saw hot-end temperature swings. The V2 replaced it in 2017 and changed the hot
+  end, the bed cover and the cooling.
+built_on:
+  relation: rebrand
+  name: Malyan M200
+  note: >-
+    The same machine with Monoprice's name on it. Malyan's own shop lists the parts as fitting both the M200 and the
+    Select Mini.
+  sources: [ a3-sm, ml-shop, had-ces17, mm-15365 ]
+released:
+  value: "2016-05"
+  display: May 2016
+  confidence: sourced
+  sources: [ had-sm ]
+  note: Hackaday says Monoprice listed it in late May 2016. The first manual is dated 15 April 2016.
+discontinued:
+  value: 2017
+  display: 2017, when the V2 replaced it
+  confidence: sourced
+  sources: [ a3-sm ]
+  note: >-
+    All3DP says the V2 came in January 2017 and the V1 is no longer sold. Monoprice then used the same item number for
+    the white V2.
+price:
+  value: 200
+  display: US$200, 2016
+  unit: USD
+  confidence: sourced
+  sources: [ had-sm ]
+  note: US$199.99 list and US$179.99 on sale on 28 November 2016 (Monoprice).
+successor: select-mini-v2
+kinematics: cartesian-bed-y
+frame: Sheet-metal body with a single upright tower
+key_facts:
+  - value: 120 × 120 × 120
+    label: build volume, mm
+  - value: US$200
+    label: price in 2016
+  - value: Malyan
+    label: the real maker
+specs:
+  build_volume:
+    value: { x: 120, y: 120, z: 120 }
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-15365a, had-sm ]
+  bed:
+    value: Heated, aluminium on a circuit board heater, with tape on top
+    confidence: sourced
+    sources: [ had-sm, a3-sm ]
+  bed_levelling:
+    value: Manual, four screws and a hex key
+    confidence: sourced
+    sources: [ a3-sm ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm brass
+    unit: mm
+    confidence: sourced
+    sources: [ mp-15365a, had-sm ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ mp-15365a, a3-sm ]
+  extruder:
+    value: Bowden, single
+    confidence: sourced
+    sources: [ ml-shop, a3-smpro ]
+    note: Monoprice sells one Bowden tube for the V1, V2 and Pro.
+  max_hotend_temp:
+    value: 230
+    display: 230 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ mp-15365a, mp-13860b ]
+  max_bed_temp:
+    confidence: needs-source
+    note: Not on the archived product page, in the comparison tables or in the two reviews that were read.
+  max_speed:
+    value: 55
+    display: 55 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [ mp-15365a, had-sm ]
+  layer_height:
+    value: 0.1 mm at the finest
+    confidence: sourced
+    sources: [ mp-15365a, had-sm ]
+  weight:
+    value: 4.5
+    display: 4.5 kg
+    unit: kg
+    confidence: sourced
+    sources: [ mp-15365a ]
+  footprint:
+    value: 343 × 287 × 190 mm (H × W × D)
+    confidence: sourced
+    sources: [ mp-15365a ]
+  connectivity:
+    value: Micro SD card and micro USB
+    confidence: sourced
+    sources: [ mp-15365a ]
+    note: All3DP says the board has Wi-Fi that was switched off.
+electronics:
+  mainboard:
+    value: Malyan 32-bit board
+    confidence: sourced
+    sources: [ had-sm, ml-shop ]
+  mcu:
+    value: STM32F103 (ARM Cortex-M3)
+    confidence: sourced
+    sources: [ had-sm ]
+  drivers:
+    value: HH4988, on the board
+    confidence: sourced
+    sources: [ had-sm ]
+  display:
+    value: Colour screen with a rotary dial
+    confidence: sourced
+    sources: [ had-sm, mp-15365a ]
+  psu:
+    value: 12 V adapter, 120 W at most
+    confidence: sourced
+    sources: [ mp-15365a ]
+electronics_note: >-
+  Reported faults. Hackaday saw the hot end swing about 5 °C each way while printing, and the one small fan does
+  little for cooling. All3DP had the same kind of swings and its power adapter died within 12 hours.
+workflow:
+  - step: Slicer
+    text: Cura is recommended by Monoprice; Repetier-Host, ReplicatorG and Simplify3D are listed too.
+    alive: true
+  - step: Printing
+    text: G-code from a micro SD card or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: a3-sm
+    title: "All3DP: Monoprice MP Select Mini review (archived)"
+    url: https://web.archive.org/web/20190523195407/https://all3dp.com/1/monoprice-mp-select-mini-3d-printer-review/
+    kind: review
+    note: Read 2026-12-24.
+  - id: ml-shop
+    title: Malyan Systems shop, product list (JSON)
+    url: https://malyansys.com/products.json
+    kind: manufacturer
+    note: "Lists parts by model: M200, M200 V2, M200 V3 and M300. Read 2026-12-24."
+  - id: had-ces17
+    title: "Hackaday: Monoprice at CES 2017"
+    url: https://hackaday.com/2017/01/07/ces2017-monoprice-unveils-expanded-line-of-3d-printers/
+    kind: review
+    date: "2017-01-07"
+    note: Read 2026-12-24.
+  - id: mm-15365
+    title: "Monoprice: MP Select Mini manual, May 2017 (PDF)"
+    url: https://downloads.monoprice.com/files/manuals/15365_Manual_170509.pdf
+    kind: manufacturer
+    date: "2017-05-09"
+    note: The slicer chapter says M200 models. Read 2026-12-24.
+  - id: had-sm
+    title: "Hackaday review: Monoprice MP Select Mini"
+    url: https://hackaday.com/2016/06/13/review-monoprice-mp-select-mini-3d-printer/
+    kind: review
+    date: "2016-06-13"
+    note: Read 2026-12-24.
+  - id: mp-15365a
+    title: "Monoprice: MP Select Mini, item 15365 product page (archived)"
+    url: https://web.archive.org/web/20161128104520/http://www.monoprice.com/product?p_id=15365
+    kind: listing
+    date: "2016-11-28"
+    note: Read 2026-12-24.
+  - id: a3-smpro
+    title: "All3DP: Monoprice MP Select Mini Pro (archived)"
+    url: https://web.archive.org/web/20191018110755/https://all3dp.com/1/monoprice-mp-select-mini-pro-review-3d-printer/
+    kind: review
+    date: "2018"
+    note: Read 2026-12-24.
+  - id: mp-13860b
+    title: "Monoprice: Maker Select v2, item 13860 product page (archived)"
+    url: https://web.archive.org/web/20170107150441/https://www.monoprice.com/product?p_id=13860
+    kind: listing
+    date: "2017-01-07"
+    note: Has a table comparing the Select Mini, Maker Select and Ultimate. Read 2026-12-24.

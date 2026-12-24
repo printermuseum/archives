@@ -1,0 +1,183 @@
+id: duplicator-4
+brand: wanhao
+name: Duplicator 4
+aliases:
+  - Wanhao D4
+  - Duplicator 4X
+tagline: The 2013 take on the MakerBot Replicator
+summary: >-
+  A dual-extruder box printer from June 2013, in the style of the MakerBot Replicator. The build volume is 225 x 145 x
+  150 mm and the heated bed goes up to 120 °C. Wanhao said its new extruder made PLA easier to print, and offered the
+  new nozzle free to Duplicator 3 owners. The case came in clear plastic, black plastic or wood. It uses ReplicatorG
+  software.
+built_on:
+  relation: derived
+  name: MakerBot Replicator
+  note: >-
+    3D Printing Industry describes Wanhao's Duplicators as Replicator-style machines. Wanhao's own history says its
+    first printer duplicated the MakerBot Thing-O-Matic.
+  sources: [ tpi-d4 ]
+variants:
+  - id: d4
+    name: Duplicator 4
+    differences: The 2013 version, with a clear, black or wood case.
+    sources: [ wh-d4 ]
+  - id: d4x
+    name: Duplicator 4X
+    differences: Has its own catalogue, with the same size and build volume and the same choice of cases.
+    sources: [ wh-d4x ]
+released:
+  value: "2013-06-18"
+  display: 18 June 2013
+  confidence: sourced
+  sources: [ wh-d5s, wh-d4 ]
+price:
+  confidence: needs-source
+  note: Not in the Wanhao catalogues or service bulletins that were read.
+successor: duplicator-4s
+kinematics: cartesian-bed-z
+kinematics_note: The head moves in X and Y and the bed moves in Z.
+frame: Plastic or plywood box
+key_facts:
+  - value: 225 × 145 × 150
+    label: build volume, mm
+  - value: June 2013
+    label: first sold
+  - value: 120 °C
+    label: bed limit
+specs:
+  build_volume:
+    value: { x: 225, y: 145, z: 150 }
+    display: 225 × 145 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d4 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d4 ]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [ wh-d4 ]
+  bed:
+    value: Heated
+    confidence: sourced
+    sources: [ wh-d4 ]
+  bed_levelling:
+    value: Manual
+    confidence: sourced
+    sources: [ wh-level ]
+  max_hotend_temp:
+    value: 230
+    display: 230 °C (highest recommended)
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d4 ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: "°C"
+    confidence: sourced
+    sources: [ wh-d4 ]
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 40
+        display: 40 mm/s
+        sources: [ wh-d4 ]
+      - value: 80
+        display: "80 mm/s (chart: 30 to 80 mm/s)"
+        sources: [ wh-d5s ]
+    note: Both numbers are from Wanhao catalogues.
+  layer_height:
+    value: 0.1 to 0.5 mm
+    confidence: sourced
+    sources: [ wh-d4 ]
+  footprint:
+    value: 320 × 466 × 382 mm
+    confidence: sourced
+    sources: [ wh-d4 ]
+  weight:
+    value: 14.5
+    display: 32 lb (about 14.5 kg), shipping weight
+    unit: kg
+    confidence: sourced
+    sources: [ wh-d4 ]
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources: [ wh-d4 ]
+electronics:
+  mainboard:
+    value: Single board with five motor drivers at 1/16 step
+    confidence: sourced
+    sources: [ wh-d4, wh-level ]
+    note: Wanhao loads it with Sailfish, firmware made for the MightyBoard of the MakerBot Replicator.
+  mcu:
+    value: ATmega1280, with an 8U2 for USB
+    confidence: sourced
+    sources: [ wh-d4-flash ]
+  display:
+    value: 4 × 20 character LCD with a control pad
+    confidence: sourced
+    sources: [ wh-d4 ]
+  psu:
+    value: 115 to 250 V, 4 A input
+    confidence: sourced
+    sources: [ wh-d4 ]
+firmware:
+  mainboard:
+    name: Sailfish
+    version: "7.7"
+    confidence: sourced
+    sources: [ wh-d4-flash, wh-level ]
+    note: The version in the bulletins of 21 January 2015.
+workflow:
+  - step: Slicer
+    text: ReplicatorG. Simplify3D was optional.
+    alive: true
+  - step: Printing
+    text: X3G file from an SD card, or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi-d4
+    title: "3D Printing Industry: Wanhao's Replicator-style Duplicators"
+    url: https://3dprintingindustry.com/news/wanhaos-bargain-bin-replicators-23274/
+    kind: review
+    date: "2014-02-06"
+    note: Read 2026-12-24.
+  - id: wh-d4
+    title: "Wanhao: Duplicator 4 catalogue (archived PDF)"
+    url: https://web.archive.org/web/20160624224045/http://www.wanhao3dprinter.com/xiazai/D4.pdf
+    kind: manufacturer
+    note: Also tells the company history. Read 2026-12-24.
+  - id: wh-d4x
+    title: "Wanhao: Duplicator 4X catalogue (archived PDF)"
+    url: https://web.archive.org/web/20151123162833/http://www.wanhao3dprinter.com:80/UploadImg/userImage/D4X.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wh-d5s
+    title: "Wanhao: Duplicator 5S catalogue, rev. A (archived PDF)"
+    url: https://web.archive.org/web/20150513153308/http://www.wanhao3dprinter.com:80/xiazai/D5Srev.A.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wh-level
+    title: "Wanhao service bulletin OQD00001: levelling with Sailfish 7.7 (archived PDF)"
+    url: https://web.archive.org/web/20160624222814/http://www.wanhao3dprinter.com/xiazai/OQD00001.A.pdf
+    kind: manufacturer
+    date: "2015-01-21"
+    note: Read 2026-12-24.
+  - id: wh-d4-flash
+    title: "Wanhao service bulletin OQD00004: flashing Sailfish 7.7 on the D4 series (archived PDF)"
+    url: https://web.archive.org/web/20160625030619/http://www.wanhao3dprinter.com/xiazai/OQD00004.pdf
+    kind: manufacturer
+    date: "2015-01-21"
+    note: Read 2026-12-24.
