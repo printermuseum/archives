@@ -1,0 +1,209 @@
+id: i3-175mm
+brand: prusa
+name: Original Prusa i3 (1.75 mm)
+aliases: [ Original Prusa i3 Plus, Original Prusa i3 kit with LCD 1.75mm, Prusa i3 MK1 ]
+tagline: The first Prusa kit with 1.75 mm filament and an E3D hotend
+summary: >-
+  The second version of Prusa Research's first i3, announced on 26 August 2015. It changed from 3 mm to 1.75 mm filament
+  and from Prusa's own nozzle to an E3D hotend, with a new extruder and print fan. Prusa's handbook calls both the built
+  printer and the kit Original Prusa i3 Plus. The MK2 replaced it in May 2016.
+built_on:
+  relation: derived
+  name: RepRap Prusa i3
+  machine: reprap/prusa-i3
+  note: >-
+    Josef Prusa's own open design. The handbook says the printer is part of the RepRap project and free to use under the
+    GNU GPL v3.
+  sources: [ handbook-175, shop-kit-2015-12 ]
+released:
+  value: "2015-08-26"
+  display: "Announced 26 August 2015"
+  confidence: sourced
+  sources: [ blog-175 ]
+  note: "The day the first one shipped was not found."
+discontinued:
+  value: "2016-05"
+  display: "May 2016"
+  confidence: sourced
+  sources: [ blog-mk2, shop-plus-kit-2016 ]
+  note: "The MK2 was announced on 14 May 2016. The shop still had this kit on 18 May 2016, now named Original Prusa i3 Plus kit."
+price:
+  value: 599
+  display: "US$599 (kit), US$859 (built), late 2015"
+  unit: USD
+  confidence: sourced
+  sources: [ shop-kit-2015-12, shop-plus-2015-11 ]
+predecessor: i3-3mm
+successor: mk2
+kinematics: cartesian-bed-y
+frame: Milled, powder-coated aluminium alloy (dural) frame
+key_facts:
+  - { value: "200 × 200 × 200", label: "build volume, mm" }
+  - { value: "1.75 mm", label: filament }
+  - { value: "200 mm/s", label: maximum speed }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    The handbook puts the printer under the GNU GPL v3 and points to a page of printed parts on prusa3d.com. The exact
+    files for this version were not found. Prusa's GitHub repository starts in December 2015 and its main branches are
+    for the MK2 and later.
+variants:
+  - id: assembled
+    name: Original Prusa i3 Plus (built)
+    differences: "Built by Prusa. US$859 in November 2015."
+    sources: [ shop-plus-2015-11 ]
+  - id: kit
+    name: Original Prusa i3 kit with LCD 1.75mm
+    differences: "You build it yourself. US$599. Sold as Original Prusa i3 Plus kit from May 2016."
+    sources: [ shop-kit-2015-12, shop-plus-kit-2016 ]
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 200 }
+    display: "200 × 200 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ shop-kit-2015-12, shop-plus-2015-11 ]
+  bed:
+    value: "Heated bed with a glass plate on top"
+    confidence: sourced
+    sources: [ handbook-175 ]
+    note: "The glass is prepared with glue or ABS juice before printing."
+  bed_levelling:
+    value: "By hand, with four adjusting wheels and a piece of card"
+    confidence: sourced
+    sources: [ handbook-175 ]
+  nozzle:
+    confidence: needs-source
+    note: "Not given on the shop pages of late 2015 and May 2016, which only say 1.75 mm E3D hotend."
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ handbook-175, blog-175 ] }
+  extruder:
+    value: "Prusa's own two-part body around an E3D hotend, with an idler"
+    confidence: sourced
+    sources: [ blog-175 ]
+  hotend:
+    value: "E3D V6 Lite"
+    confidence: sourced
+    sources: [ blog-mk2, blog-175 ]
+    note: "Prusa chose it for its stronger heat break. The shop pages say only E3D."
+  max_hotend_temp:
+    confidence: needs-source
+    note: "The handbook gives 210 to 260 °C as the range in use, not a limit."
+  max_bed_temp:
+    confidence: needs-source
+    note: "The handbook advises up to 115 °C for large ABS prints. It gives no limit."
+  homing:
+    value: "Auto home on all axes from the menu"
+    confidence: sourced
+    sources: [ handbook-175 ]
+  max_speed:
+    value: 200
+    display: "200 mm/s"
+    unit: mm/s
+    confidence: sourced
+    sources: [ shop-kit-2015-12, shop-plus-2015-11 ]
+  layer_height:
+    value: "from 0.05 mm"
+    confidence: sourced
+    sources: [ shop-kit-2015-12 ]
+    note: "The page gives no upper limit."
+  weight:
+    confidence: disputed
+    values:
+      - { value: 6.5, display: "6.5 kg", sources: [ shop-kit-2015-12, shop-plus-2015-11 ] }
+      - { value: 6.3, display: "6.3 kg net", sources: [ handbook-175 ] }
+    note: "Prusa's shop pages and its handbook disagree."
+  footprint:
+    value: "420 × 420 × 380 mm"
+    confidence: sourced
+    sources: [ shop-kit-2015-12, shop-plus-2015-11 ]
+  connectivity:
+    value: "SD card, USB port"
+    confidence: sourced
+    sources: [ shop-kit-2015-12 ]
+    note: "An 8 GB card came with it."
+electronics:
+  mainboard:
+    value: "RAMBo Mini, made by Ultimachine"
+    confidence: sourced
+    sources: [ blog-175, shop-kit-2015-12, shop-mk2-upgrade ]
+    note: "Prusa's MK2 upgrade page names two board versions in these printers, 1.0 and 1.3."
+  mcu:
+    value: "ATmega2560, with an ATmega32U2 for USB"
+    confidence: sourced
+    sources: [ reprap-minirambo ]
+    note: "From the board's own page, not from Prusa."
+  drivers:
+    value: soldered
+    display: "Soldered A4982, 1/16 microstepping"
+    confidence: sourced
+    sources: [ reprap-minirambo ]
+    note: "From the board's own page, not from Prusa."
+  display: { value: "LCD with a turn-and-press knob", confidence: sourced, sources: [ handbook-175 ] }
+  probe: { value: "None", confidence: sourced, sources: [ handbook-175 ], note: "The handbook sets the nozzle height by hand." }
+  psu:
+    value: "Input 90–135 VAC, 2 A or 180–264 VAC, 1 A"
+    confidence: sourced
+    sources: [ handbook-175 ]
+    note: "The handbook gives the input rating. The shop page says the built printer uses 200 W at most. The output rating was not found."
+firmware:
+  mainboard:
+    name: "Marlin, changed by Prusa"
+    confidence: sourced
+    sources: [ blog-color-print ]
+    note: "Prusa rewrote the filament change command (M600), so the colour can be changed during a print."
+model: { status: wanted }
+sources:
+  - id: blog-175
+    title: "PrusaPrinters: Original Prusa i3 is now 1.75 mm!"
+    url: "https://web.archive.org/web/20151009061129/http://prusaprinters.org/prusa-i3-is-now-1-75-mm"
+    kind: manufacturer
+    date: "2015-08-26"
+    note: "Read 2026-12-24."
+  - id: blog-color-print
+    title: "PrusaPrinters: Easy color 3D printing on new original Prusa i3 1.75 mm"
+    url: "https://web.archive.org/web/20150901111648/http://prusaprinters.org:80/easy-color-3d-printing-on-new-original-prusa-i3-1-75-mm-video/"
+    kind: manufacturer
+    date: "2015-08-26"
+    note: "Read 2026-12-24."
+  - id: handbook-175
+    title: "Prusa: 3D Printing Handbook for the Original Prusa i3 Plus 1.75 mm, version 1.01 (PDF)"
+    url: "https://web.archive.org/web/20160509175327/http://prusa3d.com:80/downloads/manual/prusa3d_manual_175_en.pdf"
+    kind: manufacturer
+    date: "2015-09-15"
+    note: "Read 2026-12-24."
+  - id: shop-plus-2015-11
+    title: "Prusa shop: Original Prusa i3 Plus 3D printer with LCD (archived 8 November 2015)"
+    url: "https://web.archive.org/web/20151108050131/http://shop.prusa3d.com:80/en/3d-printers/53-original-prusa-i3-plus-3d-printer-with-lcd.html"
+    kind: manufacturer
+    date: "2015-11-08"
+    note: "Specification list for the built printer. Read 2026-12-24."
+  - id: shop-kit-2015-12
+    title: "Prusa shop: Original Prusa i3 kit with LCD 1.75mm (archived 3 December 2015)"
+    url: "https://web.archive.org/web/20151203044822/http://shop.prusa3d.com:80/en/3d-printers/59-original-prusa-i3-kit-with-lcd.html??utm_source=facebook&utm_medium=cpc&utm_campaign=fb_bf2015"
+    kind: manufacturer
+    date: "2015-12-03"
+    note: "Specification list, November 2015 edition. Read 2026-12-24."
+  - id: shop-plus-kit-2016
+    title: "Prusa shop: Original Prusa i3 Plus kit (archived 18 May 2016)"
+    url: "https://web.archive.org/web/20160518020137/http://shop.prusa3d.com:80/en/3d-printers/107-original-prusa-i3-plus-kit.html"
+    kind: manufacturer
+    date: "2016-05-18"
+    note: "Specification list, February 2016 edition. Read 2026-12-24."
+  - id: shop-mk2-upgrade
+    title: "Prusa shop: Original Prusa i3 Plus to MK2 upgrade kit (archived 17 May 2016)"
+    url: "https://web.archive.org/web/20160517073540/http://shop.prusa3d.com:80/en/3d-printer-parts/106-original-prusa-i3-plus-to-mk2-upgrade-kit.html"
+    kind: manufacturer
+    date: "2016-05-17"
+    note: "Names the two RAMBo Mini versions. Read 2026-12-24."
+  - id: blog-mk2
+    title: "Prusa blog: Original Prusa i3 MK2 release"
+    url: "https://blog.prusa3d.com/original-prusa-i3-mk2-release_4332/"
+    archived_url: "https://web.archive.org/web/20220925232255/https://blog.prusa3d.com/original-prusa-i3-mk2-release_4332/"
+    kind: manufacturer
+    date: "2016-05-14"
+    note: "Says the MK2 went from the E3D V6 Lite to the V6 Full. Read 2026-12-24."
+  - id: reprap-minirambo
+    title: "RepRap wiki: MiniRambo"
+    url: "https://reprap.org/wiki/MiniRambo"
+    kind: community
+    note: "Board page. Read 2026-12-24."

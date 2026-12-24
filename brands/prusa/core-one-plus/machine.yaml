@@ -1,0 +1,153 @@
+id: core-one-plus
+brand: prusa
+name: Prusa CORE One+
+aliases: [ CORE One+, CORE One Plus ]
+tagline: The CORE One with a top vent that opens by itself
+summary: >-
+  A small update of the enclosed CORE One, announced in November 2025. The extruder opens and closes the top vent by
+  itself, flexible filament is easier to load, and the spool holder is new. Its size and chamber temperature stayed the
+  same. The CORE One+ (Gen 2) replaced it in August 2026.
+released:
+  value: "2025-11-19"
+  display: "Announced 19 November 2025"
+  confidence: sourced
+  sources: [ blog-formnext-2025 ]
+  note: "The post says shipping starts again on 27 November 2025, now as the CORE One+."
+discontinued:
+  value: "2026-08"
+  display: "August 2026"
+  confidence: sourced
+  sources: [ blog-2026 ]
+  note: "From 13 August 2026 Prusa sold the CORE One+ (Gen 2) and changed open orders over to it."
+price:
+  confidence: disputed
+  values:
+    - { value: 1202.78, display: "US$1,202.78 (built), US$925 (kit)", sources: [ page-c1p-2025-12, page-c1p-2026-07 ], note: "The price at the order button." }
+    - { value: 1299, display: "from US$1,299 (built)", sources: [ page-c1p-2026-07 ], note: "The comparison table further down the same page." }
+  note: "Prusa's own page gives two figures and does not explain the difference."
+predecessor: core-one
+successor: core-one-plus-gen-2
+kinematics: corexy
+frame: All-steel outer shell that is also the enclosure
+key_facts:
+  - { value: "250 × 220 × 270", label: "build volume, mm" }
+  - { value: "55 °C", label: chamber maximum }
+  - { value: "22.5 kg", label: weight }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Prusa publishes the CORE One frame CAD under its own Open Community License, which does not allow selling machines
+    made from it without an agreement. It also publishes printed parts, and circuit diagrams for the boards.
+variants:
+  - { id: assembled, name: Assembled, differences: "Built by Prusa.", sources: [ page-c1p-2025-12 ] }
+  - { id: kit, name: Kit, differences: "You build it yourself. US$925.", sources: [ page-c1p-2025-12 ] }
+specs:
+  build_volume:
+    value: { x: 250, y: 220, z: 270 }
+    display: "250 × 220 × 270 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-c1p-2025-12, handbook-c1p ]
+  bed:
+    value: "Magnetic heated bed with removable PEI-coated spring steel sheets"
+    confidence: sourced
+    sources: [ page-c1p-2025-12 ]
+  bed_levelling:
+    value: "Automatic mesh levelling, only where the part will print"
+    confidence: sourced
+    sources: [ page-c1p-2025-12 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm, high-flow CHT brass"
+    unit: mm
+    confidence: sourced
+    sources: [ page-c1p-2025-12, handbook-c1p ]
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-c1p-2025-12, handbook-c1p ] }
+  extruder:
+    value: "Nextruder, direct drive with a 10:1 planetary gearbox"
+    confidence: sourced
+    sources: [ page-c1p-2025-12 ]
+  hotend: { value: "All-metal", confidence: sourced, sources: [ page-c1p-2025-12 ] }
+  max_hotend_temp:
+    value: 290
+    display: "290 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ page-c1p-2025-12 ]
+    note: "Prusa sells a separate 400 °C hotend for it."
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ page-c1p-2025-12 ] }
+  max_speed:
+    confidence: needs-source
+    note: "Not given on the product pages of December 2025 and July 2026, in the announcement or in handbook 1.02."
+  layer_height: { value: "0.05–0.30 mm", confidence: sourced, sources: [ page-c1p-2025-12 ] }
+  weight: { value: 22.5, display: "22.5 kg", unit: kg, confidence: sourced, sources: [ page-c1p-2025-12, handbook-c1p ] }
+  footprint:
+    value: "415 × 444 × 555 mm"
+    confidence: sourced
+    sources: [ page-c1p-2025-12, handbook-c1p ]
+    note: "Width × depth × height, with the door closed."
+  connectivity:
+    value: "USB drive, Ethernet, NFC, Wi-Fi with the module in the box"
+    confidence: sourced
+    sources: [ page-c1p-2025-12 ]
+electronics:
+  mainboard: { value: "xBuddy (32-bit)", confidence: sourced, sources: [ page-c1p-2025-12 ] }
+  mcu: { value: "STM32", confidence: sourced, sources: [ page-c1p-2025-12 ], note: "The page does not name the exact chip." }
+  drivers: { value: "Trinamic TMC2130", confidence: sourced, sources: [ page-c1p-2025-12 ] }
+  display: { value: "3.5-inch colour touchscreen", confidence: sourced, sources: [ page-c1p-2025-12 ] }
+  probe:
+    value: "Load cell in the extruder; the nozzle touches the bed"
+    confidence: sourced
+    sources: [ page-c1p-2025-12 ]
+  motion: { value: "0.9° motors on X and Y", confidence: sourced, sources: [ page-c1p-2025-12 ] }
+  psu:
+    value: "240 W, input 100–240 VAC, 2.8 A at most"
+    confidence: sourced
+    sources: [ page-c1p-2025-12, handbook-c1p ]
+    note: "Made by Delta."
+electronics_note: "It has two filament sensors and a door sensor."
+firmware:
+  mainboard:
+    name: Prusa-Firmware-Buddy
+    confidence: sourced
+    sources: [ gh-buddy ]
+    note: "Release 6.4.0, dated 2025-11-25, names the CORE One+ and adds the automatic vent."
+model: { status: wanted }
+sources:
+  - id: blog-formnext-2025
+    title: "Prusa blog: Prusa at Formnext 2025"
+    url: "https://blog.prusa3d.com/prusa-at-formnext-2025-indx-core-one-ht-hotend-silicone-dryboxes-and-more_125127/"
+    archived_url: "https://web.archive.org/web/20251119155442/https://blog.prusa3d.com/prusa-at-formnext-2025-indx-core-one-ht-hotend-silicone-dryboxes-and-more_125127/"
+    kind: manufacturer
+    date: "2025-11-19"
+    note: "Read 2026-12-24."
+  - id: page-c1p-2025-12
+    title: "Prusa: Prusa CORE One+ (archived 3 December 2025)"
+    url: "https://web.archive.org/web/20251203015051/https://www.prusa3d.com/product/prusa-core-one/"
+    kind: manufacturer
+    date: "2025-12-03"
+    note: "Specification table. The live page now shows the Gen 2. Read 2026-12-24."
+  - id: page-c1p-2026-07
+    title: "Prusa: Prusa CORE One+ (archived 1 July 2026)"
+    url: "https://web.archive.org/web/20260701195137/https://www.prusa3d.com/product/prusa-core-one/"
+    kind: manufacturer
+    date: "2026-07-01"
+    note: "Prices. Read 2026-12-24."
+  - id: handbook-c1p
+    title: "Prusa: 3D Printing Handbook for the CORE One+, version 1.02 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_core_one_plus_1_02_en.pdf"
+    kind: manufacturer
+    date: "2026-01-27"
+    note: "Read 2026-12-24."
+  - id: blog-2026
+    title: "Prusa blog: XL+, CORE One L+ and CORE One+ Gen 2"
+    url: "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+    archived_url: "https://web.archive.org/web/20260813190310/https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+    kind: manufacturer
+    date: "2026-08-13"
+    note: "Read 2026-12-24."
+  - id: gh-buddy
+    title: "GitHub: prusa3d/Prusa-Firmware-Buddy"
+    url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
+    kind: source-code
+    note: "Release list and release notes only. The code was not read. Read 2026-12-24."

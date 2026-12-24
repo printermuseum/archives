@@ -1,0 +1,155 @@
+id: sl1s-speed
+brand: prusa
+name: Original Prusa SL1S SPEED
+aliases: [ Prusa SL1S, SL1S ]
+tagline: The SL1 with a mono screen and a stronger light
+summary: >-
+  The second Prusa resin printer, announced in June 2021. A monochrome LCD and a stronger UV LED panel cut the exposure
+  to about 1.4 seconds per layer, against about 6 on the SL1. The print area is 25% larger and the tank tilts faster.
+  Prusa sold it built only and offered a kit to upgrade the SL1.
+process: resin-lcd
+released:
+  value: "2021-06-16"
+  display: "Announced 16 June 2021"
+  confidence: sourced
+  sources: [ blog-sl1s ]
+  note: "The post says shipping starts in late June or early July 2021."
+price:
+  value: 1999
+  display: "US$1,999 (December 2026)"
+  unit: USD
+  confidence: sourced
+  sources: [ page-sl1s-2026 ]
+  note: "The page listed it as out of stock. The launch price was not found: the June 2021 shop copy shows none, and the post says only that the price went up."
+predecessor: sl1
+kinematics: resin-vat
+frame: Rigid aluminium body
+key_facts:
+  - { value: "127 × 80 × 150", label: "build volume, mm" }
+  - { value: "1.4 s", label: "per layer, fastest" }
+  - { value: "5.96 in", label: mono screen }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    The handbook puts the printer under the GNU GPL v3. Prusa's open-source page lists printed parts and firmware for the
+    SL1S, but no circuit diagrams or frame files.
+specs:
+  build_volume:
+    value: { x: 127, y: 80, z: 150 }
+    display: "127 × 80 × 150 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ blog-sl1s, page-sl1s-2026, shop-sl1s-2021 ]
+  bed:
+    value: "Quick-release print platform with sloped top sides"
+    confidence: sourced
+    sources: [ blog-sl1s ]
+  resin:
+    value: "405 nm resin, other makers' resins allowed"
+    confidence: sourced
+    sources: [ page-sl1s-2026, handbook-sl1s, shop-sl1s-2021 ]
+  light_source:
+    value: "UV LED array with a lens system, behind the LCD"
+    confidence: sourced
+    sources: [ blog-sl1s, page-sl1s-2026 ]
+    note: "The post says it is four times as powerful as the SL1's. The June 2021 shop page says two times."
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ handbook-sl1s, page-sl1s-2026 ]
+    note: "Prusa gives this as the wavelength of resins that work with it."
+  xy_resolution:
+    confidence: needs-source
+    note: "Prusa gives the screen's pixels but no pixel size in the launch post, on the shop pages or in the specifications."
+  screen:
+    value: "5.96 in monochrome LCD, 2560 × 1620"
+    confidence: sourced
+    sources: [ page-sl1s-2026, blog-sl1s ]
+    note: "Rated for 2,000 hours."
+  max_speed:
+    value: 80
+    display: "80 mm/h"
+    unit: mm/h
+    confidence: sourced
+    sources: [ blog-sl1s ]
+    note: "With 0.1 mm layers and clear resin. The tank takes 3 seconds to tilt."
+  layer_height:
+    value: "0.025–0.1 mm"
+    confidence: sourced
+    sources: [ page-sl1s-2026, blog-sl1s ]
+    note: "This is the supported range. The lowest possible is 0.01 mm."
+  weight: { value: 10.6, display: "10.6 kg net", unit: kg, confidence: sourced, sources: [ handbook-sl1s, handbook-sl1s-108 ] }
+  footprint:
+    value: "225 × 237 × 400 mm"
+    confidence: sourced
+    sources: [ page-sl1s-2026, shop-sl1s-2021 ]
+    note: "X × Y × Z."
+  connectivity: { value: "USB drive, Ethernet, Wi-Fi", confidence: sourced, sources: [ page-sl1s-2026, handbook-sl1s ] }
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not given in the launch post, on the shop pages or in handbook 1.06."
+  drivers:
+    value: Trinamic
+    confidence: sourced
+    sources: [ page-sl1s-2026 ]
+    note: "The model number was not found."
+  display: { value: "Touchscreen", confidence: sourced, sources: [ handbook-sl1s ] }
+  motion:
+    value: "Trapezoidal rod on Z, motorised tilt for the resin tank"
+    confidence: sourced
+    sources: [ handbook-sl1s, page-sl1s-2026 ]
+    note: "The handbook also calls the Z part a ball screw in one place."
+  psu:
+    value: "Input 100–240 VAC, 1.8 A"
+    confidence: sourced
+    sources: [ handbook-sl1s, handbook-sl1s-108 ]
+    note: "The page gives about 100 W while printing."
+electronics_note: "The tank has a resin level sensor. The rear fan has a carbon filter."
+firmware:
+  mainboard:
+    name: Prusa-Firmware-SL1
+    confidence: sourced
+    sources: [ gh-sl1-firmware ]
+    note: "Release 1.6.0, dated 2021-07-15, is the first on GitHub that names the SL1S SPEED."
+model: { status: wanted }
+sources:
+  - id: blog-sl1s
+    title: "Prusa blog: Introducing SL1S SPEED"
+    url: "https://blog.prusa3d.com/introducing-sl1s_fastest_desktop_sla_3d_printer_51436/"
+    archived_url: "https://web.archive.org/web/20220809134344/https://blog.prusa3d.com/introducing-sl1s_fastest_desktop_sla_3d_printer_51436/"
+    kind: manufacturer
+    date: "2021-06-16"
+    note: "Read 2026-12-24."
+  - id: shop-sl1s-2021
+    title: "Prusa shop: Original Prusa SL1S SPEED (archived 16 June 2021)"
+    url: "https://web.archive.org/web/20210616152417/https://shop.prusa3d.com/en/3d-printers/717-original-prusa-sl1s-speed-3d-printer.html"
+    kind: manufacturer
+    date: "2021-06-16"
+    note: "Specification list. Read 2026-12-24."
+  - id: page-sl1s-2026
+    title: "Prusa: Original Prusa SL1S SPEED"
+    url: "https://www.prusa3d.com/product/original-prusa-sl1s-speed-3d-printer/"
+    archived_url: "https://web.archive.org/web/20261222024528/https://www.prusa3d.com/product/original-prusa-sl1s-speed-3d-printer/"
+    kind: manufacturer
+    date: "2026-12-22"
+    note: "Specification table. Read 2026-12-24."
+  - id: handbook-sl1s
+    title: "Prusa: Handbook for the SL1S SPEED, version 1.06 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_sl1s_en.pdf"
+    kind: manufacturer
+    date: "2021-07-07"
+    note: "Read 2026-12-24."
+  - id: handbook-sl1s-108
+    title: "Prusa: Handbook for the SL1S SPEED, version 1.08 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_sl1s_en_108.pdf"
+    kind: manufacturer
+    date: "2024-01-02"
+    note: "Read 2026-12-24."
+  - id: gh-sl1-firmware
+    title: "GitHub: prusa3d/Prusa-Firmware-SL1"
+    url: "https://github.com/prusa3d/Prusa-Firmware-SL1"
+    kind: source-code
+    note: "Release list only. The code was not read. Read 2026-12-24."

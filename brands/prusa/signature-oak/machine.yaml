@@ -1,0 +1,102 @@
+id: signature-oak
+brand: prusa
+name: Prusa Signature Oak
+aliases: [ Signature Oak ]
+tagline: A CORE One+ in a solid oak case, limited to 250
+summary: >-
+  A CORE One+ built into a case of solid Czech oak, shown in October 2025. Prusa limits it to 250 numbered printers and
+  puts each one together by hand in Prague. The furniture maker Jelínek makes the case, which also holds the filament
+  spool. The camera and air filter are already fitted. Prusa does not support later CORE One upgrades on it.
+released:
+  value: "2025-10"
+  display: "Shown October 2025"
+  confidence: sourced
+  sources: [ blog-prusa-day, blog-formnext-2025 ]
+  note: "Prusa showed it at its Prusa Day on 24 October 2025. The day the first one shipped was not found."
+price:
+  value: 7010
+  display: "from US$7,010 (December 2026)"
+  unit: USD
+  confidence: sourced
+  sources: [ page-oak ]
+  note: "From the live page. The text of the same page says prices are given on request."
+kinematics: corexy
+frame: Solid oak case around a CORE One+
+key_facts:
+  - { value: "250", label: printers made at most }
+  - { value: "250 × 220 × 270", label: "build volume, mm" }
+  - { value: "30.5 kg", label: weight without stand }
+flags:
+  open_hardware: unknown
+  open_hardware_note: "Prusa's open-source page, read in December 2026, does not list it."
+variants:
+  - { id: desktop, name: Without stand, differences: "Stands on a table. 30.5 kg.", sources: [ page-oak ] }
+  - { id: stand, name: With stand, differences: "Metal legs and an oak shelf. 600 × 500 × 1320 mm and 41.6 kg.", sources: [ page-oak ] }
+specs:
+  build_volume:
+    value: { x: 250, y: 220, z: 270 }
+    display: "250 × 220 × 270 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-oak ]
+  bed:
+    value: "Magnetic heated bed with removable PEI-coated spring steel sheets"
+    confidence: sourced
+    sources: [ page-oak ]
+  bed_levelling: { value: "Automatic, with the load cell", confidence: sourced, sources: [ page-oak ] }
+  nozzle: { value: 0.4, display: "0.4 mm, hardened", unit: mm, confidence: sourced, sources: [ page-oak ] }
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-oak ] }
+  extruder:
+    value: "Nextruder, direct drive with a 10:1 planetary gearbox"
+    confidence: sourced
+    sources: [ page-oak ]
+  hotend: { value: "All-metal", confidence: sourced, sources: [ page-oak ] }
+  max_hotend_temp: { value: 290, display: "290 °C", unit: "°C", confidence: sourced, sources: [ page-oak ] }
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ page-oak ] }
+  max_speed:
+    confidence: needs-source
+    note: "Not given on the product page of December 2026."
+  layer_height: { value: "0.05–0.30 mm", confidence: sourced, sources: [ page-oak ] }
+  weight:
+    value: 30.5
+    display: "30.5 kg, or 41.6 kg with the stand"
+    unit: kg
+    confidence: sourced
+    sources: [ page-oak ]
+  footprint:
+    value: "580 × 470 × 615 mm"
+    confidence: sourced
+    sources: [ page-oak ]
+    note: "Width × depth × height, without the stand and with the door closed."
+  connectivity: { value: "USB drive, Ethernet, NFC, Wi-Fi module", confidence: sourced, sources: [ page-oak ] }
+electronics:
+  mainboard: { value: "xBuddy (32-bit)", confidence: sourced, sources: [ page-oak ] }
+  mcu: { value: "STM32", confidence: sourced, sources: [ page-oak ], note: "The page does not name the exact chip." }
+  drivers: { value: "Trinamic TMC2130", confidence: sourced, sources: [ page-oak ] }
+  display: { value: "3.5-inch colour touchscreen", confidence: sourced, sources: [ page-oak ] }
+  probe: { value: "Load cell in the extruder", confidence: sourced, sources: [ page-oak ] }
+  motion: { value: "0.9° motors on X and Y", confidence: sourced, sources: [ page-oak ] }
+  psu: { value: "240 W", confidence: sourced, sources: [ page-oak ], note: "The input rating was not found." }
+electronics_note: "It has two filament sensors. The chamber heats to 55 °C and the top vent opens and closes by itself."
+model: { status: wanted }
+sources:
+  - id: blog-prusa-day
+    title: "Prusa blog: Prusa Day October 2025"
+    url: "https://blog.prusa3d.com/prusa-day-october-2025-all-our-biggest-announcements-in-one-place_124206/"
+    kind: manufacturer
+    date: "2025-10-31"
+    note: "Read 2026-12-24."
+  - id: blog-formnext-2025
+    title: "Prusa blog: Prusa at Formnext 2025"
+    url: "https://blog.prusa3d.com/prusa-at-formnext-2025-indx-core-one-ht-hotend-silicone-dryboxes-and-more_125127/"
+    archived_url: "https://web.archive.org/web/20251119155442/https://blog.prusa3d.com/prusa-at-formnext-2025-indx-core-one-ht-hotend-silicone-dryboxes-and-more_125127/"
+    kind: manufacturer
+    date: "2025-11-19"
+    note: "Read 2026-12-24."
+  - id: page-oak
+    title: "Prusa: Prusa Signature Oak"
+    url: "https://www.prusa3d.com/p/prusa-signature-oak/"
+    archived_url: "https://web.archive.org/web/20261221040141/https://www.prusa3d.com/p/prusa-signature-oak/"
+    kind: manufacturer
+    date: "2026-12-21"
+    note: "Specification table. The price was on the live page on 2026-12-24. Read 2026-12-24."

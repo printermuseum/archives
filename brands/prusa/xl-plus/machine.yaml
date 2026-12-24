@@ -1,0 +1,150 @@
+id: xl-plus
+brand: prusa
+name: Prusa XL+
+aliases: [ Original Prusa XL+, Prusa XL Plus ]
+tagline: The XL with a contactless tool sensor and high-flow nozzles
+summary: >-
+  An update of the XL, on sale from August 2026. It keeps the 360 mm cube build volume and room for up to five toolheads.
+  A fixed sensor now lines up the toolheads without contact. Cooling that reaches all around the nozzle, finer belts, a
+  nozzle wiper and high-flow nozzles are also new.
+released:
+  value: "2026-08-13"
+  display: "On sale 13 August 2026"
+  confidence: sourced
+  sources: [ blog-2026 ]
+  note: "The post says assembled XL+ printers ship later in August. The day the first one shipped was not found."
+price:
+  value: 2128.7
+  display: "US$2,128.70 (one toolhead, October 2026)"
+  unit: USD
+  confidence: sourced
+  sources: [ page-xlp-2026-10 ]
+  note: "The launch post says the price stays the same as the XL's."
+predecessor: xl
+kinematics: corexy
+key_facts:
+  - { value: "360 × 360 × 360", label: "build volume, mm" }
+  - { value: "5", label: toolheads at most }
+  - { value: "16", label: heated bed tiles }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Prusa's open-source page lists printed parts and circuit diagrams for the XL. It does not name the XL+, so it is not
+    clear which of those files match it.
+variants:
+  - { id: single, name: One toolhead, differences: "US$2,128.70 in October 2026.", sources: [ page-xlp-2026-10 ] }
+  - { id: dual, name: Two toolheads, differences: "Has the tool changer and the offset sensor.", sources: [ handbook-xlp-101 ] }
+  - { id: five, name: Five toolheads, differences: "Has the tool changer and the offset sensor.", sources: [ handbook-xlp-101 ] }
+specs:
+  build_volume:
+    value: { x: 360, y: 360, z: 360 }
+    display: "360 × 360 × 360 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-xlp-2026-10, handbook-xlp-101, blog-2026 ]
+  bed:
+    value: "16 separately heated tiles, with a removable steel print sheet on top"
+    confidence: sourced
+    sources: [ page-xlp-2026-10 ]
+  bed_levelling:
+    value: "Automatic, with the load cell"
+    confidence: sourced
+    sources: [ page-xlp-2026-10 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm, high-flow CHT"
+    unit: mm
+    confidence: sourced
+    sources: [ handbook-xlp-101, page-xlp-2026-10 ]
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-xlp-2026-10 ] }
+  extruder: { value: "Nextruder, direct drive", confidence: sourced, sources: [ page-xlp-2026-10 ] }
+  max_hotend_temp: { value: 290, display: "290 °C", unit: "°C", confidence: sourced, sources: [ page-xlp-2026-10 ] }
+  max_bed_temp:
+    value: 115
+    display: "115 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ page-xlp-2026-10 ]
+    note: "Prusa gave 120 °C for the XL."
+  max_speed:
+    confidence: needs-source
+    note: "The product page says only that it prints 10 to 15% faster than the XL. The launch post and handbooks 1.00 and 1.01 give no figure."
+  layer_height:
+    confidence: needs-source
+    note: "Not given in the product page's specifications of October 2026 or in the handbook's product table."
+  weight:
+    confidence: disputed
+    values:
+      - { value: 25.3, display: "up to 25.3 kg", sources: [ handbook-xlp-101, handbook-xlp-100 ], note: "Without packaging or filament." }
+      - { value: 30, display: "about 30 kg", sources: [ page-xlp-2026-10 ] }
+    note: "The page does not say which version it weighed. The handbook repeats the XL's figure."
+  footprint:
+    confidence: disputed
+    values:
+      - { value: "580 × 700 × 910 mm", sources: [ handbook-xlp-101, handbook-xlp-100 ], note: "Width with antenna and side sensor × depth × height with cables." }
+      - { value: "about 700 × 900 × 720 mm", sources: [ page-xlp-2026-10 ], note: "The page does not name the sides." }
+    note: "The two figures seem to count different parts."
+  connectivity:
+    value: "USB drive, Ethernet, optional Wi-Fi"
+    confidence: sourced
+    sources: [ page-xlp-2026-10, handbook-xlp-101 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not given in the launch post, in the product page's specifications or in the handbook's product table."
+  display:
+    value: "Screen with a knob; touch control can be turned on"
+    confidence: sourced
+    sources: [ handbook-xlp-101 ]
+  probe:
+    value: "Load cell in the extruder, plus a fixed eddy-current sensor that lines up the toolheads"
+    confidence: sourced
+    sources: [ page-xlp-2026-10, blog-2026 ]
+  motion:
+    value: "1.5 mm pitch GT belts"
+    confidence: sourced
+    sources: [ page-xlp-2026-10, blog-2026 ]
+  psu:
+    value: "Input 100–240 VAC, 10 A at most"
+    confidence: sourced
+    sources: [ handbook-xlp-101 ]
+    note: "The wattage was not found."
+electronics_note: "An enclosure and a chamber heater are sold separately. Prusa gives about 50 °C with the enclosure and 60 °C with the heater."
+firmware:
+  mainboard:
+    name: Prusa-Firmware-Buddy
+    confidence: sourced
+    sources: [ gh-buddy ]
+    note: "Release 6.10.1, dated 2026-08-28, adds support for the XL+."
+model: { status: wanted }
+sources:
+  - id: blog-2026
+    title: "Prusa blog: XL+, CORE One L+ and CORE One+ Gen 2"
+    url: "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+    archived_url: "https://web.archive.org/web/20260813190310/https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+    kind: manufacturer
+    date: "2026-08-13"
+    note: "Read 2026-12-24."
+  - id: page-xlp-2026-10
+    title: "Prusa: Prusa XL+ Single-Tool (archived 14 October 2026)"
+    url: "https://web.archive.org/web/20261014201800/https://www.prusa3d.com/product/original-prusa-xl-assembled-single-toolhead-3d-printer/"
+    kind: manufacturer
+    date: "2026-10-14"
+    note: "Specification table and price. The address still says XL. Read 2026-12-24."
+  - id: handbook-xlp-100
+    title: "Prusa: 3D Printing Handbook for the XL+, version 1.00 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_xl-plus_1_00_en.pdf"
+    kind: manufacturer
+    date: "2026-08-01"
+    note: "Read 2026-12-24."
+  - id: handbook-xlp-101
+    title: "Prusa: 3D Printing Handbook for the XL+, version 1.01 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_xlplus_1_01_en.pdf"
+    kind: manufacturer
+    date: "2026-09-16"
+    note: "Read 2026-12-24."
+  - id: gh-buddy
+    title: "GitHub: prusa3d/Prusa-Firmware-Buddy"
+    url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
+    kind: source-code
+    note: "Release list and release notes only. The code was not read. Read 2026-12-24."

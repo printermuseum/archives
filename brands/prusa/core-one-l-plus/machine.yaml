@@ -1,0 +1,155 @@
+id: core-one-l-plus
+brand: prusa
+name: Prusa CORE One L+
+aliases: [ CORE One L+, CORE One L Plus ]
+tagline: The CORE One L with a nozzle wiper and finer belts
+summary: >-
+  A small update of the large enclosed CORE One L, on sale from August 2026. A wiper cleans the nozzle before each print
+  and the belts have finer teeth, which makes repeating patterns on flat walls harder to see. The build volume, the 60 °C
+  chamber and the mains-powered aluminium bed stayed the same.
+released:
+  value: "2026-08-13"
+  display: "On sale 13 August 2026"
+  confidence: sourced
+  sources: [ blog-2026 ]
+  note: "The post says the first built printers start shipping at once."
+price:
+  value: 1850.93
+  display: "US$1,850.93 (December 2026)"
+  unit: USD
+  confidence: sourced
+  sources: [ page-lp ]
+  note: "The launch post says the price stays the same as the CORE One L's."
+predecessor: core-one-l
+kinematics: corexy
+frame: Steel shell with aluminium side panels
+key_facts:
+  - { value: "300 × 300 × 330", label: "build volume, mm" }
+  - { value: "60 °C", label: chamber maximum }
+  - { value: "21.9 kg", label: weight }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Prusa's open-source page lists printed parts and a full CAD assembly for the CORE One L. It does not name the L+, so
+    it is not clear which of those files match it.
+variants:
+  - id: standard
+    name: Standard
+    differences: "Sold built only, with a camera in the box."
+    sources: [ page-lp ]
+  - id: critical-infrastructure
+    name: Critical Infrastructure Edition
+    differences: "Has no Wi-Fi circuit and no camera, and comes with an encrypted USB drive."
+    sources: [ page-lp ]
+  - id: indx
+    name: INDX 8-Tool
+    differences: "Changes between up to eight tools. The build volume is 298 × 275 × 330 mm. US$2,767.60 in December 2026."
+    sources: [ page-lp-indx ]
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 330 }
+    display: "300 × 300 × 330 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-lp, handbook-lp, blog-2026 ]
+  bed:
+    value: "Aluminium bed heated from the mains, with removable magnetic PEI-coated spring steel sheets"
+    confidence: sourced
+    sources: [ page-lp, blog-2026 ]
+    note: "It has two heating loops and sets itself for 110 V or 230 V."
+  bed_levelling:
+    value: "Automatic mesh levelling with the load cell, only where the part will print"
+    confidence: sourced
+    sources: [ page-lp ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm, high-flow CHT brass"
+    unit: mm
+    confidence: sourced
+    sources: [ page-lp, handbook-lp ]
+    note: "A second, wear-resistant 0.4 mm nozzle is in the box."
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-lp, handbook-lp ] }
+  extruder:
+    value: "Nextruder, direct drive with a 10:1 planetary gearbox"
+    confidence: sourced
+    sources: [ page-lp ]
+  hotend: { value: "All-metal", confidence: sourced, sources: [ page-lp ] }
+  max_hotend_temp:
+    value: 290
+    display: "290 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ page-lp ]
+    note: "Prusa sells a separate 400 °C hotend for it."
+  max_bed_temp: { value: 120, display: "120 °C", unit: "°C", confidence: sourced, sources: [ page-lp ] }
+  max_speed:
+    value: 500
+    display: "up to 500 mm/s (travel)"
+    unit: mm/s
+    confidence: sourced
+    sources: [ page-lp ]
+    note: "This is the speed of moves without printing. No top printing speed was found."
+  layer_height: { value: "0.05–0.30 mm", confidence: sourced, sources: [ page-lp ] }
+  weight: { value: 21.9, display: "21.9 kg", unit: kg, confidence: sourced, sources: [ page-lp, handbook-lp ] }
+  footprint:
+    value: "469 × 521 × 635 mm"
+    confidence: sourced
+    sources: [ page-lp, handbook-lp ]
+    note: "Width × depth × height, with the door closed."
+  connectivity:
+    value: "USB drive, Ethernet, NFC, Wi-Fi module that can be removed"
+    confidence: sourced
+    sources: [ page-lp ]
+electronics:
+  mainboard: { value: "xBuddy (32-bit)", confidence: sourced, sources: [ page-lp ] }
+  mcu: { value: "STM32", confidence: sourced, sources: [ page-lp ], note: "The page does not name the exact chip." }
+  drivers: { value: "Trinamic", confidence: sourced, sources: [ page-lp ], note: "The page does not name the model." }
+  display: { value: "Touchscreen", confidence: sourced, sources: [ handbook-lp ] }
+  probe: { value: "Load cell in the extruder", confidence: sourced, sources: [ page-lp ] }
+  motion: { value: "1.5 mm pitch GT belts", confidence: sourced, sources: [ page-lp, blog-2026 ] }
+  psu:
+    value: "Input 100–240 VAC, 10 A at most"
+    confidence: sourced
+    sources: [ handbook-lp ]
+    note: "The page gives about 630 W while heating up. The rating of the supply itself was not found."
+electronics_note: "It has two filament sensors, a door sensor and a 1080p camera that the owner can fit."
+firmware:
+  mainboard:
+    name: Prusa-Firmware-Buddy
+    confidence: sourced
+    sources: [ gh-buddy ]
+    note: "Release 6.8.1, dated 2026-08-14, adds support for the CORE One L+."
+model: { status: wanted }
+sources:
+  - id: blog-2026
+    title: "Prusa blog: XL+, CORE One L+ and CORE One+ Gen 2"
+    url: "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+    archived_url: "https://web.archive.org/web/20260813190310/https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+    kind: manufacturer
+    date: "2026-08-13"
+    note: "Read 2026-12-24."
+  - id: page-lp
+    title: "Prusa: Prusa CORE One L+"
+    url: "https://www.prusa3d.com/product/prusa-core-one-l/"
+    archived_url: "https://web.archive.org/web/20261222024529/https://www.prusa3d.com/product/prusa-core-one-l/"
+    kind: manufacturer
+    date: "2026-12-22"
+    note: "Specification table and price. Read 2026-12-24."
+  - id: page-lp-indx
+    title: "Prusa: Prusa CORE One L+ INDX 8-Tool"
+    url: "https://www.prusa3d.com/product/prusa-core-one-l-indx-8-tool/"
+    archived_url: "https://web.archive.org/web/20261207040649/https://www.prusa3d.com/product/prusa-core-one-l-indx-8-tool/"
+    kind: manufacturer
+    date: "2026-12-07"
+    note: "Build volume and price. Read 2026-12-24."
+  - id: handbook-lp
+    title: "Prusa: 3D Printing Handbook for the CORE One L+, version 1.0 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_col_plus_1_00_en.pdf"
+    kind: manufacturer
+    date: "2026-10-12"
+    note: "Read 2026-12-24."
+  - id: gh-buddy
+    title: "GitHub: prusa3d/Prusa-Firmware-Buddy"
+    url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
+    kind: source-code
+    note: "Release list and release notes only. The code was not read. Read 2026-12-24."

@@ -1,0 +1,151 @@
+id: pro-ht90
+brand: prusa
+name: Prusa Pro HT90
+aliases: [ HT90, Prusa HT90 ]
+tagline: Delta printer with a 90 °C chamber and a 500 °C print head
+summary: >-
+  A delta printer for industry, shown at Formnext 2023 and on sale from June 2024. Its chamber is heated to 90 °C. Two
+  print heads come with it, held by magnets: one for speed, up to 300 °C, and one for hot materials such as PEEK and PEI,
+  up to 500 °C. It can be run fully offline.
+released:
+  value: "2024-06-25"
+  display: "25 June 2024"
+  confidence: sourced
+  sources: [ blog-ht90, about-prusa ]
+  note: "The post of this day says it is available and on its way to the first customers. It was shown at Formnext 2023."
+price:
+  confidence: needs-source
+  note: "Prusa's shop page asks buyers to request a quote. No price is on the page or in the launch post."
+kinematics: delta
+frame: Closed cabinet with a front door that slides up
+key_facts:
+  - { value: "Ø300 × 400", label: "build volume, mm" }
+  - { value: "500 °C", label: hotend maximum }
+  - { value: "90 °C", label: chamber maximum }
+flags:
+  open_hardware: unknown
+  open_hardware_note: "Prusa's open-source page, read in December 2026, does not list the HT90."
+variants:
+  - id: v230
+    name: 220–240 V
+    differences: "For 220–240 VAC mains. The only version in the first handbook, of June 2024."
+    sources: [ handbook-ht90-100, handbook-ht90-101 ]
+  - id: v110
+    name: 100–120 V
+    differences: "For 100–120 VAC mains. In the handbook from version 1.01, April 2025."
+    sources: [ handbook-ht90-101 ]
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 400 }
+    display: "Ø300 × 400 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page-ht90, handbook-ht90-101 ]
+    note: "The print area is a circle."
+  bed:
+    value: "Heated bed with removable print sheets"
+    confidence: sourced
+    sources: [ page-ht90, handbook-ht90-101 ]
+  bed_levelling:
+    value: "Automatic, with three load cells"
+    confidence: sourced
+    sources: [ page-ht90 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm on the High-Flow head, 0.6 mm on the High-Temp head"
+    unit: mm
+    confidence: sourced
+    sources: [ handbook-ht90-101, page-ht90 ]
+    note: "Revo quick-swap nozzles."
+  filament: { value: 1.75, display: "1.75 mm", unit: mm, confidence: sourced, sources: [ page-ht90, handbook-ht90-101 ] }
+  extruder:
+    value: "Direct drive, in two swappable print heads held by magnets"
+    confidence: sourced
+    sources: [ page-ht90, blog-ht90 ]
+  hotend: { value: "Revo nozzle system", confidence: sourced, sources: [ page-ht90 ] }
+  max_hotend_temp:
+    value: 500
+    display: "500 °C (High-Temp head), 300 °C (High-Flow head)"
+    unit: "°C"
+    confidence: sourced
+    sources: [ page-ht90, blog-ht90 ]
+  max_bed_temp: { value: 155, display: "155 °C", unit: "°C", confidence: sourced, sources: [ page-ht90 ] }
+  max_speed:
+    value: 600
+    display: "600 mm/s, 250 mm/s while printing"
+    unit: mm/s
+    confidence: sourced
+    sources: [ page-ht90 ]
+  layer_height: { value: "0.05–0.30 mm", confidence: sourced, sources: [ page-ht90 ] }
+  weight: { value: 43.5, display: "43.5 kg", unit: kg, confidence: sourced, sources: [ handbook-ht90-101, handbook-ht90-100 ] }
+  footprint:
+    value: "530 × 530 × 1050 mm"
+    confidence: sourced
+    sources: [ page-ht90, handbook-ht90-101 ]
+    note: "Without the filament holder. 1470 mm tall with the door open."
+  connectivity:
+    value: "USB drive, Ethernet, Wi-Fi module that can be unplugged"
+    confidence: sourced
+    sources: [ page-ht90, blog-ht90 ]
+electronics:
+  mainboard: { value: "32-bit Duet control board", confidence: sourced, sources: [ page-ht90 ], note: "The model was not found." }
+  display: { value: "7-inch touchscreen", confidence: sourced, sources: [ page-ht90, blog-ht90 ] }
+  probe:
+    value: "Three load cells in the heated bed"
+    confidence: sourced
+    sources: [ page-ht90, blog-ht90 ]
+  motion:
+    value: "Three arms, 48 V motors outside the heated chamber"
+    confidence: sourced
+    sources: [ page-ht90, blog-ht90 ]
+  psu:
+    confidence: disputed
+    values:
+      - { value: "Input 100–120 or 220–240 VAC, 10 A at most", sources: [ handbook-ht90-101 ] }
+      - { value: "Input 110 V, 15 A or 230 V, 10 A", sources: [ page-ht90 ] }
+    note: "The two agree at 230 V. They differ on the current at 110 V."
+electronics_note: "It has a camera in the chamber, a HEPA and carbon filter, and an emergency stop button."
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [ page-ht90, downloads-prusa ]
+    note: "Prusa's download page lists firmware 1.3.56, dated 4 June 2026."
+model: { status: wanted }
+sources:
+  - id: blog-ht90
+    title: "Prusa blog: Prusa Pro HT90 is here"
+    url: "https://blog.prusa3d.com/prusa-pro-ht90-is-here-the-only-3d-printer-an-engineer-needs_98411/"
+    archived_url: "https://web.archive.org/web/20240626034643/https://blog.prusa3d.com/prusa-pro-ht90-is-here-the-only-3d-printer-an-engineer-needs_98411/"
+    kind: manufacturer
+    date: "2024-06-25"
+    note: "Read 2026-12-24."
+  - id: about-prusa
+    title: "Prusa: About us, with a company timeline"
+    url: "https://www.prusa3d.com/page/about-us_77/"
+    kind: manufacturer
+    note: "Read 2026-12-24."
+  - id: page-ht90
+    title: "Prusa: Prusa Pro HT90"
+    url: "https://www.prusa3d.com/product/prusa-pro-ht90/"
+    archived_url: "https://web.archive.org/web/20261119102207/https://www.prusa3d.com/product/prusa-pro-ht90/"
+    kind: manufacturer
+    date: "2026-11-19"
+    note: "Specification table. The archived copy of July 2024 is blank. Read 2026-12-24."
+  - id: handbook-ht90-100
+    title: "Prusa: Handbook for the Pro HT90, version 1.00 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_ht90_eng_1_00.pdf"
+    kind: manufacturer
+    date: "2024-06-15"
+    note: "Read 2026-12-24."
+  - id: handbook-ht90-101
+    title: "Prusa: Handbook for the Pro HT90, version 1.01 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_ht90_en_1_01.pdf"
+    kind: manufacturer
+    date: "2025-04-15"
+    note: "Read 2026-12-24."
+  - id: downloads-prusa
+    title: "Prusa Knowledge Base: Downloads"
+    url: "https://help.prusa3d.com/downloads"
+    kind: manufacturer
+    note: "Firmware dates. Read 2026-12-24."

@@ -20,6 +20,7 @@ price:
   confidence: sourced
   sources: [ blog-mk2, shop-mk2-2016 ]
   note: "The release post also gives 739 EUR with VAT."
+predecessor: i3-175mm
 successor: mk2s
 kinematics: cartesian-bed-y
 frame: Open i3-style frame
@@ -37,6 +38,10 @@ variants:
     name: Kit
     differences: "You build it yourself. This is the version on the May 2016 shop page."
     sources: [ shop-mk2-2016 ]
+  - id: assembled
+    name: Assembled
+    differences: "Built, calibrated and tested by Prusa. US$899 in May 2016."
+    sources: [ home-mk2-2016 ]
 specs:
   build_volume:
     value: { x: 250, y: 210, z: 200 }
@@ -63,19 +68,25 @@ specs:
   max_bed_temp:
     confidence: needs-source
     note: >-
-      Not given in the release post or on the May 2016 shop page. Prusa's 2018 comparison table gives 120 °C for the
-      MK2S, not the MK2.
+      No limit was found in the release post, in handbooks 1.01 and 1.04 or on the shop pages from May 2016 to February
+      2017. Handbook 1.04 warns that the glue under the PEI sheet softens above 110 °C. Prusa's 2018 comparison table
+      gives 120 °C for the MK2S, not the MK2.
   max_speed:
     confidence: needs-source
     note: >-
-      Not given in the release post or on the May 2016 shop page. Prusa's 2018 comparison table gives 100 mm/s for the
-      MK2S, not the MK2.
+      Not given in the release post, in handbooks 1.01 and 1.04 or on the shop pages from May 2016 to February 2017.
+      Prusa's 2018 comparison table gives 100 mm/s for the MK2S, not the MK2.
   layer_height:
     value: "from 0.05 mm"
     confidence: sourced
     sources: [ shop-mk2-2016 ]
     note: "The page says from 50 microns. It gives no upper limit."
-  weight: { value: 6.5, display: "6.5 kg", unit: kg, confidence: sourced, sources: [ shop-mk2-2016 ] }
+  weight:
+    confidence: disputed
+    values:
+      - { value: 6.5, display: "6.5 kg", sources: [ shop-mk2-2016, home-mk2-2016 ] }
+      - { value: 6.3, display: "6.3 kg net", sources: [ handbook-mk2, handbook-mk2-104 ] }
+    note: "Prusa's shop page and its handbook disagree."
   footprint: { value: "420 × 420 × 380 mm", confidence: sourced, sources: [ shop-mk2-2016 ] }
   connectivity:
     value: "SD card"
@@ -102,9 +113,12 @@ electronics:
     confidence: sourced
     sources: [ blog-mk2 ]
   psu:
-    confidence: needs-source
+    value: "Input 90–135 VAC, 2 A or 180–264 VAC, 1 A"
+    confidence: sourced
+    sources: [ handbook-mk2, handbook-mk2-104 ]
     note: >-
-      The shop page gives only average use: 70 W printing PLA and 100 W printing ABS. The supply's rating was not found.
+      The handbook gives the input rating. The output rating was not found. The shop page gives average use as 70 W
+      printing PLA and 100 W printing ABS.
 firmware:
   mainboard:
     name: "Prusa Firmware (Prusa's own fork of Marlin)"
@@ -125,6 +139,24 @@ sources:
     kind: manufacturer
     date: "2016-05-22"
     note: "Specification list. Read 2026-12-24."
+  - id: home-mk2-2016
+    title: "prusa3d.com front page (archived 30 May 2016)"
+    url: "https://web.archive.org/web/20160530085132/http://www.prusa3d.com/"
+    kind: manufacturer
+    date: "2016-05-30"
+    note: "Specifications and the price of the built printer. Read 2026-12-24."
+  - id: handbook-mk2
+    title: "Prusa: 3D Printing Handbook for the MK2, version 1.01 (PDF)"
+    url: "https://web.archive.org/web/20160604140542/http://www.prusa3d.com:80/downloads/manual/prusa3d_manual_mk2_en.pdf"
+    kind: manufacturer
+    date: "2016-06-03"
+    note: "Read 2026-12-24."
+  - id: handbook-mk2-104
+    title: "Prusa: 3D Printing Handbook for the MK2, version 1.04 (PDF)"
+    url: "https://web.archive.org/web/20170610063717/http://www.prusa3d.com:80/downloads/manual/prusa3d_manual_mk2_en_1.04.pdf"
+    kind: manufacturer
+    date: "2016-08-08"
+    note: "Read 2026-12-24."
   - id: reprap-minirambo
     title: "RepRap wiki: MiniRambo"
     url: "https://reprap.org/wiki/MiniRambo"

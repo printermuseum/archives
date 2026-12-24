@@ -1,0 +1,191 @@
+id: i3-3mm
+brand: prusa
+name: Original Prusa i3 (3 mm)
+aliases: [ Prusa i3 Plus, Original Prusa i3 kit with LCD, Prusa i3 kit, Prusa i3 MK1 ]
+tagline: The first i3 printers Josef Prusa's own company sold
+summary: >-
+  The first i3 printers sold by Prusa Research, for 3 mm filament. Prusa called the built printer Prusa i3 Plus and the
+  kit Original Prusa i3 kit with LCD. The Plus stood for the screen and SD card. MK1 is a later nickname and was not
+  found on Prusa's pages of the time. A 1.75 mm version replaced it in August 2015.
+built_on:
+  relation: derived
+  name: RepRap Prusa i3
+  machine: reprap/prusa-i3
+  note: >-
+    Josef Prusa's own open design. The shop page says all parts of the printer are open source and part of the RepRap
+    project.
+  sources: [ shop-kit-2015-05, shop-plus-2015-03 ]
+released:
+  value: "2015-01"
+  display: "On sale by January 2015 (built), April 2015 (kit)"
+  confidence: sourced
+  sources: [ shop-i3-2015-01, shop-plus-2015-03, shop-kit-cz-2015-04 ]
+  note: >-
+    These are the oldest saved shop pages, not launch dates. A built "Prusa I3 3D printer" was on sale on 31 January
+    2015. The name Prusa i3 Plus shows on 4 March 2015. The kit has a Czech page saved on 3 April 2015, marked out of
+    stock. No announcement was found.
+discontinued:
+  value: "2015-08"
+  display: "August 2015"
+  confidence: sourced
+  sources: [ blog-175 ]
+  note: "Prusa announced the change to 1.75 mm on 26 August 2015. The day the last 3 mm printer was sold was not found."
+price:
+  value: 599
+  display: "US$599 (kit), US$859 (built), May 2015"
+  unit: USD
+  confidence: sourced
+  sources: [ shop-kit-2015-05, home-2015-05 ]
+  note: "With VAT, 655 EUR for the kit and 969 EUR built. In March 2015 the built printer was US$877.99."
+successor: i3-175mm
+kinematics: cartesian-bed-y
+frame: Milled, powder-coated aluminium alloy (dural) frame
+key_facts:
+  - { value: "200 × 200 × 200", label: "build volume, mm" }
+  - { value: "3 mm", label: filament }
+  - { value: "US$599", label: "kit, May 2015" }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    The shop pages say all parts are open source. The exact files for this version were not found: Prusa's GitHub
+    repository for its i3 printers starts in December 2015.
+variants:
+  - id: assembled
+    name: Prusa i3 Plus (built)
+    differences: "Built and calibrated by Prusa. US$859 in May 2015."
+    sources: [ shop-plus-2015-03, home-2015-05 ]
+  - id: kit
+    name: Original Prusa i3 kit with LCD
+    differences: "You build it yourself. US$599 in May 2015. The tools came in the box."
+    sources: [ shop-kit-2015-05 ]
+specs:
+  build_volume:
+    value: { x: 200, y: 200, z: 200 }
+    display: "200 × 200 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ shop-kit-2015-05, shop-plus-2015-03 ]
+  bed: { value: "Heated bed", confidence: sourced, sources: [ shop-kit-2015-05, shop-plus-2015-03 ] }
+  bed_levelling:
+    confidence: needs-source
+    note: "Not given on the 2015 shop pages. The handbook for the 1.75 mm version describes four adjusting wheels. No handbook for the 3 mm version was found."
+  nozzle: { value: 0.4, display: "0.4 mm", unit: mm, confidence: sourced, sources: [ shop-kit-2015-05, shop-plus-2015-03 ] }
+  filament: { value: 3, display: "3 mm", unit: mm, confidence: sourced, sources: [ shop-kit-2015-05, home-2015-05 ] }
+  hotend:
+    value: "Prusa Full Metal Nozzle, food-safe stainless steel"
+    confidence: sourced
+    sources: [ shop-kit-2015-05 ]
+    note: "Prusa's own part."
+  max_hotend_temp:
+    confidence: needs-source
+    note: "Not given on the shop pages of March, May and July 2015."
+  max_bed_temp:
+    confidence: needs-source
+    note: "Not given on the shop pages of March, May and July 2015."
+  max_speed:
+    value: 200
+    display: "200 mm/s"
+    unit: mm/s
+    confidence: sourced
+    sources: [ shop-kit-2015-05, shop-plus-2015-03 ]
+  layer_height:
+    value: "from 0.05 mm"
+    confidence: sourced
+    sources: [ shop-kit-2015-05 ]
+    note: "The page gives no upper limit."
+  weight:
+    confidence: needs-source
+    note: "Not given on the 2015 shop pages. The pages for the 1.75 mm version give 6.5 kg."
+  footprint:
+    confidence: needs-source
+    note: "Not given on the 2015 shop pages. The pages for the 1.75 mm version give 42 × 42 × 38 cm."
+  connectivity:
+    value: "SD card"
+    confidence: sourced
+    sources: [ shop-kit-2015-05 ]
+    note: "An 8 GB card came with it."
+electronics:
+  mainboard:
+    value: "RAMBo Mini, made by Ultimachine"
+    confidence: sourced
+    sources: [ shop-kit-2015-05, shop-plus-2015-03 ]
+  mcu:
+    value: "ATmega2560, with an ATmega32U2 for USB"
+    confidence: sourced
+    sources: [ reprap-minirambo ]
+    note: "From the board's own page, not from Prusa."
+  drivers:
+    value: soldered
+    display: "Soldered A4982, 1/16 microstepping"
+    confidence: sourced
+    sources: [ reprap-minirambo, shop-kit-cz-2015-04 ]
+    note: "The chip is from the board's own page. Prusa's page says the drivers are built into the board."
+  display: { value: "LCD with an SD card reader", confidence: sourced, sources: [ shop-kit-2015-05 ] }
+  motion:
+    value: "GT2 belts and linear bearings, 10 micron steps on X and Y"
+    confidence: sourced
+    sources: [ shop-kit-cz-2015-04 ]
+  psu:
+    confidence: needs-source
+    note: "Not given on the 2015 shop pages."
+firmware:
+  mainboard:
+    name: "Marlin, changed by Prusa"
+    confidence: sourced
+    sources: [ blog-color-print, blog-nov-2015 ]
+    note: "Prusa's November 2015 quiet firmware also covers this version, which the post calls the older 2.85 mm model."
+model: { status: wanted }
+sources:
+  - id: shop-i3-2015-01
+    title: "Prusa shop: Prusa I3 3D printer (archived 31 January 2015)"
+    url: "https://web.archive.org/web/20150131085327/http://shop.prusa3d.com:80/en/3d-printers/21-prusa-i3-3d-printer.html"
+    kind: manufacturer
+    date: "2015-01-31"
+    note: "Name and price only: 20,000 CZK. Read 2026-12-24."
+  - id: shop-plus-2015-03
+    title: "Prusa shop: Prusa i3 Plus 3D printer with LCD (archived 4 March 2015)"
+    url: "https://web.archive.org/web/20150304194742/http://shop.prusa3d.com:80/en/3d-printers/53-prusa-i3-plus-3d-printer-with-lcd.html"
+    kind: manufacturer
+    date: "2015-03-04"
+    note: "Specification list. It misprints the print area as 800 cm3. Read 2026-12-24."
+  - id: shop-kit-cz-2015-04
+    title: "Prusa shop, in Czech: Prusa i3 kit with LCD (archived 3 April 2015)"
+    url: "https://web.archive.org/web/20150403103813/http://shop.prusa3d.com:80/cs/3d-tiskarny/59-stavebnice-3d-tiskarna-prusa-i3-s-lcd.html"
+    kind: manufacturer
+    date: "2015-04-03"
+    note: "Read 2026-12-24."
+  - id: shop-kit-2015-05
+    title: "Prusa shop: Original Prusa i3 kit with LCD (archived 30 May 2015)"
+    url: "https://web.archive.org/web/20150530020949/http://shop.prusa3d.com/en/3d-printers/59-original-prusa-i3-kit-with-lcd.html"
+    kind: manufacturer
+    date: "2015-05-30"
+    note: "Specification list. The copy of 18 July 2015 has the same list. Read 2026-12-24."
+  - id: home-2015-05
+    title: "prusa3d.com front page (archived 26 May 2015)"
+    url: "https://web.archive.org/web/20150526073334/http://www.prusa3d.com/"
+    kind: manufacturer
+    date: "2015-05-26"
+    note: "Specifications, and prices for the kit and the built printer. Read 2026-12-24."
+  - id: blog-175
+    title: "PrusaPrinters: Original Prusa i3 is now 1.75 mm!"
+    url: "https://web.archive.org/web/20151009061129/http://prusaprinters.org/prusa-i3-is-now-1-75-mm"
+    kind: manufacturer
+    date: "2015-08-26"
+    note: "Read 2026-12-24."
+  - id: blog-color-print
+    title: "PrusaPrinters: Easy color 3D printing on new original Prusa i3 1.75 mm"
+    url: "https://web.archive.org/web/20150901111648/http://prusaprinters.org:80/easy-color-3d-printing-on-new-original-prusa-i3-1-75-mm-video/"
+    kind: manufacturer
+    date: "2015-08-26"
+    note: "Says Prusa rewrote the filament change command in Marlin. Read 2026-12-24."
+  - id: blog-nov-2015
+    title: "PrusaPrinters: Original Prusa i3 November news"
+    url: "https://web.archive.org/web/20151127012937/http://prusaprinters.org:80/original-prusa-i3-november-news/"
+    kind: manufacturer
+    date: "2015-11-03"
+    note: "Read 2026-12-24."
+  - id: reprap-minirambo
+    title: "RepRap wiki: MiniRambo"
+    url: "https://reprap.org/wiki/MiniRambo"
+    kind: community
+    note: "Board page. Read 2026-12-24."

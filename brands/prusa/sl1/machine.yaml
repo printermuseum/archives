@@ -1,0 +1,170 @@
+id: sl1
+brand: prusa
+name: Original Prusa SL1
+aliases: [ Prusa SL1, SL1 ]
+tagline: Prusa's first resin printer, with a tank that tilts
+summary: >-
+  Prusa's first resin printer, announced in September 2018. An LCD masks the light of a UV LED panel to cure one layer at
+  a time. After each layer the resin tank tilts, which peels the print off the film and stirs the resin. It came built or
+  as a kit. The SL1S SPEED replaced it in June 2021.
+process: resin-lcd
+released:
+  value: "2018-09-22"
+  display: "Announced 22 September 2018"
+  confidence: sourced
+  sources: [ blog-sl1, shop-sl1-2019-07 ]
+  note: >-
+    The post opened preorders and planned the first deliveries for December 2018. The shop page of July 2019 says
+    shipping from May 2019. The day the first one shipped was not found.
+discontinued:
+  value: "2021-06"
+  display: "June 2021"
+  confidence: sourced
+  sources: [ blog-sl1s ]
+  note: "From 16 June 2021 Prusa sent the SL1S instead to buyers whose SL1 had not shipped yet."
+price:
+  value: 1599
+  display: "US$1,599 (built), US$1,299 (kit), preorder 2018"
+  unit: USD
+  confidence: sourced
+  sources: [ blog-sl1 ]
+  note: "The same figures in EUR include VAT. The built printer was US$1,699 in July 2019."
+successor: sl1s-speed
+kinematics: resin-vat
+frame: Rigid aluminium alloy (dural) core with a separate body
+key_facts:
+  - { value: "120 × 68 × 150", label: "build volume, mm" }
+  - { value: "47 µm", label: pixel size }
+  - { value: "6 s", label: "per layer, about" }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Prusa publishes CAD files for the metal and printed parts on GitHub under GPL-2.0. The handbook puts the printer under
+    the GNU GPL v3. No circuit diagrams or parts list are named on Prusa's open-source page.
+variants:
+  - { id: assembled, name: Assembled, differences: "Built by Prusa. US$1,599 at preorder.", sources: [ blog-sl1 ] }
+  - { id: kit, name: Kit, differences: "You build it yourself. US$1,299 at preorder.", sources: [ blog-sl1, shop-sl1-kit-2019-01 ] }
+specs:
+  build_volume:
+    value: { x: 120, y: 68, z: 150 }
+    display: "120 × 68 × 150 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ blog-sl1, shop-sl1-2019-07 ]
+  bed:
+    value: "Quick-release print platform on a ball joint"
+    confidence: sourced
+    sources: [ blog-sl1 ]
+  bed_levelling:
+    value: "Automatic calibration; the platform settles flat on its ball joint and is then tightened"
+    confidence: sourced
+    sources: [ blog-sl1, shop-sl1-2019-07 ]
+  resin:
+    value: "405 nm resin, other makers' resins allowed"
+    confidence: sourced
+    sources: [ handbook-sl1, shop-sl1-2019-07 ]
+  light_source: { value: "UV LED panel behind the LCD", confidence: sourced, sources: [ handbook-sl1, blog-sl1 ] }
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ handbook-sl1 ]
+    note: "The handbook gives this as the wavelength of resins that work with it."
+  xy_resolution:
+    value: 47
+    display: "47 µm"
+    unit: "µm"
+    confidence: sourced
+    sources: [ blog-sl1, shop-sl1-2019-07 ]
+  screen:
+    value: "5.5 in LCD, 2560 × 1440, RGB"
+    confidence: sourced
+    sources: [ blog-sl1, blog-sl1s ]
+    note: "The shop page gives the screen a life of 500 hours of printing at most."
+  max_speed:
+    value: "about 6 seconds per layer"
+    confidence: sourced
+    sources: [ shop-sl1-2019-07, blog-sl1 ]
+    note: "Prusa says the time does not depend on how much of the layer is filled."
+  layer_height:
+    value: "0.025–0.1 mm"
+    confidence: sourced
+    sources: [ shop-sl1-2019-07, blog-sl1 ]
+    note: "This is the recommended range. The lowest possible is 0.01 mm."
+  weight: { value: 10.4, display: "10.4 kg net", unit: kg, confidence: sourced, sources: [ handbook-sl1 ] }
+  footprint:
+    value: "225 × 237 × 400 mm"
+    confidence: sourced
+    sources: [ shop-sl1-2019-07, page-sl1s-2026 ]
+    note: "The page lists 400 × 237 × 225 mm without naming the sides. The SL1S page shows that 400 mm is the height."
+  connectivity: { value: "USB drive, Ethernet, Wi-Fi", confidence: sourced, sources: [ shop-sl1-2019-07, handbook-sl1 ] }
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "Not given in the launch post, on the 2019 shop pages or in handbook 1.05."
+  drivers:
+    value: Trinamic
+    confidence: sourced
+    sources: [ blog-sl1, shop-sl1-2019-07 ]
+    note: "The model number was not found."
+  display: { value: "Full-colour touchscreen", confidence: sourced, sources: [ blog-sl1, handbook-sl1 ] }
+  motion:
+    value: "Trapezoidal rod on Z, motorised tilt for the resin tank"
+    confidence: sourced
+    sources: [ handbook-sl1, blog-sl1 ]
+    note: "The handbook also calls the Z part a ball screw in one place."
+  psu: { value: "Input 100–240 VAC, 1.8 A", confidence: sourced, sources: [ handbook-sl1 ], note: "The output rating was not found." }
+electronics_note: "The tank has a resin level sensor. A fan with a filter at the back draws off fumes."
+firmware:
+  mainboard:
+    name: Prusa-Firmware-SL1
+    confidence: sourced
+    sources: [ gh-sl1-firmware ]
+    note: "The first GitHub release is 1.2.1, dated 2019-09-18. Version 1.8.0 of March 2025 still covers the SL1."
+model: { status: wanted }
+sources:
+  - id: blog-sl1
+    title: "Prusa blog: Introducing Original Prusa SL1"
+    url: "https://blog.prusa3d.com/introducing-original-prusa-sl1-open-source-sla-3d-printer-by-josef-prusa_8844/"
+    archived_url: "https://web.archive.org/web/20220617063809/https://blog.prusa3d.com/introducing-original-prusa-sl1-open-source-sla-3d-printer-by-josef-prusa_8844/"
+    kind: manufacturer
+    date: "2018-09-22"
+    note: "Read 2026-12-24."
+  - id: shop-sl1-kit-2019-01
+    title: "Prusa shop: Original Prusa SL1 kit (archived 5 January 2019)"
+    url: "https://web.archive.org/web/20190105065955/https://shop.prusa3d.com/en/3d-printers/719-original-prusa-sl1-kit.html"
+    kind: manufacturer
+    date: "2019-01-05"
+    note: "Read 2026-12-24."
+  - id: shop-sl1-2019-07
+    title: "Prusa shop: Original Prusa SL1 (archived 20 July 2019)"
+    url: "https://web.archive.org/web/20190720040955/https://shop.prusa3d.com/en/3d-printers/717-original-prusa-sl1.html"
+    kind: manufacturer
+    date: "2019-07-20"
+    note: "Specification list. Read 2026-12-24."
+  - id: handbook-sl1
+    title: "Prusa: Handbook for the SL1, version 1.05 (PDF)"
+    url: "https://www.prusa3d.com/downloads/manual/prusa3d_manual_sl1_en.pdf"
+    kind: manufacturer
+    date: "2020-06-09"
+    note: "Read 2026-12-24."
+  - id: blog-sl1s
+    title: "Prusa blog: Introducing SL1S SPEED"
+    url: "https://blog.prusa3d.com/introducing-sl1s_fastest_desktop_sla_3d_printer_51436/"
+    archived_url: "https://web.archive.org/web/20220809134344/https://blog.prusa3d.com/introducing-sl1s_fastest_desktop_sla_3d_printer_51436/"
+    kind: manufacturer
+    date: "2021-06-16"
+    note: "Compares the two printers. Read 2026-12-24."
+  - id: page-sl1s-2026
+    title: "Prusa: Original Prusa SL1S SPEED"
+    url: "https://www.prusa3d.com/product/original-prusa-sl1s-speed-3d-printer/"
+    archived_url: "https://web.archive.org/web/20261222024528/https://www.prusa3d.com/product/original-prusa-sl1s-speed-3d-printer/"
+    kind: manufacturer
+    date: "2026-12-22"
+    note: "Same outer size as the SL1, with the sides named. Read 2026-12-24."
+  - id: gh-sl1-firmware
+    title: "GitHub: prusa3d/Prusa-Firmware-SL1"
+    url: "https://github.com/prusa3d/Prusa-Firmware-SL1"
+    kind: source-code
+    note: "Release list only. The code was not read. Read 2026-12-24."

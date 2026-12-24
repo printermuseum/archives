@@ -20,9 +20,10 @@ story: |
   Josef Prusa found 3D printing as a student in Prague in 2009 and joined RepRap, the open-source printer project. He
   founded Prusa Research in 2012.
 
-  The **Original Prusa i3 MK2** (2016) was followed by the **MK3** line (2017 to 2024). In March 2023 Prusa said it
-  had sold more than 350,000 MK3-line printers. The small **MINI** came in 2019, the **XL** with up to five toolheads
-  shipped in 2023, and the enclosed **CORE One** was announced in 2024.
+  In 2015 Prusa Research sold its first **Original Prusa i3** printers, built or as a kit. They used 3 mm filament at
+  first and 1.75 mm from August. The **Original Prusa i3 MK2** (2016) was followed by the **MK3** line (2017 to 2024).
+  In March 2023 Prusa said it had sold more than 350,000 MK3-line printers. The small **MINI** came in 2019, the **XL**
+  with up to five toolheads shipped in 2023, and the enclosed **CORE One** was announced in 2024.
 
   Prusa changed how much it publishes. The older printers have their part files and boards on GitHub under GPL and
   Creative Commons licences. For the MK4, XL and CORE One, less is out: printed parts, some circuit diagrams and, since
@@ -63,6 +64,8 @@ series:
   - { id: sl, name: SL, summary: "Resin printers." }
   - { id: pro, name: Prusa Pro, summary: "Machines for industry." }
 family:
+  - { name: "i3 (3 mm)", machine: i3-3mm, years: "2015", series: mk, note: "Sold as Prusa i3 Plus and Original Prusa i3 kit with LCD." }
+  - { name: "i3 (1.75 mm)", machine: i3-175mm, years: "2015–2016", series: mk, note: "Sold as Original Prusa i3 Plus." }
   - { name: i3 MK2, machine: mk2, years: "2016–2017", series: mk }
   - { name: i3 MK2S, machine: mk2s, years: "2017–2019", series: mk }
   - { name: i3 MK2.5, years: "2017", series: mk, note: "Upgrade kit for the MK2 and MK2S." }
@@ -75,17 +78,19 @@ family:
   - { name: MK4S, machine: mk4s, years: "2024", series: mk }
   - { name: MINI, machine: mini, years: "2019–2020", series: mini }
   - { name: MINI+, machine: mini-plus, years: "2020", series: mini }
-  - { name: CORE One, machine: core-one, years: "2024", series: core-one }
-  - { name: CORE One+, years: "2025", series: core-one }
-  - { name: CORE One+ (Gen 2), years: "2026", series: core-one }
-  - { name: CORE One L, years: "2025", series: core-one, larger: true }
-  - { name: CORE One L+, years: "2026", series: core-one, larger: true }
+  - { name: CORE One, machine: core-one, years: "2024–2025", series: core-one }
+  - { name: CORE One+, machine: core-one-plus, years: "2025–2026", series: core-one }
+  - { name: CORE One+ (Gen 2), machine: core-one-plus-gen-2, years: "2026", series: core-one }
+  - { name: CORE One L, machine: core-one-l, years: "2025–2026", series: core-one, larger: true }
+  - { name: CORE One L+, machine: core-one-l-plus, years: "2026", series: core-one, larger: true }
+  - { name: Signature Oak, machine: signature-oak, years: "2025", series: core-one, note: "A CORE One+ in an oak case, limited to 250." }
   - { name: XL, machine: xl, years: "2023–2026", series: xl }
-  - { name: XL+, years: "2026", series: xl }
-  - { name: SL1, years: "2018", series: sl }
-  - { name: SL1S SPEED, series: sl }
-  - { name: Pro HT90, years: "2024", series: pro }
+  - { name: XL+, machine: xl-plus, years: "2026", series: xl }
+  - { name: SL1, machine: sl1, years: "2018–2021", series: sl }
+  - { name: SL1S SPEED, machine: sl1s-speed, years: "2021", series: sl }
+  - { name: Pro HT90, machine: pro-ht90, years: "2024", series: pro }
   - { name: Pro AFS, series: pro, note: "Automated print farm." }
+  - { name: Pro SLX, series: pro, note: "Large resin printer. Prusa's page said coming soon in November 2023 and still did in December 2026." }
 maintainers: [ ray ]
 sources:
   - id: about-prusa
@@ -142,3 +147,20 @@ sources:
     url: "https://www.prusa3d.com/page/open-source-at-prusa-research_236812/"
     kind: manufacturer
     note: "Lists the files Prusa publishes for each printer. Read 2026-12-24."
+  - id: blog-prusa-day
+    title: "Prusa blog: Prusa Day October 2025"
+    url: "https://blog.prusa3d.com/prusa-day-october-2025-all-our-biggest-announcements-in-one-place_124206/"
+    kind: manufacturer
+    date: "2025-10-31"
+    note: "First showing of the Signature Oak. Read 2026-12-24."
+  - id: page-slx-2023
+    title: "Prusa: Prusa Pro SLX (archived 27 November 2023)"
+    url: "https://web.archive.org/web/20231127205621/https://www.prusa3d.com/applications/prusa-pro-slx_236051/"
+    kind: manufacturer
+    date: "2023-11-27"
+    note: "Says coming soon. Read 2026-12-24."
+  - id: page-slx
+    title: "Prusa: Prusa Pro SLX"
+    url: "https://www.prusa3d.com/applications/prusa-pro-slx_236051/"
+    kind: manufacturer
+    note: "Still says coming soon. Read 2026-12-24."
