@@ -27,6 +27,7 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | `timeline.json` | Brand founded/closed and machine release events, sorted, each with its confidence. |
 | `compare.json` | Every comparable field of every machine, for compare tables without N requests. |
 | `software.json` | Firmware, software and open hardware projects copied into the printermuseum organisation, by group. |
+| `coverage.json` | Dated posts and videos about 3D printers by eight authors, oldest first, each linked to the printers it covers. |
 | `search.json` | A compact index (brands, machines, files, mods) for client-side search. |
 | `schema/` | The data schemas and the API contract schemas. |
 | `assets/brands/...` | Copies of repo-stored files (firmware, manuals, drawings, CAD, photos). |

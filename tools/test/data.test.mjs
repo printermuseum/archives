@@ -109,6 +109,15 @@ test('parts: lineage runs both ways, printers link, and unknown sources are erro
   assert.match(partProblems(partFiles, new Set([m]))[0].msg, /unknown source "nope"/);
 });
 
+test('coverage: every item has a known author, runs oldest first, and links only to real pages', () => {
+  const api = buildApi({ history: false });
+  const { authors, items } = api.files.get('coverage.json');
+  const ids = new Set(authors.map((a) => a.id)), pages = new Set(api.files.get('index.json').machines.map((m) => m.key));
+  assert.ok(items.length > 0);
+  assert.ok(items.every((i, n) => ids.has(i.author) && (!n || items[n - 1].date <= i.date) && i.machines.every((m) => pages.has(m))));
+  assert.equal(authors.reduce((n, a) => n + a.count, 0), items.length);
+});
+
 test('the API never exposes local filesystem paths', () => {
   const api = buildApi({ history: false });
   const text = JSON.stringify([...api.files.values()]);

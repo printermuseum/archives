@@ -114,3 +114,13 @@ footer p{margin:0}footer a{margin-right:1.1rem}footer p:first-child a{margin:0}
 @media (max-width:44rem){.partyear{grid-template-columns:1fr}.partyear>h2{margin-bottom:.75rem}}
 /* A shelf where nothing has a picture yet stays low */
 .wall:not(:has(.stand img)) .stand{height:3.5rem}
+/* Years, and dated posts and videos */
+.cover{list-style:none;padding:0;margin:.6rem 0 0;max-width:60rem}
+.cover li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:0 1rem;padding:.5rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.cover time{color:var(--soft);font-variant-numeric:tabular-nums}.cover small{display:block;color:var(--soft);font-size:.9rem}
+.month{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:0 2rem;margin-top:1.75rem}.month h3{margin:.95rem 0 0}.month .cover li{grid-template-columns:3.5rem minmax(0,1fr)}
+.years{list-style:none;padding:0;margin:2rem 0 3rem;max-width:60rem}
+.years li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:0 1rem;padding:.8rem 0;border-top:1px solid var(--line);align-items:baseline}
+.years a{font-size:1.7rem;font-weight:300;font-stretch:88%;text-decoration:none;line-height:1}.years a:hover{text-decoration:underline}
+.years small{display:block;color:var(--soft);font-size:.9rem}
+@media(max-width:44rem){.month{grid-template-columns:minmax(0,1fr)}.years li,.cover li{grid-template-columns:4.5rem minmax(0,1fr)}}

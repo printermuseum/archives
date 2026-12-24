@@ -146,7 +146,12 @@ function relatives(m, S) {
 // ---- Page frame
 const PARTS = readIf('parts.json')?.parts || [];
 const PARTKIND = { boards: ['Boards', 'Control boards'], hotends: ['Hotends', 'Hotends'], extruders: ['Extruders', 'Extruders'] };
-const NAV = [['', 'Timeline'], ['brands/', 'Brands'], ...(PARTS.length ? [['parts/', 'Parts']] : []), ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['about/', 'About']];
+const COVER = readIf('coverage.json') || { authors: [], items: [] };
+const AUTHOR = new Map(COVER.authors.map((a) => [a.id, a]));
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (d, year) => { const [y, m, n] = d.split('-').map(Number); return [n, m && MONTHS[m - 1].slice(0, 3), year && y].filter(Boolean).join(' '); };
+const coverList = (list, year) => `<ul class="cover">${list.map((i) => `<li><time datetime="${esc(i.date)}">${day(i.date, year)}</time><span><a href="${esc(i.url)}">${esc(i.title)}</a><small>${esc(AUTHOR.get(i.author).name)}${i.kind === 'post' ? '' : `, ${i.kind}`}</small></span></li>`).join('')}</ul>`;
+const NAV = [['', 'Timeline'], ...(COVER.items.length ? [['years/', 'Years']] : []), ['brands/', 'Brands'], ...(PARTS.length ? [['parts/', 'Parts']] : []), ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['about/', 'About']];
 const pages = [];
 function page(url, { title, desc, body, image, cls = '' }) {
   const at = NAV.find(([u]) => u && url.startsWith(u))?.[0] ?? (url === '' ? '' : null);
@@ -274,6 +279,8 @@ async function machine(key) {
   if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
   if (m.variants.length) body += `<section class="prose"><h2>Versions sold</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
   if (m.mods.length) body += `<section><h2>Changes people made</h2><p>Everything above is stock. These are not.</p><dl class="facts wide">${m.mods.map((x) => `<div class="fact"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}</dd></div>`).join('')}</dl></section>`;
+  const press = COVER.items.filter((i) => i.machines.includes(m.key));
+  if (press.length) body += `<section><h2>Reviews and reports</h2>${coverList(press.slice(0, 8), true)}${press.length > 8 ? `<details><summary>${press.length - 8} more</summary>${coverList(press.slice(8), true)}</details>` : ''}</section>`;
   if (shots.length > 1) body += `<section><h2>Pictures</h2><div class="shots">${shots.filter((x) => x !== main).map(([p, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(p.alt || p.caption)}"><figcaption>${esc(p.caption)}${p.licence ? `. ${esc(p.credit || 'Unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
   noteSources = S;
   if (m.flags.open_hardware_note) body += `<section class="prose"><h2>${OPENHW[m.flags.open_hardware] || (m.flags.open_hardware === 'none' ? 'Closed hardware' : 'Design files')}</h2><p>${note(m.flags.open_hardware_note)}</p></section>`;
@@ -323,6 +330,19 @@ function parts() {
     page(`parts/${k}/`, { title: PARTKIND[k][1], desc: `${PARTKIND[k][1]} for desktop 3D printers, year by year.`, body: `<section class="intro small"><h1>${PARTKIND[k][1]}, year by year</h1></section>${tabs(k)}${years.map((y) => `<section class="partyear"><h2>${y ?? 'Year not known'}</h2><div>${list.filter((p) => p.year === y).map(item).join('')}</div></section>`).join('')}` });
   }
 }
+// ---- One page for each year: what came out, and what people wrote and filmed at the time.
+async function yearPages() {
+  if (!COVER.items.length) return;
+  const all = [...new Set([...known, ...COVER.items.map((i) => Number(i.date.slice(0, 4)))])].sort((a, b) => a - b);
+  const of = (y) => ({ out: machines.filter((m) => m.year === y), said: COVER.items.filter((i) => i.date.startsWith(`${y}`)), inside: PARTS.filter((p) => p.year === y) });
+  page('years/', { title: 'Years', desc: 'What came out each year, and what people wrote and filmed about it at the time.', body: `<section class="intro small"><h1>What came out when</h1><p>Each year has its new printers, and the posts and videos people made at the time, in the order they appeared.</p></section><ol class="years">${all.map((y) => { const x = of(y); return `<li><a href="${BASE}years/${y}/">${y}</a><span>${x.out.length ? esc(x.out.slice(0, 5).map((m) => m.full_name).join(', ')) + (x.out.length > 5 ? ` and ${x.out.length - 5} more` : '') : 'No printers dated to this year yet'}<small>${plural(x.said.length, 'post or video', 'posts and videos')}</small></span></li>`; }).join('')}</ol>
+<section class="prose"><h2>Whose posts and videos</h2>${COVER.authors.map((a) => `<h3><a href="${esc(a.home)}">${esc(a.name)}</a></h3><p>${esc(a.about || '')} ${a.count.toLocaleString('en')} listed.</p>${a.missing ? `<details><summary>What is left out</summary><p>${esc(a.missing)}</p></details>` : ''}`).join('')}</section>` });
+  for (const [n, y] of all.entries()) {
+    const x = of(y);
+    const months = [...new Set(x.said.map((i) => i.date.slice(5, 7)))].sort((a, b) => (a || '99').localeCompare(b || '99'));
+    page(`years/${y}/`, { title: `${y}`, desc: `3D printers that came out in ${y}, and what people wrote and filmed about them.`, body: `<section class="intro small"><h1>${y}</h1></section>${x.out.length ? `<section><h2>New printers</h2>${await wall(x.out, 'brand')}</section>` : ''}${x.inside.length ? `<section><h2>New parts</h2><p>${x.inside.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.said.length ? `<section><h2>Written and filmed that year</h2>${months.map((k) => `<div class="month"><h3>${k ? MONTHS[Number(k) - 1] : 'Month not known'}</h3>${coverList(x.said.filter((i) => i.date.slice(5, 7) === k))}</div>`).join('')}</section>` : ''}<nav class="pager" aria-label="Other years">${n ? `<a rel="prev" href="${BASE}years/${all[n - 1]}/">${all[n - 1]}</a>` : '<span></span>'}${n < all.length - 1 ? `<a rel="next" href="${BASE}years/${all[n + 1]}/">${all[n + 1]}</a>` : ''}</nav>` });
+  }
+}
 function rest() {
   page('search/', { title: 'Search', desc: 'Search the archive.', body: '<h1>Search</h1><form class="bigsearch" role="search"><input type="search" name="q" aria-label="Search the archive" autofocus></form><div id="results" aria-live="polite"><noscript>Search needs JavaScript. The timeline and brand pages work without it.</noscript></div>' });
   page('about/', { title: 'About', desc: 'What the Printer Museum Archives keep, and how to help.', body: `<article class="prose"><h1>About</h1><p>Desktop 3D printers outlive the companies that made them. Then the manuals, firmware and cloud services go. The Printer Museum Archives keep what is needed to run, repair and rebuild them.</p>
@@ -339,7 +359,7 @@ for (const f of fs.readdirSync(path.join(here, 'static'))) fs.copyFileSync(path.
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); software(); parts(); rest();
+compare(); files(); software(); parts(); await yearPages(); rest();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);

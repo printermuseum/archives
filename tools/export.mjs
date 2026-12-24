@@ -252,6 +252,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       compare: 'compare.json',
       software: 'software.json',
       parts: 'parts.json',
+      coverage: 'coverage.json',
       search: 'search.json',
       schema: 'schema/',
     },
@@ -272,6 +273,16 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     sources: [...new Set(p.sources)].map((id) => f.data.sources.find((s) => s.id === id)).filter(Boolean).map((s) => ({ title: s.title, ...(s.url ? { url: s.url } : {}) })),
   }))).sort((a, b) => (a.released || '9999').localeCompare(b.released || '9999') || a.name.localeCompare(b.name));
   put('parts.json', { api_version: API_VERSION, generated, parts });
+  // Dated posts and videos: what people were writing and filming, and when.
+  const coverDir = path.join(ROOT, 'coverage');
+  const covers = (fs.existsSync(coverDir) ? fs.readdirSync(coverDir) : []).filter((f) => f.endsWith('.yaml')).sort()
+    .map((f) => ({ id: f.replace(/\.yaml$/, ''), data: readYaml(path.join(coverDir, f)) }));
+  put('coverage.json', {
+    api_version: API_VERSION, generated,
+    authors: covers.map(({ id, data }) => ({ id, name: data.author, about: data.about || null, home: data.home, checked: data.checked || null, missing: data.missing || null, count: data.items.length })),
+    items: covers.flatMap(({ id, data }) => data.items.map((i) => ({ date: String(i.date), title: i.title, url: i.url, kind: i.kind, author: id, companion: i.companion || null, machines: (i.machines || []).filter((m) => names.has(m)), others: (i.machines || []).filter((m) => !names.has(m)), topics: i.topics || [] })))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title)),
+  });
   put('files.json', { api_version: API_VERSION, generated, files: allFiles });
   put('mods.json', { api_version: API_VERSION, generated, mods: allMods });
   put('timeline.json', {
