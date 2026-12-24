@@ -78,6 +78,25 @@ async function picture(src, size) {
   return p;
 }
 
+// ---- The picture that shows when a page is shared: up to four printers on the floor line, 1200 x 630 for every app.
+const SHARE = { w: 1200, h: 630, floor: 504, top: 30, side: 50 };
+async function shareCard(name, pics) {
+  pics = pics.filter(Boolean).slice(0, 4);
+  if (!pics.length) return null;
+  const file = `img/share-${name.replace(/\//g, '-')}.jpg`;
+  const slot = (SHARE.w - 2 * SHARE.side) / pics.length;
+  const layers = await Promise.all(pics.map(async (p, i) => {
+    const { data, info } = await sharp(path.join(out, p.url.slice(BASE.length))).resize({ width: Math.floor(slot - 16), height: SHARE.floor - SHARE.top, fit: 'inside' }).toBuffer({ resolveWithObject: true });
+    return { input: data, left: Math.round(SHARE.side + slot * i + (slot - info.width) / 2), top: SHARE.floor - info.height };
+  }));
+  layers.push({ input: { create: { width: SHARE.w - 2 * SHARE.side, height: 4, channels: 3, background: '#17202a' } }, left: SHARE.side, top: SHARE.floor });
+  layers.push({ input: path.join(here, 'static', 'share-strip.png'), left: 0, top: SHARE.h - 96 });
+  await sharp({ create: { width: SHARE.w, height: SHARE.h, channels: 3, background: '#fff' } }).composite(layers).jpeg({ quality: 84 }).toFile(path.join(out, file));
+  return BASE + file;
+}
+// Evenly spread over a brand's list, so the card shows its whole history.
+const spread = (list, n) => (list.length <= n ? list : Array.from({ length: n }, (_, i) => list[Math.round((i * (list.length - 1)) / (n - 1))]));
+
 // ---- Build volumes, all drawn at one scale so sizes can be compared by eye.
 const C = Math.cos(Math.PI / 6);
 const n1 = (v) => Math.round(v * 10) / 10;
@@ -163,7 +182,7 @@ function page(url, { title, desc, body, image, md, cls = '' }) {
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title ? `${title} | Printer Museum Archives` : 'Printer Museum Archives')}</title><meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(title || 'Printer Museum Archives')}"><meta property="og:description" content="${esc(desc)}">${image && idx.site_url ? `<meta property="og:image" content="${esc(new URL(image, idx.site_url).href)}">` : ''}
+<meta property="og:title" content="${esc(title || 'Printer Museum Archives')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Printer Museum Archives"><meta property="og:type" content="website">${idx.site_url ? `${url.endsWith('.html') ? '' : `<meta property="og:url" content="${esc(new URL(BASE + url, idx.site_url).href)}">`}<meta property="og:image" content="${esc(new URL(image || `${BASE}share.jpg`, idx.site_url).href)}"><meta property="og:image:width" content="${SHARE.w}"><meta property="og:image:height" content="${SHARE.h}"><meta property="og:image:alt" content="${esc(image ? title : 'A row of desktop 3D printers, 2010 to 2020')}"><meta name="twitter:card" content="summary_large_image">` : ''}
 <meta name="color-scheme" content="light">${md ? `<link rel="alternate" type="text/markdown" href="${BASE}${url}index.md" title="This page as Markdown">` : ''}<link rel="describedby" type="text/plain" href="${BASE}llms.txt" title="For AI assistants"><link rel="icon" href="${BASE}icon.svg"><link rel="preload" href="${BASE}archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css"><script src="${BASE}site.js" defer></script></head>
 <body class="${cls}" data-base="${BASE}"><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="name" href="${BASE}">Printer Museum <span>Archives</span></a>
@@ -239,7 +258,9 @@ async function brand(id) {
   if (b.mirror?.note && b.mirror.status === 'complete') body += `<section class="prose"><h2>Complete file archive</h2><p>${esc(b.mirror.note)}${/^https?:/.test(b.mirror.manifest || '') ? ` <a href="${esc(b.mirror.manifest)}">Browse the files</a>.` : ''}</p></section>`;
   const links = [...b.links, ...(b.community_repos || [])];
   if (links.length) body += `<section class="prose"><h2>Links</h2><ul>${links.map((l) => `<li><a href="${esc(l.alive === false && l.archived_url ? l.archived_url : l.url)}">${esc(l.title)}</a>${l.alive === false && l.archived_url ? ' (saved copy)' : ''}</li>`).join('')}</ul></section>`;
-  page(`${id}/`, { title: b.name, desc: b.summary, body: body + sourceList(b.sources), md: brandMd(b, { site: SITE, repo: REPO, byKey }) });
+  const shown = spread(machines.filter((m) => m.brand === id && m.picture?.src), 4);
+  const image = await shareCard(id, await Promise.all(shown.map((m) => picture(m.picture.src, 440))));
+  page(`${id}/`, { title: b.name, desc: b.summary, image, body: body + sourceList(b.sources), md: brandMd(b, { site: SITE, repo: REPO, byKey }) });
 }
 
 const KIND = { factory: 'Original CAD, untouched', constrained: 'Original CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
@@ -302,7 +323,7 @@ async function machine(key) {
   if (main?.[0].licence) body += `<p class="quiet">Main picture: ${main[0].caption === 'CAD model' ? 'CAD model, ' : ''}${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
   const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
   body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${helpRow(m)}`;
-  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main?.[1].url, md: machineMd(m, { F, site: SITE, repo: REPO, fileUrl, abs: (p) => (/^https?:/.test(p) ? p : p.startsWith(BASE) ? `${SITE}/${p.slice(BASE.length)}` : `${SITE}/api/v1/${p}`), parts: PARTS.filter((p) => p.used_in.some((x) => x.machine === key)), press }) });
+  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main && await shareCard(key, [main[1]]), md: machineMd(m, { F, site: SITE, repo: REPO, fileUrl, abs: (p) => (/^https?:/.test(p) ? p : p.startsWith(BASE) ? `${SITE}/${p.slice(BASE.length)}` : `${SITE}/api/v1/${p}`), parts: PARTS.filter((p) => p.used_in.some((x) => x.machine === key)), press }) });
 }
 
 // Under every printer: what a visitor can do about the page, with the forms already filled in.
