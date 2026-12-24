@@ -31,28 +31,38 @@ successor: thing-o-matic
 kinematics: other
 kinematics_note: 'Cartesian, but not one of the listed types. MakerBot''s build guide has the build platform on a Y stage,
   which rides on the X stage, so the bed moves in both X and Y. The Z stage goes up and down on four threaded rods.
-  MakerBot''s store says the extruder mounts on that Z stage.'
-frame: laser-cut plywood
+  MakerBot''s store says the extruder mounts on that Z stage. MakerBot''s wiki says belts drive X and Y and screws drive Z.
+  Its batch 1 rod guide lists 8 mm smooth rods for X and Y and M8 threaded rods for Z.'
+frame: Laser-cut plywood with an acrylic Z stage. MakerBot's batch 6-7 parts list says 5 mm plywood; its store said 1/4 in birch.
 key_facts:
-- value: 100 × 100 × 130
-  label: build volume, mm
+- value: 100 × 100
+  label: build area, mm
 - value: Open
   label: design files on Thingiverse
 flags:
   open_hardware: full
-  open_hardware_note: Open design; files were published on Thingiverse (per Wikipedia). Early MakerBot kits were
+  open_hardware_note: Open design; MakerBot published the laser-cut drawings on Thingiverse under the GNU GPL. Early MakerBot kits were
     open and Wikipedia describes the move to closed designs starting with the Replicator 2.
 specs:
   build_volume:
-    value:
-      x: 100
-      y: 100
-      z: 130
-    display: 100 × 100 × 130 mm
     unit: mm
-    confidence: sourced
-    sources:
-    - wp-models
+    confidence: disputed
+    values:
+    - value:
+        x: 100
+        y: 100
+        z: 130
+      display: 100 × 100 × 130 mm
+      sources:
+      - wp-models
+    - value:
+        x: 100
+        y: 100
+        z: 100
+      display: 100 × 100 × 100 mm
+      sources:
+      - mb-wiki
+    note: MakerBot's own wiki gave 100 mm of height in April 2009. Wikipedia says 130 mm.
   filament:
     value: 3
     display: 3 mm
@@ -104,3 +114,32 @@ sources:
   kind: manufacturer
   date: '2015-01-22'
   note: Read 2026-12-23.
+- id: mb-wiki
+  title: 'MakerBot wiki: Cupcake (archived 5 April 2009)'
+  url: https://web.archive.org/web/20090405185259/http://wiki.makerbot.com:80/cupcake
+  kind: manufacturer
+  date: '2009-04-05'
+  note: Read 2026-12-24.
+- id: parts-list
+  title: 'MakerBot: Cupcake CNC Parts List Batch #6-7'
+  url: https://docs.google.com/spreadsheets/d/1KD_QqcaHIfIiqMD5JtMFmr9ZhaHN3eS0JL8UXWucsJk/edit
+  kind: manufacturer
+  note: Read 2026-12-24. Linked from the parts page of MakerBot's wiki. Lists every wooden panel as 5 mm plywood and the Z stage as 1/4 in clear acrylic.
+- id: store-lasercut
+  title: 'MakerBot store: CupCake CNC Lasercut Parts (archived 3 August 2010)'
+  url: https://web.archive.org/web/20100803204904/http://store.makerbot.com:80/cupcake-cnc-lasercut-parts.html
+  kind: manufacturer
+  date: '2010-08-03'
+  note: Read 2026-12-24. Says the parts are cut from 1/4 in birch plywood.
+- id: rod-guide
+  title: 'MakerBot: Cupcake CNC batch 1 rod cutting guide (archived 23 November 2010)'
+  url: https://web.archive.org/web/20101123062908/http://svn.makerbot.com:80/tags/cupcake-cnc-batch-1/rod-cutting-guide.odt
+  kind: manufacturer
+  date: '2010-11-23'
+  note: Read 2026-12-24.
+- id: thing-457
+  title: 'MakerBot on Thingiverse: CupCake CNC (archived 23 April 2009)'
+  url: https://web.archive.org/web/20090423071617/http://www.thingiverse.com:80/thing:457
+  kind: manufacturer
+  date: '2009-04-23'
+  note: Read 2026-12-24.
