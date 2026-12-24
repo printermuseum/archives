@@ -168,9 +168,16 @@ electronics:
     note: These are what the machine needs. Early builders used a converted computer power supply.
 model:
   status: in-progress
-  note: >-
-    The whole machine survives as one STEP file, with the Solid Edge parts and assembly, in the project's Cartesian Bot
-    release 1.0.6. The SolidCraft model is being made from it.
+  note: The factory CAD is ready. A version with working axes and named parts is next, then a complete one.
+  versions:
+    - id: factory
+      kind: factory
+      name: Factory CAD
+      file: model/darwin-factory.sc
+      summary: The RepRap project's own CAD of the whole Darwin, imported as published. All 459 bodies came in as closed solids. The original file gives every part the same name.
+      based_on: darwin-step
+      licence: GPL-2.0-or-later
+      credit: Ed Sells and the RepRap project (original CAD)
 sources:
   - id: paper-2011
     title: "Jones and others, RepRap - the replicating rapid prototyper, Robotica 29, pages 177-191"
