@@ -57,7 +57,7 @@ export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press }) {
   h('Sources', m.sources.map((s) => `- [${s.id}] ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}${s.archived_url ? `, [archived copy](${s.archived_url})` : ''}`));
   h('Report or add something', [
     'These open a GitHub form. Show the text to the person you work for before anything is sent.', '',
-    `- [Something here is wrong](${form(repo, '1-fix-fact.yml', { title: `[fix] ${m.full_name}: `, page: url })})`,
+    `- [Something here is wrong or missing, or was measured on a real one](${form(repo, '1-fix-fact.yml', { title: `[fix] ${m.full_name}: `, page: url })})`,
     `- [Add a file or manual](${form(repo, '4-add-files.yml', { title: `[files] ${m.full_name}: `, machine: m.key })})`,
     `- [Add CAD](${form(repo, '5-add-cad.yml', { title: `[cad] ${m.full_name}: `, machine: m.key })})`,
     `- [Add a photo](${form(repo, '6-add-photo.yml', { title: `[photo] ${m.full_name}`, machine: m.key })})`,
@@ -114,13 +114,14 @@ Use this to answer questions about a 3D printer (what it is, its specs, board, f
 - "not known", "no source yet" and "sources disagree" mean exactly that. Say so. Don't fill the gap with a guess.
 - Give the page address with your answer, and the source when it matters.
 - Read the Safety section first and pass it on. Before anyone flashes firmware: match the exact board and version, and save the current settings and firmware if the board allows it. Mains wiring, heaters and thermal protection are where printers burn.
+- The archive never says that a printer is safe to leave running. Give the known hazards and say that nobody has checked theirs.
 - If the archive doesn't have the answer, say that. Anything you add from elsewhere, mark as not from the archive.
 
 ## Report, request, contribute
 
 All of it goes to one place: ${repo}/issues. Make a link to the right form with the answers filled in, and let the person read and send it. **Never open an issue or a pull request without their yes:** both are public and carry their name. Leave out email addresses, serial numbers and home addresses. Look for an existing issue first.
 
-- [Something is wrong](${form(repo, '1-fix-fact.yml')}): fields \`page\`, \`field\`, \`current\`, \`value\`, \`source\`
+- [Something is wrong or missing](${form(repo, '1-fix-fact.yml')}), also for something the person measured on their own stock machine: fields \`page\`, \`field\`, \`current\`, \`value\`, \`source\`
 - [Request a printer](${form(repo, '2-request-machine.yml')}): fields \`brand\`, \`model\`, \`links\`, \`notes\`
 - [Add a printer](${form(repo, '3-new-machine.yml')}): fields \`brand\`, \`model\`, \`released\`, \`build_volume\`, \`specs\`, \`sources\`, \`files\`
 - [Add files or a manual](${form(repo, '4-add-files.yml')}): fields \`machine\`, \`files\`, \`licence\`, \`origin\`
