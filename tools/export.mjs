@@ -377,7 +377,12 @@ export function checkApi(files) {
 }
 
 function writeOut(outDir, { files, assets }) {
-  fs.rmSync(outDir, { recursive: true, force: true });
+  // Models are big, so a repeat export keeps the copies that have not changed and removes only what is gone.
+  const wanted = new Set([...assets].map(([, p]) => path.join(outDir, p)));
+  if (fs.existsSync(outDir)) for (const e of fs.readdirSync(outDir, { recursive: true, withFileTypes: true })) {
+    const f = path.join(e.parentPath, e.name);
+    if (!e.isDirectory() && !wanted.has(f)) fs.rmSync(f);
+  }
   for (const [p, data] of files) {
     const dest = path.join(outDir, p);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -386,7 +391,10 @@ function writeOut(outDir, { files, assets }) {
   for (const [abs, p] of assets) {
     const dest = path.join(outDir, p);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
+    const from = fs.statSync(abs), have = fs.statSync(dest, { throwIfNoEntry: false });
+    if (have && have.size === from.size && Math.abs(have.mtimeMs - from.mtimeMs) < 2) continue;
     fs.copyFileSync(abs, dest);
+    fs.utimesSync(dest, from.atime, from.mtime);
   }
   // Publish the schemas with the API so consumers can validate what they read.
   const sdir = path.join(outDir, 'schema');

@@ -168,8 +168,22 @@ electronics:
     note: These are what the machine needs. Early builders used a converted computer power supply.
 model:
   status: in-progress
-  note: The factory CAD is ready. A version with working axes and named parts is next, then a complete one.
+  note: The axes work and the parts have names. A complete version, with the parts the project's file leaves out, is next.
   versions:
+    - id: constrained
+      kind: constrained
+      name: Working axes
+      file: model/darwin-constrained.sc
+      summary: The project's CAD with joints added. The head moves in X and Y, and four screws on one belt move the bed. As drawn, X travels 178 mm, Y 225 mm and Z 152 mm. All 459 bodies start where the project's file has them, now named after the project's own part files. That file leaves out the extruder, the X end switch, the Z belt tensioner, the power supply and the wiring.
+      based_on: darwin-step
+      assumed:
+        - The joints are ours. The project's STEP file has none.
+        - X and Y move 50 mm per motor turn. That is worked out from the firmware's settings. No tooth count was published.
+        - The Z screws are taken as right-handed, 1.25 mm per turn.
+        - Which ends of X and Y count as plus.
+      note: The project gives a nominal 230 × 230 × 100 mm. The fan in the file takes 81 mm off the X travel, and it touches nothing on the carriage, so it may not sit where it was really bolted. Z travels further than published because the file has no extruder to take up height.
+      licence: GPL-2.0-or-later
+      credit: Ed Sells and the RepRap project (original CAD)
     - id: factory
       kind: factory
       name: Factory CAD
