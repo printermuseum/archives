@@ -35,9 +35,9 @@ jobs:
         run: node tools/render-cad.mjs
       - name: Export the API
         env:
-          ARCHIVES_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
           ARCHIVES_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-        run: node tools/export.mjs _site/api/v1
+        run: ARCHIVES_SITE_URL="${PAGES_URL/#http:/https:}" node tools/export.mjs _site/api/v1 # GitHub says http until HTTPS is forced
       - name: Build the site
         env:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/ # empty path on our own domain, /repo on github.io
