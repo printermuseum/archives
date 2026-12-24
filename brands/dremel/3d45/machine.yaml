@@ -1,0 +1,281 @@
+id: 3d45
+brand: dremel
+name: DigiLab 3D45
+aliases:
+  - 3D45-01
+tagline: Dremel's heated-bed printer, with a camera and an RFID filament reader
+summary: >-
+  The 3D45 was the first Dremel printer with a heated bed and a hotend that reaches 280 °C. It prints PLA, Eco-ABS, nylon
+  and PETG. It reads an RFID tag on Dremel spools and sets the temperatures itself, and it has a camera for watching
+  prints. 3PI Tech Solutions has sold it under licence since November 2021.
+released:
+  value: 2017
+  display: 2017 (introduced July 2017, full sales planned for September)
+  confidence: sourced
+  sources: [ threedprint-intro ]
+  note: >-
+    3DPrint.com wrote on 21 July 2017 that it was on pre-sale and would be fully available in September. 3D Printing Industry reported
+    a launch event in January 2018. No source read confirms the first shipping date.
+price:
+  value: 1799
+  display: US$1,799
+  confidence: sourced
+  sources: [ page-2018, tdpi-launch, pcmag ]
+  note: Dremel's 2020 price sheet says US$1,899. 3PI's site said "starting at $1,999" in May 2022.
+variants:
+  - id: edu
+    name: 3D45-EDU
+    differences: Education bundle, US$2,099 in 2020. Adds two spools of filament, a second build plate, more glue sticks, lesson plans and an online course for teachers.
+    sources: [ edu-2019, price-2020 ]
+predecessor: 3d40
+kinematics: cartesian-bed-z
+key_facts:
+  - value: 255 × 155 × 170
+    label: build volume, mm
+  - value: 280 °C
+    label: max hotend temperature
+  - value: US$1,799
+    label: launch price
+specs:
+  build_volume:
+    value: { x: 255, y: 155, z: 170 }
+    display: 255 × 155 × 170 mm (10 × 6 × 6.7 in)
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2020, page-2019, tdpi-launch ]
+  bed:
+    value: Heated, with a removable glass plate; prints are held with glue
+    confidence: sourced
+    sources: [ page-2019, tdpi-review, faq-2018 ]
+  bed_levelling:
+    value: Assisted. A sensor in the extruder finds the height and the screen tells you which way to turn the knobs
+    confidence: sourced
+    sources: [ manual-2020, page-2019 ]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [ page-2018 ]
+    note: The same line gives 0.014 in, which is 0.36 mm. 0.4 mm is 0.016 in.
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA, Eco-ABS, nylon and PETG
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2020, page-2019, faq-pdf, pcmag, tdpi-review ]
+    note: >-
+      A reader picks up the RFID tag on Dremel spools, sets temperatures and speed, and tracks how much is left. This is
+      not a lock. The manual says "ONLY works with Dremel 1.75mm filament", but PCMag and 3D Printing Industry say other brands work, with the
+      settings entered by hand. Large spools do not fit the holder. Dremel's FAQ says other filament can void the warranty.
+  extruder:
+    value: Single, direct drive
+    confidence: sourced
+    sources: [ page-2018, page-2019, tdpi-review ]
+  hotend:
+    value: All-metal
+    confidence: sourced
+    sources: [ page-2018, page-2019, tdpi-review ]
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources: [ manual-2020, page-2018, tdpi-review ]
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources: [ manual-2020, page-2018, tdpi-review ]
+  layer_height:
+    value: 0.05
+    display: 0.05 mm finest (0.05 to 0.3 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2020, page-2018 ]
+  weight:
+    confidence: disputed
+    values:
+      - value: 19.4
+        display: 19.4 kg (42.8 lb) without spool
+        sources: [ manual-2020, tdpi-launch ]
+      - value: 21.5
+        display: 21.5 kg (47.5 lb)
+        sources: [ page-2018, page-2019 ]
+      - value: 16.5
+        display: 16.5 kg (36.3 lb), printer only
+        sources: [ tpi-2022 ]
+        note: The same page gives 21.5 kg as the shipping weight.
+    note: The figures may count different things. Only 3PI's page calls 21.5 kg the shipping weight.
+  footprint:
+    confidence: disputed
+    values:
+      - value: 515 × 406 × 394 mm
+        display: 515 × 406 × 394 mm (20.25 × 16 × 15.9 in)
+        sources: [ manual-2020, tdpi-launch ]
+      - value: 645 × 406 × 404 mm
+        display: 645 × 406 × 404 mm (20.3 × 16 × 15.9 in)
+        sources: [ page-2019, tpi-2022 ]
+    note: The inches nearly agree and the millimetres do not. 20.3 in is 516 mm, not 645.
+  connectivity:
+    value: Wi-Fi, Ethernet, USB flash drive and USB cable, 8 GB internal storage, 720p camera
+    confidence: sourced
+    sources: [ manual-2020, page-2018, page-2019, faq-2018 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named in Dremel's manual, product pages or support pages. 3PI says only that it has dual 1 GHz processors.
+  display:
+    confidence: disputed
+    values:
+      - value: 4.5 in full colour IPS touchscreen
+        sources: [ manual-2020, page-2019 ]
+      - value: 5 in full colour IPS touchscreen
+        sources: [ page-2018, pcmag ]
+    note: Dremel's early 2018 page says 5 in. Its later page and manual say 4.5 in.
+  probe:
+    value: Levelling sensor in the extruder that touches the build platform
+    confidence: sourced
+    sources: [ manual-2020 ]
+  psu:
+    value: 100-240 V, 47-60 Hz, 0.85-2.3 A input
+    confidence: sourced
+    sources: [ manual-2020, page-2018 ]
+firmware:
+  mainboard:
+    name: Dremel 3D45 firmware
+    version: v3.0_R03.14.01
+    confidence: sourced
+    sources: [ tpi-firmware, changelog ]
+    note: >-
+      The newest version found, not the one it shipped with. 3PI's page calls R02.12.10 the latest, but its download link
+      is for R03.14.01. That version adds settings for silk PLA and TPU and moves from 9 to 25 levelling points. The manual says the
+      printer contains open source software and that Dremel will send the source code on written request.
+workflow:
+  - step: Slicer
+    text: >-
+      Dremel DigiLab 3D Slicer, based on Cura, for Windows and Mac. Version 1.2.3 was still offered for download on 24
+      December 2026. Simplify3D was also supported.
+    alive: true
+  - step: Print file
+    text: The printer takes .gcode, .g and Dremel's own .g3drem files.
+    alive: true
+  - step: Cloud and camera
+    text: >-
+      Dremel Print Cloud, run with 3DPrinterOS, slices, prints and shows the camera. Its sign-in page still answered on 24
+      December 2026. Signing in was not tested. The 2020 manual also describes viewing the camera in a browser on the same
+      network.
+    alive: true
+  - step: Printing
+    text: Print from a USB flash drive, the internal storage or the network.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: threedprint-intro
+    title: "3DPrint.com: Dremel Introduces DigiLab Suite with 3D45 Printer"
+    url: https://3dprint.com/181720/dremel-digilab-3d45-and-suite/
+    kind: review
+    date: "2017-07-21"
+    note: Read 2026-12-24.
+  - id: tdpi-launch
+    title: "3D Printing Industry: Dremel Digilab 3D45 3D printer technical specifications and pricing"
+    url: https://3dprintingindustry.com/news/dremel-digilab-3d45-3d-printer-technical-specifications-pricing-128004/
+    kind: review
+    date: "2018-01-25"
+    note: Read 2026-12-24.
+  - id: pcmag
+    title: "PCMag: Dremel DigiLab 3D45 3D Printer Review"
+    url: https://www.pcmag.com/reviews/dremel-digilab-3d45-3d-printer
+    kind: review
+    date: "2018-03-26"
+    note: Read 2026-12-24.
+  - id: tdpi-review
+    title: "3D Printing Industry: REVIEW, the Dremel 3D45"
+    url: https://3dprintingindustry.com/news/review-the-dremel-3d45-a-professional-versatile-and-reliable-open-material-3d-printer-157110/
+    kind: review
+    date: "2019-07-01"
+    note: One month of testing, including other brands of filament. Read 2026-12-24.
+  - id: manual-2020
+    title: "Dremel: 3D45 operating instructions, 2610047405, June 2020"
+    url: https://www.dremel.com/binaries/content/assets/dremel/us/digilab/digilab-support/3d45/2-manual---2610047405ac-06-20-3d45_1.pdf
+    kind: manufacturer
+    date: "2020-06"
+    note: Still downloadable. Read 2026-12-24.
+  - id: page-2018
+    title: "Dremel DigiLab: 3D45 product page (archived 14 February 2018)"
+    url: https://web.archive.org/web/20180214222814/https://digilab.dremel.com/products/3d45
+    kind: manufacturer
+    date: "2018-02-14"
+    note: Read 2026-12-24.
+  - id: page-2019
+    title: "Dremel DigiLab: 3D45 product page (archived 24 October 2019)"
+    url: https://web.archive.org/web/20191024025508/https://digilab.dremel.com/products/3d45?ModPagespeed=off
+    kind: manufacturer
+    date: "2019-10-24"
+    note: Read 2026-12-24.
+  - id: edu-2019
+    title: "Dremel DigiLab: 3D45 EDU product page (archived 16 October 2019)"
+    url: https://web.archive.org/web/20191016072207/https://digilab.dremel.com/products/3d45-EDU
+    kind: manufacturer
+    date: "2019-10-16"
+    note: Read 2026-12-24.
+  - id: price-2020
+    title: "Dremel DigiLab: 2020 pricing sheet (archived 27 September 2020)"
+    url: https://web.archive.org/web/20200927040249/https://digilab.dremel.com/sites/default/files/2020DigilabPriceSheet.pdf
+    kind: manufacturer
+    date: "2020-09-27"
+    note: Read 2026-12-24.
+  - id: faq-2018
+    title: "Dremel DigiLab: Frequently Asked Questions (archived 31 December 2018)"
+    url: https://web.archive.org/web/20181231011243/https://digilab.dremel.com/support/faq
+    kind: manufacturer
+    date: "2018-12-31"
+    note: Lists what the 3D45 adds to the 3D40. Read 2026-12-24.
+  - id: faq-pdf
+    title: "Dremel: 3D FAQs (PDF)"
+    url: https://www.dremel.com/binaries/content/assets/dremel/us/digilab/3d20-documentation/3d-faqs.pdf
+    kind: manufacturer
+    note: Explains the RFID tag, how to override its settings, and the warranty on other filament. Read 2026-12-24.
+  - id: tpi-2022
+    title: "3PI Tech Solutions: Dremel DigiLab 3D45 (archived 19 May 2022)"
+    url: https://web.archive.org/web/20220519014920/https://3pitech.com/products/dremel-digilab-3d45-3d-printer
+    kind: manufacturer
+    date: "2022-05-19"
+    note: Read 2026-12-24.
+  - id: tpi-firmware
+    title: "3PI Tech Solutions: 3D45 firmware and documents"
+    url: https://3pitech.com/pages/3d45-support-firmware-documents
+    archived_url: https://web.archive.org/web/20260301014013/https://3pitech.com/pages/3d45-support-firmware-documents
+    kind: manufacturer
+    note: Links the firmware package, manuals and warranty. Read 2026-12-24.
+  - id: changelog
+    title: "3PI Tech Solutions: 3D45 Firmware Revision History"
+    url: https://www.dropbox.com/s/wysf1go2g1veo7z/3D45%20Firmware%20Changelog%20Revisions.docx?dl=1
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: software-2019
+    title: "Dremel DigiLab: 3D software page (archived 17 July 2019)"
+    url: https://web.archive.org/web/20190717145633/https://digilab.dremel.com/3D-software
+    kind: manufacturer
+    date: "2019-07-17"
+    note: Slicer 1.2.2, Dremel Print Cloud with 3DPrinterOS, and Simplify3D. Read 2026-12-24.
+  - id: tpi-software
+    title: "3PI Tech Solutions: 3D printer software overview"
+    url: https://3pitech.com/pages/software
+    archived_url: https://web.archive.org/web/20251019002718/https://3pitech.com/pages/software
+    kind: manufacturer
+    note: Links Dremel3DSlicer 1.2.3 for Windows and Mac. Read 2026-12-24.
+  - id: support-3d45
+    title: "Dremel: 3D45 series documentation"
+    url: https://www.dremel.com/us/en/digilab/support/3d45-series-3d-printer/documentation
+    archived_url: https://web.archive.org/web/20260818231435/https://www.dremel.com/us/en/digilab/support/3d45-series-3d-printer/documentation
+    kind: manufacturer
+    note: Links the manual and quick start guide. Read 2026-12-24.
+  - id: dremel-faq-3pi
+    title: "Dremel: 3D Printers FAQs, with the section on the move to 3PI"
+    url: https://www.dremel.com/us/en/digilab/3d-printers-faq
+    archived_url: https://web.archive.org/web/20261127034757/https://www.dremel.com/us/en/digilab/3d-printers-faq
+    kind: manufacturer
+    note: Gives 1 November 2021 as the start of 3PI's sales. Read 2026-12-24.

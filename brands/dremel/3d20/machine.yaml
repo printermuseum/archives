@@ -1,0 +1,251 @@
+id: 3d20
+brand: dremel
+name: 3D20 Idea Builder
+aliases:
+  - Dremel 3D Idea Builder
+  - 3D20-01
+tagline: Dremel's first 3D printer, a changed FlashForge Dreamer
+summary: >-
+  The 3D20 was the first 3D printer from the power tool brand Dremel, announced in September 2014 and sold through
+  Home Depot and Amazon. It is a changed FlashForge Dreamer: an enclosed, PLA-only printer with one extruder and a
+  touchscreen. It prints from an SD card or over USB and has no Wi-Fi.
+released:
+  value: "2014-09"
+  display: September 2014 (announced 17 September, pre-orders from 18 September, in stores from November)
+  confidence: sourced
+  sources: [ threedprint-launch, tdpi-launch ]
+discontinued:
+  confidence: needs-source
+  sources: [ page-2021, dremel-faq-3pi ]
+  note: >-
+    No end-of-sale notice was found. Dremel's site still offered it on 15 May 2021. Dremel stopped supplying its
+    printers when 3PI took over sales on 1 November 2021, and the 3PI pages read list no 3D20 printer.
+price:
+  value: 999
+  display: US$999 at launch
+  confidence: sourced
+  sources: [ threedprint-launch, tdpi-launch ]
+  note: Dremel's own site said "starting at $799" in December 2018. Its 2020 price sheet says US$679.
+variants:
+  - id: edu
+    name: 3D20-03 EDU
+    differences: Education version, listed by Dremel next to the 3D20-01. The pages read do not say what it added.
+    sources: [ dremel-nav-2016 ]
+successor: 3d40
+kinematics: cartesian-bed-z
+kinematics_note: The manual says the extruder moves left, right, front and back, and the build platform moves up and down.
+built_on:
+  relation: derived
+  name: FlashForge Dreamer
+  machine: flashforge/dreamer
+  note: 3DPrint.com calls it a rebranded and revamped Dreamer, and Hackaday calls it a lightly customized one.
+  sources: [ threedprint-launch, tdpi-3d40, hackaday-3d20 ]
+key_facts:
+  - value: 230 × 150 × 140
+    label: build volume, mm
+  - value: US$999
+    label: launch price, 2014
+specs:
+  build_volume:
+    value: { x: 230, y: 150, z: 140 }
+    display: 230 × 150 × 140 mm (9 × 5.9 × 5.5 in)
+    unit: mm
+    confidence: sourced
+    sources: [ specs-2014, manual-2018 ]
+  bed:
+    value: Acrylic plate covered with build tape, not heated
+    confidence: sourced
+    sources: [ page-2021, manual-2018, tdpi-3d40 ]
+    note: >-
+      Dremel gives the plate and the tape. The lack of heating is from 3D Printing Industry, which said in 2016 that
+      Dremel's printers still did not have the Dreamer's heated bed.
+  bed_levelling:
+    value: Manual, three knobs under the platform and a levelling sheet, guided by the touchscreen
+    confidence: sourced
+    sources: [ manual-2018, page-2021 ]
+  nozzle:
+    confidence: needs-source
+    note: Not given in the March 2018 manual, the 2014 specifications, the 2021 product page or Dremel's nozzle replacement page.
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources: [ specs-2014, manual-2018 ]
+    note: >-
+      The manual says it "ONLY works with Dremel PLA filament". Dremel's FAQ says other filament can void the warranty.
+      No source read says the printer checks the spool, and the manual shows no tag reader.
+  extruder:
+    value: Single, direct drive
+    display: Single direct drive ("PTFE direct drive")
+    confidence: sourced
+    sources: [ page-2021, manual-2018 ]
+  max_hotend_temp:
+    value: 230
+    display: 230 °C
+    unit: °C
+    confidence: sourced
+    sources: [ specs-2014, manual-2018 ]
+    note: Dremel's own Fahrenheit figure, 397 °F, does not match. 230 °C is 446 °F.
+  layer_height:
+    value: 0.1
+    display: 0.1 mm finest (0.1 to 0.3 mm)
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2018, page-2021 ]
+  weight:
+    value: 8.8
+    display: 8.8 kg (19 lb 8 oz) without spool
+    unit: kg
+    confidence: sourced
+    sources: [ manual-2018, specs-2014 ]
+  footprint:
+    value: 485 × 335 × 400 mm (width × depth × height)
+    confidence: sourced
+    sources: [ specs-2014 ]
+  connectivity:
+    value: SD card (up to 32 GB) and USB cable, 4 GB internal storage
+    confidence: sourced
+    sources: [ manual-2018, specs-2014 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named in Dremel's manual, product pages or support pages.
+  display:
+    value: 3.5 in full colour IPS touchscreen
+    confidence: sourced
+    sources: [ specs-2014, manual-2018 ]
+  psu:
+    value: 120 V, 60 Hz, 1.2 A input
+    confidence: sourced
+    sources: [ specs-2014, manual-2018 ]
+    note: North American rating. The rating of units sold elsewhere was not checked.
+firmware:
+  mainboard:
+    name: Dremel 3D20 firmware
+    version: "1.8.20210804"
+    confidence: sourced
+    sources: [ support-3d20, firmware-3d20 ]
+    note: >-
+      The newest version found, not the one it shipped with. Dremel's 3D20 support page still linked it on 24 December
+      2026. The package holds a Windows update program and the file dremel_1.8.20210804.bin. An older package,
+      20180611, was on files.dremel.com, which no longer resolves.
+workflow:
+  - step: Slicer
+    text: >-
+      It shipped with Dremel 3D software for Windows and Mac. Dremel DigiLab 3D Slicer, based on Cura, replaced it and needs
+      3D20 firmware 1.5 or later. Version 1.2.3 was still offered for download on 24 December 2026. Simplify3D was also
+      supported.
+    alive: true
+  - step: Print file
+    text: >-
+      The manual names two Dremel file types: .3dremel for models and .G3Drem for files ready to print. Dremel's 2021
+      page says the printer also takes .g and .gcode.
+    alive: true
+  - step: Printing
+    text: Print from an SD card, the internal storage, or a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: threedprint-launch
+    title: "3DPrint.com: Power Tool Giant Dremel Launches the 3D Idea Builder 3D Printer & Ecosystem"
+    url: https://3dprint.com/15448/dremel-3d-idea-builder/
+    kind: review
+    date: "2014-09-17"
+    note: Read 2026-12-24.
+  - id: tdpi-launch
+    title: "3D Printing Industry: A 3D Printer is a Useful Tool, So Says DREMEL"
+    url: https://3dprintingindustry.com/news/3d-printer-useful-tool-says-dremel-lauches-3d-printer-prove-33129/
+    kind: review
+    date: "2014-09-17"
+    note: Read 2026-12-24.
+  - id: tdpi-3d40
+    title: "3D Printing Industry: Dremel Announces New Idea Builder 3D40 3D Printer"
+    url: https://3dprintingindustry.com/news/dremel-announces-new-ideal-builder-3d40-3d-printer-75664/
+    kind: review
+    date: "2016-03-31"
+    note: Says the first Idea Builder is based on the Flashforge Dreamer. Read 2026-12-24.
+  - id: hackaday-3d20
+    title: "Hackaday: Dremel 3D20 Printer Gets Modern Overhaul"
+    url: https://hackaday.com/2020/11/14/dremel-3d20-printer-gets-modern-overhaul/
+    kind: review
+    date: "2020-11-14"
+    note: Used only for what it says about the stock printer's origin. Read 2026-12-24.
+  - id: specs-2014
+    title: "Dremel: 3D Idea Builder tech specs (archived 21 September 2014)"
+    url: https://web.archive.org/web/20140921123033/http://3dprinter.dremel.com:80/3d-printer-specs
+    kind: manufacturer
+    date: "2014-09-21"
+    note: Read 2026-12-24.
+  - id: manual-2018
+    title: "Dremel: 3D20 operating instructions, 2610035691, March 2018"
+    url: https://www.dremel.com/binaries/content/assets/dremel/us/digilab/digilab-support/3d20/2-manual-3d20-03-18.pdf
+    kind: manufacturer
+    date: "2018-03"
+    note: Still downloadable. Read 2026-12-24.
+  - id: page-2018
+    title: "Dremel DigiLab: 3D20 product page (archived 31 December 2018)"
+    url: https://web.archive.org/web/20181231003219/https://digilab.dremel.com/products/3d20
+    kind: manufacturer
+    date: "2018-12-31"
+    note: Shows "starting at $799". Read 2026-12-24.
+  - id: page-2021
+    title: "Dremel DigiLab: 3D20 product page (archived 15 May 2021)"
+    url: https://web.archive.org/web/20210515151712/https://digilab.dremel.com/products/3d20?ModPagespeed=off&ModPagespeed=off
+    kind: manufacturer
+    date: "2021-05-15"
+    note: Shows "starting at $679". Read 2026-12-24.
+  - id: price-2020
+    title: "Dremel DigiLab: 2020 pricing sheet (archived 27 September 2020)"
+    url: https://web.archive.org/web/20200927040249/https://digilab.dremel.com/sites/default/files/2020DigilabPriceSheet.pdf
+    kind: manufacturer
+    date: "2020-09-27"
+    note: Read 2026-12-24.
+  - id: dremel-nav-2016
+    title: "Dremel: 3D40 tech specs, whose product list names the 3D20-03 EDU (archived 12 April 2016)"
+    url: https://web.archive.org/web/20160412122636/http://3dprinter.dremel.com:80/3d40-printer-specs
+    kind: manufacturer
+    date: "2016-04-12"
+    note: Read 2026-12-24.
+  - id: software-2019
+    title: "Dremel DigiLab: 3D software page (archived 17 July 2019)"
+    url: https://web.archive.org/web/20190717145633/https://digilab.dremel.com/3D-software
+    kind: manufacturer
+    date: "2019-07-17"
+    note: Offers slicer 1.2.2 and says the 3D20 needs firmware v1.5 or later. Read 2026-12-24.
+  - id: tpi-software
+    title: "3PI Tech Solutions: 3D printer software overview"
+    url: https://3pitech.com/pages/software
+    archived_url: https://web.archive.org/web/20251019002718/https://3pitech.com/pages/software
+    kind: manufacturer
+    note: Links Dremel3DSlicer 1.2.3 for Windows and Mac. Read 2026-12-24.
+  - id: support-3d20
+    title: "Dremel: 3D20 documentation and firmware"
+    url: https://www.dremel.com/us/en/digilab/support/3d20-printer/documentation
+    archived_url: https://web.archive.org/web/20260718141851/https://www.dremel.com/us/en/digilab/support/3d20-printer/documentation
+    kind: manufacturer
+    note: Links the manual, the quick start guide and firmware V1.8_20210804. Read 2026-12-24.
+  - id: firmware-3d20
+    title: "Dremel: 3D20 firmware package V1.8_20210804.zip"
+    url: https://ptoeuxdevfilestore.blob.core.windows.net/dremel/United%20States/V1.8_20210804.zip
+    kind: manufacturer
+    date: "2021-08-04"
+    note: The list of files in the package was read. It was not run. Read 2026-12-24.
+  - id: firmware-page-2019
+    title: "Dremel DigiLab: 3D20 documentation (archived 16 October 2019)"
+    url: https://web.archive.org/web/20191016072952/https://digilab.dremel.com/service-3d20-documentation
+    kind: manufacturer
+    date: "2019-10-16"
+    note: Linked the older firmware package 20180611. Read 2026-12-24.
+  - id: faq-pdf
+    title: "Dremel: 3D FAQs (PDF)"
+    url: https://www.dremel.com/binaries/content/assets/dremel/us/digilab/3d20-documentation/3d-faqs.pdf
+    kind: manufacturer
+    note: Says other filament types may cause damage and void the warranty. Read 2026-12-24.
+  - id: dremel-faq-3pi
+    title: "Dremel: 3D Printers FAQs, with the section on the move to 3PI"
+    url: https://www.dremel.com/us/en/digilab/3d-printers-faq
+    archived_url: https://web.archive.org/web/20261127034757/https://www.dremel.com/us/en/digilab/3d-printers-faq
+    kind: manufacturer
+    note: Gives 1 November 2021 as the start of 3PI's sales. Read 2026-12-24.

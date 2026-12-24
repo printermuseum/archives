@@ -1,0 +1,227 @@
+id: 3d40-flex
+brand: dremel
+name: DigiLab 3D40 FLEX
+aliases:
+  - 3D40-FLX
+  - 3D40-FLX-01
+tagline: The 3D40 with a flexible build plate
+summary: >-
+  The 3D40 FLEX is Dremel's January 2019 version of the 3D40. Its main change is a build plate that bends to release
+  prints. It prints PLA only, and Dremel says it is 30% faster than the 3D40. 3PI Tech Solutions has sold it under licence
+  as the 3D40-FLX since November 2021.
+released:
+  value: "2019-01"
+  display: January 2019 (announced 21 January, on sale from February)
+  confidence: sourced
+  sources: [ threedprint-flex, tdpi-flex ]
+price:
+  value: 1299
+  display: US$1,299 at launch
+  confidence: sourced
+  sources: [ threedprint-flex, tdpi-flex ]
+  note: Dremel's site and 2020 price sheet said US$1,399. 3PI's site said "starting at $1,499" on 24 December 2026.
+variants:
+  - id: edu
+    name: 3D40-FLX-EDU
+    differences: Education bundle, US$1,699 in 2020. Adds four spools of PLA, six build sheets, lesson plans and an online course for teachers.
+    sources: [ edu-2019, price-2020 ]
+predecessor: 3d40
+kinematics: cartesian-bed-z
+kinematics_note: The manual says the extruder moves left, right, front and back, and the build plate moves up and down.
+key_facts:
+  - value: 255 × 155 × 170
+    label: build volume, mm
+  - value: US$1,299
+    label: launch price, 2019
+specs:
+  build_volume:
+    value: { x: 255, y: 155, z: 170 }
+    display: 255 × 155 × 170 mm (10 × 6 × 6.7 in)
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2018, page-2019, tdpi-flex ]
+    note: Dremel's 2019 page gives the same millimetres but says 11 in for the first side. 255 mm is 10 in.
+  bed:
+    value: Removable flexible plate
+    confidence: sourced
+    sources: [ manual-2018, page-2019 ]
+    note: The pages read list no bed heating.
+  bed_levelling:
+    value: Assisted. A sensor in the extruder finds the height and the screen tells you which way to turn the knobs
+    confidence: sourced
+    sources: [ manual-2018, page-2019 ]
+  nozzle:
+    confidence: needs-source
+    note: Not given in the October 2018 manual, Dremel's 2019 product page or 3PI's 2022 product page.
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2018, page-2019, tdpi-flex ]
+    note: >-
+      Dremel contradicts itself on other brands. The manual says it "ONLY works with Dremel 1.75 mm filament". The 2019
+      product page says "you're welcome to use other brands".
+  extruder:
+    value: Single, direct drive
+    display: Single direct drive ("PTFE direct drive")
+    confidence: sourced
+    sources: [ page-2019, manual-2018 ]
+    note: 3PI's 2022 page lists "PTFE direct drive" in its table but calls the extruder "all metal" in its text.
+  max_hotend_temp:
+    value: 230
+    display: 230 °C
+    unit: °C
+    confidence: sourced
+    sources: [ manual-2018, page-2019 ]
+  layer_height:
+    value: 0.05
+    display: 0.05 mm finest
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2018, page-2019, tdpi-flex ]
+    note: Dremel's 2019 page gives the coarsest layer as 300 microns in its text and 340 in its table.
+  weight:
+    value: 16
+    display: 16 kg (35 lb) without spool
+    unit: kg
+    confidence: sourced
+    sources: [ manual-2018, page-2019 ]
+    note: >-
+      3PI's 2022 page also lists "3D printer only" as 13.8 kg / 34.4 lb. Those two figures do not match each other.
+  footprint:
+    confidence: disputed
+    values:
+      - value: 20.25 × 16 × 15.9 in
+        display: 20.25 × 16 × 15.9 in (515 × 406 × 394 mm in the manual)
+        sources: [ manual-2018 ]
+      - value: 20.25 × 16 × 15.5 in
+        display: 20.25 × 16 × 15.5 in
+        sources: [ page-2019, tpi-2022 ]
+    note: The manual and the product page disagree. 15.5 in is 394 mm, which is the manual's own metric figure.
+  connectivity:
+    value: Wi-Fi, Ethernet, USB flash drive and USB cable
+    confidence: sourced
+    sources: [ manual-2018, page-2019 ]
+    note: Internal storage is 4 GB in the manual and 8 GB on the 2019 product page.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named in Dremel's manual, product pages or support pages.
+  display:
+    value: 3.5 in full colour IPS touchscreen
+    confidence: sourced
+    sources: [ manual-2018, page-2019 ]
+  probe:
+    value: Levelling sensor in the extruder that touches the build plate
+    confidence: sourced
+    sources: [ manual-2018 ]
+  psu:
+    value: 100-240 V, 47-60 Hz, 0.8-1.8 A input
+    confidence: sourced
+    sources: [ manual-2018, page-2019 ]
+firmware:
+  mainboard:
+    name: Dremel 3D40 firmware
+    version: v1.0_R03.07.05
+    confidence: sourced
+    sources: [ tpi-firmware, changelog ]
+    note: >-
+      The newest version found, not the one it shipped with. 3PI linked the package on 24 December 2026. Its notes say
+      the update address moved to a new server.
+workflow:
+  - step: Slicer
+    text: >-
+      Dremel DigiLab 3D Slicer, based on Cura, for Windows and Mac. Version 1.2.3 was still offered for download on 24
+      December 2026. Simplify3D was also supported.
+    alive: true
+  - step: Print file
+    text: The printer takes .gcode, .g and Dremel's own .g3drem files.
+    alive: true
+  - step: Cloud
+    text: >-
+      Dremel Print Cloud, run with 3DPrinterOS, slices and prints over the network. Its sign-in page still answered on 24
+      December 2026. Signing in was not tested.
+    alive: true
+  - step: Printing
+    text: Print from a USB flash drive, the internal storage or the network.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: threedprint-flex
+    title: "3DPrint.com: Dremel Introduces the 3D40 FLEX 3D Printer"
+    url: https://3dprint.com/234368/dremel-introduces-digilab-3d40-flex/
+    kind: review
+    date: "2019-01-22"
+    note: Read 2026-12-24.
+  - id: tdpi-flex
+    title: "3D Printing Industry: Dremel DigiLab debuts 3D40 FLEX 3D printer, Technical Specifications and Pricing"
+    url: https://3dprintingindustry.com/news/dremel-digilab-debuts-3d40-flex-3d-printer-technical-specifications-and-pricing-147530/
+    kind: review
+    date: "2019-01-22"
+    note: Read 2026-12-24.
+  - id: manual-2018
+    title: "Dremel: 3D40 FLEX operating instructions, 2610039151, October 2018"
+    url: https://www.dremel.com/binaries/content/assets/dremel/us/digilab/digilab-support/3d40/4-manual-3d40-flex-10-18.pdf
+    kind: manufacturer
+    date: "2018-10"
+    note: Still downloadable. Read 2026-12-24.
+  - id: page-2019
+    title: "Dremel DigiLab: 3D40 FLEX product page (archived 16 October 2019)"
+    url: https://web.archive.org/web/20191016074255/https://digilab.dremel.com/products/3d40-FLEX
+    kind: manufacturer
+    date: "2019-10-16"
+    note: Read 2026-12-24.
+  - id: edu-2019
+    title: "Dremel DigiLab: 3D40 FLEX EDU product page (archived 16 October 2019)"
+    url: https://web.archive.org/web/20191016073404/https://digilab.dremel.com/products/3d40-FLEX-EDU
+    kind: manufacturer
+    date: "2019-10-16"
+    note: Read 2026-12-24.
+  - id: price-2020
+    title: "Dremel DigiLab: 2020 pricing sheet (archived 27 September 2020)"
+    url: https://web.archive.org/web/20200927040249/https://digilab.dremel.com/sites/default/files/2020DigilabPriceSheet.pdf
+    kind: manufacturer
+    date: "2020-09-27"
+    note: Read 2026-12-24.
+  - id: tpi-2022
+    title: "3PI Tech Solutions: Dremel DigiLab 3D40-FLX (archived 22 January 2022)"
+    url: https://web.archive.org/web/20220122061220/https://3pitech.com/products/dremel-digilab-3d40-flx-3d-printer
+    kind: manufacturer
+    date: "2022-01-22"
+    note: Read 2026-12-24.
+  - id: tpi-live
+    title: "3PI Tech Solutions: Dremel DigiLab 3D40-FLX, current page"
+    url: https://3pitech.com/products/dremel-digilab-3d40-flx-3d-printer
+    kind: listing
+    note: Shows "starting at $1,499". Read 2026-12-24.
+  - id: tpi-firmware
+    title: "3PI Tech Solutions: 3D40/FLX firmware and documents"
+    url: https://3pitech.com/pages/3d40-flx-support-firmware-documents
+    archived_url: https://web.archive.org/web/20251004164542/https://3pitech.com/pages/3d40-flx-support-firmware-documents
+    kind: manufacturer
+    note: Links the firmware package, manual and warranty. Read 2026-12-24.
+  - id: changelog
+    title: "3PI Tech Solutions: 3D40 Firmware Revision History (PDF)"
+    url: https://cdn.shopify.com/s/files/1/0552/1797/9558/files/3D40_Firmware_Changelog_Revisions.pdf?v=1695138395
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: software-2019
+    title: "Dremel DigiLab: 3D software page (archived 17 July 2019)"
+    url: https://web.archive.org/web/20190717145633/https://digilab.dremel.com/3D-software
+    kind: manufacturer
+    date: "2019-07-17"
+    note: Slicer 1.2.2, Dremel Print Cloud with 3DPrinterOS, and Simplify3D. Read 2026-12-24.
+  - id: tpi-software
+    title: "3PI Tech Solutions: 3D printer software overview"
+    url: https://3pitech.com/pages/software
+    archived_url: https://web.archive.org/web/20251019002718/https://3pitech.com/pages/software
+    kind: manufacturer
+    note: Links Dremel3DSlicer 1.2.3 for Windows and Mac. Read 2026-12-24.
+  - id: dremel-faq-3pi
+    title: "Dremel: 3D Printers FAQs, with the section on the move to 3PI"
+    url: https://www.dremel.com/us/en/digilab/3d-printers-faq
+    archived_url: https://web.archive.org/web/20261127034757/https://www.dremel.com/us/en/digilab/3d-printers-faq
+    kind: manufacturer
+    note: Gives 1 November 2021 as the start of 3PI's sales. Read 2026-12-24.

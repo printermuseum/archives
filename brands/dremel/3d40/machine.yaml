@@ -1,0 +1,248 @@
+id: 3d40
+brand: dremel
+name: 3D40 Idea Builder
+aliases:
+  - Dremel Idea Builder 3D40
+  - Dremel DigiLab 3D40
+  - 3D40-01
+tagline: The second Idea Builder, with Wi-Fi and a larger build volume
+summary: >-
+  The 3D40 was Dremel's second 3D printer, announced in March 2016 and aimed mainly at schools. It added Wi-Fi, Ethernet,
+  assisted levelling and a larger build volume to the 3D20. It prints PLA only and has no heated bed.
+released:
+  value: "2016-06"
+  display: June 2016 (announced 31 March 2016, with pre-orders open)
+  confidence: sourced
+  sources: [ tdpi-3d40, threedprint-3d40 ]
+  note: Both sources were written before June and give the planned shipping month.
+discontinued:
+  confidence: needs-source
+  sources: [ price-2020, page-2020 ]
+  note: >-
+    No end-of-sale notice was found. Dremel's 2020 price sheet lists the 3D40 FLEX but not the 3D40. The 3D40 product
+    page was still up on 8 August 2020.
+price:
+  value: 1299
+  display: US$1,299
+  confidence: sourced
+  sources: [ threedprint-review, page-2017 ]
+variants:
+  - id: edu
+    name: 3D40-EDU
+    differences: >-
+      Education bundle, US$1,599 in 2017. Adds a second build plate, more build tape, four spools of filament in place
+      of one, and teaching material on a USB drive.
+    sources: [ page-2017, threedprint-3d40 ]
+predecessor: 3d20
+successor: 3d40-flex
+kinematics: cartesian-bed-z
+kinematics_note: The manual says the extruder moves left, right, front and back, and the build platform moves up and down.
+key_facts:
+  - value: 255 × 155 × 170
+    label: build volume, mm
+  - value: US$1,299
+    label: price, 2016
+specs:
+  build_volume:
+    value: { x: 255, y: 155, z: 170 }
+    display: 255 × 155 × 170 mm (10 × 6 × 6.7 in)
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2016, specs-2016 ]
+    note: Dremel's FAQ rounds it to 254 × 154 × 170 mm.
+  bed:
+    value: Removable glass plate covered with build tape, not heated
+    confidence: sourced
+    sources: [ page-2017, tdpi-3d40 ]
+  bed_levelling:
+    value: Assisted. A sensor in the extruder finds the height and the screen tells you which of two knobs to turn
+    confidence: sourced
+    sources: [ manual-2016, benefits-2016, faq-2018 ]
+  nozzle:
+    confidence: needs-source
+    note: Not given in the January 2016 manual, the 2016 specifications or the 2017 product page.
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources: [ manual-2016, specs-2016 ]
+    note: >-
+      The manual says it "ONLY works with Dremel 1.75mm filament". Dremel's FAQ lists filament type detection as new on
+      the 3D45, and no source read says the 3D40 checks the spool.
+  extruder:
+    value: Single extruder
+    confidence: sourced
+    sources: [ manual-2016 ]
+  max_hotend_temp:
+    value: 230
+    display: 230 °C
+    unit: °C
+    confidence: sourced
+    sources: [ manual-2016, specs-2016 ]
+    note: Dremel's own Fahrenheit figure, 397 °F, does not match. 230 °C is 446 °F.
+  layer_height:
+    confidence: disputed
+    values:
+      - value: 0.1
+        display: 0.1 mm finest
+        sources: [ manual-2016, specs-2016, page-2020 ]
+      - value: 0.05
+        display: 0.05 mm finest
+        sources: [ faq-2018 ]
+    note: Dremel's manual and product pages say 100 microns. Its later FAQ says 50 microns for the 3D40.
+  weight:
+    value: 16
+    display: 16 kg (35 lb) without spool
+    unit: kg
+    confidence: sourced
+    sources: [ manual-2016, specs-2016 ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: 515 × 406 × 394 mm
+        display: 515 × 406 × 394 mm (20.25 × 16 × 15.9 in)
+        sources: [ manual-2016 ]
+      - value: 514 × 406 × 403 mm
+        display: 514 × 406 × 403 mm (20.25 × 16 × 15.9 in)
+        sources: [ specs-2016 ]
+    note: >-
+      Dremel gives the same inches both times but different millimetres. 15.9 in is 404 mm. Its website calls
+      20.25 in the height, 16 in the width and 15.9 in the depth.
+  connectivity:
+    value: Wi-Fi, Ethernet, USB flash drive and USB cable, 4 GB internal storage
+    confidence: sourced
+    sources: [ manual-2016, specs-2016, page-2017 ]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named in Dremel's manual, product pages or support pages.
+  display:
+    value: 3.5 in full colour IPS touchscreen
+    confidence: sourced
+    sources: [ manual-2016, specs-2016 ]
+  probe:
+    value: Levelling sensor in the extruder that touches the build platform
+    confidence: sourced
+    sources: [ manual-2016 ]
+  psu:
+    value: 100-240 V, 47-60 Hz, 0.8-1.8 A input
+    confidence: sourced
+    sources: [ manual-2016 ]
+firmware:
+  mainboard:
+    name: Dremel 3D40 firmware
+    confidence: needs-source
+    note: >-
+      The version it shipped with was not found. In 2019 Dremel sent updates over the internet or, for USB, on request
+      from support. Dremel's 3D40 support page linked manuals but no firmware on 24 December 2026. 3PI's firmware R03.07.05 is
+      on a page headed 3D40/FLX.
+workflow:
+  - step: Slicer
+    text: >-
+      It shipped with Autodesk Print Studio for Windows and Mac. Dremel DigiLab 3D Slicer, based on Cura, came later. Version
+      1.2.3 was still offered for download on 24 December 2026. Simplify3D was also supported.
+    alive: true
+  - step: Print file
+    text: The 2016 manual names Dremel's own .G3Drem and .G4Drem files as the files the printer builds.
+    alive: true
+  - step: Cloud
+    text: >-
+      Dremel Print Cloud, run with 3DPrinterOS, slices and prints over the network. Its sign-in page still answered on 24
+      December 2026. Signing in was not tested.
+    alive: true
+  - step: Printing
+    text: Print from a USB flash drive, the internal storage or the network.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tdpi-3d40
+    title: "3D Printing Industry: Dremel Announces New Idea Builder 3D40 3D Printer"
+    url: https://3dprintingindustry.com/news/dremel-announces-new-ideal-builder-3d40-3d-printer-75664/
+    kind: review
+    date: "2016-03-31"
+    note: Read 2026-12-24.
+  - id: threedprint-3d40
+    title: "3DPrint.com: Dremel Announces 3D40-EDU"
+    url: https://3dprint.com/128755/dremel-3d40-edu-3d-printer/
+    kind: review
+    date: "2016-04-08"
+    note: Read 2026-12-24.
+  - id: threedprint-review
+    title: "3DPrint.com: 3D Printer Review, the Dremel Idea Builder 3D40"
+    url: https://3dprint.com/149789/dremel-idea-builder-review/
+    kind: review
+    date: "2016-11-18"
+    note: Read 2026-12-24.
+  - id: manual-2016
+    title: "Dremel: 3D40 operating instructions, 2610039151, January 2016"
+    url: https://www.dremel.com/binaries/content/assets/dremel/us/digilab/digilab-support/3d40/3-manual-3d40-01-16.pdf
+    kind: manufacturer
+    date: "2016-01"
+    note: Still downloadable. Read 2026-12-24.
+  - id: specs-2016
+    title: "Dremel: Idea Builder 3D40 tech specs (archived 12 April 2016)"
+    url: https://web.archive.org/web/20160412122636/http://3dprinter.dremel.com:80/3d40-printer-specs
+    kind: manufacturer
+    date: "2016-04-12"
+    note: Read 2026-12-24.
+  - id: benefits-2016
+    title: "Dremel: Idea Builder 3D40 key features (archived 10 April 2016)"
+    url: https://web.archive.org/web/20160410115843/http://3dprinter.dremel.com:80/3d40-printer-benefits
+    kind: manufacturer
+    date: "2016-04-10"
+    note: Says "2 point assisted leveling". Read 2026-12-24.
+  - id: page-2017
+    title: "Dremel DigiLab: 3D40 product page (archived 20 November 2017)"
+    url: https://web.archive.org/web/20171120165833/https://digilab.dremel.com/products/3d40
+    kind: manufacturer
+    date: "2017-11-20"
+    note: Prices and package contents. Read 2026-12-24.
+  - id: page-2020
+    title: "Dremel DigiLab: 3D40 product page (archived 8 August 2020)"
+    url: https://web.archive.org/web/20200808023612/https://digilab.dremel.com/products/3d40?ModPagespeed=off
+    kind: manufacturer
+    date: "2020-08-08"
+    note: Read 2026-12-24.
+  - id: price-2020
+    title: "Dremel DigiLab: 2020 pricing sheet (archived 27 September 2020)"
+    url: https://web.archive.org/web/20200927040249/https://digilab.dremel.com/sites/default/files/2020DigilabPriceSheet.pdf
+    kind: manufacturer
+    date: "2020-09-27"
+    note: Does not list the 3D40. Read 2026-12-24.
+  - id: faq-2018
+    title: "Dremel DigiLab: Frequently Asked Questions (archived 31 December 2018)"
+    url: https://web.archive.org/web/20181231011243/https://digilab.dremel.com/support/faq
+    kind: manufacturer
+    date: "2018-12-31"
+    note: Compares the 3D20, 3D40 and 3D45. Read 2026-12-24.
+  - id: firmware-page-2019
+    title: "Dremel DigiLab: 3D40 firmware page (archived 17 July 2019)"
+    url: https://web.archive.org/web/20190717151324/https://digilab.dremel.com/service-3d40-documentation-firmware
+    kind: manufacturer
+    date: "2019-07-17"
+    note: Read 2026-12-24.
+  - id: software-2019
+    title: "Dremel DigiLab: 3D software page (archived 17 July 2019)"
+    url: https://web.archive.org/web/20190717145633/https://digilab.dremel.com/3D-software
+    kind: manufacturer
+    date: "2019-07-17"
+    note: Slicer 1.2.2, Dremel Print Cloud with 3DPrinterOS, and Simplify3D. Read 2026-12-24.
+  - id: tpi-software
+    title: "3PI Tech Solutions: 3D printer software overview"
+    url: https://3pitech.com/pages/software
+    archived_url: https://web.archive.org/web/20251019002718/https://3pitech.com/pages/software
+    kind: manufacturer
+    note: Links Dremel3DSlicer 1.2.3 for Windows and Mac. Read 2026-12-24.
+  - id: support-3d40
+    title: "Dremel: 3D40 series documentation"
+    url: https://www.dremel.com/us/en/digilab/support/3d40-series-3d-printer/documentation
+    kind: manufacturer
+    note: Links the 3D40 and 3D40 FLEX manuals and quick start guides. Read 2026-12-24.
+  - id: tpi-firmware
+    title: "3PI Tech Solutions: 3D40/FLX firmware and documents"
+    url: https://3pitech.com/pages/3d40-flx-support-firmware-documents
+    archived_url: https://web.archive.org/web/20251004164542/https://3pitech.com/pages/3d40-flx-support-firmware-documents
+    kind: manufacturer
+    note: Read 2026-12-24.
