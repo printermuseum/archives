@@ -126,11 +126,15 @@ function relatives(m, S) {
   const b = m.built_on;
   const up = b ? row(b.relation === 'rebrand' ? 'Same machine as' : 'Based on', machineLink(b) + cite(b, S) + (b.note ? `. ${esc(b.note)}` : '')) : '';
   const same = m.sold_as.filter((x) => x.relation === 'rebrand'), later = m.sold_as.filter((x) => x.relation !== 'rebrand');
-  return up + (same.length ? row('Also sold as', same.map(machineLink).join(', ')) : '') + (later.length ? row('Led to', later.map(machineLink).join(', ')) : '');
+  const used = PARTS.filter((p) => p.used_in.some((x) => x.machine === m.key));
+  const inside = used.length ? row('Parts history', used.map((p) => partLink({ part: p.key, name: p.name })).join(', ')) : '';
+  return up + inside + (same.length ? row('Also sold as', same.map(machineLink).join(', ')) : '') + (later.length ? row('Led to', later.map(machineLink).join(', ')) : '');
 }
 
 // ---- Page frame
-const NAV = [['', 'Timeline'], ['brands/', 'Brands'], ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['about/', 'About']];
+const PARTS = readIf('parts.json')?.parts || [];
+const PARTKIND = { boards: ['Boards', 'Control boards'], hotends: ['Hotends', 'Hotends'], extruders: ['Extruders', 'Extruders'] };
+const NAV = [['', 'Timeline'], ['brands/', 'Brands'], ...(PARTS.length ? [['parts/', 'Parts']] : []), ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['about/', 'About']];
 const pages = [];
 function page(url, { title, desc, body, image, cls = '' }) {
   const at = NAV.find(([u]) => u && url.startsWith(u))?.[0] ?? (url === '' ? '' : null);
@@ -281,6 +285,25 @@ function software() {
   if (!s) return page('software/', { title: 'Software', desc: 'Firmware and software for 3D printers.', body: '<h1>Software</h1><p>The list is being built.</p>' });
   page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
 }
+// ---- Boards, hotends and extruders: one timeline each, with what each grew out of and led to.
+const partLink = (x) => (x.part ? `<a href="${BASE}parts/${x.part.split('/')[0]}/#${x.part.split('/').slice(1).join('-')}">${esc(x.name)}</a>` : esc(x.name));
+const OPEN = { full: 'Design files published', partial: 'Some design files published', no: 'Design never published' };
+function parts() {
+  if (!PARTS.length) return;
+  const kinds = Object.keys(PARTKIND).filter((k) => PARTS.some((p) => p.kind === k));
+  const tabs = (now) => `<nav class="jump" aria-label="Parts">${kinds.map((k) => `<a href="${BASE}parts/${k}/"${k === now ? ' aria-current="page"' : ''}>${PARTKIND[k][0]}</a>`).join('')}</nav>`;
+  page('parts/', { title: 'Parts', desc: 'How printer boards, hotends and extruders developed, year by year.', body: `<section class="intro small"><h1>The parts inside, year by year</h1><p>Many printers shared the same boards, hotends and extruders. These timelines show where each came from, what it led to, and which printers used it.</p></section>${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); const y = l.map((p) => p.year).filter(Boolean); return `<section class="brandrow"><h2><a href="${BASE}parts/${k}/">${PARTKIND[k][1]}</a></h2><p>${plural(l.length, 'entry', 'entries')}${y.length ? `, ${Math.min(...y)} to ${Math.max(...y)}` : ''}</p></section>`; }).join('')}` });
+  for (const k of kinds) {
+    const list = PARTS.filter((p) => p.kind === k);
+    const years = [...new Set(list.map((p) => p.year))];
+    const item = (p) => {
+      const row = (a, b) => (b ? `<div class="fact"><dt>${a}</dt><dd>${b}</dd></div>` : '');
+      const by = [p.maker, p.designer ? `designed by ${p.designer}` : ''].filter(Boolean).join(', ');
+      return `<article class="part" id="${esc(p.key.split('/').slice(1).join('-'))}"><h3>${esc(p.name)}</h3><p class="quiet">${esc(by)}</p><p>${esc(p.summary)}</p><dl class="facts">${row('Released', p.released_note ? esc(p.released_note) : '')}${row('Grew out of', p.based_on.map((b) => partLink(b) + (b.note ? ` (${esc(b.note)})` : '')).join(', '))}${row('Led to', p.led_to.map(partLink).join(', '))}${p.facts.map((f) => row(esc(f.label), esc(f.value))).join('')}${row('Used in', p.used_in.map((m) => (m.machine ? `<a href="${BASE}${m.machine}/">${esc(m.name)}</a>` : esc(m.name))).join(', '))}${row('Design', [OPEN[p.open], p.licence].filter(Boolean).map(esc).join(', '))}${row('Files', p.files.map((f) => `<a href="${esc(f.url)}">${esc(f.title)}</a>`).join(', '))}</dl>${p.note ? `<p>${esc(p.note)}</p>` : ''}<details><summary>${plural(p.sources.length, 'source')}</summary><ul>${p.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}</li>`).join('')}</ul></details></article>`;
+    };
+    page(`parts/${k}/`, { title: PARTKIND[k][1], desc: `${PARTKIND[k][1]} for desktop 3D printers, year by year.`, body: `<section class="intro small"><h1>${PARTKIND[k][1]}, year by year</h1></section>${tabs(k)}${years.map((y) => `<section class="partyear"><h2>${y ?? 'Year not known'}</h2><div>${list.filter((p) => p.year === y).map(item).join('')}</div></section>`).join('')}` });
+  }
+}
 function rest() {
   page('search/', { title: 'Search', desc: 'Search the archive.', body: '<h1>Search</h1><form class="bigsearch" role="search"><input type="search" name="q" aria-label="Search the archive" autofocus></form><div id="results" aria-live="polite"><noscript>Search needs JavaScript. The timeline and brand pages work without it.</noscript></div>' });
   page('about/', { title: 'About', desc: 'What the Printer Museum Archives keep, and how to help.', body: `<article class="prose"><h1>About</h1><p>Desktop 3D printers outlive the companies that made them. Then the manuals, firmware and cloud services go. The Printer Museum Archives keep what is needed to run, repair and rebuild them.</p>
@@ -297,7 +320,7 @@ for (const f of fs.readdirSync(path.join(here, 'static'))) fs.copyFileSync(path.
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); software(); rest();
+compare(); files(); software(); parts(); rest();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);

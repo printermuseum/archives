@@ -111,3 +111,12 @@ export function gitFolderHistory(dir, limit = 50) {
 }
 
 export { rel };
+
+// Boards, hotends and extruders: parts/{kind}/{maker}.yaml, each part keyed maker/id within its kind.
+export const PART_KINDS = ['boards', 'hotends', 'extruders'];
+export function loadParts() {
+  return PART_KINDS.flatMap((kind) => {
+    const dir = path.join(ROOT, 'parts', kind);
+    return (fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /\.ya?ml$/.test(n)).sort() : []).map((n) => ({ kind, maker: n.replace(/\.ya?ml$/, ''), file: path.join(dir, n), data: readYaml(path.join(dir, n)) || {} }));
+  });
+}

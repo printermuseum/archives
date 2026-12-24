@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printermuseum.github.io/archives/schema/parts.schema.json",
+  "title": "History of parts: parts/{boards,hotends,extruders}/{maker}.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "maker",
+    "parts",
+    "sources"
+  ],
+  "properties": {
+    "maker": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
+    "ended": {
+      "type": "string",
+      "description": "When and how the maker stopped, if it did."
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "summary",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "designer": {
+            "type": "string",
+            "description": "Who designed it, when that is not the maker."
+          },
+          "summary": {
+            "type": "string",
+            "description": "One or two sentences: what it was and why it mattered."
+          },
+          "released": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+            "description": "First sold or first published."
+          },
+          "released_note": {
+            "type": "string"
+          },
+          "ended": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+          },
+          "based_on": {
+            "type": "array",
+            "description": "What it grew out of.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "sources"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "part": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+/[a-z0-9.-]+$",
+                  "description": "maker/id in the same folder, when it has an entry"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "sources": {
+                  "$ref": "common.schema.json#/$defs/sourceRefs"
+                }
+              }
+            }
+          },
+          "facts": {
+            "type": "array",
+            "description": "Short label and value, most important first. Boards: Processor, Drivers, Firmware, Voltage. Hotends: Type, Highest temperature, Filament, Nozzle thread, Mount, Heater. Extruders: Drive, Gearing, Filament.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "value"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "sources": {
+                  "$ref": "common.schema.json#/$defs/sourceRefs"
+                }
+              }
+            }
+          },
+          "open": {
+            "enum": [
+              "full",
+              "partial",
+              "no",
+              "unknown"
+            ],
+            "description": "full: editable source published. partial: PDF, Gerbers, STL or drawings only."
+          },
+          "licence": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "url"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "$ref": "common.schema.json#/$defs/url"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "used_in": {
+            "type": "array",
+            "description": "Printers that shipped with it: brand/id, or the plain name when it has no page.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    }
+  }
+}

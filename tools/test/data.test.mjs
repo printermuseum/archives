@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { validate } from '../validate.mjs';
+import { validate, partProblems } from '../validate.mjs';
 import { buildApi, checkApi } from '../export.mjs';
 import { loadAll } from '../lib/data.mjs';
 
@@ -89,6 +89,24 @@ test('a rebrand points to its original, and the original lists it', () => {
   assert.equal(get(a).built_on.machine, `${b.x.id}/${b.m.id}`);
   assert.equal(get(b).sold_as[0].machine, `${a.x.id}/${a.m.id}`);
   assert.deepEqual(checkApi(api.files), []);
+});
+
+test('parts: lineage runs both ways, printers link, and unknown sources are errors', () => {
+  const [b] = loadAll(); const m = `${b.id}/${b.machines[0].id}`;
+  const src = [{ id: 'a', title: 'A', url: 'https://example.org/', kind: 'community' }];
+  const partFiles = [
+    { kind: 'hotends', maker: 'x', file: 'parts/hotends/x.yaml', data: { maker: 'X', sources: src, parts: [{ id: 'one', name: 'One', summary: 's', released: '2010', used_in: [m, 'Some kit'], sources: ['a'] }] } },
+    { kind: 'hotends', maker: 'y', file: 'parts/hotends/y.yaml', data: { maker: 'Y', sources: src, parts: [{ id: 'two', name: 'Two', summary: 's', released: '2012', based_on: [{ name: 'One', part: 'x/one', sources: ['a'] }], sources: ['a'] }] } },
+  ];
+  const api = buildApi({ partFiles, history: false });
+  assert.deepEqual(checkApi(api.files), []);
+  const [one, two] = api.files.get('parts.json').parts;
+  assert.equal(one.led_to[0].part, two.key);
+  assert.equal(two.based_on[0].part, one.key);
+  assert.deepEqual(one.used_in.map((u) => u.machine), [m, null]);
+  assert.deepEqual(partProblems(partFiles, new Set([m])), []);
+  partFiles[1].data.parts[0].sources = ['nope'];
+  assert.match(partProblems(partFiles, new Set([m]))[0].msg, /unknown source "nope"/);
 });
 
 test('the API never exposes local filesystem paths', () => {

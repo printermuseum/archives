@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { ROOT, BRANDS_DIR, loadAll, readYaml, rel } from './lib/data.mjs';
+import { ROOT, BRANDS_DIR, loadAll, loadParts, readYaml, rel } from './lib/data.mjs';
 
 export const LIMITS = {
   modelBytes: 50 * 1024 * 1024, // .sc models: GitHub warns above 50 MB
@@ -69,21 +69,13 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
     if (!v(data)) for (const e of v.errors) err(file, `${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? `: ${e.params.additionalProperty}` : ''}`);
   };
 
-  // Boards and coverage lists: one file per maker or author, each source or link in order.
-  for (const kind of ['boards', 'coverage']) {
-    const dir = path.join(ROOT, kind);
-    for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /\.ya?ml$/.test(n)) : []) {
-      const file = path.join(dir, f);
-      const data = readYaml(file);
-      check(kind, data, file);
-      if (kind === 'boards') {
-        const ids = new Set((data.sources || []).map((x) => x.id));
-        for (const b of data.boards || []) for (const id of b.sources || []) if (!ids.has(id)) err(file, `board "${b.id}": unknown source "${id}"`);
-      } else {
-        const seen = new Set();
-        for (const i of data.items || []) { if (seen.has(i.url)) err(file, `listed twice: ${i.url}`); seen.add(i.url); }
-      }
-    }
+  // Coverage lists: one file per author.
+  const yamls = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /\.ya?ml$/.test(n)).map((n) => path.join(dir, n)) : []);
+  for (const file of yamls(path.join(ROOT, 'coverage'))) {
+    const data = readYaml(file);
+    check('coverage', data, file);
+    const seen = new Set();
+    for (const i of data.items || []) { if (seen.has(i.url)) err(file, `listed twice: ${i.url}`); seen.add(i.url); }
   }
 
   // Photos (machine or brand): each one exists, says where it came from, and every image in photos/ is listed.
@@ -165,10 +157,32 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
       if (size > limit && !generated) err(p, `${(size / 1048576).toFixed(0)} MB is over the ${limit / 1048576} MB repo limit. Store it as a release asset.`);
     }
   }
+  const parts = loadParts();
+  for (const { file, data } of parts) check('parts', data, file);
+  for (const x of partProblems(parts, machineIndex)) (x.warn ? warn : err)(x.file, x.msg);
   return { errors, warnings };
 }
 
 /** schema/fields.yaml must label exactly the fact fields the machine schema defines. */
+// Links between parts, their sources, and the printers that used them.
+export function partProblems(parts, machineIndex) {
+  const out = [];
+  const keys = new Set(parts.flatMap((f) => (f.data.parts || []).map((p) => `${f.kind}/${f.maker}/${p.id}`)));
+  for (const f of parts) {
+    const ids = new Set((f.data.sources || []).map((s) => s.id));
+    const seen = new Set();
+    for (const p of f.data.parts || []) {
+      const say = (msg, warn) => out.push({ file: f.file, msg: `${p.id}: ${msg}`, warn });
+      if (seen.has(p.id)) say('listed twice');
+      seen.add(p.id);
+      for (const id of [...(p.sources || []), ...(p.based_on || []).flatMap((b) => b.sources || []), ...(p.facts || []).flatMap((x) => x.sources || [])]) if (!ids.has(id)) say(`unknown source "${id}"`);
+      for (const b of p.based_on || []) if (b.part && !keys.has(`${f.kind}/${b.part}`)) say(`based_on "${b.part}" has no entry yet`, true);
+      for (const m of p.used_in || []) if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(m) && !machineIndex.has(m)) say(`used_in "${m}" has no page yet`, true);
+    }
+  }
+  return out;
+}
+
 function checkFieldsDictionary(err) {
   const file = path.join(ROOT, 'schema', 'fields.yaml');
   const fields = readYaml(file);

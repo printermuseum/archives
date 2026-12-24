@@ -30,22 +30,23 @@ for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('cl
 const results = document.getElementById('results');
 if (results) {
   const input = document.querySelector('.bigsearch input');
-  const load = Promise.all(['search', 'files', 'software'].map((n) => fetch(`${base}api/v1/${n}.json`).then((r) => (r.ok ? r.json() : null), () => null)));
+  const load = Promise.all(['search', 'files', 'software', 'parts'].map((n) => fetch(`${base}api/v1/${n}.json`).then((r) => (r.ok ? r.json() : null), () => null)));
   const run = async () => {
-    const [s, f, w] = await load;
+    const [s, f, w, q] = await load;
     const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     history.replaceState(null, '', terms.length ? `?q=${encodeURIComponent(input.value)}` : location.pathname);
     if (!s) { results.textContent = 'The search list did not load. Reload the page to try again.'; return; }
     const all = [
       ...s.entries.filter((e) => e.type === 'brand' || e.type === 'machine').map((e) => ({ kind: e.type === 'brand' ? 'Brands' : 'Printers', title: e.title, text: e.text, url: `${base}${e.key}/` })),
       ...(f?.files || []).map((x) => ({ kind: 'Files', title: x.name, text: x.description || '', url: `${base}${x.machine}/` })),
+      ...(q?.parts || []).map((x) => ({ kind: 'Parts', title: x.name, text: `${x.maker}. ${x.summary} ${x.aliases.join(' ')}`, url: `${base}parts/${x.kind}/#${x.key.split('/').slice(1).join('-')}` })),
       ...(w?.projects || []).map((x) => ({ kind: 'Software', title: x.name, text: `${x.description || ''} ${x.source}`, url: x.url })),
     ];
     const score = (h) => (terms.every((t) => h.title.toLowerCase().includes(t)) ? 0 : 1);
     const hits = terms.length ? all.filter((h) => terms.every((t) => `${h.title} ${h.text}`.toLowerCase().includes(t))).sort((a, b) => score(a) - score(b)) : [];
     results.replaceChildren();
     if (terms.length && !hits.length) results.textContent = `Nothing matches “${input.value}”. Try a model name, such as Ender 3 or TAZ.`;
-    for (const kind of ['Printers', 'Brands', 'Files', 'Software']) {
+    for (const kind of ['Printers', 'Brands', 'Parts', 'Files', 'Software']) {
       const list = hits.filter((h) => h.kind === kind).slice(0, 40);
       if (!list.length) continue;
       const h2 = document.createElement('h2'); h2.textContent = kind;
