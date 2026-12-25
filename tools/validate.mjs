@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { ROOT, BRANDS_DIR, loadAll, loadParts, readYaml, rel } from './lib/data.mjs';
+import { loadDesigns, designProblems, DESIGNS_FILE } from './lib/designs.mjs';
 
 export const LIMITS = {
   modelBytes: 50 * 1024 * 1024, // .sc models: GitHub warns above 50 MB
@@ -57,7 +58,7 @@ function factRefs(obj, out = []) {
   return out;
 }
 
-export function validate({ brands = loadAll(), checkFiles = true } = {}) {
+export function validate({ brands = loadAll(), checkFiles = true, designs } = {}) {
   const ajv = makeAjv();
   const errors = [];
   const warnings = [];
@@ -160,6 +161,10 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
   const parts = loadParts();
   for (const { file, data } of parts) check('parts', data, file);
   for (const x of partProblems(parts, machineIndex)) (x.warn ? warn : err)(x.file, x.msg);
+  try {
+    const partKeys = new Set(parts.flatMap((f) => (f.data.parts || []).map((p) => `${f.kind}/${f.maker}/${p.id}`)));
+    for (const msg of designProblems(designs === undefined ? loadDesigns() : designs, partKeys)) err(DESIGNS_FILE, msg);
+  } catch (e) { err(DESIGNS_FILE, e.message); }
   return { errors, warnings };
 }
 
