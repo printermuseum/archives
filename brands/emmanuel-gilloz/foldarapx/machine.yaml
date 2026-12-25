@@ -1,0 +1,115 @@
+id: foldarapx
+brand: emmanuel-gilloz
+name: FoldaRapX
+tagline: Unfinished prototype that rises on scissors, 2019
+summary: A second folding printer by Emmanuel Gilloz, built as one prototype between 2019 and 2020. A pair of scissor arms
+  lifts the head, and folds flat again when the print is done, so it lives inside its flight case. It made a test print,
+  but the height was wrong because the firmware could not follow the uneven movement of the scissors.
+released:
+  value: '2019'
+  confidence: needs-source
+  note: Never released as a finished design. The prototype was assembled in 2019, and version 0.1 was still marked as in
+    progress in December 2020.
+price:
+  confidence: needs-source
+  note: The parts list adds up to about €1,027, of which €464 is the flight case. No kit was sold.
+kinematics: hbot
+kinematics_note: The bed stays still in the bottom of the case. The upper plate carries the H-bot and rises on scissor arms.
+frame: Aluminium plates and scissor arms with linear rails, in an aluminium flight case
+key_facts:
+- value: 150 × 150 × 150
+  label: planned build area, mm
+- value: 360 × 360
+  label: footprint, mm
+- value: '1'
+  label: prototype
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/EmmanuelG/FoldaRapX.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 150
+        y: 150
+        z: 150
+      display: 150 × 150 × 150 mm
+      sources:
+      - wiki-x
+      note: The designer's aim.
+    - value:
+        x: 146
+        y: 210
+        z: 152
+      display: 146 × 210 × 152 mm
+      sources:
+      - config
+      note: The limits set in the Duet file.
+  bed:
+    value: 'Heated: 120 × 150 mm, 12 V, 100 W film with a PrintBite sheet'
+    confidence: sourced
+    sources:
+    - bom
+  extruder:
+    value: E3D Titan Aero, direct
+    confidence: sourced
+    sources:
+    - bom
+  hotend:
+    value: E3D Titan Aero
+    confidence: sourced
+    sources:
+    - bom
+  footprint:
+    value: 360 × 360 mm
+    confidence: sourced
+    sources:
+    - wiki-x
+electronics:
+  mainboard:
+    value: Duet 2 WiFi
+    confidence: sourced
+    sources:
+    - bom
+    - config
+  motion:
+    value: NEMA 17 motors; H-bot belt on X and Y, belt-driven scissors on Z through a 14:1 gearbox
+    confidence: sourced
+    sources:
+    - bom
+    - wiki-x
+  psu:
+    value: 12 V, 300 W
+    confidence: sourced
+    sources:
+    - bom
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    version: '2.03'
+    confidence: sourced
+    sources:
+    - config
+model:
+  status: wanted
+  note: SketchUp file source/FoldaRapX.skp, and DXF and SVG files of the plates.
+sources:
+- id: wiki-x
+  title: 'RepRap wiki: FoldaRapX'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRapX.md
+  kind: community
+  date: '2020-12-04'
+  note: Our copy, revision 188322. The designer's own page. Read 25 December 2026.
+- id: bom
+  title: 'GitHub: EmmanuelG/FoldaRapX'
+  url: https://github.com/EmmanuelG/FoldaRapX/tree/6eb2c80b51f60e251a5112fc68a298b04a415f99
+  kind: source-code
+  date: '2020-05-10'
+  note: Commit 6eb2c80. The parts list, Bill Of Materials.ods, is headed FoldaRapX 1.0. Read 25 December 2026.
+- id: config
+  title: 'GitHub: EmmanuelG/FoldaRapX, firmware/2.03-2.05/config.g'
+  url: https://github.com/EmmanuelG/FoldaRapX/blob/6eb2c80b51f60e251a5112fc68a298b04a415f99/firmware/2.03-2.05/config.g
+  kind: source-code
+  date: '2020-04-19'
+  note: Read 25 December 2026.

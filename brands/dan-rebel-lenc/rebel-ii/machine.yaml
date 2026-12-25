@@ -1,0 +1,143 @@
+id: rebel-ii
+brand: dan-rebel-lenc
+name: Rebel II
+aliases:
+- REBEL II
+- Rebel 2
+tagline: A Czech Prusa i3 on aluminium profiles, 2013
+summary: A Prusa i3 rebuilt on aluminium profiles by Daniel Lenc, known as Rebel, from the Czech Republic. The files went
+  online in August 2013. The Czech game shop chain JRC later sold it as a kit with a guide of 41 pages. The kit has a heated
+  bed with a mirror on it, a 0.4 mm nozzle and RAMPS electronics.
+variants:
+- id: jrc-t
+  name: JRC kit, version T
+  differences: With a graphic display. No tools in the box.
+  sources:
+  - manual
+- id: jrc-plus
+  name: JRC kit, version Plus
+  differences: With a graphic display, tools, an SD card and a USB card reader.
+  sources:
+  - manual
+released:
+  value: 2013-08
+  display: August 2013
+  confidence: sourced
+  sources:
+  - downloads
+  note: Date of the first files on the site. The kit came later; its guide is from March 2015.
+price:
+  confidence: needs-source
+  note: Looked at the JRC file page of April 2015, the JRC 3D printing page of October 2016 and the kit guide. No listing
+    of the kit was found in the archive.
+kinematics: cartesian-bed-y
+frame: Aluminium profiles with printed corners
+key_facts:
+- value: 0.4 mm
+  label: nozzle
+- value: 200 mm/s
+  label: speed limit in the firmware
+- value: '41'
+  label: pages in the kit guide
+flags:
+  open_hardware: full
+  open_hardware_note: GPL on the wiki page. The archived pages list the STL files; the files themselves were not opened.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at the kit guide, the download pages and the wiki.
+  bed:
+    value: Heated, with a mirror and Kapton
+    confidence: sourced
+    sources:
+    - manual
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - manual
+  max_speed:
+    value: 200
+    display: 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - manual
+    note: Limit in the firmware of the kit. The guide says that common parts print well at 120 mm/s.
+  layer_height:
+    value: 0.1 to 0.3 mm
+    confidence: sourced
+    sources:
+    - manual
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS
+    confidence: sourced
+    sources:
+    - manual
+    note: Kit. The site also had firmware for the Sanguinololu and the Minitronics.
+  display:
+    value: Graphic LCD, on versions T and Plus
+    confidence: sourced
+    sources:
+    - manual
+  psu:
+    value: 12 V
+    confidence: sourced
+    sources:
+    - manual
+  motion:
+    value: LM8UU bearings on smooth rods, T2.5 belts, threaded rods on Z
+    confidence: sourced
+    sources:
+    - manual
+firmware:
+  mainboard:
+    name: Repetier
+    confidence: sourced
+    sources:
+    - jrc
+    - downloads
+    note: The kit came with Repetier 0.91. For the Minitronics the site had Marlin.
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: The wiki calls it a Prusa i3 rebuilt on 3030 aluminium extrusion.
+  sources:
+  - wiki
+sources:
+- id: manual
+  title: 'JRC Czech: Rebel II build guide, version 0.51, in Czech (archived 10 September 2016)'
+  url: https://web.archive.org/web/20160910112525/http://www.rebelove.org:80/download/navod_rebel_ii_051.pdf
+  kind: manufacturer
+  date: '2016-09-10'
+  note: 41 pages, file dated 8 March 2015. By Pavel Jarošek and Daniel Lenc. Read 25 December 2026.
+- id: jrc
+  title: 'JRC: files for the Rebel II, in Czech (archived 5 April 2015)'
+  url: https://web.archive.org/web/20150405141810/http://www.jrc.cz:80/kestazeni3d
+  kind: manufacturer
+  date: '2015-04-05'
+  note: Read 25 December 2026.
+- id: downloads
+  title: 'Rebel RepRap: downloads, in Czech (archived 14 September 2013)'
+  url: https://web.archive.org/web/20130914062844/http://rebelove.org:80/downloads.php
+  kind: manufacturer
+  date: '2013-09-14'
+  note: Read 25 December 2026.
+- id: v25
+  title: 'Rebel RepRap: Rebel II printed parts V25, in Czech (archived 7 January 2014)'
+  url: https://web.archive.org/web/20140107095001/http://rebelove.org:80/downloads.php?cat_id=2&download_id=16
+  kind: manufacturer
+  date: '2014-01-07'
+  note: Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: Rebel II'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Rebel_II.md
+  kind: community
+  date: '2019-11-04'
+  note: Our copy, revision 186814. A stub with one table. Read 25 December 2026.

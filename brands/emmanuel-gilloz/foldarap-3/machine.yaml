@@ -1,0 +1,150 @@
+id: foldarap-3
+brand: emmanuel-gilloz
+name: FoldaRap 3
+aliases:
+- FoldaRap 3.0
+- FoldaRap 3.5
+tagline: The redesign that opens in seconds, October 2017
+summary: A full redesign of the FoldaRap, released by Emmanuel Gilloz on 13 October 2017 as files and not as a kit. The
+  designer says it opens or folds in five seconds, where the older ones took five minutes. The Z axis runs on a belt or
+  on a printed rack, and the bed also slides on the frame, so no smooth rods are left.
+variants:
+- id: v3-5
+  name: '3.5'
+  differences: Released in autumn 2017. A NEMA 17 on X, two 30 mm fans on the print in place of the blower, two fixing points
+    for the Y motor, and side panels on the base.
+  sources:
+  - wiki
+  - readme
+released:
+  value: '2017-10-13'
+  display: 13 October 2017 (3.0)
+  confidence: sourced
+  sources:
+  - readme-3
+price:
+  confidence: needs-source
+  note: No kit was sold by the designer. The buyers guide says about €400 to €500 in parts, with tax and postage.
+predecessor: foldarap-2
+successor: foldarap-4
+kinematics: cartesian-bed-y
+kinematics_note: The bed moves front to back. The head moves left and right on a bar that climbs. The two uprights fold
+  down flat over the base.
+frame: Folding frame of 20 × 20 mm aluminium extrusion with printed corners
+key_facts:
+- value: 5 seconds
+  label: to open or fold
+- value: 13 October 2017
+  label: released
+- value: No smooth rods
+  label: every axis slides on the frame
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/EmmanuelG/Foldarap, branches FoldaRap-3.0 and 3.5.'
+specs:
+  build_volume:
+    value:
+      x: 142
+      y: 150
+      z: 142
+    display: 142 × 150 × 142 mm, the limits set in the firmware
+    unit: mm
+    confidence: sourced
+    sources:
+    - bom-3
+    - firmware-35
+    note: The wiki page gives 140 × 140 × 140 mm for the FoldaRap in general.
+  bed_levelling:
+    value: No Z switch and no probe. The Z axis drops to its lowest point by its own weight
+    confidence: sourced
+    sources:
+    - wiki
+  nozzle:
+    value: 0.5
+    display: 0.5 mm in the Slic3r profiles
+    unit: mm
+    confidence: sourced
+    sources:
+    - bom-3
+    note: The profiles also have settings for a 0.4 mm nozzle.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - bom-3
+  extruder:
+    value: Bowden, NEMA 17, no gears
+    confidence: sourced
+    sources:
+    - wiki
+    - bom-3
+  hotend:
+    value: E3D Lite6
+    confidence: sourced
+    sources:
+    - wiki
+    note: The designer chose it so that others could buy the same one. The settings also cover Open Edge's own hot end.
+electronics:
+  mainboard:
+    value: RepRapWorld Minitronics
+    confidence: sourced
+    sources:
+    - bom-3
+  motion:
+    value: Four NEMA 17 motors and one NEMA 14; Z by belt or by rack
+    confidence: sourced
+    sources:
+    - bom-3
+    - wiki
+    note: 3.5 also has a NEMA 17 on X.
+firmware:
+  mainboard:
+    name: Marlin
+    version: Settings of 19 October 2017 (3.0) and 1 December 2017 (3.5)
+    confidence: sourced
+    sources:
+    - bom-3
+    - firmware-35
+model:
+  status: wanted
+  note: SketchUp file source/Foldarap.skp on branches FoldaRap-3.0 and 3.5. No STEP file of the machine was found.
+sources:
+- id: wiki
+  title: 'RepRap wiki: FoldaRap'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap.md
+  kind: community
+  date: '2020-07-09'
+  note: Our copy, revision 188097. The designer's own page. Read 25 December 2026.
+- id: readme
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/6cde82f393a76f949fa6395d9ab9ed698a571288
+  kind: source-code
+  date: '2020-11-07'
+  note: Commit 6cde82f. The README gives the season each version came out. Read 25 December 2026.
+- id: readme-3
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/ade399c6800fd19bf4d8d461924c46dce760af3e
+  kind: source-code
+  date: '2018-01-11'
+  note: Commit ade399c. README of branch FoldaRap-3.5. Read 25 December 2026.
+- id: bom-3
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/1cd443da467b6fd7ddad79fd257ee64c9084d0ea
+  kind: source-code
+  date: '2017-11-29'
+  note: Commit 1cd443d. The parts list (BOM IN PROGRESS.ods) and the Marlin and Slic3r settings on branch FoldaRap-3.0.
+    Read 25 December 2026.
+- id: firmware-35
+  title: 'GitHub: EmmanuelG/Foldarap, firmware'
+  url: https://github.com/EmmanuelG/Foldarap/tree/ade399c6800fd19bf4d8d461924c46dce760af3e/firmware
+  kind: source-code
+  date: '2018-01-11'
+  note: Commit ade399c. Settings folder Marlin-01dec2017_FR3-5_Minitronics. Read 25 December 2026.
+- id: wiki-buyers
+  title: 'RepRap wiki: FoldaRap Buyers Guide'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap_Buyers_Guide.md
+  kind: community
+  date: '2017-10-17'
+  note: Our copy, revision 180674. Read 25 December 2026.

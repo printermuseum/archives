@@ -1,0 +1,250 @@
+id: cartesiom
+brand: maukcc
+name: CartesioM
+aliases:
+- Cartesio
+- Cartesio M0.9
+- Cartesio M1
+tagline: A Dutch machine for four tools, kit or assembled
+summary: 'The medium model of the Cartesio by MaukCC of the Netherlands. The maker calls it a CNC router: its head holds
+  up to four electric tools, such as extruders or an engraver. The bed rises on three spindles, and all motors are NEMA
+  23. The design has been on the RepRap wiki since 2011. MaukCC sold it as a kit and, with a closed casing and a CE mark,
+  assembled.'
+variants:
+- id: m0-9
+  name: M0.9 kit
+  differences: In the shop in May 2014. 510 × 520 × 530 mm and 18 kg.
+  sources:
+  - m09
+- id: m1
+  name: M1
+  differences: October 2014. Kit with only the back casing, or assembled with the whole casing. 510 × 530 × 610 mm and 21
+    kg.
+  sources:
+  - m1
+- id: m-2016
+  name: M, table of 2016
+  differences: One dual extruder included, bed to 140 °C, nozzle to 400 °C, 27 kg, with a filter for fumes.
+  sources:
+  - compare
+released:
+  value: 2014
+  display: 2014, V0.9 kit
+  confidence: sourced
+  sources:
+  - m09
+  note: Oldest shop page that was read, from May 2014. The wiki page about the Cartesio was begun on 1 July 2011.
+price:
+  value: 1699
+  display: €1,699 as a kit, May 2014
+  confidence: sourced
+  sources:
+  - m09
+  note: V0.9 with one extruder. A second one cost €150 more.
+kinematics: cartesian-bed-z
+kinematics_note: The tool head moves on X and Y. The bed rises on three spindles joined by one belt.
+frame: Aluminium profiles with printed and machined parts; coloured aluminium casing
+key_facts:
+- value: '4'
+  label: tools on the head
+- value: 200 × 200 × 200
+  label: build volume, mm
+- value: NEMA 23
+  label: motors
+flags:
+  open_hardware: partial
+  open_hardware_note: Parts under CC BY-NC-SA, which does not allow sale. The version changed from 3.0 to 4.0.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - m1
+    - compare
+  bed:
+    value: Heated glass, 225 × 225 mm
+    confidence: sourced
+    sources:
+    - compare
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare
+    note: Others from 0.25 to 1.2 mm.
+  extruder:
+    value: Direct drive with a worm gear
+    confidence: sourced
+    sources:
+    - mechanics
+  max_bed_temp:
+    confidence: disputed
+    values:
+    - value: 100
+      display: 100 °C
+      sources:
+      - m1
+      note: October 2014. 150 °C as an option.
+    - value: 140
+      display: 140 °C
+      sources:
+      - compare
+      note: '2016.'
+  max_hotend_temp:
+    value: 400
+    display: 400 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - compare
+    note: In the table of 2016.
+  max_speed:
+    value: 200
+    display: 200 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - compare
+  connectivity:
+    value: SD card and USB; WiFi and Ethernet as options
+    confidence: sourced
+    sources:
+    - m1
+  weight:
+    confidence: disputed
+    values:
+    - value: 18
+      display: 18 kg
+      sources:
+      - m09
+      note: V0.9 kit.
+    - value: 21
+      display: 21 kg
+      sources:
+      - m1
+      note: M1.
+    - value: 27
+      display: 27 kg
+      sources:
+      - compare
+      note: '2016.'
+    note: Three versions.
+  footprint:
+    value: 510 × 530 × 610 mm
+    confidence: sourced
+    sources:
+    - m1
+    - compare
+    note: The V0.9 kit is 510 × 520 × 530 mm.
+electronics:
+  mainboard:
+    value: Board of MaukCC around an Arduino Mega or Due
+    confidence: sourced
+    sources:
+    - electronics
+  drivers:
+    value: Drivers for motors of up to 3 A
+    confidence: sourced
+    sources:
+    - electronics
+  display:
+    value: Graphic display with a turning knob
+    confidence: sourced
+    sources:
+    - electronics
+  probe:
+    value: Hall-O magnetic sensors for homing
+    confidence: sourced
+    sources:
+    - electronics
+  motion:
+    value: NEMA 23 motors; linear guides and belts on X and Y; one motor for the three Z spindles
+    confidence: sourced
+    sources:
+    - mechanics
+  psu:
+    value: 24 V
+    confidence: sourced
+    sources:
+    - electronics
+    note: 250 W at most in 2014 and 400 W in 2016, by the shop pages.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - electronics
+    - compare
+    config: Version of the maker
+model:
+  status: wanted
+  note: The wiki names an IGES file of the whole V0.1. The downloads page links profiles and printed parts of later versions.
+sources:
+- id: m1
+  title: 'MaukCC shop: CartesioM (archived 11 October 2014)'
+  url: https://web.archive.org/web/20141011013559/http://mauk.cc:80/webshop/Cartesio-systems/Cartesio-M-system
+  kind: manufacturer
+  date: '2014-10-11'
+  note: Read 25 December 2026.
+- id: m09
+  title: 'MaukCC shop: CartesioM0.9 kit (archived 14 May 2014)'
+  url: https://web.archive.org/web/20140514070257/http://mauk.cc:80/webshop/systems/cartesio-system-diy/Cartesio-M-09
+  kind: manufacturer
+  date: '2014-05-14'
+  note: Read 25 December 2026.
+- id: compare
+  title: 'MaukCC shop: table of the three models (archived 2 September 2016)'
+  url: https://web.archive.org/web/20160902100719/http://mauk.cc:80/webshop/Cartesio-systems/compare-3D-printer-comparison
+  kind: manufacturer
+  date: '2016-09-02'
+  note: Read 25 December 2026.
+- id: mechanics
+  title: 'MaukCC shop: mechanical features (archived 12 January 2015)'
+  url: https://web.archive.org/web/20150112012059/http://mauk.cc:80/webshop/cartesio-features/cartesio-mechanical-features
+  kind: manufacturer
+  date: '2015-01-12'
+  note: Read 25 December 2026.
+- id: electronics
+  title: 'MaukCC shop: electronic features (archived 12 January 2015)'
+  url: https://web.archive.org/web/20150112012050/http://mauk.cc:80/webshop/cartesio-features/cartesio-electronic-features
+  kind: manufacturer
+  date: '2015-01-12'
+  note: Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: Cartesio'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Cartesio.md
+  kind: community
+  date: '2019-09-02'
+  note: Our copy, revision 186223. Written by the maker. Read 25 December 2026.
+- id: wiki-v01
+  title: 'RepRap wiki: CartesioV0.1'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/CartesioV0.1.md
+  kind: community
+  date: '2013-09-11'
+  note: Our copy, revision 106054. Written by the maker. Read 25 December 2026.
+- id: manual
+  title: Cartesio build manual, first page (archived 6 March 2014)
+  url: https://web.archive.org/web/20140306223742/http://mauk.cc/mediawiki/index.php/Cartesio
+  kind: manufacturer
+  date: '2014-03-06'
+  note: Read 25 December 2026.
+- id: downloads
+  title: Cartesio downloads (archived 6 March 2014)
+  url: https://web.archive.org/web/20140306223103/http://mauk.cc/mediawiki/index.php/Downloads
+  kind: manufacturer
+  date: '2014-03-06'
+  note: Read 25 December 2026.

@@ -1,0 +1,173 @@
+id: foldarap
+brand: emmanuel-gilloz
+name: FoldaRap
+aliases:
+- FoldaRap 1.0
+- FoldaRap 1.1
+tagline: A RepRap that folds flat for travel, 2012
+summary: Emmanuel Gilloz's open design for a small RepRap that folds. The uprights fold down over the base, so it fits in
+  a case. Work began at the end of 2011, and a campaign on Ulule in the summer of 2012 paid for the first batch of kits.
+  Its designer calls it the first folding 3D printer.
+variants:
+- id: hardware-kit
+  name: Kit without printed parts
+  differences: 'All parts except the printed ones, for people who already had a printer: €600 on Ulule in 2012, €500 on
+    Goteo in 2013.'
+  sources:
+  - ulule
+  - goteo
+- id: v1-1
+  name: FoldaRap 1.1
+  differences: The bed carriage is laser-cut and no longer printed, and the extruder has a NEMA 14 motor in place of a PG35L.
+    The printed parts are thinner. Open Edge sold the kit without printed parts for €460 before tax in 2014.
+  sources:
+  - wiki-dev
+  - shop-11
+released:
+  value: '2012'
+  display: Summer 2012
+  confidence: sourced
+  sources:
+  - readme
+  note: The Ulule campaign was open on 1 July 2012 and was due to close on 8 August 2012.
+price:
+  value: 650
+  display: €650 for the full kit, €1,200 built (Ulule, 2012)
+  confidence: sourced
+  sources:
+  - ulule
+  note: The Goteo campaign of 2013 asked €600 for the full kit.
+successor: foldarap-2
+kinematics: cartesian-bed-y
+kinematics_note: The bed moves front to back. The head moves left and right on a bar that climbs. The two uprights fold
+  down flat over the base.
+frame: Folding frame of 20 × 20 mm aluminium extrusion with printed corners
+key_facts:
+- value: 140 × 140 × 140
+  label: build volume, mm
+- value: €650
+  label: full kit, 2012
+- value: Folds
+  label: flat, into a case
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/EmmanuelG/Foldarap, branch FoldaRap-1.0.'
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 140
+    display: 140 × 140 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - ulule
+  bed:
+    value: Heated by a 12 V Peltier element
+    confidence: sourced
+    sources:
+    - wiki-build1
+    note: The parts list names a 12708 element and says 40 × 40 mm is enough. The shopping page allows an acrylic plate
+      if the bed is not heated.
+  bed_levelling:
+    confidence: needs-source
+    note: Read the build manual and the settings files. The Z end switch is set by hand.
+  nozzle:
+    confidence: needs-source
+    note: Looked at the build manual, both campaign pages and the settings files. None gives the size for version 1.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - ulule
+    note: The campaign page names PLA.
+  extruder:
+    value: Bowden, with the motor carried on the X axis
+    confidence: sourced
+    sources:
+    - wiki
+    note: Version 1.0 had a geared PG35L motor. Version 1.1 uses a NEMA 14 with no gears.
+  hotend:
+    value: RepRapPro hot end
+    confidence: sourced
+    sources:
+    - wiki-build1
+    note: Bolted to a 40 × 40 mm heat sink to make it shorter.
+electronics:
+  mainboard:
+    value: Azteeg X1, Melzi or Minitronics
+    confidence: sourced
+    sources:
+    - wiki-build1
+    - firmware-1
+    note: The designer published settings for all three.
+  motion:
+    value: Five NEMA 14 motors, two of them on Z; belts on X and Y, M5 threaded rods on Z
+    confidence: sourced
+    sources:
+    - wiki-build1
+    - firmware-1
+    note: The early 1.0 had a PG35L extruder motor.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - firmware-1
+    note: One settings folder for each of the three boards.
+model:
+  status: wanted
+  note: The whole machine is a SketchUp file, Foldarap-1.0.skp, on branch FoldaRap-1.0. No STEP file was found.
+sources:
+- id: wiki
+  title: 'RepRap wiki: FoldaRap'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap.md
+  kind: community
+  date: '2020-07-09'
+  note: Our copy, revision 188097. The designer's own page. Read 25 December 2026.
+- id: wiki-dev
+  title: 'RepRap wiki: FoldaRap Development'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap_Development.md
+  kind: community
+  date: '2017-09-04'
+  note: Our copy, revision 180134. The designer's list of versions. Read 25 December 2026.
+- id: wiki-build1
+  title: 'RepRap wiki: FoldaRap1 Build Manual'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap1_Build_Manual.md
+  kind: community
+  date: '2017-07-25'
+  note: Our copy, revision 179946. Build manual and parts list for 1.0 and 1.1. Read 25 December 2026.
+- id: ulule
+  title: 'Ulule: FoldaRap, The Folding RepRap (archived 1 July 2012)'
+  url: https://web.archive.org/web/20120701222445/http://www.ulule.com:80/foldarap/
+  kind: manufacturer
+  date: '2012-07-01'
+  note: The designer's campaign page. Read 25 December 2026.
+- id: goteo
+  title: 'Goteo: FoldaRap, Peer-to-Peer Edition (archived 9 September 2013)'
+  url: https://web.archive.org/web/20130909015547/http://goteo.org/project/foldarap-peer-to-peer-edition/rewards?lang=en
+  kind: manufacturer
+  date: '2013-09-09'
+  note: Read 25 December 2026.
+- id: readme
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/6cde82f393a76f949fa6395d9ab9ed698a571288
+  kind: source-code
+  date: '2020-11-07'
+  note: Commit 6cde82f. The README gives the season each version came out. Read 25 December 2026.
+- id: firmware-1
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/d21434d939f7de8ec58fe6ebee769b7ca4383a7d
+  kind: source-code
+  date: '2017-09-01'
+  note: Commit d21434d. Branch FoldaRap-1.0. Marlin settings for the Azteeg X1, the Melzi and the Minitronics. Read 25 December
+    2026.
+- id: shop-11
+  title: 'Open Edge shop: FoldaRap 1.1 Hardware Kit (archived 2 July 2014)'
+  url: https://web.archive.org/web/20140702202404/http://openedge.cc:80/product/foldarap-1-1-hardware-kit/
+  kind: manufacturer
+  date: '2014-07-02'
+  note: Read 25 December 2026.

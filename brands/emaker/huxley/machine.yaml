@@ -1,0 +1,147 @@
+id: huxley
+brand: emaker
+name: Huxley
+aliases:
+- eMAKER Huxley
+tagline: The Huxley kit that raised US$158,685 in 2011
+summary: Jean-Marc Giacalone's simpler Huxley, begun at the end of 2010 and sold as a kit in June 2011. It has a heated
+  bed and pushes 1.75 mm filament through a tube, which keeps the motor off the head. The campaign on Indiegogo raised US$158,685
+  from 302 funders. The RepRapPro Huxley of late 2011 grew out of it.
+variants:
+- id: no-printed-parts
+  name: Kit without printed parts
+  differences: US$465, with the microSD slot, for people who already had a printer.
+  sources:
+  - indiegogo
+- id: microsd
+  name: Full kit with microSD
+  differences: US$500 in the first round and US$550 in the second. Prints without a computer.
+  sources:
+  - indiegogo
+released:
+  value: 2011-06
+  display: June 2011, kits sold on Indiegogo
+  confidence: sourced
+  sources:
+  - indiegogo
+  note: The first 150 kits were planned for August 2011 and the second round for September and October.
+price:
+  value: 475
+  display: US$475 for the full kit
+  confidence: sourced
+  sources:
+  - indiegogo
+kinematics: cartesian-bed-y
+kinematics_note: The bed runs front to back on Y. The head moves left and right on a bar that climbs.
+frame: Triangular prism of M6 threaded rod with printed corners
+key_facts:
+- value: 140 × 140 × 110
+  label: build volume, mm
+- value: US$475
+  label: full kit, 2011
+- value: '302'
+  label: funders on Indiegogo
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/emaker/Huxley.'
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 110
+    display: 140 × 140 × 110 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - indiegogo
+    - emakershop
+    - wiki
+  bed:
+    value: Heated, 140 × 140 × 5 mm milled aluminium
+    confidence: sourced
+    sources:
+    - indiegogo
+    - wiki
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - indiegogo
+    note: ABS and PLA.
+  extruder:
+    value: Geared, with a Bowden tube
+    confidence: sourced
+    sources:
+    - wiki
+  nozzle:
+    confidence: needs-source
+    note: Looked at the campaign page, the shop page, the wiki and the README. None gives it.
+  max_speed:
+    value: 200
+    display: 12,000 mm/min (200 mm/s)
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - indiegogo
+    - emakershop
+  footprint:
+    value: 260 × 280 × 280 mm
+    confidence: sourced
+    sources:
+    - indiegogo
+    - emakershop
+  connectivity:
+    value: microSD slot as an option
+    confidence: sourced
+    sources:
+    - indiegogo
+electronics:
+  mainboard:
+    value: Sanguinololu 1.3a
+    confidence: sourced
+    sources:
+    - wiki
+  motion:
+    value: NEMA 14 motors, T2.5 belts on X and Y, M5 threaded rods on Z
+    confidence: sourced
+    sources:
+    - wiki
+    note: Ball bearings on X and Y, Igus bushings on Z, says the campaign page.
+model:
+  status: wanted
+  note: STEP files of single printed parts are in the repository. No file of the whole machine was found there.
+built_on:
+  relation: derived
+  name: RepRap Huxley
+  machine: reprap/huxley
+  note: The wiki also says the simpler Prusa Mendel inspired it.
+  sources:
+  - wiki
+sources:
+- id: indiegogo
+  title: 'Indiegogo: eMAKER Huxley 3D printer kits (archived 30 June 2011)'
+  url: https://web.archive.org/web/20110630110310/http://www.indiegogo.com/eMAKER-Huxley-3D-printer-kits
+  kind: manufacturer
+  date: '2011-06-30'
+  note: Read 25 December 2026.
+- id: emakershop
+  title: 'eMAKERshop: eMAKER Huxley (archived 22 July 2011)'
+  url: https://web.archive.org/web/20110722152922/http://www.emakershop.com:80/blog/emaker-huxley
+  kind: manufacturer
+  date: '2011-07-22'
+  note: Read 25 December 2026.
+- id: github
+  title: 'GitHub: emaker/Huxley'
+  url: https://github.com/emaker/Huxley/tree/49e046b4d6385153a19038eb4e29713a68f47c68
+  kind: source-code
+  date: '2011-08-23'
+  note: Commit 49e046b. README and file list. Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: EMAKER Huxley'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/EMAKER_Huxley.md
+  kind: community
+  date: '2016-04-02'
+  note: Our copy, revision 173686. Read 25 December 2026.

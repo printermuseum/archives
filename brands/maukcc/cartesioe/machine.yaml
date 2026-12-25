@@ -1,0 +1,179 @@
+id: cartesioe
+brand: maukcc
+name: CartesioE
+tagline: The large Cartesio, built to order
+summary: 'The large model of the Cartesio by MaukCC. In 2014 it was made to order in the size that the buyer asked for,
+  up to 2 × 1 × 1 m, says the shop page. The table of 2016 gives it one fixed size: as wide as the CartesioW and twice as
+  tall inside.'
+released:
+  value: 2014
+  display: '2014'
+  confidence: sourced
+  sources:
+  - e1
+  note: Oldest shop page that was read, from October 2014.
+price:
+  confidence: needs-source
+  note: The shop page of October 2014 gives no price. It says to ask.
+kinematics: cartesian-bed-z
+kinematics_note: The tool head moves on X and Y. The bed rises on three spindles joined by one belt.
+frame: Aluminium profiles with printed and machined parts; coloured aluminium casing
+key_facts:
+- value: 400 × 200 × 400
+  label: build volume of 2016, mm
+- value: 140 °C
+  label: bed
+- value: '4'
+  label: tools on the head
+flags:
+  open_hardware: partial
+  open_hardware_note: Parts under CC BY-NC-SA, which does not allow sale. The version changed from 3.0 to 4.0.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 400
+        y: 200
+        z: 400
+      display: 400 × 200 × 400 mm
+      sources:
+      - compare
+      note: Table of 2016.
+    - value:
+        x: 2000
+        y: 1000
+        z: 1000
+      display: Up to 2 × 1 × 1 m
+      sources:
+      - e1
+      note: Built to order, 2014. The page does not say which side is the height.
+  bed:
+    value: Heated, 450 × 225 mm
+    confidence: sourced
+    sources:
+    - compare
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare
+    note: Others from 0.25 to 1.2 mm.
+  max_bed_temp:
+    value: 140
+    display: 140 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - compare
+  max_hotend_temp:
+    value: 400
+    display: 400 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - compare
+  max_speed:
+    value: 200
+    display: 200 mm/s printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - compare
+  weight:
+    value: 33 kg
+    confidence: sourced
+    sources:
+    - compare
+  footprint:
+    value: 710 × 530 × 810 mm
+    confidence: sourced
+    sources:
+    - compare
+electronics:
+  mainboard:
+    value: Board of MaukCC around an Arduino Mega or Due
+    confidence: sourced
+    sources:
+    - electronics
+  drivers:
+    value: Drivers for motors of up to 3 A
+    confidence: sourced
+    sources:
+    - electronics
+  display:
+    value: Graphic display with a turning knob
+    confidence: sourced
+    sources:
+    - electronics
+  probe:
+    value: Hall-O magnetic sensors for homing
+    confidence: sourced
+    sources:
+    - electronics
+  motion:
+    value: NEMA 23 motors; linear guides and belts on X and Y; one motor for the three Z spindles
+    confidence: sourced
+    sources:
+    - mechanics
+  psu:
+    value: 700 W at most
+    confidence: sourced
+    sources:
+    - compare
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - electronics
+    - compare
+    config: Version of the maker
+model:
+  status: wanted
+sources:
+- id: e1
+  title: 'MaukCC shop: CartesioE (archived 11 October 2014)'
+  url: https://web.archive.org/web/20141011013245/http://mauk.cc:80/webshop/Cartesio-systems/Cartesio-E-system
+  kind: manufacturer
+  date: '2014-10-11'
+  note: Read 25 December 2026.
+- id: compare
+  title: 'MaukCC shop: table of the three models (archived 2 September 2016)'
+  url: https://web.archive.org/web/20160902100719/http://mauk.cc:80/webshop/Cartesio-systems/compare-3D-printer-comparison
+  kind: manufacturer
+  date: '2016-09-02'
+  note: Read 25 December 2026.
+- id: mechanics
+  title: 'MaukCC shop: mechanical features (archived 12 January 2015)'
+  url: https://web.archive.org/web/20150112012059/http://mauk.cc:80/webshop/cartesio-features/cartesio-mechanical-features
+  kind: manufacturer
+  date: '2015-01-12'
+  note: Read 25 December 2026.
+- id: electronics
+  title: 'MaukCC shop: electronic features (archived 12 January 2015)'
+  url: https://web.archive.org/web/20150112012050/http://mauk.cc:80/webshop/cartesio-features/cartesio-electronic-features
+  kind: manufacturer
+  date: '2015-01-12'
+  note: Read 25 December 2026.
+- id: manual
+  title: Cartesio build manual, first page (archived 6 March 2014)
+  url: https://web.archive.org/web/20140306223742/http://mauk.cc/mediawiki/index.php/Cartesio
+  kind: manufacturer
+  date: '2014-03-06'
+  note: Read 25 December 2026.
+- id: downloads
+  title: Cartesio downloads (archived 6 March 2014)
+  url: https://web.archive.org/web/20140306223103/http://mauk.cc/mediawiki/index.php/Downloads
+  kind: manufacturer
+  date: '2014-03-06'
+  note: Read 25 December 2026.

@@ -1,0 +1,181 @@
+id: kiwi-3d
+brand: sharebot
+name: Kiwi-3D
+aliases:
+- Sharebot Kiwi-3D
+- Kiwi-3D Kit
+tagline: A small steel desktop printer, kit or built, 2014
+summary: A small printer for schools and hobbyists by Sharebot, not to be mixed up with the KIWI of 2012. It is steel with
+  acrylic covers, prints PLA and has no heated bed. It came first as a kit. Fab labs in Italy sold it and ran courses where
+  people built it. Later it was also sold assembled.
+variants:
+- id: kit
+  name: Kiwi-3D Kit
+  differences: Built by the buyer.
+  sources:
+  - kiwi-2014
+  - compare-desktop
+- id: assembled
+  name: Kiwi-3D
+  differences: Assembled by the maker.
+  sources:
+  - compare-desktop
+released:
+  value: 2014
+  display: Spring 2014
+  confidence: sourced
+  sources:
+  - kiwi-2014
+  note: Oldest page that was read, from May 2014.
+price:
+  confidence: disputed
+  values:
+  - value: 590
+    display: €590 kit, €694 assembled, before tax
+    sources:
+    - compare-desktop
+    note: Table of June 2015.
+  - value: 570
+    display: €570 and €696, before tax
+    sources:
+    - kiwi-press
+    note: The sheet gives €570 for the assembled printer and €696 for the kit. The two may be swapped.
+kinematics: cartesian-bed-z
+kinematics_note: One slide carries the head on X and Y. The bed goes down after each layer.
+frame: Stainless steel with acrylic covers
+key_facts:
+- value: 140 × 100 × 100
+  label: build volume, mm
+- value: 65 W
+  label: power
+- value: PLA
+  label: and flexible filament
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 100
+      z: 100
+    display: 140 × 100 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - kiwi-manual
+    - kiwi-leaflet
+    note: The first page of 2014 writes 100 × 140 × 100 mm.
+  bed:
+    value: Glass, not heated
+    confidence: sourced
+    sources:
+    - kiwi-build
+    - compare-desktop
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-desktop
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - kiwi-manual
+    note: PLA is the tested material.
+  layer_height:
+    value: 0.1 mm at the least
+    confidence: sourced
+    sources:
+    - kiwi-2014
+  connectivity:
+    value: SD card; Micro USB for new firmware
+    confidence: sourced
+    sources:
+    - kiwi-2014
+  weight:
+    confidence: disputed
+    values:
+    - value: 10
+      display: 10 kg
+      sources:
+      - kiwi-manual
+    - value: 15
+      display: 15 kg
+      sources:
+      - compare-desktop
+      note: 'Table of June 2015. It may include the box: the table does not say.'
+  footprint:
+    value: 310 × 330 × 350 mm
+    confidence: sourced
+    sources:
+    - kiwi-2014
+electronics:
+  mainboard:
+    value: Board compatible with the Arduino Mega 2560
+    confidence: sourced
+    sources:
+    - kiwi-manual
+  display:
+    value: LCD with a knob
+    confidence: sourced
+    sources:
+    - kiwi-build
+  psu:
+    value: 12 V, 5.2 A
+    confidence: sourced
+    sources:
+    - kiwi-build
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - kiwi-manual
+    config: github.com/Sharebot3D/Marlin
+model:
+  status: wanted
+sources:
+- id: kiwi-2014
+  title: Sharebot Kiwi-3D product page (archived 1 May 2014)
+  url: https://web.archive.org/web/20140501144854/http://www.sharebot.it:80/index.php/stampanti-3d/sharebot-kiwi-3d
+  kind: manufacturer
+  date: '2014-05-01'
+  note: Read 25 December 2026.
+- id: kiwi-manual
+  title: Sharebot Kiwi-3D manual, English (archived 14 September 2016)
+  url: https://web.archive.org/web/20160914060432/http://www.sharebot.it/downloads/Kiwi-3D/Kiwi3D_EN.pdf
+  kind: manufacturer
+  date: '2016-09-14'
+  note: Read 25 December 2026.
+- id: kiwi-build
+  title: Sharebot Kiwi-3D kit build manual, Italian (archived 7 July 2014)
+  url: https://web.archive.org/web/20140707073554/http://www.sharebot.it/downloads/Kiwi-3D/manuale_kiwi.pdf
+  kind: manufacturer
+  date: '2014-07-07'
+  note: The parts list was read, not the whole manual. Read 25 December 2026.
+- id: kiwi-leaflet
+  title: Sharebot Kiwi-3D Kit leaflet (archived 14 September 2016)
+  url: https://web.archive.org/web/20160914064740/http://www.sharebot.it/downloads/press/EN_kiwi_kit.pdf
+  kind: manufacturer
+  date: '2016-09-14'
+  note: Read 25 December 2026.
+- id: kiwi-press
+  title: Sharebot Kiwi-3D press sheet (archived 15 September 2016)
+  url: https://web.archive.org/web/20160915011029/http://www.sharebot.it/downloads/press/sharebot_kiwi_press.pdf
+  kind: manufacturer
+  date: '2016-09-15'
+  note: Read 25 December 2026.
+- id: compare-desktop
+  title: Sharebot table of desktop models, 20 June 2015 (archived 26 July 2015)
+  url: https://web.archive.org/web/20150726040249/http://www.sharebot.it:80/downloads/confronti/confronto_desktop_v1.1.pdf
+  kind: manufacturer
+  date: '2015-07-26'
+  note: Read 25 December 2026.
+- id: kiwi-workshop
+  title: 'Sharebot: Kiwi-3D workshop in Faenza (archived 8 September 2014)'
+  url: https://web.archive.org/web/20140908114017/http://www.sharebot.it:80/index.php/3d-print/assemblaggio-di-sharebot-kiwi-3d-faenza/
+  kind: manufacturer
+  date: '2014-09-08'
+  note: Read 25 December 2026.

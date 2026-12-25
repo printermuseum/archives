@@ -1,0 +1,176 @@
+id: foldarap-4
+brand: emmanuel-gilloz
+name: FoldaRap 4
+aliases:
+- FoldaRap 4.0
+tagline: The last FoldaRap, winter 2017
+summary: The last version of Emmanuel Gilloz's folding RepRap, released in the winter of 2017 as open files. It uses NEMA
+  17 motors on every axis. The builder can choose an outside power supply and a screen on the front. The designer went on
+  changing the files until 2020 and added settings for a Duet board with Wi-Fi.
+variants:
+- id: psu
+  name: Outside or inside power supply
+  differences: An outside 12 V or 24 V supply that plugs into the rear plate, or a supply inside the base.
+  sources:
+  - wiki
+  - bom-4
+- id: duet
+  name: Duet WiFi
+  differences: Settings for a Duet 2 WiFi board, made in July 2020.
+  sources:
+  - duet
+released:
+  value: '2017'
+  display: Winter 2017
+  confidence: sourced
+  sources:
+  - readme
+  note: The files marked 4.0 went into the repository in January 2018.
+price:
+  confidence: needs-source
+  note: No kit from the designer was found. The parts list in the repository adds up to about €662 with an outside power
+    supply. The wiki page says €300 to €600.
+predecessor: foldarap-3
+kinematics: cartesian-bed-y
+kinematics_note: The bed moves front to back. The head moves left and right on a bar that climbs. The two uprights fold
+  down flat over the base.
+frame: Folding frame of 20 × 20 mm aluminium extrusion with printed corners
+key_facts:
+- value: 142 × 145 × 142
+  label: travel in the firmware, mm
+- value: '5'
+  label: NEMA 17 motors
+- value: €300–600
+  label: cost, says the designer
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/EmmanuelG/Foldarap, main branch.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 140
+        y: 140
+        z: 140
+      display: 140 × 140 × 140 mm
+      sources:
+      - wiki
+    - value:
+        x: 142
+        y: 145
+        z: 142
+      display: 142 × 145 × 142 mm
+      sources:
+      - duet
+      - bom-4
+      note: The limits set in the firmware.
+  bed:
+    value: 'Heated: 4 mm aluminium plate, 150 × 140 mm, with a PrintBite sheet and a 100 × 100 mm, 90 W heating film'
+    confidence: sourced
+    sources:
+    - bom-4
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - bom-4
+    note: The Slic3r profiles also have a 0.5 mm nozzle.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+  extruder:
+    value: Bowden, NEMA 17, no gears; fixed to the X axis
+    confidence: sourced
+    sources:
+    - wiki
+    - bom-4
+  hotend:
+    value: E3D Lite6
+    confidence: sourced
+    sources:
+    - bom-4
+  max_hotend_temp:
+    value: 260
+    display: 260 °C, the limit in the Marlin settings
+    unit: °C
+    confidence: sourced
+    sources:
+    - bom-4
+  weight:
+    value: 3 to 4 kg
+    confidence: sourced
+    sources:
+    - wiki
+  footprint:
+    value: 340 × 350 × 360 mm open, about 340 × 500 × 100 mm folded
+    confidence: sourced
+    sources:
+    - wiki
+electronics:
+  mainboard:
+    value: RepRapWorld Minitronics; Melzi or Duet 2 WiFi also set up
+    confidence: sourced
+    sources:
+    - bom-4
+    - duet
+  motion:
+    value: Five NEMA 17 motors; printed racks on X and Z, a belt on Y
+    confidence: sourced
+    sources:
+    - bom-4
+  display:
+    value: RepRapWorld graphic LCD, optional
+    confidence: sourced
+    sources:
+    - bom-4
+    - wiki
+  psu:
+    value: Outside supply, 12 V, 138 W
+    confidence: sourced
+    sources:
+    - bom-4
+    note: A 24 V supply is listed as another choice.
+firmware:
+  mainboard:
+    name: Marlin or RepRapFirmware
+    confidence: sourced
+    sources:
+    - bom-4
+    - duet
+    note: Marlin for the Minitronics and the Melzi. RepRapFirmware for the Duet.
+model:
+  status: wanted
+  note: SketchUp file source/Foldarap.skp. No STEP file of the machine was found.
+sources:
+- id: wiki
+  title: 'RepRap wiki: FoldaRap'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap.md
+  kind: community
+  date: '2020-07-09'
+  note: Our copy, revision 188097. The designer's own page. Read 25 December 2026.
+- id: readme
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/6cde82f393a76f949fa6395d9ab9ed698a571288
+  kind: source-code
+  date: '2020-11-07'
+  note: Commit 6cde82f. The README gives the season each version came out. Read 25 December 2026.
+- id: bom-4
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/6cde82f393a76f949fa6395d9ab9ed698a571288
+  kind: source-code
+  date: '2020-11-07'
+  note: Commit 6cde82f. The parts list (Bill Of Materials.ods), the Slic3r profiles and the settings folders. Read 25 December
+    2026.
+- id: duet
+  title: 'GitHub: EmmanuelG/Foldarap, firmware/Duet2_Wifi/config.g'
+  url: https://github.com/EmmanuelG/Foldarap/blob/6cde82f393a76f949fa6395d9ab9ed698a571288/firmware/Duet2_Wifi/config.g
+  kind: source-code
+  date: '2020-07-11'
+  note: Read 25 December 2026.

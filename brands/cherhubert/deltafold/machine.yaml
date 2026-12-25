@@ -1,0 +1,136 @@
+id: deltafold
+brand: cherhubert
+name: DeltaFold
+tagline: A delta printer that folds up, begun in 2015
+summary: An open delta printer by CherHubert that folds for travel. Folded, it is a column 730 mm tall and 180 mm across.
+  Open, it is 373 mm across and prints parts up to 220 mm wide and 290 mm tall. The designer says that it opens in two minutes.
+  The first one was built in 2015. The third version was close to finished in 2021. The figures here are those of the third
+  version.
+variants:
+- id: v1
+  name: First prototype
+  differences: Built in 2015.
+  sources:
+  - wiki
+- id: v2
+  name: Second version
+  differences: Built between the first and the third.
+  sources:
+  - wiki
+- id: v3
+  name: Third version
+  differences: Close to finished in 2021. Filament drive with two driven wheels and Marlin 2.0.
+  sources:
+  - wiki
+released:
+  value: 2015
+  display: 2015, first prototype
+  confidence: sourced
+  sources:
+  - wiki
+  note: The wiki page was begun in January 2021.
+price:
+  value: 350
+  display: About €350 in parts
+  confidence: sourced
+  sources:
+  - wiki
+  note: The designer's target. No kit was found.
+kinematics: delta
+frame: Three 20 × 20 mm V-slot columns that fold together, with printed parts
+key_facts:
+- value: 220 × 290
+  label: build size, diameter × height, mm
+- value: 180 mm
+  label: wide when folded
+- value: under 6 kg
+  label: weight
+flags:
+  open_hardware: partial
+  open_hardware_note: The parts are on Thingiverse. The wiki page was read for a licence and names none.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 290
+    display: Ø220 × 290 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+  bed:
+    value: Glass on wood, not heated
+    confidence: sourced
+    sources:
+    - wiki
+    note: Made for PLA.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+  extruder:
+    value: ClapExtruder, a printed drive with a long tube to the head
+    confidence: sourced
+    sources:
+    - wiki
+  hotend:
+    value: E3D V6
+    confidence: sourced
+    sources:
+    - wiki
+  homing:
+    value: Calibrates itself
+    confidence: sourced
+    sources:
+    - wiki
+  weight:
+    value: Under 6 kg
+    confidence: sourced
+    sources:
+    - wiki
+  footprint:
+    value: 373 mm across and 730 mm tall; 180 mm across when folded
+    confidence: sourced
+    sources:
+    - wiki
+electronics:
+  mainboard:
+    value: Arduino Mega with RAMPS
+    confidence: sourced
+    sources:
+    - wiki
+    note: The page also names the Re-ARM as an option.
+  display:
+    value: 128 × 64 LCD
+    confidence: sourced
+    sources:
+    - wiki
+  motion:
+    value: NEMA 17 motors, GT2 belts, printed carriages on three wheels, magnetic ball joints
+    confidence: sourced
+    sources:
+    - wiki
+  psu:
+    value: 12 V, 5 A, outside the printer
+    confidence: sourced
+    sources:
+    - wiki
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - wiki
+model:
+  status: wanted
+sources:
+- id: wiki
+  title: 'RepRap wiki: DeltaFold'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/DeltaFold.md
+  kind: community
+  date: '2022-05-20'
+  note: Our copy, revision 189631. The designer's page, in French. Read 25 December 2026.

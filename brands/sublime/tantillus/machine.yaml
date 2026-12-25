@@ -1,0 +1,198 @@
+id: tantillus
+brand: sublime
+name: Tantillus
+tagline: A small RepRap in a printed box, 2012
+summary: A small portable RepRap by the Canadian designer Sublime, shown in February 2012 and put on sale that May. It can
+  print every plastic part of itself, even the whole case. Fishing line wound on the rods moves the head in place of belts.
+  Kits had a case of laser-cut acrylic, because printing cases for everyone took too long.
+variants:
+- id: printed-case
+  name: Printed case
+  differences: The first design. Twelve large printed parts make the box, about 1.2 kg of PLA. 230 × 230 × 320 mm outside.
+  sources:
+  - faq
+  - home
+- id: laser-cut
+  name: Laser-cut acrylic case
+  differences: The version sold in kits. Same moving parts, about 800 g of printed PLA. 240 × 240 × 320 mm outside.
+  sources:
+  - faq
+  - home
+- id: cable-z
+  name: Cable Z axis
+  differences: From 27 February 2013 the files also have a Z axis moved by cable, with no lead screw.
+  sources:
+  - wiki
+released:
+  value: '2012-05-16'
+  display: 16 May 2012, campaign and website opened
+  confidence: sourced
+  sources:
+  - wiki
+  note: The first pictures of the working prototype are from February 2012. All files came out on 15 June 2012.
+price:
+  value: 850
+  display: US$850 for the full kit, US$1,500 built
+  confidence: sourced
+  sources:
+  - indiegogo
+  note: Campaign prices of June 2012. Panels, hardware and printed parts without electronics cost US$390. The numbered special
+    edition cost US$2,000.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on crossed rods at the top. The bed moves up and down.
+frame: Printed box, or laser-cut acrylic box
+key_facts:
+- value: 100 × 100 × 100
+  label: build volume, mm
+- value: 4 kg
+  label: with its power supply
+- value: Fishing line
+  label: moves X and Y
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3. Files: github.com/Intrinsically-Sublime/Tantillus.'
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 100
+    display: 100 × 100 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - faq
+    - indiegogo
+    - wiki
+  bed:
+    value: 3 mm glass, not heated
+    confidence: sourced
+    sources:
+    - indiegogo
+    note: The designer printed PLA only.
+  nozzle:
+    value: 0.5
+    display: 0.5 mm, with a second 0.35 mm hot end in the kit
+    unit: mm
+    confidence: sourced
+    sources:
+    - indiegogo
+  filament:
+    confidence: needs-source
+    note: The parts list gives a 6 mm tube with a 3 mm bore, which points to 1.75 mm. The makers of the Tantillus R say
+      the original used 3 mm. No page by the designer that was read says which.
+  extruder:
+    value: Geared, inside the case, with a Bowden tube
+    confidence: sourced
+    sources:
+    - wiki
+    - bom
+  hotend:
+    value: J-Head Mk IV-B
+    confidence: sourced
+    sources:
+    - bom
+  max_speed:
+    value: 300
+    display: 300 mm/s "and more are possible", says the designer
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - indiegogo
+  layer_height:
+    value: 0.01 to 0.25 mm shown in sample prints
+    confidence: sourced
+    sources:
+    - indiegogo
+  weight:
+    value: 4 kg with the power supply
+    confidence: sourced
+    sources:
+    - indiegogo
+  footprint:
+    confidence: disputed
+    values:
+    - value: 240 × 240 × 320 mm
+      display: 'Laser-cut case: 240 × 240 × 320 mm'
+      sources:
+      - faq
+    - value: 240 × 240 × 300 mm
+      display: 'Laser-cut case: 240 × 240 × 300 mm'
+      sources:
+      - wiki
+      - indiegogo
+  connectivity:
+    value: SD card in the deluxe kit
+    confidence: sourced
+    sources:
+    - indiegogo
+electronics:
+  mainboard:
+    value: RAMPS on an Arduino Mega 2560
+    confidence: sourced
+    sources:
+    - bom
+    - indiegogo
+  drivers:
+    value: stepstick
+    display: StepStick or Pololu drivers
+    confidence: sourced
+    sources:
+    - bom
+  motion:
+    value: Four NEMA 17 motors, 40 mm long at most; fishing line on X and Y, a 1/4 in threaded rod on Z
+    confidence: sourced
+    sources:
+    - bom
+    - faq
+  display:
+    value: 16 × 2 character LCD with a knob, in the deluxe kit
+    confidence: sourced
+    sources:
+    - indiegogo
+  psu:
+    value: Outside supply, 15 V, 90 W
+    confidence: sourced
+    sources:
+    - bom
+model:
+  status: wanted
+  note: The source is in Blender files and STL. The repository also holds laser-cut drawings in DXF and SVG. No STEP file
+    was found.
+sources:
+- id: home
+  title: 'Tantillus.org: home page (archived 29 March 2013)'
+  url: https://web.archive.org/web/20130329024515/http://www.tantillus.org/Home.html
+  kind: manufacturer
+  date: '2013-03-29'
+  note: Read 25 December 2026.
+- id: indiegogo
+  title: 'Indiegogo: Tantillus portable 3D printer (archived 4 June 2012)'
+  url: https://web.archive.org/web/20120604204411/http://www.indiegogo.com/tantillus
+  kind: manufacturer
+  date: '2012-06-04'
+  note: The designer's campaign page. Read 25 December 2026.
+- id: bom
+  title: 'Tantillus.org: Bill of materials (archived 27 May 2012)'
+  url: https://web.archive.org/web/20120527134133/http://www.tantillus.org:80/BOM.html
+  kind: manufacturer
+  date: '2012-05-27'
+  note: Read 25 December 2026.
+- id: faq
+  title: 'Tantillus.org: Frequently asked questions (archived 28 May 2012)'
+  url: https://web.archive.org/web/20120528101222/http://www.tantillus.org:80/FAQ.html
+  kind: manufacturer
+  date: '2012-05-28'
+  note: Read 25 December 2026.
+- id: github
+  title: 'GitHub: Intrinsically-Sublime/Tantillus'
+  url: https://github.com/Intrinsically-Sublime/Tantillus/tree/4302f3ab50c163150aacb0750b83a8d18d72929c
+  kind: source-code
+  date: '2014-05-25'
+  note: Commit 4302f3a. README and file list. Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: Tantillus'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Tantillus.md
+  kind: community
+  date: '2016-12-12'
+  note: Our copy, revision 177715. Read 25 December 2026.

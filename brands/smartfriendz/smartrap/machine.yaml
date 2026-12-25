@@ -1,0 +1,184 @@
+id: smartrap
+brand: smartfriendz
+name: Smartrap
+aliases:
+- Smartrap mini
+tagline: A French kit made mostly of printed parts, 2013
+summary: A small RepRap by the French shop Smartfriendz, first shown in October 2013. Almost the whole structure is printed,
+  so an owner can print the next version at home and rebuild the machine. It started from the Wallace. Fishing line moved
+  the X and Y axes. In 2014 the shop sold it from a €50 set of printed parts to a €450 ready-built printer.
+variants:
+- id: assembled
+  name: Smartrap plug&play
+  differences: 'Built and ready to print: €450 in March 2014, €540 in July 2015.'
+  sources:
+  - site
+  - plug-play
+- id: hardware-only
+  name: Hardware only
+  differences: Without printed parts, €300 in March 2014.
+  sources:
+  - site
+- id: raw
+  name: Kit Raw
+  differences: Rods and plates not cut or drilled, €250 in March 2014.
+  sources:
+  - site
+released:
+  value: 2013-10
+  display: October 2013, first shown on the wiki
+  confidence: sourced
+  sources:
+  - wiki
+  note: No source was found for the day the first kit was sold. The shop was sending orders in March 2014.
+price:
+  value: 350
+  display: €350 kit, €450 built (March 2014)
+  confidence: sourced
+  sources:
+  - site
+successor: smartrapcore
+kinematics: other
+kinematics_note: Cartesian. The pages read do not say plainly which axes move the bed.
+frame: Printed parts on 8 mm smooth rods
+key_facts:
+- value: 200 × 200
+  label: printed area, mm
+- value: €350
+  label: kit, 2014
+- value: 8 to 16
+  label: printed parts, by version
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/smartfriendz/smartrap.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 200
+        y: 200
+        z: 150
+      display: 200 × 200 × 150 mm
+      sources:
+      - wiki
+      note: The first prototype.
+    - value:
+        x: 200
+        y: 200
+        z: 160
+      display: 200 × 200 × 160 mm
+      sources:
+      - github
+      note: The limits set in the firmware.
+    note: The shop gives 200 × 200 mm and no height. The wiki says other rods give 150 to 250 mm.
+  bed:
+    value: Glass, not heated
+    confidence: sourced
+    sources:
+    - wiki
+    - build-manual
+    note: The makers chose PLA only.
+  bed_levelling:
+    value: The head touches the bed at three points before a print
+    confidence: sourced
+    sources:
+    - build-manual
+    note: In version 0.4.9 with the mechanical switch.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - plug-play
+    note: PLA.
+  extruder:
+    value: Bowden, direct drive
+    confidence: sourced
+    sources:
+    - wiki
+  hotend:
+    value: J-Head or Huxley type
+    confidence: sourced
+    sources:
+    - wiki
+    - build-manual
+  layer_height:
+    value: 0.1
+    display: 0.1 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - plug-play
+  footprint:
+    value: 300 × 300 × 300 mm
+    confidence: sourced
+    sources:
+    - plug-play
+electronics:
+  mainboard:
+    value: RAMPS 1.4
+    confidence: sourced
+    sources:
+    - github
+    note: Set as board 33 in the firmware, which means RAMPS 1.3 or 1.4.
+  motion:
+    value: Four NEMA 17 motors; fishing line on X and Y, M5 rod on Z
+    confidence: sourced
+    sources:
+    - wiki
+    note: The firmware file has settings for several motors and pulleys.
+  psu:
+    value: 60 W
+    confidence: sourced
+    sources:
+    - plug-play
+firmware:
+  mainboard:
+    name: Marlin
+    version: smartrap1.06
+    confidence: sourced
+    sources:
+    - github
+model:
+  status: wanted
+  note: The source is in Blender and OpenJSCAD files, with STL. No STEP file was found.
+built_on:
+  relation: derived
+  name: RepRap Wallace
+  machine: reprap/wallace
+  note: '"Inspired by the (outdated) Wallace model", in the makers'' words.'
+  sources:
+  - wiki
+sources:
+- id: site
+  title: 'Smartfriendz: The Smartrap 3D printer (archived 14 March 2014)'
+  url: https://web.archive.org/web/20140314221320/http://smartfriendz.com:80/3d-printer/
+  kind: manufacturer
+  date: '2014-03-14'
+  note: Read 25 December 2026.
+- id: plug-play
+  title: 'Smartfriendz shop: Smartrap plug&play (archived 22 July 2015)'
+  url: https://web.archive.org/web/20150722035354/http://smartfriendz.com:80/en/3d-printers/10-smartrap-imprimante-3d-assemble-pret-a-imprimer-2201434746894.html
+  kind: manufacturer
+  date: '2015-07-22'
+  note: Read 25 December 2026.
+- id: github
+  title: 'GitHub: smartfriendz/smartrap'
+  url: https://github.com/smartfriendz/smartrap/tree/5ff51f4ab0f82a5eb2dacf58f4ec6b549e961622
+  kind: source-code
+  date: '2015-07-18'
+  note: Commit 5ff51f4. Marlin settings in firmware/Marlin/Configuration.h, marked smartrap1.06. Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: Smartrap mini'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Smartrap_mini.md
+  kind: community
+  date: '2015-09-21'
+  note: Our copy, revision 154567. Written by the makers. Read 25 December 2026.
+- id: build-manual
+  title: 'RepRap wiki: Smartrap Build Manual'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Smartrap_Build_Manual.md
+  kind: community
+  date: '2015-08-18'
+  note: Our copy, revision 153359. For version 0.4.9. Read 25 December 2026.

@@ -1,0 +1,160 @@
+id: glkln
+brand: konstantin-gulitski
+name: GLKLN
+aliases:
+- GLKLN V1.0
+tagline: A cube with two extruders and many printed parts, 2019
+summary: A cube-shaped printer by Konstantin Gulitski, put on the RepRap wiki in December 2019. As many parts as possible
+  are printed, and none of them needs support material or a second nozzle. The four rods in the corners hold the frame and
+  also guide the bed. It has two extruders and a hot end with two nozzles.
+released:
+  value: 2019-12
+  display: December 2019
+  confidence: sourced
+  sources:
+  - wiki
+  note: The wiki page was begun on 3 December 2019. The files were last changed in January 2020.
+price:
+  value: 300
+  display: Less than US$300 in parts
+  confidence: sourced
+  sources:
+  - github
+  - wiki
+  note: No kit was found.
+kinematics: cartesian-bed-z
+kinematics_note: The designer writes that the four corner rods are the Z axes of the bed. The wiki puts the page in the
+  category of printers with a head on X and Z, which does not fit.
+frame: Aluminium U profile, 20 × 20 mm, with printed corners
+key_facts:
+- value: 220 × 220 × 210
+  label: build volume, mm
+- value: '2'
+  label: extruders
+- value: 18 kg
+  label: weight, about
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-SA 4.0. Files: github.com/Konstg16/GLKLN-V1.0.'
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 210
+    display: 220 × 220 × 210 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - github
+    - wiki
+    note: With other parts it can grow to 240 × 290 × 310 mm. The firmware is set to 200 mm on Z.
+  bed:
+    value: Aluminium, 220 × 220 × 3 mm, heated
+    confidence: sourced
+    sources:
+    - github
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - github
+    note: 0.1 to 0.3 mm also named.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - github
+  extruder:
+    value: Two, fixed on the frame, with tubes to the head
+    confidence: sourced
+    sources:
+    - github
+  hotend:
+    value: Copy of the E3D V6 with two nozzles
+    confidence: sourced
+    sources:
+    - github
+  max_speed:
+    value: 200
+    display: 120 mm/s normal, 200 mm/s at most
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - github
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+    - github
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+    - github
+  weight:
+    value: About 18 kg
+    confidence: sourced
+    sources:
+    - github
+  footprint:
+    value: 528 × 541 × 433 mm
+    confidence: sourced
+    sources:
+    - github
+electronics:
+  mainboard:
+    value: Makerbase MKS Gen L V1.0
+    confidence: sourced
+    sources:
+    - github
+  drivers:
+    value: A4988
+    confidence: sourced
+    sources:
+    - github
+  display:
+    value: LCD 2004
+    confidence: sourced
+    sources:
+    - github
+  probe:
+    value: PL-08N sensor
+    confidence: sourced
+    sources:
+    - github
+  motion:
+    value: NEMA 17 motors, GT2 belts, two T8 screws on Z
+    confidence: sourced
+    sources:
+    - github
+  psu:
+    value: 12 V, 25 A, 300 W
+    confidence: sourced
+    sources:
+    - github
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - github
+model:
+  status: wanted
+sources:
+- id: github
+  title: 'GitHub: Konstg16/GLKLN-V1.0'
+  url: https://github.com/Konstg16/GLKLN-V1.0/tree/2830248cca808025b44eb84291677908ee6cdab7
+  kind: source-code
+  date: '2020-01-14'
+  note: Commit 2830248. README, description, parts list and the settings file of the firmware. Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: GLKLN'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/GLKLN.md
+  kind: community
+  date: '2020-01-14'
+  note: Our copy, revision 187276. The designer's page. Read 25 December 2026.

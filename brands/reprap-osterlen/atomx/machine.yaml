@@ -1,0 +1,91 @@
+id: atomx
+brand: reprap-osterlen
+name: AtomX
+tagline: A micro printer made in a weekend, 2016
+summary: A tiny printer by Cliff Mellangård of Reprap Österlen, begun as a weekend project for fun in 2016. It can print
+  all of its own plastic parts and needs few others. The wiki page names the MakerBot Cupcake as its parent. The head moves
+  up and down only, so the bed does the rest.
+released:
+  value: 2016-03
+  display: March 2016
+  confidence: sourced
+  sources:
+  - wiki
+  note: The wiki page was begun on 25 March 2016.
+price:
+  confidence: needs-source
+  note: The wiki page says it is cheap to build and gives no sum.
+kinematics: other
+kinematics_note: 'Cartesian, but not one of the listed types: the wiki puts it with the printers whose head moves on Z only,
+  so the bed moves on X and Y.'
+frame: Printed parts on smooth rods and M6 threaded rods
+key_facts:
+- value: 105 × 130 × 180
+  label: travel, mm
+- value: 1 m
+  label: of belt
+- value: 5 to 7 A
+  label: at 12 V
+flags:
+  open_hardware: full
+  open_hardware_note: CC BY-SA. Files on Thingiverse.
+specs:
+  build_volume:
+    value:
+      x: 105
+      y: 130
+      z: 180
+    display: 105 × 130 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+    note: The designer calls these the printing dimensions and already took off a margin.
+  extruder:
+    value: Any drive with a tube, such as the Airtripper
+    confidence: sourced
+    sources:
+    - wiki
+  hotend:
+    value: J-head or a copy of an E3D
+    confidence: sourced
+    sources:
+    - wiki
+electronics:
+  mainboard:
+    value: RAMPS
+    confidence: sourced
+    sources:
+    - wiki
+  motion:
+    value: 6 mm rods on X and Y, 8 mm rods on Z, GT2 belts, 8 mm lead screw
+    confidence: sourced
+    sources:
+    - wiki
+  psu:
+    value: 12 V, 5 to 7 A
+    confidence: sourced
+    sources:
+    - wiki
+firmware:
+  mainboard:
+    name: Repetier
+    confidence: sourced
+    sources:
+    - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: MakerBot Cupcake CNC
+  machine: makerbot/cupcake-cnc
+  note: The wiki page gives it as the parent.
+  sources:
+  - wiki
+sources:
+- id: wiki
+  title: 'RepRap wiki: AtomX'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/AtomX.md
+  kind: community
+  date: '2024-02-02'
+  note: Our copy, revision 190445. The designer's page. Read 25 December 2026.

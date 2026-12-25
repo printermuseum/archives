@@ -1,0 +1,125 @@
+id: ord-bot-quantum
+brand: buildlog-net
+name: ORD Bot Quantum
+aliases:
+- Quantum ORD Bot
+tagline: A printer frame drawn and built in a week, January 2012
+summary: Bart Dring drew this small printer frame in January 2012, in about three hours, to show at ORD Camp in Chicago.
+  The frame is MakerSlide, an aluminium extrusion that is also a rail, so there are no rods. It was then sold as a kit through
+  the MakerSlide shop. The kit had no electronics, extruder or heated bed.
+released:
+  value: '2012-02-15'
+  display: 15 February 2012, kits could be reserved
+  confidence: sourced
+  sources:
+  - reserve
+  - quantum
+  note: First shown on 19 January 2012.
+price:
+  confidence: needs-source
+  note: Looked at the blog posts, the project wiki and saved pages of the MakerSlide shop. No kit price was found. The designer
+    put the MakerSlide parts at under US$60.
+successor: ord-bot-hadron
+kinematics: cartesian-bed-y
+kinematics_note: The bed runs front to back on Y. The head moves left and right on a bar that climbs two uprights.
+frame: MakerSlide aluminium extrusion, which is also the rail for the wheels, with cut metal brackets
+key_facts:
+- value: 130 × 130
+  label: platform, mm
+- value: 6.25 lb
+  label: weight of the prototype
+- value: 3 hours
+  label: to draw it, says the designer
+flags:
+  open_hardware: full
+  open_hardware_note: The designer published STEP files and parts lists. The RepRap wiki says GPL.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The platform is about 130 × 130 mm, "slightly larger than a standard MakerBot". No height was found.
+  bed:
+    value: About 130 × 130 mm, drilled for the MakerBot Cupcake heated platform
+    confidence: sourced
+    sources:
+    - faq
+  weight:
+    value: 6.25 lb (about 2.8 kg)
+    confidence: sourced
+    sources:
+    - quantum
+    note: The prototype, without electronics.
+electronics:
+  mainboard:
+    value: Not included. RAMPS, ORDuino, Azteeg and Sanguinololu are described
+    confidence: sourced
+    sources:
+    - faq
+    - electronics
+  motion:
+    value: Four NEMA 14 motors, 1 A; belts on X and Y, two threaded rods on Z
+    confidence: sourced
+    sources:
+    - faq
+    - quantum
+electronics_note: The kit was the moving frame only. Board, extruder, hot end and heated bed were left to the buyer.
+model:
+  status: wanted
+  note: STEP files of the whole machine were linked from the Buildlog.Net wiki. The files were not opened.
+built_on:
+  relation: derived
+  name: Printrbot
+  machine: printrbot/original
+  note: The designer says the Printrbot on Kickstarter was the inspiration and "a similar concept". No Printrbot part is
+    used.
+  sources:
+  - quantum
+  - wiki
+sources:
+- id: quantum
+  title: 'Buildlog.Net: The Quantum ORD Bot (archived 23 January 2012)'
+  url: https://web.archive.org/web/20120123000354/http://www.buildlog.net:80/blog/2012/01/the-quantum-ord-bot/
+  kind: manufacturer
+  date: '2012-01-23'
+  note: Post of 19 January 2012. Read 25 December 2026.
+- id: hadron
+  title: 'Buildlog.Net: The Quantum ORD Bot gets a big brother (archived 4 March 2012)'
+  url: https://web.archive.org/web/20120304212105/http://www.buildlog.net:80/blog/2012/02/the-quantum-ord-bot-gets-a-big-brother/
+  kind: manufacturer
+  date: '2012-03-04'
+  note: Post of 14 February 2012. Read 25 December 2026.
+- id: reserve
+  title: 'Buildlog.Net: Reserve your ORD Bot (archived 15 May 2012)'
+  url: https://web.archive.org/web/20120515001606/http://www.buildlog.net/blog/2012/02/reserve-your-ord-bot/
+  kind: manufacturer
+  date: '2012-05-15'
+  note: Post of 15 February 2012. Read 25 December 2026.
+- id: inventables
+  title: 'Buildlog.Net: ORD Bots on sale at Inventables.com (archived 22 May 2012)'
+  url: https://web.archive.org/web/20120522043555/http://www.buildlog.net:80/blog/2012/05/ord-bots-on-sale-at-inventables-com/
+  kind: manufacturer
+  date: '2012-05-22'
+  note: Post of May 2012. Read 25 December 2026.
+- id: faq
+  title: 'Buildlog.Net wiki: ORD Bot questions (archived 14 May 2012)'
+  url: https://web.archive.org/web/20120514072240/http://www.buildlog.net/wiki/doku.php?id=ord:faq
+  kind: manufacturer
+  date: '2012-05-14'
+  note: Read 25 December 2026.
+- id: overview
+  title: 'Buildlog.Net wiki: The ORD Bot (archived 2 May 2012)'
+  url: https://web.archive.org/web/20120502110400/http://www.buildlog.net/wiki/doku.php?id=ord_bot:the_ord_bot
+  kind: manufacturer
+  date: '2012-05-02'
+  note: Read 25 December 2026.
+- id: electronics
+  title: 'Buildlog.Net wiki: ORD Bot electronics (archived 14 May 2012)'
+  url: https://web.archive.org/web/20120514072417/http://www.buildlog.net/wiki/doku.php?id=ord:electronics
+  kind: manufacturer
+  date: '2012-05-14'
+  note: Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: ORD bot'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/ORD_bot.md
+  kind: community
+  date: '2015-02-13'
+  note: Our copy, revision 144646. Read 25 December 2026.

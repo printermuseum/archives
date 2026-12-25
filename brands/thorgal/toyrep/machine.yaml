@@ -1,0 +1,137 @@
+id: toyrep
+brand: thorgal
+name: ToyREP
+aliases:
+- Toy Replicator
+tagline: A tiny printer on the cheapest geared motors, July 2015
+summary: A tiny and slow printer by Thorgal, released in July 2015 as a cheap way to show how 3D printing works, or as a
+  toy. All its motors are 28BYJ-48, very small motors with a gearbox, changed by hand so that normal RepRap drivers can
+  run them. It draws about 40 W and moves at 10 to 12.5 mm/s.
+variants:
+- id: large
+  name: 125 mm version
+  differences: Longer rods give 125 × 125 × 100 mm. Outside 265 × 265 × 295 mm.
+  sources:
+  - wiki
+released:
+  value: 2015-07
+  display: July 2015
+  confidence: sourced
+  sources:
+  - wiki
+price:
+  confidence: needs-source
+  note: The parts list with prices is a download that is not in our copy of the wiki. No kit was found.
+kinematics: cartesian-bed-y
+kinematics_note: Frame and moving bed after the Prusa i3. The head moves on X and Z.
+frame: M8 threaded rods with printed parts
+key_facts:
+- value: 100 × 100 × 100
+  label: build volume, mm
+- value: 40 W
+  label: while heating
+- value: 28BYJ-48
+  label: motors
+flags:
+  open_hardware: full
+  open_hardware_note: CC BY-SA. Files on Thingiverse.
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 100
+    display: 100 × 100 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+  bed:
+    value: Polycarbonate plate, 120 × 120 × 3 mm, not heated
+    confidence: sourced
+    sources:
+    - buyers-guide
+    - wiki
+    note: The introduction on the wiki says acrylic.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+    note: PLA or ABS.
+  extruder:
+    value: Wade's geared type, 1:4, on the head
+    confidence: sourced
+    sources:
+    - wiki
+  hotend:
+    value: Copy of an E3D, with a 40 W heater
+    confidence: sourced
+    sources:
+    - wiki
+  max_speed:
+    value: 12.5
+    display: 10 to 12.5 mm/s safely
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - wiki
+    note: Up to 30 mm/s for a short time. The motors then overheat.
+  footprint:
+    value: 255 × 245 × 295 mm
+    confidence: sourced
+    sources:
+    - wiki
+electronics:
+  mainboard:
+    value: RAMPS 1.4 on an Arduino Mega 2560
+    confidence: sourced
+    sources:
+    - wiki
+  drivers:
+    value: stepstick
+    display: A4988 or DRV8825 StepSticks
+    confidence: sourced
+    sources:
+    - wiki
+  motion:
+    value: 28BYJ-48 motors with a 1:64 gearbox on every axis; T2.5 belts, M5 threaded rods on Z
+    confidence: sourced
+    sources:
+    - wiki
+    - buyers-guide
+  psu:
+    value: 12 V, 40 W supply for LED lights, under the bed
+    confidence: sourced
+    sources:
+    - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: CARP Box
+  note: X and Y come from the CARP Box, the frame from the Prusa i3 and Z from the Printrbot or Wallace, says the designer.
+  sources:
+  - wiki
+sources:
+- id: wiki
+  title: 'RepRap wiki: ToyREP'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/ToyREP.md
+  kind: community
+  date: '2015-12-24'
+  note: Our copy, revision 158170. Written by the designer. Read 25 December 2026.
+- id: buyers-guide
+  title: 'RepRap wiki: ToyREP Buyers Guide'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/ToyREP_Buyers_Guide.md
+  kind: community
+  date: '2015-10-01'
+  note: Our copy, revision 155165. Written by the designer. Read 25 December 2026.
