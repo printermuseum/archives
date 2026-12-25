@@ -1,0 +1,71 @@
+maker: Tronxy
+about: A printer maker; later boards are CXY, with some made by Chitu Systems.
+parts:
+- id: cxy-v2
+  name: CXY-V2 (8-bit)
+  summary: An ATmega1284P board in Tronxy's early printers such as the X8.
+  known_by: '2018'
+  released_note: Year in the name of the Klipper configuration.
+  facts:
+  - label: Processor
+    value: ATmega1284P, 16 MHz
+    sources:
+    - kl-printer-tronxy-x8-2018
+  - label: Revision
+    value: CXY-V2-0508
+    sources:
+    - kl-printer-tronxy-x8-2018
+  open: unknown
+  sources:
+  - kl-printer-tronxy-x8-2018
+- id: v3-1
+  name: TRONXY-V3-1.0
+  summary: An ATmega2560 board for the X5S-2E and relations.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: ATmega2560
+    sources:
+    - marlin-boards
+  open: unknown
+  sources:
+  - marlin-boards
+- id: cxy-v6
+  name: CXY-V6 and CXY-446
+  summary: Tronxy's 32-bit boards. The V6 loads firmware through a Chitu boot loader.
+  known_by: '2019-11-21'
+  released_note: Date code in the board name.
+  facts:
+  - label: Processor
+    value: 'CXY-V6: STM32F103; CXY-446-V10: STM32F446ZE'
+    sources:
+    - kl-printer-tronxy-x5sa-v6-2019
+    - marlin-boards
+  - label: Versions
+    value: CXY-V6-191121, CXY-446-V10-220413
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - tronxy/x5sa
+  - tronxy/x5sa-pro
+  sources:
+  - kl-printer-tronxy-x5sa-v6-2019
+  - marlin-boards
+sources:
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-tronxy-x8-2018
+  title: 'Klipper: config/printer-tronxy-x8-2018.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-tronxy-x8-2018.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-tronxy-x5sa-v6-2019
+  title: 'Klipper: config/printer-tronxy-x5sa-v6-2019.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-tronxy-x5sa-v6-2019.cfg
+  kind: community
+  note: Read 2026-12-25.

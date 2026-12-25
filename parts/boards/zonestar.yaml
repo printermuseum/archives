@@ -1,0 +1,49 @@
+maker: Zonestar
+about: A kit printer maker that made its own boards.
+parts:
+- id: zrib
+  name: ZRIB (2.0, 5.2, 5.3)
+  summary: Zonestar's ATmega boards. Marlin calls them Chinese RAMPS replicas; 5.3 follows the MKS BASE.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  based_on:
+  - name: MKS BASE 1.4
+    part: makerbase/mks-base
+    note: Said by Marlin's pin file for 5.3.
+    sources:
+    - marlin-boards
+  facts:
+  - label: Processor
+    value: ATmega2560 or ATmega1280 (5.3)
+    sources:
+    - marlin-boards
+  - label: Drivers
+    value: A4982, soldered on (5.3)
+    sources:
+    - marlin-boards
+  open: unknown
+  sources:
+  - marlin-boards
+- id: zm3e4
+  name: ZM3E2 and ZM3E4
+  summary: Zonestar's later STM32 boards with up to four extruders.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: STM32F103
+    sources:
+    - marlin-boards
+  - label: Versions
+    value: ZM3E2 1.0, ZM3E4 1.0 and 2.0
+    sources:
+    - marlin-boards
+  open: unknown
+  sources:
+  - marlin-boards
+sources:
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.
