@@ -1,0 +1,143 @@
+id: up-plus
+brand: tiertime
+name: UP Plus
+aliases:
+  - UP! Plus
+  - UP! Plus+
+  - PP3DP UP! Plus
+tagline: The printer Afinia sold in the US as the H-Series
+summary: The UP Plus was the UP with a filament feeder and a wider choice of layer heights. Tiertime dates its overseas
+  launch to October 2010. A new version in November 2011 had a new mainboard, a start button and a cover over the
+  hot extruder head. Afinia sold it in the United States as the H-Series.
+released:
+  value: 2010-10
+  display: October 2010, outside China
+  confidence: sourced
+  sources:
+    - milestones
+  note: Tiertime gives February 2012 for the launch in China.
+price:
+  value: 2890
+  display: US$2,890, November 2010
+  unit: USD
+  confidence: sourced
+  sources:
+    - shop-plus
+variants:
+  - id: upgraded-2011
+    name: Upgraded version, November 2011
+    differences: New mainboard and CPU board, start button on the front, power switch at the back, status light, cover
+      over the extruder head, new spool holder and new platform parts.
+    sources:
+      - upgraded-2011
+predecessor: up
+successor: up-plus-2
+kinematics: cartesian-bed-y
+kinematics_note: The platform moves front to back and up and down, and the extruder moves left to right. Afinia’s
+  manual says so for the H-Series, which Make says is a rebranded UP Plus.
+key_facts:
+  - value: 140 × 140 × 135
+    label: build volume, mm
+  - value: US$2,890
+    label: shop price in 2010
+  - value: 0.20 mm
+    label: finest layer
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the Afinia version as not open source.
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 135
+    display: 140 × 140 × 135 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop-plus
+  nozzle:
+    confidence: needs-source
+    note: Not on the shop page. Afinia’s manual for its rebrand gives 0.40 mm.
+  filament:
+    confidence: needs-source
+    note: Not on the shop page. Looked at Tiertime’s product pages, manuals and the reviews listed below.
+  layer_height:
+    value: 0.2
+    display: 0.20, 0.25, 0.30, 0.35 or 0.40 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop-plus
+  weight:
+    value: 5
+    display: 5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - shop-plus
+  footprint:
+    value: 245 × 260 × 350 mm
+    confidence: sourced
+    sources:
+      - shop-plus
+  connectivity:
+    confidence: needs-source
+    note: Not on the shop page. Make says the Afinia version runs over USB.
+electronics:
+  psu:
+    value: 220 W, 100–240 V
+    confidence: sourced
+    sources:
+      - shop-plus
+    note: The late-2011 upgrade kit moved to a single 24 V supply.
+  mainboard:
+    value: New mainboard and CPU board from November 2011
+    confidence: sourced
+    sources:
+      - upgraded-2011
+    note: No part names are given.
+workflow:
+  - step: Slicer
+    text: The printer came with Tiertime’s own UP Software. Tiertime now offers UP Studio in its place; we did not
+      check that it still runs this printer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: milestones
+    title: 'up3d.com: MileStones (archived 30 July 2016)'
+    url: https://web.archive.org/web/20160730232353/https://www.up3d.com/?r=about/milestones
+    kind: manufacturer
+    date: '2016-07-30'
+    note: Read 2026-12-24.
+  - id: shop-plus
+    title: 'pp3dp.com shop: UP! Plus (archived 29 November 2010)'
+    url: https://web.archive.org/web/20101129200357/http://pp3dp.com/index2.php?page=shop.product_details&flypage=flypage-ask.tpl&product_id=5&category_id=1&option=com_virtuemart&Itemid=37
+    kind: manufacturer
+    date: '2010-11-29'
+    note: Read 2026-12-24.
+  - id: upgraded-2011
+    title: 'pp3dp.com: The upgraded UP! comes (archived 13 November 2011)'
+    url: https://web.archive.org/web/20111113093300/http://pp3dp.com:80/index.php?option=com_content&view=article&id=225:the-upgraded-up-comes&catid=43:blog&Itemid=55
+    kind: manufacturer
+    date: '2011-11-02'
+    note: Read 2026-12-24.
+  - id: afinia-overview
+    title: 'Afinia: H-Series 3D Printer Overview (archived 23 November 2012)'
+    url: https://web.archive.org/web/20121123120323/http://dev.afinia.com:80/the-h-series-3d-printer-manual/h-series-3d-printer-overview
+    kind: manufacturer
+    date: '2012-11-23'
+    note: Read 2026-12-24.
+  - id: mk-afinia
+    title: 'Make: Afinia H-Series'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/afinia-h-series/
+    kind: review
+    date: '2012-11-08'
+    note: Read 2026-12-24.
+  - id: kit-2011
+    title: 'pp3dp.com: Upgrade kit for old UP! 3D printers (archived 2 December 2011)'
+    url: https://web.archive.org/web/20111202204635/http://pp3dp.com:80/index.php?option=com_content&view=article&id=226:upgrade-kit-for-old-up-3d-printers&catid=43:blog&Itemid=55
+    kind: manufacturer
+    date: '2011-12-02'
+    note: Read 2026-12-24. The date is the date of the capture.

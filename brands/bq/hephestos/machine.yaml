@@ -1,0 +1,211 @@
+id: hephestos
+brand: bq
+name: Hephestos
+aliases:
+  - Prusa i3 Hephestos
+  - Hephestos Prusa
+tagline: A Prusa i3 kit from a large Spanish electronics maker
+summary: A kit version of the Prusa i3 for €499.90, with a 6 mm aluminium frame, printed parts and a cold glass bed.
+  bq left the heated bed out to lower the risk of burns. A later version had a steel frame, bq’s own Zum Mega 3D board
+  and cost €579.90. The design is on GitHub under CC BY-SA.
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: The README names Josef Prusa as the author of the original printer.
+  sources:
+    - gh-prusa-i3-hephestos
+    - toms-h2
+released:
+  confidence: needs-source
+  note: On sale by November 2014. The launch date was not found.
+price:
+  unit: EUR
+  confidence: disputed
+  values:
+    - value: 499.9
+      display: €499.90
+      sources:
+        - hephestos-2014
+      note: First version, December 2014.
+    - value: 579.9
+      display: €579.90
+      sources:
+        - hephestos-2017
+      note: Later version, June 2017.
+variants:
+  - id: '2014'
+    name: Prusa i3 Hephestos (2014)
+    differences: Aluminium frame, RAMPS 1.4 with A4988 drivers.
+    sources:
+      - hephestos-2014
+      - gh-bom
+  - id: '2017'
+    name: Hephestos, later version
+    differences: Steel frame, Zum Mega 3D board, cable chains, bed knobs and a micro-USB port. On sale in June 2017.
+    sources:
+      - hephestos-2017
+successor: hephestos-2
+kinematics: cartesian-bed-y
+kinematics_note: It is a Prusa i3.
+frame: 6 mm aluminium (2014); powder-coated steel (later version)
+key_facts:
+  - value: 215 × 210 × 180
+    label: build volume, mm
+  - value: €499.90
+    label: price in 2014
+  - value: Kit
+    label: built by the buyer
+flags:
+  open_hardware: full
+  open_hardware_note: Design files are on GitHub under CC BY-SA 4.0.
+  maker_closed: bq ceased operations in 2021
+specs:
+  build_volume:
+    value:
+      x: 215
+      y: 210
+      z: 180
+    display: 215 × 210 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+  bed:
+    value: Glass, not heated, 220 × 220 × 3 mm
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+    note: bq later sold a heated bed kit for it.
+  bed_levelling:
+    value: By hand, at four points
+    confidence: sourced
+    sources:
+      - hephestos-2017
+    note: From the later version’s page.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+  extruder:
+    value: Designed by bq
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+  max_speed:
+    value: 80–100 mm/s; 40–60 mm/s recommended
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+  layer_height:
+    value: 0.06–0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+  footprint:
+    confidence: disputed
+    values:
+      - value: 460 × 370 × 510 mm; 583 mm high with a spool
+        sources:
+          - hephestos-2014
+        note: 2014 version.
+      - value: 460 × 383 × 430 mm; 580 mm high with a spool
+        sources:
+          - hephestos-2017
+        note: Later version.
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+electronics:
+  mainboard:
+    value: RAMPS 1.4 (2014); BQ Zum Mega 3D (later version)
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - gh-bom
+      - hephestos-2017
+  drivers:
+    value: A4988 (2014)
+    confidence: sourced
+    sources:
+      - gh-bom
+    note: The parts list spells it A49988.
+  display:
+    value: Smart LCD controller with a dial
+    confidence: sourced
+    sources:
+      - gh-bom
+      - hephestos-2017
+  psu:
+    value: 12 V, 100 W
+    confidence: sourced
+    sources:
+      - hephestos-2014
+      - hephestos-2017
+firmware:
+  mainboard:
+    name: Marlin, by bq
+    confidence: sourced
+    sources:
+      - gh-prusa-i3-hephestos
+      - hephestos-2017
+workflow:
+  - step: Slicer
+    text: Cura or Slic3r, both named by the maker. Any slicer that makes G-code for Marlin can be set up.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gh-prusa-i3-hephestos
+    title: 'GitHub: bq/prusa-i3-hephestos'
+    url: https://github.com/bq/prusa-i3-hephestos
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: toms-h2
+    title: 'Tom’s 3D: Review, BQ’s Hephestos 2'
+    url: https://toms3d.org/2016/02/14/review-bqs-hephestos-2/
+    kind: review
+    date: '2016-02-14'
+    note: Read 2026-12-24. The reviewer worked for bq’s education team at the time and says so.
+  - id: hephestos-2014
+    title: 'bq.com: Prusa i3 Hephestos (archived 4 December 2014)'
+    url: https://web.archive.org/web/20141204131239/http://www.bq.com/gb/products/prusa-hephestos.html
+    kind: manufacturer
+    date: '2014-12-04'
+    note: Read 2026-12-24.
+  - id: hephestos-2017
+    title: 'bq.com: Hephestos (archived 10 June 2017)'
+    url: https://web.archive.org/web/20170610171355/https://www.bq.com/en/hephestos-prusa
+    kind: manufacturer
+    date: '2017-06-10'
+    note: Read 2026-12-24.
+  - id: gh-bom
+    title: 'GitHub: bq/prusa-i3-hephestos, bom.txt'
+    url: https://github.com/bq/prusa-i3-hephestos/blob/master/bom.txt
+    kind: manufacturer
+    note: Read 2026-12-24.

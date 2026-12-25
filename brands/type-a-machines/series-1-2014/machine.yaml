@@ -1,0 +1,185 @@
+id: series-1-2014
+brand: type-a-machines
+name: 2014 Series 1
+aliases:
+  - Series 1 (2014)
+  - Series 1 Next Generation
+tagline: One cubic foot of space and OctoPrint built in
+summary: The redesigned Series 1, with a powder-coated aluminium frame and a volume of 12 inches each way. It came
+  with OctoPrint already set up on a small computer inside, so it printed over Wi-Fi from a browser. The glass bed
+  was not heated. Make called it the largest and one of the easiest to set up in its 2014 test, but in need of fine-tuning.
+released:
+  confidence: needs-source
+  note: Make expected it in October 2013 and tested a beta; it was on sale by November 2014. The date of first shipping
+    was not found.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 2295
+      display: US$2,295
+      sources:
+        - mk-2013
+      note: Expected price, November 2013.
+    - value: 2749
+      display: US$2,749
+      sources:
+        - mk-2014
+      note: November 2014.
+variants:
+  - id: pro
+    name: Series 1 Pro
+    differences: '2015: heated bed (360 W), camera, 0.4 mm nozzle, RUMBA board with a BeagleBone Black. The heated
+      bed works on 110 V only.'
+    sources:
+      - pro-specs
+  - id: '2016'
+    name: Series 1 (2016 page)
+    differences: Glass bed rated for 120 °C, Ethernet and Wi-Fi, USB and power switch at the front.
+    sources:
+      - page-2016
+predecessor: series-1
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s product pages and Make’s three reviews.
+frame: Powder-coated aluminium with acrylic panels
+key_facts:
+  - value: 305 × 305 × 305
+    label: build volume, mm
+  - value: OctoPrint
+    label: built in, over Wi-Fi
+  - value: US$2,749
+    label: price in 2014
+flags:
+  open_hardware: partial
+  open_hardware_note: Make found some design files, with no known licence.
+  maker_closed: Maker closed in early 2018
+specs:
+  build_volume:
+    value:
+      x: 305
+      y: 305
+      z: 305
+    display: 305 × 305 × 305 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-2014
+      - page-2016
+  bed:
+    value: Glass, not heated
+    confidence: sourced
+    sources:
+      - mk-2014
+      - mk-2013
+    note: The Pro of 2015 has a heated bed.
+  bed_levelling:
+    value: By hand, with one knob for the platform and one for the Z height
+    confidence: sourced
+    sources:
+      - mk-2014
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (Pro)
+    unit: mm
+    confidence: sourced
+    sources:
+      - pro-specs
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2016
+      - pro-specs
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-2016
+      - pro-specs
+  max_bed_temp:
+    confidence: needs-source
+    note: Not heated in 2014. The page of 2016 gives 120 °C for the glass bed, without saying if a heater is included.
+  max_speed:
+    value: 120
+    display: 15–120 mm/s, up to 250 mm/s without printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-2016
+      - pro-specs
+  layer_height:
+    value: 0.05–0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2016
+      - pro-specs
+  connectivity:
+    value: Wi-Fi and Ethernet
+    confidence: sourced
+    sources:
+      - mk-2014
+      - mk-2013
+      - page-2016
+electronics:
+  mainboard:
+    value: RUMBA, with a BeagleBone Black computer (Pro)
+    confidence: sourced
+    sources:
+      - pro-specs
+    note: Make also names the BeagleBone Black in the 2014 beta.
+  drivers:
+    value: A4988 (Pro)
+    confidence: sourced
+    sources:
+      - pro-specs
+  psu:
+    value: 24 V DC; the Pro’s bed runs on 110 V mains
+    confidence: sourced
+    sources:
+      - pro-specs
+firmware:
+  mainboard:
+    name: Marlin, changed by Type A
+    confidence: sourced
+    sources:
+      - pro-specs
+    note: From the Pro’s page.
+workflow:
+  - step: Slicer
+    text: Cura for Type A Machines, the maker’s own version of Cura. Other slicers make G-code for it too.
+    alive: true
+  - step: Printing
+    text: Over the network, with the OctoPrint inside the printer. It needs no service from the maker.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-2013
+    title: 'Make: Review, Type A Machines Series 1'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/type-a-machines-series-1/
+    kind: review
+    date: '2013-11-24'
+    note: Read 2026-12-24.
+  - id: mk-2014
+    title: 'Make: Review, Type A 2014 Series 1 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/type-a-2014-series-1-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.
+  - id: pro-specs
+    title: 'typeamachines.com: Series 1 Pro Tech Specs (archived 17 May 2015)'
+    url: https://web.archive.org/web/20150517075050/http://3d15.typeamachines.com:80/series-1-pro-tech-specs
+    kind: manufacturer
+    date: '2015-05-17'
+    note: Read 2026-12-24.
+  - id: page-2016
+    title: 'typeamachines.com: Series 1 (archived 19 January 2016)'
+    url: https://web.archive.org/web/20160119011359/http://www.typeamachines.com:80/series-1
+    kind: manufacturer
+    date: '2016-01-19'
+    note: Read 2026-12-24.

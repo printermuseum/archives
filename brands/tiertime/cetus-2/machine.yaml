@@ -1,0 +1,165 @@
+id: cetus-2
+brand: tiertime
+name: Cetus 2
+aliases:
+  - Cetus2
+tagline: Two filaments through one nozzle, 200 × 300 × 300 mm
+summary: A larger Cetus from 2022 with two extruders that feed one nozzle. It changes colour or material while it
+  prints, without a purge tower, and can mix two colours. The build size is 200 × 300 × 300 mm. It reads normal G-code,
+  so other slicers work too.
+released:
+  confidence: needs-source
+  note: The maker’s shop took pre-orders in September 2022. No shipping date was found.
+price:
+  value: 599
+  display: US$599, Deluxe version, pre-order
+  unit: USD
+  confidence: sourced
+  sources:
+    - cetus2-page
+    - cetus2-us
+variants:
+  - id: deluxe
+    name: Deluxe
+    differences: Adds a sensor that notices missing or broken filament and a blocked extruder. The rest of the table
+      is the same.
+    sources:
+      - cetus2-page
+predecessor: cetus-mk3
+kinematics: other
+kinematics_note: The maker’s page gives the X, Y and Z sizes but not which part moves.
+key_facts:
+  - value: 200 × 300 × 300
+    label: build volume, mm
+  - value: 2 into 1
+    label: extruders and nozzle
+  - value: 280 °C
+    label: hottest nozzle
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 300
+      z: 300
+    display: 200 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cetus2-page
+  bed:
+    value: Heated, glass surface
+    confidence: sourced
+    sources:
+      - cetus2-page
+  bed_levelling:
+    value: Automatic, with a pressure sensor that also finds the nozzle height
+    confidence: sourced
+    sources:
+      - cetus2-page
+  nozzle:
+    value: 0.4
+    display: 0.4 or 0.6 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cetus2-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cetus2-page
+  extruder:
+    value: Two extruders into one nozzle
+    confidence: sourced
+    sources:
+      - cetus2-page
+      - cetus2-us
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - cetus2-page
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - cetus2-page
+  max_speed:
+    confidence: needs-source
+    note: The page lists 200 mm/s as the top speed of the extruder. It gives no print speed.
+  layer_height:
+    value: 0.05
+    display: 0.05 to 1.0 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cetus2-page
+  weight:
+    value: 15
+    display: 15 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - cetus2-page
+  footprint:
+    value: 470 × 600 × 460 mm (W × H × D)
+    confidence: sourced
+    sources:
+      - cetus2-page
+  connectivity:
+    confidence: disputed
+    values:
+      - value: USB-C, Wi-Fi and SD card
+        sources:
+          - cetus2-page
+      - value: Micro USB, TF card and Wi-Fi
+        sources:
+          - cetus2-page
+          - cetus2-us
+    note: The table and the text of the maker’s own page differ.
+electronics:
+  drivers:
+    value: TMC2209
+    confidence: sourced
+    sources:
+      - cetus2-page
+  psu:
+    value: 350 W, 110–240 V
+    confidence: sourced
+    sources:
+      - cetus2-page
+workflow:
+  - step: Slicer
+    text: UP Studio 3 from Tiertime, still offered. The maker also names Simplify3D, Cura and PrusaSlicer.
+    alive: true
+  - step: Printing
+    text: Over USB, over Wi-Fi with Tiertime’s Wand program, or from a memory card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: cetus2-page
+    title: 'cetus3d.com: Cetus2 3D Printer Deluxe Version, pre-order (archived 24 September 2022)'
+    url: https://web.archive.org/web/20220924162749/https://www.cetus3d.com/product/cetus2-3d-printer/
+    kind: manufacturer
+    date: '2022-09-24'
+    note: Read 2026-12-24.
+  - id: cetus2-us
+    title: 'us.cetus3d.com: Cetus2 3D Printer, pre-order (archived 21 March 2023)'
+    url: https://web.archive.org/web/20230321021055/https://us.cetus3d.com/products/cetus2-3d-printer
+    kind: manufacturer
+    date: '2023-03-21'
+    note: Read 2026-12-24.
+  - id: software
+    title: 'tiertime.com: Software'
+    url: https://www.tiertime.com/software/
+    kind: manufacturer
+    note: Read 2026-12-24. Lists UP Studio 3.3.4 of 18 December 2025.

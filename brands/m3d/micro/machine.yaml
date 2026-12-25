@@ -1,0 +1,179 @@
+id: micro
+brand: m3d
+name: Micro
+aliases:
+  - The Micro
+  - M3D Micro
+  - Micro+
+tagline: Two-pound cube that raised US$3.4 million
+summary: A very small, low-priced printer in a moulded cube, paid for by a 2014 Kickstarter campaign that raised more
+  than US$3.4 million. It weighs about one kilogram, uses a 20 W power supply and hides a small spool under the bed.
+  It prints only from a computer with the maker’s software. Make found it four to five times slower than others in
+  2015.
+released:
+  confidence: needs-source
+  note: The Kickstarter campaign was in 2014. The date of first delivery was not found.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 349
+      display: US$349
+      sources:
+        - mk-micro
+      note: November 2015.
+    - value: 399
+      display: US$399 to US$499
+      sources:
+        - 3dpi-micro
+      note: Shop version, September 2015.
+variants:
+  - id: micro-plus
+    name: Micro+
+    differences: 'May 2017: a new ARM processor that the maker says doubles the speed.'
+    sources:
+      - 3dp-pro
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s pages and manual and the reviews listed
+  below.
+frame: Injection-moulded, one piece
+key_facts:
+  - value: 109 × 113 × 116
+    label: build volume, mm
+  - value: 2.0 lb
+    label: weight
+  - value: US$349
+    label: price in 2015
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the hardware, software and firmware as closed.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 109
+          y: 113
+          z: 116
+        display: 109 × 113 × 116 mm
+        sources:
+          - mk-micro
+          - page-micro
+        note: Above 75 mm the area shrinks to 91 × 85 mm, says the maker’s page.
+      - value:
+          x: 110
+          y: 107
+          z: 111.5
+        display: 110 × 107 × 73.5 mm below, 80 × 68 × 38 mm above
+        sources:
+          - manual-micro
+        note: The manual of September 2015. The height here is the two parts added.
+  bed:
+    value: Not heated, BuildTak surface, removable
+    confidence: sourced
+    sources:
+      - mk-micro
+      - page-micro
+      - 3dpi-micro
+  bed_levelling:
+    value: Automatic, with a motion sensor
+    confidence: sourced
+    sources:
+      - page-micro
+  nozzle:
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-micro
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-micro
+      - mk-micro
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-micro
+  max_speed:
+    value: 55
+    display: up to 55 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - manual-micro
+  layer_height:
+    value: 0.05–0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-micro
+      - page-micro
+  weight:
+    value: 0.9
+    display: 2.0 lb (about 0.9 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - manual-micro
+  connectivity:
+    value: USB to a computer
+    confidence: sourced
+    sources:
+      - mk-micro
+      - manual-micro
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s pages and manual and the reviews listed below.
+  psu:
+    value: 20 W
+    confidence: sourced
+    sources:
+      - manual-micro
+workflow:
+  - step: Slicer and control
+    text: M3D’s own closed software for Windows and Mac. The printer cannot print without it or without a computer.
+      We did not check if it can still be had.
+    alive: false
+model:
+  status: wanted
+sources:
+  - id: mk-micro
+    title: 'Make: Reviewed, M3D Micro'
+    url: https://makezine.com/products/3dprinters/m3d-micro/
+    kind: review
+    date: '2015-11-14'
+    note: Read 2026-12-24.
+  - id: 3dpi-micro
+    title: '3D Printing Industry: The M3D Micro, the First True Consumer 3D Printer'
+    url: https://3dprintingindustry.com/news/the-m3d-micro-the-first-true-consumer-3d-printer-58746/
+    kind: review
+    date: '2015-09-30'
+    note: Read 2026-12-24.
+  - id: 3dp-pro
+    title: '3DPrint.com: M3D Announces the Availability of the M3D Pro and M3D Micro+ 3D Printers'
+    url: https://3dprint.com/175302/m3d-micro-plus-m3d-pro/
+    kind: review
+    date: '2017-05-23'
+    note: Read 2026-12-24.
+  - id: page-micro
+    title: 'printm3d.com: The Micro (archived 16 August 2016)'
+    url: https://web.archive.org/web/20160816085657/http://printm3d.com:80/themicro/?coupon=Bundle50&utm_source=facebook&utm_medium=cpc&utm_campaign=RMKT
+    kind: manufacturer
+    date: '2016-08-16'
+    note: Read 2026-12-24.
+  - id: manual-micro
+    title: 'M3D: The Micro manual, September 2015 (PDF, archived 15 June 2016)'
+    url: https://web.archive.org/web/20160615210216/http://printm3d.com:80/files/software/Instructions/M3D%20Manual%20Sept_2015.pdf
+    kind: manufacturer
+    date: 2015-09
+    note: Read 2026-12-24.

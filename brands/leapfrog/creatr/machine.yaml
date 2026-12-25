@@ -1,0 +1,159 @@
+id: creatr
+brand: leapfrog
+name: Creatr
+aliases:
+  - Creatr’14
+  - Creatr 2014
+tagline: Aluminium box printer with an optional second extruder
+summary: Leapfrog’s desktop printer from 2012, built from laser-cut aluminium and delivered assembled. It has a heated
+  glass bed and can have a second extruder, for a second colour or water-soluble PVA support. The Creatr’14 of September
+  2014 prints at 100 mm/s instead of 60 as standard and has a new bed mount that stays level for longer.
+released:
+  value: '2012'
+  display: '2012'
+  confidence: sourced
+  sources:
+    - page-14
+price:
+  confidence: disputed
+  values:
+    - value: 1249
+      display: €1,249
+      sources:
+        - 3dp-14
+      note: Creatr’14 with one extruder, September 2014. With two €1,499.
+    - value: 1899
+      display: US$1,899
+      sources:
+        - page-14
+      note: The maker’s page, January 2015.
+  note: The two prices are in different currencies.
+variants:
+  - id: '2014'
+    name: Creatr’14
+    differences: 'September 2014: faster standard settings, new bed and bed mount.'
+    sources:
+      - 3dp-14
+      - page-14
+successor: creatr-hs
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s Creatr’14 page and five news articles.
+frame: Laser-cut aluminium
+key_facts:
+  - value: 230 × 270 × 200
+    label: build volume, mm
+  - value: 275 °C
+    label: highest nozzle temperature
+  - value: €1,249
+    label: price in 2014
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 230
+      y: 270
+      z: 200
+    display: 230 × 270 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dp-14
+      - page-14
+    note: With two extruders 200 × 270 × 200 mm. The maker’s page gives 9 × 10.7 × 7.8 inches.
+  bed:
+    value: Heated glass with a print sticker
+    confidence: sourced
+    sources:
+      - page-14
+  bed_levelling:
+    confidence: needs-source
+    note: Looked at the maker’s Creatr’14 page and five news articles.
+  nozzle:
+    value: 0.35
+    display: 0.35 mm; 0.5 mm as an option
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-14
+      - 3dp-14
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-14
+  extruder:
+    value: One, or two as an option
+    confidence: sourced
+    sources:
+      - page-14
+      - 3dp-14
+  max_hotend_temp:
+    value: 275
+    display: 275 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-14
+      - 3dp-14
+  max_bed_temp:
+    value: 95
+    display: 95 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-14
+  max_speed:
+    value: 350
+    display: 30–350 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-14
+    note: 100 mm/s is the standard setting of the Creatr’14.
+  layer_height:
+    value: 0.05–0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-14
+      - 3dp-14
+  footprint:
+    value: 600 × 500 × 500 mm
+    confidence: sourced
+    sources:
+      - 3dp-14
+    note: The maker’s page gives 60 × 50 × 50 cm, but 23.6 inches for the height too.
+  connectivity:
+    confidence: needs-source
+    note: Looked at the maker’s Creatr’14 page and five news articles.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s Creatr’14 page and five news articles.
+  motion:
+    value: 1.8° motors with 1/16 microsteps
+    confidence: sourced
+    sources:
+      - page-14
+workflow:
+  - step: Slicer
+    text: Simplify3D, supplied with settings by Leapfrog. It is a paid program of another company.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: page-14
+    title: 'lpfrg.com: Creatr’14 (archived 3 January 2015)'
+    url: https://web.archive.org/web/20150103044955/http://www.lpfrg.com:80/creatr
+    kind: manufacturer
+    date: '2015-01-03'
+    note: Read 2026-12-24.
+  - id: 3dp-14
+    title: '3DPrint.com: Leapfrog unveils the Creatr ’14'
+    url: https://3dprint.com/15436/leapfrog-creatr-14-3d-printer/
+    kind: review
+    date: '2014-09-16'
+    note: Read 2026-12-24.

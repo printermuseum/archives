@@ -1,0 +1,116 @@
+id: beeinschool
+brand: beeverycreative
+name: BeeInSchool
+aliases:
+  - BEEINSCHOOL
+tagline: Yellow steel version for classrooms at a lower price
+summary: A cheaper version of the BEETHEFIRST for schools, one of four printers the company brought out in May 2015.
+  It has a yellow steel shell, a new extruder and the same build volume. Make measured 63.4 dB and liked the steady
+  print quality. Printing over the network needs the BeeConnect box with a Raspberry Pi 2.
+released:
+  value: 2015-05
+  display: May 2015
+  confidence: sourced
+  sources:
+    - 3dp-battery
+  note: Announced about 20 May 2015; Make tested it in November.
+price:
+  value: 1647
+  display: US$1,647
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-school
+  note: Price as tested by Make.
+predecessor: beethefirst
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s page of 2014, two reviews by Make and three
+  news articles.
+frame: Steel shell
+key_facts:
+  - value: 190 × 135 × 125
+    label: build volume, mm
+  - value: US$1,647
+    label: price tested
+  - value: 63.4 dB
+    label: loudest level measured
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Make: not open, but a few parts are.'
+specs:
+  build_volume:
+    value:
+      x: 190
+      y: 135
+      z: 125
+    display: 190 × 135 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-school
+  bed:
+    value: Acrylic with blue tape, held by magnets, not heated
+    confidence: sourced
+    sources:
+      - mk-school
+  bed_levelling:
+    value: By hand, with help from BeeSoft
+    confidence: sourced
+    sources:
+      - mk-school
+  nozzle:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2014, two reviews by Make and three news articles.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-school
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2014, two reviews by Make and three news articles. The user cannot set the
+      temperature.
+  connectivity:
+    value: USB; network with the BeeConnect box
+    confidence: sourced
+    sources:
+      - mk-school
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2014, two reviews by Make and three news articles.
+  display:
+    value: None
+    confidence: sourced
+    sources:
+      - mk-school
+firmware:
+  mainboard:
+    name: Based on Marlin
+    confidence: sourced
+    sources:
+      - mk-school
+workflow:
+  - step: Slicer
+    text: BeeSoft, the maker’s open-source program. It slices, guides the levelling and runs the printer.
+    alive: true
+  - step: Printing
+    text: Started over USB; the cable can then come out. BeeConnect also allows Cura or Slic3r.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-battery
+    title: '3DPrint.com: BEETHEFIRST+ 3D printers can print on battery power'
+    url: https://3dprint.com/67604/beethefirst-battery-backup/
+    kind: review
+    date: '2015-05-22'
+    note: Read 2026-12-24.
+  - id: mk-school
+    title: 'Make: BeeVeryCreative BeeInSchool'
+    url: https://makezine.com/products/3dprinters/beeverycreative-beeinschool/
+    kind: review
+    date: '2015-11-14'
+    note: Read 2026-12-24.

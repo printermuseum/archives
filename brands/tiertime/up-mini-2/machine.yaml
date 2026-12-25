@@ -1,0 +1,162 @@
+id: up-mini-2
+brand: tiertime
+name: UP Mini 2
+tagline: UP Mini with a touchscreen, Wi-Fi and an air filter
+summary: The second UP Mini, shown in January 2016 and sold from August 2016. It kept the 120 mm cube and added a
+  4 inch touchscreen, Wi-Fi, a HEPA air filter and a carrying handle. A separate box holds the filament and the tools.
+  Make called it a great value for families and schools.
+released:
+  value: 2016-08
+  display: August 2016 (announced January 2016)
+  confidence: sourced
+  sources:
+    - 3dp-mini-2
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 599
+      display: US$599
+      sources:
+        - 3dp-mini-2
+    - value: 500
+      display: US$500, as tested by Make
+      sources:
+        - mk-mini-2
+  note: August and November 2016.
+predecessor: up-mini
+kinematics: other
+kinematics_note: How the axes move is not confirmed. The manual only says that head and platform run to the end stops
+  of all three axes.
+key_facts:
+  - value: 120 × 120 × 120
+    label: build volume, mm
+  - value: US$599
+    label: launch price
+  - value: 0.15 mm
+    label: finest layer
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists hardware and software as closed and the firmware as proprietary.
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-mini-2
+      - compare
+      - mk-mini-2
+  bed:
+    value: Heated, with a perforated board or a UP Flex board
+    confidence: sourced
+    sources:
+      - page-mini-2
+  bed_levelling:
+    value: Automatic nozzle height check. Levelling is done by hand with help from the software
+    confidence: sourced
+    sources:
+      - page-mini-2
+      - compare
+  nozzle:
+    confidence: needs-source
+    note: Looked at Tiertime’s product pages, manuals and the reviews listed below.
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS or PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - compare
+      - mk-mini-2
+  max_hotend_temp:
+    confidence: needs-source
+    note: The manual says the nozzle reaches 260 °C during ABS printing. It gives no maximum setting.
+  max_bed_temp:
+    confidence: needs-source
+    note: The manual says the platform can go over 70 °C. It gives no maximum setting.
+  layer_height:
+    value: 0.15
+    display: 0.15 to 0.35 mm in steps of 0.05 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-mini-2
+      - 3dp-mini-2
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 8
+        display: 8 kg
+        sources:
+          - page-mini-2
+          - compare
+      - value: 7.65
+        display: 7.65 kg
+        sources:
+          - 3dp-mini-2
+    note: Tiertime’s page prints “8 KG(20.3LB)”; 8 kg is about 17.6 lb.
+  footprint:
+    value: 255 × 365 × 385 mm (W × H × D)
+    confidence: sourced
+    sources:
+      - page-mini-2
+    note: The comparison page gives the same three numbers as W × D × H.
+  connectivity:
+    value: USB and Wi-Fi
+    confidence: sourced
+    sources:
+      - compare
+      - 3dp-mini-2
+      - mk-mini-2
+electronics:
+  display:
+    value: 4 inch touchscreen
+    confidence: sourced
+    sources:
+      - page-mini-2
+  psu:
+    value: 90 W adapter, 110–240 V
+    confidence: sourced
+    sources:
+      - page-mini-2
+workflow:
+  - step: Slicer
+    text: Tiertime names UP Studio. Its software page still offers UP Studio 2 and 3; we did not check which printers
+      each one runs.
+    alive: true
+  - step: Printing
+    text: The computer sends the job over USB or Wi-Fi. The printer then works on its own.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-mini-2
+    title: '3DPrint.com: Tiertime Announces the Global Release of the UP mini 2'
+    url: https://3dprint.com/144446/tiertime-up-mini-2-released/
+    kind: review
+    date: '2016-08-01'
+    note: Read 2026-12-24.
+  - id: mk-mini-2
+    title: 'Make: Reviewed: UP Mini 2'
+    url: https://makezine.com/products/3dprinters/up-mini-2/
+    kind: review
+    date: '2016-11-07'
+    note: Read 2026-12-24.
+  - id: page-mini-2
+    title: 'tiertime.com: UP mini 2 (archived 9 January 2016)'
+    url: https://web.archive.org/web/20160109034720/http://www.tiertime.com:80/product/desktop-3d-printer/up-mini-2
+    kind: manufacturer
+    date: '2016-01-09'
+    note: Read 2026-12-24.
+  - id: compare
+    title: 'tiertime.com: Comparison of the UP printers (archived 9 January 2016)'
+    url: https://web.archive.org/web/20160109075231/http://www.tiertime.com:80/products/comparison
+    kind: manufacturer
+    date: '2016-01-09'
+    note: Read 2026-12-24.

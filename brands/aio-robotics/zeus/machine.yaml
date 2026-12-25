@@ -1,0 +1,133 @@
+id: zeus
+brand: aio-robotics
+name: Zeus
+aliases:
+  - ZEUS
+tagline: Printer and laser scanner in one box, with a computer inside
+summary: 'A closed desktop machine that scans an object with a laser and prints a copy of it. It has a 7-inch touchscreen
+  and a full Linux computer, so no other computer is needed. Funded on Kickstarter in 2013, it sold for US$2,499 in
+  2014. Tom’s 3D liked the menus and found the prints fairly good, but the scans soft and slow: about 90 minutes at
+  best quality.'
+released:
+  value: '2014-05-20'
+  display: 20 May 2014 (on sale)
+  confidence: sourced
+  sources:
+    - 3dpi-arrived
+price:
+  value: 2499
+  display: US$2,499
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dpi-arrived
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at two articles in 3D Printing Industry and the review
+  by Tom’s 3D. Two archived pages of the maker were empty.
+frame: Sheet metal, closed, with a sliding smoked cover
+key_facts:
+  - value: 4 in 1
+    label: print, scan, copy, fax in 2014
+  - value: 7 in
+    label: touchscreen
+  - value: US$2,499
+    label: price in 2014
+flags:
+  open_hardware: unknown
+  cloud_note: The search for models uses Thingiverse and MyMiniFactory over the internet. Printing and scanning do
+    not need it.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at two articles in 3D Printing Industry and the review by Tom’s 3D. Two archived pages of the maker
+      were empty.
+  bed:
+    value: Smoked glass turntable, not heated; needs glue stick
+    confidence: sourced
+    sources:
+      - toms
+      - 3dpi-review
+  bed_levelling:
+    value: Automatic, with a switch that folds away
+    confidence: sourced
+    sources:
+      - toms
+      - 3dpi-review
+  nozzle:
+    confidence: needs-source
+    note: Looked at two articles in 3D Printing Industry and the review by Tom’s 3D. Two archived pages of the maker
+      were empty.
+  filament:
+    value: 1.75
+    display: 1.75 mm, PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-review
+    note: 'Tom’s 3D: PLA, perhaps PET. The filament has its own chamber on the left.'
+  extruder:
+    value: Direct, on the head
+    confidence: sourced
+    sources:
+      - 3dpi-review
+  hotend:
+    value: Hybrid metal head that swaps quickly, US$149 as a spare
+    confidence: sourced
+    sources:
+      - toms
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at two articles in 3D Printing Industry and the review by Tom’s 3D. Two archived pages of the maker
+      were empty.
+  connectivity:
+    value: USB sticks, Ethernet, Wi-Fi with a USB adapter, and a web page
+    confidence: sourced
+    sources:
+      - toms
+      - 3dpi-review
+electronics:
+  mainboard:
+    value: ODROID-XU4 computer running Lubuntu
+    confidence: sourced
+    sources:
+      - toms
+    note: In the unit reviewed in 2016. The board that drives the motors is not named.
+  display:
+    value: 7-inch touchscreen
+    confidence: sourced
+    sources:
+      - toms
+electronics_note: The power plug on the back sits loose and does not lock (Tom’s 3D).
+workflow:
+  - step: Scanning
+    text: A laser sweeps over the object from four to eight sides. The best setting takes about 45 minutes, plus 45
+      minutes to process.
+    alive: true
+  - step: Slicer
+    text: Inside the printer; Tom’s 3D found Slic3r under it.
+    alive: true
+  - step: Printing
+    text: From storage inside, a USB stick or an upload over the network. The computer inside is open to the user,
+      so Cura or OctoPrint could run on it.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-arrived
+    title: '3D Printing Industry: Zeus has arrived, all-in-one 3D printer is go'
+    url: https://3dprintingindustry.com/news/zeus-arrived-one-3d-printer-go-27523/
+    kind: review
+    date: '2014-05-20'
+    note: Read 2026-12-24.
+  - id: toms
+    title: 'Tom’s 3D: 3D scanner, printer and copier, AIO Robotics ZEUS review'
+    url: https://toms3d.org/2016/11/27/3d-scanner-printer-copier-aio-robotics-zeus-review/
+    kind: review
+    date: '2016-11-27'
+    note: Read 2026-12-24.
+  - id: 3dpi-review
+    title: '3D Printing Industry: A review of the 4-in-1 Zeus 3D printer from AIO Robotics'
+    url: https://3dprintingindustry.com/news/zeus-aio-robotics-3d-printer-36320/
+    kind: review
+    date: '2014-11-13'
+    note: Read 2026-12-24. The author works for Voltivo, which supplied the filament for the printer.

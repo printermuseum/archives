@@ -1,0 +1,112 @@
+id: epsilon
+brand: bcn3d
+name: Epsilon
+aliases:
+  - Epsilon W50
+  - Epsilon 50
+tagline: Closed, warm chamber and two heads, for engineering plastics
+summary: A closed two-head printer announced on 12 November 2019 at €6,995 plus tax, for plastics such as ABS, polypropylene
+  and nylon. It has a passively heated chamber, a HEPA filter, a bed that reaches 120 °C, and Wi-Fi. Opening the door
+  pauses the print. After the smaller Epsilon W27 came in 2020 it was called the Epsilon W50.
+released:
+  value: '2019-11-12'
+  display: 12 November 2019 (announced); shipping planned for mid-December
+  confidence: sourced
+  sources:
+    - 3dpi-epsilon
+price:
+  value: 6995
+  display: €6,995 plus tax
+  unit: EUR
+  confidence: sourced
+  sources:
+    - 3dpi-epsilon
+    - page-epsilon
+kinematics: other
+kinematics_note: How the axes move is not stated. Looked at the maker’s page and two reports.
+frame: Aluminium, closed
+key_facts:
+  - value: €6,995
+    label: price, plus tax
+  - value: 120 °C
+    label: highest bed temperature
+  - value: '2'
+    label: print heads that move on their own
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not in the text of the maker’s page of April 2020 or of the reports read. 3DPrint.com gives 420 × 300 ×
+      220 mm for the later, smaller Epsilon 27.
+  bed:
+    value: Heated, up to 120 °C
+    confidence: sourced
+    sources:
+      - page-epsilon
+  bed_levelling:
+    confidence: needs-source
+    note: Not on the pages read.
+  nozzle:
+    confidence: needs-source
+    note: Not on the pages read.
+  filament:
+    confidence: needs-source
+    note: Not on the pages read.
+  extruder:
+    value: Two print heads on separate X carriages (IDEX); the idle one parks at the side. Bondtech drive gears
+    confidence: sourced
+    sources:
+      - page-epsilon
+  hotend:
+    value: Made by E3D. A Hotend X for fibre-filled plastics was sold separately
+    confidence: sourced
+    sources:
+      - page-epsilon
+  max_hotend_temp:
+    confidence: needs-source
+    note: Not on the pages read.
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-epsilon
+  connectivity:
+    value: Wi-Fi, with the BCN3D Cloud service
+    confidence: sourced
+    sources:
+      - page-epsilon
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not on the pages read. The maker has a Marlin version for the Epsilon on GitHub; its code was not opened.
+workflow:
+  - step: Slicer
+    text: BCN3D Cura, later replaced by BCN3D Stratos.
+    alive: true
+  - step: Printing
+    text: Over Wi-Fi with BCN3D Cloud. We did not check if the service still runs.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-epsilon
+    title: '3D Printing Industry: BCN3D Technologies announces new Epsilon 3D printer'
+    url: https://3dprintingindustry.com/news/bcn3d-technologies-announces-new-epsilon-3d-printer-with-range-of-basf-and-mcpp-filaments-164668/
+    kind: review
+    date: '2019-11-12'
+    note: Read 2026-12-24.
+  - id: page-epsilon
+    title: 'bcn3d.com: BCN3D Epsilon (archived 8 April 2020)'
+    url: https://web.archive.org/web/20200408190813/https://www.bcn3d.com/bcn3d-epsilon/
+    kind: manufacturer
+    date: '2020-04-08'
+    note: Read 2026-12-24.
+  - id: 3dp-epsilon27
+    title: '3DPrint.com: With BCN3D’s New Epsilon and Sigma 3D Printers, How Will the Desktop Market Fare?'
+    url: https://3dprint.com/273090/
+    kind: review
+    date: '2020-09-22'
+    note: Read 2026-12-24.

@@ -1,0 +1,134 @@
+id: discovery200
+brand: dagoma
+name: Discovery200
+aliases:
+  - DiscoEasy200
+  - Discovery 200
+tagline: French kit at €299, partly made of printed parts
+summary: The first Dagoma, sold from December 2014, as a kit for €299 or ready-built. The company says it shipped
+  nearly 5,000. It prints PLA from a micro SD card and uses a Melzi board. In September 2016 it became the DiscoEasy200,
+  with fewer wires to connect, a smaller head with two fans, and an inductive probe on every printer.
+released:
+  value: 2014-12
+  display: December 2014
+  confidence: sourced
+  sources:
+    - blog-list
+    - blog-easy
+  note: The date the maker gives for its own start and its first Discovery200 printers.
+price:
+  value: 299
+  display: €299 as a kit
+  unit: EUR
+  confidence: sourced
+  sources:
+    - 3dpi-3m
+variants:
+  - id: discoeasy200
+    name: DiscoEasy200
+    differences: 'September 2016: a new head with two fans, an inductive probe and an E3D nozzle; simpler wiring and
+      some parts already built.'
+    sources:
+      - blog-easy
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at five pages of the maker’s blog and a report in 3D Printing
+  Industry. The start guide speaks of an X axis parallel to the bed and the help page of two Z motors.
+key_facts:
+  - value: €299
+    label: price as a kit
+  - value: about 5,000
+    label: shipped by September 2016
+  - value: Melzi
+    label: board
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry.
+  bed:
+    value: Aluminium, with BuildTak or 3M tape
+    confidence: sourced
+    sources:
+      - blog-list
+      - start
+    note: No page read says if it is heated.
+  bed_levelling:
+    value: By hand; with an inductive probe on ready-built printers from December 2015
+    confidence: sourced
+    sources:
+      - blog-list
+  nozzle:
+    confidence: needs-source
+    note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry.
+  filament:
+    value: PLA
+    confidence: sourced
+    sources:
+      - start
+    note: The diameter was not found.
+  hotend:
+    value: E3D nozzle (DiscoEasy200)
+    confidence: sourced
+    sources:
+      - blog-easy
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry.
+  connectivity:
+    value: Micro SD card
+    confidence: sourced
+    sources:
+      - start
+      - faq
+electronics:
+  mainboard:
+    value: Melzi
+    confidence: sourced
+    sources:
+      - faq
+  probe:
+    value: Inductive, from December 2015 on ready-built printers
+    confidence: sourced
+    sources:
+      - blog-list
+workflow:
+  - step: Slicer
+    text: Cura by Dagoma, the maker’s own version of Cura.
+    alive: true
+  - step: Printing
+    text: From a micro SD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: blog-list
+    title: 'blog.dagoma.fr: Discovery200 posts (archived 16 June 2017)'
+    url: https://web.archive.org/web/20170616115156/http://blog.dagoma.fr/imprimantes/discovery200/
+    kind: manufacturer
+    date: '2017-06-16'
+    note: Read 2026-12-24. In French.
+  - id: blog-easy
+    title: 'blog.dagoma.fr: La Discovery200 devient DiscoEasy200 (archived 4 July 2017)'
+    url: https://web.archive.org/web/20170704193913/http://blog.dagoma.fr/la-discovery200-devient-discoeasy200/
+    kind: manufacturer
+    date: '2016-09-07'
+    note: Read 2026-12-24. In French.
+  - id: 3dpi-3m
+    title: '3D Printing Industry: Dagoma raises €3M for international expansion'
+    url: https://3dprintingindustry.com/news/3dp-startup-dagoma-raises-e3m-for-intl-expansion-96213/
+    kind: review
+    date: '2016-09-21'
+    note: Read 2026-12-24.
+  - id: start
+    title: 'blog.dagoma.fr: Bien démarrer son imprimante Discovery200 (archived 19 April 2017)'
+    url: https://web.archive.org/web/20170419173515/http://blog.dagoma.fr:80/tutoriels/bien-demarrer-sa-discovery200/
+    kind: manufacturer
+    date: '2017-04-19'
+    note: Read 2026-12-24. In French.
+  - id: faq
+    title: 'blog.dagoma.fr: I have a technical problem with my Discovery200 (archived 22 May 2017)'
+    url: https://web.archive.org/web/20170522162311/http://blog.dagoma.fr:80/en/faq-souci-technique-imprimante3d-discovery200/
+    kind: manufacturer
+    date: '2017-05-22'
+    note: Read 2026-12-24.

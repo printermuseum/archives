@@ -1,0 +1,149 @@
+id: robox-pro
+brand: cel
+name: RoboxPRO
+aliases:
+  - RBX10
+  - Robox Pro
+tagline: Larger Robox with a touchscreen, Wi-Fi and a HEPA filter
+summary: The large Robox, launched at the Bett Show in London in January 2018 for £3,333.90. It prints 210 × 300 ×
+  400 mm in a closed case and keeps the needle valve head for two materials. It came with three heads, one with a
+  0.6 mm ruby nozzle for abrasive filament, and a magnetic bed plate that comes off.
+released:
+  value: 2018-01
+  display: January 2018 (launched at the Bett Show)
+  confidence: sourced
+  sources:
+    - 3dpi-pro
+price:
+  value: 3333.9
+  display: £3,333.90
+  unit: GBP
+  confidence: sourced
+  sources:
+    - 3dpi-pro
+  note: The maker’s page gives £3,699 with tax in December 2019.
+predecessor: robox
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s comparison page, reviews by Make and Tom’s
+  3D and two news reports.
+frame: Fully closed, with a door that locks
+key_facts:
+  - value: 210 × 300 × 400
+    label: build volume, mm
+  - value: 300 °C
+    label: highest nozzle temperature
+  - value: £3,333.90
+    label: price at launch
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 210
+      y: 300
+      z: 400
+    display: 210 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+    note: The maker’s comparison page lists it as 300 wide, 210 deep and 400 high.
+  bed:
+    value: Heated; magnetic plate of spring steel with PEI
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+      - page-compare
+  bed_levelling:
+    confidence: needs-source
+    note: Looked at the maker’s comparison page, reviews by Make and Tom’s 3D and two news reports. The Robox levels
+      itself.
+  nozzle:
+    value: Two in each of the dual material and single material heads; 0.6 mm Olsson Ruby on the third
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  extruder:
+    value: Two
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  max_bed_temp:
+    value: 140
+    display: 140 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  layer_height:
+    value: 0.05–0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  weight:
+    value: 16
+    display: 16 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-compare
+  footprint:
+    confidence: disputed
+    values:
+      - value: 510 × 510 × 610 mm
+        sources:
+          - 3dpi-pro
+      - value: 513 × 508 × 605 mm
+        sources:
+          - page-compare
+  connectivity:
+    value: Wi-Fi and network cable, with a web page to follow the print
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s comparison page, reviews by Make and Tom’s 3D and two news reports.
+  display:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+workflow:
+  - step: Slicer
+    text: AutoMaker, the maker’s own closed program for Windows, macOS and Linux.
+    alive: true
+  - step: Printing
+    text: Over the network, or from the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-pro
+    title: '3D Printing Industry: CEL RoboxPRO technical specifications and pricing'
+    url: https://3dprintingindustry.com/news/cel-roboxpro-3d-printer-specifications-pricing-127992/
+    kind: review
+    date: '2018-01-25'
+    note: Read 2026-12-24.
+  - id: page-compare
+    title: 'cel-robox.com: Dual Material 3D Printer Comparison (archived 23 December 2019)'
+    url: https://web.archive.org/web/20191223080427/http://cel-robox.com:80/dual-material-3d-printer-comparison
+    kind: manufacturer
+    date: '2019-12-23'
+    note: Read 2026-12-24.

@@ -1,0 +1,154 @@
+id: h479
+brand: afinia
+name: H479
+aliases:
+  - H-Series
+  - Afinia H-Series
+tagline: The UP Plus, sold and supported in the United States
+summary: The first Afinia H-Series, launched on 26 July 2012 at US$1,499. Make says it is a version of PP3DP’s UP
+  Plus, rebranded for the US market. It came built, printed ABS and PLA on a heated plate and kept printing after
+  the USB cable was unplugged. Make’s 2013 guide called it ideal for beginners.
+built_on:
+  relation: rebrand
+  name: Tiertime UP Plus
+  machine: tiertime/up-plus
+  note: Make names it as the PP3DP UP Plus, “rebranded for the U.S. market”.
+  sources:
+    - mk-afinia
+released:
+  value: '2012-07-26'
+  display: 26 July 2012
+  confidence: sourced
+  sources:
+    - launch-2012
+price:
+  value: 1499
+  display: US$1,499
+  unit: USD
+  confidence: sourced
+  sources:
+    - launch-2012
+    - mk-afinia
+successor: h480
+kinematics: cartesian-bed-y
+kinematics_note: The platform moves front to back and up and down, and the extruder moves left to right. From Afinia’s
+  manual page.
+key_facts:
+  - value: 140 × 140 × 135
+    label: build volume, mm
+  - value: US$1,499
+    label: launch price
+  - value: 5 kg
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists it as not open source.
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 135
+    display: 140 × 140 × 135 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-h
+    note: Afinia’s news and web pages round this to a 5 inch cube.
+  bed:
+    value: Heated, with a perforated FR-4 board on top
+    confidence: sourced
+    sources:
+      - mk-afinia
+      - overview
+  bed_levelling:
+    value: By hand, with height set in the software
+    confidence: sourced
+    sources:
+      - overview
+      - launch-2012
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-h
+  filament:
+    confidence: needs-source
+    note: Afinia’s manual for this model does not give it in the parts read. The H480 uses 1.75 mm.
+  max_hotend_temp:
+    confidence: needs-source
+    note: The manual says the nozzle heats to 260 °C. It gives no maximum setting.
+  layer_height:
+    value: 0.2
+    display: 0.20 to 0.35 mm, or 0.15 to 0.40 mm with other ROM versions
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-h
+      - mk-afinia
+  weight:
+    value: 5
+    display: 5 kg (11 lb)
+    unit: kg
+    confidence: sourced
+    sources:
+      - manual-h
+  footprint:
+    value: 245 × 260 × 350 mm
+    confidence: sourced
+    sources:
+      - manual-h
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - overview
+      - mk-afinia
+electronics:
+  psu:
+    value: 200 W, 100–240 V
+    confidence: sourced
+    sources:
+      - manual-h
+  display:
+    value: None. One start button and a status light
+    confidence: sourced
+    sources:
+      - mk-afinia
+workflow:
+  - step: Slicer
+    text: The printer came with Afinia’s own software, which slices and sends the job. We could not open Afinia’s
+      live site to check that it is still offered.
+    alive: true
+  - step: Printing
+    text: The computer sends the whole job over USB. After that the cable can be unplugged.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-afinia
+    title: 'Make: Afinia H-Series'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/afinia-h-series/
+    kind: review
+    date: '2012-11-08'
+    note: Read 2026-12-24.
+  - id: launch-2012
+    title: 'Afinia: Afinia Launches H-Series 3D Printer (archived 2 November 2017)'
+    url: https://web.archive.org/web/20171102122845/http://afinia.com:80/afinia-launches-h-series-3d-printer/
+    kind: manufacturer
+    date: '2012-07-26'
+    note: Read 2026-12-24.
+  - id: manual-h
+    title: Afinia H-Series 3D Printer User’s Manual, version 1.4 (PDF, archived 11 September 2013)
+    url: https://web.archive.org/web/20130911025057/http://www.afinia.com/wp-content/uploads/Afinia_3D_Printer_Users_Manual_v1_4.pdf
+    kind: manufacturer
+    date: '2013-09-11'
+    note: Read 2026-12-24.
+  - id: overview
+    title: 'Afinia: H-Series 3D Printer Overview (archived 23 November 2012)'
+    url: https://web.archive.org/web/20121123120323/http://dev.afinia.com:80/the-h-series-3d-printer-manual/h-series-3d-printer-overview
+    kind: manufacturer
+    date: '2012-11-23'
+    note: Read 2026-12-24.

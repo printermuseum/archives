@@ -1,0 +1,173 @@
+id: series-1
+brand: type-a-machines
+name: Series 1
+tagline: Large volume at a low price, from a San Francisco hackerspace
+summary: The first Type A printer, on sale from spring 2012. Its volume of 9 inches each way was large for the US$1,400
+  it cost, and Make rated it best in class that year. The 2013 model has better mechanics, motors and extruder and
+  levels at four points. It prints from a computer.
+released:
+  value: '2012'
+  display: Spring 2012
+  confidence: sourced
+  sources:
+    - mk-2013
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 1400
+      display: US$1,400
+      sources:
+        - mk-2012
+        - page-2013
+      note: 2012 model.
+    - value: 1695
+      display: US$1,695
+      sources:
+        - mk-2013
+      note: 2013 model.
+variants:
+  - id: '2012'
+    name: Series 1 (2012)
+    differences: 9 × 9 × 9 in, RAMPS electronics, printed from a computer.
+    sources:
+      - mk-2012
+  - id: '2013'
+    name: Series 1 (2013)
+    differences: New mechanics and motors, a better extruder, levelling at four points and a spool holder named Top
+      Hat.
+    sources:
+      - mk-2013
+      - page-2013b
+successor: series-1-2014
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s product pages and Make’s three reviews.
+key_facts:
+  - value: 9 × 9 × 9 in
+    label: build volume, 2012
+  - value: US$1,400
+    label: price in 2012
+  - value: 90 mm/s
+    label: print speed
+flags:
+  open_hardware: partial
+  open_hardware_note: Make lists the 2012 model as open source. In 2013 it wrote that Type A holds patents and publishes
+    its drawings with limits on commercial use.
+  maker_closed: Maker closed in early 2018
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 229
+          y: 229
+          z: 229
+        display: 9 × 9 × 9 in (about 229 mm each way)
+        sources:
+          - mk-2012
+        note: 2012 model.
+      - value:
+          x: 254
+          y: 229
+          z: 229
+        display: 10 × 9 × 9 in (about 254 × 229 × 229 mm)
+        sources:
+          - page-2013b
+        note: The page for the 2013 model.
+    note: Inches in both sources.
+  bed:
+    value: Not heated; quick-release platform
+    confidence: sourced
+    sources:
+      - mk-2012
+      - mk-2013
+    note: Make’s table with “no heated bed” is for the 2013 and 2014 models.
+  bed_levelling:
+    value: By hand, at four corners, with a Z limit switch (2013)
+    confidence: sourced
+    sources:
+      - page-2013b
+      - mk-2013
+  nozzle:
+    confidence: needs-source
+    note: Looked at the maker’s product pages and Make’s three reviews.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-2013
+    note: The size Make used for its test of the 2013 model.
+  extruder:
+    value: Winchester, by Type A, with a quick-change lever
+    confidence: sourced
+    sources:
+      - mk-2013
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the maker’s product pages and Make’s three reviews.
+  max_speed:
+    value: 90
+    display: 90 mm/s, 250 mm/s without printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - mk-2012
+      - page-2013
+      - page-2013b
+    note: Make saw faults above 65 mm/s in 2013.
+  layer_height:
+    value: 0.1
+    display: 0.1 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-2012
+    note: Make also used a 0.05 mm profile in 2013.
+  connectivity:
+    value: USB to a computer
+    confidence: sourced
+    sources:
+      - mk-2012
+electronics:
+  mainboard:
+    value: RAMPS (2012)
+    confidence: sourced
+    sources:
+      - mk-2012
+workflow:
+  - step: Slicer
+    text: Slic3r or KISSlicer in 2012; the maker supplied KISSlicer profiles in 2013.
+    alive: true
+  - step: Printing
+    text: From a computer over USB with Repetier-Host or Printrun. It does not print alone.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-2013
+    title: 'Make: Review, Type A Machines Series 1'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/type-a-machines-series-1/
+    kind: review
+    date: '2013-11-24'
+    note: Read 2026-12-24.
+  - id: mk-2012
+    title: 'Make: Type A Series 1'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/type-a-series-1/
+    kind: review
+    date: '2012-11-09'
+    note: Read 2026-12-24.
+  - id: page-2013
+    title: 'typeamachines.com: Series 1 (archived 19 April 2013)'
+    url: https://web.archive.org/web/20130419052443/http://typeamachines.com:80/products/series-1
+    kind: manufacturer
+    date: '2013-04-19'
+    note: Read 2026-12-24.
+  - id: page-2013b
+    title: 'typeamachines.com: Series 1 (archived 4 January 2014)'
+    url: https://web.archive.org/web/20140104133017/http://www.typeamachines.com:80/products/series-1
+    kind: manufacturer
+    date: '2014-01-04'
+    note: Read 2026-12-24.

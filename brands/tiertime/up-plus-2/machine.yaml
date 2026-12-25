@@ -1,0 +1,172 @@
+id: up-plus-2
+brand: tiertime
+name: UP Plus 2
+aliases:
+  - UP! Plus2
+  - PP3DP UP! Plus 2
+tagline: UP Plus with automatic levelling and nozzle height check
+summary: The 2013 version of the UP Plus. A probe held on by magnets measures the platform, and a second sensor measures
+  the nozzle height. The build size stayed at 140 × 140 × 135 mm. Make called it a good pick for beginners and found
+  its closed software limiting for experts.
+released:
+  value: 2013-06
+  display: June 2013 (pre-orders from 1 June)
+  confidence: sourced
+  sources:
+    - 3dpi-plus-2
+  note: Tiertime’s own list says May 2013 but calls the new printer “UP Plus”.
+price:
+  value: 1649
+  display: US$1,649
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dpi-plus-2
+    - mk-plus-2
+predecessor: up-plus
+kinematics: cartesian-bed-y
+kinematics_note: Assumed to be the same as the UP Plus. Not stated in the manual we read.
+frame: Metal, open
+key_facts:
+  - value: 140 × 140 × 135
+    label: build volume, mm
+  - value: US$1,649
+    label: launch price
+  - value: 0.15 mm
+    label: finest layer
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists hardware, software and firmware as closed.
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 135
+    display: 140 × 140 × 135 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-plus-2
+      - page-plus-2
+      - compare
+  bed:
+    value: Heated, with a perforated board on top
+    confidence: sourced
+    sources:
+      - manual-plus-2
+      - mk-plus-2
+  bed_levelling:
+    value: Automatic. A probe held by magnets measures several points, and a second sensor finds the nozzle height
+    confidence: sourced
+    sources:
+      - mk-plus-2
+      - manual-plus-2
+  nozzle:
+    confidence: needs-source
+    note: Not in the manual we read. Looked at Tiertime’s product pages, manuals and the reviews listed below.
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS or PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - compare
+  max_bed_temp:
+    confidence: needs-source
+    note: The manual warns that the platform can reach 100 °C. It gives no maximum setting.
+  max_hotend_temp:
+    confidence: needs-source
+    note: Not in the specification table of the manual.
+  layer_height:
+    value: 0.15
+    display: 0.15 to 0.40 mm in steps of 0.05 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-plus-2
+      - page-plus-2
+  weight:
+    value: 5
+    display: 5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - manual-plus-2
+      - compare
+  footprint:
+    value: 245 × 260 × 350 mm
+    confidence: sourced
+    sources:
+      - manual-plus-2
+      - compare
+  connectivity:
+    confidence: disputed
+    values:
+      - value: USB
+        sources:
+          - manual-plus-2
+          - page-plus-2
+      - value: USB and SD card
+        sources:
+          - mk-plus-2
+        note: Make lists printing from an SD card.
+    note: Tiertime lists USB only. The 2011 mainboard kit already had an SD memory card inside.
+electronics:
+  psu:
+    value: 220 W adapter, 110–240 V
+    confidence: sourced
+    sources:
+      - manual-plus-2
+workflow:
+  - step: Slicer
+    text: The printer came with Tiertime’s own UP Software. Tiertime now offers UP Studio in its place; we did not
+      check that it still runs this printer.
+    alive: true
+  - step: Printing
+    text: The computer sends the whole job over USB. After that the cable can be unplugged.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-plus-2
+    title: '3D Printing Industry: UP! Plus2, Automatically Calibrating Sub-$2,000 3D Printer'
+    url: https://3dprintingindustry.com/news/up-plus2-automatically-calibrating-sub-2000-3d-printer-11617/
+    kind: review
+    date: '2013-05-21'
+    note: Read 2026-12-24.
+  - id: mk-plus-2
+    title: 'Make: Up Plus 2'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/up-plus-2/
+    kind: review
+    date: '2013-11-08'
+    note: Read 2026-12-24.
+  - id: manual-plus-2
+    title: 'Tiertime: UP Plus 2 user manual, version 4.6.5 (PDF)'
+    url: https://up3d-dev.github.io/downloads/docs/UP%20Plus%202%20users%204.6.5.pdf
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: page-plus-2
+    title: 'tiertime.com: UP Plus 2 (archived 7 February 2016)'
+    url: https://web.archive.org/web/20160207023446/http://www.tiertime.com:80/product/desktop-3d-printer/up-plus-2
+    kind: manufacturer
+    date: '2016-02-07'
+    note: Read 2026-12-24.
+  - id: compare
+    title: 'tiertime.com: Comparison of the UP printers (archived 9 January 2016)'
+    url: https://web.archive.org/web/20160109075231/http://www.tiertime.com:80/products/comparison
+    kind: manufacturer
+    date: '2016-01-09'
+    note: Read 2026-12-24.
+  - id: kit-2011
+    title: 'pp3dp.com: Upgrade kit for old UP! 3D printers (archived 2 December 2011)'
+    url: https://web.archive.org/web/20111202204635/http://pp3dp.com:80/index.php?option=com_content&view=article&id=226:upgrade-kit-for-old-up-3d-printers&catid=43:blog&Itemid=55
+    kind: manufacturer
+    date: '2011-12-02'
+    note: Read 2026-12-24. The date is the date of the capture.
+  - id: milestones
+    title: 'up3d.com: MileStones (archived 30 July 2016)'
+    url: https://web.archive.org/web/20160730232353/https://www.up3d.com/?r=about/milestones
+    kind: manufacturer
+    date: '2016-07-30'
+    note: Read 2026-12-24.

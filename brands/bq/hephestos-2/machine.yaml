@@ -1,0 +1,196 @@
+id: hephestos-2
+brand: bq
+name: Hephestos 2
+tagline: Kit with linear rails, a bed sensor and almost no printed parts
+summary: 'The second bq kit, from November 2015. It is still based on the Prusa i3, but almost every part is new:
+  rails for X and Z, an inductive sensor that corrects for the bed, and only one printed part. bq aimed at a build
+  time under two hours. The bed is not heated. Tom’s 3D found it reliable, and the frame a little wobbly.'
+built_on:
+  relation: derived
+  name: bq Prusa i3 Hephestos
+  machine: bq/hephestos
+  note: The README says it is based on the Prusa i3 Hephestos, and credits Printrbot’s gear head extruder as inspiration
+    for its own.
+  sources:
+    - gh-hephestos-2
+    - toms-h2
+released:
+  value: 2015-11
+  display: November 2015
+  confidence: sourced
+  sources:
+    - toms-h2-build
+price:
+  unit: EUR
+  confidence: disputed
+  values:
+    - value: 850
+      display: €850, with tax
+      sources:
+        - toms-h2
+      note: February 2016.
+    - value: 1079.9
+      display: €1,079.90
+      sources:
+        - hephestos-2-page
+      note: The maker’s page, April 2017.
+predecessor: hephestos
+kinematics: cartesian-bed-y
+kinematics_note: Based on the Prusa i3. The bed runs on ball bearings on the Y axis; X and Z have rails.
+frame: Powder-coated aluminium
+key_facts:
+  - value: 210 × 297 × 220
+    label: build volume, mm
+  - value: Under 2 hours
+    label: build time the maker aimed at
+  - value: '1'
+    label: printed part in the whole kit
+flags:
+  open_hardware: full
+  open_hardware_note: Design files are on GitHub under CC BY-SA 4.0.
+  maker_closed: bq ceased operations in 2021
+specs:
+  build_volume:
+    value:
+      x: 210
+      y: 297
+      z: 220
+    display: 210 × 297 × 220 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+  bed:
+    value: Not heated
+    confidence: sourced
+    sources:
+      - richrap-h2
+      - toms-h2
+    note: bq sold a 24 V, 160 W heated bed kit separately for €179.90.
+  bed_levelling:
+    value: Inductive sensor with automatic correction; three adjustable points
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+      - toms-h2
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+      - richrap-h2
+  extruder:
+    value: Double Drive Gear, designed by bq
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+      - gh-hephestos-2
+  hotend:
+    value: All-metal
+    confidence: sourced
+    sources:
+      - toms-h2-build
+  max_speed:
+    value: 200
+    display: 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+    note: The maker says it depends on the material.
+  layer_height:
+    value: 0.05–0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+  weight:
+    confidence: needs-source
+    note: The page gives about 16 kg with the box and no weight for the printer alone.
+  footprint:
+    value: 450 × 516 × 571 mm; 605 mm deep when the bed moves
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+  connectivity:
+    value: SD card and micro-USB
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+electronics:
+  mainboard:
+    value: BQ Zum Mega 3D
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+  mcu:
+    value: Atmega-based
+    confidence: sourced
+    sources:
+      - toms-h2
+    note: The exact chip is not named.
+  display:
+    value: BQ Zum LCD Smart Controller
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+  probe:
+    value: BQ Zum inductive sensor
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+firmware:
+  mainboard:
+    name: Based on Marlin, by bq
+    confidence: sourced
+    sources:
+      - hephestos-2-page
+      - richrap-h2
+workflow:
+  - step: Slicer
+    text: Cura or Slic3r, both named by the maker. Any slicer that makes G-code for Marlin can be set up.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gh-hephestos-2
+    title: 'GitHub: bq/hephestos-2'
+    url: https://github.com/bq/hephestos-2
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: toms-h2
+    title: 'Tom’s 3D: Review, BQ’s Hephestos 2'
+    url: https://toms3d.org/2016/02/14/review-bqs-hephestos-2/
+    kind: review
+    date: '2016-02-14'
+    note: Read 2026-12-24. The reviewer worked for bq’s education team at the time and says so.
+  - id: toms-h2-build
+    title: 'Tom’s 3D: Unboxing & Build, the (beta) BQ Hephestos 2'
+    url: https://toms3d.org/2015/11/21/unboxing-build-the-beta-bq-hephestos-2-and-a-note-on-neutrality/
+    kind: review
+    date: '2015-11-21'
+    note: Read 2026-12-24.
+  - id: hephestos-2-page
+    title: 'bq.com: Hephestos 2 (archived 20 April 2017)'
+    url: https://web.archive.org/web/20170420182252/https://www.bq.com/en/hephestos-2
+    kind: manufacturer
+    date: '2017-04-20'
+    note: Read 2026-12-24.
+  - id: richrap-h2
+    title: 'RichRap: Building and using the BQ Hephestos Version 2 3DPrinter'
+    url: https://richrap.blogspot.com/2016/01/building-and-using-bq-hephestos-version.html
+    kind: review
+    date: '2016-01-11'
+    note: Read 2026-12-24. About a unit from before production.

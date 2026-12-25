@@ -1,0 +1,111 @@
+id: h800-plus
+brand: afinia
+name: H800+
+tagline: H800 with Wi-Fi and restart after a power cut
+summary: The update of the H800, with the same build size. It added Wi-Fi, restart after a power cut, a pause when
+  the filament runs out, and settings for nozzle and platform temperature. The print head and the gantry were also
+  changed.
+released:
+  confidence: needs-source
+  note: The sell sheet was captured on 22 September 2017 and Afinia’s site listed the H800+ in December 2016. No launch
+    notice was found.
+price:
+  confidence: needs-source
+  note: Looked at Afinia’s pages, sell sheets and manuals.
+predecessor: h800
+kinematics: other
+kinematics_note: How the axes move is not confirmed.
+frame: Closed case
+key_facts:
+  - value: 255 × 205 × 205
+    label: build volume, mm
+  - value: 0.10 mm
+    label: finest layer
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 255
+      y: 205
+      z: 205
+    display: 255 × 205 × 205 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sheet-h800p
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+      - sheet-h800p
+  bed_levelling:
+    value: Fully automatic levelling and nozzle height check
+    confidence: sourced
+    sources:
+      - sheet-h800p
+  nozzle:
+    confidence: needs-source
+    note: Looked at Afinia’s pages, sell sheets and manuals.
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS, PLA, PC, PETG or flexible
+    unit: mm
+    confidence: sourced
+    sources:
+      - sheet-h800p
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at Afinia’s pages, sell sheets and manuals.
+  max_bed_temp:
+    confidence: needs-source
+    note: Looked at Afinia’s pages, sell sheets and manuals.
+  layer_height:
+    value: 0.1
+    display: 0.10 to 0.40 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sheet-h800p
+  weight:
+    confidence: needs-source
+    note: The sell sheet prints “55 lbs (20 kg)”; the two do not match. Tiertime gives 20 kg for the UP Box+.
+  footprint:
+    value: 485 × 520 × 495 mm (W × D × H)
+    confidence: sourced
+    sources:
+      - sheet-h800p
+  connectivity:
+    value: USB and Wi-Fi
+    confidence: sourced
+    sources:
+      - sheet-h800p
+electronics:
+  psu:
+    value: 220 W, 110–220 V
+    confidence: sourced
+    sources:
+      - sheet-h800p
+workflow:
+  - step: Slicer
+    text: The printer came with Afinia’s own software, which slices and sends the job. We could not open Afinia’s
+      live site to check that it is still offered.
+    alive: true
+  - step: Printing
+    text: The computer sends the job over USB or Wi-Fi. The printer then works on its own.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sheet-h800p
+    title: Afinia H800+ sell sheet (PDF, archived 22 September 2017)
+    url: https://web.archive.org/web/20170922234738/http://afinia.com/wp-content/uploads/Afinia-H800plus-web.pdf
+    kind: manufacturer
+    date: '2017-09-22'
+    note: Read 2026-12-24.
+  - id: news-h800
+    title: 'Afinia: Introducing the New Afinia H800 3D Printer (archived 3 December 2016)'
+    url: https://web.archive.org/web/20161203064555/http://afinia.com:80/afinia-h800-3d-printer/
+    kind: manufacturer
+    date: '2015-01-02'
+    note: Read 2026-12-24.

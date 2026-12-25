@@ -1,0 +1,203 @@
+id: sigma
+brand: bcn3d
+name: Sigma
+aliases:
+  - BCN3D Sigma (2015)
+tagline: Two print heads that move on their own
+summary: The first BCN3D Sigma, from 2015. Each of its two print heads has its own X carriage, and the idle one parks
+  at the side, so no plastic drips on the print. It has a heated glass bed the size of an A4 sheet, takes 3 mm filament
+  and is open hardware. Ribbon cables broke in Make’s 2016 test.
+released:
+  value: 2015
+  display: '2015'
+  confidence: sourced
+  sources:
+    - 3dp-r17
+    - richrap
+price:
+  confidence: disputed
+  values:
+    - value: 1795
+      display: €1,795
+      sources:
+        - page-2015
+      note: The maker’s shop, October 2015.
+    - value: 2695
+      display: US$2,695
+      sources:
+        - mk-sigma
+      note: November 2016.
+  note: Two currencies, a year apart.
+successor: sigma-r17
+kinematics: cartesian-bed-z
+kinematics_note: 'Read from a review of the R17, which has the same frame size and layout. The Y rails and the bed’s
+  Z rods are described in Tom’s 3D’s review of the R17: the long bed rides on two rods on the Z axis.'
+frame: Aluminium
+key_facts:
+  - value: 210 × 297 × 210
+    label: build volume, mm
+  - value: '2'
+    label: print heads that move on their own
+  - value: US$2,695
+    label: price in 2016
+flags:
+  open_hardware: full
+  open_hardware_note: Drawings and electronics are on the maker’s GitHub. Make gives the licence as CERN OHL v1.2.
+specs:
+  build_volume:
+    value:
+      x: 210
+      y: 297
+      z: 210
+    display: 210 × 297 × 210 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2015
+      - mk-sigma
+  bed:
+    value: Heated glass
+    confidence: sourced
+    sources:
+      - mk-sigma
+  bed_levelling:
+    confidence: needs-source
+    note: Not stated in the pages read for this version. The R17 has a guided manual routine.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2015
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2015
+      - mk-sigma
+    note: The maker gives 2.85 mm for the R19.
+  extruder:
+    value: Two print heads on separate X carriages (IDEX); the idle one parks at the side. Bowden
+    confidence: sourced
+    sources:
+      - page-2015
+      - mk-sigma
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 290
+        display: 290 °C
+        sources:
+          - mk-sigma
+      - value: 315
+        display: 315 °C
+        sources:
+          - page-2015
+        note: The same page also says up to 280 °C for hours.
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 100
+        display: 100 °C
+        sources:
+          - mk-sigma
+          - gh-electronics
+      - value: 110
+        display: 110 °C
+        sources:
+          - page-2015
+  layer_height:
+    value: 0.05
+    display: 0.05 mm at the least
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2015
+  footprint:
+    value: 460 × 446 × 680 mm
+    confidence: sourced
+    sources:
+      - page-2015
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+      - mk-sigma
+      - gh-electronics
+      - page-2015
+electronics:
+  mainboard:
+    value: BCN3D Electronics v1, with separate driver boards
+    confidence: sourced
+    sources:
+      - page-2015
+      - gh-electronics
+  drivers:
+    value: DRV8825, on small boards beside each motor
+    confidence: sourced
+    sources:
+      - gh-electronics
+  psu:
+    value: 24 V DC
+    confidence: sourced
+    sources:
+      - gh-electronics
+  display:
+    value: Colour touchscreen
+    confidence: sourced
+    sources:
+      - mk-sigma
+      - gh-electronics
+electronics_note: Flat ribbon cables carry the wiring. In Make’s test those to the X motor and the end stop broke.
+firmware:
+  mainboard:
+    name: Marlin 1.01, BCN3D version
+    confidence: sourced
+    sources:
+      - page-2015
+      - mk-sigma
+workflow:
+  - step: Slicer
+    text: BCN3D Cura, the maker’s version of Cura, or Simplify3D. The G-code runs on Marlin, so other slicers can
+      be set up for it too.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-r17
+    title: '3DPrint.com: BCN3D and MatterHackers Proudly Unveil the New and Improved Sigma R17 3D Printer'
+    url: https://3dprint.com/164304/bcn3d-matterhackers-sigma-r17/
+    kind: review
+    date: '2017-02-08'
+    note: Read 2026-12-24.
+  - id: richrap
+    title: 'RichRap: BCN3D Technologies SIGMA 3D Printer review and thoughts'
+    url: https://richrap.blogspot.com/2015/10/disruptive-from-reprap-students-to.html
+    kind: review
+    date: '2015-10-17'
+    note: Read 2026-12-24.
+  - id: page-2015
+    title: 'bcn3dtechnologies.com: BCN3D Sigma (archived 19 October 2015)'
+    url: https://web.archive.org/web/20151019100735/http://www.bcn3dtechnologies.com:80/en/catalog/bcn3d-sigma
+    kind: manufacturer
+    date: '2015-10-19'
+    note: Read 2026-12-24.
+  - id: mk-sigma
+    title: 'Make: BCN3D Sigma'
+    url: https://makezine.com/products/3dprinters/bcn3d-sigma/
+    kind: review
+    date: '2016-11-07'
+    note: Read 2026-12-24.
+  - id: gh-electronics
+    title: 'GitHub: BCN3D/BCN3DSigma-Electronics'
+    url: https://github.com/BCN3D/BCN3DSigma-Electronics
+    kind: manufacturer
+    note: Read 2026-12-24.

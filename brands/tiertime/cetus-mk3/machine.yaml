@@ -1,0 +1,166 @@
+id: cetus-mk3
+brand: tiertime
+name: Cetus MK3
+aliases:
+  - Cetus MKIII
+tagline: The third Cetus, with limit switches and an optional heated plate
+summary: The third Cetus, reviewed in early 2019. It keeps the linear rails and the 180 mm cube. The coated aluminium
+  plate is not heated as standard. An extension board, a heated platform and a levelling probe were sold as add-ons.
+  The three nozzles are 0.2, 0.4 and 0.6 mm.
+released:
+  confidence: needs-source
+  note: Tiertime’s help pages for it start on 6 March 2019 and a review of a pre-production unit went up on 23 April
+    2019. No launch notice was found.
+price:
+  confidence: needs-source
+  note: Not in the reviews or help pages read.
+variants:
+  - id: extended
+    name: Extended
+    differences: Tiertime’s help page shows a standard and an extended version.
+    sources:
+      - mk3-parts
+  - id: heated-platform
+    name: Heated platform
+    differences: Maker’s add-on, up to 100 °C. Needs the extension board and the 220 W supply.
+    sources:
+      - cetus-mk3-review
+      - mk3-bed
+predecessor: cetus-mk2
+successor: cetus-2
+kinematics: cartesian-bed-y
+frame: Aluminium extrusions and linear rail modules
+key_facts:
+  - value: 180 × 180 × 180
+    label: build volume, mm
+  - value: 0.2, 0.4, 0.6 mm
+    label: nozzles in the box
+  - value: 0.05 mm
+    label: finest layer
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 180
+      y: 180
+      z: 180
+    display: 180 × 180 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+  bed:
+    value: Coated 3 mm aluminium, not heated
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+      - cetus-mk3-pre
+  bed_levelling:
+    value: With help from the software
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+  nozzle:
+    value: 0.4
+    display: 0.2, 0.4 and 0.6 mm, all supplied
+    unit: mm
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+      - cetus-mk3-pre
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+      - cetus-mk3-pre
+  max_bed_temp:
+    value: 100
+    display: 100 °C, with the optional heated platform
+    unit: °C
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+  max_hotend_temp:
+    confidence: needs-source
+    note: Not in the reviews or help pages read.
+  homing:
+    value: Limit switches on X, Y and Z
+    confidence: sourced
+    sources:
+      - mk2-mk3
+      - mk3-parts
+  layer_height:
+    value: 0.05
+    display: 0.05 to 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+  weight:
+    value: 12.1 lb (about 5.5 kg)
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+    note: The review does not say if this is with the packing. The first Cetus was given as 3.2 kg.
+  connectivity:
+    value: USB and Wi-Fi
+    confidence: sourced
+    sources:
+      - cetus-mk3-review
+      - cetus-mk3-pre
+electronics:
+  psu:
+    value: 90 W; 220 W (24 V, 9.16 A) for the heated platform
+    confidence: sourced
+    sources:
+      - mk3-bed
+workflow:
+  - step: Slicer
+    text: Tiertime names UP Studio. Its software page still offers UP Studio 2 and 3; we did not check which printers
+      each one runs.
+    alive: true
+  - step: Printing
+    text: The computer sends the job over USB or Wi-Fi. The printer then works on its own.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk3-parts
+    title: 'Tiertime Help Center: Cetus MKIII Parts Introduction (archived 16 July 2019)'
+    url: https://web.archive.org/web/20190716183122/https://support.tiertime.com/hc/en-us/articles/360016297274-1-Cetus-MKIII-3D-Printer-Parts-Introduction-
+    kind: manufacturer
+    date: '2019-03-06'
+    note: Read 2026-12-24.
+  - id: cetus-mk3-review
+    title: 'cetus3d.com: Cetus 3D Printer Review, about the MKIII (archived 17 July 2019)'
+    url: https://web.archive.org/web/20190717043029/https://www.cetus3d.com/cetus-3d-printer-review/
+    kind: review
+    date: '2019-04-19'
+    note: Read 2026-12-24. A review that the maker put on its own site.
+  - id: mk3-bed
+    title: 'Tiertime Help Center: Heated Build Platform for Cetus MK3 (archived 17 July 2019)'
+    url: https://web.archive.org/web/20190717144228/https://support.tiertime.com/hc/en-us/articles/360023857753-Chapter-5-Installation-Guide-of-Heated-Build-Platform-for-Cetus-MK3
+    kind: manufacturer
+    date: '2019-06-12'
+    note: Read 2026-12-24.
+  - id: cetus-mk3-pre
+    title: 'cetus3d.com: Cetus MK3 3D Printer Review, pre-production unit (archived 17 July 2019)'
+    url: https://web.archive.org/web/20190717042052/https://www.cetus3d.com/cetus-mk3-3d-printer-review/
+    kind: review
+    date: '2019-04-23'
+    note: Read 2026-12-24. An owner review that the maker put on its own site.
+  - id: mk2-mk3
+    title: 'Tiertime Help Center: Cetus MK2 to MK3 Upgrade (archived 20 August 2019)'
+    url: https://web.archive.org/web/20190820071305/https://support.tiertime.com/hc/en-us/articles/360030375953-Cetus-MK2-to-MK3-Upgrade
+    kind: manufacturer
+    date: '2019-08-02'
+    note: Read 2026-12-24.

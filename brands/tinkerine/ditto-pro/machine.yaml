@@ -1,0 +1,188 @@
+id: ditto-pro
+brand: tinkerine
+name: DittoPro
+aliases:
+  - Ditto Pro
+  - DittoPro-R
+tagline: White composite C-frame with a quick-release glass bed
+summary: The smoother follower of the Ditto+, launched in May 2014. White aluminium composite replaces the plywood,
+  and a glass plate with a quick release replaces the fabric bed. It is still not heated and made for PLA. Make gave
+  it the fourth highest score for print quality in its 2014 test. The DittoPro-R adds Wi-Fi and a wear-resistant extruder.
+released:
+  value: 2014-05
+  display: May 2014
+  confidence: sourced
+  sources:
+    - 3dpi-pro
+price:
+  confidence: disputed
+  values:
+    - value: 1899
+      display: US$1,899
+      sources:
+        - mk-pro
+      note: '2014.'
+    - value: 2499
+      display: CA$2,499
+      sources:
+        - page-pro
+      note: Maker’s Canadian shop, 2020. The DittoPro-R was CA$3,499.
+  note: The two prices are in different currencies.
+variants:
+  - id: r
+    name: DittoPro-R
+    differences: Prints over Wi-Fi, takes abrasive filament and notices when the filament ends. It adds a BCM2837
+      processor and DRV8825 drivers.
+    sources:
+      - page-pro
+predecessor: ditto-plus
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at two reviews by Make, a news report and the maker’s
+  shop page.
+frame: White aluminium composite panels, C-shaped
+key_facts:
+  - value: 215 × 165 × 220
+    label: build volume, mm (maker)
+  - value: 10 kg
+    label: weight
+  - value: RAMPS 1.4
+    label: electronics
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists it as not open.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 215
+          y: 165
+          z: 220
+        display: 215 × 165 × 220 mm
+        sources:
+          - page-pro
+        note: The maker’s page of 2020.
+      - value:
+          x: 225
+          y: 165
+          z: 205
+        display: 225 × 165 × 205 mm
+        sources:
+          - 3dpi-pro
+        note: At launch.
+      - value:
+          x: 220
+          y: 165
+          z: 220
+        display: 220 × 165 × 220 mm
+        sources:
+          - mk-pro
+        note: Make’s table. Make’s text says 215 × 160 × 205 mm.
+  bed:
+    value: Glass with a quick release, not heated
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+      - mk-pro
+  bed_levelling:
+    value: By hand, guided by the printer
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  nozzle:
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-pro
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-pro
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at two reviews by Make, a news report and the maker’s shop page.
+  layer_height:
+    value: 0.05–0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-pro
+  weight:
+    value: 10
+    display: 10 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-pro
+  footprint:
+    value: 370 × 390 × 436 mm
+    confidence: sourced
+    sources:
+      - page-pro
+  connectivity:
+    value: SD card; Wi-Fi and USB on the DittoPro-R
+    confidence: sourced
+    sources:
+      - page-pro
+    note: The page lists the values of both models side by side.
+electronics:
+  mainboard:
+    value: RAMPS 1.4
+    confidence: sourced
+    sources:
+      - page-pro
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+      - page-pro
+  drivers:
+    value: A4988
+    confidence: sourced
+    sources:
+      - page-pro
+    note: The DittoPro-R also has DRV8825 drivers.
+  display:
+    value: LCD
+    confidence: sourced
+    sources:
+      - mk-pro
+  psu:
+    value: 12 V, 15 A
+    confidence: sourced
+    sources:
+      - page-pro
+workflow:
+  - step: Slicer
+    text: Tinkerine Suite, the maker’s program with CuraEngine inside.
+    alive: true
+  - step: Printing
+    text: From an SD card. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-pro
+    title: '3D Printing Industry: Tinkerine’s DittoPro says ditto to sleek 3D printer upgrades'
+    url: https://3dprintingindustry.com/news/tinkerines-dittopro-says-ditto-sleek-3d-printer-upgrades-26845/
+    kind: review
+    date: '2014-05-05'
+    note: Read 2026-12-24.
+  - id: mk-pro
+    title: 'Make: Review, Ditto Pro 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/ditto-pro-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.
+  - id: page-pro
+    title: 'tinkerine.com store: DittoPro (archived 21 September 2020)'
+    url: https://web.archive.org/web/20200921151759/https://store-ca.tinkerine.com/products/dittopro
+    kind: manufacturer
+    date: '2020-09-21'
+    note: Read 2026-12-24.

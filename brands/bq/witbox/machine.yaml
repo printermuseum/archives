@@ -1,0 +1,146 @@
+id: witbox
+brand: bq
+name: Witbox
+tagline: Closed steel box with a lock and an A4 print area
+summary: The first bq printer, from 2013. A ready-built closed cabinet with a door that locks, made to be stacked,
+  with an unheated A4-size bed. It cost €1,390. bq first published the design with a licence that ruled out commercial
+  use, and in January 2015 changed it to CC BY-SA. It also said it would give up its patent application.
+released:
+  value: 2013
+  display: '2013'
+  confidence: sourced
+  sources:
+    - fab-witbox
+price:
+  value: 1390
+  display: €1,390
+  unit: EUR
+  confidence: sourced
+  sources:
+    - witbox-page
+successor: witbox-2
+kinematics: other
+kinematics_note: How the axes move is not stated. Looked at the maker’s page and Fabbaloo’s report.
+frame: Closed cabinet with a locking door
+key_facts:
+  - value: 297 × 210 × 200
+    label: build volume, mm
+  - value: €1,390
+    label: price
+  - value: CC BY-SA
+    label: design licence
+flags:
+  open_hardware: full
+  open_hardware_note: Design files are on GitHub under CC BY-SA 4.0.
+  maker_closed: bq ceased operations in 2021
+specs:
+  build_volume:
+    value:
+      x: 297
+      y: 210
+      z: 200
+    display: 297 × 210 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - witbox-page
+  bed:
+    confidence: needs-source
+    note: The maker’s page names no heater. That it was sold with a cold bed was not confirmed.
+  bed_levelling:
+    value: By hand, at three points with springs
+    confidence: sourced
+    sources:
+      - witbox-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - witbox-page
+  filament:
+    confidence: needs-source
+    note: Not in the text of the page read. The Witbox 2 takes 1.75 mm.
+  extruder:
+    value: Single, designed by bq. The filament is fed through a PTFE tube inside the cabinet
+    confidence: sourced
+    sources:
+      - witbox-page
+  layer_height:
+    value: 0.1–0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - witbox-page
+  footprint:
+    value: 505 × 388 × 450 mm
+    confidence: sourced
+    sources:
+      - witbox-page
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+      - witbox-page
+electronics:
+  mainboard:
+    value: RAMPS 1.4
+    confidence: sourced
+    sources:
+      - witbox-page
+  display:
+    value: LCD with a push-button dial
+    confidence: sourced
+    sources:
+      - witbox-page
+  psu:
+    value: 348 W
+    confidence: sourced
+    sources:
+      - witbox-page
+firmware:
+  mainboard:
+    name: Marlin, set up by bq
+    confidence: sourced
+    sources:
+      - witbox-page
+workflow:
+  - step: Slicer
+    text: Cura or Slic3r, both named by the maker. Any slicer that makes G-code for Marlin can be set up.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fab-witbox
+    title: 'Fabbaloo: The WitBox 3D Printer (archived 8 December 2013)'
+    url: https://web.archive.org/web/20131208165934/http://fabbaloo.com:80/blog/2013/11/19/the-witbox-3d-printer.html
+    kind: review
+    date: '2013-11-19'
+    note: Read 2026-12-24.
+  - id: witbox-page
+    title: 'bqreaders.com: Witbox (archived 12 January 2014)'
+    url: https://web.archive.org/web/20140112072553/http://www.bqreaders.com:80/gb/products/witbox.html
+    kind: manufacturer
+    date: '2014-01-12'
+    note: Read 2026-12-24.
+  - id: gh-witbox
+    title: 'GitHub: bq/witbox'
+    url: https://github.com/bq/witbox
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: licence-post
+    title: 'DIWO, bq: Witbox rights released with CC BY-SA licence (archived 14 January 2015)'
+    url: https://web.archive.org/web/20150114213502/http://diwo.bq.com:80/en/witbox-rights-released-with-cc-by-sa-licence/
+    kind: manufacturer
+    date: '2015-01-07'
+    note: Read 2026-12-24.
+  - id: toms-witbox
+    title: 'Tom’s 3D: Honest review, the bq Witbox'
+    url: https://toms3d.org/2015/01/23/honest-review-the-bq-witbox-disclaimer/
+    kind: review
+    date: '2015-01-23'
+    note: Read 2026-12-24. The written part was read. The video was not watched.

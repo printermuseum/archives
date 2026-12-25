@@ -1,0 +1,154 @@
+id: beethefirst
+brand: beeverycreative
+name: BEETHEFIRST
+aliases:
+  - BeeTheFirst
+  - BTF
+tagline: Portuguese printer shaped like a picture frame, 14 cm deep
+summary: 'A slim, ready-built printer from Portugal with a metal and acrylic case only 14 cm deep. It prints PLA at
+  190 × 135 × 125 mm on a magnetic plate that is not heated. There are no buttons or screen: BeeSoft on a computer
+  does everything, and the cable can come out once a print runs. The BEETHEFIRST+ of 2015 came after it.'
+released:
+  confidence: needs-source
+  note: Looked at the maker’s page of 2014, two reviews by Make and three news articles. It was shown at the 3D Printshow
+    in London in 2013 and was shipping by February 2014.
+price:
+  confidence: disputed
+  values:
+    - value: 1618
+      display: €1,618
+      sources:
+        - 3dpi-price
+        - page-2014
+      note: From February 2014; the maker’s page adds taxes. It was €1,805 before.
+    - value: 2172
+      display: US$2,172
+      sources:
+        - mk-first
+      note: Price as tested by Make.
+  note: The two prices are in different currencies.
+successor: beeinschool
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s page of 2014, two reviews by Make and three
+  news articles.
+frame: Metal and acrylic
+key_facts:
+  - value: 190 × 135 × 125
+    label: build volume, mm
+  - value: 14 cm
+    label: depth of the case
+  - value: 9.5 kg
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the hardware as closed. The program BeeSoft (GPL 2) and the firmware (GPL 3) are
+    open.
+specs:
+  build_volume:
+    value:
+      x: 190
+      y: 135
+      z: 125
+    display: 190 × 135 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2014
+      - mk-first
+      - 3dpi-price
+  bed:
+    confidence: disputed
+    values:
+      - value: Polycarbonate
+        sources:
+          - page-2014
+      - value: Acrylic
+        sources:
+          - mk-first
+    note: Both describe the same plate, which is not heated. Make says it is held by magnets.
+  bed_levelling:
+    value: By hand, with knobs
+    confidence: sourced
+    sources:
+      - mk-first
+  nozzle:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2014, two reviews by Make and three news articles.
+  filament:
+    value: 1.75
+    display: 1.75 mm, PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-2014
+      - 3dpi-price
+    note: Make says it takes only the maker’s own PLA and does not let the user set the temperature.
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2014, two reviews by Make and three news articles.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.05–0.3 mm
+        sources:
+          - page-2014
+      - value: 0.1–0.3 mm
+        sources:
+          - 3dpi-price
+  weight:
+    value: 9.5
+    display: 9.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-2014
+  footprint:
+    value: 400 × 400 × 140 mm
+    confidence: sourced
+    sources:
+      - page-2014
+  connectivity:
+    value: USB; Wi-Fi with the BeeConnect box
+    confidence: sourced
+    sources:
+      - page-2014
+      - mk-first
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2014, two reviews by Make and three news articles. The company made the R2C2
+      controller before the printer, but no source says it is inside.
+  display:
+    value: None
+    confidence: sourced
+    sources:
+      - mk-first
+workflow:
+  - step: Slicer
+    text: BeeSoft, the maker’s open-source program. It slices, guides the levelling and runs the printer.
+    alive: true
+  - step: Printing
+    text: Started from BeeSoft over USB. The cable can then be pulled out.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-price
+    title: '3D Printing Industry: BEETHEFIRST desktop 3D printer drops prices'
+    url: https://3dprintingindustry.com/news/beethefirst-desktop-3d-printer-drops-prices-23222/
+    kind: review
+    date: '2014-02-04'
+    note: Read 2026-12-24.
+  - id: page-2014
+    title: 'beeverycreative.com: BEETHEFIRST (archived 8 December 2014)'
+    url: https://web.archive.org/web/20141208011653/http://beeverycreative.com:80/beethefirst/
+    kind: manufacturer
+    date: '2014-12-08'
+    note: Read 2026-12-24.
+  - id: mk-first
+    title: 'Make: Review, BeeTheFirst 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/beethefirst-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.

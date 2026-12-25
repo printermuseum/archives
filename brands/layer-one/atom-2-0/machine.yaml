@@ -1,0 +1,162 @@
+id: atom-2-0
+brand: layer-one
+name: Atom 2.0
+aliases:
+  - ATOM 2.0
+tagline: Stiff black delta kit from Taiwan with magnetic joints
+summary: A delta printer 76 cm tall, sold as a kit for US$1,699. Carbon rods hold the head with magnets, so it comes
+  off quickly. Tom’s 3D and Make both praised its prints. A heated bed, dual head and laser were extras or planned.
+  Tom’s 3D found an 8-bit board, a plain text screen and a mains socket without earth in the heated bed kit.
+released:
+  confidence: needs-source
+  note: Looked at the reviews by Make and Tom’s 3D and a news report. It was reviewed in September 2016.
+price:
+  value: 1699
+  display: US$1,699
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-atom
+    - toms-atom
+  note: Without the heated bed.
+successor_note: The Atom 2.5 EX, with two filaments into one nozzle, followed in November 2016.
+kinematics: delta
+frame: Metal, with aluminium corner covers as an extra
+key_facts:
+  - value: 220 × 320 mm
+    label: round build volume
+  - value: US$1,699
+    label: price as a kit
+  - value: 0.05 mm
+    label: layers that printed well
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists it as not open. Tom’s 3D found the source of one part, the effector.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 320
+    display: 220 mm diameter × 320 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-atom
+      - mk-atom
+  bed:
+    value: Glass, not heated; heated bed as an extra
+    confidence: sourced
+    sources:
+      - mk-atom
+      - toms-atom
+  bed_levelling:
+    confidence: needs-source
+    note: Looked at the reviews by Make and Tom’s 3D and a news report.
+  nozzle:
+    confidence: needs-source
+    note: Looked at the reviews by Make and Tom’s 3D and a news report.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-atom
+  extruder:
+    value: Bowden, with an aluminium drive gear
+    confidence: sourced
+    sources:
+      - toms-atom
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-atom
+  max_bed_temp:
+    value: 100
+    display: 100 °C, with the extra heated bed
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-atom
+  max_speed:
+    value: 200
+    display: 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - toms-atom
+    note: Tom’s 3D tried it and wrote that it coped mostly well.
+  layer_height:
+    value: 0.05–0.25 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - toms-atom
+    note: The range the reviewer found to work reliably.
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+      - mk-atom
+electronics:
+  mainboard:
+    value: 8-bit board with the Atom name
+    confidence: sourced
+    sources:
+      - toms-atom
+    note: The reviewer thinks it is based on an MKS board.
+  drivers:
+    value: Allegro
+    confidence: sourced
+    sources:
+      - toms-atom
+    note: The type is not named.
+  display:
+    value: Text LCD with a knob
+    confidence: sourced
+    sources:
+      - mk-atom
+      - toms-atom
+  psu:
+    value: External brick; a larger Mean Well supply with the heated bed
+    confidence: sourced
+    sources:
+      - toms-atom
+electronics_note: 'Tom’s 3D (September 2016): in the heated bed kit the mains socket came without its earth pin connected,
+  so the metal frame tingled to the touch. The heated bed is switched by a solid state relay, not by the board. Tinned
+  wires sit in screw clamps.'
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - mk-atom
+workflow:
+  - step: Building
+    text: A detailed manual; the reviewer expects 5 to 10 hours.
+    alive: true
+  - step: Slicer
+    text: KISSlicer or Cura, with profiles for PLA from the maker.
+    alive: true
+  - step: Printing
+    text: From an SD card. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-atom
+    title: 'Make: Atom 2.0'
+    url: https://makezine.com/products/3dprinters/atom-2-0/
+    kind: review
+    date: '2016-11-07'
+    note: Read 2026-12-24.
+  - id: toms-atom
+    title: 'Tom’s 3D: Stealth black, the Layer One Atom 2.0 delta 3D printer review'
+    url: https://toms3d.org/2016/09/10/stealth-black-the-layer-one-atom-2-0-delta-3d-printer-review/
+    kind: review
+    date: '2016-09-10'
+    note: Read 2026-12-24.
