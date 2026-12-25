@@ -69,6 +69,30 @@ parts:
   - had-aero
   - tpi-aero
   - e3dabout
+- id: titan-aqua
+  name: Titan Aqua
+  summary: 'The Titan Aero cooled with water, for printers with a heated or closed chamber.'
+  released: '2017-12-20'
+  released_note: 'Date in the address of E3D''s first post. E3D''s history page also says December 2017.'
+  based_on:
+  - name: Titan Aero
+    part: e3d/titan-aero
+    sources:
+    - water
+  facts:
+  - label: Cooling
+    value: 'Water through the metal body, which also cools the motor'
+    sources:
+    - water
+  - label: Nozzle and block
+    value: 'v6 parts'
+    sources:
+    - water
+  note: 'E3D stopped supporting it in June 2021.'
+  sources:
+  - water
+  - e3dabout
+  - legacy
 - id: hemera
   name: Hemera
   aliases:
@@ -99,6 +123,52 @@ parts:
   - hem
   - e3dabout
   - tomhem
+- id: revo-hemera
+  name: Revo Hemera
+  summary: 'The Hemera with a new heat sink that takes Revo nozzles. Owners of the first Hemera could buy the parts to change theirs.'
+  known_by: '2022-01-28'
+  released_note: 'On that day E3D listed it for order ahead of delivery.'
+  based_on:
+  - name: Hemera
+    part: e3d/hemera
+    sources:
+    - cold
+  - name: Revo
+    sources:
+    - cold
+  facts:
+  - label: Push
+    value: 'Up to 120 N'
+    sources:
+    - cold
+  note: 'No longer made.'
+  sources:
+  - cold
+- id: revo-hemera-xs
+  name: Revo Hemera XS
+  summary: 'A Hemera with a thinner motor: lighter and shorter, for Revo or v6 nozzles.'
+  released: '2022-05-30'
+  based_on:
+  - name: Revo Hemera
+    part: e3d/revo-hemera
+    sources:
+    - xs
+  facts:
+  - label: Weight
+    value: '92 g less than a Hemera'
+    sources:
+    - xs
+  - label: Length
+    value: '11 mm shorter than a Hemera'
+    sources:
+    - xs
+  - label: Filament
+    value: '1.75 mm'
+    sources:
+    - xs
+  note: 'No longer made.'
+  sources:
+  - xs
 - id: roto
   name: Revo Roto
   summary: A 140 g extruder with a 3D printed metal heat sink, for Revo nozzles.
@@ -198,3 +268,27 @@ sources:
   kind: manufacturer
   date: '2019-11-29'
   note: Read 2026-12-24.
+- id: water
+  title: 'E3D: Water is cool (Titan Aqua)'
+  url: https://e3d-online.com/blogs/news/water-is-cool-1
+  kind: manufacturer
+  date: '2017-12-20'
+  note: Read 2026-12-25, from the archive copy.
+- id: legacy
+  title: 'E3D: Time to say goodbye to some E3D classics'
+  url: https://e3d-online.com/blogs/news/e3dlegacyproducts
+  kind: manufacturer
+  date: '2021-06-16'
+  note: Read 2026-12-25, from the archive copy.
+- id: cold
+  title: 'E3D: Revo cold sides, everything you need to know'
+  url: https://e3d-online.com/blogs/news/revo-cold-sides
+  kind: manufacturer
+  date: '2022-01-28'
+  note: Read 2026-12-25, from the archive copy.
+- id: xs
+  title: 'E3D: Revo Hemera XS'
+  url: https://e3d-online.com/blogs/news/revo-hemera-xs
+  kind: manufacturer
+  date: '2022-05-30'
+  note: Read 2026-12-25, from the archive copy.

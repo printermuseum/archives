@@ -177,6 +177,55 @@ parts:
   sources:
   - chim
   - e3dabout
+- id: chimera-plus
+  name: Chimera+
+  summary: 'The second Chimera: two filaments and two nozzles, with one body for either air or water cooling parts.'
+  released: '2018-02-16'
+  released_note: 'Date in the address of E3D''s post.'
+  based_on:
+  - name: Chimera
+    part: e3d/chimera
+    sources:
+    - plus
+  facts:
+  - label: Nozzles
+    value: 'Two'
+    sources:
+    - plus
+  - label: Cooling
+    value: 'Air, or water as the Chimera Aqua'
+    sources:
+    - plus
+  note: 'E3D dropped its plan for a water-cooled v6 because the Chimera Aqua was smaller and cheaper. No longer made.'
+  sources:
+  - plus
+- id: cyclops-plus
+  name: Cyclops+
+  summary: 'The Cyclops with a new, lighter heater block that takes cartridge sensors and keeps heat away from the print.'
+  released: '2018-02-16'
+  released_note: 'Date in the address of E3D''s post.'
+  based_on:
+  - name: Cyclops
+    part: e3d/cyclops
+    sources:
+    - plus
+  facts:
+  - label: Nozzles
+    value: 'One, for two filaments'
+    sources:
+    - plus
+  - label: Cooling
+    value: 'Air, or water as the Cyclops Aqua'
+    sources:
+    - plus
+  - label: Filament paths
+    value: '2 mm further apart than on the first Cyclops'
+    sources:
+    - plus
+  note: 'Its heat sink and heater block don''t fit the first Cyclops. E3D put the Cyclops on its list of discontinued products in June 2021.'
+  sources:
+  - plus
+  - legacy
 - id: volcano
   name: Volcano
   summary: A longer heater block and nozzle that melt more plastic at once.
@@ -206,9 +255,9 @@ parts:
   name: SuperVolcano
   summary: The Volcano idea taken as far as E3D would go, for very large and fast prints. E3D gives it up to 11 times the
     flow of a v6.
-  released: '2018'
-  released_note: Year on E3D's history page. A later E3D post says 2019, and 3D Printing Industry reported the launch on
-    4 March 2019.
+  released: '2019-02-28'
+  released_note: Date in the address of E3D's launch post. 3D Printing Industry reported it on 4 March 2019. E3D's history
+    page says 2018.
   based_on:
   - name: Volcano
     part: e3d/volcano
@@ -224,6 +273,7 @@ parts:
   - e3dabout
   - flow
   - sv
+  - svblog
 - id: lite6
   name: E3D Lite6
   summary: A cheaper v6 with a PTFE liner. E3D priced it below many copies of its own hot end.
@@ -269,11 +319,35 @@ parts:
   - lulzbot/taz-pro
   - lulzbot/taz-pro-xt
   - ultibots/d300vs-plus
-  note: No longer made. A water-cooled version, the Titan Aqua, came out in December 2017 and is gone too.
+  note: No longer made.
   sources:
   - aero3
   - e3dabout
   - tomaero
+- id: titan-aqua
+  name: Titan Aqua
+  summary: 'The Titan Aero cooled with water, for printers with a heated or closed chamber.'
+  released: '2017-12-20'
+  released_note: 'Date in the address of E3D''s first post. E3D''s history page also says December 2017.'
+  based_on:
+  - name: Titan Aero
+    part: e3d/titan-aero
+    sources:
+    - water
+  facts:
+  - label: Cooling
+    value: 'Water through the metal body, which also cools the motor'
+    sources:
+    - water
+  - label: Nozzle and block
+    value: 'v6 parts'
+    sources:
+    - water
+  note: 'E3D stopped supporting it in June 2021.'
+  sources:
+  - water
+  - e3dabout
+  - legacy
 - id: hemera
   name: Hemera
   summary: The next all-in-one, with two driven gears gripping the filament. It was first shown as "Hermes".
@@ -322,6 +396,119 @@ parts:
   - revoew
   - pledge
   - e3dabout
+- id: revo-micro
+  name: Revo Micro
+  summary: 'The smallest Revo, and the smallest hot end E3D had made. It screws into the print head with one thread.'
+  released: '2021-09-28'
+  released_note: 'Date of the announcement. E3D was taking orders ahead of delivery in January 2022.'
+  based_on:
+  - name: Revo
+    part: e3d/revo
+    sources:
+    - cold
+  facts:
+  - label: Weight
+    value: 'Half of a v6'
+    sources:
+    - revo
+  - label: Mount
+    value: 'M12 x 1.5 thread'
+    sources:
+    - cold
+  - label: Fan
+    value: '5 V, with a small voltage board'
+    sources:
+    - cold
+  sources:
+  - revo
+  - cold
+  - revoew
+- id: revo-six
+  name: Revo Six
+  summary: 'A Revo with the height, width and mount of a v6, so it fits printers built for one.'
+  released: '2021-09-28'
+  released_note: 'Date of the Revo announcement. E3D was taking orders ahead of delivery in January 2022.'
+  based_on:
+  - name: Revo
+    part: e3d/revo
+    sources:
+    - cold
+  - name: E3D v6
+    part: e3d/v6
+    sources:
+    - cold
+  facts:
+  - label: Size and mount
+    value: 'Same as a v6'
+    sources:
+    - cold
+  sources:
+  - revo
+  - cold
+  - revoew
+- id: revo-hemera
+  name: Revo Hemera
+  summary: 'The Hemera with a new heat sink that takes Revo nozzles. Owners of the first Hemera could buy the parts to change theirs.'
+  known_by: '2022-01-28'
+  released_note: 'On that day E3D listed it for order ahead of delivery.'
+  based_on:
+  - name: Hemera
+    part: e3d/hemera
+    sources:
+    - cold
+  - name: Revo
+    part: e3d/revo
+    sources:
+    - cold
+  facts:
+  - label: Push
+    value: 'Up to 120 N'
+    sources:
+    - cold
+  note: 'No longer made.'
+  sources:
+  - cold
+- id: revo-hemera-xs
+  name: Revo Hemera XS
+  summary: 'A Hemera with a thinner motor: lighter and shorter, for Revo or v6 nozzles.'
+  released: '2022-05-30'
+  based_on:
+  - name: Revo Hemera
+    part: e3d/revo-hemera
+    sources:
+    - xs
+  facts:
+  - label: Weight
+    value: '92 g less than a Hemera'
+    sources:
+    - xs
+  - label: Length
+    value: '11 mm shorter than a Hemera'
+    sources:
+    - xs
+  - label: Filament
+    value: '1.75 mm'
+    sources:
+    - xs
+  note: 'No longer made.'
+  sources:
+  - xs
+- id: revo-cr
+  name: Revo CR
+  summary: 'A Revo that replaces the hot end of common Creality Ender and CR-10 printers without a firmware change.'
+  released: '2022-07-12'
+  based_on:
+  - name: Revo
+    part: e3d/revo
+    sources:
+    - cr
+  facts:
+  - label: Sensor
+    value: 'Same type as the original Creality one'
+    sources:
+    - cr
+  sources:
+  - cr
 - id: revo-voron
   name: Revo Voron
   summary: A Revo made to bolt straight into Voron printers. E3D published the heat sink's design files.
@@ -363,6 +550,83 @@ parts:
   - rhf
   - tomhf
   - fcore
+- id: revo-high-temperature
+  name: Revo High-Temperature
+  summary: 'A hotter lower half that fits most Revo hot ends, for engineering plastics.'
+  known_by: '2023-09-19'
+  released_note: 'First archived copy of E3D''s product page.'
+  based_on:
+  - name: Revo
+    part: e3d/revo
+    sources:
+    - rht
+  facts:
+  - label: Highest temperature
+    value: '400 °C or 500 °C, by heater'
+    sources:
+    - rht
+  - label: Heater
+    value: '24 V, 40 W or 65 W'
+    sources:
+    - rht
+  - label: Filament
+    value: '1.75 mm'
+    sources:
+    - rht
+  sources:
+  - rht
+  - rhtw
+- id: bambu-high-flow-obxidian
+  name: High Flow ObXidian for Bambu Lab
+  summary: 'A complete hot end for the Bambu Lab X1 and P1, made with Bambu Lab, with a high-flow insert and a hard coating.'
+  released: '2024-09-08'
+  released_note: 'Date E3D shows on its post.'
+  based_on:
+  - name: Revo High Flow
+    part: e3d/revo-high-flow
+    sources:
+    - bhf
+  facts:
+  - label: Flow
+    value: 'More than 60% above the original, as E3D states'
+    sources:
+    - bhf
+  - label: Nozzles
+    value: '0.4 and 0.6 mm at launch'
+    sources:
+    - bhf
+  - label: Heater block
+    value: 'Copper'
+    sources:
+    - bhf
+  note: 'A version for the A1 and A1 mini followed in 2025.'
+  sources:
+  - bhf
+  - e3dabout
+  - a1
+- id: bambu-diamondback
+  name: DiamondBack for Bambu Lab
+  summary: 'A complete Bambu Lab hot end with a diamond tip, for the most abrasive filaments.'
+  released: '2024-09-19'
+  released_note: 'Date E3D shows on its post.'
+  based_on:
+  - name: High Flow ObXidian for Bambu Lab
+    part: e3d/bambu-high-flow-obxidian
+    sources:
+    - dback
+  facts:
+  - label: Tip
+    value: 'Polycrystalline diamond'
+    sources:
+    - dback
+  - label: Price
+    value: '£125 or $160 before tax'
+    sources:
+    - dback
+  note: 'Approved and licensed by Bambu Lab, E3D says. A version for the A1 and A1 mini followed in 2025.'
+  sources:
+  - dback
+  - a1
 sources:
 - id: e3dabout
   title: 'E3D: About us'
@@ -529,3 +793,74 @@ sources:
   kind: manufacturer
   date: '2026-09-22'
   note: Read 2026-12-24.
+- id: plus
+  title: 'E3D: Taking Cyclops and Chimera to the next level'
+  url: https://web.archive.org/web/20180908211450/https://e3d-online.com/blog/2018/02/16/cyclops-chimera/
+  kind: manufacturer
+  date: '2018-02-16'
+  note: Read 2026-12-25, from the archive copy.
+- id: water
+  title: 'E3D: Water is cool (Titan Aqua)'
+  url: https://e3d-online.com/blogs/news/water-is-cool-1
+  kind: manufacturer
+  date: '2017-12-20'
+  note: Read 2026-12-25, from the archive copy.
+- id: legacy
+  title: 'E3D: Time to say goodbye to some E3D classics'
+  url: https://e3d-online.com/blogs/news/e3dlegacyproducts
+  kind: manufacturer
+  date: '2021-06-16'
+  note: Read 2026-12-25, from the archive copy.
+- id: cold
+  title: 'E3D: Revo cold sides, everything you need to know'
+  url: https://e3d-online.com/blogs/news/revo-cold-sides
+  kind: manufacturer
+  date: '2022-01-28'
+  note: Read 2026-12-25, from the archive copy.
+- id: xs
+  title: 'E3D: Revo Hemera XS'
+  url: https://e3d-online.com/blogs/news/revo-hemera-xs
+  kind: manufacturer
+  date: '2022-05-30'
+  note: Read 2026-12-25, from the archive copy.
+- id: cr
+  title: 'E3D: Revo CR for Creality 3D printers'
+  url: https://e3d-online.com/blogs/news/revo%E2%84%A2-cr-from-e3d-available-to-buy-now
+  kind: manufacturer
+  date: '2022-07-12'
+  note: Read 2026-12-25, from the archive copy.
+- id: rht
+  title: 'E3D: Revo High-Temperature Hotside'
+  url: https://e3d-online.com/products/revo-high-temperature-hotside
+  kind: manufacturer
+  note: Read 2026-12-25, from the archive copy.
+- id: rhtw
+  title: 'E3D: Revo High-Temperature Hotside (archived 2023-09-19)'
+  url: https://web.archive.org/web/20230919222704/https://e3d-online.com/products/revo-high-temperature-hotside
+  kind: manufacturer
+  date: '2023-09-19'
+  note: Only the date of the first archived copy was used.
+- id: bhf
+  title: 'E3D: Introducing High Flow ObXidian hot ends for Bambu Lab X1C, P1P and P1S'
+  url: https://e3d-online.com/blogs/news/introducing-e3d-bambu-hf-obxidian_hotend
+  kind: manufacturer
+  date: '2024-09-08'
+  note: Read 2026-12-25, from the archive copy.
+- id: dback
+  title: 'E3D: DiamondBack hot end for Bambu Lab X1C, P1P and P1S'
+  url: https://e3d-online.com/blogs/news/extreme-abrasion-resistance-introducing-the-e3d-diamondbakc-hotend-for-bambu-lab-x1c-p1p-p1s-3d-printers
+  kind: manufacturer
+  date: '2024-09-19'
+  note: Read 2026-12-25, from the archive copy.
+- id: a1
+  title: 'E3D: Unlock faster, stronger prints on your Bambu Lab A1 and A1 Mini'
+  url: https://e3d-online.com/blogs/news/unlock-faster-stronger-prints-on-your-bambu-lab-a1-a1-mini
+  kind: manufacturer
+  date: '2025-10-01'
+  note: Read 2026-12-25, from the archive copy.
+- id: svblog
+  title: 'E3D blog address of 28 February 2019: SuperVolcano'
+  url: https://e3d-online.com/blogs/news/finish-your-print-quicker-than-ever-before-the-supervolcano-has-erupted
+  kind: manufacturer
+  date: '2019-02-28'
+  note: Read 2026-12-25, from the archive copy.
