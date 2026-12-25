@@ -1,182 +1,222 @@
 id: rova3d
 brand: ord-solutions
-name: "RoVa3D"
-aliases: [ "MH3000 R2", "RoVa3D 5" ]
-predecessor: mh3000
-tagline: "Five materials in one print, liquid-cooled; Kickstarter, 2014"
-summary: "The second version of the MH3000. Its hot ends can hold five different temperatures, so one print can use five different plastics. The Kickstarter opened on 23 June 2014 and passed its CA$25,000 goal within days. The maker says it delivered every printer pledged and sold many hundreds more."
+name: RoVa3D
+aliases:
+  - MH3000 R2
+  - RoVa 3D
+tagline: Five materials in one print, each from its own water-cooled nozzle
+summary: The second version of the MH3000, with a flatter bed, pump control and light on the bed. It takes one to
+  five water-cooled nozzles. The Kickstarter campaign of June and July 2014 asked for CA$25,000, and press reports
+  say it raised more than five times that. The maker says it delivered every printer pledged for. The V in the name
+  is the Roman five.
 released:
-  confidence: needs-source
-  note: "First deliveries were promised for Christmas 2014. The maker’s site sold it by March 2015."
-discontinued:
-  value: "2019-03"
-  display: "Sold out by March 2019"
+  value: 2014
+  display: '2014'
   confidence: sourced
-  sources: [ sold-out ]
+  sources:
+    - ord-tpi14
+    - ord-3dp4
+  note: The campaign began on 23 June 2014. The first shipping date was not found.
 price:
-  value: 3695
-  display: "US$3,495 to US$3,695 in March 2015"
-  unit: "USD"
+  value: 1496
+  display: CA$1,496 with one extruder (first backers), up to CA$2,599 with five
+  unit: CAD
   confidence: sourced
-  sources: [ rova3d ]
-  note: "CA$1,496 to CA$2,599 on Kickstarter, by number of nozzles (3DPrint.com, June 2014)."
+  sources:
+    - ord-3dp2
+  note: In March 2015 the shop asked US$3,495 to US$3,695 with three to five nozzles.
+predecessor: mh3000
+successor: rova4d
 variants:
-  - id: three
-    name: "RoVa3D - 3"
-    differences: "Three nozzles, US$3,495."
-    sources: [ rova3d ]
-  - id: four
-    name: "RoVa3D - 4"
-    differences: "Four nozzles, US$3,595."
-    sources: [ rova3d ]
-  - id: five
-    name: "RoVa3D - 5"
-    differences: "Five nozzles, US$3,695."
-    sources: [ rova3d ]
+  - id: nozzles
+    name: One to five extruders
+    differences: Later the shop sold three to five nozzles, or packages with an enclosure.
+    sources:
+      - ord-3dp2
+      - ord-rova
   - id: developer
-    name: "Developer package"
-    differences: "Five nozzles, CoolMuscle closed-loop motors, enclosure and tablet, US$5,535."
-    sources: [ rova3d ]
+    name: Developer package
+    differences: Five nozzles and closed-loop Cool Muscle motors, US$5,535.
+    sources:
+      - ord-rova
 kinematics: other
-kinematics_note: "The head moves left and right. The bed moves forwards and back and goes down as the part grows. (RoVa3D manual.)"
-frame: "Anodised aluminium plates"
+kinematics_note: By the manual, the bed sits on the Y carriage and also moves down for each layer. The head moves
+  in X.
+frame: Anodised aluminium, stainless steel and injection-moulded ABS
 key_facts:
-  - value: "5"
-    label: nozzles
-  - value: "450 °C"
-    label: "hot end limit"
-  - value: "1,500"
-    label: "names sent to the contest, almost"
-flags:
-  open_hardware: unknown
+  - value: Up to 5
+    label: water-cooled nozzles
+  - value: 284 × 301 × 191
+    label: build volume, mm
+  - value: Over 5 times
+    label: its Kickstarter goal
 specs:
   build_volume:
-    value: { x: 284, y: 301, z: 191 }
-    display: "284 × 301 × 191 mm"
+    value:
+      x: 284
+      y: 301
+      z: 191
+    display: 284 × 301 × 191 mm
     unit: mm
     confidence: sourced
-    sources: [ manual ]
-    note: "Less when several nozzles are used."
-  nozzle:
-    value: "0.2, 0.35, 0.5, 0.7 or 1 mm"
-    confidence: sourced
-    sources: [ rova3d ]
-    note: "The manual lists 0.35 to 1 mm."
-  filament:
-    value: 1.75
-    display: "1.75 mm"
-    unit: mm
-    confidence: sourced
-    sources: [ manual ]
-  extruder:
-    value: "Up to five, Bowden, on the sides of the frame"
-    confidence: sourced
-    sources: [ rova3d ]
-  hotend:
-    value: "All-metal, liquid-cooled; three with thermistors, two with thermocouples"
-    confidence: sourced
-    sources: [ rova3d ]
-  max_hotend_temp:
-    value: 450
-    display: "450 °C"
-    unit: "°C"
-    confidence: sourced
-    sources: [ rova3d ]
+    sources:
+      - ord-guide
+      - ord-manual
+    note: More nozzles make the shared area smaller.
   bed:
-    value: "Heated, flat to 0.1 mm, covered with polyimide tape"
+    value: Heated aluminium, flat to 0.1 mm
     confidence: sourced
-    sources: [ rova3d, manual ]
+    sources:
+      - ord-rova
+      - ord-3dp1
   max_bed_temp:
     value: 125
-    display: "125 °C"
-    unit: "°C"
+    display: 125 °C
+    unit: °C
     confidence: sourced
-    sources: [ rova3d ]
+    sources:
+      - ord-rova
+      - ord-3dp1
   bed_levelling:
-    value: "By hand, with screws"
+    value: By hand, with screws under the bed; set at the factory
     confidence: sourced
-    sources: [ manual ]
-  homing:
-    value: "Optical end stops"
+    sources:
+      - ord-manual
+  nozzle:
+    value: 0.2, 0.35, 0.5, 0.7 or 1.0 mm
     confidence: sourced
-    sources: [ manual ]
+    sources:
+      - ord-guide
+      - ord-rova
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - ord-guide
+      - ord-manual
+  extruder:
+    value: Up to five Bowden extruders on the sides, with quick release
+    confidence: sourced
+    sources:
+      - ord-rova
+  hotend:
+    value: All-metal and water-cooled; the pump runs by itself during a print
+    confidence: sourced
+    sources:
+      - ord-rova
+      - ord-3dp1
+  max_hotend_temp:
+    value: 450
+    display: 450 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - ord-rova
   layer_height:
-    value: "0.025 to 1 mm"
+    value: 0.025
+    display: 0.025 to 1 mm
+    unit: mm
     confidence: sourced
-    sources: [ manual ]
-  connectivity:
-    value: "USB; SD card and tablet as an option"
+    sources:
+      - ord-guide
+  homing:
+    value: Optical sensors
     confidence: sourced
-    sources: [ rova3d, manual ]
+    sources:
+      - ord-manual
   weight:
-    unit: kg
-    confidence: disputed
-    values:
-      - value: 18.1
-        display: "18.1 kg"
-        sources: [ manual ]
-      - value: 29.5
-        display: "65 lb (29.5 kg)"
-        sources: [ shop-2015 ]
-        note: "The shop’s figure, which may be the shipping weight."
-  footprint:
-    value: "665 × 430 × 680 mm"
+    value: 18.1 kg
     confidence: sourced
-    sources: [ manual ]
-    note: "The feet stand on 280 × 381 mm."
+    sources:
+      - ord-guide
+  footprint:
+    value: 665 × 430 × 680 mm
+    confidence: sourced
+    sources:
+      - ord-guide
+      - ord-manual
+  connectivity:
+    value: USB; Wi-Fi controller and tablet as options
+    confidence: sourced
+    sources:
+      - ord-guide
 electronics:
   motion:
-    value: "NEMA 17 motors at 1/32 microstepping, or CoolMuscle closed-loop motors"
+    value: NEMA 17 motors with 1/32 microsteps; closed-loop Cool Muscle motors as an option
     confidence: sourced
-    sources: [ manual, rova3d ]
+    sources:
+      - ord-guide
   psu:
-    value: "115/240 V in, 12 V at up to 50 A out"
+    value: 12 V, 50 A at most
     confidence: sourced
-    sources: [ manual ]
-electronics_note: "The manual loads a ready-made firmware file with XLoader and does not name the firmware."
-workflow_note: "Slic3r with Pronterface, or Simplify3D. A 7 inch Windows 8 tablet was sold for printing without a computer."
+    sources:
+      - ord-guide
+  mainboard:
+    value: The maker’s own control board
+    confidence: sourced
+    sources:
+      - ord-3dp1
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+      - ord-manual
+    note: From the update command in the manual, which uses an MH3000 R1 file as its example.
+firmware:
+  mainboard:
+    name: Not named
+    confidence: needs-source
+    note: The manual loads a file called MH3000R1 - 5 Nozzle - V3.hex. It does not say what firmware it is.
 model:
   status: wanted
 sources:
-  - id: threed-rova3d
-    title: "3DPrint.com: the RoVa3D on Kickstarter"
-    url: "https://3dprint.com/7006/ord-solutions-rova3d-printer/"
+  - id: ord-rova
+    title: 'ordsolutions.com: RoVa3D (archived 5 March 2015)'
+    url: https://web.archive.org/web/20150305065930/http://ordsolutions.com:80/our-3d-printers/rova3d/
+    kind: manufacturer
+    date: '2015-03-05'
+    note: Read 2026-12-25.
+  - id: ord-manual
+    title: 'ORD Solutions: RoVa3D user manual, revision B (archived 28 October 2015)'
+    url: https://web.archive.org/web/20151028011508/http://www.ordsolutions.com:80/content/RoVa3D_Manual_Rev_B.pdf
+    kind: manufacturer
+    date: '2015-10-28'
+    note: Read 2026-12-25.
+  - id: ord-guide
+    title: 'ordsolutions.com: RoVa3D user guide (archived 21 July 2019)'
+    url: https://web.archive.org/web/20190721031845/https://www.ordsolutions.com/rova-3d-fdm-printer
+    kind: manufacturer
+    date: '2019-07-21'
+    note: Read 2026-12-25.
+  - id: ord-3dp1
+    title: '3DPrint.com: ORD Solutions’ new MH3000 R2'
+    url: https://3dprint.com/5687/ord-solutions-mh3000-r2/
     kind: review
-    date: "2014-06-23"
-    note: "Read 2026-12-25."
-  - id: tpi-rova3d
-    title: "3D Printing Industry: RoVa3D fully funds on Kickstarter"
-    url: "https://3dprintingindustry.com/news/five-color-five-material-3d-printer-rova3d-fully-funds-kickstarter-29174/"
+    date: '2014-06-10'
+    note: Read 2026-12-25.
+  - id: ord-3dp2
+    title: '3DPrint.com: ORD Solutions names its printer the RoVa3D'
+    url: https://3dprint.com/7006/ord-solutions-rova3d-printer/
     kind: review
-    date: "2014-07-02"
-    note: "Read 2026-12-25."
-  - id: rova3d
-    title: "ordsolutions.com: RoVa3D (archived 5 March 2015)"
-    url: "https://web.archive.org/web/20150305065930/http://ordsolutions.com:80/our-3d-printers/rova3d/"
-    kind: manufacturer
-    date: "2015-03-05"
-    note: "Read 2026-12-25."
-  - id: shop-2015
-    title: "ordsolutions.com: RoVa3D 5 Extruder in the shop (archived 13 October 2015)"
-    url: "https://web.archive.org/web/20151013004117/http://www.ordsolutions.com:80/rova3d-5-extruder-3d-printer"
-    kind: manufacturer
-    date: "2015-10-13"
-    note: "Read 2026-12-25."
-  - id: manual
-    title: "ORD Solutions: RoVa3D manual, revision B (archived 28 October 2015)"
-    url: "https://web.archive.org/web/20151028011508/http://www.ordsolutions.com:80/content/RoVa3D_Manual_Rev_B.pdf"
-    kind: manufacturer
-    date: "2015-10-28"
-    note: "Read 2026-12-25."
-  - id: blender
-    title: "ordsolutions.com: RoVa3D Full Color Blender Kickstarter (archived 18 July 2016)"
-    url: "https://web.archive.org/web/20160718060628/http://www.ordsolutions.com:80/rova3d-full-color-blender-kickstarter"
-    kind: manufacturer
-    date: "2016-07-18"
-    note: "Read 2026-12-25."
-  - id: sold-out
-    title: "ordsolutions.com: RoVa3D, sold out (archived 27 March 2019)"
-    url: "https://web.archive.org/web/20190327061101/https://www.ordsolutions.com/rova3d-5-extruder-3d-printer-sold-out/"
-    kind: manufacturer
-    date: "2019-03-27"
-    note: "Read 2026-12-25."
+    date: '2014-06-23'
+    note: Read 2026-12-25.
+  - id: ord-tpi14
+    title: '3D Printing Industry: RoVa3D fully funds on Kickstarter'
+    url: https://3dprintingindustry.com/news/five-color-five-material-3d-printer-rova3d-fully-funds-kickstarter-29174/
+    kind: review
+    date: '2014-07-02'
+    note: Read 2026-12-25.
+  - id: ord-3dp4
+    title: '3DPrint.com: RoVa4D reaches its Kickstarter goal in under six hours'
+    url: https://3dprint.com/144414/rova4d-full-color-blender-printer/
+    kind: review
+    date: '2016-08-01'
+    note: Read 2026-12-25.
+  - id: ord-3dp5
+    title: '3DPrint.com: RoVa4D campaign ending, larger build height'
+    url: https://3dprint.com/146793/rova4d-3d-printer-kickstarter/
+    kind: review
+    date: '2016-08-23'
+    note: Read 2026-12-25.

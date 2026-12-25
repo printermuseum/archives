@@ -1,0 +1,189 @@
+id: t-rex-24
+brand: 3dmonstr
+name: T-Rex-24
+aliases:
+  - T-Rex 24
+  - 3DMonstr T-Rex 24
+tagline: Two foot cube printer that folds flat, with up to four extruders
+summary: 'The largest T-Rex, with a two foot cube of build volume: 8 cubic feet. It folds flat, weighs 150 lb and
+  carries two to four water-cooled extruders. The family reached its Kickstarter goal of US$35,000 on New Year’s Eve
+  2013.'
+released:
+  confidence: needs-source
+  note: Shown at Maker Faires in 2013. The shop still took pre-orders in December 2016, with full payment due in February
+    2017. No date of first delivery was found.
+price:
+  value: 8099
+  display: US$8,099 with two extruders (December 2016)
+  unit: USD
+  confidence: sourced
+  sources:
+    - m3-24
+  note: The version with four extruders was US$4,800 in the Kickstarter campaign (3D Printing Industry).
+variants:
+  - id: extruders
+    name: Two to four extruders
+    differences: Each extra extruder was US$200.
+    sources:
+      - m3-24
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. The maker calls it a folding gantry that stands on a table with the bed.
+frame: Aluminium U-channel with machined connector blocks; folds flat
+key_facts:
+  - value: 610 × 610 × 610
+    label: build volume, mm
+  - value: Up to 4
+    label: water-cooled extruders
+  - value: Ball screws
+    label: on every axis
+flags:
+  open_hardware: none
+  open_hardware_note: The maker says that the design is "not entirely" open. It planned to publish the extruder mount.
+specs:
+  build_volume:
+    value:
+      x: 610
+      y: 610
+      z: 610
+    display: 610 × 610 × 610 mm (24 in cube)
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3-spec
+      - m3-24
+  bed:
+    value: Removable borosilicate glass with heating in separate zones
+    confidence: sourced
+    sources:
+      - m3-spec
+  bed_levelling:
+    value: Automatic, by the spec sheet
+    confidence: sourced
+    sources:
+      - m3-spec
+  nozzle:
+    value: 0.35, 0.4, 0.5 or 0.8 mm
+    confidence: sourced
+    sources:
+      - m3-spec
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3-spec
+  extruder:
+    value: LittleTitan (LilTi), 350 g, on a pin and magnet mount; two as standard, four at most
+    confidence: sourced
+    sources:
+      - m3-spec
+  hotend:
+    value: One-piece titanium hot end, water-cooled
+    confidence: sourced
+    sources:
+      - m3-news
+      - m3-spec
+  layer_height:
+    value: 0.04
+    display: From 0.04 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - m3-spec
+      - m3-tpi
+  max_speed:
+    value: 110
+    display: 110 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - m3-spec
+  weight:
+    value: 150 lb (68 kg)
+    confidence: sourced
+    sources:
+      - m3-spec
+      - m3-24
+  footprint:
+    value: 864 × 914 × 940 mm standing (34 × 36 × 37 in); folds to 6 in high
+    confidence: sourced
+    sources:
+      - m3-spec
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - m3-spec
+electronics:
+  mainboard:
+    confidence: disputed
+    values:
+      - value: The maker’s own main board, heater board and X and Y drives (spec sheet, December 2015)
+        sources:
+          - m3-spec
+      - value: Azteeg X3 (campaign, January 2014)
+        sources:
+          - m3-tpi
+    note: The article writes "Azteeg 3". The design may have changed after the campaign.
+  motion:
+    value: NEMA 23 motors on X and Y, NEMA 17 on Z, ball screws on 16 mm rods
+    confidence: sourced
+    sources:
+      - m3-spec
+  psu:
+    value: Built-in 24 V 15 A and 48 V 8 A supplies
+    confidence: sourced
+    sources:
+      - m3-spec
+firmware:
+  mainboard:
+    name: Repetier-Firmware, adapted by the maker
+    confidence: sourced
+    sources:
+      - m3-spec
+model:
+  status: wanted
+sources:
+  - id: m3-spec
+    title: '3dmonstr.com: spec sheet (archived 10 December 2016)'
+    url: https://web.archive.org/web/20161210124306/http://www.3dmonstr.com:80/specs
+    kind: manufacturer
+    date: '2015-12-28'
+    note: Read 2026-12-25.
+  - id: m3-24
+    title: '3dmonstr.com: T-Rex-24 (archived December 2016)'
+    url: https://web.archive.org/web/20161229050736/https://www.3dmonstr.com/t-rex-24
+    kind: manufacturer
+    date: 2016-12
+    note: Read 2026-12-25.
+  - id: m3-goal
+    title: '3dmonstr.com: We reached our Kickstarter campaign goal (archived 14 April 2014)'
+    url: https://web.archive.org/web/20140414094356/http://www.3dmonstr.com:80/?q=we-reached-our-kickstarter-campaign-goal
+    kind: manufacturer
+    date: '2014-01-02'
+    note: Read 2026-12-25.
+  - id: m3-news
+    title: '3dmonstr.com: news of 22 December 2013 (archived 14 April 2014)'
+    url: https://web.archive.org/web/20140414094406/http://www.3dmonstr.com:80/?q=wmf13-updates
+    kind: manufacturer
+    date: '2013-12-22'
+    note: Read 2026-12-25.
+  - id: m3-store
+    title: '3dmonstr.com: 3DMonstr Printers Are Huge (archived 28 December 2016)'
+    url: https://web.archive.org/web/20161228233423/https://www.3dmonstr.com/weshipped
+    kind: manufacturer
+    date: '2016-12-28'
+    note: Still speaks of pre-orders. Read 2026-12-25.
+  - id: m3-tpi
+    title: '3D Printing Industry: 3DMonstr unleashes a family of T-Rexes on Kickstarter'
+    url: https://3dprintingindustry.com/news/3dmonstr-unleashes-family-t-rexes-kickstarter-21759/
+    kind: review
+    date: '2014-01-02'
+    note: Read 2026-12-25.
+  - id: m3-had
+    title: 'Hackaday: 3DMonstr printer, 8 cubic feet of build volume'
+    url: https://hackaday.com/2013/12/24/3dmonstr-printer-8-cubic-feet-of-build-volume/
+    kind: review
+    date: '2013-12-24'
+    note: Read 2026-12-25.

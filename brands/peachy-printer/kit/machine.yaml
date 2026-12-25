@@ -1,65 +1,144 @@
 id: kit
 brand: peachy-printer
-name: "Kit"
-aliases: [ "Peachy Printer" ]
-tagline: "US$100 laser resin printer that dripped salt water; no deliveries found"
-summary: "A resin printer with no motor for the height. Resin floats on salt water, and water dripping in lifts it layer by layer. A laser and two moving mirrors draw each layer. It raised US$651,091 on Kickstarter in 2013. The project ran out of money in 2016. We found no report of a delivery to backers."
+name: Kit
+aliases:
+  - Peachy Printer Kit V1.0
+  - Peachy
+tagline: US$100 laser resin kit that floated its resin on dripping salt water
+summary: A kit from Saskatchewan that cures resin with a small laser and has no lifting motor. Salt water drips into
+  the tank and floats the resin up, layer by layer. Its 2013 campaigns raised about US$725,000. Beta kits went to
+  160 supporters, and a finished kit was offered for pre-order in 2015. In May 2016 its inventor said that a partner
+  had spent much of the money, and the campaign’s printers were not delivered.
+process: resin-laser
 released:
   confidence: needs-source
-  note: "Pre-orders opened in May 2015. In May 2016 the founder told backers that the company had no money left. We found no report of a delivery."
+  note: Beta kits had gone to 160 supporters by September 2014 (3D Printing Industry). The finished Kit V1.0 was open
+    for pre-order in May 2015. No source read says that the finished kit was shipped. Hackaday in May 2016 describes
+    the backers’ rewards as not delivered.
+discontinued:
+  value: 2016-05
+  display: May 2016
+  confidence: sourced
+  sources:
+    - had-peachy16
+  note: The month the inventor made public that the project had run out of money.
 price:
   value: 100
-  display: "US$100 as a kit"
-  unit: "USD"
+  display: US$100, kit
+  unit: USD
   confidence: sourced
-  sources: [ hackaday-2013, tpi-2015 ]
-process: resin-laser
+  sources:
+    - pp-kit
+    - had-peachy13
+variants:
+  - id: beta
+    name: Beta kit
+    differences: Driven by an audio signal from the computer.
+    sources:
+      - tpi-peachy14
+      - 3dp-peachy15
+  - id: kit-v1
+    name: Kit V1.0
+    differences: Digital circuit in place of the audio signal, with a snap-fit body.
+    sources:
+      - 3dp-peachy15
+      - pp-kit
 kinematics: other
-kinematics_note: "Two mirrors steer the laser. Salt water drips into the tank and raises the resin on top of it."
+kinematics_note: Two mirrors steer the laser. The part stays still while the resin rises.
+frame: Snap-fit printer body over a container of the owner’s choice
 key_facts:
-  - value: "US$100"
-    label: "kit price"
-  - value: "US$651,091"
-    label: "raised on Kickstarter"
-  - value: "0"
-    label: "motors for the height"
+  - value: US$100
+    label: kit
+  - value: '160'
+    label: beta kits sent out
 flags:
   open_hardware: unknown
-  open_hardware_note: "3D Printing Industry says the software was free software."
+  open_hardware_note: The software is under the Apache 2.0 licence. No licence for the hardware was found.
 specs:
   build_volume:
-    value: "Set by the containers the owner chooses"
+    confidence: needs-source
+    note: Not fixed. The maker says to use any two straight-walled containers, one above the other, so the size depends
+      on them.
+  resin:
+    value: Liquid resin floating on salt water; the maker offered eight colours
     confidence: sourced
-    sources: [ tpi-2015 ]
+    sources:
+      - pp-kit
+      - had-peachy13
   light_source:
-    value: "Laser, steered by two mirrors"
+    value: Laser steered by mirrors
     confidence: sourced
-    sources: [ hackaday-2013, hackaday-2016 ]
+    sources:
+      - had-peachy13
+      - tpi-peachy14
+  wavelength:
+    confidence: needs-source
+    note: Not given in the pages read.
+  connectivity:
+    value: Audio signal from the computer’s sound card on the first version; digital circuit on the Kit V1.0
+    confidence: sourced
+    sources:
+      - 3dp-peachy15
+      - had-peachy13
 electronics:
   motion:
-    value: "Mirrors moved by voice coils"
+    value: Mirrors moved by voice coils; Z by dripping salt water, with no motor
     confidence: sourced
-    sources: [ hackaday-2013 ]
-    note: "In the 2013 prototype a computer’s sound card drove them."
-workflow_note: "The owner puts one straight-walled container on top of another and mounts the kit above them."
+    sources:
+      - had-peachy13
+firmware:
+  mainboard:
+    name: Peachy Printer firmware
+    confidence: needs-source
+    note: The PC software is on GitHub. The firmware version sold with the kit was not checked.
 model:
   status: wanted
 sources:
-  - id: hackaday-2013
-    title: "Hackaday: A $100 stereolithography 3D printer"
-    url: "https://hackaday.com/2013/09/22/a-100-stereolithography-3d-printer/"
+  - id: pp-kit
+    title: 'peachyprinter.com: Peachy Printer Kit (archived 4 July 2015)'
+    url: https://web.archive.org/web/20150704140148/http://www.peachyprinter.com/?_escaped_fragment_=peachy-printer-kit/c1uoo
+    kind: manufacturer
+    date: '2015-07-04'
+    note: Read 2026-12-25.
+  - id: had-peachy13
+    title: 'Hackaday: A $100 stereolithography 3D printer'
+    url: https://hackaday.com/2013/09/22/a-100-stereolithography-3d-printer/
     kind: review
-    date: "2013-09-22"
-    note: "Read 2026-12-25."
-  - id: hackaday-2016
-    title: "Hackaday: Peachy Printer collapses"
-    url: "https://hackaday.com/2016/05/11/peachy-printer-collapses-investor-built-a-house-instead-of-a-printer/"
+    date: '2013-09-22'
+    note: Read 2026-12-25.
+  - id: had-peachy16
+    title: 'Hackaday: Peachy Printer collapses'
+    url: https://hackaday.com/2016/05/11/peachy-printer-collapses-investor-built-a-house-instead-of-a-printer/
     kind: review
-    date: "2016-05-11"
-    note: "Read 2026-12-25."
-  - id: tpi-2015
-    title: "3D Printing Industry: Peachy Printer opens pre-orders"
-    url: "https://3dprintingindustry.com/news/peachy-printers-100-diy-sla-3d-printer-is-ready-for-action-50156/"
+    date: '2016-05-11'
+    note: Read 2026-12-25.
+  - id: tpi-peachy14
+    title: '3D Printing Industry: how the $100 Peachy Printer is coming along'
+    url: https://3dprintingindustry.com/news/lets-take-look-100-peachy-printer-coming-along-33119/
     kind: review
-    date: "2015-05-31"
-    note: "Read 2026-12-25."
+    date: '2014-09-17'
+    note: Read 2026-12-25.
+  - id: tpi-peachy15
+    title: '3D Printing Industry: Peachy Printer’s $100 DIY SLA 3D printer'
+    url: https://3dprintingindustry.com/news/peachy-printers-100-diy-sla-3d-printer-is-ready-for-action-50156/
+    kind: review
+    date: '2015-05-31'
+    note: Read 2026-12-25.
+  - id: 3dp-peachy15
+    title: '3DPrint.com: The $100 SLA Peachy Printer Kit is finally here'
+    url: https://3dprint.com/68906/peachy-printer/
+    kind: review
+    date: '2015-05-28'
+    note: Read 2026-12-25.
+  - id: 3dp-peachy16
+    title: '3DPrint.com: Peachy Printer collapses'
+    url: https://3dprint.com/133842/peachy-printer-embezzlement/
+    kind: review
+    date: '2016-05-11'
+    note: Read 2026-12-25.
+  - id: tct-peachy
+    title: 'TCT Magazine: The Wrong Crowd'
+    url: https://www.tctmagazine.com/big-bad-news-peachy-printer/
+    kind: review
+    date: '2016-08-19'
+    note: Read 2026-12-25.

@@ -1,0 +1,183 @@
+id: a6
+brand: makibox
+name: A6
+aliases:
+  - MakiBox A6 HT
+  - MakiBox A6 LT
+tagline: US$200 screw-driven printer kit from Hong Kong, shipped from late 2013
+summary: A small boxed kit that uses drive screws and no belts, with parts moulded for quick assembly. It was funded
+  on the maker’s own site, Makible, in 2012. The LT cost US$200 with a plain bed, and the HT cost US$300 with a heated
+  one. Mass production kits first shipped on 31 October 2013. The company collapsed in 2014 with orders still open,
+  and a warehouse sold the last 450 kits.
+released:
+  value: '2013-10-31'
+  display: 31 October 2013 (first mass production kits)
+  confidence: sourced
+  sources:
+    - mb-ship
+  note: Five complete kits went out that day. Beta printers were built from January 2013.
+discontinued:
+  value: 2014
+  display: '2014'
+  confidence: sourced
+  sources:
+    - tpi-mbsale
+  note: By October 2014 a storage company was selling 450 leftover kits to cover Makible’s debts.
+price:
+  value: 200
+  display: US$200 kit (LT, unheated)
+  unit: USD
+  confidence: sourced
+  sources:
+    - mb-lt
+  note: The HT was US$300 in acrylic and US$350 in stainless steel (February 2013). Shipping was extra.
+variants:
+  - id: lt
+    name: A6 LT
+    differences: Unheated bed, PLA only, US$200.
+    sources:
+      - mb-lt
+      - wiki-mb
+  - id: ht-acrylic
+    name: A6 HT Acrylic
+    differences: Heated bed for PLA and ABS, US$300.
+    sources:
+      - mb-ht
+      - wiki-mb
+  - id: ht-stainless
+    name: A6 HT Stainless
+    differences: The HT in a stainless steel case, US$350.
+    sources:
+      - mb-ht
+      - wiki-mb
+kinematics: cartesian-bed-z
+kinematics_note: The wiki says that the head moves in X and Y and the bed in Z. Trapezoidal screws drive the axes.
+frame: Laser-cut acrylic or stainless steel panels with injection-moulded POM brackets
+key_facts:
+  - value: US$200
+    label: kit, LT
+  - value: 110 × 150 × 90
+    label: build volume, mm
+flags:
+  open_hardware: unknown
+  open_hardware_note: The wiki says that the maker decided to publish the design files after 1,000 sales. No files
+    were found.
+  maker_closed: Makible collapsed in 2014
+specs:
+  build_volume:
+    value:
+      x: 110
+      y: 150
+      z: 90
+    display: 110 × 150 × 90 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-mb
+    note: Only the wiki gives this.
+  bed:
+    value: Unheated on the LT, heated on the HT
+    confidence: sourced
+    sources:
+      - wiki-mb
+      - mb-lt
+      - mb-ht
+  nozzle:
+    value: 0.4
+    display: 0.4 or 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-mb
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-mb
+  extruder:
+    value: Maker’s own "Zen Drive", pushes filament through a tube to the hot end
+    confidence: sourced
+    sources:
+      - wiki-mb
+  hotend:
+    value: Maker’s own design, with a glued-in thermistor
+    confidence: sourced
+    sources:
+      - wiki-mb
+      - mb-ship
+  max_speed:
+    value: 60
+    display: 40 to 60 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - wiki-mb
+  footprint:
+    value: 290 × 235 × 235 mm without filament
+    confidence: sourced
+    sources:
+      - wiki-mb
+electronics:
+  mainboard:
+    value: Printrboard Rev B
+    confidence: sourced
+    sources:
+      - wiki-mb
+firmware:
+  mainboard:
+    name: Not known
+    confidence: needs-source
+    note: The maker’s blog posts that were read and the wiki do not name the firmware.
+model:
+  status: wanted
+sources:
+  - id: mb-ht
+    title: 'makibox.com: A6 HT (archived 4 February 2013)'
+    url: https://web.archive.org/web/20130204184623/http://makibox.com:80/a6-ht
+    kind: manufacturer
+    date: '2013-02-04'
+    note: Read 2026-12-25.
+  - id: mb-lt
+    title: 'makibox.com: A6 LT (archived 2 January 2013)'
+    url: https://web.archive.org/web/20130102225951/http://www.makibox.com:80/a6-lt
+    kind: manufacturer
+    date: '2013-01-02'
+    note: Read 2026-12-25.
+  - id: mb-ship
+    title: 'makibox.com blog: Mass Production First Shipments (archived 5 November 2013)'
+    url: https://web.archive.org/web/20131105172907/http://www.makibox.com:80/blogpost/items/makibox_a6_mass_production_first_shipments
+    kind: manufacturer
+    date: '2013-10-31'
+    note: Read 2026-12-25.
+  - id: mb-fund
+    title: 'makibox.com blog: MakiBox A6 is live for funding on Makible.com (archived 4 August 2013)'
+    url: https://web.archive.org/web/20130804034330/http://makibox.com:80/blogpost/items/makibox-a6-the-desktop-300-3d-printer-is-live-for-funding-on-makiblecom
+    kind: manufacturer
+    date: '2012-02-01'
+    note: Read 2026-12-25.
+  - id: wiki-mb
+    title: 'RepRap wiki: MakiBox'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/MakiBox.md
+    kind: community
+    date: '2013-07-16'
+    note: Revision 98522, written by its users. Read 2026-12-25.
+  - id: tpi-mb12
+    title: '3D Printing Industry: MakiBox A6, an affordable, reliable and simple 3D printer project'
+    url: https://3dprintingindustry.com/news/makibox-a6-affordable-reliable-and-simple-3d-printer-project-4012/
+    kind: review
+    date: '2012-12-18'
+    note: Read 2026-12-25.
+  - id: tpi-mb13
+    title: '3D Printing Industry: the MakiBox 3D printer is nearly here'
+    url: https://3dprintingindustry.com/news/an-update-from-makible-the-makibox-3d-printer-is-nearly-here-4677/
+    kind: review
+    date: '2013-01-21'
+    note: Read 2026-12-25.
+  - id: tpi-mbsale
+    title: '3D Printing Industry: Makible and 3D printing’s first "Everything Must Go" sale'
+    url: https://3dprintingindustry.com/news/makible-first-everything-must-go-sale-3d-printing-35479/
+    kind: review
+    date: '2014-10-30'
+    note: Read 2026-12-25.

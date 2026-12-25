@@ -1,0 +1,151 @@
+id: muve-1
+brand: muve-3d
+name: mUVe 1
+tagline: Open resin printer that moves a 405 nm laser like an upside-down RepRap
+summary: An open kit in which belts move a small laser under a glass tank, with ordinary RepRap electronics. Two motors
+  lift and tilt the platform to free each layer. A short Indiegogo campaign in spring 2013 paid for the start, and
+  press reports call it successful. The kit was in the maker’s shop by June 2013.
+process: resin-laser
+released:
+  value: 2013
+  display: '2013'
+  confidence: sourced
+  sources:
+    - mu-go
+    - mu-p13
+    - mu-3dp
+price:
+  value: 1499
+  display: US$1,499 to US$1,699 (July 2014)
+  unit: USD
+  confidence: sourced
+  sources:
+    - mu-kits
+  note: The older version, named Classic by then, was US$599 to US$1,699, depending on the kit.
+successor: muve-1-dlp
+variants:
+  - id: classic
+    name: Classic
+    differences: The first version, with a laser-cut case.
+    sources:
+      - mu-kits
+  - id: aluminium
+    name: Aluminium case
+    differences: A stronger case with an LCD, dial, SD card slot and power switch, 2014.
+    sources:
+      - mu-alu
+kinematics: resin-vat
+kinematics_note: The laser moves in X and Y below the tank. The platform moves up and tilts.
+frame: MicroRax aluminium extrusion, 8 mm rods
+key_facts:
+  - value: 405 nm
+    label: 50 mW laser
+  - value: 360 mm/s
+    label: usual speed
+  - value: CC BY-NC-SA
+    label: open design
+flags:
+  open_hardware: full
+  open_hardware_note: The maker puts the design under CC BY-NC-SA 3.0. That licence does not allow commercial use.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not on the shop, documentation or press pages read.
+  light_source:
+    value: Laser diode, 50 mW, from below
+    confidence: sourced
+    sources:
+      - mu-doc
+  wavelength:
+    value: 405
+    display: 405 nm
+    unit: nm
+    confidence: sourced
+    sources:
+      - mu-doc
+  max_speed:
+    value: 600
+    display: Up to 600 mm/s; 360 mm/s with MakerJuice resin
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - mu-p13
+  bed:
+    value: Punched steel platform
+    confidence: sourced
+    sources:
+      - mu-go
+  weight:
+    value: 25 lb (11.3 kg) (2013)
+    confidence: sourced
+    sources:
+      - mu-p13
+  footprint:
+    value: 16 × 14 × 8 in
+    confidence: sourced
+    sources:
+      - mu-p13
+    note: The page may mean the shipping box.
+electronics:
+  mainboard:
+    value: Any RepRap board with a fan output; RAMPS 1.3 was used by the maker
+    confidence: sourced
+    sources:
+      - mu-doc
+  motion:
+    value: Two motors on Z that also tilt
+    confidence: sourced
+    sources:
+      - mu-3dp
+firmware:
+  mainboard:
+    name: Marlin, changed for the laser
+    confidence: sourced
+    sources:
+      - mu-doc
+      - mu-3dp
+model:
+  status: wanted
+sources:
+  - id: mu-doc
+    title: 'muve3d.net: mUVe 1 documentation (archived 11 June 2013)'
+    url: https://web.archive.org/web/20130611054928/http://www.muve3d.net:80/press/documentation/muve-1-documentation/
+    kind: manufacturer
+    date: '2013-06-11'
+    note: Read 2026-12-25.
+  - id: mu-p13
+    title: 'muve3d.net: mUVe 1 shop page (archived 30 June 2013)'
+    url: https://web.archive.org/web/20130630060639/http://www.muve3d.net:80/press/product/muve-1-3d-printer
+    kind: manufacturer
+    date: '2013-06-30'
+    note: Read 2026-12-25.
+  - id: mu-go
+    title: 'muve3d.net: Getting ready to GoGo (archived 16 May 2021)'
+    url: https://web.archive.org/web/20210516161444/https://www.muve3d.net/press/2013/03/24/getting-ready-to-gogo/
+    kind: manufacturer
+    date: '2013-03-24'
+    note: Read 2026-12-25.
+  - id: mu-alu
+    title: 'muve3d.net: mUVe 1 aluminium case (archived 8 May 2014)'
+    url: https://web.archive.org/web/20140508105216/http://www.muve3d.net:80/press/product/muve-1-aluminum-case/
+    kind: manufacturer
+    date: '2014-05-08'
+    note: Read 2026-12-25.
+  - id: mu-kits
+    title: 'muve3d.net: printer kits (archived 22 July 2014)'
+    url: https://web.archive.org/web/20140722164214/http://www.muve3d.net:80/press/product-category/kits/printer-kits
+    kind: manufacturer
+    date: '2014-07-22'
+    note: Read 2026-12-25.
+  - id: mu-3dp
+    title: '3DPrint.com: mUVe 3D set to launch new DLP 3D printer'
+    url: https://3dprint.com/5353/muve-3d-dlp-printer/
+    kind: review
+    date: '2014-06-05'
+    note: Read 2026-12-25.
+  - id: mu-had
+    title: 'Hackaday: the beginning of the age of 3D resin printers'
+    url: https://hackaday.com/2014/06/21/the-beginning-of-the-age-of-3d-resin-printers/
+    kind: review
+    date: '2014-06-21'
+    note: Read 2026-12-25.

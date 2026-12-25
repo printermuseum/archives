@@ -1,0 +1,105 @@
+id: eventorbot-1-2
+brand: duy-dang
+name: Eventorbot 1.2
+tagline: 'Longer version of the Eventorbot: 8 × 10 × 6 inches'
+summary: The larger version of the Eventorbot, on a longer steel tube frame. The wiki gives a build area of 8 × 10
+  × 6 inches. Its bed is a plate of 419 × 264 mm. Parts and electronics are otherwise close to the first version.
+  A backer of the campaign also designed an add-on board for two extruders.
+released:
+  confidence: needs-source
+  note: The drawings were on the maker’s site by January 2013, by the capture list of the Internet Archive. The exact
+    date was not found.
+price:
+  confidence: needs-source
+  note: The wiki page gives no price.
+predecessor: eventorbot
+kinematics: cartesian-bed-y
+kinematics_note: Assumed from the parts list, as for the first version.
+frame: One welded frame of square steel tube, from about 5 feet of tube
+key_facts:
+  - value: 203 × 254 × 152
+    label: build volume, mm
+flags:
+  open_hardware: full
+  open_hardware_note: The wiki says that it is fully open source, and lists the blueprint, printed parts and hardware.
+    No licence text was seen.
+specs:
+  build_volume:
+    value:
+      x: 203
+      y: 254
+      z: 152
+    display: 203 × 254 × 152 mm (8 × 10 × 6 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-ev12
+    note: The wiki gives inches and does not say which side is X.
+  bed:
+    value: Aluminium, acrylic or glass plate, 419 × 264 mm, 1/8 inch thick; heating optional
+    confidence: sourced
+    sources:
+      - wiki-ev12
+  bed_levelling:
+    value: By hand, on four springs
+    confidence: sourced
+    sources:
+      - wiki-ev12
+  filament:
+    value: 1.75 or 3 mm, depending on the hot end
+    confidence: sourced
+    sources:
+      - wiki-ev12
+  extruder:
+    value: Geared motor PG35L-048 with an MK7 drive gear
+    confidence: sourced
+    sources:
+      - wiki-ev12
+  homing:
+    value: Four push-button end switches
+    confidence: sourced
+    sources:
+      - wiki-ev12
+  nozzle:
+    confidence: needs-source
+    note: Depends on the hot end that the builder buys.
+electronics:
+  mainboard:
+    value: Sanguinololu 1.3a
+    confidence: sourced
+    sources:
+      - wiki-ev12
+  display:
+    confidence: needs-source
+    note: No display is on the parts list.
+  motion:
+    value: NEMA 17 motors, XL timing belt, 5/16 inch threaded rod on Z
+    confidence: sourced
+    sources:
+      - wiki-ev12
+  psu:
+    value: 12 V DC laptop supply, 5 A or more; about 12 to 13 A with a heated bed
+    confidence: sourced
+    sources:
+      - wiki-ev12
+firmware:
+  mainboard:
+    name: RepRap firmware (version not named)
+    confidence: sourced
+    sources:
+      - had-ev
+model:
+  status: wanted
+sources:
+  - id: wiki-ev12
+    title: 'RepRap wiki: Eventorbot 1.2'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Eventorbot_1.2.md
+    kind: community
+    date: '2014-12-28'
+    note: Revision 139578. Read 2026-12-25.
+  - id: had-ev
+    title: 'Hackaday: Eventorbot 3D printer'
+    url: https://hackaday.com/2012/09/09/eventorbot-3d-printer/
+    kind: review
+    date: '2012-09-09'
+    note: Read 2026-12-25.

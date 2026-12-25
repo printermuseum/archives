@@ -1,119 +1,211 @@
 id: mh3000
 brand: ord-solutions
-name: "MH3000"
-aliases: [ "MH3000R1", "MH3000 R1" ]
-successor: rova3d
-tagline: "Up to five liquid-cooled nozzles; Kickstarter, October 2013"
-summary: "A printer of aluminium plates with one to five nozzles on one head, each with its own filament. Liquid cools the hot ends. It raised CA$116,592 on Kickstarter in October 2013. 3DPrint.com wrote in June 2014 that all backers had received their printers."
+name: MH3000
+aliases:
+  - MH3000 R1
+  - ORD MH3000
+tagline: 2013 Canadian printer with up to five water-cooled hot ends
+summary: An assembled aluminium printer from Ontario with one to five nozzles, each fed by its own Bowden extruder.
+  All hot ends are water-cooled and can reach 450 °C. The Kickstarter campaign of October 2013 asked for CA$25,000
+  and raised CA$116,592. 3DPrint.com wrote in June 2014 that all backers had received their printers.
 released:
   value: 2014
-  display: "By June 2014, to all backers"
+  display: '2014'
   confidence: sourced
-  sources: [ threed-mh3000 ]
-  note: "The Kickstarter was in October 2013. In April 2014 the shop gave a lead time of six weeks."
+  sources:
+    - ord-list
+    - ord-3dp1
+  note: The shop said in November 2013 that it would ship in February 2014. By June 2014 all backers had their printers.
 price:
-  value: 2599.99
-  display: "US$2,599.99 in April 2014"
-  unit: "USD"
+  value: 1799.99
+  display: $1,799.99 with one extruder
+  unit: USD
   confidence: sourced
-  sources: [ mh3000 ]
-  note: "The page does not name the currency."
+  sources:
+    - ord-shop13
+    - ord-mh
+  note: The shop offered several currencies, and the page does not say which one this is. Each extra extruder was
+    $200 more in 2013, so $2,599.99 with five.
+successor: rova3d
+variants:
+  - id: nozzles
+    name: One to five extruders
+    differences: Each has its own nozzle and Bowden extruder.
+    sources:
+      - ord-shop13
+      - ord-mh
+  - id: steppers
+    name: High speed, high torque motors
+    differences: An option.
+    sources:
+      - ord-shop13
+  - id: colours
+    name: Black, blue or red anodising
+    differences: Also in two-colour mixes.
+    sources:
+      - ord-shop13
 kinematics: other
-kinematics_note: "Not stated for this model. On its successor, the RoVa3D, the head moves left and right and the bed moves in the other two directions."
-frame: "Anodised aluminium plates"
+kinematics_note: Taken from the manual of the RoVa3D, its next version. By the manual, the bed sits on the Y carriage
+  and also moves down for each layer. The head moves in X.
+frame: Anodised aluminium plates; stainless gears and bearings; injection-moulded plastic parts
 key_facts:
-  - value: "CA$116,592"
-    label: "raised on Kickstarter"
-  - value: "5"
-    label: "nozzles at most"
-  - value: "450 °C"
-    label: "hot end limit"
-flags:
-  open_hardware: unknown
+  - value: Up to 5
+    label: water-cooled nozzles
+  - value: 284 × 302 × 192
+    label: build volume, mm
+  - value: CA$116,592
+    label: raised on Kickstarter
 specs:
   build_volume:
-    value: { x: 284, y: 302, z: 192 }
-    display: "284 × 302 × 192 mm (11.18 × 11.88 × 7.55 in)"
+    value:
+      x: 284.2
+      y: 301.88
+      z: 191.97
+    display: 284 × 302 × 192 mm (11.18 × 11.88 × 7.55 in)
     unit: mm
     confidence: sourced
-    sources: [ mh3000, threed-mh3000 ]
+    sources:
+      - ord-mh
+      - ord-3dp1
+    note: The campaign planned 11.1 × 10.65 × 6.5 inches (3D Printing Industry). More nozzles make the shared area
+      smaller.
+  bed:
+    value: Heated aluminium, 20 A
+    confidence: sourced
+    sources:
+      - ord-3dp1
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 115
+        display: 115 °C
+        sources:
+          - ord-3dp1
+      - value: 100
+        display: 100 °C
+        sources:
+          - ord-mh2
   nozzle:
-    value: "0.35, 0.5 or 0.7 mm; 0.5 mm as standard"
+    value: 0.5
+    display: 0.5 mm; 0.35 and 0.7 mm at no charge
+    unit: mm
     confidence: sourced
-    sources: [ mh3000 ]
+    sources:
+      - ord-mh
   extruder:
-    value: "One to five, Bowden, on the sides of the frame"
+    value: Up to five Bowden extruders on the sides, with quick release
     confidence: sourced
-    sources: [ mh3000, threed-mh3000 ]
+    sources:
+      - ord-3dp1
+      - ord-mh2
   hotend:
-    value: "All-metal, liquid-cooled"
+    value: All-metal and water-cooled
     confidence: sourced
-    sources: [ mh3000, threed-mh3000 ]
+    sources:
+      - ord-3dp1
+      - ord-mh2
   max_hotend_temp:
     value: 450
-    display: "450 °C"
-    unit: "°C"
+    display: 450 °C
+    unit: °C
     confidence: sourced
-    sources: [ mh3000, threed-mh3000 ]
-  bed:
-    value: "Heated, 20 A"
-    confidence: sourced
-    sources: [ threed-mh3000 ]
-  max_bed_temp:
-    value: 115
-    display: "115 °C"
-    unit: "°C"
-    confidence: sourced
-    sources: [ threed-mh3000 ]
-  homing:
-    value: "Optical end stops"
-    confidence: sourced
-    sources: [ mh3000 ]
+    sources:
+      - ord-3dp1
+      - ord-mh2
+    note: Three hot ends have thermistors and two have thermocouples for high temperatures.
   layer_height:
-    value: "0.025 to 1 mm"
+    value: 0.025
+    display: 0.025 to 1 mm
+    unit: mm
     confidence: sourced
-    sources: [ mh3000 ]
-  connectivity:
-    value: "USB"
+    sources:
+      - ord-mh
+  homing:
+    value: Optical end stops
     confidence: sourced
-    sources: [ mh3000 ]
+    sources:
+      - ord-mh
   weight:
-    value: 25
-    display: "About 25 kg, without the power supply"
-    unit: kg
+    value: About 25 kg without the power supply
     confidence: sourced
-    sources: [ mh3000 ]
+    sources:
+      - ord-mh
   footprint:
-    value: "11 × 15 in (about 280 × 380 mm)"
+    value: 11 × 15 in (280 × 381 mm)
     confidence: sourced
-    sources: [ mh3000 ]
+    sources:
+      - ord-mh
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - ord-mh
 electronics:
   mainboard:
-    value: "The maker’s own board"
+    value: The maker’s own control board
     confidence: sourced
-    sources: [ mh3000, threed-mh3000 ]
+    sources:
+      - ord-mh
+      - ord-3dp1
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+      - ord-manual
+    note: From the update command in the manual, which uses an MH3000 R1 file as its example.
   psu:
-    value: "115/230 V, 10/6 A, external"
+    value: External, 115 or 230 V
     confidence: sourced
-    sources: [ mh3000 ]
+    sources:
+      - ord-mh
+firmware:
+  mainboard:
+    name: Not named
+    confidence: needs-source
+    note: The manual loads a file called MH3000R1 - 5 Nozzle - V3.hex. It does not say what firmware it is.
 model:
   status: wanted
 sources:
-  - id: mh3000
-    title: "ordsolutions.com: MH3000 (archived 27 April 2014)"
-    url: "https://web.archive.org/web/20140427030036/http://www.ordsolutions.com:80/mh3000-5-color-material-3d-printer-with-liquid-cooling-fully-assembled/"
+  - id: ord-shop13
+    title: 'ordsolutions.com: MH3000 for Kickstarter (archived 23 October 2013)'
+    url: https://web.archive.org/web/20131023165625/http://www.ordsolutions.com:80/product_p/3dpmh3000.htm
     kind: manufacturer
-    date: "2014-04-27"
-    note: "Read 2026-12-25."
-  - id: threed-mh3000
-    title: "3DPrint.com: ORD Solutions prepares the MH3000 R2"
-    url: "https://3dprint.com/5687/ord-solutions-mh3000-r2/"
+    date: '2013-10-23'
+    note: Read 2026-12-25.
+  - id: ord-mh
+    title: 'ordsolutions.com: MH3000 shop page (archived 9 June 2014)'
+    url: https://web.archive.org/web/20140609234707/http://www.ordsolutions.com:80/mh3000-1-color-material-3d-printer-with-liquid-cooling-fully-assembled/
+    kind: manufacturer
+    date: '2014-06-09'
+    note: Read 2026-12-25.
+  - id: ord-mh2
+    title: 'ordsolutions.com: MH3000 (archived 27 December 2014)'
+    url: https://web.archive.org/web/20141227155452/http://www.ordsolutions.com:80/mh3000/
+    kind: manufacturer
+    date: '2014-12-27'
+    note: Read 2026-12-25.
+  - id: ord-manual
+    title: 'ORD Solutions: RoVa3D user manual, revision B (archived 28 October 2015)'
+    url: https://web.archive.org/web/20151028011508/http://www.ordsolutions.com:80/content/RoVa3D_Manual_Rev_B.pdf
+    kind: manufacturer
+    date: '2015-10-28'
+    note: Read 2026-12-25.
+  - id: ord-list
+    title: 'ordsolutions.com: 3D printers (archived 30 November 2013)'
+    url: https://web.archive.org/web/20131130014526/http://www.ordsolutions.com:80/3d-printers/
+    kind: manufacturer
+    date: '2013-11-30'
+    note: Read 2026-12-25.
+  - id: ord-tpi13
+    title: '3D Printing Industry: ORD Solutions surpasses Kickstarter goal'
+    url: https://3dprintingindustry.com/news/ord-solutions-surpasses-kickstarter-goal-5-extrusion-nozzle-3d-printer-19204/
     kind: review
-    date: "2014-06-10"
-    note: "Read 2026-12-25."
-  - id: manual
-    title: "ORD Solutions: RoVa3D manual, revision B (archived 28 October 2015)"
-    url: "https://web.archive.org/web/20151028011508/http://www.ordsolutions.com:80/content/RoVa3D_Manual_Rev_B.pdf"
-    kind: manufacturer
-    date: "2015-10-28"
-    note: "Read 2026-12-25."
+    date: '2013-10-28'
+    note: Read 2026-12-25.
+  - id: ord-3dp1
+    title: '3DPrint.com: ORD Solutions’ new MH3000 R2'
+    url: https://3dprint.com/5687/ord-solutions-mh3000-r2/
+    kind: review
+    date: '2014-06-10'
+    note: Read 2026-12-25.

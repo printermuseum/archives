@@ -1,0 +1,145 @@
+id: eventorbot
+brand: duy-dang
+name: Eventorbot
+tagline: 2012 open kit built around one square steel tube frame
+summary: An open printer whose frame is a single welded piece of 2.5 inch square steel tube, with the wires inside
+  it. The designer said that this cut parts and cost by 40%. Parts for a home build cost US$300 to US$500. A Kickstarter
+  campaign of 2012 sold kits, and the wiki says that it met its goal of US$25,000.
+released:
+  value: 2012
+  display: 2012 (plans published; kits offered on Kickstarter)
+  confidence: sourced
+  sources:
+    - tpi-ev
+    - had-ev
+  note: How many kits were delivered was not found.
+price:
+  value: 799
+  display: US$799 assembled; US$300 to US$500 in parts
+  unit: USD
+  confidence: sourced
+  sources:
+    - wiki-ev
+    - had-ev
+  note: A complete kit was US$530 in the campaign (TCT Magazine).
+successor: eventorbot-1-2
+kinematics: cartesian-bed-y
+kinematics_note: 'Assumed from the parts list: it has a bed carriage, an X carriage and a Z carriage.'
+frame: One welded frame of 2.5 inch square steel tube, 16 gauge, with 37 printed parts
+key_facts:
+  - value: 152 × 152 × 152
+    label: build volume, mm
+  - value: One piece
+    label: welded steel frame
+  - value: US$25,000
+    label: campaign goal
+flags:
+  open_hardware: full
+  open_hardware_note: The wiki says that it is fully open source, and lists the blueprint, printed parts and hardware.
+    No licence text was seen.
+specs:
+  build_volume:
+    value:
+      x: 152
+      y: 152
+      z: 152
+    display: 152 × 152 × 152 mm (6 × 6 × 6 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-ev
+      - tct-ev
+  bed:
+    value: Aluminium or acrylic plate, about 8.5 × 11 in, on four springs; heating optional
+    confidence: sourced
+    sources:
+      - wiki-ev
+  bed_levelling:
+    value: By hand, on four springs
+    confidence: sourced
+    sources:
+      - wiki-ev
+  nozzle:
+    display: 0.1 to 0.5 mm, depending on the hot end bought
+    confidence: sourced
+    sources:
+      - wiki-ev
+  filament:
+    confidence: needs-source
+    note: ABS and PLA (TCT Magazine). The filament size depends on the hot end that the builder buys.
+  extruder:
+    value: Geared motor PG35L-048 with an MK7 drive gear and printed housing
+    confidence: sourced
+    sources:
+      - wiki-ev
+  hotend:
+    confidence: needs-source
+    note: The builder chooses it; the parts list names no single model.
+  homing:
+    value: Four push-button end switches
+    confidence: sourced
+    sources:
+      - wiki-ev12
+    note: From the parts list of version 1.2.
+  connectivity:
+    confidence: needs-source
+    note: Not stated in the pages read.
+electronics:
+  mainboard:
+    value: Sanguinololu 1.3a
+    confidence: sourced
+    sources:
+      - wiki-ev
+    note: Hackaday also names RAMPS. The parts lists name only the Sanguinololu.
+  display:
+    confidence: needs-source
+    note: No display is on the parts list.
+  motion:
+    value: NEMA 17 motors, XL timing belt, 5/16 inch threaded rod on Z
+    confidence: sourced
+    sources:
+      - wiki-ev
+  psu:
+    value: 12 V DC laptop supply, 5 A or more; about 12 to 13 A with a heated bed
+    confidence: sourced
+    sources:
+      - wiki-ev
+firmware:
+  mainboard:
+    name: RepRap firmware (version not named)
+    confidence: sourced
+    sources:
+      - had-ev
+model:
+  status: wanted
+sources:
+  - id: wiki-ev
+    title: 'RepRap wiki: Eventorbot'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Eventorbot.md
+    kind: community
+    date: '2014-12-28'
+    note: Revision 139576. Read 2026-12-25.
+  - id: wiki-ev12
+    title: 'RepRap wiki: Eventorbot 1.2'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Eventorbot_1.2.md
+    kind: community
+    date: '2014-12-28'
+    note: Revision 139578. Read 2026-12-25.
+  - id: tpi-ev
+    title: '3D Printing Industry: Eventorbot on Kickstarter'
+    url: https://3dprintingindustry.com/news/eventorbot-on-kickstarter-1318/
+    kind: review
+    date: '2012-09-17'
+    note: Read 2026-12-25.
+  - id: had-ev
+    title: 'Hackaday: Eventorbot 3D printer'
+    url: https://hackaday.com/2012/09/09/eventorbot-3d-printer/
+    kind: review
+    date: '2012-09-09'
+    note: Read 2026-12-25.
+  - id: tct-ev
+    title: 'TCT Magazine: Eventorbot, an open source 3D printer'
+    url: https://www.tctmagazine.com/eventorbot-open-source-3d-printer/
+    kind: review
+    date: 2012
+    note: Read 2026-12-25.

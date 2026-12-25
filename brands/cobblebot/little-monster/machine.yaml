@@ -1,93 +1,141 @@
 id: little-monster
 brand: cobblebot
-name: "Little Monster"
-tagline: "US$199 kit sold without a power supply; Kickstarter, early 2015"
-summary: "A small kit that could be bought with a build of 6 to 10 inches. No power supply came with it. The Kickstarter opened in January 2015 with a goal of US$100,000. 3DPrint.com later gives the 2015 campaign under the name Vanguard, at close to US$108,000. The first were due from April 2015. We found no count of the deliveries."
+name: Little Monster
+tagline: 'US$199 kit of the second Cobblebot campaign, 2015: 6 inch cube, extendable'
+summary: A small kit from the second Cobblebot campaign, launched on Kickstarter in January 2015 for US$199. The standard
+  build volume was a 152 mm cube. Buyers could pay for larger ones up to 254 mm, an inch at a time. It came without
+  a power supply. Whether it was delivered was not found.
 released:
   confidence: needs-source
-  note: "Due from April 2015. The shop offered a “Little Monster++” for September 2015. We found no date for the first deliveries."
+  note: The campaign promised printers between April and June 2015. No source read says that they were shipped.
 price:
   value: 199
-  display: "US$199 on Kickstarter"
-  unit: "USD"
+  display: US$199 kit (Kickstarter, January 2015)
+  unit: USD
   confidence: sourced
-  sources: [ threed-little ]
-  note: "The “Little Monster++” was US$399 in the shop in May 2015."
+  sources:
+    - cb-3dp3
+variants:
+  - id: sizes
+    name: Larger sizes
+    differences: Up to 10 × 10 × 10 in, in steps of one inch.
+    sources:
+      - cb-lm
+      - cb-3dp3
 kinematics: other
-kinematics_note: "The sources do not say how it moves."
+kinematics_note: Not stated in the pages read.
+frame: Kit; the material is not stated on the page
 key_facts:
-  - value: "152 × 152 × 152"
-    label: "build volume, mm"
-  - value: "US$199"
-    label: "on Kickstarter"
-  - value: "0"
-    label: "power supplies in the box"
-flags:
-  open_hardware: unknown
+  - value: 152 × 152 × 152
+    label: build volume, mm
+  - value: US$199
+    label: on Kickstarter
 specs:
   build_volume:
-    value: { x: 152, y: 152, z: 152 }
-    display: "152 × 152 × 152 mm"
+    value:
+      x: 152
+      y: 152
+      z: 152
+    display: 152 × 152 × 152 mm (6 × 6 × 6 in)
     unit: mm
     confidence: sourced
-    sources: [ threed-little ]
-    note: "Up to 254 mm each way, at extra cost."
+    sources:
+      - cb-lm
+  bed:
+    confidence: needs-source
+    note: Not described on the pages read.
   nozzle:
-    value: "0.4 mm"
-    confidence: sourced
-    sources: [ threed-little ]
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.35
+        display: 0.35 mm (maker’s shop)
+        sources:
+          - cb-lm
+      - value: 0.4
+        display: 0.4 mm (3DPrint.com)
+        sources:
+          - cb-3dp3
+    note: The shop gives 0.4 mm for the upgraded hot end only.
   filament:
     value: 1.75
-    display: "1.75 mm"
+    display: 1.75 mm
     unit: mm
     confidence: sourced
-    sources: [ threed-little ]
+    sources:
+      - cb-lm
+  hotend:
+    value: J-Head with PEEK and PTFE; all-metal Hexagon as an upgrade
+    confidence: sourced
+    sources:
+      - cb-lm
+  layer_height:
+    value: 0.1
+    display: 0.1 to 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cb-lm
   max_speed:
     value: 60
-    display: "30 to 60 mm/s"
-    unit: "mm/s"
+    display: 30 to 60 mm/s
+    unit: mm/s
     confidence: sourced
-    sources: [ threed-little ]
-  layer_height:
-    value: "0.1 to 0.3 mm"
-    confidence: sourced
-    sources: [ threed-little ]
-  connectivity:
-    value: "USB and SD card"
-    confidence: sourced
-    sources: [ threed-little ]
+    sources:
+      - cb-lm
   weight:
-    value: "About 10 lb"
+    value: About 10 lb (4.5 kg)
     confidence: sourced
-    sources: [ threed-little ]
-    note: "The article also gives 7.7 kg, which does not match."
-  footprint:
-    value: "304 × 304 × 304 mm"
+    sources:
+      - cb-lm
+  connectivity:
+    value: USB and SD card
     confidence: sourced
-    sources: [ threed-little ]
+    sources:
+      - cb-lm
 electronics:
-  psu:
-    value: "None. The maker advised one of 12 V and 30 A"
+  mainboard:
+    value: RAMPS 1.4 on an Arduino Mega 2560
     confidence: sourced
-    sources: [ threed-little ]
+    sources:
+      - cb-lm
+  mcu:
+    value: ATmega2560 (Arduino Mega 2560)
+    confidence: sourced
+    sources:
+      - cb-lm
+  drivers:
+    value: A4988 plug-in drivers
+    confidence: sourced
+    sources:
+      - cb-lm
+  psu:
+    value: 12 V, 30 A; not supplied, the buyer had to get one
+    confidence: sourced
+    sources:
+      - cb-lm
+  display:
+    value: 20 × 4 character LCD (Model 2004)
+    confidence: sourced
+    sources:
+      - cb-lm
+firmware:
+  mainboard:
+    name: Not known
+    confidence: needs-source
+    note: The shop pages and 3DPrint.com do not name the firmware.
 model:
   status: wanted
 sources:
-  - id: threed-little
-    title: "3DPrint.com: Cobblebot Little Monster"
-    url: "https://3dprint.com/37176/cobblebot-little-monster/"
-    kind: review
-    date: "2015-01-14"
-    note: "Read 2026-12-25."
-  - id: threed-2015-04
-    title: "3DPrint.com: Cobblebot shipments"
-    url: "https://3dprint.com/58371/cobblebot-shipment/"
-    kind: review
-    date: "2015-04-15"
-    note: "Read 2026-12-25."
-  - id: shop-2015
-    title: "cobblebot.com shop (archived 27 May 2015)"
-    url: "https://web.archive.org/web/20150527021611/http://cobblebot.com/"
+  - id: cb-lm
+    title: 'cobblebot.com: Cobblebot Little Monster (archived 28 February 2015)'
+    url: https://web.archive.org/web/20150228111245/http://cobblebot.com:80/index.php/cobblebot-creations/cobblebot-littlemonster.html
     kind: manufacturer
-    date: "2015-05-27"
-    note: "Read 2026-12-25."
+    date: '2015-02-28'
+    note: Read 2026-12-25.
+  - id: cb-3dp3
+    title: '3DPrint.com: Cobblebot Little Monster launches on Kickstarter'
+    url: https://3dprint.com/37176/cobblebot-little-monster/
+    kind: review
+    date: '2015-01-14'
+    note: Read 2026-12-25.
