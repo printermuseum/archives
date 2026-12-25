@@ -1,0 +1,135 @@
+maker: Unbranded sellers
+parts:
+- id: a4988-chinese
+  name: A4988 modules from Chinese sellers
+  summary: The unbranded copies of the StepStick that came with most cheap RAMPS kits.
+  known_by: 2014-12
+  released_note: Wiki page written in December 2014.
+  based_on:
+  - name: StepStick
+    part: joem/stepstick
+    note: Mostly near or identical copies of it, not of the Pololu layout.
+    sources:
+    - w-a4988-drv
+  facts:
+  - label: Chip
+    value: Allegro A4988, or parts marked as it
+    sources:
+    - w-a4988-drv
+  - label: Board colour
+    value: Green or red
+    sources:
+    - w-a4988-drv
+  - label: Sense resistor
+    value: Usually 0.05, 0.1 or 0.2 ohm; it differs by maker, so read the resistors before setting the current
+    sources:
+    - w-a4988-drv
+  - label: Current setting
+    value: A = VREF / (8 x Rs)
+    sources:
+    - w-stepstick
+  - label: In the socket
+    value: Inserted backwards they are destroyed and can damage the control board
+    sources:
+    - w-a4988-drv
+  - label: Price
+    value: About US$6.80 for five (December 2014)
+    sources:
+    - w-a4988-drv
+  open: 'no'
+  note: Some batches were badly soldered and only worked at very low current or while cold.
+  sources:
+  - w-stepstick
+  - w-a4988-drv
+- id: drv8825-chinese
+  name: DRV8825 modules from Chinese sellers
+  summary: Near copies of the Pololu DRV8825 carrier, sold in sets.
+  known_by: 2014-12
+  released_note: Wiki page written in December 2014.
+  based_on:
+  - name: Pololu DRV8825 carrier
+    part: pololu/drv8825
+    note: Mostly near or identical clones.
+    sources:
+    - w-a4988-drv
+  facts:
+  - label: Chip
+    value: Texas Instruments DRV8825
+    sources:
+    - w-a4988-drv
+  - label: Board colour
+    value: Purple
+    sources:
+    - w-a4988-drv
+  - label: Sense resistor
+    value: 0.1 ohm
+    sources:
+    - w-a4988-drv
+  - label: Current setting
+    value: Current limit = VREF x 2; they often came set near 1.6 V, about 3 A
+    sources:
+    - w-a4988-drv
+  - label: In the socket
+    value: 'The via that is VREF on a Pololu board is wired to a motor supply pin on the copy: measure at the trimmer.
+      The trimmer can be at the other edge from A4988 boards'
+    sources:
+    - w-a4988-drv
+  - label: Price
+    value: About US$10 for five; some as low as US$1.62 each (by July 2016)
+    sources:
+    - w-a4988-drv
+  open: 'no'
+  sources:
+  - w-a4988-drv
+- id: tb6560-4axis
+  name: Four-axis TB6560 boards (the "red" and "blue" boards)
+  summary: Cheap Chinese CNC boards with four TB6560 drivers and a parallel port, sometimes tried on RepRaps.
+  known_by: '2010-08-01'
+  released_note: Wiki page began then.
+  facts:
+  - label: Chip
+    value: Toshiba TB6560
+    sources:
+    - w-tb6560
+  - label: Board colour
+    value: Sold as red and blue boards
+    sources:
+    - w-tb6560
+  - label: Current
+    value: 1.5 to 3 A per phase
+    sources:
+    - w-tb6560
+  - label: Voltage
+    value: 12 to 36 V; many reports say over 24 V destroys it
+    sources:
+    - w-tb6560
+  - label: Control
+    value: Parallel port step and direction
+    sources:
+    - w-tb6560
+  - label: In the socket
+    value: Not a plug-in module. Many apply motor power before the 5 V logic supply, against the chip specification
+    sources:
+    - w-tb6560
+  open: 'no'
+  sources:
+  - w-tb6560
+sources:
+- id: w-stepstick
+  title: 'RepRap wiki: StepStick (public dump, revision of 2020-06-02)'
+  url: https://reprap.org/wiki/StepStick
+  kind: community
+  date: '2020-06-02'
+  note: Read from a local copy of the public dump of June 2025, revision 187964. Read 2026-12-25.
+- id: w-a4988-drv
+  title: 'RepRap wiki: A4988 vs DRV8825 Chinese Stepper Driver Boards (public dump, revision of 2016-07-19)'
+  url: https://reprap.org/wiki/A4988_vs_DRV8825_Chinese_Stepper_Driver_Boards
+  kind: community
+  date: '2016-07-19'
+  note: Read from a local copy of the public dump of June 2025, revision 176145. Read 2026-12-25.
+- id: w-tb6560
+  title: 'RepRap wiki: 4 Axis TB6560 CNC Stepper Motor Driver Board Controller (public dump, revision of 2014-11-29)'
+  url: https://reprap.org/wiki/4_Axis_TB6560_CNC_Stepper_Motor_Driver_Board_Controller
+  kind: community
+  date: '2014-11-29'
+  note: Read from a local copy of the public dump of June 2025, revision 136897. Read 2026-12-25.

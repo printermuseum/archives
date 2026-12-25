@@ -1,0 +1,239 @@
+maker: Mellow (FLY)
+parts:
+- id: fly-2209
+  name: Mellow FLY TMC2209 and TP2209
+  summary: Mellow's UART silent modules; the TP2209 needs no driver jumpers.
+  known_by: '2021-11-21'
+  released_note: Repository begun.
+  facts:
+  - label: Chip
+    value: TMC2209; a TP2209 version is also sold
+    sources:
+    - mw-tmc2209
+    - mw-tp2209
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - mw-tmc2209
+    - gh-fly
+  - label: Voltage
+    value: 12 to 24 V
+    sources:
+    - mw-tmc2209
+  - label: Control
+    value: UART, with step and direction
+    sources:
+    - mw-tmc2209
+  - label: In the socket
+    value: FLY modules have UART or SPI CS on the fourth pin from the left
+    sources:
+    - mw-tmc2209
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-Drivers, 2209 (PDF)'
+    url: https://github.com/Mellow-3D/Fly-Drivers/tree/2d16ecd2a8497057a027ba9c2066a7a75d757423/2209
+  sources:
+  - gh-fly
+  - mw-tmc2209
+  - mw-tp2209
+- id: fly-2225
+  name: Mellow FLY TMC2225
+  summary: Mellow's TMC2225 module.
+  known_by: '2021-11-21'
+  facts:
+  - label: Chip
+    value: Trinamic TMC2225
+    sources:
+    - gh-fly
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-Drivers, 2225 (PDF)'
+    url: https://github.com/Mellow-3D/Fly-Drivers/tree/2d16ecd2a8497057a027ba9c2066a7a75d757423/2225
+  sources:
+  - gh-fly
+- id: fly-5160
+  name: Mellow FLY TMC5160, TMC5160 HV and TP5160
+  summary: Mellow's plug-in TMC5160 modules.
+  known_by: '2021-11-21'
+  facts:
+  - label: Chip
+    value: TMC5160; a TP5160 version is also sold
+    sources:
+    - mw-tmc5160
+    - mw-tp5160
+  - label: Current
+    value: 4.4 A at most
+    sources:
+    - mw-tmc5160
+  - label: Sense resistor
+    value: 0.075 ohm
+    sources:
+    - mw-tmc5160
+  - label: Voltage
+    value: 12 to 24 V; HV and TP5160 12 to 48 V
+    sources:
+    - mw-tmc5160
+    - mw-tmc5160hv
+    - mw-tp5160
+  - label: Control
+    value: SPI
+    sources:
+    - mw-tmc5160
+  - label: In the socket
+    value: FLY modules have UART or SPI CS on the fourth pin from the left
+    sources:
+    - mw-tmc5160
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-Drivers, 5160 (PDF)'
+    url: https://github.com/Mellow-3D/Fly-Drivers/tree/2d16ecd2a8497057a027ba9c2066a7a75d757423/5160
+  sources:
+  - gh-fly
+  - mw-tmc5160
+  - mw-tp5160
+  - mw-tmc5160hv
+- id: fly-5160-pro
+  name: Mellow FLY TMC5160 Pro (V1.2 to V1.6)
+  summary: A higher-current TMC5160 module.
+  known_by: '2021-11-21'
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160
+    sources:
+    - mw-tmc5160-pro
+  - label: Current
+    value: 6 A at most
+    sources:
+    - mw-tmc5160-pro
+    - mw-tmc5160-pro-15
+  - label: Sense resistor
+    value: 0.033 ohm
+    sources:
+    - mw-tmc5160-pro
+  - label: Voltage
+    value: 24 to 48 V
+    sources:
+    - mw-tmc5160-pro
+  - label: Control
+    value: SPI, with step and direction
+    sources:
+    - mw-tmc5160-pro
+  - label: In the socket
+    value: FLY modules have UART or SPI CS on the fourth pin from the left
+    sources:
+    - mw-tmc5160-pro-15
+  open: partial
+  files:
+  - title: External-MOSFET version drawings, V1 and V1.2 (PDF)
+    url: https://github.com/Mellow-3D/Fly-Drivers/tree/2d16ecd2a8497057a027ba9c2066a7a75d757423/5160
+  sources:
+  - gh-fly
+  - mw-tmc5160-pro
+  - mw-tmc5160-pro-15
+- id: fly-5160-plus
+  name: Mellow FLY TMC5160 Plus
+  summary: Mellow's 10 A driver board with an adapter for the socket.
+  known_by: '2026'
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160
+    sources:
+    - mw-tmc5160-plus
+  - label: Current
+    value: 10 A at most
+    sources:
+    - mw-tmc5160-plus
+  - label: Sense resistor
+    value: 0.033 ohm
+    sources:
+    - mw-tmc5160-plus
+  - label: Voltage
+    value: 12 to 60 V
+    sources:
+    - mw-tmc5160-plus
+  - label: Control
+    value: SPI, with step and direction
+    sources:
+    - mw-tmc5160-plus
+  open: unknown
+  sources:
+  - mw-tmc5160-plus
+- id: fly-2240
+  name: Mellow FLY TMC2240
+  summary: Mellow's TMC2240 module.
+  known_by: '2026'
+  facts:
+  - label: Chip
+    value: Trinamic TMC2240
+    sources:
+    - mw-tmc2240
+  - label: Current
+    value: 3 A at most
+    sources:
+    - mw-tmc2240
+  - label: Sense resistor
+    value: None; reference resistor 12.3k (rref 12300)
+    sources:
+    - mw-tmc2240
+  - label: Voltage
+    value: 12 to 36 V
+    sources:
+    - mw-tmc2240
+  - label: Control
+    value: SPI from the factory, or UART by jumper
+    sources:
+    - mw-tmc2240
+  open: unknown
+  sources:
+  - mw-tmc2240
+sources:
+- id: gh-fly
+  title: 'GitHub: Mellow-3D/Fly-Drivers at 2d16ecd2a8 (README, files, photos and commit dates)'
+  url: https://github.com/Mellow-3D/Fly-Drivers/tree/2d16ecd2a8497057a027ba9c2066a7a75d757423
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tmc2209
+  title: 'Mellow documentation: FLY TMC2209 driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tmc2209
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tp2209
+  title: 'Mellow documentation: FLY TP2209 driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tp2209
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tmc5160
+  title: 'Mellow documentation: FLY TMC5160 driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tmc5160
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tp5160
+  title: 'Mellow documentation: FLY TP5160 driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tp5160
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tmc5160hv
+  title: 'Mellow documentation: FLY TMC5160 HV driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tmc5160hv
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tmc5160-pro
+  title: 'Mellow documentation: FLY TMC5160 Pro V1.2 driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tmc5160_pro
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tmc5160-pro-15
+  title: 'Mellow documentation: FLY TMC5160 Pro V1.5 / V1.6 driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tmc5160_pro_1.5
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tmc5160-plus
+  title: 'Mellow documentation: FLY TMC5160 Plus driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tmc5160_plus
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mw-tmc2240
+  title: 'Mellow documentation: FLY TMC2240 driver module (Chinese)'
+  url: https://mellow.klipper.cn/docs/ProductDoc/ModuleDrive/tmc2240
+  kind: manufacturer
+  note: Read 2026-12-25.
