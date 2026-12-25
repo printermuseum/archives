@@ -106,8 +106,13 @@ electronics_note: >-
 firmware:
   mainboard:
     name: Prusa Firmware
+    version: 3.14.1
     confidence: sourced
-    sources: [ gh-prusa-firmware ]
+    sources:
+      - gh-prusa-firmware
+      - downloads-fw
+    note: 'First version found: 3.1.1-RC5, 2018-01-17. Latest or last: 3.14.1, 2024-11-28. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-mk3
@@ -167,3 +172,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware"
     kind: source-code
     note: "Repository description and release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

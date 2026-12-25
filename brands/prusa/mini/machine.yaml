@@ -96,9 +96,15 @@ electronics_note: "The filament sensor was an optional extra."
 firmware:
   mainboard:
     name: Prusa-Firmware-Buddy
+    version: 9.2.0
     confidence: sourced
-    sources: [ gh-buddy, blog-mini ]
-    note: "The launch post says it uses Marlin 2 for planning moves, on top of a real-time operating system."
+    sources:
+      - gh-buddy
+      - blog-mini
+      - downloads-fw
+    note: 'The launch post says it uses Marlin 2 for planning moves, on top of a real-time operating system. First version
+      found: 4.0.0, 2019-12-10. Latest or last: 9.2.0, 2026-12-17. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-mini
@@ -139,3 +145,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
     kind: source-code
     note: "Repository description and release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

@@ -123,9 +123,14 @@ electronics_note: "The Nextruder has its own small board that joins the fans, se
 firmware:
   mainboard:
     name: Prusa-Firmware-Buddy
+    version: 9.2.0
     confidence: sourced
-    sources: [ gh-buddy ]
-    note: "The first GitHub release for the MK4 is 4.5.4, dated 2023-03-30."
+    sources:
+      - gh-buddy
+      - downloads-fw
+    note: 'The first GitHub release for the MK4 is 4.5.4, dated 2023-03-30. First version found: 4.5.4, 2023-03-30. Latest
+      or last: 9.2.0, 2026-12-17. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-mk4
@@ -177,3 +182,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
     kind: source-code
     note: "Repository description and release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

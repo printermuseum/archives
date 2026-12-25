@@ -121,9 +121,15 @@ electronics:
       printing PLA and 100 W printing ABS.
 firmware:
   mainboard:
-    name: "Prusa Firmware (Prusa's own fork of Marlin)"
+    name: Prusa Firmware (Prusa's own fork of Marlin)
+    version: 3.2.3
     confidence: sourced
-    sources: [ blog-mk2 ]
+    sources:
+      - blog-mk2
+      - downloads-fw
+    note: 'First version found: 3.0.6, 2016-08-10. Latest or last: 3.2.3, 2019-06-06. Later releases have no MK2 file. No
+      end of support notice was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-mk2
@@ -163,3 +169,8 @@ sources:
     archived_url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/MiniRambo.md
     kind: community
     note: "Board page. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

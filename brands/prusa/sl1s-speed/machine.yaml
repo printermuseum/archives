@@ -111,9 +111,14 @@ electronics_note: "The tank has a resin level sensor. The rear fan has a carbon 
 firmware:
   mainboard:
     name: Prusa-Firmware-SL1
+    version: 1.8.0
     confidence: sourced
-    sources: [ gh-sl1-firmware ]
-    note: "Release 1.6.0, dated 2021-07-15, is the first on GitHub that names the SL1S SPEED."
+    sources:
+      - gh-sl1-firmware
+      - downloads-fw
+    note: 'Release 1.6.0, dated 2021-07-15, is the first on GitHub that names the SL1S SPEED. First version found: 1.6.0,
+      2021-07-15. Latest or last: 1.8.0, 2025-03-11. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-sl1s
@@ -153,3 +158,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware-SL1"
     kind: source-code
     note: "Release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

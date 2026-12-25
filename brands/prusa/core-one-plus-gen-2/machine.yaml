@@ -111,9 +111,14 @@ electronics_note: "It has two filament sensors. A camera and an air filter are s
 firmware:
   mainboard:
     name: Prusa-Firmware-Buddy
+    version: 9.2.0
     confidence: sourced
-    sources: [ gh-buddy ]
-    note: "Release 6.8.1, dated 2026-08-14, adds support for the CORE One+ (Gen 2)."
+    sources:
+      - gh-buddy
+      - downloads-fw
+    note: 'Release 6.8.1, dated 2026-08-14, adds support for the CORE One+ (Gen 2). First version found: 6.8.1, 2026-08-14.
+      Latest or last: 9.2.0, 2026-12-17. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-2026
@@ -148,3 +153,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
     kind: source-code
     note: "Release list and release notes only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.
