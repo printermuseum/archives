@@ -1,0 +1,203 @@
+maker: Generic parts
+about: Parts made by many factories under one name.
+parts:
+- id: ntc-100k-3950
+  name: NTC 100K 3950 thermistor
+  group: electronics
+  summary: The unbranded 100 kΩ, beta 3950 thermistor found on most cheap hot ends and beds.
+  known_by: '2021-11-01'
+  released_note: Date of the Klipper definition.
+  facts:
+  - label: Klipper "Generic 3950"
+    value: 100 kΩ at 25 °C, 1770 Ω at 150 °C, 230 Ω at 250 °C
+    sources:
+    - klipper-temp
+  - label: Marlin
+    value: 'Several tables: beta 3950 bed and hot end parts'
+    sources:
+    - marlin-conf
+  sources:
+  - klipper-temp
+  - marlin-conf
+- id: pt100-max31865
+  name: PT100 sensor with MAX31865 board
+  group: electronics
+  summary: A platinum resistance probe read through a MAX31865 converter, for steady readings at high temperature.
+  known_by: '2016-06-30'
+  released_note: Revision date of the wiki page on PT100 with Duet.
+  facts:
+  - label: Sensor
+    value: PT100 RTD
+    sources:
+    - marlin-conf
+  - label: Interface
+    value: MAX31865 over SPI
+    sources:
+    - marlin-conf
+  - label: On Duet
+    value: Daughterboards with two sensors each
+    sources:
+    - wiki-using-pt100-temperature-sensors-with-the-duet-and-reprapfirmware
+  - label: Firmware
+    value: Marlin type -5, Klipper spi_temperature
+    sources:
+    - marlin-conf
+  sources:
+  - marlin-conf
+  - klipper-temp
+  - wiki-using-pt100-temperature-sensors-with-the-duet-and-reprapfirmware
+- id: pt100-amplifier
+  name: PT100 with INA826 amplifier
+  group: electronics
+  summary: A PT100 probe with an amplifier that feeds an ordinary thermistor input.
+  known_by: '2026-12-25'
+  released_note: No date was read; the date the lists were read.
+  facts:
+  - label: Klipper
+    value: '"PT100 INA826" sensor type'
+    sources:
+    - klipper-temp
+  - label: Marlin
+    value: Types 20 and 21 for the Ultimainboard V2.x circuit
+    sources:
+    - marlin-conf
+  used_in:
+  - ultimaker/ultimaker-2
+  - ultimaker/original-plus
+  note: The two Ultimaker machines are listed because their bills of materials name a PT100 sensor and Marlin names
+    the Ultimainboard circuit.
+  sources:
+  - marlin-conf
+  - klipper-temp
+- id: pt1000
+  name: PT1000 sensor
+  group: electronics
+  summary: A platinum probe with ten times the resistance of PT100, readable on a thermistor input with a pull-up
+    resistor.
+  known_by: '2026-12-25'
+  released_note: No date was read.
+  facts:
+  - label: Marlin
+    value: 1010, 1022 and 1047 by pull-up value; 1047 is the E3D setting
+    sources:
+    - marlin-conf
+  - label: Klipper
+    value: '"PT1000" sensor type'
+    sources:
+    - klipper-temp
+  sources:
+  - marlin-conf
+  - klipper-temp
+- id: atx-psu
+  name: ATX computer power supply as a printer supply
+  group: power
+  summary: 'A PC power supply used to run a printer: cheap or free, and the normal supply of early RepRaps and first
+    kits.'
+  known_by: '2006-07-02'
+  released_note: First version of the wiki page.
+  facts:
+  - label: Needs
+    value: PS_ON switched to ground to start
+    sources:
+    - wiki-pc-power-supply
+  - label: Trap
+    value: Some need a load on the 5 V rail before 12 V holds up
+    sources:
+    - wiki-balancing-atx-supplies
+  - label: With a heated bed
+    value: One builder reports a 300 W unit using the 4-wire 12 V connector
+    sources:
+    - wiki-pcb-heatbed
+  used_in:
+  - seemecnc/rostock-max
+  sources:
+  - wiki-pc-power-supply
+  - wiki-balancing-atx-supplies
+  - wiki-pcb-heatbed
+- id: lm8uu
+  name: LM8UU linear ball bearing
+  group: motion
+  summary: The 8 mm linear ball bearing on smooth rod that carried most Mendel and Prusa machines.
+  known_by: '2013-05-30'
+  released_note: First version of the wiki page; the bearing is much older.
+  facts:
+  - label: Size
+    value: 8 mm bore, 15 mm outside, 24 mm long
+    sources:
+    - wiki-linear-bearing
+  - label: Name
+    value: LM linear motion, 8 mm shaft, UU sealed both ends
+    sources:
+    - wiki-linear-bearing
+  - label: Care
+    value: Often shipped packed in preservative grease
+    sources:
+    - wiki-linear-bearing
+  sources:
+  - wiki-linear-bearing
+- id: gt2-belt
+  name: GT2 timing belt
+  group: motion
+  summary: The 2 mm pitch rounded-tooth belt that replaced T2.5 and T5 belts in printers.
+  known_by: '2013-05-24'
+  released_note: First version of the wiki page; the belt form is older.
+  facts:
+  - label: Pitch
+    value: 2 mm
+    sources:
+    - wiki-gt2-timing-belt
+  - label: Tooth
+    value: Rounded, made for linear motion
+    sources:
+    - wiki-gt2-timing-belt
+  - label: Replaces
+    value: T2.5 and T5 belts, which some blame for backlash
+    sources:
+    - wiki-gt2-timing-belt
+  sources:
+  - wiki-gt2-timing-belt
+  - wiki-choosing-belts-and-pulleys
+sources:
+- id: klipper-temp
+  title: 'Klipper: temperature_sensors.cfg (sensor definitions)'
+  url: https://github.com/Klipper3d/klipper/blob/master/klippy/extras/temperature_sensors.cfg
+  kind: source-code
+- id: marlin-conf
+  title: 'Marlin: Configuration.h (temperature sensor list)'
+  url: https://github.com/MarlinFirmware/Marlin/blob/bugfix-2.1.x/Marlin/Configuration.h
+  kind: source-code
+- id: wiki-pcb-heatbed
+  title: 'RepRap wiki: PCB Heatbed (readable copy in printermuseum/reprap-wiki)'
+  url: https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/PCB_Heatbed.md
+  kind: community
+  note: GNU FDL 1.2. Copy made from the public dump of June 2025.
+- id: wiki-using-pt100-temperature-sensors-with-the-duet-and-reprapfirmware
+  title: 'RepRap wiki: Using PT100 temperature sensors with the Duet and RepRapFirmware (readable copy in printermuseum/reprap-wiki)'
+  url: https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/Using_PT100_temperature_sensors_with_the_Duet_and_RepRapFirmware.md
+  kind: community
+  note: GNU FDL 1.2. Copy made from the public dump of June 2025.
+- id: wiki-pc-power-supply
+  title: 'RepRap wiki: PC Power Supply (readable copy in printermuseum/reprap-wiki)'
+  url: https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/PC_Power_Supply.md
+  kind: community
+  note: GNU FDL 1.2. Copy made from the public dump of June 2025.
+- id: wiki-balancing-atx-supplies
+  title: 'RepRap wiki: Balancing ATX Supplies (readable copy in printermuseum/reprap-wiki)'
+  url: https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/Balancing_ATX_Supplies.md
+  kind: community
+  note: GNU FDL 1.2. Copy made from the public dump of June 2025.
+- id: wiki-linear-bearing
+  title: 'RepRap wiki: Linear bearing (readable copy in printermuseum/reprap-wiki)'
+  url: https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/Linear_bearing.md
+  kind: community
+  note: GNU FDL 1.2. Copy made from the public dump of June 2025.
+- id: wiki-gt2-timing-belt
+  title: 'RepRap wiki: GT2 Timing Belt (readable copy in printermuseum/reprap-wiki)'
+  url: https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/GT2_Timing_Belt.md
+  kind: community
+  note: GNU FDL 1.2. Copy made from the public dump of June 2025.
+- id: wiki-choosing-belts-and-pulleys
+  title: 'RepRap wiki: Choosing Belts and Pulleys (readable copy in printermuseum/reprap-wiki)'
+  url: https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/Choosing_Belts_and_Pulleys.md
+  kind: community
+  note: GNU FDL 1.2. Copy made from the public dump of June 2025.

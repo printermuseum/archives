@@ -1,0 +1,49 @@
+maker: Semitec
+parts:
+- id: 104gt-2
+  name: ATC Semitec 104GT-2 thermistor
+  group: electronics
+  summary: The small glass 100 kΩ thermistor of J-Head, E3D and many later hot ends.
+  known_by: '2021-11-01'
+  released_note: Date of the Klipper definition; the part is much older.
+  facts:
+  - label: Resistance
+    value: 126.8 kΩ at 20 °C, 1360 Ω at 150 °C, 80.65 Ω at 300 °C
+    sources:
+    - klipper-temp
+  - label: Marlin
+    value: 'Sensor type 5: used in ParCan, J-Head, E3D, SliceEngineering 300 °C'
+    sources:
+    - marlin-conf
+  used_in:
+  - lulzbot/mini
+  sources:
+  - klipper-temp
+  - marlin-conf
+- id: 104nt-4
+  name: ATC Semitec 104NT-4-R025H42G thermistor
+  group: electronics
+  summary: The cartridge-style Semitec 100 kΩ sensor that shares a firmware table with the 104GT-2.
+  known_by: '2021-11-12'
+  released_note: Date of the Klipper definition.
+  facts:
+  - label: Resistance
+    value: 100 kΩ at 25 °C, 1074 Ω at 160 °C, 82.78 Ω at 300 °C
+    sources:
+    - klipper-temp
+  - label: Marlin
+    value: Sensor type 5
+    sources:
+    - marlin-conf
+  sources:
+  - klipper-temp
+  - marlin-conf
+sources:
+- id: klipper-temp
+  title: 'Klipper: temperature_sensors.cfg (sensor definitions)'
+  url: https://github.com/Klipper3d/klipper/blob/master/klippy/extras/temperature_sensors.cfg
+  kind: source-code
+- id: marlin-conf
+  title: 'Marlin: Configuration.h (temperature sensor list)'
+  url: https://github.com/MarlinFirmware/Marlin/blob/bugfix-2.1.x/Marlin/Configuration.h
+  kind: source-code

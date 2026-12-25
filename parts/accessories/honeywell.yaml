@@ -1,0 +1,33 @@
+maker: Honeywell
+parts:
+- id: 135-104lag
+  name: Honeywell 135-104LAG-J01 thermistor
+  group: electronics
+  summary: A 100 kΩ glass thermistor with its own tables in Klipper and Marlin.
+  known_by: '2021-11-01'
+  released_note: Date of the Klipper definition.
+  facts:
+  - label: Resistance
+    value: 100 kΩ at 25 °C
+    sources:
+    - klipper-temp
+  - label: Beta
+    value: '3974'
+    sources:
+    - klipper-temp
+  - label: Marlin
+    value: Sensor type 7
+    sources:
+    - marlin-conf
+  sources:
+  - klipper-temp
+  - marlin-conf
+sources:
+- id: klipper-temp
+  title: 'Klipper: temperature_sensors.cfg (sensor definitions)'
+  url: https://github.com/Klipper3d/klipper/blob/master/klippy/extras/temperature_sensors.cfg
+  kind: source-code
+- id: marlin-conf
+  title: 'Marlin: Configuration.h (temperature sensor list)'
+  url: https://github.com/MarlinFirmware/Marlin/blob/bugfix-2.1.x/Marlin/Configuration.h
+  kind: source-code

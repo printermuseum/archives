@@ -24,6 +24,90 @@ parts:
     note: Last push 2026-04-07 (GitHub, seen 2026-12-25).
   sources:
   - repo
+- id: zerofilter
+  name: Zerofilter
+  group: cooling
+  summary: A very small printed carbon filter for 120 mm class enclosed printers, in two halves with a magnetic cartridge.
+  known_by: '2021-09-25'
+  released_note: First commit of the repository.
+  based_on:
+  - name: Nevermore filters
+    sources:
+    - gh-zruncho3d-zerofilter
+    part: nevermore3d/nevermore-micro
+  facts:
+  - label: Fans
+    value: 4010 blowers, unmodified
+    sources:
+    - gh-zruncho3d-zerofilter
+  - label: Footprint
+    value: 70 × 97 mm each
+    sources:
+    - gh-zruncho3d-zerofilter
+  - label: Made for
+    value: F-Zero, Micron and other small printers
+    sources:
+    - gh-zruncho3d-zerofilter
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/zruncho3d/zerofilter
+  sources:
+  - gh-zruncho3d-zerofilter
+- id: zeroclick
+  name: ZeroClick
+  group: probes
+  summary: A detachable switch probe for very small printers, much reduced from Klicky.
+  known_by: '2022-02-07'
+  released_note: First commit of the repository.
+  based_on:
+  - name: Klicky
+    sources:
+    - gh-zruncho3d-zeroclick
+    part: community/klicky
+  facts:
+  - label: Type
+    value: Magnetic detachable switch probe
+    sources:
+    - gh-zruncho3d-zeroclick
+  - label: For
+    value: Voron V0 class printers
+    sources:
+    - gh-zruncho3d-zeroclick
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/zruncho3d/ZeroClick
+  sources:
+  - gh-zruncho3d-zeroclick
+- id: poke
+  name: Poke probe
+  group: probes
+  summary: A printed flexure probe in the hot end mount that costs under one dollar.
+  known_by: '2024-03-03'
+  released_note: First commit of the repository.
+  facts:
+  - label: Type
+    value: Flexure nozzle probe
+    sources:
+    - gh-zruncho3d-poke
+  - label: Cost
+    value: Under US$1
+    sources:
+    - gh-zruncho3d-poke
+  - label: Weight
+    value: About 7 g
+    sources:
+    - gh-zruncho3d-poke
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/zruncho3d/poke
+  sources:
+  - gh-zruncho3d-poke
 sources:
 - id: repo
   title: 'GitHub: zruncho3d/madmax'
@@ -31,3 +115,18 @@ sources:
   kind: source-code
   date: '2025-03-10'
   note: Repository created 2025-03-10 (GitHub). Read 2026-12-25.
+- id: gh-zruncho3d-zerofilter
+  title: 'GitHub: zruncho3d/zerofilter (read 2026-12-25)'
+  url: https://github.com/zruncho3d/zerofilter
+  kind: source-code
+  note: First commit 2021-09-25, last 2021-10-21.
+- id: gh-zruncho3d-zeroclick
+  title: 'GitHub: zruncho3d/ZeroClick (read 2026-12-25)'
+  url: https://github.com/zruncho3d/ZeroClick
+  kind: source-code
+  note: First commit 2022-02-07, last 2022-02-07.
+- id: gh-zruncho3d-poke
+  title: 'GitHub: zruncho3d/poke (read 2026-12-25)'
+  url: https://github.com/zruncho3d/poke
+  kind: source-code
+  note: First commit 2024-03-03, last 2024-03-14.

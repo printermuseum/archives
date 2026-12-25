@@ -1,0 +1,54 @@
+maker: VinnyCordeiro and tanaes
+parts:
+- id: rainbow-barf-logo-led
+  name: Rainbow Barf Logo LED
+  group: lights
+  summary: A small board of eight tiny colour LEDs that fits the Stealthburner logo window, so each part of the
+    logo can be a different colour.
+  released: '2022-02-17'
+  released_note: First commit; the VoronUsers README dates its first release 2022-01-16.
+  facts:
+  - label: LEDs
+    value: 8 x WS2812B-2020 (2 mm)
+    sources:
+    - barf-vinny
+    - barf-tanaes
+  - label: Chain
+    value: 8 RGB, then the 2 RGBW nozzle LEDs, with per-LED colour order in Klipper
+    sources:
+    - barf-vinny
+  - label: Sold by
+    value: DFH, West3D, Fabreeko and PrintyPlease had panels made
+    sources:
+    - barf-tanaes
+  - label: Connector
+    value: 2 x 3 pads at 2 mm pitch
+    sources:
+    - barf-vinny
+  open: full
+  licence: GPL-3.0 (licence file of whopping_Voron_mods)
+  files:
+  - title: KiCad files and production files
+    url: https://github.com/VoronDesign/VoronUsers/tree/8e5067f4f6457da8a552983dd210ec48c40be2ca/printer_mods/VinnyCordeiro/RGB_LED_grid_for_SB
+  - title: Carrier, diffuser and Klipper effects
+    url: https://github.com/tanaes/whopping_Voron_mods/tree/62268ed817878e54d6a1186882060aa8368d4f0f/LEDs/Rainbow_Barf_Logo_LED
+  software:
+  - name: klipper-led_effect example for the barf logo
+    url: https://github.com/julianschill/klipper-led_effect/blob/266f1049c7172c2fba0da4a52314dcfc0c3bb56f/examples/Voron_Stealthburner/stealthburner_led_effects_barf.cfg
+    by: community
+    state: works
+    note: Repository last changed 2026-03-16.
+  sources:
+  - barf-tanaes
+  - barf-vinny
+sources:
+- id: barf-tanaes
+  title: 'whopping_Voron_mods: Rainbow Barf Logo LED'
+  url: https://github.com/tanaes/whopping_Voron_mods/tree/62268ed817878e54d6a1186882060aa8368d4f0f/LEDs/Rainbow_Barf_Logo_LED
+  kind: source-code
+  note: Read 2026-12-25.
+- id: barf-vinny
+  title: 'VoronUsers: RGB LED grid for the Stealthburner'
+  url: https://github.com/VoronDesign/VoronUsers/tree/8e5067f4f6457da8a552983dd210ec48c40be2ca/printer_mods/VinnyCordeiro/RGB_LED_grid_for_SB
+  kind: source-code
+  note: Read 2026-12-25.
