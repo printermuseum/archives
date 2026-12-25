@@ -81,6 +81,28 @@ const inert = (s) => s.replace(/@/g, '@\u200b').replace(/</g, '&lt;').replace(/\
 /** brand/printer from a page address or a plain key. */
 export const pageKey = (s) => (s || '').trim().replace(/^https?:\/\/[^/]+\//, '').replace(/^archives\//, '').replace(/(index\.md|#.*|\?.*)$/, '').replace(/\/$/, '').toLowerCase();
 
+// What each form starts its title with, and the answers that make the rest of it.
+const TITLES = {
+  request: ['request', (f) => [f.Brand, f.Model]],
+  'new-machine': ['machine', (f) => [f.Brand, f.Model]],
+  'new-brand': ['brand', (f) => [f.Name]],
+  'fix-fact': ['fix', (f) => [pageKey(f.Page), f['What is wrong']], ': '],
+  'add-files': ['files', (f) => [pageKey(f.Machine)]],
+  'add-cad': ['cad', (f) => [pageKey(f.Machine), f['What it covers']], ': '],
+  'add-photo': ['photo', (f) => [pageKey(f.Machine)]],
+  'add-mod': ['mod', (f) => [pageKey(f.Machine), f['Mod name']], ': '],
+};
+
+/** A title made from the answers, or '' when the person wrote their own (or there is nothing to make one from). */
+export function titleFor(form, kind, now = '') {
+  const left = now.replace(/^\s*\[\w+\]/, '').replace(/<(brand|model|printer|machine|what|what is wrong|what it is about|mod)>/gi, '').replace(/[\s:]+/g, '');
+  if (left || !TITLES[kind]) return '';
+  const [tag, parts, sep = ' '] = TITLES[kind];
+  const line = (s) => (s || '').split('\n')[0].replace(/[<>@`\p{Cc}]/gu, '').replace(/\s+/g, ' ').trim();
+  const text = parts(form).map(line).filter(Boolean).join(sep).slice(0, 100).trim();
+  return text && `[${tag}] ${text}` !== now ? `[${tag}] ${text}` : '';
+}
+
 export function draftMachine(f) {
   const brand = slug(f.Brand);
   const id = slug(f.Model);
@@ -106,7 +128,7 @@ export function draftMachine(f) {
   return { path: `brands/${brand}/${id}/machine.yaml`, data: m };
 }
 
-export function report({ body, labels }) {
+export function report({ body, labels, title }) {
   const form = parseForm(body);
   const kind = kindOf(form, labels);
   const lines = [MARKER];
@@ -165,22 +187,24 @@ export function report({ body, labels }) {
   const ready = missing.length === 0;
   const go = { request: '✅ Thanks, it is on the list.', 'fix-fact': '✅ Enough to check. A maintainer will compare it with the source.', 'add-cad': unofficial ? '✅ Enough to start the check.' : '✅ Everything required is here.' };
   lines.push('', ready ? go[kind] || '✅ Everything required is here. A maintainer (or you) can open the pull request.' : 'Edit the issue to fill these in; this comment updates itself.');
-  return { text: lines.join('\n'), ready, kind, missing, unofficial };
+  return { text: lines.join('\n'), ready, kind, missing, unofficial, title: titleFor(form, kind, title) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
   let body;
   let labels = [];
+  let title;
   if (args[0] === '--body') {
     body = fs.readFileSync(args[1], 'utf8');
     labels = args.includes('--label') ? [args[args.indexOf('--label') + 1]] : [];
   } else {
     const ev = JSON.parse(fs.readFileSync(args[0] || process.env.GITHUB_EVENT_PATH, 'utf8'));
     body = ev.issue.body;
+    title = ev.issue.title;
     labels = ev.issue.labels.map((l) => (typeof l === 'string' ? l : l.name));
   }
-  const r = report({ body, labels });
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `kind=${r.kind || ''}\nready=${Boolean(r.ready)}\nunofficial=${Boolean(r.unofficial)}\n`);
+  const r = report({ body, labels, title });
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `kind=${r.kind || ''}\nready=${Boolean(r.ready)}\nunofficial=${Boolean(r.unofficial)}\ntitle=${r.title || ''}\n`);
   process.stdout.write(r.text + '\n');
 }
