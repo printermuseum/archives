@@ -62,20 +62,27 @@ if (box && feedback) {
   const page = document.title.startsWith('Page not found') ? '/404.html' : location.pathname.replace(/index\.html$/, '');
   const said = feedback.querySelector('.said');
   const send = async (path, body) => {
-    const r = await fetch(`${box}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page, ...body }) });
-    if (!r.ok) throw new Error(r.status === 429 ? 'That is all we can take from you today.' : '');
+    let r; let answer;
+    try {
+      r = await fetch(`${box}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page, ...body }) });
+      answer = await r.json();
+    } catch { /* the box is down or full: the browser's own words for it help nobody */ }
+    if (!r?.ok || !answer?.ok) throw new Error(answer?.error || 'That did not arrive. Try again later.');
   };
   const form = (kind) => feedback.querySelector(`[data-note=${kind}]`);
-  const failed = (e) => { said.textContent = e.message && !/fetch/i.test(e.message) ? e.message : 'That did not arrive. Try again later.'; };
+  const failed = (e) => { said.textContent = e.message; };
 
   const votes = feedback.querySelector('.votes');
   if (votes) {
     const key = `vote ${page}`;
     let mine = 0;
     try { mine = Number(localStorage.getItem(key)) || 0; } catch { /* storage is off: votes still work */ }
+    let busy = false; // one press at a time, so the last one is the one that counts
     const paint = () => { for (const b of votes.querySelectorAll('button')) b.setAttribute('aria-pressed', String(Number(b.dataset.vote) === mine)); };
     votes.hidden = false; paint();
     for (const b of votes.querySelectorAll('button')) b.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
       const before = mine;
       mine = Number(b.dataset.vote) === mine ? 0 : Number(b.dataset.vote);
       paint(); form('wrong').hidden = mine !== -1; said.textContent = '';
@@ -84,6 +91,7 @@ if (box && feedback) {
         try { localStorage.setItem(key, String(mine)); } catch { /* as above */ }
         if (mine === 1) said.textContent = 'Thank you.';
       } catch (e) { mine = before; paint(); form('wrong').hidden = true; failed(e); }
+      busy = false;
     });
   }
   feedback.querySelector('[data-request]')?.addEventListener('click', (e) => { e.preventDefault(); form('request').hidden = false; form('request').text.focus(); });

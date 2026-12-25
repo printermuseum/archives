@@ -1,11 +1,24 @@
+# How the Worker is deployed. Steps: docs/feedback.md.
 name = "museum-feedback"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+send_metrics = false
+# Only on our own address: no workers.dev address, no preview addresses.
 workers_dev = false
+preview_urls = false
 routes = [{ pattern = "feedback.printermuseum.xyz", custom_domain = true }]
-vars = { SITE = "https://printermuseum.xyz" }
+
+[vars]
+SITE = "https://printermuseum.xyz"
+
+[triggers]
+crons = ["17 3 * * *"] # every night, 03:17 UTC: add up old votes, delete what is no longer needed
+
+# Off, because Cloudflare's logs would keep visitors' addresses. To see an error while it happens: npx wrangler@4 tail
+[observability]
+enabled = false
 
 [[d1_databases]]
 binding = "DB"
 database_name = "museum-feedback"
-database_id = "" # filled in when the database is made
+database_id = "" # filled in when the database is made; it is a name, not a secret
