@@ -1,0 +1,105 @@
+maker: Waveshare
+parts:
+- id: rs485-can-hat
+  name: Waveshare RS485 CAN HAT
+  summary: A cheap CAN and RS485 board for the Pi, used to reach CAN toolhead boards from Klipper.
+  group: hats
+  facts:
+  - label: CAN
+    value: MCP2515 on SPI with an SN65HVD230 transceiver
+    sources:
+    - ws-rs485
+  - label: RS485
+    value: SP3485
+    sources:
+    - ws-rs485
+  - label: Klipper
+    value: A community guide sets it up as the CAN interface
+    sources:
+    - maz
+  open: partial
+  files:
+  - title: Schematic
+    url: https://files.waveshare.com/upload/1/1d/RS485_CAN_HAT_Schematic.pdf
+  - title: 3D drawing
+    url: https://files.waveshare.com/upload/5/52/RS485_CAN_HAT_3D_Drawing.zip
+  sources:
+  - ws-rs485
+  - maz
+- id: 2-ch-can-fd-hat
+  name: Waveshare 2-CH CAN FD HAT
+  summary: An isolated two-channel CAN FD board that can also power the Pi.
+  group: hats
+  facts:
+  - label: Controller
+    value: MCP2518FD
+    sources:
+    - ws-canfd
+  - label: Power
+    value: 8 to 28 V input
+    sources:
+    - ws-canfd
+  - label: Versions
+    value: Rev2.1 from about April 2022 uses the standard driver
+    sources:
+    - ws-canfd
+  open: partial
+  files:
+  - title: Schematic, Rev2.1
+    url: https://files.waveshare.com/upload/1/10/2-CH-CAN-FD-HAT-Rev2.1-Schematic.pdf
+  - title: STEP model
+    url: https://files.waveshare.com/wiki/2-CH-CAN-FD-HAT/3D/2-CH-CAN-FD-HAT%20.step
+  note: No printer guide for this board was opened.
+  sources:
+  - ws-canfd
+- id: stepper-motor-hat
+  name: Waveshare Stepper Motor HAT
+  summary: Two stepper drivers on a Pi HAT; the maker lists 3D printers among its uses.
+  group: hats
+  facts:
+  - label: Drivers
+    value: Two DRV8825, up to 1/32 step
+    sources:
+    - ws-stepw
+  - label: Power
+    value: 8.2 to 28 V, with 5 V for the Pi
+    sources:
+    - ws-stepw
+  - label: Listed use
+    value: 3D printers, engraving machines, robot arms
+    sources:
+    - ws-step
+  open: partial
+  files:
+  - title: Schematic, Rev 2.01
+    url: https://files.waveshare.com/upload/4/47/Stepper_Motor_HAT_Sch_Rev201.pdf
+  note: Two motors only, with no heater or thermistor circuits.
+  sources:
+  - ws-stepw
+  - ws-step
+sources:
+- id: ws-rs485
+  title: 'Waveshare wiki: RS485 CAN HAT'
+  url: https://www.waveshare.com/wiki/RS485_CAN_HAT
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: maz
+  title: 'maz0r Klipper CAN bus guide: Waveshare RS485 CAN HAT'
+  url: https://maz0r.github.io/klipper_canbus/controller/rs485.html
+  kind: community
+  note: Read 2026-12-25.
+- id: ws-canfd
+  title: 'Waveshare wiki: 2-CH CAN FD HAT'
+  url: https://www.waveshare.com/wiki/2-CH_CAN_FD_HAT
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ws-stepw
+  title: 'Waveshare wiki: Stepper Motor HAT'
+  url: https://www.waveshare.com/wiki/Stepper_Motor_HAT
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ws-step
+  title: 'Waveshare: Stepper Motor HAT product page'
+  url: https://www.waveshare.com/stepper-motor-hat.htm
+  kind: manufacturer
+  note: Read 2026-12-25.

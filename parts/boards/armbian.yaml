@@ -1,0 +1,37 @@
+maker: Armbian
+parts:
+- id: armbian
+  name: Armbian
+  summary: The Linux distribution that most non-Raspberry Pi print hosts are built on.
+  group: board-software
+  known_by: '2014-10-07'
+  facts:
+  - label: Used by
+    value: MainsailOS builds its other-board images on it
+    sources:
+    - ms-rel
+  open: full
+  licence: GPL-2.0
+  software:
+  - name: Armbian
+    url: https://github.com/armbian/build
+    by: community
+    state: works
+    note: Last push 2026-12-25.
+  files:
+  - title: 'GitHub: armbian/build'
+    url: https://github.com/armbian/build
+  sources:
+  - r-armbian
+  - ms-rel
+sources:
+- id: r-armbian
+  title: 'GitHub: armbian/build'
+  url: https://github.com/armbian/build
+  kind: source-code
+  note: Read 2026-12-25.
+- id: ms-rel
+  title: 'GitHub: mainsail-crew/MainsailOS releases'
+  url: https://github.com/mainsail-crew/MainsailOS/releases
+  kind: source-code
+  note: Read 2026-12-25.
