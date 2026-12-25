@@ -1,0 +1,44 @@
+maker: spuder
+parts:
+- id: openspool
+  name: OpenSpool
+  group: filament-sensors
+  summary: 'An ESP32 NFC reader and an open tag format: touching a tagged spool to it sets the filament on the printer.'
+  known_by: '2024-10-15'
+  released_note: First commit of the repository.
+  facts:
+  - label: Tags read and written
+    value: NTAG 215 and 216
+    sources:
+    - gh-spuder-openspool
+  - label: Sets
+    value: Filament settings on Bambu Lab printers
+    sources:
+    - gh-spuder-openspool
+  - label: Hardware
+    value: ESP32 board; an OpenSpool Mini PCB with daughterboard
+    sources:
+    - gh-spuder-openspool
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/spuder/OpenSpool
+  software:
+  - name: OpenSpool firmware
+    url: https://github.com/spuder/OpenSpool
+    by: maker
+    state: works
+    note: Last commit 2026-07-30 (seen 2026-12-25).
+  sources:
+  - gh-spuder-openspool
+  - openspool-io
+sources:
+- id: openspool-io
+  title: OpenSpool website
+  url: https://openspool.io/
+  kind: community
+- id: gh-spuder-openspool
+  title: 'GitHub: spuder/OpenSpool (read 2026-12-25)'
+  url: https://github.com/spuder/OpenSpool
+  kind: source-code
+  note: First commit 2024-10-15, last 2026-07-30.

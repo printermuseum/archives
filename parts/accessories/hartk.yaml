@@ -1,0 +1,54 @@
+maker: hartk
+parts:
+- id: stealthburner-fan-led-board
+  name: Stealthburner 2-piece toolhead LED board
+  group: lights
+  summary: The separate LED board of hartk's two-piece Stealthburner toolhead PCB.
+  known_by: '2023-01-18'
+  released_note: Earliest commit of the toolhead PCB folder seen in Voron-Hardware.
+  facts:
+  - label: Data
+    value: Neopixel data runs on its own wires to the mainboard
+    sources:
+    - sb-led
+  open: partial
+  licence: GPL-3.0 (licence file of the repository)
+  files:
+  - title: Gerbers, BOM and positions
+    url: https://github.com/hartk1213/MISC/tree/cabaa95b303cacd00176aab108f44c59a3ad4684/PCBs/Stealthburner_Toolhead_PCB/Production%20Files/StealthburnerPCB/2%20Piece/LEDBoard
+  note: The folder's README calls this LED board a joke, not tested.
+  sources:
+  - sb-led
+- id: pre-cursed-dc-inlet
+  name: Pre-cursed DC inlet board
+  group: power
+  summary: A small board for a DC power inlet, from the Voron community.
+  known_by: '2021-04-12'
+  released_note: First commit of the whole repository; the board is newer.
+  facts:
+  - label: Type
+    value: DC inlet board
+    sources:
+    - gh-hartk1213-misc
+  - label: Design
+    value: KiCad with Gerbers and STEP
+    sources:
+    - gh-hartk1213-misc
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/hartk1213/MISC
+  sources:
+  - gh-hartk1213-misc
+sources:
+- id: sb-led
+  title: 'hartk1213/MISC: Stealthburner 2-piece LED board'
+  url: https://github.com/hartk1213/MISC/tree/cabaa95b303cacd00176aab108f44c59a3ad4684/PCBs/Stealthburner_Toolhead_PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-hartk1213-misc
+  title: 'GitHub: hartk1213/MISC (read 2026-12-25)'
+  url: https://github.com/hartk1213/MISC
+  kind: source-code
+  note: First commit 2021-04-12, last 2026-08-24.

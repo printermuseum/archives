@@ -1,0 +1,41 @@
+maker: xbst
+parts:
+- id: kusba
+  name: KUSBA
+  group: electronics
+  summary: 'A small USB accelerometer board for Klipper input shaping: one board and one USB-C cable replace the
+    wiring to the printer host.'
+  known_by: '2022-04-05'
+  released_note: First commit of the repository.
+  facts:
+  - label: Processor
+    value: RP2040 on version 2, STM32F103 on version 1
+    sources:
+    - gh-xbst-kusba
+  - label: Connection
+    value: USB-C
+    sources:
+    - gh-xbst-kusba
+  - label: Gerbers
+    value: Published, so anyone can order the board
+    sources:
+    - gh-xbst-kusba
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/xbst/KUSBA
+  software:
+  - name: Klipper resonance measurement
+    url: https://github.com/Klipper3d/klipper/blob/master/docs/Measuring_Resonances.md
+    by: community
+    state: works
+    note: Seen 2026-12-25.
+  sources:
+  - gh-xbst-kusba
+sources:
+- id: gh-xbst-kusba
+  title: 'GitHub: xbst/KUSBA (read 2026-12-25)'
+  url: https://github.com/xbst/KUSBA
+  kind: source-code
+  note: First commit 2022-04-05, last 2026-07-23.

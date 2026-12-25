@@ -1,0 +1,194 @@
+maker: Several makers
+parts:
+- id: sk6812
+  name: SK6812
+  group: lights
+  summary: A one-wire addressable LED much like the WS2812B, best known for the RGBW version with a separate white
+    LED in the same package.
+  known_by: '2019-03-26'
+  released_note: Referred to in comments on a Hackaday article of this date; the chip is older.
+  facts:
+  - label: Voltage
+    value: 5 V
+    sources:
+    - quinled
+  - label: White
+    value: RGBW versions have their own white LED
+    sources:
+    - quinled
+  - label: Compatibility
+    value: Same interface and colour order as the WS2812B
+    sources:
+    - pololu
+  - label: Small versions
+    value: SK6812 Mini (3.5 mm), SK6805-EC15 (1.5 mm) on printer logo boards
+    sources:
+    - sequin
+    - scbarf
+  sources:
+  - tinygo-ws
+  - quinled
+  - pololu
+  - sequin
+  - scbarf
+- id: ws2811
+  name: WS2811
+  group: lights
+  summary: The controller chip that sits inside a WS2812 pixel; sold on its own it drives ordinary RGB LEDs, on
+    12 V strips often three LEDs at a time.
+  known_by: '2019-03-26'
+  released_note: Named in coverage of this date; the chip is older than the WS2812.
+  facts:
+  - label: Voltage
+    value: 5 V; 12 V strips exist where one chip drives three LEDs
+    sources:
+    - quinled
+  - label: Data
+    value: One wire
+    sources:
+    - quinled
+  sources:
+  - wiki-neopixel
+  - quinled
+  - hackaday-ws
+- id: ws2815
+  name: WS2815
+  group: lights
+  summary: A 12 V one-wire addressable LED with a second data line, so one dead LED does not stop the rest of the
+    strip.
+  known_by: '2019-06-02'
+  released_note: QuinLED article of this date.
+  facts:
+  - label: Voltage
+    value: 12 V
+    sources:
+    - quinled
+  - label: Data
+    value: Two data lines; the second is a backup
+    sources:
+    - quinled
+  sources:
+  - quinled
+- id: apa102-sk9822
+  name: APA102 and SK9822 (DotStar)
+  group: lights
+  summary: Addressable RGB LEDs with separate clock and data wires, which makes timing easy for a printer board;
+    SK9822 is a near copy of APA102.
+  known_by: '2019-03-26'
+  released_note: Discussed with the WS2812 on this date.
+  facts:
+  - label: Wires
+    value: Clock and data
+    sources:
+    - applied-apa
+  - label: Klipper
+    value: '[dotstar] section (Dotstar is APA102)'
+    sources:
+    - klipper-cfg
+  - label: Brightness
+    value: A 5-bit overall brightness besides 8 bits per colour
+    sources:
+    - applied-apa
+  software:
+  - name: Klipper [dotstar]
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/docs/Config_Reference.md
+    by: community
+    state: works
+    note: Read 2026-12-25.
+  - name: RepRapFirmware M150, LED type X0
+    url: https://docs.duet3d.com/en/User_manual/Reference/Gcodes
+    by: community
+    state: works
+    note: Read 2026-12-25.
+  sources:
+  - applied-apa
+  - klipper-cfg
+  - hackaday-ws
+- id: cob-strip-24v
+  name: White 24 V COB strip
+  group: lights
+  summary: A flexible strip with many tiny LED dies under one coating, giving an even line of light; builders cut
+    it to length for chamber lights.
+  known_by: '2023-03-22'
+  released_note: Used in a Voron light mod of this date.
+  facts:
+  - label: Voltage
+    value: 24 V, adhesive backed, cut every 50 mm on the strip used by Maniac
+    sources:
+    - maniac
+  - label: Control
+    value: 'On/off or PWM: Klipper [output_pin] or [led], Marlin CASE_LIGHT'
+    sources:
+    - klipper-cfg
+    - marlin-adv
+  software:
+  - name: Klipper [led]
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/docs/Config_Reference.md
+    by: community
+    state: works
+    note: PWM pins for plain single colour or RGB strips. Read 2026-12-25.
+  - name: Marlin CASE_LIGHT
+    url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/Configuration_adv.h
+    by: community
+    state: works
+    note: On, off and brightness, optional LCD menu. Read 2026-12-25.
+  sources:
+  - maniac
+  - marlin-adv
+  - klipper-cfg
+sources:
+- id: tinygo-ws
+  title: 'TinyGo tour: WS2812'
+  url: https://tinygo.org/tour/ws2812/intro/
+  kind: community
+  note: Read 2026-12-25.
+- id: quinled
+  title: 'QuinLED: What digital LED chip to choose'
+  url: https://quinled.info/2019/06/02/what-digital-led-chip-to-choose/
+  kind: community
+  note: Read 2026-12-25.
+- id: pololu
+  title: 'Pololu: SK6812/WS281x addressable LEDs'
+  url: https://www.pololu.com/category/151/sk6812-ws281x-based-addressable-rgb-leds
+  kind: listing
+  note: Read 2026-12-25.
+- id: sequin
+  title: Neopixel_Sequin repository
+  url: https://github.com/timmit99/Neopixel_Sequin/tree/024431c0f566b1a8e46a4f0905444ee9bcc9ad3c
+  kind: source-code
+  note: Read 2026-12-25.
+- id: scbarf
+  title: 'StealthChanger: UserMods/N3MI-DG/SC_Barf'
+  url: https://github.com/DraftShift/StealthChanger/tree/2bbd25f99a248e0e64e1e6cac0359db6f65a412f/UserMods/N3MI-DG/SC_Barf
+  kind: source-code
+  note: Read 2026-12-25.
+- id: wiki-neopixel
+  title: 'Wikipedia: NeoPixel'
+  url: https://en.wikipedia.org/wiki/NeoPixel
+  kind: community
+  note: Read 2026-12-25.
+- id: hackaday-ws
+  title: 'Hackaday: Can you live without the WS2812? (2019-03-26)'
+  url: https://hackaday.com/2019/03/26/can-you-live-without-the-ws2812/
+  kind: review
+  note: Read 2026-12-25.
+- id: applied-apa
+  title: 'Applied Embedded: APA102 and SK9822'
+  url: https://applied-ee.github.io/embedded/docs/led-systems/addressable-led-architectures/apa102-and-sk9822/
+  kind: community
+  note: Read 2026-12-25.
+- id: klipper-cfg
+  title: 'Klipper documentation: Config Reference, LED sections'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/docs/Config_Reference.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: maniac
+  title: Maniac-Chamber-Lighting repository
+  url: https://github.com/VoronManiac/Maniac-Chamber-Lighting/tree/285dcf89331971fc8cf61d4854544b0079798271
+  kind: source-code
+  note: Read 2026-12-25.
+- id: marlin-adv
+  title: Marlin Configuration_adv.h
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/Configuration_adv.h
+  kind: source-code
+  note: Read 2026-12-25.

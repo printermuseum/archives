@@ -1,0 +1,77 @@
+maker: RepRapPro
+parts:
+- id: atx-power
+  name: RepRapPro ATX power distribution board
+  group: power
+  summary: A board that splits an ATX supply for a printer and brings out the power-on line.
+  known_by: '2014-11-05'
+  released_note: First commit of the repository.
+  facts:
+  - label: Input
+    value: ATX computer supply
+    sources:
+    - gh-reprappro-atx-power
+  - label: Control
+    value: PS_ON on a header for 12 V line control
+    sources:
+    - gh-reprappro-atx-power
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/reprappro/atx-power
+  sources:
+  - gh-reprappro-atx-power
+- id: five-v-regulator
+  name: RepRapPro 5 V regulator board
+  group: power
+  summary: A small 5 V regulator board to feed a Duet.
+  known_by: '2014-04-30'
+  released_note: First commit of the repository.
+  facts:
+  - label: Output
+    value: 5 V
+    sources:
+    - gh-reprappro-fivevreg
+  - label: Made for
+    value: Duet
+    sources:
+    - gh-reprappro-fivevreg
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/reprappro/fiveVreg
+  sources:
+  - gh-reprappro-fivevreg
+- id: pcb-heatbed
+  name: RepRapPro heated bed board
+  group: print-surfaces
+  summary: The PCB heated beds of the RepRapPro machines.
+  known_by: '2011-12-06'
+  released_note: First commit of the repository.
+  facts:
+  - label: Design
+    value: Gerber files; a Huxley-size picture is included
+    sources:
+    - gh-reprappro-heatbed
+  open: partial
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/reprappro/Heatbed
+  sources:
+  - gh-reprappro-heatbed
+sources:
+- id: gh-reprappro-atx-power
+  title: 'GitHub: reprappro/atx-power (read 2026-12-25)'
+  url: https://github.com/reprappro/atx-power
+  kind: source-code
+  note: First commit 2014-11-05, last 2014-11-05.
+- id: gh-reprappro-fivevreg
+  title: 'GitHub: reprappro/fiveVreg (read 2026-12-25)'
+  url: https://github.com/reprappro/fiveVreg
+  kind: source-code
+  note: First commit 2014-04-30, last 2014-11-05.
+- id: gh-reprappro-heatbed
+  title: 'GitHub: reprappro/Heatbed (read 2026-12-25)'
+  url: https://github.com/reprappro/Heatbed
+  kind: source-code
+  note: First commit 2011-12-06, last 2011-12-06.

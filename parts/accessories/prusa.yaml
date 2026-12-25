@@ -466,6 +466,165 @@ parts:
     - aw-had
   sources:
   - aw-had
+- id: enclosure-led-strip
+  name: White LED Strip for Original Prusa Enclosure
+  group: lights
+  summary: A white LED light add-on for Prusa's own enclosure.
+  known_by: '2026-12-25'
+  released_note: Shop page read on this date.
+  facts:
+  - label: Contents
+    value: LED strip, cable, diffuser, three brackets
+    sources:
+    - prusa-encl
+  - label: Needs
+    value: The enclosure's Basic Board and PSU
+    sources:
+    - prusa-encl
+  - label: Price then
+    value: US$37.99
+    sources:
+    - prusa-encl
+  sources:
+  - prusa-encl
+- id: core-one-led-strip
+  name: White LED strip 300 mm (CORE One)
+  group: lights
+  summary: The replacement white chamber strip for the CORE One.
+  known_by: '2026-12-25'
+  released_note: Shop page read on this date.
+  facts:
+  - label: Fits
+    value: CORE One and CORE One+; the page says not the Gen 2 or CORE One L
+    sources:
+    - prusa-300
+  - label: Price then
+    value: US$3.89
+    sources:
+    - prusa-300
+  sources:
+  - prusa-300
+- id: xl-led-strip
+  name: LED Strip (Prusa XL)
+  group: lights
+  summary: The replacement LED strip for the Prusa XL and XL+.
+  known_by: '2026-12-25'
+  released_note: Shop page read on this date.
+  facts:
+  - label: Fits
+    value: XL, XL+
+    sources:
+    - prusa-xl
+  - label: Price then
+    value: US$28.90
+    sources:
+    - prusa-xl
+  sources:
+  - prusa-xl
+- id: openprinttag
+  name: OpenPrintTag
+  group: filament-care
+  summary: An open format for NFC tags on spools, started by Prusa Research, that printers and phones can read and write.
+  known_by: '2024-09-13'
+  released_note: First commit of the repository.
+  facts:
+  - label: Type
+    value: Data format and specification for spool NFC tags
+    sources:
+    - gh-prusa3d-openprinttag
+  - label: From
+    value: Prusa Research
+    sources:
+    - gh-prusa3d-openprinttag
+  - label: Reference code
+    value: Python
+    sources:
+    - gh-prusa3d-openprinttag
+  open: full
+  licence: MIT
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/prusa3d/OpenPrintTag
+  - title: Specification
+    url: https://specs.openprinttag.org
+  note: Licence text is the MIT permission notice, copyright Prusa Research a.s. 2025.
+  sources:
+  - gh-prusa3d-openprinttag
+  - opt-site
+- id: mk42-heatbed
+  name: Prusa MK42 heated bed
+  group: print-surfaces
+  summary: 'The MK2 bed: a thick PCB with PEI on top, extra power at the edges to make up for cold corners, and calibration
+    points for mesh levelling.'
+  released: '2016-05-14'
+  facts:
+  - label: Substrate
+    value: 3 mm
+    sources:
+    - mk2-blog
+  - label: Surface
+    value: PEI film
+    sources:
+    - mk2-blog
+  - label: Heating
+    value: Cold-corner compensation
+    sources:
+    - mk2-blog
+  - label: Levelling
+    value: 9 calibration points read by the inductive probe
+    sources:
+    - mk2-blog
+  used_in:
+  - prusa/mk2
+  sources:
+  - mk2-blog
+- id: mk52-heatbed
+  name: Prusa MK52 magnetic heated bed
+  group: print-surfaces
+  summary: The MK3 bed with magnets in the board that hold removable PEI spring-steel sheets.
+  released: '2017-09-22'
+  based_on:
+  - name: MK42 heated bed
+    sources:
+    - mk3-blog
+    part: prusa/mk42-heatbed
+  facts:
+  - label: Magnets
+    value: Embedded, high Curie temperature
+    sources:
+    - mk3-blog
+  - label: Sheets
+    value: Spring steel, PEI powder coated
+    sources:
+    - mk3-blog
+  - label: Also sold as
+    value: Part of the MK2.5 upgrade
+    sources:
+    - mk3-blog
+  used_in:
+  - prusa/mk3
+  sources:
+  - mk3-blog
+- id: noctua-fans
+  name: Noctua fans on the Original Prusa i3 MK3
+  group: cooling
+  summary: Quiet hot end and part fans with speed sensing that Prusa adopted with the MK3.
+  released: '2017-09-22'
+  facts:
+  - label: Fans
+    value: Nozzle cooling fan from Noctua, with RPM sensing
+    sources:
+    - mk3-blog
+  - label: Why
+    value: The silent drivers made the old fans the loudest part
+    sources:
+    - mk3-blog
+  used_in:
+  - prusa/mk3
+  note: The blog names Noctua for the nozzle cooling fan and also speaks of a Noctua print cooling fan. noctua.at refuses
+    automated reading, so no model figures were read.
+  sources:
+  - mk3-blog
 sources:
 - id: mmu1-blog
   title: 'Prusa blog: Original Prusa i3 MK2 Multi Material Upgrade Release'
@@ -673,3 +832,37 @@ sources:
   kind: review
   date: '2020-10-06'
   note: Read 2026-12-25.
+- id: prusa-encl
+  title: 'Prusa: White LED Strip for Original Prusa Enclosure'
+  url: https://www.prusa3d.com/product/white-led-strip-for-original-prusa-enclosure/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: prusa-300
+  title: 'Prusa: White LED strip 300 mm'
+  url: https://www.prusa3d.com/product/white-led-strip-300-mm/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: prusa-xl
+  title: 'Prusa: LED Strip'
+  url: https://www.prusa3d.com/product/led-strip/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: opt-site
+  title: OpenPrintTag website
+  url: https://openprinttag.org/
+  kind: manufacturer
+- id: gh-prusa3d-openprinttag
+  title: 'GitHub: prusa3d/OpenPrintTag (read 2026-12-25)'
+  url: https://github.com/prusa3d/OpenPrintTag
+  kind: source-code
+  note: First commit 2024-09-13, last 2026-11-23.
+- id: mk2-blog
+  title: 'Prusa Research blog: Original Prusa i3 MK2 release'
+  url: https://blog.prusa3d.com/original-prusa-i3-mk2-release_4332/
+  kind: manufacturer
+  date: '2016-05-14'
+- id: mk3-blog
+  title: 'Prusa Research blog: Original Prusa i3 MK3 is out'
+  url: https://blog.prusa3d.com/original-prusa-i3-mk3-bloody-smart_7201/
+  kind: manufacturer
+  date: '2017-09-22'

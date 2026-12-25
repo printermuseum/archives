@@ -1,0 +1,59 @@
+maker: Analog Devices
+parts:
+- id: ad595-thermocouple
+  name: Thermocouple with AD595 (RepRap Thermocouple Sensor 1.0)
+  group: electronics
+  summary: The small board of the first official RepRap electronics that turned a thermocouple into a plain analogue
+    voltage.
+  known_by: '2008-04-01'
+  released_note: First version of the wiki page.
+  facts:
+  - label: Chip
+    value: AD595
+    sources:
+    - wiki-thermocouple-sensor-v1-0
+  - label: Electronics generations
+    value: RepRap Generation 2 and 3
+    sources:
+    - wiki-thermocouple-sensor-v1-0
+  - label: Firmware
+    value: Marlin type -1, Klipper "AD595"
+    sources:
+    - marlin-conf
+  open: full
+  sources:
+  - wiki-thermocouple-sensor-v1-0
+  - marlin-conf
+  - klipper-temp
+- id: ad8495-thermocouple
+  name: Thermocouple with AD8495 amplifier
+  group: electronics
+  summary: The later analogue thermocouple amplifier with firmware tables of its own.
+  known_by: '2026-12-25'
+  released_note: No date was read.
+  facts:
+  - label: Marlin
+    value: Type -4
+    sources:
+    - marlin-conf
+  - label: Klipper
+    value: AD8494 to AD8497
+    sources:
+    - klipper-temp
+  sources:
+  - marlin-conf
+  - klipper-temp
+sources:
+- id: klipper-temp
+  title: 'Klipper: temperature_sensors.cfg (sensor definitions)'
+  url: https://github.com/Klipper3d/klipper/blob/master/klippy/extras/temperature_sensors.cfg
+  kind: source-code
+- id: marlin-conf
+  title: 'Marlin: Configuration.h (temperature sensor list)'
+  url: https://github.com/MarlinFirmware/Marlin/blob/bugfix-2.1.x/Marlin/Configuration.h
+  kind: source-code
+- id: wiki-thermocouple-sensor-v1-0
+  title: 'RepRap wiki: Thermocouple Sensor v1.0 (readable copy in printermuseum/reprap-wiki)'
+  url: https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/Thermocouple_Sensor_v1.0.md
+  kind: community
+  note: GNU FDL 1.2. Copy made from the public dump of June 2025.
