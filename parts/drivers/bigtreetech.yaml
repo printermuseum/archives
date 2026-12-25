@@ -1,0 +1,727 @@
+maker: BIGTREETECH (BIQU)
+parts:
+- id: btt-a4988
+  name: BIGTREETECH A4988
+  summary: BIGTREETECH's ordinary A4988 module.
+  known_by: '2020-07-10'
+  released_note: In the combined repository from then; sold earlier.
+  facts:
+  - label: Chip
+    value: Allegro A4988
+    sources:
+    - gh-bttc
+  open: 'no'
+  licence: not stated
+  files:
+  - title: A4988 folder (chip datasheet only)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/A4988
+  sources:
+  - gh-bttc
+- id: btt-drv8825
+  name: BIGTREETECH DRV8825
+  summary: BIGTREETECH's DRV8825 module.
+  known_by: '2020-07-10'
+  based_on:
+  - name: Pololu DRV8825 carrier
+    part: pololu/drv8825
+    note: The published diagram matches it.
+    sources:
+    - gh-bttc
+    - pololu-2133-p
+  facts:
+  - label: Chip
+    value: Texas Instruments DRV8825
+    sources:
+    - gh-bttc
+  - label: Board colour
+    value: Black in the 3D rendering
+    sources:
+    - gh-bttc
+  - label: Sense resistor
+    value: 0.10 ohm (the published diagram is the Pololu-style circuit)
+    sources:
+    - gh-bttc
+  open: partial
+  licence: not stated
+  files:
+  - title: DRV8825 folder
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/DRV8825
+  sources:
+  - gh-bttc
+  - pololu-2133-p
+- id: btt-lv8729
+  name: BIGTREETECH LV8729
+  summary: A 1/128-step module with the Sanyo LV8729.
+  known_by: '2017-11-20'
+  released_note: Date on the schematic.
+  facts:
+  - label: Chip
+    value: Sanyo LV8729
+    sources:
+    - gh-bttc
+  - label: Sense resistor
+    value: 0.22 ohm (schematic of 2017-11-20)
+    sources:
+    - gh-bttc
+  - label: Control
+    value: Step and direction
+    sources:
+    - gh-bttc
+  open: partial
+  licence: not stated
+  files:
+  - title: LV8729 folder (schematic, board layers, datasheet)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/LV8729
+  sources:
+  - gh-bttc
+- id: btt-st820
+  name: BIGTREETECH ST820
+  summary: A 1/256-step module with an ST STSPIN820.
+  released: 2019-02
+  released_note: Repository dated 14 February 2019.
+  facts:
+  - label: Chip
+    value: Sold as ST820, the number of ST's STSPIN820
+    sources:
+    - gh-st820
+  - label: Board colour
+    value: Black
+    sources:
+    - gh-st820
+  - label: Current
+    value: Up to 1.5 A RMS per phase
+    sources:
+    - gh-st820
+  - label: Sense resistor
+    value: 0.15 ohm, 1 W
+    sources:
+    - gh-st820
+  - label: Voltage
+    value: 7 to 45 V
+    sources:
+    - gh-st820
+  - label: Steps
+    value: Down to 1/256
+    sources:
+    - gh-st820
+  - label: Control
+    value: Step and direction
+    sources:
+    - gh-st820
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: BIGTREETECH-ST820-V1.0 (PDF schematic and board)'
+    url: https://github.com/bigtreetech/BIGTREETECH-ST820-V1.0/tree/3d1b1abec20d3e351b2c5dbbabd85151995550e3/hardware
+  sources:
+  - gh-st820
+- id: btt-tmc2100
+  name: BIGTREETECH TMC2100
+  summary: BIGTREETECH's standalone silent module.
+  known_by: '2020-07-10'
+  based_on:
+  - name: TMC2100 SilentStepStick
+    part: watterott/silentstepstick-tmc2100
+    note: Same chip and socket.
+    sources:
+    - gh-bttc
+    - sss-repo
+  facts:
+  - label: Chip
+    value: Trinamic TMC2100-LA
+    sources:
+    - gh-bttc
+  - label: Control
+    value: Step and direction; CFG pins
+    sources:
+    - gh-bttc
+  open: 'no'
+  licence: not stated
+  files:
+  - title: TMC2100 folder (overlay and datasheets; no schematic)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC2100
+  sources:
+  - gh-bttc
+  - sss-repo
+- id: btt-tmc2130
+  name: BIGTREETECH TMC2130 (V1.1, V2.0, V3.0)
+  summary: BIGTREETECH's SPI module, with V3.0 set to step/direction or SPI by a resistor.
+  released: '2019-02-19'
+  released_note: V1.1 repository; V2.0 on 2019-03-01, V3.0 on 2019-05-14.
+  based_on:
+  - name: Watterott SilentStepStick
+    part: watterott/silentstepstick-tmc2130
+    note: The READMEs say V1.1 and V2.0 are based on it.
+    sources:
+    - gh-b2130a
+    - gh-b2130b
+  facts:
+  - label: Chip
+    value: Trinamic TMC2130
+    sources:
+    - gh-b2130c
+  - label: Board colour
+    value: Black
+    sources:
+    - gh-b2130b
+    - gh-b2130c
+  - label: Current
+    value: 1.2 A RMS, 2.5 A peak (V1.1); "1.2 A (peak 2 A)" (V3.0 manual)
+    sources:
+    - gh-b2130a
+    - gh-b2130c
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-b2130c
+  - label: Current setting
+    value: 'Trimmer: clockwise lowers VREF; V3.0 default 1 V, at most 2.4 V, measured with the motor supply on'
+    sources:
+    - gh-b2130c
+  - label: Voltage
+    value: 5.5 to 46 V (V1.1); 12 or 24 V (V3.0)
+    sources:
+    - gh-b2130a
+    - gh-b2130c
+  - label: Steps
+    value: Up to 1/256
+    sources:
+    - gh-b2130c
+  - label: Control
+    value: Step/direction with CFG pins, or SPI
+    sources:
+    - gh-b2130c
+  - label: In the socket
+    value: For SPI on V3.0 remove the resistor at the SPI position; for spreadCycle solder CFG4 and CFG5
+    sources:
+    - gh-b2130c
+  open: partial
+  licence: Creative Commons Attribution Share-Alike (README) for V1.1 and V2.0
+  files:
+  - title: V1.1 repository
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2130-V1.1/tree/082f64e89c6c4681532f4dde9a0bf5971686a46c
+  - title: V2.0 repository (PDF, BOM)
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2130-V2.0/tree/93566c849e29aa81dbad8caf052cbd26451ea5a1
+  - title: V3.0 repository (schematic, layers, BOM)
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2130-V3.0/tree/73361f79f04b25f0b930a77dd1a7492a5b6f7b02/Hardware
+  sources:
+  - gh-b2130c
+  - gh-b2130b
+  - gh-b2130a
+- id: btt-tmc2208
+  name: BIGTREETECH TMC2208 (V1.0, V2.1, V3.0)
+  summary: BIGTREETECH's TMC2208 module, sold set for step/direction or for UART.
+  released: '2019-02-19'
+  released_note: V1.0 repository; V2.1 on 2019-03-01, V3.0 on 2019-05-14.
+  based_on:
+  - name: Watterott SilentStepStick
+    part: watterott/silentstepstick-tmc2208
+    note: The READMEs say V1.0 and V2.1 are based on it.
+    sources:
+    - gh-b2208a
+    - gh-b2208b
+  facts:
+  - label: Chip
+    value: Trinamic TMC2208
+    sources:
+    - gh-b2208a
+  - label: Board colour
+    value: Black
+    sources:
+    - gh-b2208b
+    - gh-b2208c
+  - label: Current
+    value: 1.2 A RMS, 2 A peak (1.4 A given for V2.1)
+    sources:
+    - gh-b2208a
+    - gh-b2208b
+    - gh-b2208c
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-b2208a
+  - label: Current setting
+    value: 'Trimmer: V3.0 default 1 V, at most 2 V; counter-clockwise raises it'
+    sources:
+    - gh-b2208c
+  - label: Voltage
+    value: 5.5 to 36 V (V1.0), 4.75 to 36 V (V2.1), 12 or 24 V (V3.0 manual)
+    sources:
+    - gh-b2208a
+    - gh-b2208b
+    - gh-b2208c
+  - label: Steps
+    value: Up to 1/256 over UART; MS1 and MS2 in step/direction mode
+    sources:
+    - gh-b2208c
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - gh-b2208c
+  - label: In the socket
+    value: A step/direction board is changed to UART by soldering J2 (V3.0)
+    sources:
+    - gh-b2208c
+  open: partial
+  licence: Creative Commons Attribution Share-Alike (README) for V1.0 and V2.1
+  files:
+  - title: V1.0 repository
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V1.0/tree/8b90c5e662f5bc227e46add15a9b955e5ea74772/hardware
+  - title: V2.1 repository
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V2.1/tree/e02bd5aacc54ed7d270672bd3b794568dd83ac64
+  - title: V3.0 repository (schematic, layers, BOM)
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V3.0/tree/a706d367f14bc97461da380acb328d8608ecd086/Hardware
+  - title: V2.0 files
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC2208/V2.0
+  sources:
+  - gh-b2208a
+  - gh-b2208b
+  - gh-b2208c
+- id: btt-tmc2209
+  name: BIGTREETECH TMC2209 (V1.1, V1.2, V1.3)
+  summary: BIGTREETECH's TMC2209 module, the common one on SKR boards.
+  released: 2019-08
+  released_note: V1.1 repository dated 5 August 2019; V1.2 in September 2019; V1.3 manual January 2024.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2209
+    sources:
+    - gh-b2209b
+  - label: Current
+    value: 2 A RMS and 2.8 A peak (V1.2 manual); 2 A peak (V1.3 manual)
+    sources:
+    - gh-b2209b
+    - gh-bttc
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-bttc
+  - label: Current setting
+    value: 'V1.2: VREF 0.2 to 2.2 V, set at 1.2 V (0.9 A) from the factory'
+    sources:
+    - gh-b2209b
+  - label: Voltage
+    value: 4.75 to 28 V (V1.2); 12 to 28 V (V1.3)
+    sources:
+    - gh-b2209b
+    - gh-bttc
+  - label: Steps
+    value: 2 to 16 by MS1 and MS2, interpolated to 256
+    sources:
+    - gh-b2209b
+  - label: Control
+    value: Step/direction or UART (V1.3 ships in UART mode)
+    sources:
+    - gh-b2209b
+    - gh-bttc
+  - label: In the socket
+    value: UART is on the fourth pin; R10 moves or joins it for other boards. Unless sensorless homing is wanted,
+      cut off the DIAG (StallGuard) pin on boards that wire it to the endstop input, or the endstop will not work
+    sources:
+    - gh-b2209b
+    - gh-bttc
+  open: partial
+  licence: not stated
+  files:
+  - title: V1.1 repository (also a V1.2 schematic)
+    url: https://github.com/bigtreetech/TMC2209-V1.1/tree/4fe8053328f39def372a94550ecdec6361263c14
+  - title: V1.2 repository
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2209-V1.2/tree/a37ef6627245bf546ed82da4c12a4e86649e8f07/Schematic
+  - title: V1.3 (schematic, STEP, manual)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC2209/V1.3
+  sources:
+  - gh-b2209b
+  - gh-bttc
+- id: btt-tmc2225
+  name: BIGTREETECH TMC2225
+  summary: The TMC2208's chip family in the larger package.
+  released: '2019-10-24'
+  released_note: Repository date.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2225
+    sources:
+    - gh-b2225
+  - label: Board colour
+    value: Black
+    sources:
+    - gh-b2225
+  - label: Current
+    value: 1.4 A RMS, 2 A peak
+    sources:
+    - gh-b2225
+  - label: Sense resistor
+    value: 0.15 ohm
+    sources:
+    - gh-b2225
+  - label: Voltage
+    value: 4.75 to 36 V
+    sources:
+    - gh-b2225
+  - label: Steps
+    value: 4, 8, 16 or 32 by pins, interpolated to 256
+    sources:
+    - gh-b2225
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - gh-b2225
+  - label: In the socket
+    value: Counter-clockwise on the trimmer raises the current; one step past the end wraps it to the other limit
+    sources:
+    - gh-b2225
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: BIGTREETECH-TMC2225-V1.0'
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC2225-V1.0/tree/1e2a462d11ea81b510bbdb3e9d9d59592f1d9865/Hardware
+  sources:
+  - gh-b2225
+- id: btt-tmc2226
+  name: BIGTREETECH TMC2226
+  summary: A TMC2209-class chip in a larger package with a standby input.
+  known_by: '2020-07-10'
+  based_on:
+  - name: BIGTREETECH TMC2209
+    part: bigtreetech/btt-tmc2209
+    note: Drop-in in UART mode, per the manual.
+    sources:
+    - gh-bttc
+  facts:
+  - label: Chip
+    value: Trinamic TMC2226
+    sources:
+    - gh-bttc
+  - label: Current
+    value: 2 A RMS, 2.8 A peak (chip figures in the manual)
+    sources:
+    - gh-bttc
+  - label: Voltage
+    value: 4.75 to 29 V
+    sources:
+    - gh-bttc
+  - label: Steps
+    value: 8 to 64 by pins, interpolated to 256
+    sources:
+    - gh-bttc
+  - label: Control
+    value: Step/direction or UART; firmware treats it as a TMC2209
+    sources:
+    - gh-bttc
+  open: partial
+  licence: not stated
+  files:
+  - title: TMC2226 folder (manual, board layers)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC2226
+  sources:
+  - gh-bttc
+- id: btt-tmc2240
+  name: BIGTREETECH TMC2240
+  summary: A module with a newer chip that senses current inside itself and reports its temperature.
+  released: '2023-04-08'
+  released_note: First issue of the manual.
+  facts:
+  - label: Chip
+    value: Analog Devices Trinamic TMC2240
+    sources:
+    - gh-bttc
+  - label: Current
+    value: 2.1 A RMS, 3 A full scale; active cooling above 1.2 A or above 24 V
+    sources:
+    - gh-bttc
+  - label: Sense resistor
+    value: 'None: the chip senses inside; a 12k resistor on IREF sets the range'
+    sources:
+    - gh-bttc
+  - label: Voltage
+    value: 4.5 to 36 V
+    sources:
+    - gh-bttc
+  - label: Steps
+    value: Up to 1/256
+    sources:
+    - gh-bttc
+  - label: Control
+    value: SPI from the factory; UART by soldering
+    sources:
+    - gh-bttc
+  open: partial
+  licence: not stated
+  files:
+  - title: TMC2240 folder (schematic, STEP, manual)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC2240
+  sources:
+  - gh-bttc
+- id: btt-tmc5160
+  name: BIGTREETECH TMC5160 (V1.0 to V1.2)
+  summary: BIGTREETECH's first high-current module with external transistors.
+  released: '2019-03-19'
+  released_note: Repository date.
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160-WA
+    sources:
+    - gh-b5160
+  - label: Board colour
+    value: Black with yellow pin spacers
+    sources:
+    - gh-bttc
+  - label: Current
+    value: The manual gives 4.4 A at most for the board, set by the sense resistor; the chip with larger parts reaches
+      20 A
+    sources:
+    - gh-b5160
+  - label: Sense resistor
+    value: 0.075 ohm
+    sources:
+    - gh-b5160
+  - label: Voltage
+    value: 8 to 40 V
+    sources:
+    - gh-b5160
+  - label: Steps
+    value: Up to 1/256
+    sources:
+    - gh-b5160
+  - label: Control
+    value: SPI
+    sources:
+    - gh-b5160
+  - label: In the socket
+    value: The EN pin is the one boxed in white
+    sources:
+    - gh-b5160
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: BIGTREETECH-TMC5160-V1.0'
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC5160-V1.0/tree/8484250ab99f927af5a2ab8116dc272ef93630aa
+  - title: Combined folder with the V1.2 drawing
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC5160(T)
+  sources:
+  - gh-b5160
+  - gh-bttc
+- id: btt-tmc5160-pro
+  name: BIGTREETECH TMC5160 Pro and TMC5160T Pro (V1.0, V1.1)
+  summary: The higher-voltage revision of the TMC5160 module.
+  released: 2021-10
+  released_note: V1.0 folder added 11 October 2021; V1.1 schematic dated 28 October 2021.
+  based_on:
+  - name: BIGTREETECH TMC5160
+    part: bigtreetech/btt-tmc5160
+    note: Same chip, higher voltage.
+    sources:
+    - gh-bttc
+  facts:
+  - label: Chip
+    value: 'Trinamic TMC5160-WA (T version: TMC5160T)'
+    sources:
+    - gh-bttc
+  - label: Current
+    value: 3 A at most through the 2.54 mm pins; active cooling advised above 1 A
+    sources:
+    - gh-bttc
+  - label: Sense resistor
+    value: 0.075 ohm (T Pro schematic)
+    sources:
+    - gh-bttc
+  - label: Voltage
+    value: 8 to 56 V
+    sources:
+    - gh-bttc
+  - label: Steps
+    value: Up to 1/256
+    sources:
+    - gh-bttc
+  - label: Control
+    value: SPI; step/direction input (SD_MODE=1) by default, resistor moves to internal ramp
+    sources:
+    - gh-bttc
+  open: partial
+  licence: not stated
+  files:
+  - title: V1.0 files
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC5160_Pro%20V1.0
+  - title: V1.1 files (schematics, STEP, manuals)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC5160(T)%20Pro%20V1.1
+  sources:
+  - gh-bttc
+- id: btt-tmc5160t-plus
+  name: BIGTREETECH TMC5160T Plus
+  summary: A large TMC5160 module with its own transistors, fan plug and heat sink.
+  released: '2023-04-15'
+  released_note: First issue of the manual.
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160T with 8 external MOSFETs
+    sources:
+    - gh-bttc
+  - label: Current
+    value: 10.6 A RMS, 15 A sine peak at most (maker)
+    sources:
+    - gh-bttc
+  - label: Sense resistor
+    value: 0.022 ohm
+    sources:
+    - gh-bttc
+  - label: Voltage
+    value: To 60 V
+    sources:
+    - gh-bttc
+  - label: Control
+    value: Standalone, UART or SPI
+    sources:
+    - gh-bttc
+  - label: In the socket
+    value: Comes with adapters for EZ and ordinary driver sockets
+    sources:
+    - gh-bttc
+  open: partial
+  licence: not stated
+  files:
+  - title: TMC5160T Plus (schematic, STEP, manual)
+    url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13/TMC5160T%20Plus
+  sources:
+  - gh-bttc
+- id: btt-tmc5161
+  name: BIGTREETECH TMC5161
+  summary: A module with the TMC5161, which has its power transistors inside.
+  released: '2019-08-14'
+  released_note: Repository date.
+  facts:
+  - label: Chip
+    value: Trinamic TMC5161
+    sources:
+    - gh-b5161
+  - label: Board colour
+    value: Black
+    sources:
+    - gh-b5161
+  - label: Current
+    value: 3.5 A RMS rated (maker)
+    sources:
+    - gh-b5161
+  - label: Sense resistor
+    value: 0.062 ohm on the board photo; the manual says set RSENSE 0.060
+    sources:
+    - gh-b5161
+  - label: Voltage
+    value: 12 or 24 V
+    sources:
+    - gh-b5161
+  - label: Steps
+    value: Up to 1/256
+    sources:
+    - gh-b5161
+  - label: Control
+    value: SPI; encoder header
+    sources:
+    - gh-b5161
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: BIGTREETECH-TMC5161-V1.0'
+    url: https://github.com/bigtreetech/BIGTREETECH-TMC5161-V1.0/tree/17f262cd436900c7f8fef2bf694246f817d0badf
+  sources:
+  - gh-b5161
+- id: btt-ez
+  name: BIGTREETECH EZ drivers (EZ2130, 2208, 2209, 2225, 2226, 5160, 6609)
+  summary: BIGTREETECH's own module shape for EZ sockets, which needs no jumpers or bent pins.
+  released: '2022-06-20'
+  released_note: First commit of the repository.
+  facts:
+  - label: Chip
+    value: 'One family per board: TMC2130, 2208, 2209, 2225, 2226, 5160 Pro, 5160 RGB and EZ6609'
+    sources:
+    - gh-ez
+  - label: Sense resistor
+    value: 0.11 ohm on EZ2130, EZ2225, EZ2226 and EZ6609; 0.05 ohm on EZ5160 RGB
+    sources:
+    - gh-ez
+  - label: In the socket
+    value: Its own connector, not the StepStick pins; an EZ-Driver connector board is published
+    sources:
+    - gh-ez
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: BIGTREETECH-EZ-Driver (schematics, board drawings, STEP)'
+    url: https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/tree/66c9101788b745e047f147021dceaabbc0d3c823
+  sources:
+  - gh-ez
+sources:
+- id: gh-bttc
+  title: 'GitHub: bigtreetech/BIGTREETECH-Stepper-Motor-Driver at 9f9680040e (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/9f9680040e7f696f132b1c0d75a6f79c9f288b13
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2133-p
+  title: 'Pololu: DRV8825 carrier, high current'
+  url: https://www.pololu.com/product/2133
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-st820
+  title: 'GitHub: bigtreetech/BIGTREETECH-ST820-V1.0 at 3d1b1abec2 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-ST820-V1.0/tree/3d1b1abec20d3e351b2c5dbbabd85151995550e3
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: sss-repo
+  title: 'GitHub: watterott/SilentStepStick at 098b7518b0 (README, files, photos and commit dates)'
+  url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b2130c
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2130-V3.0 at 73361f79f0 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2130-V3.0/tree/73361f79f04b25f0b930a77dd1a7492a5b6f7b02
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b2130b
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2130-V2.0 at 93566c849e (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2130-V2.0/tree/93566c849e29aa81dbad8caf052cbd26451ea5a1
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b2130a
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2130-V1.1 at 082f64e89c (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2130-V1.1/tree/082f64e89c6c4681532f4dde9a0bf5971686a46c
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b2208a
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2208-V1.0 at 8b90c5e662 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V1.0/tree/8b90c5e662f5bc227e46add15a9b955e5ea74772
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b2208b
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2208-V2.1 at e02bd5aacc (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V2.1/tree/e02bd5aacc54ed7d270672bd3b794568dd83ac64
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b2208c
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2208-V3.0 at a706d367f1 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V3.0/tree/a706d367f14bc97461da380acb328d8608ecd086
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b2209b
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2209-V1.2 at a37ef66272 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2209-V1.2/tree/a37ef6627245bf546ed82da4c12a4e86649e8f07
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b2225
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2225-V1.0 at 1e2a462d11 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2225-V1.0/tree/1e2a462d11ea81b510bbdb3e9d9d59592f1d9865
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b5160
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC5160-V1.0 at 8484250ab9 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC5160-V1.0/tree/8484250ab99f927af5a2ab8116dc272ef93630aa
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-b5161
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC5161-V1.0 at 17f262cd43 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC5161-V1.0/tree/17f262cd436900c7f8fef2bf694246f817d0badf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-ez
+  title: 'GitHub: bigtreetech/BIGTREETECH-EZ-Driver at 66c9101788 (README, files, photos and commit dates)'
+  url: https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/tree/66c9101788b745e047f147021dceaabbc0d3c823
+  kind: manufacturer
+  note: Read 2026-12-25.

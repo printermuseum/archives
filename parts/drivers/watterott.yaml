@@ -1,0 +1,412 @@
+maker: Watterott
+parts:
+- id: silentstepstick-tmc2100
+  name: Watterott SilentStepStick TMC2100
+  summary: 'The first silent plug-in driver: no noise at low speed, set only by its pins.'
+  released: 2015-01
+  released_note: The repository opened in January 2015 and Hackaday wrote on 24 January 2015. Versions 1.0 to 1.3
+    and 2.0.
+  based_on:
+  - name: StepStick
+    part: joem/stepstick
+    note: Same size and pins.
+    sources:
+    - sss-repo
+    - learn-main
+  facts:
+  - label: Chip
+    value: Trinamic TMC2100
+    sources:
+    - learn-cmp
+  - label: Board colour
+    value: Black; the 5 V logic version is blue
+    sources:
+    - sss-repo
+  - label: Current
+    value: 1.2 A RMS with a heat sink and fan; a small heat sink serves to 850 mA RMS
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - learn-cmp
+  - label: Current setting
+    value: Irms = VREF x 1.77 A / 2.5 V (0 to 2.5 V); SilentStepStick itself is good for 1.2 A RMS
+    sources:
+    - learn-faq
+  - label: Voltage
+    value: Motor 4.75 to 46 V (5 V version) or 5.5 to 46 V (3 to 5 V logic)
+    sources:
+    - learn-cmp
+  - label: Steps
+    value: 1/16 native at most, interpolated to 1/256; set by CFG1 to CFG3 (three states)
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Control
+    value: Step and direction, CFG pins
+    sources:
+    - learn-cmp
+  - label: In the socket
+    value: 'Direction is inverted compared with an A4988: reverse it in firmware or turn the motor plug. Do not
+      drive the inputs before the logic supply is up. Version 1 and version 2 boards have different pinouts'
+    sources:
+    - learn-faq
+    - learn-pin
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: watterott/SilentStepStick, versions 1.0 to 2.0, 3-5 V and 5 V (Eagle, PDF)'
+    url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6/hardware
+  sources:
+  - sss-repo
+  - learn-main
+  - learn-cmp
+  - learn-faq
+  - learn-pin
+- id: silentstepstick-tmc2130
+  name: Watterott SilentStepStick TMC2130
+  summary: The silent module with SPI, stall detection and settings from the firmware.
+  released: '2016'
+  released_note: On sale by 30 September 2016. Versions 1.0, 1.1 and 2.0.
+  based_on:
+  - name: StepStick
+    part: joem/stepstick
+    note: Same size and pins.
+    sources:
+    - sss-repo
+    - learn-main
+  facts:
+  - label: Chip
+    value: Trinamic TMC2130
+    sources:
+    - learn-cmp
+  - label: Board colour
+    value: Green (versions 1.0 and 1.1)
+    sources:
+    - sss-repo
+  - label: Current
+    value: 1.2 A RMS with cooling
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - learn-cmp
+  - label: Current setting
+    value: Irms = VREF x 1.77 A / 2.5 V (0 to 2.5 V); SilentStepStick itself is good for 1.2 A RMS
+    sources:
+    - learn-faq
+  - label: Voltage
+    value: Motor 5.5 to 46 V; logic 3 to 5 V
+    sources:
+    - learn-cmp
+  - label: Steps
+    value: Up to 1/256
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Control
+    value: Step and direction, with CFG pins or SPI
+    sources:
+    - learn-cmp
+  - label: In the socket
+    value: 'Direction is inverted compared with an A4988: reverse it in firmware or turn the motor plug. Do not
+      drive the inputs before the logic supply is up. Version 1 and version 2 boards have different pinouts'
+    sources:
+    - learn-faq
+    - learn-pin
+  - label: Dates
+    value: On sale by 2016-09-30
+    sources:
+    - hackaday-tmc2130
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: watterott/SilentStepStick, versions 1.0, 1.1 and 2.0 (Eagle, PDF)'
+    url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6/hardware
+  software:
+  - &id001
+    name: TMCStepper
+    url: https://github.com/teemuatlut/TMCStepper
+    by: community
+    state: works
+    note: Arduino library for TMC2130, 2208, 2209, 2660 and 5160 used by firmware; MIT; last commit 2021-10-17 (looked
+      2026-12-25).
+  sources:
+  - sss-repo
+  - learn-main
+  - learn-cmp
+  - learn-faq
+  - learn-pin
+  - hackaday-tmc2130
+- id: silentstepstick-tmc2208
+  name: Watterott SilentStepStick TMC2208
+  summary: The TMC2208 module with one-wire UART settings.
+  released: '2017-02-19'
+  released_note: First commit of the files. Versions 1.0 to 1.3 and 2.0 (2021).
+  based_on:
+  - name: StepStick
+    part: joem/stepstick
+    note: Same size and pins.
+    sources:
+    - sss-repo
+    - learn-main
+  facts:
+  - label: Chip
+    value: Trinamic TMC2208
+    sources:
+    - learn-cmp
+  - label: Board colour
+    value: Black
+    sources:
+    - sss-repo
+  - label: Current
+    value: 1.2 A RMS; a small heat sink serves to 850 mA RMS, above that a larger one and a fan
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - learn-cmp
+  - label: Current setting
+    value: Irms = VREF x 1.77 A / 2.5 V; the board tops out at 1.64 A RMS by setting, 1.2 A RMS rated
+    sources:
+    - learn-faq
+  - label: Voltage
+    value: Motor 5.5 to 35 V; logic 3 to 5 V
+    sources:
+    - learn-cmp
+  - label: Steps
+    value: 'Pins: MS1/MS2 give 1/2, 1/4, 1/8 or 1/16, interpolated to 1/256; UART up to 1/256'
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Control
+    value: Step and direction, with CFG pins or UART
+    sources:
+    - learn-cmp
+  - label: In the socket
+    value: 'Direction is inverted compared with an A4988: reverse it in firmware or turn the motor plug. Do not
+      drive the inputs before the logic supply is up. Version 1 and version 2 boards have different pinouts; in
+      spreadCycle the chip must be set over UART'
+    sources:
+    - learn-faq
+    - learn-pin
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: watterott/SilentStepStick, versions 1.0 to 2.0 (Eagle, PDF)'
+    url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6/hardware
+  software:
+  - &id002
+    name: Watterott TMC220x configurator (ScriptCommunicator)
+    url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6/ScriptCommunicator
+    by: maker
+    state: old
+    note: Scripts that set up TMC2208 and TMC220x boards over UART; in the SilentStepStick repository, last commit
+      2022-02-27 (looked 2026-12-25).
+  - *id001
+  sources:
+  - sss-repo
+  - learn-main
+  - learn-cmp
+  - learn-faq
+  - learn-pin
+- id: silentstepstick-tmc2209
+  name: Watterott SilentStepStick TMC2209
+  summary: 'The TMC2209 module: more current, stall detection over UART.'
+  released: '2019-06-11'
+  released_note: First commit of version 2.0.
+  based_on:
+  - name: SilentStepStick TMC2208
+    part: watterott/silentstepstick-tmc2208
+    note: The next board of the same family, same pins.
+    sources:
+    - sss-repo
+    - learn-pin
+  facts:
+  - label: Chip
+    value: Trinamic TMC2209
+    sources:
+    - learn-cmp
+  - label: Board colour
+    value: Black
+    sources:
+    - sss-repo
+  - label: Current
+    value: 1.7 A RMS with cooling; a small heat sink serves to 1 A RMS
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - learn-cmp
+  - label: Current setting
+    value: Irms = VREF x 1.77 A / 2.5 V
+    sources:
+    - learn-faq
+  - label: Voltage
+    value: Motor 5.5 to 28 V; logic 3 to 5 V
+    sources:
+    - learn-cmp
+  - label: Steps
+    value: Up to 1/256; 1/16 with MS1 and MS2 high
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Control
+    value: Step and direction, with CFG pins or UART
+    sources:
+    - learn-cmp
+  - label: In the socket
+    value: 'Direction is inverted compared with an A4988: reverse it in firmware or turn the motor plug. Do not
+      drive the inputs before the logic supply is up. Watterott gives it as the best match for A4988 and DRV8825
+      sockets'
+    sources:
+    - learn-faq
+    - learn-pin
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: watterott/SilentStepStick, version 2.0 (Eagle, PDF)'
+    url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6/hardware
+  software:
+  - *id002
+  - *id001
+  sources:
+  - sss-repo
+  - learn-main
+  - learn-cmp
+  - learn-faq
+  - learn-pin
+- id: silentstepstick-tmc5160
+  name: Watterott SilentStepStick TMC5160 (and HV)
+  summary: A plug-in board with external transistors for more current and higher voltage.
+  released: '2019-02-24'
+  released_note: First commit of version 1.3. Versions 1.3, 1.4 and 1.5.
+  based_on:
+  - name: StepStick
+    part: joem/stepstick
+    note: Same size and pins.
+    sources:
+    - sss-repo
+    - learn-main
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160
+    sources:
+    - learn-cmp
+  - label: Board colour
+    value: Red (version 1.3)
+    sources:
+    - sss-repo
+  - label: Current
+    value: 3 A RMS; to 2 A RMS moving air is enough, above that a fan on transistors and shunts
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Sense resistor
+    value: 0.075 ohm
+    sources:
+    - learn-cmp
+  - label: Current setting
+    value: Set over SPI; no standalone mode
+    sources:
+    - learn-faq
+  - label: Voltage
+    value: Motor 10 to 35 V; HV version to 50 V
+    sources:
+    - learn-cmp
+  - label: Steps
+    value: Up to 1/256
+    sources:
+    - learn-cmp
+    - learn-faq
+  - label: Control
+    value: SPI, with step and direction; no standalone mode
+    sources:
+    - learn-cmp
+  - label: In the socket
+    value: 'Needs SPI: it will not run from the microstep jumpers of an A4988 socket'
+    sources:
+    - learn-faq
+    - learn-pin
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: watterott/SilentStepStick, versions 1.3 to 1.5 (Eagle, PDF)'
+    url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6/hardware
+  software:
+  - *id001
+  sources:
+  - sss-repo
+  - learn-main
+  - learn-cmp
+  - learn-faq
+  - learn-pin
+- id: stepstick-protector
+  name: Watterott StepStick Protector
+  summary: A small board between driver and socket that guards a driver against motor spikes and wrong power-up
+    order.
+  released: '2017-02-19'
+  released_note: First commit of versions 1.0 and 1.1; version 2.0 on 2018-02-28.
+  facts:
+  - label: Chip
+    value: 'No driver chip: diodes between the driver and the motor and supply pins'
+    sources:
+    - sss-repo
+    - learn-pin
+  - label: Board colour
+    value: Black
+    sources:
+    - sss-repo
+  - label: In the socket
+    value: Version 2 adds a Schottky diode from VIO to VM, for boards that can be powered from USB
+    sources:
+    - learn-pin
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: watterott/SilentStepStick, StepStick-Protector 1.0 to 2.0 (Eagle, PDF)'
+    url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6/hardware
+  sources:
+  - sss-repo
+  - learn-pin
+  - learn-main
+sources:
+- id: sss-repo
+  title: 'GitHub: watterott/SilentStepStick at 098b7518b0 (README, files, photos and commit dates)'
+  url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: learn-main
+  title: 'Watterott documentation: SilentStepStick'
+  url: https://learn.watterott.com/silentstepstick/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: learn-cmp
+  title: 'Watterott documentation: SilentStepStick comparison'
+  url: https://learn.watterott.com/silentstepstick/comparison/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: learn-faq
+  title: 'Watterott documentation: SilentStepStick frequently asked questions'
+  url: https://learn.watterott.com/silentstepstick/faq/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: learn-pin
+  title: 'Watterott documentation: SilentStepStick pinout and powering'
+  url: https://learn.watterott.com/silentstepstick/pinconfig/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: hackaday-tmc2130
+  title: 'Hackaday: 3D Printering: Trinamic TMC2130 Stepper Motor Drivers'
+  url: https://hackaday.com/2016/09/30/3d-printering-trinamic-tmc2130-stepper-motor-drivers-shifting-the-gears/
+  kind: review
+  date: '2016-09-30'
+  note: Read 2026-12-24.

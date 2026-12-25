@@ -1,0 +1,392 @@
+maker: Panucatt Devices
+parts:
+- id: sd82
+  name: Panucatt SureStepr SD82A and SD82B
+  summary: A cool-running A4982 module with its parts underneath, so a heat sink sits on bare board over the chip.
+  released: '2012-10-16'
+  released_note: Date of the guide PDF.
+  facts:
+  - label: Chip
+    value: 'Allegro A4982 (A: QFN, B: TSSOP)'
+    sources:
+    - panucatt-sd82-guide
+  - label: Current
+    value: Up to 2 A; a heat sink may not be needed to 1.2 A
+    sources:
+    - panucatt-sd82
+    - panucatt-sd82-guide
+  - label: Voltage
+    value: Motor 8 to 35 V, logic 3 to 5.5 V (guide)
+    sources:
+    - panucatt-sd82-guide
+  - label: Steps
+    value: Down to 1/16
+    sources:
+    - panucatt-sd82
+  - label: Control
+    value: Step and direction
+    sources:
+    - panucatt-sd82-guide
+  - label: In the socket
+    value: 'Parts are on the underside and the motor pins are in another order than on Pololu and StepStick boards:
+      check before swapping, and check which way round it goes'
+    sources:
+    - panucatt-sd82-guide
+  open: unknown
+  sources:
+  - panucatt-sd82-guide
+  - panucatt-sd82
+- id: sd8825
+  name: Panucatt SureStepr SD8825
+  summary: A DRV8825 module with its parts underneath for easier cooling.
+  released: 2013-02
+  released_note: Guide PDF dated 11 March 2013; shop page archived 6 February 2013.
+  facts:
+  - label: Chip
+    value: Texas Instruments DRV8825
+    sources:
+    - panucatt-sd8825-guide
+  - label: Current
+    value: Up to 2.5 A
+    sources:
+    - panucatt-sd8825
+  - label: Voltage
+    value: 8 to 35 V by the guide, 45 V by the shop page
+    sources:
+    - panucatt-sd8825-guide
+    - panucatt-sd8825
+  - label: Steps
+    value: Down to 1/32
+    sources:
+    - panucatt-sd8825
+  - label: Control
+    value: Step and direction. On some Azteeg boards the firmware sets its current
+    sources:
+    - panucatt-sd8825-guide
+    - panucatt-x3-2015
+  - label: In the socket
+    value: 'Parts are on the underside and the motor pins are in another order than on Pololu and StepStick boards:
+      check before swapping, and check which way round it goes'
+    sources:
+    - panucatt-sd8825-guide
+  open: unknown
+  sources:
+  - panucatt-sd8825-guide
+  - panucatt-sd8825
+  - panucatt-x3-2015
+- id: sd6128
+  name: Panucatt SureStepr SD6128
+  summary: A quiet 1/128-step module in the plug-in size.
+  released: 2015-10
+  released_note: Guide PDF dated 1 October 2015.
+  facts:
+  - label: Chip
+    value: THB6128
+    sources:
+    - panucatt-sd6128-guide
+  - label: Board colour
+    value: Blue
+    sources:
+    - pan-sd6128-photo
+  - label: Current
+    value: Up to 2.2 A peak
+    sources:
+    - panucatt-sd6128-guide
+  - label: Sense resistor
+    value: 0.10 ohm
+    sources:
+    - panucatt-sd6128-guide
+  - label: Current setting
+    value: Current limit = VREF x 2
+    sources:
+    - panucatt-sd6128-guide
+  - label: Voltage
+    value: Motor 8 to 35 V by the guide (36 V in the shop)
+    sources:
+    - panucatt-sd6128-guide
+    - panucatt-sd6128
+  - label: Steps
+    value: Full to 1/128 by jumpers
+    sources:
+    - panucatt-sd6128-guide
+  - label: Control
+    value: Step and direction
+    sources:
+    - panucatt-sd6128-guide
+  - label: In the socket
+    value: Motor pins differ from Pololu and StepStick boards. The heat pad is on top of the chip
+    sources:
+    - panucatt-sd6128-guide
+  open: partial
+  licence: not stated
+  files:
+  - title: Panucatt SD6128 schematic (archived)
+    url: https://web.archive.org/web/20230812023647/http://files.panucatt.com/datasheets/sd6128_schematics.pdf
+  sources:
+  - panucatt-sd6128-guide
+  - pan-sd6128-photo
+  - panucatt-sd6128
+- id: sd5984
+  name: Panucatt SureStepr SD5984
+  summary: An A5984 module with a clear top for the heat sink.
+  known_by: '2016-05-30'
+  facts:
+  - label: Chip
+    value: Allegro A5984
+    sources:
+    - panucatt-sd5984
+  - label: Current
+    value: Up to 2 A peak
+    sources:
+    - panucatt-sd5984
+  - label: Steps
+    value: Down to 1/32
+    sources:
+    - panucatt-sd5984
+  - label: Control
+    value: Step and direction
+    sources:
+    - panucatt-sd5984
+  - label: In the socket
+    value: Chip underneath, heat pad brought to the top
+    sources:
+    - panucatt-sd5984
+  open: unknown
+  sources:
+  - panucatt-sd5984
+- id: sd2224
+  name: Panucatt SureStepr SD2224
+  summary: A silent TMC2224 module.
+  known_by: '2018-03-15'
+  facts:
+  - label: Chip
+    value: Trinamic TMC2224
+    sources:
+    - panucatt-sd2224
+  - label: Board colour
+    value: Blue
+    sources:
+    - pan-sd2224-photo
+  - label: Current
+    value: Up to 2 A peak
+    sources:
+    - panucatt-sd2224
+  - label: Voltage
+    value: To 36 V
+    sources:
+    - panucatt-sd2224
+  - label: Steps
+    value: Down to 1/32 by jumpers
+    sources:
+    - panucatt-sd2224
+  - label: Control
+    value: Step and direction
+    sources:
+    - panucatt-sd2224
+  open: unknown
+  sources:
+  - panucatt-sd2224
+  - pan-sd2224-photo
+- id: sd2209
+  name: Panucatt SureStepr SD2209
+  summary: A TMC2209 module usable with a trimmer or over UART.
+  known_by: '2020-02-07'
+  facts:
+  - label: Chip
+    value: Trinamic TMC2209
+    sources:
+    - panucatt-sd2209
+  - label: Current
+    value: Up to 2.7 A peak
+    sources:
+    - panucatt-sd2209
+  - label: Voltage
+    value: To 28 V
+    sources:
+    - panucatt-sd2209
+  - label: Steps
+    value: Down to 1/64 by jumpers
+    sources:
+    - panucatt-sd2209
+  - label: Control
+    value: Step and direction with trimmer and jumpers, or UART; on LPC1768/69 boards without extra wires
+    sources:
+    - panucatt-sd2209
+  open: unknown
+  sources:
+  - panucatt-sd2209
+- id: bsd109a
+  name: Panucatt Bigfoot BSD109A
+  summary: A larger plug-in driver for bigger motors on the Azteeg X5 GT.
+  known_by: '2016-04-02'
+  facts:
+  - label: Chip
+    value: Driver chip not named on the page; it has Advanced Dynamic Mixed Decay
+    sources:
+    - panucatt-bsd109a
+  - label: Current
+    value: Up to 3 A peak
+    sources:
+    - panucatt-bsd109a
+  - label: Voltage
+    value: To 48 V
+    sources:
+    - panucatt-bsd109a
+  - label: Steps
+    value: Full to 1/32
+    sources:
+    - panucatt-bsd109a
+  - label: Control
+    value: Step and direction
+    sources:
+    - panucatt-bsd109a
+  - label: In the socket
+    value: Bigfoot socket, twice the size of a Pololu module; not for an ordinary socket
+    sources:
+    - panucatt-bsd109a
+  open: unknown
+  sources:
+  - panucatt-bsd109a
+- id: bsd2660
+  name: Panucatt Bigfoot BSD2660
+  summary: A TMC2660 module set over SPI, for the Azteeg X5 GT.
+  known_by: '2019-02-14'
+  facts:
+  - label: Chip
+    value: Trinamic TMC2660
+    sources:
+    - panucatt-bsd2660
+  - label: Current
+    value: Up to 3 A peak
+    sources:
+    - panucatt-bsd2660
+  - label: Voltage
+    value: To 28 V
+    sources:
+    - panucatt-bsd2660
+  - label: Steps
+    value: Full to 1/256
+    sources:
+    - panucatt-bsd2660
+  - label: Control
+    value: SPI for current and microsteps
+    sources:
+    - panucatt-bsd2660
+  - label: In the socket
+    value: Bigfoot socket, twice the size of a Pololu module; not for an ordinary socket
+    sources:
+    - panucatt-bsd2660
+  open: unknown
+  sources:
+  - panucatt-bsd2660
+- id: bsd2100
+  name: Panucatt Bigfoot BSD2100
+  summary: A TMC2100 module in the Bigfoot size.
+  known_by: '2016'
+  facts:
+  - label: Chip
+    value: Trinamic TMC2100
+    sources:
+    - panucatt-x5gt-2016
+  - label: Control
+    value: Step and direction; settings by jumpers
+    sources:
+    - panucatt-x5gt-2016
+  - label: In the socket
+    value: Bigfoot size, for the Azteeg X5 GT
+    sources:
+    - panucatt-x5gt-2016
+  open: unknown
+  sources:
+  - panucatt-x5gt-2016
+sources:
+- id: panucatt-sd82-guide
+  title: 'Panucatt Devices: SureStepr SD82A/B guide (archived 2014-04-07)'
+  url: https://web.archive.org/web/20140407234027/http://files.panucatt.com/datasheets/sd82_user_guide.pdf
+  kind: manufacturer
+  date: '2012-10-16'
+  note: The date is that of the PDF. Read 2026-12-24.
+- id: panucatt-sd82
+  title: 'Panucatt Devices: SureStepr SD82B (archived 2013-01-09)'
+  url: https://web.archive.org/web/20130109042602/http://www.panucatt.com:80/product_p/sd82b.htm
+  kind: manufacturer
+  date: '2013-01-09'
+  note: Read 2026-12-24.
+- id: panucatt-sd8825-guide
+  title: 'Panucatt Devices: SureStepr SD8825 guide (archived 2013-03-20)'
+  url: https://web.archive.org/web/20130320001423/http://files.panucatt.com:80/datasheets/sd8825_user_guide.pdf
+  kind: manufacturer
+  date: '2013-03-11'
+  note: The date is that of the PDF. Read 2026-12-24.
+- id: panucatt-sd8825
+  title: 'Panucatt Devices: SureStepr SD8825 (archived 2013-02-06)'
+  url: https://web.archive.org/web/20130206233436/http://www.panucatt.com:80/product_p/sd8825.htm
+  kind: manufacturer
+  date: '2013-02-06'
+  note: Read 2026-12-24.
+- id: panucatt-x3-2015
+  title: 'Panucatt Devices: Azteeg X3 version 2.0 (archived 2015-08-29)'
+  url: https://web.archive.org/web/20150829095916/http://www.panucatt.com:80/ProductDetails.asp?ProductCode=AX33DP
+  kind: manufacturer
+  date: '2015-08-29'
+  note: Read 2026-12-24.
+- id: panucatt-sd6128-guide
+  title: 'Panucatt Devices: SureStepr SD6128 guide (archived 2015-11-29)'
+  url: https://web.archive.org/web/20151129041906/http://files.panucatt.com:80/datasheets/sd6128_user_guide.pdf
+  kind: manufacturer
+  date: '2015-10-01'
+  note: The date is that of the PDF. Read 2026-12-24.
+- id: pan-sd6128-photo
+  title: 'Panucatt Devices: SD6128 product photo (archived 2023-08-12)'
+  url: https://web.archive.org/web/20230812023659/http://www.panucatt.com/v/vspfiles/photos/SD6128-2T.jpg
+  kind: manufacturer
+  date: '2023-08-12'
+  note: Read 2026-12-25.
+- id: panucatt-sd6128
+  title: 'Panucatt Devices: SureStepr SD6128 (archived 2015-10-18)'
+  url: https://web.archive.org/web/20151018002157/http://www.panucatt.com:80/product_p/sd6128.htm
+  kind: manufacturer
+  date: '2015-10-18'
+  note: Read 2026-12-24.
+- id: panucatt-sd5984
+  title: 'Panucatt Devices: SureStepr SD5984 (archived 2016-05-30)'
+  url: https://web.archive.org/web/20160530211041/http://www.panucatt.com:80/product_p/sd5984.htm
+  kind: manufacturer
+  date: '2016-05-30'
+  note: Read 2026-12-24.
+- id: panucatt-sd2224
+  title: 'Panucatt Devices: SureStepr SD2224 (archived 2018-03-15)'
+  url: https://web.archive.org/web/20180315015512/http://www.panucatt.com:80/product_p/sd2224.htm
+  kind: manufacturer
+  date: '2018-03-15'
+  note: Read 2026-12-24.
+- id: pan-sd2224-photo
+  title: 'Panucatt Devices: SD2224 product photo (archived 2024-11-30)'
+  url: https://web.archive.org/web/20241130082756/http://www.panucatt.com/v/vspfiles/photos/SD2224-2T.jpg
+  kind: manufacturer
+  date: '2024-11-30'
+  note: Read 2026-12-25.
+- id: panucatt-sd2209
+  title: 'Panucatt Devices: SureStepr SD2209 (archived 2020-02-07)'
+  url: https://web.archive.org/web/20200207091517/http://www.panucatt.com:80/product_p/sd2209.htm
+  kind: manufacturer
+  date: '2020-02-07'
+  note: Read 2026-12-24.
+- id: panucatt-bsd109a
+  title: 'Panucatt Devices: Bigfoot BSD109A (archived 2016-04-02)'
+  url: https://web.archive.org/web/20160402123127/http://www.panucatt.com:80/product_p/bsd109a.htm
+  kind: manufacturer
+  date: '2016-04-02'
+  note: Read 2026-12-24.
+- id: panucatt-bsd2660
+  title: 'Panucatt Devices: Bigfoot BSD2660 (archived 2019-02-14)'
+  url: https://web.archive.org/web/20190214040715/http://www.panucatt.com:80/product_p/bsd2260.htm
+  kind: manufacturer
+  date: '2019-02-14'
+  note: Read 2026-12-24.
+- id: panucatt-x5gt-2016
+  title: 'Panucatt Devices: Azteeg X5 GT (archived 2016-11-05)'
+  url: https://web.archive.org/web/20161105194923/http://www.panucatt.com:80/azteeg_X5_GT_reprap_3d_printer_controller_p/ax5gt.htm
+  kind: manufacturer
+  date: '2016-11-05'
+  note: Read 2026-12-24.
