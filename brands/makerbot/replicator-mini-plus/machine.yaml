@@ -26,6 +26,7 @@ key_facts:
 - value: US$1,299
   label: list price
 flags:
+  cloud_note: 'MakerBot Print support ended in March 2022. Its login servers were shut down in December 2025, and MakerBot says a workaround is needed to get past sign-in.'
   open_hardware: unknown
   open_hardware_note: No source read states this model's status.
 specs:
@@ -82,6 +83,13 @@ specs:
     confidence: sourced
     sources:
     - product-page
+workflow:
+- step: Software
+  text: 'MakerBot Print 4.10.1 is the newest version listed. It needs firmware 2.0 or later and works over USB or the network.'
+  alive: true
+- step: MakerBot Print sign-in
+  text: 'MakerBot Print support ended in March 2022. Its login servers were shut down in December 2025, and MakerBot says a workaround is needed to get past sign-in.'
+  alive: false
 model:
   status: wanted
 sources:
@@ -103,3 +111,11 @@ sources:
   kind: manufacturer
   date: '2018-09-22'
   note: Read 2026-12-23.
+- id: mb-print
+  title: 'MakerBot: MakerBot Print'
+  url: 'https://www.makerbot.com/makerbot-print/'
+  kind: manufacturer
+- id: mb-print-retired
+  title: 'MakerBot: MakerBot Print service retired'
+  url: 'https://www.makerbot.com/makerbot-print-service-retired/'
+  kind: manufacturer

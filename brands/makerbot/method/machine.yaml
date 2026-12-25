@@ -1,6 +1,7 @@
 id: method
 brand: makerbot
 name: Method
+aliases: [UltiMaker Method]
 tagline: MakerBot's industrial-oriented performance printer
 summary: 'MakerBot''s December 2018 move upmarket: a dual-extruder printer with a circulated heated chamber, aimed
   at engineers rather than classrooms.'
@@ -31,6 +32,7 @@ key_facts:
 - value: 55 to 65 °C
   label: circulated heated chamber, as MakerBot's own pages differ
 flags:
+  cloud_note: 'MakerBot Print support ended in March 2022. Its login servers were shut down in December 2025, and MakerBot says a workaround is needed to get past sign-in.'
   open_hardware: unknown
   open_hardware_note: No source read states this model's status.
 specs:
@@ -72,6 +74,10 @@ specs:
     confidence: sourced
     sources:
     - tech-specs
+    - mb-basf
+    - um-mxcf
+    note: By February 2021 six extruders were listed for the platform, including the LABS GEN 2 Experimental Extruder,
+      which can print BASF 316L. UltiMaker later listed the 1C, 2A and 2XA extruders.
   max_speed:
     value: 500
     display: 500 mm/s print head travel
@@ -91,6 +97,13 @@ specs:
     confidence: sourced
     sources:
     - tech-specs
+workflow:
+- step: Software
+  text: 'MakerBot Print ran this printer until its support ended. UltiMaker Cura and Digital Factory replace it.'
+  alive: true
+- step: MakerBot Print sign-in
+  text: 'MakerBot Print support ended in March 2022. Its login servers were shut down in December 2025, and MakerBot says a workaround is needed to get past sign-in.'
+  alive: false
 model:
   status: wanted
 sources:
@@ -137,3 +150,25 @@ sources:
   kind: manufacturer
   date: '2019-10-21'
   note: An excerpt of a Fabbaloo article, on the maker site. Read 2026-12-23.
+- id: mb-basf
+  title: 'MakerBot: Method now prints metal parts with BASF Ultrafuse 316L'
+  url: 'https://www.makerbot.com/stories/method-now-prints-metal-parts-with-basf-ultrafuse-316l/'
+  kind: manufacturer
+  date: '2021-02-16'
+- id: um-mxcf
+  title: 'UltiMaker: Method X Carbon Fiber'
+  url: 'https://ultimaker.com/3d-printers/method-series/ultimaker-method-x-carbon-fiber/'
+  kind: manufacturer
+- id: mb-print
+  title: 'MakerBot: MakerBot Print'
+  url: 'https://www.makerbot.com/makerbot-print/'
+  kind: manufacturer
+- id: um-cloudprint
+  title: 'UltiMaker: CloudPrint has been retired'
+  url: 'https://ultimaker.com/learn/cloudprint-has-been-retired-heres-how-to-move-forward-with-digital-factory/'
+  kind: manufacturer
+  date: '2025-12-09'
+- id: mb-print-retired
+  title: 'MakerBot: MakerBot Print service retired'
+  url: 'https://www.makerbot.com/makerbot-print-service-retired/'
+  kind: manufacturer

@@ -111,6 +111,19 @@ electronics:
     value: MightyBoard, with an ATmega1280 and five plug-in stepper drivers
     confidence: sourced
     sources: [ mb-thing-16058, mb-fw-repo ]
+firmware:
+  mainboard:
+    name: 'MakerBot MightyBoard firmware'
+    confidence: sourced
+    sources: [mb-fw-list, mb-fw-55, mb-fw-750]
+    note: 'MakerBot''s 2012 list has versions 5.1 and 5.2. Archived files include 5.5 and mighty_one 6.2.0 to 7.5.0.'
+workflow:
+- step: Slicing and files
+  text: 'MakerWare 2.0.1 added profiles for the dual extruder Replicator.'
+  alive: true
+- step: Sailfish firmware
+  text: 'Sailfish 7.7.0 r1432 is the newest mighty_one build listed, for single and dual extruders. Sailfish adds pause at height, ditto printing, SD folders and more.'
+  alive: true
 model:
   status: wanted
 sources:
@@ -154,3 +167,31 @@ sources:
   url: https://github.com/makerbot/MightyBoardFirmware
   kind: manufacturer
   note: Read 2026-12-24.
+- id: mb-fw-list
+  title: 'firmware.makerbot.com firmware list (archived 2 May 2012)'
+  url: 'https://web.archive.org/web/20120502175416/http://firmware.makerbot.com/firmware.xml'
+  kind: manufacturer
+  date: '2012-05-02'
+- id: mb-fw-55
+  title: 'MakerBot firmware file Mighty-mb40-v5.5.hex (archived 23 May 2023)'
+  url: 'https://web.archive.org/web/20230523202600/http://firmware.makerbot.com/firmware/Mighty-mb40-v5.5.hex'
+  kind: archive
+  date: '2023-05-23'
+- id: mb-fw-750
+  title: 'MakerBot firmware file mighty_one_v7.5.0.hex (archived 23 May 2023)'
+  url: 'https://web.archive.org/web/20230523201758/http://firmware.makerbot.com/firmware/mighty_one_v7.5.0.hex'
+  kind: archive
+  date: '2023-05-23'
+- id: mb-desktop
+  title: 'MakerBot: Desktop page with release notes (archived)'
+  url: 'https://web.archive.org/web/20160927074715/http://www.makerbot.com:80/desktop'
+  kind: manufacturer
+- id: sailfish-list
+  title: 'Sailfish firmware list (archived 6 December 2020)'
+  url: 'https://web.archive.org/web/20201206041729/http://s3.amazonaws.com/sailfish-firmware.polar3d.com/release/firmware.xml'
+  kind: community
+  date: '2020-12-06'
+- id: sailfish-readme
+  title: 'GitHub: Sailfish MightyBoard firmware, README'
+  url: 'https://github.com/jetty840/Sailfish-MightyBoardFirmware/blob/4d8456e54c537dd32775095ed2715d41f5961e6c/README.markdown'
+  kind: source-code
