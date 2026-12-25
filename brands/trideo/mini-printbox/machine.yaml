@@ -1,0 +1,152 @@
+id: mini-printbox
+brand: trideo
+name: Mini PrintBox
+aliases:
+- mini PrintBox
+- Mini PRINTbox
+tagline: The small PrintBox for first-time users
+summary: The smallest PrintBox, with a 150 mm cube print volume. Trideo sold it for beginners and listed PLA and
+  flexible filament for it.
+released:
+  confidence: needs-source
+  note: On the maker’s site by 31 March 2016, which called it their latest model. The date of sale was not found.
+price:
+  value: 26999
+  display: AR$26,999 plus 10.5% VAT (July 2016)
+  unit: ARS
+  confidence: sourced
+  sources:
+  - home-2016
+kinematics: cartesian-bed-z
+kinematics_note: The bed moves up and down. Seen in the maker’s photos; no page we read names the motion system.
+frame: Aluminium profiles with screwed-on panels (seen in the maker’s photos)
+key_facts:
+- value: 150 mm
+  label: cube print volume
+flags:
+  open_hardware: unknown
+  open_hardware_note: The firmware and the slicer are on GitHub. We found no design files for the machine.
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 150 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-2016
+    note: The firmware allows 155 × 155 × 150 mm of travel.
+  bed:
+    confidence: needs-source
+    note: The firmware sets no bed temperature sensor, and the maker lists only PLA and flexible filament. No page
+      says whether the bed is heated.
+  nozzle:
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-2016
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-2016
+  extruder:
+    value: Direct drive, single
+    confidence: sourced
+    sources:
+    - page-2016
+  hotend:
+    value: J-Head Mk V-BV
+    confidence: sourced
+    sources:
+    - page-2016
+  max_hotend_temp:
+    value: 245
+    display: 245 °C (firmware limit)
+    unit: °C
+    confidence: sourced
+    sources:
+    - firmware
+  homing:
+    value: Endstop switches at the minimum of X, Y and Z
+    confidence: sourced
+    sources:
+    - firmware
+  layer_height:
+    value: 0.08
+    display: Down to 0.08 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-2016
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+    - page-2016
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega 2560
+    confidence: sourced
+    sources:
+    - page-2016
+  mcu:
+    value: ATmega2560 (Arduino Mega 2560)
+    confidence: sourced
+    sources:
+    - page-2016
+  display:
+    value: Full Graphic Smart Controller LCD with SD card reader
+    confidence: sourced
+    sources:
+    - page-2016
+  motion:
+    value: 'Steps per mm: X 160, Y 160, Z 2560, extruder 177'
+    confidence: sourced
+    sources:
+    - firmware
+electronics_note: 'From the maker’s firmware: Marlin, board 33 (RAMPS 1.3/1.4 with extruder, fan and bed outputs),
+  250000 baud. Hotend sensor type 5 (ATC Semitec 104GT-2, 4.7k pull-up). Bed sensor 0 (none). Endstops at the minimum
+  of X, Y and Z; the maximum ones are turned off. pins.h is Marlin’s own file.'
+firmware:
+  mainboard:
+    name: Marlin (Trideo configuration)
+    config: Marlin/Configuration.h
+    rollback_file: firmware
+    confidence: sourced
+    sources:
+    - firmware
+workflow:
+- step: Slice
+  text: Slice in TrideoSoft, the maker’s version of Slic3r for Windows, or in another slicer.
+  alive: true
+- step: Print
+  text: Copy the G-code to an SD card and print from the screen.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: page-2016
+  title: 'trideo3d.com: mini PrintBox page (archived 2016-03-31)'
+  url: https://web.archive.org/web/20160331102330/http://trideo3d.com/mini-printbox
+  kind: manufacturer
+  date: '2016-03-31'
+  note: Read 2026-12-25.
+- id: home-2016
+  title: 'trideo3d.com: home page with the three models (archived 2016-07-06)'
+  url: https://web.archive.org/web/20160706192830/http://www.trideo3d.com/
+  kind: manufacturer
+  date: '2016-07-06'
+  note: Read 2026-12-25.
+- id: firmware
+  title: 'Trideo/Mini-PrintBox: Marlin firmware (Configuration.h, pins.h)'
+  url: https://github.com/Trideo/Mini-PrintBox/blob/0e2bfe032878468ca805e484f64ab045426dba8a/Marlin/Configuration.h
+  kind: source-code
+  date: '2016-08-05'
+  note: Read 2026-12-25.
