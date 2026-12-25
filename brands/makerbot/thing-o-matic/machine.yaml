@@ -7,6 +7,12 @@ tagline: The open-source kit that followed the Cupcake
 summary: MakerBot's second kit printer, released in 2010 and licensed as open-source hardware under the GNU GPL. It had
   upgraded electronics, an MK5 plastruder and an automated build platform. It was discontinued in spring 2012 when
   the closed-design Replicator line took over.
+variants:
+- id: mk7-kit
+  name: Kit with StepStruder MK7
+  differences: US$1,299 in September 2011, with Automated Build Platform v2.0 and 1.75 mm filament. A fully assembled
+    option was listed.
+  sources: [store-mk7]
 released:
   value: '2010-09'
   display: September 2010 (announced by 26 September)
@@ -47,6 +53,10 @@ flags:
   open_hardware_note: MakerBot's specification sheet says open-source hardware under the GNU GPLv3. Its Thingiverse page for
     the design files says GNU GPL 2.0.
 specs:
+  extruder:
+    value: Plastruder MK5 at first; StepStruder MK6, MK6+ and MK7 were sold for it later
+    confidence: sourced
+    sources: [store-launch, mb-mk6p, mb-mk7a]
   build_volume:
     unit: mm
     confidence: disputed
@@ -85,10 +95,15 @@ specs:
     - store-mk7
     note: MakerBot's wiki lists 3 mm. By September 2011 the kit shipped with the StepStruder MK7, which takes 1.75 mm only.
   footprint:
-    value: 12 × 12 × 16 in (about 300 × 300 × 400 mm)
-    confidence: sourced
-    sources:
-    - spec-sheet
+    confidence: disputed
+    values:
+    - value: 12 × 12 × 16 in (about 300 × 300 × 400 mm)
+      sources:
+      - spec-sheet
+    - value: 300 × 300 × 410 mm
+      sources:
+      - wp-makerbot
+    note: MakerBot's specification sheet and Wikipedia differ on the height.
 electronics:
   mainboard:
     value: MakerBot Generation 4, with Motherboard v2.4, Extruder Controller v3.6 and Stepper Driver v3.3
@@ -96,6 +111,19 @@ electronics:
     sources: [ mb-wiki-tom ]
 electronics_note: MakerBot's 4th generation electronics, with USB on the motherboard and endstops on all axes. The first kits
   came with the MK5 plastruder and the Automated Build Platform v2.0, per MakerBot's store.
+firmware:
+  mainboard:
+    name: 'MakerBot Generation 4 firmware'
+    confidence: sourced
+    sources: [mb-fw-list, mb-fw30]
+    note: 'MakerBot''s firmware list of May 2012 has motherboard versions 2.7 to 3.1 and extruder controller versions 3.x. Version 3.0 needs ReplicatorG 0026 or later, and both boards must be updated together.'
+workflow:
+- step: Slicing and files
+  text: 'MakerWare 2.1 added the Thing-O-Matic.'
+  alive: true
+- step: Sailfish firmware
+  text: 'Sailfish builds are listed for it up to 4.7 r1428.'
+  alive: true
 model:
   status: wanted
 sources:
@@ -180,3 +208,34 @@ sources:
   kind: manufacturer
   date: '2012-12-31'
   note: Read 2026-12-24.
+- id: wp-makerbot
+  title: 'Wikipedia: MakerBot'
+  url: 'https://en.wikipedia.org/wiki/MakerBot'
+  kind: community
+- id: mb-mk6p
+  title: 'MakerBot: Stepstruder MK6 Plus instructions (archived)'
+  url: 'https://web.archive.org/web/20130717025215/http://downloads.makerbot.com/support/pdf/Thing-O-Matic/Docs/Stepstruder%20Mk6%20Plus.pdf'
+  kind: manufacturer
+- id: mb-mk7a
+  title: 'MakerBot: Stepstruder MK7 assembly (archived)'
+  url: 'https://web.archive.org/web/20140304184023/http://downloads.makerbot.com/support/pdf/Thing-O-Matic/Docs/Stepstruder%20MK7%20Assembly.pdf'
+  kind: manufacturer
+- id: mb-fw-list
+  title: 'firmware.makerbot.com firmware list (archived 2 May 2012)'
+  url: 'https://web.archive.org/web/20120502175416/http://firmware.makerbot.com/firmware.xml'
+  kind: manufacturer
+  date: '2012-05-02'
+- id: mb-fw30
+  title: 'MakerBot: ReplicatorG 0026 and firmware 3.0 (archived)'
+  url: 'https://web.archive.org/web/20161207225125/http://www.makerbot.com/media-center/2011/09/29/new-makerbot-software-release-replicatorg-0026-and-firmware-3-0'
+  kind: manufacturer
+  date: '2011-09-29'
+- id: mb-desktop
+  title: 'MakerBot: Desktop page with release notes (archived)'
+  url: 'https://web.archive.org/web/20160927074715/http://www.makerbot.com:80/desktop'
+  kind: manufacturer
+- id: sailfish-list
+  title: 'Sailfish firmware list (archived 6 December 2020)'
+  url: 'https://web.archive.org/web/20201206041729/http://s3.amazonaws.com/sailfish-firmware.polar3d.com/release/firmware.xml'
+  kind: community
+  date: '2020-12-06'

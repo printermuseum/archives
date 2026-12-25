@@ -104,6 +104,121 @@ parts:
       - mb-thing-16058
       - mb-fw-repo
       - mb-replicator
+  - id: extruder-controller
+    name: MakerBot Extruder Controller
+    group: add-ons
+    summary: The second board of the Gen3 and Gen4 sets, with its own chip, that ran an extruder over RS485. Board and schematic
+      files survive for 3.1 and 3.6.
+    aliases:
+    - EC v2.2
+    - EC v3.6
+    facts:
+    - label: Versions
+      value: 2.2 (Cupcake Ultimate kit), 3.6 (Thing-O-Matic)
+      sources:
+      - ult
+    - label: Firmware builds
+      value: ecv22 and ecv34
+      sources:
+      - fw
+    open: full
+    files:
+    - title: Extruder Controller 3.6 board (Eagle, archived)
+      url: https://web.archive.org/web/20110116001226/http://svn.makerbot.com:80/tags/electronics/extruder-controller-3.6/extruder-controller.brd
+    - title: Extruder Controller 3.6 schematic (Eagle, archived)
+      url: https://web.archive.org/web/20110116001243/http://svn.makerbot.com:80/tags/electronics/extruder-controller-3.6/extruder-controller.sch
+    - title: Extruder Controller 3.1 board (Eagle, archived)
+      url: https://web.archive.org/web/20110116005929/http://svn.makerbot.com:80/tags/electronics/extruder-controller-3.1/extruder-controller.brd
+    used_in:
+    - makerbot/cupcake-cnc
+    - makerbot/thing-o-matic
+    sources:
+    - ec31
+    - ec36
+    - fw
+    - ult
+  - id: stepper-driver
+    name: MakerBot stepper motor driver 2.x and 3.x
+    group: add-ons
+    summary: One small driver board per motor in the Gen3 and Gen4 electronics.
+    facts:
+    - label: Versions
+      value: 2.3 (Cupcake), 3.1 and 3.3 (folders in the tree)
+      sources:
+      - ult
+      - st31
+      - st33
+    open: partial
+    used_in:
+    - makerbot/cupcake-cnc
+    - makerbot/thing-o-matic
+    note: A render file for 3.3 was archived; board files were not found.
+    sources:
+    - ult
+    - st31
+    - st33
+  - id: gen4-interface
+    name: Gen4 Interface Kit
+    group: add-ons
+    summary: The LCD and button panel for the Gen4 electronics, to print from an SD card without a computer.
+    aliases:
+    - Interface board 1.0
+    licence: GPL-3.0
+    open: full
+    files:
+    - title: Gen4 Interface Kit instructions
+      url: https://web.archive.org/web/20150313040025/http://downloads.makerbot.com/support/pdf/Thing-O-Matic/Docs/MakerBot%20Gen4%20Interface%20Kit.pdf
+    - title: Subversion folder, interface-1.0 (listing only)
+      url: https://web.archive.org/web/20110116001252/http://svn.makerbot.com:80/tags/electronics/interface-1.0/
+    used_in:
+    - makerbot/thing-o-matic
+    sources:
+    - if
+  - id: mightyboard-revisions
+    name: MightyBoard revisions
+    group: add-ons
+    summary: Later forms of the MightyBoard. The firmware lists name hardware release E for the first Replicator and G+ for
+      the Replicator 2 and 2X.
+    facts:
+    - label: Release E
+      value: First Replicator
+      sources:
+      - fwx
+    - label: Release G+
+      value: Replicator 2 and 2X
+      sources:
+      - fwx2
+    - label: Revision H
+      value: Named in a USB firmware file in the repository for the Replicator 2
+      sources:
+      - repo
+    open: partial
+    used_in:
+    - makerbot/replicator
+    - makerbot/replicator-2
+    - makerbot/replicator-2x
+    note: Design files were published for revision E only, as far as found.
+    sources:
+    - fwx
+    - repo
+    - t16058
+  - id: birdwing
+    name: Birdwing electronics (5th generation and later)
+    group: add-ons
+    summary: The Linux-based electronics of the fifth generation printers. MakerBot published some of the software source,
+      not the board design files.
+    open: 'no'
+    used_in:
+    - makerbot/replicator-5th-gen
+    - makerbot/replicator-mini
+    - makerbot/replicator-z18
+    note: The name Birdwing is taken from the names of the source repositories.
+    files:
+    - title: makerbot/linux-Birdwing (kernel source)
+      url: https://github.com/makerbot/linux-Birdwing
+    sources:
+    - lx
+    - qt
 sources:
   - id: mb-tom
     title: 'MakerBot blog: Announcing MakerBot''s new 3D printer, the Thing-O-Matic (archived 2011-05-04)'
@@ -152,3 +267,68 @@ sources:
     kind: manufacturer
     date: '2012-01-09'
     note: Read 2026-12-24.
+  - id: ec31
+    title: 'MakerBot Subversion: extruder-controller 3.1 (archived)'
+    url: https://web.archive.org/web/20110116005929/http://svn.makerbot.com:80/tags/electronics/extruder-controller-3.1/extruder-controller.brd
+    kind: archive
+    note: Read 2026-12-25.
+  - id: ec36
+    title: 'MakerBot Subversion: extruder-controller 3.6 (archived)'
+    url: https://web.archive.org/web/20110116001226/http://svn.makerbot.com:80/tags/electronics/extruder-controller-3.6/extruder-controller.brd
+    kind: archive
+    note: Read 2026-12-25.
+  - id: fw
+    title: firmware.makerbot.com firmware list (archived 2012-05-02)
+    url: https://web.archive.org/web/20120502175416/http://firmware.makerbot.com/firmware.xml
+    kind: manufacturer
+    note: Read 2026-12-25.
+  - id: fwx
+    title: firmware.makerbot.com firmware list (archived 2012-05-02), revision comments
+    url: https://web.archive.org/web/20120502175416/http://firmware.makerbot.com/firmware.xml
+    kind: manufacturer
+    note: Read 2026-12-25.
+  - id: fwx2
+    title: Sailfish firmware list (archived 2020-12-06), revision comments
+    url: https://web.archive.org/web/20201206041729/http://s3.amazonaws.com/sailfish-firmware.polar3d.com/release/firmware.xml
+    kind: community
+    note: Read 2026-12-25.
+  - id: ult
+    title: 'MakerBot store: CupCake Ultimate (archived 2010-09-28)'
+    url: https://web.archive.org/web/20100928003328/http://store.makerbot.com:80/3d-printers/cupcake-cnc/cupcake-cnc-ultimate.html
+    kind: manufacturer
+    note: Read 2026-12-25.
+  - id: st31
+    title: 'MakerBot Subversion: stepper-motor-driver 3.1 listing (archived)'
+    url: https://web.archive.org/web/20110116001312/http://svn.makerbot.com:80/tags/electronics/stepper-motor-driver-3.1/
+    kind: archive
+    note: Read 2026-12-25.
+  - id: st33
+    title: 'MakerBot Subversion: stepper-motor-driver 3.3 listing (archived)'
+    url: https://web.archive.org/web/20110116001317/http://svn.makerbot.com:80/tags/electronics/stepper-motor-driver-3.3/
+    kind: archive
+    note: Read 2026-12-25.
+  - id: if
+    title: 'MakerBot: Gen4 Interface Kit instructions'
+    url: https://web.archive.org/web/20150313040025/http://downloads.makerbot.com/support/pdf/Thing-O-Matic/Docs/MakerBot%20Gen4%20Interface%20Kit.pdf
+    kind: manufacturer
+    note: Read 2026-12-25.
+  - id: repo
+    title: 'GitHub: makerbot/MightyBoardFirmware file list'
+    url: https://github.com/makerbot/MightyBoardFirmware/tree/207c6db181565dacba22a0d4cc271dbe71cfcd7a/dist
+    kind: source-code
+    note: Read 2026-12-25.
+  - id: t16058
+    title: 'Thingiverse 16058: MightyBoard RevE (archived)'
+    url: https://web.archive.org/web/20120728034317/http://www.thingiverse.com/thing:16058
+    kind: manufacturer
+    note: Read 2026-12-25.
+  - id: lx
+    title: 'GitHub: makerbot/linux-Birdwing'
+    url: https://github.com/makerbot/linux-Birdwing
+    kind: source-code
+    note: Read 2026-12-25.
+  - id: qt
+    title: 'GitHub: makerbot/Birdwing-Qt'
+    url: https://github.com/makerbot/Birdwing-Qt/tree/46b15a1df5202cd2e38b69e6895d649db1cd2700
+    kind: source-code
+    note: Read 2026-12-25.
