@@ -1,0 +1,152 @@
+id: strateo3d-dual600
+brand: emotion-tech
+name: Strateo3D DUAL600
+aliases:
+  - Strateo3D
+tagline: Large enclosed printer with a warm chamber, 2019
+summary: eMotion Tech's first printer for industry, made in France. It has a 600 × 420 × 500 mm print space, two extruders
+  and a chamber held at up to 60 °C. A computer inside slices the parts and serves the controls to any web browser. It was
+  called Strateo3D until the IDEX420 came out in 2021.
+released:
+  value: 2019
+  display: '2019'
+  confidence: sourced
+  sources:
+    - page20
+  note: The maker's page lists press articles from February to May 2019 about the launch.
+price:
+  confidence: needs-source
+  note: The maker only gives a price on request.
+variants:
+  - id: high-temp
+    name: High-temperature tool
+    differences: An optional tool for up to 400 °C, for materials such as PEKK. The chamber then goes to 70 °C.
+    sources:
+      - page21
+successor: strateo3d-dual600-serie-2
+kinematics: other
+kinematics_note: The maker's page does not say how the axes move. It says the glass-ceramic bed is fixed.
+frame: Enclosed metal machine
+key_facts:
+  - value: 600 × 420 × 500
+    label: build volume, mm
+  - value: 60 °C
+    label: chamber
+  - value: 100 kg
+    label: weight
+specs:
+  build_volume:
+    value:
+      x: 600
+      y: 420
+      z: 500
+    display: 600 × 420 × 500 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page20
+      - page21
+  bed:
+    value: Heated glass-ceramic
+    confidence: sourced
+    sources:
+      - page20
+  nozzle:
+    display: 0.4 to 1.2 mm
+    confidence: needs-source
+    note: 'The maker gives a range: 0.4 to 1.2 mm.'
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page20
+      - page21
+  extruder:
+    value: Two
+    confidence: sourced
+    sources:
+      - page20
+      - page21
+  hotend:
+    value: The maker's own tool heads, recognised by the machine
+    confidence: sourced
+    sources:
+      - page20
+  max_hotend_temp:
+    value: 300
+    display: 300 °C; 400 °C with the high-temperature tool
+    unit: °C
+    confidence: sourced
+    sources:
+      - page21
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 120
+        display: 120 °C
+        sources:
+          - page20
+        note: April 2020.
+      - value: 140
+        display: 140 °C
+        sources:
+          - page21
+        note: September 2021.
+    note: It may have been changed between the two dates.
+  layer_height:
+    value: 0.1–1 mm
+    confidence: sourced
+    sources:
+      - page20
+      - page21
+  weight:
+    value: 100
+    display: 100 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page20
+      - page21
+  footprint:
+    value: 950 × 720 mm, 850 mm tall
+    confidence: sourced
+    sources:
+      - page20
+      - page21
+  connectivity:
+    value: USB, Wi-Fi and Ethernet
+    confidence: sourced
+    sources:
+      - page20
+      - page21
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The maker's page names only the built-in Core i5 computer.
+  display:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - page20
+workflow:
+  - step: Slicer
+    text: Stratocontrol3D, the maker's own, runs inside the printer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: page20
+    title: 'eMotion Tech: Strateo3D'
+    url: https://web.archive.org/web/20200414203230/https://www.emotion-tech.com/imprimante-3d-strateo3d
+    kind: manufacturer
+    date: '2020-04-14'
+    note: Read 2026-12-25.
+  - id: page21
+    title: 'eMotion Tech: Strateo3D DUAL600'
+    url: https://web.archive.org/web/20210926155336/https://www.emotion-tech.com/imprimante-3d-strateo3d-DUAL600
+    kind: manufacturer
+    date: '2021-09-26'
+    note: Read 2026-12-25.

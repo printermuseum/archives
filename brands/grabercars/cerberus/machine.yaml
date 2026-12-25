@@ -1,0 +1,126 @@
+id: cerberus
+brand: grabercars
+name: Cerberus
+tagline: Tall delta driven by fishing line instead of belts, 2012
+summary: A tall open delta printer built by Steve Graber in 2012 and derived from the Rostock. Braided Spectra line moves
+  the carriages in place of belts, and machined rollers run in the slots of the extrusion. The designer calls it experimental.
+released:
+  value: 2012
+  display: 2012 (first built); files shared in January 2013
+  confidence: sourced
+  sources:
+    - wiki
+price:
+  value: 400
+  display: under US$400 in parts (aim)
+  confidence: sourced
+  sources:
+    - wiki
+  note: A design goal, not a shop price.
+built_on:
+  relation: derived
+  name: Johann Rocholl's Rostock
+  machine: kossel/rostock
+  sources:
+    - wiki
+    - repo
+kinematics: delta
+frame: Aluminium extrusion (1515 series) with printed corners, 1042 mm tall
+key_facts:
+  - value: 245 × 560 mm
+    label: diameter and height (aim)
+  - value: 1042 mm
+    label: frame height
+  - value: 400 mm/s
+    label: top travel speed (aim)
+flags:
+  open_hardware: full
+  open_hardware_note: STL files on GitHub under CC BY-SA 3.0.
+specs:
+  build_volume:
+    value:
+      x: 245
+      y: 245
+      z: 560
+    display: 245 mm diameter × 560 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+    note: Listed under design goals. x and y hold the diameter.
+  bed:
+    value: Round glass or mirror, not heated
+    confidence: sourced
+    sources:
+      - wiki
+      - repo
+  bed_levelling:
+    value: By hand
+    confidence: sourced
+    sources:
+      - repo
+    note: Parts for automatic levelling are in the files as experiments.
+  nozzle:
+    value: 0.5
+    display: 0.5 mm advised
+    unit: mm
+    confidence: sourced
+    sources:
+      - repo
+  filament:
+    confidence: needs-source
+    note: Not in the readme or on the wiki page.
+  extruder:
+    value: One, Bowden, Airtripper design with direct drive
+    confidence: sourced
+    sources:
+      - repo
+  hotend:
+    confidence: needs-source
+    note: Not in the readme or on the wiki page.
+  max_speed:
+    value: 400
+    display: 400 mm/s travel (aim)
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - wiki
+  footprint:
+    value: Triangle, 310 mm each side, on a 440 mm circle
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: Azteeg X3 or RAMPS 1.4
+    confidence: sourced
+    sources:
+      - repo
+    note: The files have brackets for both.
+  display:
+    value: Panucatt Viki
+    confidence: sourced
+    sources:
+      - repo
+    note: There is a bracket for it.
+  motion:
+    value: 65 lb Spectra line on machined reels; at least 50 steps/mm (aim)
+    confidence: sourced
+    sources:
+      - repo
+      - wiki
+model:
+  status: wanted
+sources:
+  - id: wiki
+    title: 'RepRap wiki: Cerberus'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Cerberus.md
+    kind: community
+    date: '2013-02-10'
+    note: Written by the designer. Revision of 10 February 2013. Read 2026-12-25.
+  - id: repo
+    title: 'GitHub: grabercars/Cerberus'
+    url: https://github.com/grabercars/Cerberus/tree/f44c189698d5743c76fa486338614f112379a17b
+    kind: manufacturer
+    date: '2013-07-14'
+    note: Readme and file list. Read 2026-12-25.

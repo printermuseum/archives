@@ -1,0 +1,150 @@
+id: rostock-mini-g2
+brand: geeetech
+name: Rostock mini G2
+aliases:
+  - Delta Rostock mini G2
+tagline: Second Rostock mini, with its own board and levelling
+summary: The second Rostock mini. It has Geeetech's own GT2560 board in place of an Arduino with RAMPS, a device that levels
+  the bed, and a screen. The print space grew to 190 mm across.
+released:
+  value: 2015-06
+  display: by June 2015
+  confidence: sourced
+  sources:
+    - w2
+  note: The first archived copy of the maker's page. The release date was not found.
+price:
+  confidence: needs-source
+  note: Not given in the sources listed on this page.
+variants:
+  - id: pro
+    name: G2 pro
+    differences: The G2 with metal parts at the print head, sold beside the G2s pro by November 2015.
+    sources:
+      - wpro
+predecessor: rostock-mini
+successor: rostock-mini-g2s
+kinematics: delta
+frame: Laser-cut acrylic plates and steel rods
+key_facts:
+  - value: 190 × 200
+    label: print diameter and height, mm
+  - value: 8.5 kg
+    label: weight
+specs:
+  build_volume:
+    value:
+      x: 190
+      y: 190
+      z: 200
+    display: 190 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - w2
+    note: The maker gives diameter and height. x and y hold the diameter.
+  bed:
+    value: Heated aluminium plate (MK2A heater), 210 mm
+    confidence: sourced
+    sources:
+      - w2
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - w2
+  nozzle:
+    display: 0.3 to 0.5 mm, chosen when ordering
+    confidence: needs-source
+    note: The maker lists 0.3, 0.35, 0.4 and 0.5 mm.
+  filament:
+    value: 1.75 or 3 mm
+    confidence: sourced
+    sources:
+      - w2
+  extruder:
+    value: One
+    confidence: sourced
+    sources:
+      - w2
+  hotend:
+    confidence: needs-source
+    note: Not given in the sources listed on this page.
+  max_hotend_temp:
+    value: 240
+    display: about 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - w2
+  max_bed_temp:
+    value: 110
+    display: about 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - w2
+  max_speed:
+    value: 120
+    display: 60–120 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - w2
+  layer_height:
+    value: 0.1 mm
+    confidence: sourced
+    sources:
+      - w2
+  weight:
+    value: 8.5
+    display: 8.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - w2
+  footprint:
+    value: 320 × 320 mm, 870 mm tall
+    confidence: sourced
+    sources:
+      - w2
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources:
+      - w2
+electronics:
+  mainboard:
+    value: Geeetech GT2560
+    confidence: sourced
+    sources:
+      - w2
+  display:
+    value: LCD panel
+    confidence: sourced
+    sources:
+      - w2
+  psu:
+    value: 12 V, 15 A
+    confidence: sourced
+    sources:
+      - w2
+workflow:
+  - step: Slicer
+    text: Slic3r, with Repetier-Host.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: w2
+    title: 'Geeetech Wiki: Delta Rostock mini G2'
+    url: https://web.archive.org/web/20150627203916/http://www.geeetech.com/wiki/index.php/Delta_Rostock_mini_G2
+    kind: manufacturer
+    date: '2015-06-27'
+    note: Read 2026-12-25.
+  - id: wpro
+    title: 'Geeetech Wiki: Geeetech G2 and G2s pro'
+    url: https://web.archive.org/web/20151120013429/http://www.geeetech.com/wiki/index.php/Geeetech_G2_&_G2s_pro
+    kind: manufacturer
+    date: '2015-11-20'
+    note: Read 2026-12-25.

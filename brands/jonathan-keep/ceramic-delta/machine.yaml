@@ -1,0 +1,118 @@
+id: ceramic-delta
+brand: jonathan-keep
+name: Ceramic Delta
+tagline: Delta printer for clay, built with simple tools, 2013
+summary: A delta printer for wet clay by the potter Jonathan Keep. The frame is cut from MDF, and no 3D-printed parts are
+  needed. Air at about 2 bar pushes clay out of an adhesive cartridge, so there is no heater and no extruder motor.
+released:
+  value: 2013-09
+  display: September 2013 (plans shared)
+  confidence: sourced
+  sources:
+    - wiki
+    - build
+price:
+  confidence: needs-source
+  note: Not given in the sources listed on this page.
+kinematics: delta
+frame: 15 and 12 mm MDF, 10 mm plastic, and six 12 mm steel rods 700 mm long
+key_facts:
+  - value: 200 × 200 × 250
+    label: print area, mm
+  - value: 237 ml
+    label: clay cartridge
+  - value: '0'
+    label: printed parts
+flags:
+  open_hardware: full
+  open_hardware_note: The wiki page says GPL. On the build page Keep asks that the plans are not used to make money.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 250
+    display: 200 × 200 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+    note: A design goal.
+  bed:
+    value: Not heated
+    confidence: sourced
+    sources:
+      - build
+  nozzle:
+    confidence: needs-source
+    note: Not on the build page.
+  filament:
+    value: None. Wet clay from an 8 oz (237 ml) cartridge
+    confidence: sourced
+    sources:
+      - wiki
+      - build
+  extruder:
+    value: Compressed air, about 30 psi (2 bar), with a hand valve
+    confidence: sourced
+    sources:
+      - wiki
+      - build
+    note: The flow does not stop during a print.
+  hotend:
+    value: None
+    confidence: sourced
+    sources:
+      - build
+    note: A small resistor stands in for the thermistor, so that the firmware will run.
+  homing:
+    value: End stops at the top only
+    confidence: sourced
+    sources:
+      - build
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS 1.4
+    confidence: sourced
+    sources:
+      - build
+  display:
+    value: LCD with SD card
+    confidence: sourced
+    sources:
+      - build
+  motion:
+    value: GT2 belts, 6 mm; motors at the top, away from the clay; arms of aluminium rod with Traxxas rod ends
+    confidence: sourced
+    sources:
+      - build
+  psu:
+    value: 12 V; a 240 W LED supply or an Xbox 360 supply
+    confidence: sourced
+    sources:
+      - build
+firmware:
+  mainboard:
+    name: Marlin, Johann Rocholl's version for deltas
+    confidence: sourced
+    sources:
+      - build
+workflow:
+  - step: Slicer
+    text: Repetier-Host. Prints run from the SD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: build
+    title: 'Jonathan Keep: Make your own 3D delta printer for ceramic'
+    url: https://web.archive.org/web/20130917040436/http://www.keep-art.co.uk/Self_build.html
+    kind: manufacturer
+    date: '2013-09-17'
+    note: Read 2026-12-25.
+  - id: wiki
+    title: 'RepRap wiki: Ceramic delta'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Ceramic_delta.md
+    kind: community
+    date: '2024-02-15'
+    note: Written by the designer. Revision of 15 February 2024. Read 2026-12-25.

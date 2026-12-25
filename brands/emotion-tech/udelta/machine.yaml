@@ -1,0 +1,193 @@
+id: udelta
+brand: emotion-tech
+name: µDelta
+aliases:
+  - uDelta
+  - Micro Delta
+  - MicroDelta Originale
+tagline: Small acrylic delta kit for PLA, 2014
+summary: A small delta printer kit from the French shop Reprap-France, made of laser-cut acrylic and wood. It was meant
+  to be easy to build, with few screws and no soldering. Its firmware came loaded, and a plugin for Repetier-Host did the
+  calibration. Revision 1.1 followed by February 2015.
+released:
+  value: 2014-05
+  display: May 2014 (first wiki page)
+  confidence: sourced
+  sources:
+    - wiki
+  note: The wiki article, by the maker, begins on 14 May 2014.
+price:
+  value: 333.33
+  display: €333.33 before tax, €400 with tax
+  confidence: sourced
+  sources:
+    - shop14
+    - shop15
+variants:
+  - id: rev-1-1
+    name: Revision 1.1
+    differences: The kit sold from early 2015, at the same price and size.
+    sources:
+      - shop15
+  - id: led
+    name: With LED light
+    differences: €418 in February 2015.
+    sources:
+      - shop15
+  - id: heated-bed
+    name: With heated bed
+    differences: €430 in February 2015. The maker then also lists ABS, PA, PC and PETG.
+    sources:
+      - shop15
+  - id: full
+    name: With LED light, heated bed and spool holder
+    differences: €488 in February 2015.
+    sources:
+      - shop15
+kinematics: delta
+frame: 5 mm laser-cut acrylic, 12 mm plywood base, printed ABS and aluminium parts, 8 mm steel rods
+key_facts:
+  - value: 110 × 190
+    label: print diameter and height, mm
+  - value: €400
+    label: kit, with tax
+  - value: 70 mm/s
+    label: printing speed
+flags:
+  open_hardware: full
+  open_hardware_note: Drawings and STL files are on GitHub, but the licence, CC BY-NC-SA, does not allow commercial use.
+specs:
+  build_volume:
+    value:
+      x: 110
+      y: 110
+      z: 190
+    display: 110 mm diameter × 190 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop14
+      - shop15
+      - wiki
+    note: The maker's safe figure; 120 mm at most. x and y hold the diameter.
+  bed:
+    value: Not heated; heated bed as an option
+    confidence: sourced
+    sources:
+      - shop14
+      - shop15
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop14
+      - shop15
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop14
+      - shop15
+  extruder:
+    value: One
+    confidence: sourced
+    sources:
+      - shop14
+    note: The pages do not say whether the drive sits on the head.
+  hotend:
+    value: Hexagon
+    confidence: sourced
+    sources:
+      - shop14
+      - shop15
+    note: The wiki also names a J-Head mount.
+  max_speed:
+    value: 70
+    display: 70 mm/s printing; 200 mm/s travel at most
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - shop14
+      - shop15
+  layer_height:
+    value: 0.1–0.35 mm
+    confidence: sourced
+    sources:
+      - shop14
+  footprint:
+    value: 250 × 250 mm, 440 mm tall
+    confidence: sourced
+    sources:
+      - shop14
+      - shop15
+      - wiki
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - shop14
+electronics:
+  mainboard:
+    value: Teensylu
+    confidence: sourced
+    sources:
+      - shop14
+      - wiki
+  drivers:
+    value: Four StepStick modules
+    confidence: sourced
+    sources:
+      - shop14
+      - wiki
+  motion:
+    value: GT2 belts, NEMA 17 motors, arms of glass fibre
+    confidence: sourced
+    sources:
+      - shop14
+      - wiki
+  psu:
+    value: 12 V, 120 W
+    confidence: sourced
+    sources:
+      - shop14
+firmware:
+  mainboard:
+    name: Ready-loaded; the maker's updater carries versions 0.9 and 1.00
+    confidence: sourced
+    sources:
+      - repo
+workflow:
+  - step: Slicer
+    text: Repetier-Host with Slic3r, set up for the µDelta by the maker.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: shop14
+    title: 'Reprap-France: µDelta'
+    url: https://web.archive.org/web/20140825140313/http://www.reprap-france.com:80/home/118-%CE%BCdelta.html
+    kind: manufacturer
+    date: '2014-08-25'
+    note: Read 2026-12-25.
+  - id: shop15
+    title: 'Reprap-France: Micro Delta revision 1.1'
+    url: https://web.archive.org/web/20150206053604/http://www.reprap-france.com/produit/1234568322-imprimante-3d-micro-delta-revision-1-1
+    kind: manufacturer
+    date: '2015-02-06'
+    note: Read 2026-12-25.
+  - id: wiki
+    title: 'RepRap wiki: Micro Delta'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Micro_Delta.md
+    kind: community
+    date: '2016-10-21'
+    note: Written by the maker. Revision of 21 October 2016. Read 2026-12-25.
+  - id: repo
+    title: 'GitHub: eMotion-Tech/uDelta'
+    url: https://github.com/eMotion-Tech/uDelta/tree/867d204cf1b3b34d003f44bc21cda42113ffd470
+    kind: manufacturer
+    date: '2014-10-30'
+    note: Readme and file list only. Read 2026-12-25.

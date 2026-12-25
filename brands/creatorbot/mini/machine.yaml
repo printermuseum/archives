@@ -1,0 +1,170 @@
+id: mini
+brand: creatorbot
+name: Mini
+aliases:
+  - CreatorBot 3D Printer
+  - CreatorBot Mini
+tagline: Four-kilogram aluminium kit from India, 2015
+summary: A small open printer kit from India, made of black anodised aluminium plates and V-Slot extrusion with no printed
+  or acrylic parts. It has an all-metal hot end fed through a tube. The maker first called it the CreatorBot Mini, and sold
+  it as the CreatorBot 3D Printer.
+released:
+  value: '2015-01-06'
+  display: 6 January 2015
+  confidence: sourced
+  sources:
+    - launch
+price:
+  value: 28500
+  display: ₹28,500 (kit)
+  confidence: sourced
+  sources:
+    - shop
+  note: January 2015.
+kinematics: cartesian-bed-y
+kinematics_note: The maker's guides say that the bed moves in Y and the head in X.
+frame: Water-jet cut aluminium plates and V-Slot extrusion, anodised black
+key_facts:
+  - value: 6 × 6 × 6 in
+    label: build volume
+  - value: ₹28,500
+    label: kit
+  - value: 4 kg
+    label: weight
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker calls it open source and published the building guide. No design files were found.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 152
+          y: 152
+          z: 152
+        display: 6 × 6 × 6 in (152 mm each way)
+        sources:
+          - shop
+          - launch
+      - value:
+          x: 160
+          y: 160
+          z: 160
+        display: 160 × 160 × 160 mm
+        sources:
+          - build
+    note: The maker's shop and building guide differ.
+  bed:
+    value: Not heated
+    confidence: needs-source
+    note: The maker names no heater and says to use PLA. That is not a clear statement.
+  bed_levelling:
+    value: By hand
+    confidence: sourced
+    sources:
+      - start
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop
+      - start
+  extruder:
+    value: One, Bowden
+    confidence: sourced
+    sources:
+      - start
+  hotend:
+    value: All-metal
+    confidence: sourced
+    sources:
+      - shop
+  max_speed:
+    value: 100
+    display: 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - shop
+  layer_height:
+    value: 0.1 mm
+    confidence: sourced
+    sources:
+      - shop
+    note: The maker's blog says 50 microns for experts.
+  weight:
+    value: 4
+    display: 4 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - shop
+electronics:
+  mainboard:
+    value: RAMPS 1.4
+    confidence: sourced
+    sources:
+      - shop
+  display:
+    value: LCD with a knob
+    confidence: sourced
+    sources:
+      - start
+  motion:
+    value: V-Slot extrusion with Delrin wheels, GT2 belts, NEMA 17 motors
+    confidence: sourced
+    sources:
+      - build
+      - making
+  psu:
+    value: 12 V, 5 A
+    confidence: sourced
+    sources:
+      - shop
+workflow:
+  - step: Slicer
+    text: Repetier-Host with Slic3r.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: launch
+    title: 'CreatorBot: The CreatorBot 3D printer is now shipping'
+    url: https://web.archive.org/web/20151120070049/http://creatorbot.com/blog/the-creatorbot-3d-printer-is-now-shipping/
+    kind: manufacturer
+    date: '2015-01-06'
+    note: Read 2026-12-25.
+  - id: shop
+    title: 'CreatorBot shop: CreatorBot 3D Printer'
+    url: https://web.archive.org/web/20150110014013/http://creatorbot.com/machines-and-accessories/3d-printers/creatorbot-mini
+    kind: manufacturer
+    date: '2015-01-10'
+    note: Read 2026-12-25.
+  - id: build
+    title: 'CreatorBot: Assembling the CreatorBot'
+    url: https://web.archive.org/web/20150414014435/http://creatorbot.com/learn/assembling-the-creatorbot
+    kind: manufacturer
+    date: '2015-04-14'
+    note: Read 2026-12-25.
+  - id: start
+    title: 'CreatorBot: Quick start'
+    url: https://web.archive.org/web/20150414014505/http://creatorbot.com/learn/quick-start
+    kind: manufacturer
+    date: '2015-04-14'
+    note: Read 2026-12-25.
+  - id: making
+    title: 'CreatorBot: A quick update on how things are going'
+    url: https://web.archive.org/web/20151121093533/http://creatorbot.com/blog/a-quick-update-on-how-things-are-going/
+    kind: manufacturer
+    date: '2014-12-11'
+    note: Read 2026-12-25.

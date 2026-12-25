@@ -1,0 +1,194 @@
+id: kossel-clear
+brand: blue-eagle-labs
+name: Kossel Clear
+aliases:
+  - KosselClear
+tagline: Delta kit in clear acrylic and aluminium, 2013
+summary: A delta printer kit made of aluminium extrusion and laser-cut acrylic. It came as a PLA kit or as an ABS kit with
+  a heated bed. Backers paid for the first batch in July 2013. Later kits had an acrylic extruder, so no part was 3D-printed
+  any more.
+released:
+  value: '2013-07-31'
+  display: July 2013 (campaign); kits from the end of 2013
+  confidence: sourced
+  sources:
+    - funded
+    - pla
+price:
+  value: 650
+  display: US$650 (PLA kit), US$750 (ABS kit)
+  confidence: sourced
+  sources:
+    - pla
+    - abs
+  note: Pre-order prices, October and November 2013.
+variants:
+  - id: pla
+    name: PLA kit
+    differences: No heated bed. US$650.
+    sources:
+      - pla
+  - id: abs
+    name: ABS kit
+    differences: Heated bed and a stronger power supply, for PLA and ABS. US$750.
+    sources:
+      - abs
+  - id: assembled
+    name: Assembled
+    differences: Some backers had ordered it ready-built. These were being put together in April 2014.
+    sources:
+      - april
+built_on:
+  relation: derived
+  name: Johann Rocholl's Kossel
+  machine: kossel/mini-kossel
+  note: The wiki says "probably based on the Kossel".
+  sources:
+    - wiki
+kinematics: delta
+frame: Aluminium extrusion with laser-cut acrylic parts
+key_facts:
+  - value: 279 mm
+    label: print height
+  - value: 430 mm
+    label: length of each side
+  - value: US$650
+    label: PLA kit
+flags:
+  open_hardware: partial
+  open_hardware_note: The shop put two STL files online. It said it would open the design once its backers had their kits.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 200
+          y: 200
+          z: 279
+        display: 200 × 200 × 279 mm
+        sources:
+          - abs
+        note: The ABS kit's page.
+      - value:
+          x: 279
+          y: 279
+          z: 279
+        display: 279 mm diameter × 279 mm
+        sources:
+          - pla
+        note: The PLA kit's page.
+    note: Both are the maker's figures, marked as approximate. A round bed's diameter is given as x and y.
+  bed:
+    value: Borosilicate glass; heated in the ABS kit
+    confidence: sourced
+    sources:
+      - pla
+      - abs
+  bed_levelling:
+    value: Automatic, with a probe on the head
+    confidence: sourced
+    sources:
+      - pla
+      - wiki
+  nozzle:
+    value: 0.4
+    display: 0.4 or 0.5 mm, chosen when ordering
+    unit: mm
+    confidence: sourced
+    sources:
+      - abs
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - abs
+      - pla
+  extruder:
+    value: One, Bowden
+    confidence: sourced
+    sources:
+      - abs
+      - april
+    note: Printed parts at first, laser-cut acrylic from April 2014.
+  hotend:
+    confidence: needs-source
+    note: The kit pages do not name it.
+  footprint:
+    value: Triangle, 430 mm each side; frame 750 mm tall
+    confidence: sourced
+    sources:
+      - pla
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS
+    confidence: sourced
+    sources:
+      - wiki
+      - pla
+  drivers:
+    value: Pololu modules
+    confidence: sourced
+    sources:
+      - wiki
+  display:
+    value: Screen with card reader, a US$60 option
+    confidence: sourced
+    sources:
+      - shop
+  motion:
+    value: GT2 belts, 80 steps/mm; acrylic arms and carriages
+    confidence: sourced
+    sources:
+      - pla
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - wiki
+workflow:
+  - step: Slicer
+    text: KISSlicer, supplied by the maker, with Pronterface to run the printer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: abs
+    title: 'Blue Eagle Labs: Kossel Clear ABS kit'
+    url: https://web.archive.org/web/20131118085319/http://www.blueeaglelabs.com:80/collections/all-products/products/kossel-clear
+    kind: manufacturer
+    date: '2013-11-18'
+    note: Read 2026-12-25.
+  - id: pla
+    title: 'Blue Eagle Labs: Kossel Clear PLA kit'
+    url: https://web.archive.org/web/20131003214717/http://www.blueeaglelabs.com:80/collections/3d-printer/products/kossel-clear-pla-kit
+    kind: manufacturer
+    date: '2013-10-03'
+    note: Read 2026-12-25.
+  - id: shop
+    title: 'Blue Eagle Labs: All products'
+    url: https://web.archive.org/web/20131122051147/http://www.blueeaglelabs.com:80/collections/all-products
+    kind: manufacturer
+    date: '2013-11-22'
+    note: Read 2026-12-25.
+  - id: funded
+    title: 'Blue Eagle Labs: We''re funded'
+    url: https://web.archive.org/web/20130804080055/http://www.blueeaglelabs.com:80/blogs/news/8413065-were-funded-on-kickstarter
+    kind: manufacturer
+    date: '2013-07-31'
+    note: Read 2026-12-25.
+  - id: april
+    title: 'Blue Eagle Labs: April update'
+    url: https://web.archive.org/web/20140510084956/http://www.blueeaglelabs.com:80/blogs/news/13820609-april-update
+    kind: manufacturer
+    date: '2014-04-21'
+    note: Read 2026-12-25.
+  - id: wiki
+    title: 'RepRap wiki: KosselClear'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/KosselClear.md
+    kind: community
+    date: '2018-09-19'
+    note: Written by owners. Revision of 19 September 2018. Read 2026-12-25.
