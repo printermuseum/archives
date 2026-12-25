@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { ROOT, loadAll, loadParts, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
+import { ROOT, loadAll, loadParts, partPhoto, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
 import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
 import { loadDesigns } from './lib/designs.mjs';
 import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL } from './lib/badges.mjs';
@@ -283,6 +283,8 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     led_to: partFiles.filter((x) => x.kind === f.kind).flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part === `${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
     facts: (p.facts || []).map(({ label, value }) => ({ label, value })), open: p.open || null, licence: p.licence || null, files: (p.files || []).map((x) => ({ ...x, badge: fromMaker(x.url, brandOf.get(f.maker)) ? OFFICIAL : null })),
     designs: designsOf(`${f.kind}/${f.maker}/${p.id}`),
+    group: p.group || null, software: p.software || [],
+    picture: partPhoto(f.kind, f.maker, p.id) ? addAsset(partPhoto(f.kind, f.maker, p.id)) : null,
     used_in: (p.used_in || []).map((m) => (names.has(m) ? { name: names.get(m), machine: m } : { name: m, machine: null })),
     note: p.note || null, edit_url: editUrl(f.file),
     sources: [...new Set(p.sources)].map((id) => f.data.sources.find((s) => s.id === id)).filter(Boolean).map((s) => ({ title: s.title, ...(s.url ? { url: s.url } : {}) })),

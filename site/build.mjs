@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
-import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms } from './agents.mjs';
+import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms, GROUPS, SOFTWARE } from './agents.mjs';
 
 const [api, out] = process.argv.slice(2);
 if (!api || !out) throw new Error('usage: build.mjs <api dir> <out dir>');
@@ -186,7 +186,7 @@ function relatives(m, S) {
 
 // ---- Page frame
 const PARTS = readIf('parts.json')?.parts || [];
-const PARTKIND = { boards: ['Boards', 'Control boards'], hotends: ['Hotends', 'Hotends'], extruders: ['Extruders', 'Extruders'] };
+const PARTKIND = { boards: ['Boards', 'Control boards'], hotends: ['Hotends', 'Hotends'], extruders: ['Extruders', 'Extruders'], accessories: ['Accessories', 'Accessories'] };
 const COVER = readIf('coverage.json') || { authors: [], items: [] };
 const AUTHOR = new Map(COVER.authors.map((a) => [a.id, a]));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -384,7 +384,7 @@ function software() {
   if (!s) return page('software/', { title: 'Software', desc: 'Firmware and software for 3D printers.', body: '<h1>Software</h1><p>The list is being built.</p>' });
   page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
 }
-// ---- Boards, hotends and extruders: one timeline each, with what each grew out of and led to.
+// ---- Boards, hotends and extruders: one timeline each, with what each grew out of and led to. Accessories: by group.
 const partLink = (x) => (x.part ? `<a href="${BASE}parts/${x.part}/">${esc(x.name)}</a>` : esc(x.name));
 const OPEN = { full: 'Design files published', partial: 'Some design files published', no: 'Design never published' };
 const row = (a, b) => (b ? `<div class="fact"><dt>${a}</dt><dd>${b}</dd></div>` : '');
@@ -421,32 +421,42 @@ function designBody(p, d, h, anchor) {
   out += `<section class="prose">${head(d.native ? 'About these files' : 'How we converted it')}<ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p class="quiet">The maker's file is ${esc(d.format)}.</p></section>`;
   return out;
 }
-function partPages() {
+const partSoftware = (p) => (p.software.length ? `<section><h2>Software</h2><ul class="files software">${p.software.map((s) => `<li><span><a href="${esc(s.url)}">${esc(s.name)}</a></span><small>${SOFTWARE.by[s.by]}, ${SOFTWARE.state[s.state]}</small>${s.note ? `<span>${esc(s.note)}</span>` : ''}</li>`).join('')}</ul></section>` : '');
+// The part's own photo, sized like a printer's; a board's rendered design picture comes second.
+async function partPicture(p, size) {
+  if (p.picture) return { ...(await picture(p.picture, size)), alt: p.name };
+  const url = p.designs.find((d) => d.picture)?.picture;
+  return url ? { url, alt: `${p.name}, rendered from its design files` } : null;
+}
+const img = (x, lazy) => `<img src="${esc(x.url)}"${x.w ? ` width="${x.w}" height="${x.h}"` : ''} alt="${esc(x.alt)}"${lazy ? ' loading="lazy"' : ''}>`;
+async function partPages() {
   for (const p of PARTS) {
     const url = `parts/${p.key}/`;
     const [title, group] = [PARTKIND[p.kind][0], p.designs];
-    const pic = group.find((d) => d.picture)?.picture;
+    const pic = await partPicture(p, 1100);
     const many = group.length > 1;
     const intro = `<p class="crumb"><a href="${BASE}parts/">Parts</a> / <a href="${BASE}parts/${p.kind}/#${esc(p.key.split('/').slice(1).join('-'))}">${title}</a></p><h1>${esc(p.name)}</h1><p class="quiet">${esc(partBy(p))}${p.aliases.length ? `. Also called ${esc(p.aliases.join(', '))}` : ''}</p><p class="lead">${esc(p.summary)}</p>${p.note ? `<p>${esc(p.note)}</p>` : ''}`;
     let body = pic
-      ? `<header class="hero parthead"><div class="plinth"><img src="${esc(pic)}" alt="${esc(`${p.name}, rendered from its design files`)}"></div><div class="label">${intro}<dl class="facts">${partFacts(p)}</dl></div></header>`
+      ? `<header class="hero parthead"><div class="plinth">${img(pic)}</div><div class="label">${intro}<dl class="facts">${partFacts(p)}</dl></div></header>`
       : `<header class="hero parthead"><div>${intro}</div><dl class="facts">${partFacts(p)}</dl></header>`;
     if (many) body += `<nav class="jump designs" aria-label="Designs">${group.map((d, i) => `<a href="#design-${i + 1}">${esc(designName(d))}</a>`).join('')}</nav>`;
     body += group.map((d, i) => `<div class="design" id="design-${i + 1}">${many ? `<h2>${esc(designName(d))}</h2>` : ''}${designBody(p, d, many ? 'h3' : 'h2', `design-${i + 1}`)}</div>`).join('');
     const files = p.files.length ? `<section><h2>${group.length ? 'Elsewhere' : 'Files'}</h2>${badgeKey(p.files.map((f) => f.badge))}<ul class="files">${p.files.map((f) => `<li><span><a href="${esc(f.url)}">${esc(f.title)}</a>${badge(f.badge)}</span>${f.note ? `<small>${esc(f.note)}</small>` : ''}</li>`).join('')}</ul></section>` : '';
+    body += partSoftware(p);
     body += `<div class="partfoot">${files}<section><h2>Sources</h2>${partSources(p).replace('<ul>', '<ul class="sources">')}</section></div>${p.edit_url ? `<p><a href="${esc(p.edit_url)}">Edit this entry</a> or <a href="${ask('1-fix-fact.yml', { title: `[fix] ${p.name}: `, page: `${SITE}/${url}` })}">tell us what is wrong</a>.</p>` : ''}`;
-    page(url, { title: p.name, desc: p.summary, body, md: partMd(p, { site: SITE, byKey }) });
+    page(url, { title: p.name, desc: p.summary, body, image: p.picture && await shareCard(url.replace(/\/$/, ''), [pic]), md: partMd(p, { site: SITE, byKey }) });
   }
 }
-function parts() {
+async function parts() {
   if (!PARTS.length) return;
   const kinds = Object.keys(PARTKIND).filter((k) => PARTS.some((p) => p.kind === k));
   const tabs = (now) => `<nav class="jump" aria-label="Parts">${kinds.map((k) => `<a href="${BASE}parts/${k}/"${k === now ? ' aria-current="page"' : ''}>${PARTKIND[k][0]}</a>`).join('')}</nav>`;
-  page('parts/', { title: 'Parts', desc: 'How printer boards, hotends and extruders developed, year by year.', body: `<section class="intro small"><h1>The parts inside, year by year</h1><p>Many printers shared the same boards, hotends and extruders. These timelines show where each came from, what it led to, and which printers used it.</p></section>${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); const y = l.map((p) => p.year).filter(Boolean); return `<section class="brandrow"><h2><a href="${BASE}parts/${k}/">${PARTKIND[k][1]}</a></h2><p>${plural(l.length, 'entry', 'entries')}${y.length ? `, ${Math.min(...y)} to ${Math.max(...y)}` : ''}</p></section>`; }).join('')}` });
+  page('parts/', { title: 'Parts', desc: 'How printer boards, hotends and extruders developed year by year, and the accessories people add beside a printer.', body: `<section class="intro small"><h1>Parts and accessories</h1><p>Many printers shared the same boards, hotends and extruders. These timelines show where each came from, what it led to, and which printers used it. Accessories are what people add beside a printer, such as a box for several filaments, a bed probe or a print server.</p></section>${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); const y = l.map((p) => p.year).filter(Boolean); return `<section class="brandrow"><h2><a href="${BASE}parts/${k}/">${PARTKIND[k][1]}</a></h2><p>${plural(l.length, 'entry', 'entries')}${y.length ? `, ${Math.min(...y)} to ${Math.max(...y)}` : ''}</p></section>`; }).join('')}` });
   for (const k of kinds) {
     const list = PARTS.filter((p) => p.kind === k);
     const years = [...new Set(list.map((p) => p.year))];
-    const item = (p) => `<article class="part" id="${esc(p.key.split('/').slice(1).join('-'))}"><h3>${partLink({ part: p.key, name: p.name })}</h3><p class="quiet">${esc(partBy(p))}</p><p>${esc(p.summary)}</p><dl class="facts">${partFacts(p)}${row('Files', p.files.map((f) => `<a href="${esc(f.url)}">${esc(f.title)}</a>${badge(f.badge)}`).join(', '))}</dl>${p.note ? `<p>${esc(p.note)}</p>` : ''}${p.designs.length ? `<p><a href="${BASE}parts/${p.key}/">Design files${p.designs.some((d) => d.model) ? ', 3D view' : ''}, layers and schematic</a></p>` : ''}<details><summary>${plural(p.sources.length, 'source')}</summary>${partSources(p)}</details></article>`;
+    const thumbs = new Map(await Promise.all(list.map(async (p) => [p.key, await partPicture(p, 440)])));
+    const item = (p) => `<article class="part" id="${esc(p.key.split('/').slice(1).join('-'))}">${thumbs.get(p.key) ? `<a class="partpic" href="${BASE}parts/${p.key}/">${img(thumbs.get(p.key), true)}</a>` : ''}<h3>${partLink({ part: p.key, name: p.name })}</h3><p class="quiet">${esc(partBy(p))}</p><p>${esc(p.summary)}</p><dl class="facts">${partFacts(p)}${row('Files', p.files.map((f) => `<a href="${esc(f.url)}">${esc(f.title)}</a>${badge(f.badge)}`).join(', '))}</dl>${p.note ? `<p>${esc(p.note)}</p>` : ''}${p.designs.length ? `<p><a href="${BASE}parts/${p.key}/">Design files${p.designs.some((d) => d.model) ? ', 3D view' : ''}, layers and schematic</a></p>` : ''}<details><summary>${plural(p.sources.length, 'source')}</summary>${partSources(p)}</details></article>`;
     // The family tree: each part under the first one it grew out of.
     const by = new Map(list.map((p) => [p.key, p]));
     const parent = (p) => p.based_on.map((b) => b.part).find((x) => by.has(x) && x !== p.key);
@@ -456,7 +466,15 @@ function parts() {
     const roots = under.get(undefined) || [];
     const alone = roots.filter((p) => !under.has(p.key));
     const tree = alone.length === list.length ? '' : `<section><h2>Family tree</h2><p>Each one sits under what it grew out of. Where it had two parents, the closer one is used.</p><div class="tree">${roots.filter((p) => under.has(p.key)).map((p) => `<ul>${branch(p)}</ul>`).join('')}</div>${alone.length ? `<h3>No parent found</h3><p>${alone.map((p) => partLink({ part: p.key, name: p.name }) + when(p)).join(', ')}</p>` : ''}</section>`;
-    page(`parts/${k}/`, { title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: `${PARTKIND[k][1]} for desktop 3D printers, year by year.`, body: `<section class="intro small"><h1>${PARTKIND[k][1]}, year by year</h1></section>${tabs(k)}${tree}${years.map((y) => `<section class="partyear"><h2>${y ?? 'Year not known'}</h2><div>${list.filter((p) => p.year === y).map(item).join('')}</div></section>`).join('')}` });
+    if (k === 'accessories') {
+      const groups = Object.entries(GROUPS).map(([g, name]) => [g, name, list.filter((p) => p.group === g)]).filter((x) => x[2].length);
+      page(`parts/${k}/`, { title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: 'Accessories for desktop 3D printers, by what they do.', body: `<section class="intro small"><h1>Accessories</h1><p>What people add beside a printer, by what it does, oldest first.</p></section>${tabs(k)}<nav class="jump groups" aria-label="Groups">${groups.map(([g, name]) => `<a href="#group-${g}">${name}</a>`).join('')}</nav>${groups.map(([g, name, items]) => `<section class="partgroup" id="group-${g}"><h2>${name}</h2><div>${items.map(item).join('')}</div></section>`).join('')}` });
+      continue;
+    }
+    // The Palettes were listed with the extruders before; their old anchors lead to a pointer.
+    const moved = k === 'extruders' ? ['palette', 'palette-plus', 'palette-2', 'palette-3'].map((id) => PARTS.find((p) => p.key === `accessories/mosaic/${id}`)).filter(Boolean) : [];
+    const pointer = moved.length ? `<p class="quiet">${moved.map((p) => `<span id="${p.key.split('/').slice(1).join('-')}"></span>`).join('')}Mosaic's Palette boxes are now under <a href="${BASE}parts/accessories/#group-multi-material">accessories</a>.</p>` : '';
+    page(`parts/${k}/`, { title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: `${PARTKIND[k][1]} for desktop 3D printers, year by year.`, body: `<section class="intro small"><h1>${PARTKIND[k][1]}, year by year</h1></section>${tabs(k)}${pointer}${tree}${years.map((y) => `<section class="partyear"><h2>${y ?? 'Year not known'}</h2><div>${list.filter((p) => p.year === y).map(item).join('')}</div></section>`).join('')}` });
   }
 }
 // ---- One page for each year: what came out, and what people wrote and filmed at the time.
@@ -507,7 +525,7 @@ fs.cpSync(path.join(here, 'static'), out, { recursive: true });
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); software(); parts(); partPages(); await yearPages(); help(); rest(); forAgents();
+compare(); files(); software(); await parts(); await partPages(); await yearPages(); help(); rest(); forAgents();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);

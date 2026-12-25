@@ -80,9 +80,16 @@ export function brandMd(b, { site, repo, byKey }) {
   return o.join('\n');
 }
 
+export const GROUPS = { 'multi-material': 'Several filaments', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', other: 'Other' };
+export const SOFTWARE = { by: { maker: 'by the maker', community: 'by the community' }, state: { works: 'works', old: 'no longer kept up', gone: 'gone' } };
+
 export function partsMd(title, list, { site, byKey }) {
-  const o = [`# ${title} for desktop 3D printers, oldest first`, '', `Data (JSON): ${site}/api/v1/parts.json`, ''];
-  for (const p of list) {
+  const grouped = list.some((p) => p.group);
+  const o = [`# ${title} for desktop 3D printers, ${grouped ? 'by group, ' : ''}oldest first`, '', `Data (JSON): ${site}/api/v1/parts.json`, ''];
+  const order = Object.keys(GROUPS);
+  let group;
+  for (const p of grouped ? [...list].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)) : list) {
+    if (p.group && p.group !== group) o.push(`# ${GROUPS[(group = p.group)]}`, '');
     o.push(`## ${p.name}${p.year ? ` (${p.year})` : ''}`, '', `${p.maker}. ${flat(p.summary)}`, '', `Page: ${site}/parts/${p.key}/index.md`, '');
     for (const f of p.facts || []) o.push(`- ${f.label}: ${flat(f.value)}`);
     if (p.based_on?.length) o.push(`- Based on: ${p.based_on.map((b) => b.name || b.part).join(', ')}`);
@@ -118,6 +125,7 @@ export function partMd(p, { site, byKey }) {
       ...d.files.map((f) => `- [${f.label}](${f.url})${mark(f)}`),
     ]);
   }
+  h('Software', p.software.map((s) => `- [${s.name}](${s.url}): ${SOFTWARE.by[s.by]}, ${SOFTWARE.state[s.state]}${s.note ? `. ${flat(s.note)}` : ''}`));
   h('Files elsewhere', p.files.map((f) => `- [${f.title}](${f.url})${mark(f)}${f.note ? `: ${flat(f.note)}` : ''}`));
   h('Sources', p.sources.map((s) => `- ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}`));
   return o.join('\n');
@@ -175,7 +183,7 @@ A pull request is even better: read [AGENTS.md](${repo}/blob/main/AGENTS.md) and
 
 ## Parts
 
-Each board, hotend and extruder also has its own page: \`${site}/parts/<kind>/<maker>/<part>/index.md\`. Boards with published design files list them there.
+Each board, hotend, extruder and accessory also has its own page: \`${site}/parts/<kind>/<maker>/<part>/index.md\`. Boards with published design files list them there.
 
 ${kinds.map(([k, t, n]) => `- [${t}](${site}/parts/${k}/index.md): ${n}, oldest first`).join('\n')}
 

@@ -83,6 +83,15 @@ A plain grey studio background becomes white with `python3 tools/whiten-photo.py
 Both resize the photo, record its licence, author and source, and add it to `photos.yaml`. `add-photo` also strips
 metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lists its credit.
 
+## Parts and accessories
+
+`parts/<kind>/<maker>.yaml`, where kind is `boards`, `hotends`, `extruders` or `accessories` (`schema/parts.schema.json`).
+An accessory is something added beside a printer and needs a `group`: `multi-material`, `probes`, `displays`,
+`remote-control`, `filament-sensors`, `filament-care`, `filament-making`, `toolheads`, `print-surfaces`, `finishing`,
+`motion` or `other`. Any part may list `software` (name, url, `by`: maker or community, `state`: works, old or gone,
+note with the date you looked). A picture goes in `parts/<kind>/photos/<maker>-<id>.jpg` (or png, webp; 1.5 MB at
+most), under the same rules as printer photos.
+
 ## Board design files
 
 `parts/designs.json` lists the files of the repository `printermuseum/boards` that each board page shows (it is made

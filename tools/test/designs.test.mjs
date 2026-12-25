@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadDesigns, designProblems } from '../lib/designs.mjs';
 import { fromMaker, fileBadge, versionBadge, designBadge } from '../lib/badges.mjs';
-import { validate } from '../validate.mjs';
+import { validate, partProblems } from '../validate.mjs';
 import { buildApi, checkApi } from '../export.mjs';
 
 const keys = new Set(['boards/x/one']);
@@ -62,4 +62,16 @@ test('badges: the maker, us, or somebody else', () => {
   assert.equal(designBadge({ kind: 'original' }, { official: false }).label, 'Community');
   assert.equal(designBadge({ kind: 'original' }, { rev: '1.2.1, changed by someone' }).label, 'Community');
   assert.equal(designBadge({ kind: 'converted' }, {}).label, 'Built by us');
+});
+
+test('accessories: a group is required there and not allowed elsewhere, and software reaches the API', () => {
+  const part = (kind, over) => [{ kind, maker: 'x', file: `parts/${kind}/x.yaml`, data: { maker: 'X', sources: [{ id: 'a', title: 'Abc', kind: 'community' }], parts: [{ id: 'one', name: 'One', summary: 's', sources: ['a'], ...over }] } }];
+  const msgs = (files) => partProblems(files, new Set()).map((x) => x.msg);
+  assert.ok(msgs(part('accessories', {})).some((m) => /needs a group/.test(m)));
+  assert.ok(msgs(part('hotends', { group: 'other' })).some((m) => /accessories only/.test(m)));
+  const software = [{ name: 'App', url: 'https://example.org/', by: 'community', state: 'old' }];
+  const api = buildApi({ history: false, designs: null, partFiles: part('accessories', { group: 'probes', software }) });
+  assert.deepEqual(checkApi(api.files), []);
+  const [p] = api.files.get('parts.json').parts;
+  assert.deepEqual([p.kind, p.group, p.software, p.picture], ['accessories', 'probes', software, null]);
 });

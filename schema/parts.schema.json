@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://printermuseum.xyz/schema/parts.schema.json",
-  "title": "History of parts: parts/{boards,hotends,extruders}/{maker}.yaml",
+  "title": "History of parts: parts/{boards,hotends,extruders,accessories}/{maker}.yaml",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -44,6 +44,26 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "group": {
+            "enum": ["multi-material", "probes", "displays", "remote-control", "filament-sensors", "filament-care", "filament-making", "toolheads", "print-surfaces", "finishing", "motion", "other"],
+            "description": "Accessories only, and required there: what kind of add-on it is."
+          },
+          "software": {
+            "type": "array",
+            "description": "Firmware, apps, slicer plugins and integrations for it.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "url", "by", "state"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "url": { "$ref": "common.schema.json#/$defs/url" },
+                "by": { "enum": ["maker", "community"] },
+                "state": { "enum": ["works", "old", "gone"], "description": "old: no longer kept up. Say the date you looked in note." },
+                "note": { "type": "string" }
+              }
             }
           },
           "designer": {
