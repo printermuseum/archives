@@ -1,0 +1,225 @@
+id: personal-fabricator
+brand: fabtotum
+name: Personal Fabricator
+aliases:
+  - FABtotum
+  - FABtotum Personal Fabricator CORE
+tagline: Printer, small mill and 3D scanner in one 366 mm cube, from Milan
+summary: A closed cube that prints, mills light materials and scans. It came from an Indiegogo campaign of 2013 that
+  raised US$589,564 against a goal of US$50,000. Delivery to early buyers began in September 2014. A Raspberry Pi
+  inside runs it from a web page. The maker published its drawings and software.
+released:
+  value: 2014-09
+  display: September 2014
+  confidence: sourced
+  sources:
+    - fab-3dp
+    - fab-tct
+price:
+  value: 999
+  display: US$999 kit, US$1,099 assembled (pre-order, September 2014)
+  unit: USD
+  confidence: sourced
+  sources:
+    - fab-3dp
+  note: 3D Printing Industry gives US$1,299 as the price after pre-orders.
+successor: core-pro
+variants:
+  - id: kit
+    name: Kit
+    differences: To be assembled by the buyer, US$999.
+    sources:
+      - fab-3dp
+  - id: assembled
+    name: Assembled
+    differences: US$1,099 on pre-order.
+    sources:
+      - fab-3dp
+  - id: colours
+    name: Black, white or red
+    differences: Three body colours.
+    sources:
+      - fab-3dp
+      - fab-page
+  - id: head-v2
+    name: Head V2 and Hybrid Bed V2
+    differences: The new head has a steel melting chamber and the new bed heats faster. They came on later machines,
+      and fit older ones.
+    sources:
+      - fab-upg
+      - fab-page
+kinematics: corexy
+kinematics_note: A founder told 3D Printing Industry that it was built on an open CoreXY layout with changes.
+frame: Closed cube with a front door and an open top
+key_facts:
+  - value: 214 × 236 × 242
+    label: build volume, mm
+  - value: US$589,564
+    label: raised on Indiegogo
+  - value: US$999
+    label: kit
+flags:
+  open_hardware: full
+  open_hardware_note: The maker says that drawings and schematics may be copied under CC BY-NC-SA 3.0. That licence
+    does not allow commercial use.
+specs:
+  build_volume:
+    value:
+      x: 214
+      y: 236
+      z: 242
+    display: 214 × 236 × 242 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-tpi14
+      - fab-tpi15
+      - fab-page
+  connectivity:
+    value: USB host, Wi-Fi and Ethernet; run from a web page
+    confidence: sourced
+    sources:
+      - fab-page
+  weight:
+    value: About 12 kg
+    confidence: sourced
+    sources:
+      - fab-page
+  footprint:
+    value: 366 × 366 × 366 mm
+    confidence: sourced
+    sources:
+      - fab-page
+  bed:
+    value: Heated glass on a two-sided plate; the other side is an aluminium milling table
+    confidence: sourced
+    sources:
+      - fab-page
+  bed_levelling:
+    value: Assisted or automatic, by probe
+    confidence: sourced
+    sources:
+      - fab-page
+      - fab-3dp
+  layer_height:
+    value: 0.05
+    display: 0.05 to 0.1 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-page
+      - fab-tpi14
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 150
+        display: Up to 150 mm/s (maker, 2016)
+        sources:
+          - fab-page
+      - value: 300
+        display: Up to 300 mm/s (press, 2014)
+        sources:
+          - fab-tpi14
+  homing:
+    value: Switches on all three axes
+    confidence: sourced
+    sources:
+      - fab-page
+  filament:
+    confidence: needs-source
+    note: PLA and ABS are named. The diameter is not on the maker pages read.
+  nozzle:
+    confidence: needs-source
+    note: Not on the maker pages read.
+  extruder:
+    value: Removable heads; the first head held a printing nozzle and a milling motor
+    confidence: sourced
+    sources:
+      - fab-page
+      - fab-tpi14
+electronics:
+  mainboard:
+    value: FABtotum’s own five-axis board, based on RAMPS, with a Raspberry Pi Model B
+    confidence: sourced
+    sources:
+      - fab-elec
+      - fab-page
+  mcu:
+    value: ATmega1280 on the board, ARM on the Raspberry Pi
+    confidence: sourced
+    sources:
+      - fab-elec
+  psu:
+    value: 24 V
+    confidence: sourced
+    sources:
+      - fab-elec
+  probe:
+    value: Touch probe on the head, also used for scanning
+    confidence: sourced
+    sources:
+      - fab-page
+  display:
+    value: None; web page on any device
+    confidence: sourced
+    sources:
+      - fab-page
+electronics_note: The milling motor is 200 W and brushless. A fourth axis turns parts for milling and scanning. The
+  camera has 5 megapixels.
+firmware:
+  mainboard:
+    name: FABlin (made from Marlin)
+    confidence: sourced
+    sources:
+      - fablin
+model:
+  status: wanted
+sources:
+  - id: fab-page
+    title: 'fabtotum.com: Personal Fabricator (archived 10 August 2016)'
+    url: https://web.archive.org/web/20160810030528/http://www.fabtotum.com:80/3d-printers/fabtotum-personal-fabricator
+    kind: manufacturer
+    date: '2016-08-10'
+    note: Gives the specification of the later CORE version. Read 2026-12-25.
+  - id: fab-elec
+    title: 'fabtotum.com blog: FABtotum electronics in the wild (archived 21 August 2016)'
+    url: https://web.archive.org/web/20160821023454/http://www.fabtotum.com:80/2014/03/03/fabtotum-electronics-in-the-wild/
+    kind: manufacturer
+    date: '2014-03-03'
+    note: Read 2026-12-25.
+  - id: fab-upg
+    title: 'fabtotum.com blog: FABtotum is getting upgraded (archived 17 August 2016)'
+    url: https://web.archive.org/web/20160817215158/http://www.fabtotum.com:80/2015/07/21/fabtotum-is-getting-upgraded
+    kind: manufacturer
+    date: '2015-07-21'
+    note: Read 2026-12-25.
+  - id: fab-3dp
+    title: '3DPrint.com: FABtotum begins shipping'
+    url: https://3dprint.com/13429/fabtotum-3d-printer-cnc/
+    kind: review
+    date: '2014-09-02'
+    note: Read 2026-12-25.
+  - id: fab-tpi14
+    title: '3D Printing Industry: FABtotum opens pre-orders'
+    url: https://3dprintingindustry.com/news/fabtotum-hybrid-3d-printing-scanning-milling-machine-open-pre-orders-32423/
+    kind: review
+    date: '2014-09-03'
+    note: Read 2026-12-25.
+  - id: fab-tpi15
+    title: '3D Printing Industry: a visit to the FABtotum factory'
+    url: https://3dprintingindustry.com/news/fabtotum-3d-printer-factory-38986/
+    kind: review
+    date: '2015-01-02'
+    note: Read 2026-12-25.
+  - id: fab-tct
+    title: 'TCT Magazine: FABtotum begins distribution'
+    url: https://www.tctmagazine.com/fabtotum-begins-distribution/
+    kind: review
+    date: 2014
+    note: Read 2026-12-25.
+  - id: fablin
+    title: 'FABtotum/FABlin: firmware'
+    url: https://github.com/FABtotum/FABlin
+    kind: source-code
+    note: Only the readme and licence were read. Read 2026-12-25.

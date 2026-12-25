@@ -1,132 +1,263 @@
 id: buccaneer
 brand: pirate3d
-name: "Buccaneer"
-tagline: "Closed steel home printer; Kickstarter, 2013; about 40% delivered by 2015"
-summary: "A small home printer in a steel and polycarbonate body, run over Wi-Fi with the maker’s own model library. It raised US$1,438,765 on Kickstarter in 2013. In October 2015 the maker said it was “about 40% through deliveries” and had stopped work for lack of money. 3DPrint.com also reports that some printers were sold in shops while most backers waited."
+name: Buccaneer
+tagline: 2013 crowdfunding record printer; about 40% of orders had been delivered
+summary: A small assembled printer from Singapore with a steel frame, a clear polycarbonate body and Wi-Fi. Its Kickstarter
+  campaign of June 2013 raised US$1,438,765. The first printers went to backers in March 2014. In October 2015 the
+  company said it was about 40% through deliveries and stopped building it. The published build volume shrank over
+  time, and the heated bed that was promised was not on the last version.
 released:
-  confidence: needs-source
-  note: "Some printers were delivered, says the maker in October 2015. We found no date for the first ones."
-price:
-  value: 597
-  display: "US$597 as a pre-order in January 2014"
-  unit: "USD"
+  value: 2014-03
+  display: March 2014 (first batch to Kickstarter backers)
   confidence: sourced
-  sources: [ make-2014 ]
-  note: "US$349 on Kickstarter, says 3D Printing Industry. The maker planned to ask US$897 from mid-2014."
-kinematics: other
-kinematics_note: "X and Y run on linear rails. The maker’s pages do not say which part moves on which axis."
-frame: "Stainless steel chassis with an injection-moulded polycarbonate body"
+  sources:
+    - tpi-mass
+discontinued:
+  value: 2015-10
+  display: October 2015
+  confidence: sourced
+  sources:
+    - 3dp-sink
+  note: On 13 October 2015 the company told backers that it had frozen operations for two months. It said it would
+    stop building this machine and design a new one.
+price:
+  value: 347
+  display: US$347 (announced May 2013)
+  unit: USD
+  confidence: sourced
+  sources:
+    - tpi-price
+  note: The pre-order price in May 2014 was US$497 with one cartridge of filament (pirate3d.com). In early 2015 it
+    was US$1,099 (3DPrint.com).
+variants:
+  - id: cold-bed
+    name: Unheated bed
+    differences: The version of the 2015 specification page. In 2014 the company offered backers this version sooner,
+      or a heated one from April 2015.
+    sources:
+      - p3d-2015
+      - tpi-refund
+  - id: heated-bed
+    name: Heated bed
+    differences: Listed on the May 2014 page and brochure. No source read says that any were shipped.
+    sources:
+      - p3d-2014
+      - p3d-brochure
+      - tpi-refund
+kinematics: cartesian-bed-z
+kinematics_note: Assumed, not sourced. The brochure drawing labels a Z motor and belts, and the maker names linear
+  rails on X, Y and Z.
+frame: Stainless steel chassis with an injection-moulded polycarbonate body
 key_facts:
-  - value: "2013"
-    label: "Kickstarter"
-  - value: "3,389"
-    label: "printers to deliver"
-  - value: "about 40%"
-    label: "delivered by October 2015"
+  - value: US$1,438,765
+    label: raised on Kickstarter
+  - value: About 40%
+    label: of orders delivered by October 2015
 flags:
   open_hardware: none
+  open_hardware_note: No design files were found on the company site.
+  cloud_note: The printer was sold with phone and computer apps and the company’s own model store, Treasure Island.
+    This page did not check whether any part still answers.
 specs:
   build_volume:
     unit: mm
     confidence: disputed
     values:
-      - value: { x: 145, y: 125, z: 150 }
-        display: "145 × 125 × 150 mm"
-        sources: [ brochure ]
-      - value: { x: 145, y: 125, z: 155 }
-        display: "145 × 125 × 155 mm"
-        sources: [ page-2014 ]
-    note: "Two texts by the maker, both from May 2014."
+      - value:
+          x: 145
+          y: 125
+          z: 155
+        display: 145 × 125 × 155 mm (November 2013 and early May 2014)
+        sources:
+          - p3d-2013
+          - p3d-2014
+      - value:
+          x: 145
+          y: 125
+          z: 150
+        display: 145 × 125 × 150 mm (brochure, May 2014)
+        sources:
+          - p3d-brochure
+      - value:
+          x: 136
+          y: 100
+          z: 146
+        display: 136 × 100 × 146 mm (early 2015)
+        sources:
+          - 3dp-invest
+      - value:
+          x: 130
+          y: 96
+          z: 139
+        display: 130 × 96 × 139 mm (December 2015)
+        sources:
+          - p3d-2015
+    note: The maker’s own figure changed. The last one is for the printer as it was then sold.
   bed:
-    value: "Heated"
-    confidence: sourced
-    sources: [ brochure, page-2014 ]
+    confidence: disputed
+    values:
+      - value: Removable clear polycarbonate panel held by magnets, not heated
+        sources:
+          - p3d-2013
+          - p3d-2015
+      - value: Heated bed
+        sources:
+          - p3d-2014
+          - p3d-brochure
+    note: Heated in the May 2014 documents only.
   nozzle:
     value: 0.4
-    display: "0.4 mm"
+    display: 0.4 mm
     unit: mm
     confidence: sourced
-    sources: [ brochure, page-2014 ]
+    sources:
+      - p3d-2013
+      - p3d-2015
   filament:
     value: 1.75
-    display: "1.75 mm"
+    display: 1.75 mm PLA in 400 g cartridges
     unit: mm
     confidence: sourced
-    sources: [ brochure, page-2014 ]
-    note: "Cartridge of 400 g."
+    sources:
+      - p3d-2013
+      - p3d-2015
+    note: PLA is named in the brochure. 3D Printing Industry reported in March 2014 that ABS was not supported.
   extruder:
-    value: "Bowden"
+    value: Bowden tube
     confidence: sourced
-    sources: [ brochure ]
+    sources:
+      - p3d-brochure
+  hotend:
+    value: Extruder and hot end machined from one piece of aluminium
+    confidence: sourced
+    sources:
+      - p3d-2013
   layer_height:
+    unit: mm
     confidence: disputed
     values:
-      - value: "From 0.05 mm"
-        sources: [ brochure ]
-      - value: "From 0.085 mm"
-        sources: [ page-2014 ]
+      - value: 0.085
+        display: From 0.085 mm (2013 and early May 2014)
+        sources:
+          - p3d-2013
+          - p3d-2014
+      - value: 0.05
+        display: From 0.05 mm (May 2014 brochure and 2015)
+        sources:
+          - p3d-brochure
+          - p3d-2015
+  max_speed:
+    value: 50
+    display: Up to 50 mm/s (announced)
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - tpi-price
   connectivity:
-    value: "Ethernet and Wi-Fi"
-    confidence: sourced
-    sources: [ brochure, page-2014 ]
-  weight:
-    value: 8
-    display: "8 kg"
-    unit: kg
-    confidence: sourced
-    sources: [ page-2014 ]
-  footprint:
     confidence: disputed
     values:
-      - value: "258 × 259 × 440 mm"
-        sources: [ brochure ]
-      - value: "258 × 258 × 440 mm"
-        sources: [ page-2014 ]
+      - value: Wi-Fi and Ethernet
+        sources:
+          - p3d-2013
+          - p3d-2014
+          - p3d-brochure
+      - value: Wi-Fi only
+        sources:
+          - p3d-2015
+  weight:
+    value: 8 kg
+    confidence: sourced
+    sources:
+      - p3d-2013
+      - p3d-2015
+  footprint:
+    value: 258 × 258 × 440 mm
+    confidence: sourced
+    sources:
+      - p3d-2013
 electronics:
   motion:
-    confidence: disputed
-    values:
-      - value: "Linear rails on X and Y, threaded rod on Z"
-        sources: [ brochure ]
-      - value: "Linear rails on X, Y and Z"
-        sources: [ page-2014 ]
+    value: 1.8 degree stepper motors with 1/16 microsteps
+    confidence: sourced
+    sources:
+      - p3d-2013
+      - p3d-2015
   psu:
     confidence: disputed
     values:
-      - value: "19 V, 10.52 A"
-        sources: [ brochure ]
-      - value: "18 V, 8.5 A at most"
-        sources: [ page-2014 ]
+      - value: 18 V, 8.5 A at most
+        sources:
+          - p3d-2013
+          - p3d-2014
+      - value: 19 V, 10.52 A
+        sources:
+          - p3d-brochure
+      - value: 19 V, 4.1 A at most
+        sources:
+          - p3d-2015
+  mainboard:
+    confidence: needs-source
+    note: No board name was found on the company pages or in 3DPrint.com. The company says only that there is a processor
+      and Wi-Fi on board.
+firmware:
+  mainboard:
+    name: Pirate3D firmware
+    confidence: needs-source
+    note: No firmware file or name was found on the download page.
 model:
   status: wanted
 sources:
-  - id: brochure
-    title: "Pirate3D: Buccaneer brochure (archived 13 May 2014)"
-    url: "https://web.archive.org/web/20140513234442/http://pirate3d.com:80/collaterals/Buccaneer-Tech_Specs_Brochure.pdf"
+  - id: p3d-2013
+    title: 'pirate3d.com: The Buccaneer (archived 4 November 2013)'
+    url: https://web.archive.org/web/20131104084505/http://pirate3d.com:80/buccaneer
     kind: manufacturer
-    date: "2014-05-13"
-    note: "Read 2026-12-25."
-  - id: page-2014
-    title: "pirate3d.com: Buccaneer (archived 3 May 2014)"
-    url: "https://web.archive.org/web/20140503063320/http://pirate3d.com:80/buccaneer.php"
+    date: '2013-11-04'
+    note: Read 2026-12-25.
+  - id: p3d-2014
+    title: 'pirate3d.com: Buccaneer (archived 3 May 2014)'
+    url: https://web.archive.org/web/20140503063320/http://pirate3d.com:80/buccaneer.php
     kind: manufacturer
-    date: "2014-05-03"
-    note: "Read 2026-12-25."
-  - id: threed-2015
-    title: "3DPrint.com: Pirate3D stops deliveries"
-    url: "https://3dprint.com/100792/pirate3d-buccaneer-sinks/"
+    date: '2014-05-03'
+    note: Read 2026-12-25.
+  - id: p3d-brochure
+    title: 'pirate3d.com: Buccaneer tech specs brochure, PDF (archived 13 May 2014)'
+    url: https://web.archive.org/web/20140513234442/http://pirate3d.com:80/collaterals/Buccaneer-Tech_Specs_Brochure.pdf
+    kind: manufacturer
+    date: '2014-05-13'
+    note: Read 2026-12-25.
+  - id: p3d-2015
+    title: 'pirate3d.com: Tech Specs (archived 11 December 2015)'
+    url: https://web.archive.org/web/20151211200436/http://pirate3d.com:80/techspecs/
+    kind: manufacturer
+    date: '2015-12-11'
+    note: Read 2026-12-25.
+  - id: tpi-price
+    title: '3D Printing Industry: Pirate3D reveals the price of its Buccaneer 3D printer'
+    url: https://3dprintingindustry.com/news/pirate3d-reveals-the-price-of-its-buccaneer-3d-printer-an-accessible-us347-11323/
     kind: review
-    date: "2015-10-15"
-    note: "Read 2026-12-25."
-  - id: make-2014
-    title: "Make: Catching up with Pirate3D"
-    url: "https://makezine.com/article/digital-fabrication/3d-printing-workshop/catching-up-with-pirate3d-on-life-after-kickstarter/"
+    date: '2013-05-13'
+    note: Read 2026-12-25.
+  - id: tpi-mass
+    title: '3D Printing Industry: Pirate3D shifts into mass production of Buccaneer'
+    url: https://3dprintingindustry.com/news/pirate3d-shifts-mass-production-buccaneer-3d-printer-25341/
     kind: review
-    date: "2014-01-10"
-    note: "Read 2026-12-25."
-  - id: tpi-2015
-    title: "3D Printing Industry: Pirate3D goes on hiatus"
-    url: "https://3dprintingindustry.com/news/ghosts-of-pirate3d-haunt-seas-of-kickstarter-with-grave-messages-of-sunken-treasure-59973/"
+    date: '2014-03-27'
+    note: Read 2026-12-25.
+  - id: tpi-refund
+    title: '3D Printing Industry: refund delay for the Buccaneer'
+    url: https://3dprintingindustry.com/news/refund-delay-buccaneer-3d-printer-may-signal-sinking-pirate-ship-33006/
     kind: review
-    date: "2015-10-14"
-    note: "Read 2026-12-25."
+    date: 2014
+    note: Read 2026-12-25.
+  - id: 3dp-invest
+    title: '3DPrint.com: Pirate3D, crowdfunding leads to private investment'
+    url: https://3dprint.com/42876/pirate3d-private-investment/
+    kind: review
+    date: 2015
+    note: Read 2026-12-25.
+  - id: 3dp-sink
+    title: '3DPrint.com: Pirate3D finally lets the Buccaneer sink'
+    url: https://3dprint.com/100792/pirate3d-buccaneer-sinks/
+    kind: review
+    date: '2015-10-15'
+    note: Read 2026-12-25.

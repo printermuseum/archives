@@ -1,115 +1,206 @@
 id: basic
 brand: cobblebot
-name: "Basic"
-aliases: [ "Cobblebot 3D Printer" ]
-tagline: "US$299 kit with a 15 inch build; Kickstarter, 2014; sent months late"
-summary: "A large kit at a very low price. The bed stands still and the head moves in all three directions. It raised US$373,916 from 1,208 backers in 2014. Kits went out months late and at first without instructions. In June 2016 3DPrint.com wrote that many of the first backers were still waiting. The shop sold it as the “Basic” in 2015."
+name: Basic
+aliases:
+  - Cobblebot
+  - Cobblebot 3D Printer
+tagline: 15 inch cube kit for US$299 whose 2014 campaign ended in late, part deliveries
+summary: A large kit with a 381 mm cube of build volume and a bed that does not move. Kickstarter backers paid from
+  US$299 in July 2014, when the maker put similar printers at about US$3,700. The campaign raised US$373,916 from
+  1,208 backers. Kits went out late and in parts, and in June 2016 3DPrint.com wrote that many backers were still
+  waiting.
 released:
-  confidence: needs-source
-  note: "Planned from October 2014. By April 2015 some had been sent. We found no date for the first ones."
+  value: 2015
+  display: By April 2015 (part of the backers)
+  confidence: sourced
+  sources:
+    - cb-3dp4
+    - cb-3dp5
+  note: The campaign promised printers from October 2014. In April 2015 some had been shipped. The first shipping
+    date was not found.
 price:
   value: 299
-  display: "US$299 on Kickstarter"
-  unit: "USD"
+  display: US$299 kit (Kickstarter, July 2014)
+  unit: USD
   confidence: sourced
-  sources: [ threed-2014, threed-2015-04 ]
-  note: "US$599 in the maker’s shop in May 2015."
+  sources:
+    - cb-3dp1
+    - cb-tct
+  note: The maker’s own shop asked US$599 from October 2014. A power supply was not included.
+variants:
+  - id: dual
+    name: Dual extruder
+    differences: A second metal extruder and hot end, US$100 more.
+    sources:
+      - cb-basic14
+      - cb-basic15
+  - id: heated
+    name: Heated bed
+    differences: An upgrade, US$150 more (May 2015).
+    sources:
+      - cb-basic15
 kinematics: other
-kinematics_note: "The bed does not move. The head travels along all three axes."
+kinematics_note: The bed stays still. The print head moves in all three directions.
+frame: Black or silver aluminium extrusions with moulded plastic joints; metal joints cost extra
 key_facts:
-  - value: "381 × 381 × 381"
-    label: "build volume, mm"
-  - value: "US$373,916"
-    label: raised
-  - value: "1,208"
-    label: backers
-flags:
-  open_hardware: unknown
+  - value: 381 × 381 × 381
+    label: build volume, mm
+  - value: US$299
+    label: on Kickstarter
+  - value: 1,208
+    label: Kickstarter backers
 specs:
   build_volume:
-    value: { x: 381, y: 381, z: 381 }
-    display: "381 × 381 × 381 mm"
+    value:
+      x: 381
+      y: 381
+      z: 381
+    display: 381 × 381 × 381 mm (15 × 15 × 15 in)
     unit: mm
     confidence: sourced
-    sources: [ threed-2014 ]
+    sources:
+      - cb-basic15
   bed:
-    value: "Unheated"
+    value: Aluminium, not heated; heating was an upgrade
     confidence: sourced
-    sources: [ threed-2014 ]
-    note: "Heating was a stretch goal at US$1,000,000, which was not reached. The shop sold a heated bed for US$130 in May 2015."
+    sources:
+      - cb-basic14
+      - cb-basic15
   nozzle:
-    value: "0.35, 0.4 or 0.5 mm"
+    value: 0.4
+    display: 0.4 mm; 0.35 or 0.5 mm to order in 2014
+    unit: mm
     confidence: sourced
-    sources: [ threed-2014 ]
-    note: "The buyer chose the size."
+    sources:
+      - cb-basic14
+      - cb-basic15
   filament:
-    value: "1.75 or 3.0 mm"
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
     confidence: sourced
-    sources: [ threed-2014 ]
-    note: "The buyer chose the size."
+    sources:
+      - cb-basic15
   hotend:
-    value: "All metal"
+    value: All-metal Hexagon
     confidence: sourced
-    sources: [ threed-2014 ]
-  max_hotend_temp:
-    value: "Over 400 °C"
+    sources:
+      - cb-basic15
+  layer_height:
+    value: 0.05
+    display: 0.05 to 0.35 mm
+    unit: mm
     confidence: sourced
-    sources: [ threed-2016 ]
-    note: "As claimed in the campaign."
+    sources:
+      - cb-basic15
   max_speed:
     value: 150
-    display: "150 mm/s for good prints, 250 mm/s at most"
-    unit: "mm/s"
+    display: 150 mm/s
+    unit: mm/s
     confidence: sourced
-    sources: [ threed-2014 ]
-  layer_height:
-    value: "0.05 to 0.35 mm"
-    confidence: sourced
-    sources: [ threed-2014 ]
+    sources:
+      - cb-basic15
   weight:
-    value: 7.7
-    display: "About 7.7 kg"
-    unit: kg
+    value: About 30 lb (13.6 kg)
     confidence: sourced
-    sources: [ threed-2014 ]
-  footprint:
-    value: "609 × 508 × 508 mm"
+    sources:
+      - cb-basic15
+  connectivity:
+    value: USB and SD card
     confidence: sourced
-    sources: [ threed-2014 ]
+    sources:
+      - cb-basic15
+  extruder:
+    value: All-metal Bowden extruder
+    confidence: sourced
+    sources:
+      - cb-basic14
 electronics:
+  mainboard:
+    value: RAMPS 1.4 on an Arduino Mega 2560
+    confidence: sourced
+    sources:
+      - cb-basic15
+  mcu:
+    value: ATmega2560 (Arduino Mega 2560)
+    confidence: sourced
+    sources:
+      - cb-basic15
+  drivers:
+    value: A4988 plug-in drivers
+    confidence: sourced
+    sources:
+      - cb-basic15
+  psu:
+    value: 12 V, 30 A; not supplied, the buyer had to get one
+    confidence: sourced
+    sources:
+      - cb-basic15
   display:
-    value: "6 inch LCD with an SD card slot"
+    value: LCD included
     confidence: sourced
-    sources: [ threed-2014 ]
+    sources:
+      - cb-basic15
   motion:
-    value: "Five NEMA 17 motors, 76 oz"
+    value: Five NEMA 17 motors, 8 mm lead screws on Z
     confidence: sourced
-    sources: [ threed-2014 ]
-electronics_note: "A better motor driver, the DRV8825 in place of the A4988, was promised at US$250,000, which the campaign passed. We did not find what was sent."
+    sources:
+      - cb-3dp1
+      - cb-basic14
+    note: The shop names the lead screws but not the axis.
+firmware:
+  mainboard:
+    name: Not known
+    confidence: needs-source
+    note: The shop pages and 3DPrint.com do not name the firmware.
 model:
   status: wanted
 sources:
-  - id: threed-2014
-    title: "3DPrint.com: Cobblebot on Kickstarter"
-    url: "https://3dprint.com/8597/cobblebot-3d-printer/"
-    kind: review
-    date: "2014-07-09"
-    note: "Read 2026-12-25."
-  - id: threed-2015-04
-    title: "3DPrint.com: Cobblebot shipments"
-    url: "https://3dprint.com/58371/cobblebot-shipment/"
-    kind: review
-    date: "2015-04-15"
-    note: "Read 2026-12-25."
-  - id: threed-2016
-    title: "3DPrint.com: Cobblebot opens and cancels a campaign"
-    url: "https://3dprint.com/139172/cobblebot-launch-cancel/"
-    kind: review
-    date: "2016-06-21"
-    note: "Read 2026-12-25."
-  - id: shop-2015
-    title: "cobblebot.com shop (archived 27 May 2015)"
-    url: "https://web.archive.org/web/20150527021611/http://cobblebot.com/"
+  - id: cb-basic14
+    title: 'cobblebot.com: Cobblebot Basic Kit, March delivery (archived 24 October 2014)'
+    url: https://web.archive.org/web/20141024010531/http://cobblebot.com:80/index.php/cobblebot-basic.html
     kind: manufacturer
-    date: "2015-05-27"
-    note: "Read 2026-12-25."
+    date: '2014-10-24'
+    note: Read 2026-12-25.
+  - id: cb-basic15
+    title: 'cobblebot.com: Cobblebot Basic Kit, September delivery (archived 25 May 2015)'
+    url: https://web.archive.org/web/20150525024837/http://cobblebot.com:80/index.php/cobblebot-basic-547.html
+    kind: manufacturer
+    date: '2015-05-25'
+    note: Read 2026-12-25.
+  - id: cb-3dp1
+    title: '3DPrint.com: Cobblebot launches on Kickstarter for $299'
+    url: https://3dprint.com/8597/cobblebot-3d-printer/
+    kind: review
+    date: '2014-07-09'
+    note: Read 2026-12-25.
+  - id: cb-3dp2
+    title: '3DPrint.com: CobbleBot turns to Indiegogo'
+    url: https://3dprint.com/11565/cobblebot-scam-deal-indiegogo/
+    kind: review
+    date: '2014-08-11'
+    note: Read 2026-12-25.
+  - id: cb-3dp4
+    title: '3DPrint.com: CobbleBot holding back shipments'
+    url: https://3dprint.com/58371/cobblebot-shipment/
+    kind: review
+    date: '2015-04-15'
+    note: Read 2026-12-25.
+  - id: cb-3dp5
+    title: '3DPrint.com: Cobblebot threatens backer with lawsuit'
+    url: https://3dprint.com/81692/cobblebot-legal-threats/
+    kind: review
+    date: '2015-07-15'
+    note: Read 2026-12-25.
+  - id: cb-3dp6
+    title: '3DPrint.com: Cobblebot launches and then cancels a new campaign'
+    url: https://3dprint.com/139172/cobblebot-launch-cancel/
+    kind: review
+    date: '2016-06-21'
+    note: Read 2026-12-25.
+  - id: cb-tct
+    title: 'TCT Magazine: Cobblebot'
+    url: https://www.tctmagazine.com/cobblebot/
+    kind: review
+    date: 2014
+    note: Read 2026-12-25.

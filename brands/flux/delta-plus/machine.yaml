@@ -1,0 +1,149 @@
+id: delta-plus
+brand: flux
+name: Delta+
+tagline: 2017 rework of the FLUX Delta with a remote extruder and filament sensor
+summary: The second FLUX delta, announced in January 2017. It moved the extruder off the print head, added a filament
+  sensor, and strengthened the arms and rails. The same machine engraves, cuts vinyl, draws and scans with other heads.
+  It cost US$849, or US$999 with the laser, blade and holder modules.
+released:
+  value: 2017
+  display: 2017 (announced in January)
+  confidence: sourced
+  sources:
+    - flux-team
+  note: It was open for pre-order in February 2017 and on sale with two weeks’ delivery in November 2017.
+price:
+  value: 849
+  display: US$849
+  unit: USD
+  confidence: sourced
+  sources:
+    - flux-buy
+  note: US$999 with the holder, laser and blade modules (November 2017).
+predecessor: delta
+variants:
+  - id: basic
+    name: Basic Package
+    differences: Printing head and one spool, US$849.
+    sources:
+      - flux-buy
+  - id: deluxe
+    name: Deluxe Package
+    differences: Adds the holder, laser and blade modules, US$999.
+    sources:
+      - flux-buy
+kinematics: delta
+frame: Closed delta body with a ceramic-like coating
+key_facts:
+  - value: 170 × 210
+    label: build volume, mm (across × high)
+  - value: US$849
+    label: basic set
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker calls the software kit and extension port open. No drawings were found.
+specs:
+  build_volume:
+    value:
+      x: 170
+      y: 170
+      z: 210
+    display: 170 mm across × 210 mm high (round)
+    unit: mm
+    confidence: sourced
+    sources:
+      - flux-plus
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - flux-plus
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - flux-plus
+  extruder:
+    value: Mounted away from the head ("remote extruding system")
+    confidence: sourced
+    sources:
+      - flux-plus
+  layer_height:
+    value: 0.05
+    display: 0.05 to 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - flux-plus
+  max_speed:
+    value: 120
+    display: 120 mm/s printing, 200 mm/s travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - flux-plus
+  weight:
+    value: 6.2 kg
+    confidence: sourced
+    sources:
+      - flux-plus
+  footprint:
+    value: 308 × 267 × 572 mm
+    confidence: sourced
+    sources:
+      - flux-plus
+  connectivity:
+    value: Wi-Fi, with 8 GB of storage inside
+    confidence: sourced
+    sources:
+      - flux-plus
+electronics:
+  motion:
+    value: Hybrid stepper motors and belts on hard-chromed rods with linear bearings
+    confidence: sourced
+    sources:
+      - flux-plus
+  psu:
+    value: 90 to 240 V AC
+    confidence: sourced
+    sources:
+      - flux-plus
+  mainboard:
+    confidence: needs-source
+    note: Not named on the maker’s page.
+firmware:
+  mainboard:
+    name: FLUX Delta Family Firmware
+    confidence: needs-source
+    note: Versions 1.6.40 to 1.6.75 are named in the titles of blog posts from 2017 and later. The posts were not
+      opened.
+model:
+  status: wanted
+sources:
+  - id: flux-team
+    title: 'flux3dp.com: The FLUX team (archived 8 March 2017)'
+    url: https://web.archive.org/web/20170308081426/http://flux3dp.com/about/
+    kind: manufacturer
+    date: '2017-03-08'
+    note: Read 2026-12-25.
+  - id: flux-plus
+    title: 'flux3dp.com: FLUX Delta+ (archived 27 February 2017)'
+    url: https://web.archive.org/web/20170227193910/http://flux3dp.com:80/delta-plus/
+    kind: manufacturer
+    date: '2017-02-27'
+    note: Read 2026-12-25.
+  - id: flux-buy
+    title: 'flux3dp.com: Buy Delta+ (archived 12 November 2017)'
+    url: https://web.archive.org/web/20171112032244/http://flux3dp.com:80/buy-delta-plus/
+    kind: manufacturer
+    date: '2017-11-12'
+    note: Read 2026-12-25.
+  - id: flux-client
+    title: 'flux3dp/fluxclient: control library for the FLUX Delta'
+    url: https://github.com/flux3dp/fluxclient
+    kind: source-code
+    note: Only the readme and licence were read. Read 2026-12-25.

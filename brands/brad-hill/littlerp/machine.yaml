@@ -1,0 +1,166 @@
+id: littlerp
+brand: brad-hill
+name: LittleRP
+aliases:
+  - LittleDLPer
+  - LittleSLA
+tagline: Open resin printer kit for under US$1,000 with a projector, 2014
+summary: An open resin printer in kit form, made from laser-cut panels and aluminium extrusion. A normal projector
+  cures the resin from below. The Kickstarter campaign of August 2014 asked for US$20,000 and passed that on the first
+  day. Buyers could take the kit without a projector from US$449, or complete for US$999.
+process: resin-dlp
+released:
+  confidence: needs-source
+  note: 'The campaign began on 11 August 2014. Test users had printers before it. In November 2015 the maker reported
+    second place in a comparison by Make: magazine. The delivery date was not found.'
+price:
+  value: 449
+  display: US$449 without a projector (first backers); US$999 complete
+  unit: USD
+  confidence: sourced
+  sources:
+    - lr-tpi
+successor: littlerp2
+variants:
+  - id: projectorless
+    name: Without projector
+    differences: The buyer adds a projector.
+    sources:
+      - lr-3dp2
+      - lr-tpi
+  - id: complete
+    name: Complete
+    differences: With a changed 1024 × 768 projector.
+    sources:
+      - lr-3dp2
+  - id: complete-hd
+    name: Complete HD
+    differences: With a 1920 × 1080 projector.
+    sources:
+      - lr-3dp2
+  - id: tilt
+    name: Tilting tank
+    differences: An option for larger solid parts, US$149 in the campaign.
+    sources:
+      - lr-3dp2
+kinematics: resin-vat
+kinematics_note: The platform rises on one linear rail. The tank is still, or tilts with the option.
+frame: Laser-cut panels on T-slot aluminium extrusion
+key_facts:
+  - value: 60 × 40 × 100
+    label: build volume, mm
+  - value: US$449
+    label: first backers, no projector
+  - value: CC BY-SA
+    label: open files
+flags:
+  open_hardware: full
+  open_hardware_note: Hardware files and software are under CC BY-SA 3.0 or later.
+specs:
+  build_volume:
+    value:
+      x: 60
+      y: 40
+      z: 100
+    display: 60 × 40 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lr-info
+      - lr-had
+      - lr-tpi
+    note: 72 × 40 × 100 mm with the 1920 × 1080 projector.
+  light_source:
+    value: Projector (DLP) from below, over a mirror; Acer X1240 or P1500 recommended
+    confidence: sourced
+    sources:
+      - lr-3dp2
+      - lr-had
+  xy_resolution:
+    confidence: needs-source
+    note: Not stated on the maker page. It follows from the projector and the build size.
+  layer_height:
+    value: 0.05
+    display: 0.05 mm; 0.025 mm printed by the maker
+    unit: mm
+    confidence: sourced
+    sources:
+      - lr-info
+    note: The smaller value is from 3DPrint.com, May 2014.
+  resin:
+    value: Most UV resins, such as MakerJuice and MadeSolid; PDMS tank
+    confidence: sourced
+    sources:
+      - lr-info
+      - lr-had
+electronics:
+  mainboard:
+    value: SparkFun RedBoard (Arduino type) with the maker’s own shield
+    confidence: sourced
+    sources:
+      - lr-3dp2
+      - lr-git
+  motion:
+    value: Stepper motor with built-in lead screw on a HIWIN rail
+    confidence: sourced
+    sources:
+      - lr-3dp2
+      - lr-home
+electronics_note: A computer runs Creation Workshop, which feeds the projector.
+firmware:
+  mainboard:
+    name: GRBL 0.8a
+    confidence: sourced
+    sources:
+      - lr-git
+      - lr-info
+model:
+  status: wanted
+sources:
+  - id: lr-3dp1
+    title: '3DPrint.com: LittleDLPer, open source DLP 3D resin printer'
+    url: https://3dprint.com/4353/littledlper-dlp-3d-printer-kickstarter/
+    kind: review
+    date: '2014-05-25'
+    note: Read 2026-12-25.
+  - id: lr-3dp2
+    title: '3DPrint.com: LittleRP, open source SLA 3D printer'
+    url: https://3dprint.com/10668/littlerp-littledlper-3d-printer/
+    kind: review
+    date: '2014-07-30'
+    note: Read 2026-12-25.
+  - id: lr-tpi
+    title: '3D Printing Industry: LittleRP blows past Kickstarter goal'
+    url: https://3dprintingindustry.com/news/littlerp-3d-printer-blows-past-kickstarter-goal-less-one-day-31241/
+    kind: review
+    date: '2014-08-12'
+    note: Read 2026-12-25.
+  - id: lr-had
+    title: 'Hackaday: LittleRP, the latest of the resin printers'
+    url: https://hackaday.com/2014/08/11/littlerp-the-latest-of-the-resin-printers/
+    kind: review
+    date: '2014-08-11'
+    note: Read 2026-12-25.
+  - id: lr-info
+    title: 'littlerp.com: Printer information (archived 3 August 2014)'
+    url: https://web.archive.org/web/20140803002228/http://www.littlerp.com:80/?page_id=22
+    kind: manufacturer
+    date: '2014-08-03'
+    note: Read 2026-12-25.
+  - id: lr-home
+    title: 'littlerp.com: home page (archived 16 November 2017)'
+    url: https://web.archive.org/web/20171116144832/http://www.littlerp.com/
+    kind: manufacturer
+    date: '2017-11-16'
+    note: Read 2026-12-25.
+  - id: lr-make
+    title: 'littlerp.com: second place in the Make: Digital Fabrication Shootout (archived 9 November 2015)'
+    url: https://web.archive.org/web/20151109043457/http://www.littlerp.com:80/?p=287
+    kind: manufacturer
+    date: '2015-11-04'
+    note: Read 2026-12-25.
+  - id: lr-git
+    title: 'goopyplastic/LittleRP: readme'
+    url: https://github.com/goopyplastic/LittleRP
+    kind: source-code
+    note: Only the readme was read. Read 2026-12-25.

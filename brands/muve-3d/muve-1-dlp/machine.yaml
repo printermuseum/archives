@@ -1,0 +1,167 @@
+id: muve-1-dlp
+brand: muve-3d
+name: mUVe 1 DLP
+aliases:
+  - mUVe 1.1 DLP
+  - DLP Maker
+  - DLP ULTIPro+
+tagline: mUVe 1 with a projector in place of the laser, from US$999 in 2014
+summary: The mUVe 1 without the laser and its X and Y axes. A projector on an adjustable mount lights each layer from
+  below. The first kit left the workshop on 26 June 2014. Version 1.1 followed, also mostly assembled. In February
+  2016 the 1.5 version was renamed Maker (kit) and ULTIPro+ (assembled).
+process: resin-dlp
+released:
+  value: 2014-06
+  display: 26 June 2014 (first kit shipped)
+  confidence: sourced
+  sources:
+    - mu-ship
+price:
+  value: 999
+  display: US$999 without a projector; US$1,549 or US$2,099 with one
+  unit: USD
+  confidence: sourced
+  sources:
+    - mu-kits
+    - mu-3dp
+predecessor: muve-1
+successor: dlp-pro
+variants:
+  - id: v1-1
+    name: mUVe 1.1 DLP
+    differences: New Z axis; sold as a kit or 95% assembled.
+    sources:
+      - mu-pre
+      - mu-dlp
+  - id: maker
+    name: Maker and Maker X
+    differences: Names of the version 1.5 kits from 2016. The X has a projector and a Raspberry Pi 2.
+    sources:
+      - mu-name
+  - id: ultipro
+    name: ULTIPro+
+    differences: Assembled version 1.5 with room for a larger tank.
+    sources:
+      - mu-name
+kinematics: resin-vat
+kinematics_note: Two motors lift and tilt the platform.
+frame: Rigid case on aluminium extrusion
+key_facts:
+  - value: 192 × 108 × 250
+    label: build volume at 0.1 mm, mm
+  - value: US$999
+    label: kit without projector
+  - value: Any projector
+    label: can be used
+flags:
+  open_hardware: full
+  open_hardware_note: The maker puts the design under CC BY-NC-SA 3.0. That licence does not allow commercial use.
+specs:
+  build_volume:
+    value:
+      x: 192
+      y: 108
+      z: 250
+    display: 192 × 108 × 250 mm at 0.1 mm with a 1920 × 1080 projector
+    unit: mm
+    confidence: sourced
+    sources:
+      - mu-dlp
+      - mu-pre
+    note: 96 × 54 mm at 0.05 mm. The maker gives a largest area of about 300 × 230 mm for the 1.1.
+  light_source:
+    value: Projector (DLP) from below; ViewSonic models were offered
+    confidence: sourced
+    sources:
+      - mu-dlp
+      - mu-3dp
+  xy_resolution:
+    value: 0.1
+    display: Adjustable, under 0.1 to 0.2 mm and more
+    unit: mm
+    confidence: sourced
+    sources:
+      - mu-dlp
+  resin:
+    value: Any that cures at 405 nm
+    confidence: sourced
+    sources:
+      - mu-dlp
+      - mu-pre
+  weight:
+    value: 27.5 lb (12.5 kg) kit without projector
+    confidence: sourced
+    sources:
+      - mu-dlp
+  footprint:
+    value: 18 × 14 × 6 in kit; 24 × 24 × 30 in assembled
+    confidence: sourced
+    sources:
+      - mu-dlp
+      - mu-pre
+    note: The pages may mean the shipping boxes.
+electronics:
+  psu:
+    value: 100–240 V AC
+    confidence: sourced
+    sources:
+      - mu-dlp
+      - mu-pre
+  motion:
+    value: Two motors on Z that also tilt
+    confidence: sourced
+    sources:
+      - mu-3dp
+      - mu-dlp
+electronics_note: A computer runs Creation Workshop. From 2016 a Raspberry Pi 2 with nanoDLP was offered.
+model:
+  status: wanted
+sources:
+  - id: mu-kits
+    title: 'muve3d.net: printer kits (archived 22 July 2014)'
+    url: https://web.archive.org/web/20140722164214/http://www.muve3d.net:80/press/product-category/kits/printer-kits
+    kind: manufacturer
+    date: '2014-07-22'
+    note: Read 2026-12-25.
+  - id: mu-dlp
+    title: 'muve3d.net: mUVe 1 DLP (archived 31 August 2015)'
+    url: https://web.archive.org/web/20150831065150/http://www.muve3d.net/press/product/muve-1-dlp
+    kind: manufacturer
+    date: '2015-08-31'
+    note: Read 2026-12-25.
+  - id: mu-pre
+    title: 'muve3d.net: mUVe 1.1 DLP, prebuilt (archived 19 November 2014)'
+    url: https://web.archive.org/web/20141119040556/http://www.muve3d.net:80/press/product/muve-1-1-dlp-prebuilt/
+    kind: manufacturer
+    date: '2014-11-19'
+    note: Read 2026-12-25.
+  - id: mu-ship
+    title: 'muve3d.net: The first DLP kit has shipped (archived 18 July 2014)'
+    url: https://web.archive.org/web/20140718193428/http://www.muve3d.net/press/2014/06/26/the-first-dlp-kit-has-shipped/
+    kind: manufacturer
+    date: '2014-06-26'
+    note: Read 2026-12-25.
+  - id: mu-name
+    title: 'muve3d.net: DLP printer name changes (archived 3 March 2016)'
+    url: https://web.archive.org/web/20160303230710/http://www.muve3d.net:80/press/2016/02/28/dlp-printer-name-changes/
+    kind: manufacturer
+    date: '2016-02-28'
+    note: Read 2026-12-25.
+  - id: mu-3dp
+    title: '3DPrint.com: mUVe 3D set to launch new DLP 3D printer'
+    url: https://3dprint.com/5353/muve-3d-dlp-printer/
+    kind: review
+    date: '2014-06-05'
+    note: Read 2026-12-25.
+  - id: mu-flex
+    title: '3DPrint.com: FlexVat resin reservoir'
+    url: https://3dprint.com/72016/muve-flexvat-resin-reservoir/
+    kind: review
+    date: '2015-06-09'
+    note: Read 2026-12-25.
+  - id: mu-had
+    title: 'Hackaday: the beginning of the age of 3D resin printers'
+    url: https://hackaday.com/2014/06/21/the-beginning-of-the-age-of-3d-resin-printers/
+    kind: review
+    date: '2014-06-21'
+    note: Read 2026-12-25.

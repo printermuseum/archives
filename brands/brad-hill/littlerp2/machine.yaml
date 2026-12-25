@@ -1,0 +1,99 @@
+id: littlerp2
+brand: brad-hill
+name: LittleRP2
+tagline: 2017 update of the LittleRP with taller and wider versions
+summary: The second version of the open LittleRP. It has a wider base, a hinged hood, a stronger build plate, quieter
+  motor drivers and a switch for the Z axis. It can be built taller, or with a larger print area. Kits went on pre-order
+  in March 2017, and the files are public.
+process: resin-dlp
+released:
+  value: 2017-03
+  display: March 2017 (kits on pre-order)
+  confidence: sourced
+  sources:
+    - lr-2
+price:
+  confidence: needs-source
+  note: The kits were sold in a separate shop that was not found in the archive.
+predecessor: littlerp
+variants:
+  - id: tall
+    name: Extended height
+    differences: 200 mm of print height.
+    sources:
+      - lr-git2
+  - id: wide
+    name: Extended build area
+    differences: Up to 120 × 80 mm.
+    sources:
+      - lr-git2
+kinematics: resin-vat
+kinematics_note: The platform rises on one linear rail.
+frame: Laser-cut panels and printed parts
+key_facts:
+  - value: 72 × 45 × 100
+    label: largest standard volume, mm
+  - value: 0.025 mm
+    label: in X and Y with some projectors
+flags:
+  open_hardware: full
+  open_hardware_note: Hardware files and software are under CC BY-SA 3.0 or later.
+specs:
+  build_volume:
+    value:
+      x: 72
+      y: 45
+      z: 100
+    display: 60–72 × 42–45 × 100 mm, by projector
+    unit: mm
+    confidence: sourced
+    sources:
+      - lr-git2
+    note: The numbers here are the upper ends.
+  light_source:
+    value: Projector (DLP) from below, with an optional motor-driven shutter
+    confidence: sourced
+    sources:
+      - lr-git2
+  xy_resolution:
+    value: 0.025
+    display: 0.025 mm with an Acer X152H or Optoma HD37
+    unit: mm
+    confidence: sourced
+    sources:
+      - lr-git2
+  homing:
+    value: Limit switch on Z
+    confidence: sourced
+    sources:
+      - lr-git2
+  bed_levelling:
+    value: By hand, with cap screws on the build plate
+    confidence: sourced
+    sources:
+      - lr-git2
+electronics:
+  drivers:
+    value: TMC2100
+    confidence: sourced
+    sources:
+      - lr-git2
+  motion:
+    value: Lead screw behind an Astrosyn damper; MGN12 rail as an option
+    confidence: sourced
+    sources:
+      - lr-git2
+model:
+  status: wanted
+sources:
+  - id: lr-2
+    title: 'littlerp.com: LittleRP2 now available (archived 4 November 2017)'
+    url: https://web.archive.org/web/20171104155612/http://www.littlerp.com:80/?p=323
+    kind: manufacturer
+    date: '2017-03-17'
+    note: Read 2026-12-25.
+  - id: lr-git2
+    title: 'goopyplastic/littlerp2: readme'
+    url: https://github.com/goopyplastic/littlerp2
+    kind: source-code
+    note: Only the readme was read. Read 2026-12-25.

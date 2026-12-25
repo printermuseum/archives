@@ -1,0 +1,115 @@
+id: dlp-printer
+brand: sedgwick-3d
+name: DLP Printer
+aliases:
+  - Sedgwick 3D DLP Printer
+tagline: 2012 birch-wood resin printer that lowers the part into the tank
+summary: A simple resin printer with a wooden frame and a projector on top. The part sinks into the resin as it grows,
+  so there is no film to peel it from. The maker offered a kit for US$495 through Kickstarter in July 2012, and later
+  assembled printers for US$1,495. How that first campaign ended was not found.
+process: resin-dlp
+released:
+  value: 2012
+  display: 2012 (kit); assembled by January 2013
+  confidence: sourced
+  sources:
+    - se-kit12
+    - se-ready
+price:
+  value: 495
+  display: US$495 kit without a projector; US$1,495 assembled with one
+  unit: USD
+  confidence: sourced
+  sources:
+    - se-kit12
+successor: dlp-printer-v2
+variants:
+  - id: kit
+    name: Kit
+    differences: Without a projector; the maker named the Acer X1261P.
+    sources:
+      - se-kit12
+  - id: assembled
+    name: Ready to print
+    differences: With an Acer projector, two tanks and 1 l of resin.
+    sources:
+      - se-ready
+kinematics: resin-vat
+kinematics_note: The print sinks into the resin on one linear slide. The projector shines from above.
+frame: Laser-cut birch wood, bolted
+key_facts:
+  - value: 75 × 75 × 120
+    label: build volume, mm
+  - value: From above
+    label: the light shines down
+specs:
+  build_volume:
+    value:
+      x: 75
+      y: 75
+      z: 120
+    display: 75 × 75 × 120 mm; 50 mm high with the small tank
+    unit: mm
+    confidence: sourced
+    sources:
+      - se-ready
+  bed:
+    value: Aluminium platform
+    confidence: sourced
+    sources:
+      - se-ready
+  light_source:
+    value: Projector (DLP) from above, 1024 × 768
+    confidence: sourced
+    sources:
+      - se-kit12
+      - se-ready
+      - se-3dp
+  xy_resolution:
+    value: 0.08
+    display: 0.08 to 0.1 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - se-ready
+  layer_height:
+    value: 0.1
+    display: 0.1 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - se-ready
+  resin:
+    value: 3D Ink acrylic UV resin supplied
+    confidence: sourced
+    sources:
+      - se-ready
+electronics:
+  mainboard:
+    value: Custom board based on the Arduino
+    confidence: sourced
+    sources:
+      - se-ready
+      - se-kit12
+electronics_note: The maker’s FlashPoint software on a computer runs the printer.
+model:
+  status: wanted
+sources:
+  - id: se-kit12
+    title: 'sedgwick3d.com: 3D DLP printer kit (archived 23 July 2012)'
+    url: https://web.archive.org/web/20120723220422/http://sedgwick3d.com:80/p/1/3d-dlp-printer-kit
+    kind: manufacturer
+    date: '2012-07-23'
+    note: Read 2026-12-25.
+  - id: se-ready
+    title: 'sedgwick3d.com: printer ready to print (archived 31 January 2013)'
+    url: https://web.archive.org/web/20130131061108/http://sedgwick3d.com:80/p/2/sedgwick-3d-dlp-printer-ready-to-print
+    kind: manufacturer
+    date: '2013-01-31'
+    note: Read 2026-12-25.
+  - id: se-3dp
+    title: '3DPrint.com: Sedgwick DLP 3D printer launches on Kickstarter'
+    url: https://3dprint.com/6903/sedgwick-dlp-sla-3d-printer/
+    kind: review
+    date: '2014-06-22'
+    note: Read 2026-12-25.

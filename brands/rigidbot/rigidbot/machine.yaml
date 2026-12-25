@@ -1,0 +1,186 @@
+id: rigidbot
+brand: rigidbot
+name: RigidBot
+aliases:
+  - RigidBot Regular
+  - Invent-A-Part RigidBot
+tagline: Big, plain Utah kit with a 10 inch cube of build volume, from 2013
+summary: A simple open-frame printer from Utah with a 254 mm cube of build volume and a heated bed. It was sold on
+  Kickstarter in May 2013 by Invent-A-Part and passed US$1 million. In early 2014 the kit cost US$500, a low price
+  for the size. It came as a kit or assembled.
+released:
+  confidence: needs-source
+  note: The Kickstarter campaign was in May 2013 (3D Printing Industry). The month of the first deliveries was not
+    found on rigidbot.com or in 3D Printing Industry. It was shown and on sale by February 2014.
+price:
+  value: 500
+  display: US$500 kit, US$700 assembled (February 2014)
+  unit: USD
+  confidence: sourced
+  sources:
+    - tpi-rigid
+  note: In June 2015 the maker’s shop asked US$579 for the kit and US$799 assembled.
+successor: rigidbot-2
+variants:
+  - id: kit
+    name: Kit
+    differences: Parts to build yourself.
+    sources:
+      - rb-kit
+  - id: assembled
+    name: Assembled
+    differences: Built and tested by the maker, with a 90 day warranty.
+    sources:
+      - rb-asm
+  - id: dual
+    name: Dual extruder
+    differences: The maker’s second extruder upgrade, US$150 (July 2015).
+    sources:
+      - rb-dual
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: Open frame
+key_facts:
+  - value: 254 × 254 × 254
+    label: build volume, mm
+  - value: US$500
+    label: kit, 2014
+  - value: US$1,092,098
+    label: raised on Kickstarter
+specs:
+  build_volume:
+    value:
+      x: 254
+      y: 254
+      z: 254
+    display: 254 × 254 × 254 mm (10 × 10 × 10 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - rb-kit
+      - rb-asm
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+      - rb-kit
+      - tpi-rigid
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - rb-kit
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - rb-kit
+    note: PLA, ABS and most other 1.75 mm filament, any brand.
+  hotend:
+    value: Heating block, feed tube, PEEK spacer and nozzle
+    confidence: sourced
+    sources:
+      - rb-hotend
+    note: Sold as a spare part.
+  bed_levelling:
+    value: By hand, four sprung M3 bolts
+    confidence: sourced
+    sources:
+      - rb-level
+    note: 'From the spare part kit: four bolts, nuts and springs.'
+  connectivity:
+    value: Printing without a computer needs the LCD upgrade, which has a flash drive reader
+    confidence: sourced
+    sources:
+      - rb-kit
+      - tpi-rigid
+  weight:
+    value: 576 oz (16.3 kg) assembled, as listed for shipping
+    confidence: sourced
+    sources:
+      - rb-asm
+  footprint:
+    value: 22 × 21 × 20 in assembled
+    confidence: sourced
+    sources:
+      - rb-asm
+electronics:
+  mainboard:
+    value: RigidBot’s own board, Arduino based
+    confidence: sourced
+    sources:
+      - rb-board
+    note: The shop page is for the mainboard of the 10 × 10 × 10 in printer.
+  display:
+    value: None as standard; an LCD for printing without a computer was an upgrade
+    confidence: sourced
+    sources:
+      - rb-kit
+      - rb-lcd
+firmware:
+  mainboard:
+    name: Marlin, changed for the RigidBot
+    confidence: sourced
+    sources:
+      - rb-board
+model:
+  status: wanted
+sources:
+  - id: rb-kit
+    title: 'rigidbot.com: RigidBot (Regular) Kit (archived 23 June 2015)'
+    url: https://web.archive.org/web/20150623002704/http://rigidbot.com:80/product/rigidbot-regular-kit/
+    kind: manufacturer
+    date: '2015-06-23'
+    note: Read 2026-12-25.
+  - id: rb-asm
+    title: 'rigidbot.com: RigidBot (Regular) Assembled (archived 24 June 2015)'
+    url: https://web.archive.org/web/20150624015610/http://rigidbot.com:80/product/rigidbot-regular-assembled/
+    kind: manufacturer
+    date: '2015-06-24'
+    note: Read 2026-12-25.
+  - id: rb-about
+    title: 'rigidbot.com: About (archived 23 June 2015)'
+    url: https://web.archive.org/web/20150623002412/http://rigidbot.com:80/about/
+    kind: manufacturer
+    date: '2015-06-23'
+    note: Read 2026-12-25.
+  - id: rb-board
+    title: 'rigidbot.com: Mainboard, RigidBot 10x10x10 (archived 26 October 2015)'
+    url: https://web.archive.org/web/20151026191204/http://rigidbot.com:80/product/mainboard/
+    kind: manufacturer
+    date: '2015-10-26'
+    note: Read 2026-12-25.
+  - id: rb-hotend
+    title: 'rigidbot.com: Hot End (archived 17 August 2015)'
+    url: https://web.archive.org/web/20150817032540/http://rigidbot.com:80/product/hot-end/
+    kind: manufacturer
+    date: '2015-08-17'
+    note: Read 2026-12-25.
+  - id: rb-lcd
+    title: 'rigidbot.com: LCD Upgrade (archived 26 August 2015)'
+    url: https://web.archive.org/web/20150826095335/http://rigidbot.com/product/lcd-upgrade/
+    kind: manufacturer
+    date: '2015-08-26'
+    note: Read 2026-12-25.
+  - id: rb-dual
+    title: 'rigidbot.com: Dual Extruder Upgrade (archived 14 July 2015)'
+    url: https://web.archive.org/web/20150714214645/http://rigidbot.com:80/product/dual-extruder-upgrade/
+    kind: manufacturer
+    date: '2015-07-14'
+    note: Read 2026-12-25.
+  - id: rb-level
+    title: 'rigidbot.com: Bed Level Kit (archived 21 July 2015)'
+    url: https://web.archive.org/web/20150721230945/http://rigidbot.com:80/product/bed-level-kit/
+    kind: manufacturer
+    date: '2015-07-21'
+    note: Read 2026-12-25.
+  - id: tpi-rigid
+    title: '3D Printing Industry: RigidBot delivers simplicity and size at a low price'
+    url: https://3dprintingindustry.com/news/rigidbot-3d-printer-delivers-simplicity-size-low-price-23193/
+    kind: review
+    date: '2014-02-05'
+    note: Read 2026-12-25.
