@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { ROOT, BRANDS_DIR, loadAll, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
+import { ROOT, BRANDS_DIR, loadAll, loadGuides, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
 import { loadDesigns, designProblems, DESIGNS_FILE } from './lib/designs.mjs';
 
 export const LIMITS = {
@@ -174,6 +174,22 @@ export function validate({ brands = loadAll(), checkFiles = true, designs } = {}
     const partKeys = new Set(parts.flatMap((f) => (f.data.parts || []).map((p) => `${f.kind}/${f.maker}/${p.id}`)));
     for (const msg of designProblems(designs === undefined ? loadDesigns() : designs, partKeys)) err(DESIGNS_FILE, msg);
   } catch (e) { err(DESIGNS_FILE, e.message); }
+  const slicerFile = path.join(ROOT, 'software', 'slicers.yaml');
+  const programs = readYaml(slicerFile).programs;
+  for (const p of programs) {
+    const src = new Set(p.sources.map((s) => s.id));
+    if (p.based_on && !programs.some((x) => x.id === p.based_on)) err(slicerFile, `${p.id}: based_on "${p.based_on}" is not in the list`);
+    for (const x of [p.first_release, p.last_release, ...(p.milestones || [])]) if (x && !src.has(x.source)) err(slicerFile, `${p.id}: no source "${x.source}"`);
+    for (const b of p.used_by || []) if (!brands.some((x) => x.id === b)) err(slicerFile, `${p.id}: unknown brand "${b}"`);
+  }
+  if (new Set(programs.map((p) => p.id)).size !== programs.length) err(slicerFile, 'two programs have the same id');
+  const keys = new Set(brands.flatMap((b) => b.machines.map((m) => `${b.id}/${m.id}`)));
+  for (const g of loadGuides()) {
+    const at = path.join(ROOT, 'guides', `${g.id}.md`);
+    if (!g.title || !g.summary) err(at, 'a guide needs a title and a summary');
+    for (const k of g.printers) if (!keys.has(k)) err(at, `unknown printer "${k}"`);
+  }
+
   return { errors, warnings };
 }
 

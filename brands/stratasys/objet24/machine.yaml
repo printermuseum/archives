@@ -1,0 +1,91 @@
+id: objet24
+brand: stratasys
+name: Objet24
+summary: Objet’s entry desktop PolyJet printer, shown in December 2010 from US$19,900. It printed one white resin
+  in 28 micron layers. Objet merged with Stratasys in 2012.
+released:
+  value: 2010-12
+  display: December 2010 (shown at EuroMold)
+  confidence: sourced
+  sources:
+  - pr-objet
+price:
+  value: 19900
+  display: from US$19,900 (€16,900)
+  unit: USD
+  confidence: sourced
+  sources:
+  - pr-objet
+variants:
+- id: v3
+  name: Objet24 V3
+  differences: 'Later generation. End of sale 31 December 2020 (V2: 31 December 2016).'
+  sources:
+  - lifecycle
+process: other
+kinematics: other
+kinematics_note: 'PolyJet: print heads jet resin onto a tray and lamps cure it.'
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 234
+      y: 192
+      z: 148.6
+    display: 234 × 192 × 148.6 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - o24-spec
+    note: The maker gives the tray as 240 × 200 × 150 mm and the net build size as this.
+  layer_height:
+    value: 0.028
+    display: 28 microns
+    unit: mm
+    confidence: sourced
+    sources:
+    - o24-spec
+  weight:
+    value: 93
+    display: 93 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - o24-spec
+  resin:
+    value: PolyJet photopolymer in cartridges, with gel-like support
+    confidence: sourced
+    sources:
+    - o24-spec
+  connectivity:
+    value: Ethernet
+    confidence: sourced
+    sources:
+    - o24-spec
+workflow:
+- step: Slicer
+  text: Objet Studio turned STL files into jobs.
+  alive: false
+- step: Slicer
+  text: GrabCAD Print supports the Objet30 V3 and V5 models, except dental.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: pr-objet
+  title: 'Objet: two new desktop 3D printers (PR Newswire)'
+  url: https://www.prnewswire.com/news-releases/objet-launches-two-new-desktop-3d-printers-starting-at-19900-and-demonstrates-new-advanced-materials-at-euromold-2010-111179644.html
+  kind: manufacturer
+  date: '2010-12-02'
+  note: Read 2026-12-25.
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: o24-spec
+  title: 'Stratasys: Objet24 spec sheet'
+  url: https://support.stratasys.com/-/preview-pdf/public1/products/polyjet/objet24-v2/objet24---en-polyjet-spec-sheet.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.

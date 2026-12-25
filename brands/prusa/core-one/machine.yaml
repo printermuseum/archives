@@ -130,9 +130,14 @@ electronics_note: "It has two filament sensors and a door sensor."
 firmware:
   mainboard:
     name: Prusa-Firmware-Buddy
+    version: 9.2.0
     confidence: sourced
-    sources: [ gh-buddy ]
-    note: "GitHub release 6.3.0 for the CORE One is dated 2025-02-05."
+    sources:
+      - gh-buddy
+      - downloads-fw
+    note: 'GitHub release 6.3.0 for the CORE One is dated 2025-02-05. First version found: 6.3.0, 2025-02-05. Latest or
+      last: 9.2.0, 2026-12-17. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-c1
@@ -184,3 +189,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
     kind: source-code
     note: "Repository description and release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

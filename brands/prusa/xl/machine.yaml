@@ -135,9 +135,14 @@ electronics_note: >-
 firmware:
   mainboard:
     name: Prusa-Firmware-Buddy
+    version: 9.2.0
     confidence: sourced
-    sources: [ gh-buddy ]
-    note: "The first GitHub release for the XL is 4.5.3, dated 2023-03-15."
+    sources:
+      - gh-buddy
+      - downloads-fw
+    note: 'The first GitHub release for the XL is 4.5.3, dated 2023-03-15. First version found: 4.5.3, 2023-03-15. Latest
+      or last: 9.2.0, 2026-12-17. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-xl
@@ -199,3 +204,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
     kind: source-code
     note: "Repository description and release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

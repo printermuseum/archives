@@ -1,0 +1,95 @@
+id: dimension
+brand: stratasys
+name: Dimension
+summary: The Dimension of February 2002, at US$29,900, was the first Stratasys 3D printer sold under US$30,000.
+  It printed ABS from a spool and replaced the Genisys and the older benchtop machines. A soluble-support version,
+  the Dimension SST, followed in 2004.
+released:
+  value: 2002-02
+  display: February 2002
+  confidence: sourced
+  sources:
+  - pr-10y
+  - ge-fdm
+  - funding
+discontinued:
+  value: '2008-06-30'
+  display: 30 June 2008 (end of sale)
+  confidence: sourced
+  sources:
+  - lifecycle
+price:
+  value: 29900
+  display: US$29,900; US$24,900 from 2004
+  unit: USD
+  confidence: sourced
+  sources:
+  - pr-10y
+  - funding
+variants:
+- id: sst
+  name: Dimension SST
+  differences: Soluble supports and a wash station. US$34,900 in 2004.
+  sources:
+  - de-2004
+  - funding
+predecessor: genisys
+successor: dimension-768
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The head moves over a platen that steps down (the manual speaks of a Z stage platen).
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not on the pages read for the first model.
+  layer_height:
+    value: 0.254
+    display: 0.254 to 0.33 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - turkcad
+  nozzle:
+    confidence: needs-source
+    note: One history says 0.3 mm.
+workflow:
+- step: Slicer
+  text: Catalyst, the simple slicer made for the Dimension.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: pr-10y
+  title: 'Stratasys: 10-year anniversary of the Dimension'
+  url: https://investors.stratasys.com/news-events/press-releases/detail/107/x
+  kind: manufacturer
+  date: '2012-02-17'
+  note: Read 2026-12-25.
+- id: ge-fdm
+  title: 'GoEngineer: FDM history timeline'
+  url: https://www.goengineer.com/3d-printing/fused-deposition-modeling
+  kind: community
+  note: Read 2026-12-25.
+- id: funding
+  title: 'FundingUniverse: History of Stratasys, Inc.'
+  url: http://www.fundinguniverse.com/company-histories/stratasys-inc-history/
+  kind: community
+  note: Read 2026-12-25.
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: de-2004
+  title: 'Digital Engineering: Products, May 2004 (Dimension SST)'
+  url: https://www.digitalengineering247.com/article/products-may-2004
+  kind: review
+  date: 2004-05
+  note: Read 2026-12-25.
+- id: turkcad
+  title: 'TurkCADCAM: Autofabrication technologies, extruding (in Turkish)'
+  url: https://www.turkcadcam.net/rapor/autofab/tech-deposition-extruding
+  kind: community
+  note: Read 2026-12-25.

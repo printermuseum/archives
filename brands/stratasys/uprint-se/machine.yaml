@@ -1,0 +1,90 @@
+id: uprint-se
+brand: stratasys
+name: uPrint SE
+summary: 'The uPrint that replaced the first one: ivory ABSplus with soluble supports, 203 × 152 × 152 mm.'
+released:
+  confidence: needs-source
+  note: A search summary dates it to a release of 17 November 2011. The page could not be read.
+discontinued:
+  value: 2017-02
+  display: February 2017 (end of sale)
+  confidence: sourced
+  sources:
+  - lifecycle
+  - eos
+  note: The Stratasys page gives the date as 2/29/2017. 2017 had no 29 February. A Stratasys notice, as posted to
+    a Google group, gives 29 February 2024 as the end of service.
+predecessor: uprint
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The head moves over a platen that steps down (the manual speaks of a Z stage platen).
+flags:
+  open_hardware: none
+specs:
+  filament:
+    confidence: needs-source
+    note: The filament comes in Stratasys cartridges or spools. The diameter was not on the pages read.
+  connectivity:
+    value: Ethernet TCP/IP 10/100
+    confidence: sourced
+    sources:
+    - se-spec
+  build_volume:
+    value:
+      x: 203
+      y: 152
+      z: 152
+    display: 203 × 152 × 152 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - se-spec
+    - se-guide
+  layer_height:
+    value: 0.254
+    display: 0.254 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - se-spec
+    - se-guide
+  weight:
+    value: 76
+    display: 76 kg with one material bay, 94 kg with two
+    unit: kg
+    confidence: sourced
+    sources:
+    - se-spec
+  footprint:
+    value: 635 × 660 × 787 mm (940 mm high with two bays)
+    confidence: sourced
+    sources:
+    - se-spec
+workflow:
+- step: Slicer
+  text: CatalystEX (or the older Catalyst) sliced STL files into CMB files and sent them over the network. GrabCAD
+    Print can still prepare jobs, but Stratasys no longer supports these printers there.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: eos
+  title: Stratasys end of service notice, as posted to a Google group
+  url: https://groups.google.com/g/3d-printing-tips--tricks/c/k1GcSFMapgQ
+  kind: community
+  note: Read 2026-12-25.
+- id: se-spec
+  title: 'Stratasys: uPrint SE spec sheet'
+  url: https://support.stratasys.com/-/preview-pdf/public1/products/fdm-legacy/uprint/uprint-se---en-fdm-spec-sheet.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: se-guide
+  title: 'Stratasys: uPrint SE and uPrint SE Plus user guide'
+  url: https://support.stratasys.com/-/preview-pdf/public1/fdm-technical-resources/printers/uprint/user-guide---en---uprint-se-and-uprint-se-plus.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.

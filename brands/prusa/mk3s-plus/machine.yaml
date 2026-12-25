@@ -112,9 +112,14 @@ electronics_note: "An infrared sensor pauses the print when the filament runs ou
 firmware:
   mainboard:
     name: Prusa Firmware
+    version: 3.14.1
     confidence: sourced
-    sources: [ gh-prusa-firmware, page-mk3sp-2021 ]
-    note: "Updated from a computer over USB."
+    sources:
+      - gh-prusa-firmware
+      - page-mk3sp-2021
+      - downloads-fw
+    note: 'Updated from a computer over USB. Latest or last: 3.14.1, 2024-11-28. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-nov2020
@@ -160,3 +165,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware"
     kind: source-code
     note: "Repository description and release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

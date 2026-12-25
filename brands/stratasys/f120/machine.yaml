@@ -1,0 +1,110 @@
+id: f120
+brand: stratasys
+name: F120
+summary: A smaller, lower F123 printer of April 2019, at US$11,999, with material in two large boxes outside the
+  machine. It replaced the uPrint.
+released:
+  value: 2019-04
+  display: April 2019 (deliveries from July)
+  confidence: sourced
+  sources:
+  - pr-f120
+discontinued:
+  value: '2021-12-15'
+  display: 15 December 2021 (end of sale)
+  confidence: sourced
+  sources:
+  - lifecycle
+price:
+  value: 11999
+  display: US$11,999
+  unit: USD
+  confidence: sourced
+  sources:
+  - pr-f120
+predecessor: uprint-se-plus
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The site preparation guide speaks of a servo and belt driven XY gantry. The oven has a build tray
+  that moves in Z.
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 254
+      y: 254
+      z: 254
+    display: 254 × 254 × 254 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - f120-page
+  layer_height:
+    confidence: needs-source
+    note: Slice heights of 0.178, 0.254 and 0.33 mm are listed by material and tip. The full table was not read
+      per model.
+  weight:
+    value: 124
+    display: 124 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - f123-spec
+  footprint:
+    value: 889 × 870 × 721 mm
+    confidence: sourced
+    sources:
+    - f123-spec
+  filament:
+    confidence: needs-source
+    note: The filament comes in Stratasys cartridges or spools. The diameter was not on the pages read.
+  extruder:
+    value: Two coil boxes outside the printer, one model and one support
+    confidence: sourced
+    sources:
+    - f123-spec
+  connectivity:
+    value: Ethernet, Wi-Fi ready and USB stick
+    confidence: sourced
+    sources:
+    - f123-spec
+    - f123-site
+workflow:
+- step: Slicer
+  text: GrabCAD Print, a free download from Stratasys, makes CMB files.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: pr-f120
+  title: 'Stratasys: F120, newest addition to the F123 Series'
+  url: https://investors.stratasys.com/news-events/press-releases/detail/490/x
+  kind: manufacturer
+  date: '2019-04-01'
+  note: Read 2026-12-25.
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: f123-spec
+  title: 'Stratasys: F120 and F123 Series spec sheet'
+  url: https://support.stratasys.com/-/preview-pdf/public1/products/fdm/f123-series/f120-and-f123-series---spec-sheet/f120-and-f123-series---en-fdm-spec-sheet.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: f123-site
+  title: 'Stratasys: F123 Series site preparation guide'
+  url: https://support.stratasys.com/-/preview-pdf/public1/fdm-technical-resources/printers/f123-series/f123-series-site-preparation-guide---english.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: f120-page
+  title: 'Stratasys support: F120 3D Printer'
+  url: https://support.stratasys.com/en/Printers/FDM-Legacy/F120
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: eng-f120
+  title: 'Engineering.com: Stratasys does industrial desktop and SLA 3D printing'
+  url: https://www.engineering.com/stratasys-does-industrial-desktop-and-sla-3d-printing/
+  kind: review
+  note: Read 2026-12-25.

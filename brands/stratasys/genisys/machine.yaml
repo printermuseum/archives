@@ -1,0 +1,96 @@
+id: genisys
+brand: stratasys
+name: Genisys
+summary: A desktop concept modeller of 1996, built on technology bought from IBM. It melted polyester wafers. The
+  improved Genisys Xs came later, and the Dimension replaced it in 2002.
+released:
+  value: 1996
+  display: '1996'
+  confidence: sourced
+  sources:
+  - funding
+  - ge-fdm
+  - turkcad
+price:
+  confidence: disputed
+  unit: USD
+  values:
+  - value: 50000
+    display: about US$50,000
+    sources:
+    - funding
+    - ge-fdm
+  - value: 55000
+    display: US$55,000
+    sources:
+    - turkcad
+variants:
+- id: xs
+  name: Genisys Xs
+  differences: The reworked model. One history dates it 1999, another March 1996.
+  sources:
+  - ge-fdm
+  - turkcad
+successor: dimension
+process: filament
+kinematics: other
+kinematics_note: How the axes move was not confirmed on the pages read.
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 305
+      y: 203
+      z: 203
+    display: 12 × 8 × 8 in (305 × 203 × 203 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+    - sist
+    note: The course notes describe the Genisys Xs. An owner says the Xs is 2 in larger than the first model.
+  weight:
+    value: 95
+    display: about 210 lb (95 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+    - sist
+    - virago
+  footprint:
+    value: 36 × 32 × 29 in
+    confidence: sourced
+    sources:
+    - sist
+workflow:
+- step: Slicer
+  text: AutoGen (an owner ran version 3.1) sliced STL files and sent them over the network.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: funding
+  title: 'FundingUniverse: History of Stratasys, Inc.'
+  url: http://www.fundinguniverse.com/company-histories/stratasys-inc-history/
+  kind: community
+  note: Read 2026-12-25.
+- id: ge-fdm
+  title: 'GoEngineer: FDM history timeline'
+  url: https://www.goengineer.com/3d-printing/fused-deposition-modeling
+  kind: community
+  note: Read 2026-12-25.
+- id: turkcad
+  title: 'TurkCADCAM: Autofabrication technologies, extruding (in Turkish)'
+  url: https://www.turkcadcam.net/rapor/autofab/tech-deposition-extruding
+  kind: community
+  note: Read 2026-12-25.
+- id: sist
+  title: 'Sathyabama Institute course notes: rapid prototyping (Genisys Xs)'
+  url: https://sist.sathyabama.ac.in/sist_coursematerial/uploads/SPR1616.pdf
+  kind: community
+  note: Read 2026-12-25.
+- id: virago
+  title: 'Dr Virago Pete: Stratasys Genisys restoration'
+  url: https://www.drviragopete.com/stratasys-genisys-restoration.php
+  kind: community
+  note: Read 2026-12-25.

@@ -119,9 +119,14 @@ electronics_note: "The tank has a resin level sensor. A fan with a filter at the
 firmware:
   mainboard:
     name: Prusa-Firmware-SL1
+    version: 1.8.0
     confidence: sourced
-    sources: [ gh-sl1-firmware ]
-    note: "The first GitHub release is 1.2.1, dated 2019-09-18. Version 1.8.0 of March 2025 still covers the SL1."
+    sources:
+      - gh-sl1-firmware
+      - downloads-fw
+    note: 'The first GitHub release is 1.2.1, dated 2019-09-18. Version 1.8.0 of March 2025 still covers the SL1. First
+      version found: 1.0.5, 2019-05-17. Latest or last: 1.8.0, 2025-03-11. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-sl1
@@ -168,3 +173,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware-SL1"
     kind: source-code
     note: "Release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.
