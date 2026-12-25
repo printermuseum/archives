@@ -1,0 +1,605 @@
+maker: FYSETC
+parts:
+- id: fysetc-lv8729
+  name: FYSETC LV8729
+  summary: A 1/128-step LV8729 module on a four-layer board.
+  known_by: '2026'
+  released_note: Release date not found.
+  facts:
+  - label: Chip
+    value: Sanyo LV8729
+    sources:
+    - fyd-lv8729v10
+  - label: Current
+    value: For motors under 1.5 A
+    sources:
+    - fyd-lv8729v10
+  - label: Sense resistor
+    value: 0.10 ohm
+    sources:
+    - fyd-lv8729v10
+  - label: Current setting
+    value: Current limit = VREF x 2
+    sources:
+    - fyd-lv8729v10
+  - label: Voltage
+    value: 6 to 36 V, 12 V advised
+    sources:
+    - fyd-lv8729v10
+  - label: Steps
+    value: Up to 1/128
+    sources:
+    - fyd-lv8729v10
+  - label: Control
+    value: Step and direction
+    sources:
+    - fyd-lv8729v10
+  open: unknown
+  sources:
+  - fyd-lv8729v10
+- id: fysetc-s109
+  name: FYSETC S109
+  summary: A TB67S109 module for larger currents.
+  known_by: '2026'
+  released_note: Release date not found.
+  facts:
+  - label: Chip
+    value: Toshiba TB67S109
+    sources:
+    - fyd-s109v11
+  - label: Current
+    value: Up to 4 A with good cooling
+    sources:
+    - fyd-s109v11
+  - label: Sense resistor
+    value: 0.10 ohm
+    sources:
+    - fyd-s109v11
+  - label: Current setting
+    value: Current limit = VREF x 2
+    sources:
+    - fyd-s109v11
+  - label: Voltage
+    value: To 50 V
+    sources:
+    - fyd-s109v11
+  - label: Control
+    value: Step and direction
+    sources:
+    - fyd-s109v11
+  open: unknown
+  sources:
+  - fyd-s109v11
+- id: fysetc-tmc2100
+  name: FYSETC Silent2100
+  summary: FYSETC's TMC2100 module, chip on the underside.
+  released: '2019'
+  released_note: Design files in the repository from May 2019.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2100
+    sources:
+    - fyd-tmc2100
+  - label: Current
+    value: 1.2 A RMS, 2.5 A peak
+    sources:
+    - fyd-tmc2100
+  - label: Control
+    value: Step and direction, CFG pins
+    sources:
+    - fyd-tmc2100
+  - label: In the socket
+    value: Parts are on the underside
+    sources:
+    - fyd-tmc2100
+  open: full
+  licence: Apache-2.0 (repository)
+  files:
+  - title: Silent2100 V1.3 (Altium)
+    url: https://github.com/FYSETC/FYSETC-TMC-Stepstick-Divers/tree/17ba90ce4c5dc8aadd0e4011ac951224b500649a/hardware/Silent2100
+  sources:
+  - gh-fydiv
+  - fyd-tmc2100
+- id: fysetc-tmc2130
+  name: FYSETC Silent2130
+  summary: FYSETC's TMC2130 module, sold in standalone and SPI settings.
+  known_by: 2019-05
+  released_note: Listed in the repository; no design files for it there.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2130
+    sources:
+    - fyd-tmc2130
+  - label: Current
+    value: 1.2 A RMS, 2.5 A peak
+    sources:
+    - fyd-tmc2130
+  - label: Control
+    value: 'Step/direction or SPI: V1.0 ships standalone, later ones SPI, chosen by solder jumpers'
+    sources:
+    - w-tmc2130
+  - label: In the socket
+    value: The wiki advises a 0 ohm chip across the CFG5 and CFG6 jumpers
+    sources:
+    - w-tmc2130
+  open: unknown
+  sources:
+  - w-tmc2130
+  - gh-fydiv
+  - fyd-tmc2130
+- id: fysetc-tmc2208
+  name: FYSETC Silent2208
+  summary: FYSETC's TMC2208 module.
+  known_by: 2019-05
+  released_note: Listed in the repository.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2208
+    sources:
+    - fyd-tmc2208
+  - label: Current
+    value: 1.2 A RMS, 2 A peak
+    sources:
+    - fyd-tmc2208
+  - label: Voltage
+    value: 4.75 to 36 V
+    sources:
+    - fyd-tmc2208
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - fyd-tmc2208
+  open: unknown
+  sources:
+  - gh-fydiv
+  - fyd-tmc2208
+- id: fysetc-tmc2209
+  name: FYSETC S2209 (Silent2209; V2.0 to V3.1)
+  summary: FYSETC's TMC2209 module, easy to know by its white board.
+  released: '2019'
+  released_note: Repository of Altium boards from May 2019.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2209
+    sources:
+    - gh-fy2209
+  - label: Board colour
+    value: White
+    sources:
+    - gh-fy2209
+  - label: Current
+    value: 2 A RMS, 2.8 A peak (chip); FYSETC also says the board can only be used to 1.2 A RMS
+    sources:
+    - gh-fy2209
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-fy2209
+  - label: Current setting
+    value: Irms = VREF x 0.71; VREF 0 to 2.5 V
+    sources:
+    - gh-fy2209
+  - label: Voltage
+    value: 4.75 to 29 V
+    sources:
+    - gh-fy2209
+  - label: Steps
+    value: 'MS2/MS1: 1/2, 1/4, 1/8 or 1/16, interpolated to 256'
+    sources:
+    - gh-fy2209
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - gh-fy2209
+  - label: In the socket
+    value: 'UART pins differ between V2.1, V3.0 and V3.1: V3.1 moved TX from pin 3 to pin 5'
+    sources:
+    - gh-fy2209
+  open: full
+  licence: Apache-2.0 (FYSETC-TMC-Stepstick-Divers); none stated in FYSETC-TMC2209
+  files:
+  - title: 'GitHub: FYSETC/FYSETC-TMC2209'
+    url: https://github.com/FYSETC/FYSETC-TMC2209/tree/ea44d92219e70482ef74cbb160c2a284c6331ca1
+  - title: V2.0, V2.1 and V3.0 boards (Altium)
+    url: https://github.com/FYSETC/FYSETC-TMC-Stepstick-Divers/tree/17ba90ce4c5dc8aadd0e4011ac951224b500649a/hardware/Silent2209
+  sources:
+  - gh-fydiv
+  - fyd-silent2209
+  - gh-fy2209
+- id: fysetc-tmc2225
+  name: FYSETC TMC2225
+  summary: FYSETC's TMC2225 module.
+  known_by: '2026'
+  released_note: Release date not found.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2225
+    sources:
+    - fyd-tmc2225
+  - label: Current
+    value: 1.4 A RMS, 2 A peak
+    sources:
+    - fyd-tmc2225
+  - label: Voltage
+    value: 4.75 to 36 V
+    sources:
+    - fyd-tmc2225
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - fyd-tmc2225
+  open: unknown
+  sources:
+  - fyd-tmc2225
+- id: fysetc-tmc2226
+  name: FYSETC TMC2226
+  summary: FYSETC's TMC2226 module.
+  known_by: '2026'
+  released_note: Release date not found.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2226
+    sources:
+    - fyd-tmc2226
+  - label: Current
+    value: 2 A RMS, 2.8 A peak (chip)
+    sources:
+    - fyd-tmc2226
+  - label: Voltage
+    value: 4.75 to 29 V
+    sources:
+    - fyd-tmc2226
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - fyd-tmc2226
+  open: unknown
+  sources:
+  - fyd-tmc2226
+- id: fysetc-s2210
+  name: FYSETC S2210
+  summary: A module with the TMC2210, set only by pins.
+  released: 2023-05
+  released_note: First commit 8 May 2023.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2210
+    sources:
+    - gh-fy2210
+  - label: Current
+    value: 2.1 A RMS, 3 A peak
+    sources:
+    - gh-fy2210
+  - label: Voltage
+    value: 4.5 to 36 V
+    sources:
+    - gh-fy2210
+  - label: Steps
+    value: 1 to 64 by pins, interpolated to 256
+    sources:
+    - gh-fy2210
+  - label: Control
+    value: Step and direction, CFG pins
+    sources:
+    - gh-fy2210
+  - label: In the socket
+    value: Parts are on the underside
+    sources:
+    - gh-fy2210
+  open: full
+  files:
+  - title: 'GitHub: FYSETC/S2210 (Altium, PDF, STEP)'
+    url: https://github.com/FYSETC/S2210/tree/a573c492fbc9e74a247301b647571dffd0d6ebaa
+  sources:
+  - gh-fy2210
+- id: fysetc-s2240
+  name: FYSETC S2240
+  summary: A TMC2240 module on a six-layer board.
+  released: 2023-09
+  released_note: First commit 25 September 2023.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2240
+    sources:
+    - fyd-s2240
+  - label: Current
+    value: 2.1 A RMS, 3 A peak
+    sources:
+    - fyd-s2240
+  - label: Voltage
+    value: 4.5 to 36 V
+    sources:
+    - fyd-s2240
+  - label: Control
+    value: SPI
+    sources:
+    - fyd-s2240
+  open: partial
+  files:
+  - title: 'GitHub: FYSETC/S2240 (schematic PDF, STEP)'
+    url: https://github.com/FYSETC/S2240/tree/5b7a94113eb712d8bc3c0dc1c7f69f9f5fe1a581
+  sources:
+  - gh-fy2240
+  - fyd-s2240
+- id: fysetc-s5160
+  name: FYSETC S5160 (V1.1, V1.2)
+  summary: FYSETC's TMC5160 module.
+  released: '2019'
+  released_note: Design files in the repository from 2019.
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160 with external MOSFETs
+    sources:
+    - fyd-s5160v12
+  - label: Sense resistor
+    value: 0.075 ohm (V1.2)
+    sources:
+    - gh-fydiv
+  - label: Voltage
+    value: 8 to 60 V (documentation figure for the chip)
+    sources:
+    - fyd-s5160v12
+  - label: Control
+    value: SPI, or step and direction
+    sources:
+    - fyd-s5160v12
+  open: full
+  licence: Apache-2.0
+  files:
+  - title: S5160 V1.1 and V1.2 (Altium)
+    url: https://github.com/FYSETC/FYSETC-TMC-Stepstick-Divers/tree/17ba90ce4c5dc8aadd0e4011ac951224b500649a/hardware/S5160
+  sources:
+  - gh-fydiv
+  - fyd-s5160v12
+- id: fysetc-s5161
+  name: FYSETC S5161
+  summary: A module with the TMC5161.
+  known_by: 2019-11
+  facts:
+  - label: Chip
+    value: Trinamic TMC5161
+    sources:
+    - gh-fydiv
+  - label: Sense resistor
+    value: 0.06 ohm
+    sources:
+    - gh-fydiv
+  open: full
+  licence: Apache-2.0
+  files:
+  - title: S5161 V1.1B (Altium, PDF)
+    url: https://github.com/FYSETC/FYSETC-TMC-Stepstick-Divers/tree/17ba90ce4c5dc8aadd0e4011ac951224b500649a/hardware/S5161
+  sources:
+  - gh-fydiv
+- id: fysetc-hv5160
+  name: FYSETC HV5160
+  summary: A taller TMC5160 module for 48 V, with a copper heat sink.
+  released: 2021-11
+  released_note: Repository date.
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160-WA, four MOSFETs
+    sources:
+    - gh-fyhv
+  - label: Board colour
+    value: Black
+    sources:
+    - gh-fyhv
+  - label: Current
+    value: 3 A RMS, 4.2 A peak
+    sources:
+    - gh-fyhv
+  - label: Sense resistor
+    value: 0.075 ohm
+    sources:
+    - gh-fyhv
+  - label: Voltage
+    value: 8 to 60 V
+    sources:
+    - gh-fyhv
+  - label: Control
+    value: SPI from the factory; standalone by solder option
+    sources:
+    - gh-fyhv
+  - label: In the socket
+    value: 'Longer than a StepStick: 25.4 x 15.24 mm'
+    sources:
+    - gh-fyhv
+  open: 'no'
+  files:
+  - title: 'GitHub: FYSETC/FYSETC-HV5160 (description only)'
+    url: https://github.com/FYSETC/FYSETC-HV5160/tree/ee66a28595b67280785f3ce67d5307772f13fd8d
+  sources:
+  - gh-fyhv
+- id: fysetc-qhv5160
+  name: FYSETC QHV5160
+  summary: The successor with eight MOSFETs and the QFP chip.
+  released: 2022-06
+  released_note: First commit 13 June 2022.
+  based_on:
+  - name: HV5160
+    part: fysetc/fysetc-hv5160
+    note: Named as its upgrade.
+    sources:
+    - gh-fyqhv
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160 (QFP), eight MOSFETs
+    sources:
+    - gh-fyqhv
+  - label: Board colour
+    value: Black
+    sources:
+    - gh-fyqhv
+  - label: Current
+    value: 3 A RMS, 4.2 A peak, limited by the pins
+    sources:
+    - gh-fyqhv
+  - label: Sense resistor
+    value: 0.075 ohm
+    sources:
+    - gh-fyqhv
+  - label: Voltage
+    value: 8 to 60 V
+    sources:
+    - gh-fyqhv
+  - label: Control
+    value: SPI or step and direction
+    sources:
+    - gh-fyqhv
+  open: partial
+  files:
+  - title: 'GitHub: FYSETC/FYSETC-QHV5160 (schematic PDF, STEP)'
+    url: https://github.com/FYSETC/FYSETC-QHV5160/tree/0963fdd2a898a3c0f3ddc38dcb60090433518c2c
+  sources:
+  - gh-fyqhv
+- id: fysetc-big5160
+  name: FYSETC BIG5160
+  summary: A larger TMC5160 driver board, with Gerbers and board file published.
+  released: 2023-08
+  released_note: First commit 7 August 2023.
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160
+    sources:
+    - gh-fybig
+  - label: Sense resistor
+    value: 0.05 ohm
+    sources:
+    - gh-fybig
+  open: full
+  licence: Apache-2.0
+  files:
+  - title: 'GitHub: FYSETC/BIG5160 (schematic, PCB, Gerber, STEP)'
+    url: https://github.com/FYSETC/BIG5160/tree/7f325dc6c223f067bd7a5351f8563414f7485956
+  sources:
+  - gh-fybig
+- id: fysetc-ext2160
+  name: FYSETC EXT2160
+  summary: A boxed external TMC2160 driver with isolators and an optional StepStick adapter.
+  released: 2022-10
+  released_note: First commit 28 October 2022.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2160
+    sources:
+    - gh-fyext
+  - label: Current
+    value: 6.6 A peak as sold; 15 A with other sense resistors and wiring
+    sources:
+    - gh-fyext
+  - label: Voltage
+    value: 19 to 60 V
+    sources:
+    - gh-fyext
+  - label: Control
+    value: Step/direction standalone, or SPI
+    sources:
+    - gh-fyext
+  - label: In the socket
+    value: Joins a driver socket through its StepStick adapter; size 96 x 57 x 21 mm
+    sources:
+    - gh-fyext
+  open: partial
+  files:
+  - title: 'GitHub: FYSETC/FYSETC-EXT2160 (STEP, drawing)'
+    url: https://github.com/FYSETC/FYSETC-EXT2160/tree/96b55ced7e9056c30d2106ace118d257f128d2e7
+  sources:
+  - gh-fyext
+sources:
+- id: fyd-lv8729v10
+  title: 'FYSETC documentation: LV8729'
+  url: https://docs.fysetc.com/en/article/lv8729v10-jknf3p/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: fyd-s109v11
+  title: 'FYSETC documentation: S109 v1.1'
+  url: https://docs.fysetc.com/en/article/s109v11-5oixz5/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fydiv
+  title: 'GitHub: FYSETC/FYSETC-TMC-Stepstick-Divers at 17ba90ce4c (README, files, photos and commit dates)'
+  url: https://github.com/FYSETC/FYSETC-TMC-Stepstick-Divers/tree/17ba90ce4c5dc8aadd0e4011ac951224b500649a
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: fyd-tmc2100
+  title: 'FYSETC documentation: TMC2100'
+  url: https://docs.fysetc.com/en/article/tmc2100-vdlysl/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: w-tmc2130
+  title: 'RepRap wiki: TMC2130 (public dump, revision of 2022-12-08)'
+  url: https://reprap.org/wiki/TMC2130
+  kind: community
+  date: '2022-12-08'
+  note: Read from a local copy of the public dump of June 2025, revision 189849. Read 2026-12-25.
+- id: fyd-tmc2130
+  title: 'FYSETC documentation: TMC2130'
+  url: https://docs.fysetc.com/en/article/tmc2130-9nvbc7/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: fyd-tmc2208
+  title: 'FYSETC documentation: TMC2208'
+  url: https://docs.fysetc.com/en/article/tmc2208-3t9jz2/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: fyd-silent2209
+  title: 'FYSETC documentation: Silent2209'
+  url: https://docs.fysetc.com/en/article/silent2209-1bms9h5/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fy2209
+  title: 'GitHub: FYSETC/FYSETC-TMC2209 at ea44d92219 (README, files, photos and commit dates)'
+  url: https://github.com/FYSETC/FYSETC-TMC2209/tree/ea44d92219e70482ef74cbb160c2a284c6331ca1
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: fyd-tmc2225
+  title: 'FYSETC documentation: TMC2225'
+  url: https://docs.fysetc.com/en/article/tmc2225-17cvn9g/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: fyd-tmc2226
+  title: 'FYSETC documentation: TMC2226'
+  url: https://docs.fysetc.com/en/article/tmc2226-135g68t/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fy2210
+  title: 'GitHub: FYSETC/S2210 at a573c492fb (README, files, photos and commit dates)'
+  url: https://github.com/FYSETC/S2210/tree/a573c492fbc9e74a247301b647571dffd0d6ebaa
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fy2240
+  title: 'GitHub: FYSETC/S2240 at 5b7a94113e (README, files, photos and commit dates)'
+  url: https://github.com/FYSETC/S2240/tree/5b7a94113eb712d8bc3c0dc1c7f69f9f5fe1a581
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: fyd-s2240
+  title: 'FYSETC documentation: S2240'
+  url: https://docs.fysetc.com/en/article/s2240-1rzi48l/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: fyd-s5160v12
+  title: 'FYSETC documentation: S5160 V1.2'
+  url: https://docs.fysetc.com/en/article/s5160v12-170p41o/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fyhv
+  title: 'GitHub: FYSETC/FYSETC-HV5160 at ee66a28595 (README, files, photos and commit dates)'
+  url: https://github.com/FYSETC/FYSETC-HV5160/tree/ee66a28595b67280785f3ce67d5307772f13fd8d
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fyqhv
+  title: 'GitHub: FYSETC/FYSETC-QHV5160 at 0963fdd2a8 (README, files, photos and commit dates)'
+  url: https://github.com/FYSETC/FYSETC-QHV5160/tree/0963fdd2a898a3c0f3ddc38dcb60090433518c2c
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fybig
+  title: 'GitHub: FYSETC/BIG5160 at 7f325dc6c2 (README, files, photos and commit dates)'
+  url: https://github.com/FYSETC/BIG5160/tree/7f325dc6c223f067bd7a5351f8563414f7485956
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fyext
+  title: 'GitHub: FYSETC/FYSETC-EXT2160 at 96b55ced7e (README, files, photos and commit dates)'
+  url: https://github.com/FYSETC/FYSETC-EXT2160/tree/96b55ced7e9056c30d2106ace118d257f128d2e7
+  kind: manufacturer
+  note: Read 2026-12-25.

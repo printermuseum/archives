@@ -1,71 +1,106 @@
-maker: "Joem (Joe Mosfet)"
+maker: Joem (Joe Mosfet)
 parts:
-  - id: stepstick
-    name: StepStick
-    summary: An open copy of the Pololu driver board, made when Pololu ran out of stock in early 2011. Its size and pins
-      became the common shape for plug-in drivers.
-    released: 2011-03
-    released_note: In progress on 26 March 2011. Boards from China were on eBay for US$14 by 16 July 2011.
-    based_on:
-      - name: Pololu A4983 stepper driver carrier
-        part: pololu/a4983
-        note: Same pins, so either fits the same socket.
-        sources:
-          - wiki-stepstick
-          - blog-wiki-0326
-    facts:
-      - label: Driver chip
-        value: Allegro A4983 or A4988
-        sources:
-          - wiki-stepstick
-      - label: Current
-        value: Limited to 1 A by its 0.2 ohm sense resistors
-        sources:
-          - wiki-stepstick
-      - label: Build
-        value: Four on one panel that snaps apart
-        sources:
-          - wiki-stepstick
-    open: full
-    licence: GPL 2.0
-    files:
-      - title: RepRap wiki page with the Eagle files (archived)
-        url: https://web.archive.org/web/20121226055214/http://reprap.org/wiki/StepStick
-    note: The Pololu board has 0.05 ohm sense resistors, so the two need different voltage settings for the same current.
-      This catches people out when they swap drivers.
+- id: stepstick
+  name: StepStick
+  summary: An open copy of the Pololu driver board, made when Pololu ran out of stock in early 2011. Its size and
+    pins became the common shape for plug-in drivers.
+  released: 2011-03
+  released_note: In progress on 26 March 2011. Boards from China were on eBay for US$14 by 16 July 2011.
+  based_on:
+  - name: Pololu A4983 stepper driver carrier
+    part: pololu/a4983
+    note: Same pins, so either fits the same socket.
     sources:
-      - wiki-stepstick
-      - blog-wiki-0326
-      - blog-round-0715
-      - stepstuck
-      - silentstepstick
-sources:
-  - id: wiki-stepstick
-    title: 'RepRap wiki: StepStick (archived 2012-12-26)'
+    - wiki-stepstick
+    - blog-wiki-0326
+  facts:
+  - label: Chip
+    value: Allegro A4983 or A4988
+    sources:
+    - wiki-stepstick
+    - w-stepstick
+  - label: Current
+    value: Limited to 1 A by its 0.2 ohm sense resistors, on 1 oz two-layer board. The wiki gives a 1.5 A variant
+      with 0.1 ohm and a 30k resistor
+    sources:
+    - wiki-stepstick
+    - w-stepstick
+  - label: Sense resistor
+    value: 0.2 ohm in the original bill of materials. Sellers used 0.05, 0.1 and 0.22 ohm too
+    sources:
+    - w-stepstick
+  - label: Current setting
+    value: 'A = VREF / (8 x Rs); with 0.2 ohm, A = VREF / 1.6. There is no VREF test point: measure at the trimmer
+      wiper'
+    sources:
+    - w-stepstick
+  - label: Voltage
+    value: Up to 35 V with capacitors rated for it; the listed 16 V parts allow 12 V
+    sources:
+    - w-stepstick
+  - label: Control
+    value: Step and direction
+    sources:
+    - w-stepstick
+  - label: In the socket
+    value: Same pins as the Pololu carrier
+    sources:
+    - w-stepstick
+  - label: Driver chip
+    value: Allegro A4983 or A4988
+    sources:
+    - wiki-stepstick
+  - label: Build
+    value: Four on one panel that snaps apart
+    sources:
+    - wiki-stepstick
+  open: full
+  licence: GPL 2.0
+  files:
+  - title: RepRap wiki page with the Eagle files (archived)
     url: https://web.archive.org/web/20121226055214/http://reprap.org/wiki/StepStick
-    kind: community
-    date: '2012-12-26'
-    note: Read 2026-12-24.
-  - id: blog-wiki-0326
-    title: 'RepRap blog: Best of the RepRap Wiki 3/25/11'
-    url: http://blog.reprap.org/2011/03/best-of-reprap-wiki-32511.html
-    kind: community
-    date: '2011-03-26'
-    note: Read 2026-12-24.
-  - id: blog-round-0715
-    title: 'RepRap blog: Around the RepRap Community 07/15/2011'
-    url: http://blog.reprap.org/2011/07/around-reprap-community-07152011.html
-    kind: community
-    date: '2011-07-16'
-    note: Read 2026-12-24.
-  - id: stepstuck
-    title: 'HydraRaptor: StepStuck (Chris Palmer)'
-    url: https://hydraraptor.blogspot.com/2012/04/stepstuck.html
-    kind: community
-    date: '2012-04-06'
-    note: Read 2026-12-24.
-  - id: silentstepstick
-    title: 'Watterott: SilentStepStick'
-    url: https://learn.watterott.com/silentstepstick/
-    kind: manufacturer
-    note: Read 2026-12-24.
+  note: The Pololu board has 0.05 ohm sense resistors, so the two need different voltage settings for the same current.
+    This catches people out when they swap drivers.
+  sources:
+  - wiki-stepstick
+  - blog-wiki-0326
+  - blog-round-0715
+  - stepstuck
+  - silentstepstick
+  - w-stepstick
+sources:
+- id: wiki-stepstick
+  title: 'RepRap wiki: StepStick (archived 2012-12-26)'
+  url: https://web.archive.org/web/20121226055214/http://reprap.org/wiki/StepStick
+  kind: community
+  date: '2012-12-26'
+  note: Read 2026-12-24.
+- id: blog-wiki-0326
+  title: 'RepRap blog: Best of the RepRap Wiki 3/25/11'
+  url: http://blog.reprap.org/2011/03/best-of-reprap-wiki-32511.html
+  kind: community
+  date: '2011-03-26'
+  note: Read 2026-12-24.
+- id: blog-round-0715
+  title: 'RepRap blog: Around the RepRap Community 07/15/2011'
+  url: http://blog.reprap.org/2011/07/around-reprap-community-07152011.html
+  kind: community
+  date: '2011-07-16'
+  note: Read 2026-12-24.
+- id: stepstuck
+  title: 'HydraRaptor: StepStuck (Chris Palmer)'
+  url: https://hydraraptor.blogspot.com/2012/04/stepstuck.html
+  kind: community
+  date: '2012-04-06'
+  note: Read 2026-12-24.
+- id: silentstepstick
+  title: 'Watterott: SilentStepStick'
+  url: https://learn.watterott.com/silentstepstick/
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: w-stepstick
+  title: 'RepRap wiki: StepStick (public dump, revision of 2020-06-02)'
+  url: https://reprap.org/wiki/StepStick
+  kind: community
+  date: '2020-06-02'
+  note: Read from a local copy of the public dump of June 2025, revision 187964. Read 2026-12-25.

@@ -80,16 +80,18 @@ export function brandMd(b, { site, repo, byKey }) {
   return o.join('\n');
 }
 
-export const GROUPS = { 'multi-material': 'Several filaments', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', cooling: 'Fans and air', power: 'Lights and power', electronics: 'Adapters and sensors', stands: 'Stands and enclosures', automation: 'Clearing and swapping plates', other: 'Other' };
+export const GROUPS = { 'multi-material': 'Multi-material', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', cooling: 'Fans and air', power: 'Lights and power', electronics: 'Adapters and sensors', stands: 'Stands and enclosures', automation: 'Automatic plate changing', other: 'Other' };
 export const SOFTWARE = { by: { maker: 'by the maker', community: 'by the community' }, state: { works: 'works', old: 'no longer kept up', gone: 'gone' } };
 
+export const BOARDGROUPS = { 'toolhead-boards': 'Toolhead boards', 'add-ons': 'Add-on boards and adapters', computers: 'Computers that run a printer', screens: 'Screens', 'board-software': 'Software for these boards' };
 export function partsMd(title, list, { site, byKey }) {
   const grouped = list.some((p) => p.group);
   const o = [`# ${title} for desktop 3D printers, ${grouped ? 'by group, ' : ''}oldest first`, '', `Data (JSON): ${site}/api/v1/parts.json`, ''];
-  const order = Object.keys(GROUPS);
+  const names = { ...GROUPS, ...BOARDGROUPS };
+  const order = Object.keys(names);
   let group;
   for (const p of grouped ? [...list].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)) : list) {
-    if (p.group && p.group !== group) o.push(`# ${GROUPS[(group = p.group)]}`, '');
+    if (p.group && p.group !== group) o.push(`# ${names[(group = p.group)]}`, '');
     o.push(`## ${p.name}${p.year ? ` (${p.year})` : ''}`, '', `${p.maker}. ${flat(p.summary)}`, '', `Page: ${site}/parts/${p.key}/index.md`, '');
     for (const f of p.facts || []) o.push(`- ${f.label}: ${flat(f.value)}`);
     if (p.based_on?.length) o.push(`- Based on: ${p.based_on.map((b) => b.name || b.part).join(', ')}`);
