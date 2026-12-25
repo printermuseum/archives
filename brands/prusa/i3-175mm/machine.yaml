@@ -147,10 +147,15 @@ electronics:
     note: "The handbook gives the input rating. The shop page says the built printer uses 200 W at most. The output rating was not found."
 firmware:
   mainboard:
-    name: "Marlin, changed by Prusa"
+    name: Marlin, changed by Prusa
+    version: 3.0.12
     confidence: sourced
-    sources: [ blog-color-print ]
-    note: "Prusa rewrote the filament change command (M600), so the colour can be changed during a print."
+    sources:
+      - blog-color-print
+      - downloads-fw
+    note: 'Prusa rewrote the filament change command (M600), so the colour can be changed during a print. Latest or last:
+      3.0.12, 2017-07-11. 3.0.12 is the last release with an MK1 file.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-175
@@ -208,3 +213,8 @@ sources:
     archived_url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/MiniRambo.md
     kind: community
     note: "Board page. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.
