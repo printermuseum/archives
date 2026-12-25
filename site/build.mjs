@@ -199,7 +199,7 @@ function page(url, { title, desc, body, image, md, cls = '' }) {
 }
 
 // The box under a page. Without JavaScript, or when the box is down, the GitHub form does the same job.
-const noteForm = (kind, label, hint, button) => `<form class="note" data-note="${kind}" hidden><label>${label}<textarea name="text" rows="3" maxlength="1000" required placeholder="${hint}"></textarea></label><label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><p><button type="submit">${button}</button> <span class="quiet">No account needed. Leave out names and email addresses.</span></p></form>`;
+const noteForm = (kind, label, hint, button) => `<form class="note" data-note="${kind}" hidden><label>${label}<textarea name="text" rows="3" maxlength="1000" required placeholder="${hint}"></textarea></label><label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><p><button type="submit">${button}</button> <span class="quiet">No account needed. We keep your text, the page and the day. Leave out names and email addresses.</span></p></form>`;
 function feedback(url) {
   const missing = ['', 'search/', '404.html'].includes(url);
   const vote = FEEDBACK && url !== '404.html' && url !== 'search/' ? `<div class="votes" hidden><span>Is this page useful?</span> <button type="button" data-vote="1" aria-pressed="false" aria-label="Yes, useful">\u{1F44D}</button> <button type="button" data-vote="-1" aria-pressed="false" aria-label="No, not useful">\u{1F44E}</button></div>${noteForm('wrong', "What is wrong or missing? You don't have to say.", '', 'Send')}` : '';
