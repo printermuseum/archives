@@ -1,0 +1,125 @@
+id: engravinator
+brand: maniacal-labs
+name: Engravinator
+aliases: [Engravinator Mk1]
+tagline: A laser engraver, here as a guest because it is made of 3D printer parts
+summary: 'Not a 3D printer. The Engravinator is an open laser engraver by Adam Haile, from an idea by Patrick Connelly. It has
+  a frame of 2020 aluminium, 8 mm rods, LM8UU bearings, GT2 belts, NEMA 17 motors and printed parts, all common in 3D printers.
+  You put it on top of the work, or clamp it there, so it can engrave things that fit in no machine. It is meant for engraving,
+  not for cutting.'
+released:
+  value: '2019-09-30'
+  display: 30 September 2019 (announced)
+  confidence: sourced
+  sources: [intro, sale]
+  note: Kits went on sale on 29 February 2020, without a laser and only in the United States.
+discontinued:
+  value: '2020-10'
+  display: October 2020 (kits)
+  confidence: sourced
+  sources: [end, tindie]
+  note: The month in which the makers began to clear their stock. The design is still free to build.
+price:
+  value: 300
+  display: US$300 to US$400 in parts
+  confidence: sourced
+  sources: [faq]
+  note: It depends on the options and the laser module. The price of the kit is no longer shown on its shop page.
+kinematics: other
+kinematics_note: The work stays still. One motor moves the laser along X and one moves it along Y. There is no Z axis.
+frame: 2020 aluminium extrusion with printed parts, and orange acrylic panels
+key_facts:
+- {value: 130 × 130, label: mm to engrave}
+- {value: '2', label: NEMA 17 motors}
+- {value: 4 to 8, label: hours to build}
+flags:
+  open_hardware: full
+  open_hardware_note: The machine is under the CERN Open Hardware Licence 1.2. The website and guides are CC BY-SA 4.0. Certified by the
+    Open Source Hardware Association as US000199.
+specs:
+  build_volume:
+    display: 130 × 130 mm (engraving area)
+    value: 130 × 130 mm
+    confidence: sourced
+    sources: [mk1]
+  light_source:
+    value: Diode laser module with PWM control and 16 × 40 mm holes, chosen by the builder
+    confidence: sourced
+    sources: [bom]
+    note: Not in the kit. The makers suggest the EleksMaker EL01 of 0.5 W or 2.5 W.
+  xy_resolution:
+    value: 10
+    unit: µm
+    confidence: sourced
+    sources: [mk1]
+    note: The size of one motor step at 1/16 microstepping.
+  max_speed:
+    value: 10,000 mm/min on X, 6,000 mm/min on Y
+    confidence: sourced
+    sources: [mk1]
+  weight:
+    confidence: disputed
+    values:
+    - {value: 4, display: Under 4 kg, sources: [gh]}
+    - {value: 5, display: Under 5 kg, sources: [mk1]}
+  footprint:
+    value: 345 × 305 × 245 mm (W × D × H)
+    confidence: sourced
+    sources: [mk1]
+electronics:
+  mainboard:
+    value: Platypus, by Maniacal Labs
+    confidence: sourced
+    sources: [faq, plat]
+    note: Any controller that runs Grbl fits. There are printed mounts for several.
+  mcu:
+    value: ATmega328P
+    confidence: sourced
+    sources: [plat]
+  drivers:
+    confidence: disputed
+    values:
+    - {value: TMC2100, sources: [buy]}
+    - {value: TMC2208, sources: [bom]}
+    note: The parts list and the parts guide name different ones. The board takes both.
+  motion:
+    value: 8 mm rods with linear bearings; GT2 belts
+    confidence: sourced
+    sources: [intro, mk1]
+  psu:
+    value: 12 V, 10 A
+    confidence: sourced
+    sources: [buy]
+firmware:
+  mainboard:
+    name: Grbl
+    confidence: sourced
+    sources: [faq]
+safety:
+- text: 'The makers write: "Lasers are dangerous! Seriously, we cannot stress enough that any laser, even low power lasers, if used improperly, can
+    cause severe damage or injury. Use common sense and always use proper safety equipment."'
+  sources: [gh]
+- text: Without the panels you must wear laser safety glasses at all times, the build guide says. Wear them during set-up and focusing too.
+  sources: [encl, faq]
+- text: The makers say the orange acrylic blocked the laser in their own research, but it was not tested in a laboratory, so they do not guarantee
+    that it protects your eyes.
+  sources: [bom]
+- text: Never engrave PVC, vinyl, artificial leather, ABS, polycarbonate, HDPE, plastic foam, fibreglass or carbon fibre. The makers say these catch fire or give off poisonous gas or fumes.
+  sources: [use]
+model:
+  status: wanted
+  note: The makers published the whole design as a Fusion 360 file, with STEP and STL files of the printed parts.
+sources:
+- {id: intro, title: 'Maniacal Labs: Introducing The Engravinator', url: 'https://maniacallabs.com/2019/09/30/introducing-the-engravinator/', kind: manufacturer, date: '2019-09-30', note: Read 24 December 2026.}
+- {id: mk1, title: 'Engravinator website: Mk1', url: 'https://engravinator.com/mk1', kind: manufacturer, note: Read 24 December 2026 in the source of the site.}
+- {id: faq, title: 'Engravinator website: FAQ', url: 'https://engravinator.com/mk1/faq', kind: manufacturer, note: Read 24 December 2026 in the source of the site.}
+- {id: buy, title: 'Engravinator website: parts list', url: 'https://engravinator.com/mk1/buy', kind: manufacturer, note: Read 24 December 2026 in the source of the site.}
+- {id: bom, title: 'Engravinator website: parts guide', url: 'https://engravinator.com/mk1/BOM_Guide.html', kind: manufacturer, note: Read 24 December 2026 in the source of the site.}
+- {id: encl, title: 'Engravinator build guide, part 8: Enclosure', url: 'https://github.com/ManiacalLabs/Engravinator.com/blob/master/docs/mk1/build/08.Enclosure.md', kind: manufacturer, note: Read 24 December 2026.}
+- {id: use, title: 'Engravinator build guide, part 9: Using the Engravinator', url: 'https://github.com/ManiacalLabs/Engravinator.com/blob/master/docs/mk1/build/09.Using_The_Engravinator.md', kind: manufacturer, note: Read 24 December 2026.}
+- {id: gh, title: 'GitHub: ManiacalLabs/Engravinator', url: 'https://github.com/ManiacalLabs/Engravinator', kind: source-code, date: '2021-12-20', note: Read 24 December 2026.}
+- {id: plat, title: 'GitHub: ManiacalLabs/Platypus', url: 'https://github.com/ManiacalLabs/Platypus', kind: source-code, date: '2019-12-16', note: Read 24 December 2026.}
+- {id: sale, title: 'Maniacal Labs: Engravinator for Sale on Tindie!', url: 'https://maniacallabs.com/2020/02/29/engravinator-for-sale-on-tindie/', kind: manufacturer, date: '2020-02-29', note: Read 24 December 2026.}
+- {id: tindie, title: 'Tindie: Engravinator Kit (retired)', url: 'https://www.tindie.com/products/maniacallabs/engravinator-kit/', kind: listing, note: Read 24 December 2026.}
+- {id: end, title: 'Maniacal Labs: The End of an Era', url: 'https://maniacallabs.com/2020/10/17/the-end-of-an-era/', kind: manufacturer, date: '2020-10-17', note: Read 24 December 2026.}
+- {id: had, title: 'Hackaday: An Open Hardware Laser Engraver For Everyone', url: 'https://hackaday.com/2019/11/06/an-open-hardware-laser-engraver-for-everyone', kind: review, date: '2019-11-06', note: Read 24 December 2026.}
