@@ -197,6 +197,10 @@ parts:
     value: CAN-FD to expansion boards; can be led by a Raspberry Pi
     sources:
     - duet-6hc-doc
+  - label: Single-board computer
+    value: 'In SBC mode a Raspberry Pi 3B+, 4 or 5 runs Duet Software Framework (DuetPi)'
+    sources:
+    - duet-sbc
   open: full
   licence: CERN-OHL-W v2, plus Duet3D's own terms
   files:
@@ -206,6 +210,7 @@ parts:
   sources:
   - duet-6hc-doc
   - duet-6hc-repo
+  - duet-sbc
 - id: duet-3-mini-5
   name: Duet 3 Mini 5+
   summary: The size of a Duet 2 with the CAN-FD port of the Duet 3.
@@ -235,6 +240,10 @@ parts:
     value: Wi-Fi or Ethernet
     sources:
     - duet-mini5-doc
+  - label: Single-board computer
+    value: 'In SBC mode a Raspberry Pi 3B+, 4 or 5 runs Duet Software Framework (DuetPi)'
+    sources:
+    - duet-sbc
   open: full
   files:
   - title: 'GitHub: Duet3D/Duet3-Mini5plus'
@@ -243,6 +252,7 @@ parts:
   sources:
   - duet-mini5-doc
   - duet-mini5-repo
+  - duet-sbc
 - id: duet-3-toolboard-1lc
   group: toolhead-boards
   name: Duet 3 Toolboard 1LC
@@ -292,8 +302,14 @@ parts:
   - title: 'GitHub: Duet3D/Duet3-Mainboard-6XD'
     url: https://github.com/Duet3D/Duet3-Mainboard-6XD
     note: Design files for 1.01; schematics for 1.0 and 1.02.
+  facts:
+  - label: Single-board computer
+    value: 'In SBC mode a Raspberry Pi 3B+, 4 or 5 runs Duet Software Framework (DuetPi)'
+    sources:
+    - duet-sbc
   sources:
   - duet-6xd-repo
+  - duet-sbc
 - id: duetpi
   name: DuetPi
   summary: A Raspberry Pi OS image with the Duet Software Framework, for Duet 3 boards in SBC mode.

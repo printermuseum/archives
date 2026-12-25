@@ -205,7 +205,7 @@ export function partProblems(parts, machineIndex) {
       const say = (msg, warn) => out.push({ file: f.file, msg: `${p.id}: ${msg}`, warn });
       if (seen.has(p.id)) say('listed twice');
       if (f.kind === 'accessories' && !p.group) say('an accessory needs a group');
-      const boardGroup = ['toolhead-boards', 'add-ons', 'computers', 'hats', 'screens', 'board-software'].includes(p.group);
+      const boardGroup = ['toolhead-boards', 'add-ons', 'computers', 'hats', 'screens', 'board-software', 'smoothie-designs'].includes(p.group);
       if (p.group && !(f.kind === 'accessories' ? !boardGroup : f.kind === 'boards' && boardGroup)) say(`the group ${p.group} does not belong to ${f.kind}`);
       seen.add(p.id);
       for (const id of [...(p.sources || []), ...(p.based_on || []).flatMap((b) => b.sources || []), ...(p.facts || []).flatMap((x) => x.sources || [])]) if (!ids.has(id)) say(`unknown source "${id}"`);

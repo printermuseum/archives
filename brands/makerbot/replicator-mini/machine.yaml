@@ -24,10 +24,15 @@ key_facts:
 - value: 100 × 100 × 125
   label: build volume, mm
 flags:
+  cloud_note: 'MakerBot Print support ended in March 2022. Its login servers were shut down in December 2025, and MakerBot says a workaround is needed to get past sign-in.'
   open_hardware: none
   open_hardware_note: Wikipedia groups the Mini with the 5th-generation line, which moved to proprietary firmware
     and file format.
 specs:
+  extruder:
+    value: Smart Extruder; Smart Extruder+ from 2016. Tough PLA and Experimental extruders were sold later
+    confidence: sourced
+    sources: [mb-smart-plus, mb-tough, mb-exp-guide]
   build_volume:
     value:
       x: 100
@@ -88,6 +93,20 @@ specs:
     sources:
     - user-manual
     - store-2016
+firmware:
+  mainboard:
+    name: 'MakerBot firmware'
+    version: '2.6.3.736'
+    confidence: sourced
+    sources: [mb-fw-5g-mini]
+    note: 'The last firmware seen.'
+workflow:
+- step: Software
+  text: 'MakerBot Print 4.10.1 is the newest version listed. It needs firmware 2.0 or later and works over USB or the network.'
+  alive: true
+- step: MakerBot Print sign-in
+  text: 'MakerBot Print support ended in March 2022. Its login servers were shut down in December 2025, and MakerBot says a workaround is needed to get past sign-in.'
+  alive: false
 model:
   status: wanted
 sources:
@@ -118,3 +137,30 @@ sources:
   kind: manufacturer
   date: '2019-08-29'
   note: Read 2026-12-23.
+- id: mb-smart-plus
+  title: 'Stratasys: MakerBot announces Smart Extruder+'
+  url: 'https://investors.stratasys.com/news-events/press-releases/detail/558/x'
+  kind: manufacturer
+  date: '2016-01-04'
+- id: mb-tough
+  title: 'Stratasys: MakerBot launches new 3D printing solutions for professionals and educators'
+  url: 'https://investors.stratasys.com/news-events/press-releases/detail/554/makerbot-launches-new-3d-printing-solutions-for'
+  kind: manufacturer
+  date: '2016-09-20'
+- id: mb-exp-guide
+  title: 'MakerBot: Experimental Extruder quick start guide (archived)'
+  url: 'https://web.archive.org/web/20210512053512/https://downloads.makerbot.com/labs/Experimental_Extruder_Quick_Start_Guide.pdf'
+  kind: manufacturer
+- id: mb-fw-5g-mini
+  title: 'MakerBot firmware 2.6.3.736 for the Replicator Mini (archived 5 November 2025)'
+  url: 'https://web.archive.org/web/20251105192357/https://firmware.makerbot.com/bwfw/firmware_replicator_mini_release_2_6_3_736_8.zip'
+  kind: archive
+  date: '2025-11-05'
+- id: mb-print
+  title: 'MakerBot: MakerBot Print'
+  url: 'https://www.makerbot.com/makerbot-print/'
+  kind: manufacturer
+- id: mb-print-retired
+  title: 'MakerBot: MakerBot Print service retired'
+  url: 'https://www.makerbot.com/makerbot-print-service-retired/'
+  kind: manufacturer

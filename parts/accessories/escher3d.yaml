@@ -58,12 +58,24 @@ parts:
     value: RepRapFirmware; also used with RADDS
     sources:
     - dc42-paneldue
+  - label: Versions
+    value: 'Integrated 5i and 7i (800 x 480), and a separate controller 1.0, 1.1, 2.0 and 3.0 for 4.3, 5 and 7 inch panels (SSD1963, XPT2046 touch)'
+    sources:
+    - duet-paneldue
+  - label: Processor
+    value: 'ATSAM3S2B (1.0, 1.1, early 2.0), ATSAM3S4B (2.0 from August 2016), ATSAM4S4B (3.0, 5i, 7i)'
+    sources:
+    - duet-paneldue
+  - label: RepRapFirmware 3.7
+    value: 'Boards with the ATSAM3S2B are not supported'
+    sources:
+    - duet-paneldue
   software:
   - name: PanelDueFirmware
     url: https://github.com/Duet3D/PanelDueFirmware
     by: maker
     state: works
-    note: Last change 2026-07-07, 13 open issues (seen 2026-12-25).
+    note: Last change 2026-07-07, 13 open issues (seen 2026-12-25). Release 3.7.0 of 2026-04-15.
   - name: PanelDue (David Crocker)
     url: https://github.com/dc42/PanelDue
     by: maker
@@ -74,6 +86,19 @@ parts:
     by: community
     state: old
     note: Last change 2019-04-17, 0 open issues (seen 2026-12-25).
+  files:
+  - title: 'Board 3.0 (Eagle)'
+    url: 'https://github.com/dc42/PanelDue/blob/6975d17736d5b07ee2c89effc79d620ec2af2b5a/PCB/V3.0/PanelDue.brd'
+    note: 'CC BY-NC 4.0'
+  - title: 'Board 2.0 (Eagle)'
+    url: 'https://github.com/dc42/PanelDue/blob/6975d17736d5b07ee2c89effc79d620ec2af2b5a/PCB/V2.0/OrmerodController.brd'
+    note: 'CC BY-NC 4.0'
+  - title: 'Board 1.1 (Eagle)'
+    url: 'https://github.com/dc42/PanelDue/blob/6975d17736d5b07ee2c89effc79d620ec2af2b5a/PCB/V1.1/OrmerodController.brd'
+    note: 'CC BY-NC 4.0'
+  open: partial
+  licence: CC BY-NC 4.0 (board files)
+  note: 'The 5i and 7i board files are not published.'
   sources:
   - dc42-paneldue
   - duet-paneldue
