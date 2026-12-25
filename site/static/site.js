@@ -55,6 +55,46 @@ for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('cl
   setTimeout(() => { b.textContent = 'Copy'; }, 2000);
 });
 
+// Votes and notes go to a small box of our own (docs/feedback.md). The vote is remembered in this browser only.
+const box = document.body.dataset.feedback;
+const feedback = document.querySelector('.feedback');
+if (box && feedback) {
+  const page = document.title.startsWith('Page not found') ? '/404.html' : location.pathname.replace(/index\.html$/, '');
+  const said = feedback.querySelector('.said');
+  const send = async (path, body) => {
+    const r = await fetch(`${box}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page, ...body }) });
+    if (!r.ok) throw new Error(r.status === 429 ? 'That is all we can take from you today.' : '');
+  };
+  const form = (kind) => feedback.querySelector(`[data-note=${kind}]`);
+  const failed = (e) => { said.textContent = e.message && !/fetch/i.test(e.message) ? e.message : 'That did not arrive. Try again later.'; };
+
+  const votes = feedback.querySelector('.votes');
+  if (votes) {
+    const key = `vote ${page}`;
+    let mine = 0;
+    try { mine = Number(localStorage.getItem(key)) || 0; } catch { /* storage is off: votes still work */ }
+    const paint = () => { for (const b of votes.querySelectorAll('button')) b.setAttribute('aria-pressed', String(Number(b.dataset.vote) === mine)); };
+    votes.hidden = false; paint();
+    for (const b of votes.querySelectorAll('button')) b.addEventListener('click', async () => {
+      const before = mine;
+      mine = Number(b.dataset.vote) === mine ? 0 : Number(b.dataset.vote);
+      paint(); form('wrong').hidden = mine !== -1; said.textContent = '';
+      try {
+        await send('/vote', { vote: mine });
+        try { localStorage.setItem(key, String(mine)); } catch { /* as above */ }
+        if (mine === 1) said.textContent = 'Thank you.';
+      } catch (e) { mine = before; paint(); form('wrong').hidden = true; failed(e); }
+    });
+  }
+  feedback.querySelector('[data-request]')?.addEventListener('click', (e) => { e.preventDefault(); form('request').hidden = false; form('request').text.focus(); });
+  for (const f of feedback.querySelectorAll('.note')) f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const go = f.querySelector('button'); go.disabled = true;
+    try { await send('/note', { kind: f.dataset.note, text: f.text.value, website: f.website.value }); f.hidden = true; f.reset(); said.textContent = 'Thank you. We read every note.'; } catch (x) { failed(x); }
+    go.disabled = false;
+  });
+}
+
 const results = document.getElementById('results');
 if (results) {
   const input = document.querySelector('.bigsearch input');
@@ -73,7 +113,7 @@ if (results) {
     const score = (h) => (terms.every((t) => h.title.toLowerCase().includes(t)) ? 0 : 1);
     const hits = terms.length ? all.filter((h) => terms.every((t) => `${h.title} ${h.text}`.toLowerCase().includes(t))).sort((a, b) => score(a) - score(b)) : [];
     results.replaceChildren();
-    if (terms.length && !hits.length) results.textContent = `Nothing matches “${input.value}”. Try a model name, such as Ender 3 or TAZ. Missing a printer? The Help page says how to request it.`;
+    if (terms.length && !hits.length) results.textContent = `Nothing matches “${input.value}”. Try a model name, such as Ender 3 or TAZ. Missing a printer? Tell us below.`;
     for (const kind of ['Printers', 'Brands', 'Parts', 'Files', 'Software']) {
       const list = hits.filter((h) => h.kind === kind).slice(0, 40);
       if (!list.length) continue;
