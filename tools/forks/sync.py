@@ -3,11 +3,16 @@
    sync.py [--only NAME] [--dry-run]
 For each fork: new commits, branches and tags are added from the source. Nothing is ever lost: a branch the source
 deleted stays, and one it rewrote is first kept as archive/<date>/<branch>. No clones: forks share their source's objects on
-GitHub, so moving a ref is enough. Prints one line per changed or failed fork; exit 1 if any failed."""
-import concurrent.futures, json, subprocess, sys, time
+GitHub, so moving a ref is enough. Refs are compared over plain git, so a fork with nothing new costs no API call (the
+GitHub budget is shared). Prints one line per changed or failed fork; exit 1 if any failed."""
+import concurrent.futures, json, os, subprocess, sys, time
 ORG = 'printermuseum'; dry = '--dry-run' in sys.argv; only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+STATE = os.path.expanduser('~/.local/state/printermuseum-sync-quiet.txt') # forks whose Actions are known to be off
+quiet = set(open(STATE).read().split()) if os.path.exists(STATE) else set(); calls = 0; checks = 200 # at most this many new ones a day
 def gh(*a, body=None):
+    global calls
     for t in range(4):
+        calls += 1
         r = subprocess.run(['gh', 'api', *a] + (['--input', '-'] if body is not None else []), input=json.dumps(body) if body is not None else None, capture_output=True, text=True)
         if r.returncode and ('rate limit' in r.stderr.lower() or 'HTTP 5' in r.stderr): time.sleep(60 * (t + 1)); continue
         break
@@ -19,11 +24,17 @@ def refs(repo):
 def sync(name, src, branch):
     full = f'{ORG}/{name}'; new = moved = kept = 0; errs = []
     # Forks only store: the source's own build and release jobs must not run here.
-    if not dry and '"enabled":true' in gh(f'repos/{full}/actions/permissions').stdout: gh('-X', 'PUT', f'repos/{full}/actions/permissions', body={'enabled': False})
+    global checks
+    if not dry and name not in quiet and checks > 0:
+        checks -= 1
+        p = gh(f'repos/{full}/actions/permissions').stdout
+        if '"enabled":true' in p and gh('-X', 'PUT', f'repos/{full}/actions/permissions', body={'enabled': False}).returncode == 0: p = '"enabled":false'
+        if '"enabled":false' in p: open(STATE, 'a').write(name + '\n')
     try: theirs = refs(src)
     except Exception as e: return name, f'source {src} can\'t be read: {e}', True
-    if not dry: gh('-X', 'POST', f'repos/{full}/merge-upstream', '-f', 'branch=' + branch)
-    ours = refs(full)
+    ours = refs(full); main = 'refs/heads/' + branch
+    if not dry and main in theirs and ours.get(main) != theirs[main]:
+        gh('-X', 'POST', f'repos/{full}/merge-upstream', '-f', 'branch=' + branch); ours = refs(full)
     for ref, sha in theirs.items():
         if ours.get(ref) == sha: continue
         if dry: new += ref not in ours; moved += ref in ours; continue
@@ -54,4 +65,4 @@ with concurrent.futures.ThreadPoolExecutor(3) as ex:
         except Exception as e: name, msg, err = '?', str(e)[:200], True
         bad += err
         if msg: print(('FAILED ' if err else '') + f'{name}: {msg}', flush=True)
-print(f'{len(forks)} forks checked, {bad} with problems'); sys.exit(1 if bad else 0)
+print(f'{len(forks)} forks checked, {bad} with problems, {calls} API calls'); sys.exit(1 if bad else 0)
