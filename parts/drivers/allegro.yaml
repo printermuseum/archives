@@ -1,0 +1,96 @@
+maker: "Allegro MicroSystems"
+parts:
+  - id: a3982
+    name: Allegro A3982
+    aliases:
+      - Stepper Motor Driver v2.3
+    designer: Allegro MicroSystems
+    summary: The chip on the last separate stepper boards of RepRap and MakerBot. It took over jobs that older boards had
+      done with two chips, and cost less.
+    released: '2005'
+    released_note: First year in the datasheet copyright line. RepRap's Stepper Motor Driver v2.3 with this chip went on
+      sale on 2 April 2009.
+    facts:
+      - label: Steps
+        value: Full and half steps only
+        sources:
+          - ds-a3982
+    open: 'no'
+    note: The chip is closed; the RepRap board around it was open. It has its place under Generation 3 electronics.
+    sources:
+      - ds-a3982
+      - blog-stepper-23
+      - wiki-smd23
+  - id: a4982
+    name: Allegro A4982 and A5984
+    designer: Allegro MicroSystems
+    summary: The A4988 circuit in a package that is easier to cool. The Melzi 2.0, Printrboard, RAMBo, Duet 0.6 and Smoothieboard
+      have it soldered on.
+    known_by: '2012'
+    released_note: No first date was found; the datasheet lists only changes from 2012.
+    based_on:
+      - name: A4988
+        part: pololu/a4988
+        note: A sister chip. Which came first was not found.
+        sources:
+          - ds-a4982
+    facts:
+      - label: Steps
+        value: 1/16 step; the later A5984 does 1/32
+        sources:
+          - smoothie-2013
+          - smoothie-repo
+    open: 'no'
+    sources:
+      - ds-a4982
+      - smoothie-2013
+      - smoothie-repo
+      - wiki-printrboard
+      - duet-announce
+sources:
+  - id: ds-a3982
+    title: 'Allegro: A3982 datasheet (archived 2014-09-16)'
+    url: https://web.archive.org/web/20140916072942/http://www.allegromicro.com/~/Media/Files/Datasheets/A3982-Datasheet.ashx
+    kind: manufacturer
+    note: Copyright line 2005-2013. Read 2026-12-24.
+  - id: blog-stepper-23
+    title: 'RepRap blog: Now Available: Stepper Motor Driver v2.3 (Zach Smith)'
+    url: http://blog.reprap.org/2009/03/now-available-stepper-motor-driver-v23.html
+    kind: manufacturer
+    date: '2009-04-02'
+    note: Read 2026-12-24.
+  - id: wiki-smd23
+    title: 'RepRap wiki: Stepper Motor Driver 2.3 (archived 2012-12-25)'
+    url: https://web.archive.org/web/20121225234337/http://reprap.org/wiki/Stepper_Motor_Driver_2.3
+    kind: community
+    date: '2012-12-25'
+    note: Read 2026-12-24.
+  - id: ds-a4982
+    title: 'Allegro: A4982 datasheet, revision 7'
+    url: https://www.allegromicro.com/-/media/files/datasheets/a4982-datasheet.ashx
+    kind: manufacturer
+    date: '2022-04-05'
+    note: Read 2026-12-24.
+  - id: smoothie-2013
+    title: 'Smoothieware: Smoothieboard (archived 2013-12-25)'
+    url: https://web.archive.org/web/20131225143424/http://smoothieware.org/smoothieboard
+    kind: manufacturer
+    date: '2013-12-25'
+    note: Read 2026-12-24.
+  - id: smoothie-repo
+    title: 'GitHub: Smoothieware/Smoothieboard, README and change log'
+    url: https://github.com/Smoothieware/Smoothieboard
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: wiki-printrboard
+    title: 'RepRap wiki: Printrboard (archived 2014-03-18)'
+    url: https://web.archive.org/web/20140318025107/http://reprap.org/wiki/Printrboard
+    kind: community
+    date: '2014-03-18'
+    note: Read 2026-12-24.
+  - id: duet-announce
+    title: 'Think3dPrint3d blog: Duet, an Arduino Due compatible 3D printer controller'
+    url: http://blog.think3dprint3d.com/2013/12/Duet-Arduino-Due-compatible-3DPrinter-controller.html
+    kind: manufacturer
+    date: '2013-12-02'
+    note: Read 2026-12-24.

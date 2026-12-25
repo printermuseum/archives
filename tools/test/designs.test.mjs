@@ -75,3 +75,16 @@ test('accessories: a group is required there and not allowed elsewhere, and soft
   const [p] = api.files.get('parts.json').parts;
   assert.deepEqual([p.kind, p.group, p.software, p.picture], ['accessories', 'probes', software, null]);
 });
+
+test('drivers: designs, and lineage across kinds, both ways', () => {
+  const src = [{ id: 'a', title: 'Abc', kind: 'community' }];
+  const file = (kind, id, over) => ({ kind, maker: 'x', file: `parts/${kind}/x.yaml`, data: { maker: 'X', sources: src, parts: [{ id, name: id, summary: 's', sources: ['a'], ...over }] } });
+  const partFiles = [file('drivers', 'chip'), file('boards', 'board', { based_on: [{ name: 'Chip', part: 'drivers/x/chip', sources: ['a'] }] })];
+  assert.deepEqual(partProblems(partFiles, new Set()), []);
+  const api = buildApi({ history: false, partFiles, designs: doc(design({ parts: ['drivers/x/chip'] })) });
+  assert.deepEqual(checkApi(api.files), []);
+  const [a, b] = ['drivers/x/chip', 'boards/x/board'].map((k) => api.files.get('parts.json').parts.find((p) => p.key === k));
+  assert.equal(a.led_to[0].part, 'boards/x/board');
+  assert.equal(b.based_on[0].part, 'drivers/x/chip');
+  assert.equal(a.designs.length, 1);
+});

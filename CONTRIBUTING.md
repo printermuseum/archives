@@ -85,7 +85,8 @@ metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lis
 
 ## Parts and accessories
 
-`parts/<kind>/<maker>.yaml`, where kind is `boards`, `hotends`, `extruders` or `accessories` (`schema/parts.schema.json`).
+`parts/<kind>/<maker>.yaml`, where kind is `boards`, `drivers` (plug-in and soldered stepper drivers), `hotends`, `extruders` or `accessories`
+(`schema/parts.schema.json`). `based_on.part` is `maker/id` in the same kind, or `kind/maker/id` in another.
 An accessory is something added beside a printer and needs a `group`: `multi-material`, `probes`, `displays`,
 `remote-control`, `filament-sensors`, `filament-care`, `filament-making`, `toolheads`, `print-surfaces`, `finishing`,
 `motion` or `other`. Any part may list `software` (name, url, `by`: maker or community, `state`: works, old or gone,
