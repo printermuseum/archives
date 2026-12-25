@@ -1,0 +1,298 @@
+maker: ANTCLABS
+parts:
+- id: bltouch
+  name: BLTouch
+  group: probes
+  summary: A bed probe with a pin that a solenoid drops and a Hall sensor reads. It takes commands like a servo,
+    and many later probes copy its wiring.
+  known_by: '2015-11-11'
+  released_note: Date of a post about the BLTouch quoted on the ANTCLABS home page.
+  facts:
+  - label: Type
+    value: Retracting contact pin read by a Hall sensor
+    sources:
+    - ant-bltouch
+  - label: Connection
+    value: 'Emulates a servo: a control wire and a sensor wire'
+    sources:
+    - marlin-abl
+    - klipper-bltouch
+  - label: Bed surfaces
+    value: Any, the maker says
+    sources:
+    - ant-bltouch
+  - label: Repeatability
+    value: Standard deviation about 0.005 mm, by the maker
+    sources:
+    - ant-bltouch
+  files:
+  - title: BLTouch V3.1 page, manual and wiring
+    url: https://www.antclabs.com/bltouch-v3
+  software:
+  - name: Marlin BLTOUCH support
+    url: https://marlinfw.org/docs/features/auto_bed_leveling.html
+    by: community
+    state: works
+    note: Documented by Marlin (seen 2026-12-25).
+  - name: Klipper [bltouch]
+    url: https://github.com/Klipper3d/klipper/blob/master/docs/BLTouch.md
+    by: community
+    state: works
+    note: Documented by Klipper (seen 2026-12-25).
+  - name: OctoPrint-BLTouch
+    url: https://github.com/jneilliii/OctoPrint-BLTouch
+    by: community
+    state: works
+    note: Buttons for probe commands in OctoPrint. Last change 2026-06-20, 2 open issues (seen 2026-12-25).
+  - name: BLTouch-Tester
+    url: https://github.com/jmcharg/BLTouch-Tester
+    by: community
+    state: old
+    note: Arduino sketch to test a probe. Last change 2018-01-30, 0 open issues (seen 2026-12-25).
+  sources:
+  - ant-bltouch
+  - ant-home-2016
+  - marlin-abl
+  - klipper-bltouch
+  - m-creality-cr-10s-pro-cr10spro-old
+  - m-creality-cr-10s-pro-cr10spro-page
+  - m-creality-cr-x-pro-crxpro-old
+  - m-creality-ender-5-plus-wevolver-e5plus
+  - m-creality-ender-5-plus-creality-blog-e5
+  - m-craftunique-flow-idex-xl-3dpi-flow
+  - m-formbot-raptor-raptor-page
+  - m-formbot-raptor-2-raptor2-toms3d
+  - m-formbot-raptor-2-raptor2p-page
+  - m-formbot-t-rex-2-plus-pb-trex
+  - m-gcreate-gmax-1-5-plus-3dp-2016
+  - m-gcreate-gmax-1-5-plus-3dpi-2016
+  - m-gcreate-gmax-2-gc-2
+  - m-gcreate-gmax-2-pro-gc-pro
+  - m-gcreate-gmax-2-pro-3dpi-pro
+  - m-lulzbot-sidekick-289-sk289-sheet
+  - m-lulzbot-sidekick-289-sk-guide
+  - m-lulzbot-sidekick-747-sk747-sheet
+  - m-makergear-micro-micro-start
+  - m-matterhackers-pulse-shop-apr-2021
+  - m-matterhackers-pulse-xe-xe-2019
+  - m-matterhackers-pulse-dxe-dxe-2019
+  - m-matterhackers-pulse-hv-hv-2019
+  - m-rat-rig-v-core-3-shop-vc3
+  - m-sovol-sv03-sv03-page
+  - m-sovol-sv04-sv04-page
+  - m-tevo-little-monster-tv-lm
+  - m-tevo-little-monster-tdp-lm
+  - m-youin3d-pro-one-pro
+  used_in:
+  - creality/cr-10s-pro
+  - creality/cr-x-pro
+  - creality/ender-5-plus
+  - craftunique/flow-idex-xl
+  - formbot/raptor
+  - formbot/raptor-2
+  - formbot/raptor-2-plus
+  - formbot/t-rex-2-plus
+  - gcreate/gmax-1-5-plus
+  - gcreate/gmax-2
+  - gcreate/gmax-2-pro
+  - lulzbot/sidekick-289
+  - lulzbot/sidekick-747
+  - makergear/micro
+  - matterhackers/pulse
+  - matterhackers/pulse-xe
+  - matterhackers/pulse-dxe
+  - matterhackers/pulse-hv
+  - rat-rig/v-core-3
+  - sovol/sv03
+  - sovol/sv04
+  - tevo/little-monster
+  - youin3d/pro-one
+sources:
+- id: ant-bltouch
+  title: 'ANTCLABS: BLTouch'
+  url: https://www.antclabs.com/bltouch
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: marlin-abl
+  title: 'Marlin documentation: Automatic Bed Leveling'
+  url: https://marlinfw.org/docs/features/auto_bed_leveling.html
+  kind: community
+  note: Read 2026-12-25.
+- id: klipper-bltouch
+  title: 'Klipper documentation: BL-Touch'
+  url: https://raw.githubusercontent.com/Klipper3d/klipper/master/docs/BLTouch.md
+  kind: community
+  note: Read 2026-12-25.
+- id: ant-home-2016
+  title: ANTCLABS home page (archived 2016-04-22)
+  url: https://web.archive.org/web/20160422084436/http://www.antclabs.com:80/
+  kind: manufacturer
+  date: '2016-04-22'
+  note: The page quotes a post about the BLTouch dated 2015-11-11. Read 2026-12-25.
+- id: m-creality-cr-10s-pro-cr10spro-old
+  title: 'creality.com: CR-10S Pro V2 (archived)'
+  url: https://web.archive.org/web/20201003192925/https://creality.com/goods-detail/cr-10s-pro-v2-3d-printer
+  kind: manufacturer
+  date: '2020-10-03'
+  note: Source of the entry brands/creality/cr-10s-pro in this archive; not reopened.
+- id: m-creality-cr-10s-pro-cr10spro-page
+  title: 'creality.com: CR-10S Pro V2'
+  url: https://www.creality.com/products/cr-10s-pro-v2-3d-printer
+  kind: manufacturer
+  note: Source of the entry brands/creality/cr-10s-pro in this archive; not reopened.
+- id: m-creality-cr-x-pro-crxpro-old
+  title: 'creality.com: CR-X Pro (archived)'
+  url: https://web.archive.org/web/20220128201830/https://creality.com/goods-detail/cr-x-pro-3d-printer
+  kind: manufacturer
+  date: '2022-01-28'
+  note: Source of the entry brands/creality/cr-x-pro in this archive; not reopened.
+- id: m-creality-ender-5-plus-wevolver-e5plus
+  title: 'Wevolver: Creality Ender 5 Plus tech specs'
+  url: https://wevolver.com/specs/creality-ender-5-plus
+  kind: community
+  note: Source of the entry brands/creality/ender-5-plus in this archive; not reopened.
+- id: m-creality-ender-5-plus-creality-blog-e5
+  title: 'Creality: The Difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+  url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+  kind: manufacturer
+  note: Source of the entry brands/creality/ender-5-plus in this archive; not reopened.
+- id: m-craftunique-flow-idex-xl-3dpi-flow
+  title: '3D Printing Industry: CraftUnique introduces four CraftBot 3D printers for new Flow generation'
+  url: https://3dprintingindustry.com/news/craftunique-introduces-four-craftbot-3d-printers-for-new-flow-generation-164440/
+  kind: review
+  date: '2019-11-11'
+  note: Source of the entry brands/craftunique/flow-idex-xl in this archive; not reopened.
+- id: m-formbot-raptor-raptor-page
+  title: 'formbot3d.com: Raptor (archived)'
+  url: https://web.archive.org/web/20171102023947/https://formbot3d.com/formbot-raptor-400x400x500mm-big-3d-printer-with-bltouch-auto-bed-leveling_p0022.html
+  kind: manufacturer
+  date: '2017-11-02'
+  note: Source of the entry brands/formbot/raptor in this archive; not reopened.
+- id: m-formbot-raptor-2-raptor2-toms3d
+  title: 'Thomas Sanladerer: Vivedino Raptor 2 review'
+  url: https://toms3d.org/2020/02/12/vivedino-raptor-2-review/
+  kind: review
+  date: '2020-02-12'
+  note: Source of the entry brands/formbot/raptor-2 in this archive; not reopened.
+- id: m-formbot-raptor-2-raptor2p-page
+  title: 'formbot3d.com: Vivedino Raptor 2+ (archived)'
+  url: https://web.archive.org/web/20210623060514/https://www.formbot3d.com/vivedino-raptor-20-large-3d-printer-with-400x400x500mm-build-size-p0134.html
+  kind: manufacturer
+  date: '2021-06-23'
+  note: Source of the entry brands/formbot/raptor-2 in this archive; not reopened.
+- id: m-formbot-t-rex-2-plus-pb-trex
+  title: '3DPrintersBay: Formbot T-Rex 2+ (archived)'
+  url: https://web.archive.org/web/20180214170429/https://www.3dprintersbay.com/formbot-trex-3d-printer
+  kind: listing
+  date: '2018-02-14'
+  note: Source of the entry brands/formbot/t-rex-2-plus in this archive; not reopened.
+- id: m-gcreate-gmax-1-5-plus-3dp-2016
+  title: '3DPrint.com: gCreate Releases Updates for gMax 1.5+ and 1.5 XT+'
+  url: https://3dprint.com/130260/gcreate-releases-updates/
+  kind: review
+  date: '2016-04-19'
+  note: Source of the entry brands/gcreate/gmax-1-5-plus in this archive; not reopened.
+- id: m-gcreate-gmax-1-5-plus-3dpi-2016
+  title: '3D Printing Industry: gCreate Upgrades gMax 1.5+ Printer Series with New Heated Bed and More'
+  url: https://3dprintingindustry.com/news/gcreate-upgrades-gmax-1-5-printer-series-with-new-heated-bed-and-more-76241/
+  kind: review
+  date: '2016-04-13'
+  note: Source of the entry brands/gcreate/gmax-1-5-plus in this archive; not reopened.
+- id: m-gcreate-gmax-2-gc-2
+  title: 'gcreate.com: gMax 2 (archived)'
+  url: https://web.archive.org/web/20200813235443/https://www.gcreate.com/gmax-2
+  kind: manufacturer
+  date: '2020-08-13'
+  note: Source of the entry brands/gcreate/gmax-2 in this archive; not reopened.
+- id: m-gcreate-gmax-2-pro-gc-pro
+  title: 'gCreate: gMax 2 PRO'
+  url: https://info609631.wixsite.com/mysite-1/gmax-2-pro
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Source of the entry brands/gcreate/gmax-2-pro in this archive; not reopened.
+- id: m-gcreate-gmax-2-pro-3dpi-pro
+  title: '3D Printing Industry: gCreate launches gMax 2 PRO, specifications and pricing'
+  url: https://3dprintingindustry.com/news/gcreate-launches-new-large-format-gmax-2-pro-3d-printer-technical-specifications-and-pricing-208948/
+  kind: review
+  date: '2022-05-05'
+  note: Source of the entry brands/gcreate/gmax-2-pro in this archive; not reopened.
+- id: m-lulzbot-sidekick-289-sk289-sheet
+  title: SideKick 289 brochure v3
+  url: https://download.lulzbot.com/SideKick/Documents/SideKick%20289%20Brochure%20v3.pdf
+  kind: manufacturer
+  note: Source of the entry brands/lulzbot/sidekick-289 in this archive; not reopened.
+- id: m-lulzbot-sidekick-289-sk-guide
+  title: SideKick user guide
+  url: https://download.lulzbot.com/SideKick/Documents/SK_User_Guide.pdf
+  kind: manufacturer
+  date: '2022-02-09'
+  note: Source of the entry brands/lulzbot/sidekick-289 in this archive; not reopened.
+- id: m-lulzbot-sidekick-747-sk747-sheet
+  title: SideKick 747 brochure v3
+  url: https://download.lulzbot.com/SideKick/Documents/SideKick%20747%20Brochure%20v3.pdf
+  kind: manufacturer
+  note: Source of the entry brands/lulzbot/sidekick-747 in this archive; not reopened.
+- id: m-makergear-micro-micro-start
+  title: 'MakerGear: Micro Getting Started Guide (scratch)'
+  url: https://github.com/MakerGear/MakerGear_Micro/blob/0c49585834cc9efa770df9566b58d725a6f6af04/Guides/Built_From_Scratch/MICRO%20Getting%20Started%20Guide%20(scratch).pdf
+  kind: manufacturer
+  note: Source of the entry brands/makergear/micro in this archive; not reopened.
+- id: m-matterhackers-pulse-shop-apr-2021
+  title: 'MatterHackers shop: Pulse 3D Printer, Custom Pre-Assembled (archived 2021-04-13)'
+  url: https://web.archive.org/web/20210413112114/https://www.matterhackers.com/store/l/pulse-3d-printer/sk/MUY6R1P5?aff=7351
+  kind: manufacturer
+  date: '2021-04-13'
+  note: Source of the entry brands/matterhackers/pulse in this archive; not reopened.
+- id: m-matterhackers-pulse-xe-xe-2019
+  title: 'MatterHackers shop: Pulse XE (archived 2019-07-23)'
+  url: https://web.archive.org/web/20190723111123/https://www.matterhackers.com/store/l/pulse-xe-nylonx-3d-printer/sk/MFG0HF92
+  kind: manufacturer
+  date: '2019-07-23'
+  note: Source of the entry brands/matterhackers/pulse-xe in this archive; not reopened.
+- id: m-matterhackers-pulse-dxe-dxe-2019
+  title: 'MatterHackers shop: Pulse DXE, Dual Extrusion 3D Printer Bundle (archived 2019-08-07)'
+  url: https://web.archive.org/web/20190807225002/https://www.matterhackers.com/store/l/pulse-dxe-dual-extrusion-nylonx-3d-printer-bundle/sk/MTA2JNPM
+  kind: manufacturer
+  date: '2019-08-07'
+  note: Source of the entry brands/matterhackers/pulse-dxe in this archive; not reopened.
+- id: m-matterhackers-pulse-hv-hv-2019
+  title: 'MatterHackers shop: Pulse HV, High Output 3D Printer Bundle (archived 2019-08-21)'
+  url: https://web.archive.org/web/20190821054449/https://www.matterhackers.com/store/l/pulse-hv/sk/M542K7KQ
+  kind: manufacturer
+  date: '2019-08-21'
+  note: Source of the entry brands/matterhackers/pulse-hv in this archive; not reopened.
+- id: m-rat-rig-v-core-3-shop-vc3
+  title: 'Rat Rig shop: V-Core 3, default configuration'
+  url: https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/complete-kits/v-core3default.html
+  kind: manufacturer
+  date: '2021-07-04'
+  note: Source of the entry brands/rat-rig/v-core-3 in this archive; not reopened.
+- id: m-sovol-sv03-sv03-page
+  title: 'Sovol: SV03 shop page, with a table of the SV01, SV02 and SV03 (archived)'
+  url: https://web.archive.org/web/20201126124639/https://sovol3d.com/products/sv03
+  kind: manufacturer
+  date: '2020-11-26'
+  note: Source of the entry brands/sovol/sv03 in this archive; not reopened.
+- id: m-sovol-sv04-sv04-page
+  title: 'Sovol: SV04 invitation page (archived)'
+  url: https://web.archive.org/web/20210302040438/https://sovol3d.com/products/sv04
+  kind: manufacturer
+  date: '2021-03-02'
+  note: Source of the entry brands/sovol/sv04 in this archive; not reopened.
+- id: m-tevo-little-monster-tv-lm
+  title: 'TEVO: Little Monster page (archived)'
+  url: https://web.archive.org/web/20180531233006/http://tevo.cn:80/product/little-monster.php
+  kind: manufacturer
+  note: Source of the entry brands/tevo/little-monster in this archive; not reopened.
+- id: m-tevo-little-monster-tdp-lm
+  title: '3DPrint.com: TEVO Little Monster delta kit'
+  url: https://3dprint.com/159288/tevo-little-monster-delta-kit/
+  kind: review
+  date: '2016-12-20'
+  note: Source of the entry brands/tevo/little-monster in this archive; not reopened.
+- id: m-youin3d-pro-one-pro
+  title: 'RepRap wiki: YOUin3D pro one'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/YOUin3D_pro_one.md
+  kind: community
+  date: '2017-10-23'
+  note: Source of the entry brands/youin3d/pro-one in this archive; not reopened.

@@ -1,0 +1,39 @@
+maker: FYSETC
+parts:
+- id: mini-12864
+  name: FYSETC Mini 12864
+  group: displays
+  summary: A small graphic LCD with a knob and SD slot, in several versions with different backlights; common on
+    Klipper printers.
+  known_by: '2019-07-16'
+  facts:
+  - label: Versions
+    value: 1.2, 2.0 and 2.1; 2.1 has a NeoPixel backlight
+    sources:
+    - marlin-config
+  - label: Copies
+    value: BTT Mini 12864 V1.0 and V2.0 are treated as the 2.1
+    sources:
+    - marlin-config
+  software:
+  - name: Marlin FYSETC_MINI_12864 options
+    url: https://github.com/MarlinFirmware/Marlin
+    by: community
+    state: works
+    note: Listed in Configuration.h (seen 2026-12-25).
+  note: Whether FYSETC was the first to sell a Mini 12864 was not established.
+  sources:
+  - fysetc-wiki
+  - marlin-config
+sources:
+- id: marlin-config
+  title: 'Marlin: Configuration.h, branch 2.1.x'
+  url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/2.1.x/Marlin/Configuration.h
+  kind: source-code
+  note: Read 2026-12-25.
+- id: fysetc-wiki
+  title: 'FYSETC wiki: Mini12864 Panel (capture of 2019-07-16)'
+  url: https://web.archive.org/web/20190716132058/https://wiki.fysetc.com/Mini12864_Panel/
+  kind: manufacturer
+  date: '2019-07-16'
+  note: Only the capture date was used. Read 2026-12-25.

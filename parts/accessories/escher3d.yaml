@@ -1,0 +1,111 @@
+maker: Escher3D (David Crocker)
+parts:
+- id: mini-ir-height-sensor
+  name: Mini differential IR height sensor
+  group: probes
+  summary: A small infrared probe that compares the light from two LEDs to find a set height above the bed. Duet3D
+    sells it as the IR Probe.
+  aliases:
+  - Duet3D IR Probe
+  - dc42 IR probe
+  designer: David Crocker
+  known_by: '2015-05-08'
+  facts:
+  - label: Type
+    value: Differential modulated infrared, two LEDs
+    sources:
+    - dc42-ir
+    - duet-ir-docs
+  - label: Power
+    value: 5 V or 3.3 V, 20 mA at most
+    sources:
+    - dc42-ir
+  - label: Size
+    value: 24 x 18 x 10 mm
+    sources:
+    - dc42-ir
+  - label: Trigger height
+    value: 2.5 to 3.5 mm over glass on black paper
+    sources:
+    - dc42-ir
+  - label: Repeatability
+    value: About 0.01 mm, by the designer
+    sources:
+    - dc42-ir
+  files:
+  - title: STEP model and wiring, Duet3D documentation
+    url: https://docs.duet3d.com/Duet3D_hardware/Accessories/IR_Probe
+  sources:
+  - dc42-ir
+  - duet-ir-docs
+- id: paneldue
+  name: PanelDue
+  group: displays
+  summary: A colour touch screen for Duet boards that talks to the printer over two serial wires.
+  designer: David Crocker
+  known_by: '2014-11-25'
+  facts:
+  - label: Screen
+    value: 4.3, 5 or 7 inch resistive touch TFT
+    sources:
+    - dc42-paneldue
+    - duet-paneldue
+  - label: Connection
+    value: 5 V power and a 3.3 V serial pair
+    sources:
+    - duet-paneldue
+  - label: Firmware support
+    value: RepRapFirmware; also used with RADDS
+    sources:
+    - dc42-paneldue
+  software:
+  - name: PanelDueFirmware
+    url: https://github.com/Duet3D/PanelDueFirmware
+    by: maker
+    state: works
+    note: Last change 2026-07-07, 13 open issues (seen 2026-12-25).
+  - name: PanelDue (David Crocker)
+    url: https://github.com/dc42/PanelDue
+    by: maker
+    state: works
+    note: Last change 2026-11-27, 0 open issues (seen 2026-12-25).
+  - name: PanelDueSplashMaker
+    url: https://github.com/frank26080115/PanelDueSplashMaker
+    by: community
+    state: old
+    note: Last change 2019-04-17, 0 open issues (seen 2026-12-25).
+  sources:
+  - dc42-paneldue
+  - duet-paneldue
+  - m-ultibots-d300vs-plus-d300p-repo
+  used_in:
+  - ultibots/d300vs-plus
+sources:
+- id: dc42-ir
+  title: 'David Crocker: Mini height sensor board'
+  url: https://miscsolutions.wordpress.com/mini-height-sensor-board/
+  kind: manufacturer
+  date: '2015-05-08'
+  note: The date is the page date. Read 2026-12-25.
+- id: duet-ir-docs
+  title: 'Duet3D documentation: IR Probe'
+  url: https://docs.duet3d.com/Duet3D_hardware/Accessories/IR_Probe
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: dc42-paneldue
+  title: 'David Crocker: PanelDue for 3D printers'
+  url: https://miscsolutions.wordpress.com/paneldue/
+  kind: manufacturer
+  date: '2014-11-25'
+  note: The date is the page date. Read 2026-12-25.
+- id: duet-paneldue
+  title: 'Duet3D documentation: PanelDue'
+  url: https://docs.duet3d.com/Duet3D_hardware/Accessories/PanelDue
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: m-ultibots-d300vs-plus-d300p-repo
+  title: 'GitHub: Verohomie/D300VS-PLUS'
+  url: https://github.com/Verohomie/D300VS-PLUS/tree/afd24963ac5b079092922d80f7c8ae78d3274d67
+  kind: source-code
+  date: '2018-11-08'
+  note: Source of the entry brands/ultibots/d300vs-plus in this archive; not reopened.

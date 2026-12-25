@@ -1,0 +1,73 @@
+maker: Pandapi3D (markniu)
+parts:
+- id: bdsensor
+  name: BDsensor (Bed Distance sensor)
+  group: probes
+  summary: A very small eddy current probe on two ordinary pins that works with Marlin and Klipper.
+  known_by: '2022-05-18'
+  released_note: Date the repository was created; the hardware table starts in June 2022.
+  facts:
+  - label: Connection
+    value: Any two GPIO pins (software I2C)
+    sources:
+    - bd-readme
+  - label: Weight
+    value: 1.5 g
+    sources:
+    - bd-readme
+  - label: Versions
+    value: BDsensor VA 2022, VB 2023, BDsensorM 2024
+    sources:
+    - bd-readme
+  software:
+  - name: Firmware and modules
+    url: https://github.com/markniu/Bed_Distance_sensor
+    by: maker
+    state: works
+    note: Last change 2026-12-20, 118 open issues (seen 2026-12-25).
+  sources:
+  - bd-repo
+  - bd-readme
+- id: bdwidth
+  name: bdwidth sensor
+  group: filament-sensors
+  summary: An optical sensor that reads both the width and the movement of filament.
+  known_by: '2024-12-11'
+  released_note: Date the repository was created.
+  facts:
+  - label: Does
+    value: Width measurement, and pause on jam or runout
+    sources:
+    - bdw-readme
+  software:
+  - name: bdwidth
+    url: https://github.com/markniu/bdwidth
+    by: maker
+    state: works
+    note: Last change 2026-11-22, 7 open issues (seen 2026-12-25).
+  sources:
+  - bdw-repo
+  - bdw-readme
+sources:
+- id: bd-readme
+  title: BDsensor README
+  url: https://raw.githubusercontent.com/markniu/Bed_Distance_sensor/new/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: bd-repo
+  title: 'GitHub: markniu/Bed_Distance_sensor'
+  url: https://github.com/markniu/Bed_Distance_sensor
+  kind: source-code
+  date: '2022-05-18'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: bdw-readme
+  title: bdwidth README
+  url: https://raw.githubusercontent.com/markniu/bdwidth/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: bdw-repo
+  title: 'GitHub: markniu/bdwidth'
+  url: https://github.com/markniu/bdwidth
+  kind: source-code
+  date: '2024-12-11'
+  note: The date is the day the repository was created. Read 2026-12-25.
