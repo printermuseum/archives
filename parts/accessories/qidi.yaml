@@ -1,0 +1,53 @@
+maker: QIDI
+parts:
+- id: qidi-box
+  name: QIDI Box
+  group: multi-material
+  summary: A four-spool box that also dries filament, sold as an option for QIDI printers.
+  known_by: '2025-10-02'
+  facts:
+  - label: Filaments
+    value: Four per box
+    sources:
+    - q2-nbc
+  - label: Drying
+    value: Dries while printing
+    sources:
+    - q2-tom
+  used_in:
+  - qidi/q2
+  note: Tom's Hardware reported on 2025-11-07 that the box it was sent failed at filament changes because of friction in the
+    path.
+  software:
+  - name: Happy Hare (Klipper MMU driver)
+    url: https://github.com/moggieuk/Happy-Hare
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: Qidi-Q2-Box-Happy-Hare (setup for the Q2)
+    url: https://github.com/53Aries/Qidi-Q2-Box-Happy-Hare
+    by: community
+    state: works
+    note: Last push 2025-12-16 (GitHub, seen 2026-12-25).
+  sources:
+  - q2-nbc
+  - q2-tom
+  - hh-readme
+sources:
+- id: q2-nbc
+  title: 'Notebookcheck: Qidi Q2 multicolor 3D printer'
+  url: https://www.notebookcheck.net/Qidi-Q2-Multicolor-3D-printer-features-air-filter-and-promises-perfect-first-layers.1129839.0.html
+  kind: review
+  date: '2025-10-02'
+  note: Read 2026-12-25.
+- id: q2-tom
+  title: 'Tom''s Hardware: QIDI Q2 Combo review'
+  url: https://www.tomshardware.com/3d-printing/qidi-q2-combo-review
+  kind: review
+  date: '2025-11-07'
+  note: Read 2026-12-25.
+- id: hh-readme
+  title: Happy Hare README
+  url: https://github.com/moggieuk/Happy-Hare
+  kind: source-code
+  note: Lists the units it supports. Read 2026-12-25.

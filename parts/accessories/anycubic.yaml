@@ -1,0 +1,112 @@
+maker: Anycubic
+parts:
+- id: ace-pro
+  name: Anycubic Color Engine Pro (ACE Pro)
+  group: multi-material
+  summary: A four-spool box that feeds one nozzle and dries the filament.
+  aliases:
+  - ACE Pro
+  released: '2024-04-22'
+  released_note: Announced with the Kobra 3 Combo.
+  facts:
+  - label: Filaments
+    value: Four per unit, eight with two units
+    sources:
+    - s1-nbc
+    - k3-3dpi
+  - label: Drying
+    value: Built in
+    sources:
+    - k3-3dpi
+  - label: Price
+    value: Kobra 3 Combo with ACE Pro US$549 list
+    sources:
+    - k3-3dpi
+  used_in:
+  - anycubic/kobra-3
+  - anycubic/kobra-s1
+  software:
+  - name: ValgACE (Klipper driver)
+    url: https://github.com/agrloki/ValgACE
+    by: community
+    state: works
+    note: Last push 2026-10-16 (GitHub, seen 2026-12-25).
+  - name: ACEPRO driver (Kobra S1, Sovol SV08 base)
+    url: https://github.com/Kobra-S1/ACEPRO
+    by: community
+    state: works
+    note: Last push 2026-12-19 (GitHub, seen 2026-12-25).
+  - name: ACEPROSV08 (Sovol SV08 and other Klipper printers)
+    url: https://github.com/szkrisz/ACEPROSV08
+    by: community
+    state: old
+    note: Last push 2025-09-28 (GitHub, seen 2026-12-25).
+  - name: DuckACE
+    url: https://github.com/utkabobr/DuckACE
+    by: community
+    state: old
+    note: Last push 2025-03-14 (GitHub, seen 2026-12-25).
+  - name: ACEResearch (protocol notes)
+    url: https://github.com/printers-for-people/ACEResearch
+    by: community
+    state: works
+    note: Last push 2025-11-14 (GitHub, seen 2026-12-25).
+  - name: OrcaSlicer
+    url: https://github.com/OrcaSlicer/OrcaSlicer
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - k3-3dpi
+  - s1-nbc
+- id: ace-2-pro
+  name: Anycubic ACE 2 Pro
+  group: multi-material
+  summary: The second ACE box, with drying up to 65 C and up to four units for 16 filaments.
+  known_by: '2026-04-19'
+  based_on:
+  - name: Anycubic Color Engine Pro
+    part: anycubic/ace-pro
+    sources:
+    - ace2-nbc
+  facts:
+  - label: Filaments
+    value: Up to 16 with several units
+    sources:
+    - ace2-nbc
+  - label: Drying
+    value: Up to 149 F (65 C)
+    sources:
+    - ace2-nbc
+  software:
+  - name: ace2k (open replacement firmware, turns the unit into a Klipper MCU)
+    url: https://github.com/tobecwb/ace2k
+    by: community
+    state: works
+    note: Last push 2026-12-05 (GitHub, seen 2026-12-25).
+  - name: ace2k-u1 (Snapmaker U1 adapter)
+    url: https://github.com/tobecwb/ace2k-u1
+    by: community
+    state: works
+    note: Last push 2026-12-01 (GitHub, seen 2026-12-25).
+  sources:
+  - ace2-nbc
+sources:
+- id: k3-3dpi
+  title: '3D Printing Industry: Anycubic unveils its new Kobra 3 Combo'
+  url: https://3dprintingindustry.com/news/anycubic-unveils-its-new-kobra-3-combo-and-photon-mono-m7-pro-3d-printers-229880/
+  kind: review
+  date: '2024-04-22'
+  note: Read 2026-12-25.
+- id: s1-nbc
+  title: 'Notebookcheck: Anycubic Kobra S1 Combo founder''s price and availability'
+  url: https://www.notebookcheck.net/Anycubic-Kobra-S1-Combo-Founder-s-Price-and-availability-revealed.937621.0.html
+  kind: review
+  date: '2024-12-27'
+  note: Read 2026-12-25.
+- id: ace2-nbc
+  title: 'Notebookcheck: Anycubic Kobra S1 ACE 2 Pro launches'
+  url: https://www.notebookcheck.net/Anycubic-Kobra-S1-ACE-2-Pro-3D-printer-launches-with-16-colors-filament-drying-and-discount.1277337.0.html
+  kind: review
+  date: '2026-04-19'
+  note: Read 2026-12-25.
