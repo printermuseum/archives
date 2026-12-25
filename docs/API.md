@@ -28,6 +28,7 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | `compare.json` | Every comparable field of every machine, for compare tables without N requests. |
 | `software.json` | Firmware, software and open hardware projects copied into the printermuseum organisation, by group. |
 | `coverage.json` | Dated posts and videos about 3D printers by eight authors, oldest first, each linked to the printers it covers. |
+| `parts.json` | Boards, hotends and extruders. `designs` lists a board's design files with full addresses (picture, 3D model, KiCad board, schematics, files), from `parts/designs.json`. `model` and `picture` are null while a part still has no 3D model. Each part also has a page at `parts/{kind}/{maker}/{id}/`, with `index.md`. |
 | `search.json` | A compact index (brands, machines, files, mods) for client-side search. |
 | `../../llms.txt`, `../../printers.md` | For AI assistants: how to use the archive, and a list of all printers. Every printer, brand and parts page also has a Markdown version at `index.md`. |
 | `schema/` | The data schemas and the API contract schemas. |
@@ -81,6 +82,14 @@ joints so the axes move), `complete` (also fasteners, belts, wiring and official
 measurements). `official` is true when the model was made from the maker's own CAD; otherwise `checked` says who compared
 it with a real machine, or is null. CAD entries in `files` carry `cad_origin` and `cad_check` the same way (`docs/cad.md`).
 The links directly on `model` are those of the first version.
+
+## Badges
+
+Files, model versions and part links carry `badge`: `{kind, label}` or null. `official` ("Official source"): the maker's
+own file (`cad_origin: official`, or an address on the maker's site or GitHub organisation, from the brand's `official`
+and `repo` links). `ours` ("Built by us …"): our .sc, STEP and conversions. `community`: somebody else's. Show the label.
+
+`model.viewers[]` (`{title, url, size_mb, credit, note}`) are web viewers to put in an iframe after a click.
 
 ## Versioning rules
 
