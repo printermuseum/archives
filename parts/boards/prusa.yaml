@@ -1,107 +1,719 @@
 maker: Prusa Research
 about: The MK2 and MK3 printers used boards by UltiMachine. The Einsy RAMBo was developed together and is listed there.
 parts:
-  - id: buddy
-    name: Buddy
-    summary: Prusa's own 32-bit board. It took over from the 8-bit boards made with UltiMachine.
-    released: '2019-10-12'
-    released_note: Announced with the Original Prusa MINI. The design files were published on 11 December 2019.
-    facts:
-      - label: Processor
-        value: STM32
-        sources:
-          - prusa-mini
-      - label: Drivers
-        value: TMC2209, soldered on
-        sources:
-          - prusa-mini
-      - label: Network
-        value: Ethernet, Wi-Fi as an extra
-        sources:
-          - prusa-mini
-    open: full
-    licence: CC BY-SA
-    files:
-      - title: 'GitHub: prusa3d/Buddy-board-MINI-PCB'
-        url: https://github.com/prusa3d/Buddy-board-MINI-PCB
-        note: KiCad files for version 1.0.0.
-    used_in:
-      - prusa/mini
-      - prusa/mini-plus
+- id: buddy
+  name: Buddy
+  summary: Prusa's own 32-bit board. It took over from the 8-bit boards made with UltiMachine.
+  released: '2019-10-12'
+  released_note: Announced with the Original Prusa MINI. The design files were published on 11 December 2019.
+  facts:
+  - label: Processor
+    value: STM32
     sources:
-      - prusa-mini
-      - prusa-buddy
-  - id: xbuddy
-    name: xBuddy
-    summary: The 32-bit board of the MK4 and Core One. Prusa publishes its circuit, but no board files were found.
-    released: 2023-03
-    released_note: Month of the MK4. The published drawing is revision 44, dated 31 August 2023.
-    based_on:
-      - name: Buddy
-        part: prusa/buddy
-        note: By name and firmware.
-        sources:
-          - prusa-xbuddy
-    facts:
-      - label: Processor
-        value: STM32F427
-        sources:
-          - prusa-xbuddy
-    open: partial
-    licence: CC BY-SA 4.0
-    files:
-      - title: 'Prusa: xBuddy circuit diagram (PDF)'
-        url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf
-    used_in:
-      - prusa/mk4
-      - prusa/mk4s
-      - prusa/core-one
+    - prusa-mini
+  - label: Drivers
+    value: TMC2209, soldered on
     sources:
-      - prusa-xbuddy
-  - id: xlbuddy
-    name: XLBuddy, Sandwich and Dwarf
-    summary: A set of boards for a printer with up to five heads. Each head has its own Dwarf board with a processor and
-      driver, so the main board only sends orders.
-    released: '2022-11-10'
-    released_note: Date Prusa first showed the boards.
-    based_on:
-      - name: Buddy
-        part: prusa/buddy
-        note: By name and firmware.
-        sources:
-          - prusa-xl
-    facts:
-      - label: Boards
-        value: XLBuddy main board, Sandwich hub, Splitter for three to five heads, one Dwarf on each head
-        sources:
-          - prusa-xl
-    open: unknown
-    used_in:
-      - prusa/xl
-    note: No circuit diagram was found.
+    - prusa-mini
+  - label: Network
+    value: Ethernet, Wi-Fi as an extra
     sources:
-      - prusa-xl
-sources:
-  - id: prusa-mini
-    title: 'Prusa blog: Original Prusa MINI announcement'
-    url: https://blog.prusa3d.com/original-prusa-mini-is-here-smart-and-compact-3d-printer_30887/
-    kind: manufacturer
-    date: '2019-10-12'
-    note: Read 2026-12-24.
-  - id: prusa-buddy
-    title: 'GitHub: prusa3d/Buddy-board-MINI-PCB, README, file list and dates'
+    - prusa-mini
+  open: full
+  licence: CC BY-SA
+  files:
+  - title: 'GitHub: prusa3d/Buddy-board-MINI-PCB'
     url: https://github.com/prusa3d/Buddy-board-MINI-PCB
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: prusa-xbuddy
-    title: 'Prusa: xBuddy circuit diagram, revision 44 (PDF)'
+    note: KiCad files for version 1.0.0.
+  used_in:
+  - prusa/mini
+  - prusa/mini-plus
+  sources:
+  - prusa-mini
+  - prusa-buddy
+- id: xbuddy
+  name: xBuddy
+  summary: The 32-bit board of the MK4 and Core One. Prusa publishes its circuit, but no board files were found.
+  released: 2023-03
+  released_note: Month of the MK4. The published drawing is revision 44, dated 31 August 2023.
+  based_on:
+  - name: Buddy
+    part: prusa/buddy
+    note: By name and firmware.
+    sources:
+    - prusa-xbuddy
+  facts:
+  - label: Processor
+    value: STM32F427
+    sources:
+    - prusa-xbuddy
+  open: partial
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'Prusa: xBuddy circuit diagram (PDF)'
     url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf
-    kind: manufacturer
-    date: '2023-08-31'
-    note: Read 2026-12-24.
-  - id: prusa-xl
-    title: 'Prusa blog: XL update 2, a closer look at the electronics'
-    url: https://blog.prusa3d.com/xl-update-2-more-timelapses-a-closer-look-at-the-electronics-nextruder-news-and-schedule-update_72475/
-    kind: manufacturer
-    date: '2022-11-10'
-    note: Read 2026-12-24.
+  used_in:
+  - prusa/mk4
+  - prusa/mk4s
+  - prusa/core-one
+  sources:
+  - prusa-xbuddy
+- id: xlbuddy
+  name: XLBuddy, Sandwich and Dwarf
+  summary: A set of boards for a printer with up to five heads. Each head has its own Dwarf board with a processor and driver,
+    so the main board only sends orders.
+  released: '2022-11-10'
+  released_note: Date Prusa first showed the boards.
+  based_on:
+  - name: Buddy
+    part: prusa/buddy
+    note: By name and firmware.
+    sources:
+    - prusa-xl
+  facts:
+  - label: Boards
+    value: XLBuddy main board, Sandwich hub, Splitter for three to five heads, one Dwarf on each head
+    sources:
+    - prusa-xl
+  open: unknown
+  used_in:
+  - prusa/xl
+  note: No circuit diagram was found.
+  sources:
+  - prusa-xl
+- id: mini-heatbed
+  name: MINI heated bed
+  group: add-ons
+  summary: The heated bed board of the MINI.
+  known_by: '2019-12-10'
+  released_note: Date of the first commit.
+  facts:
+  - label: Revision
+    value: 03b
+    sources:
+    - gh-minibed
+  used_in:
+  - prusa/mini
+  - prusa/mini-plus
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/Heatbed-Mini-PCB'
+    url: https://github.com/prusa3d/Heatbed-Mini-PCB/tree/caf21fa4cf6787e5e4d38803f35a03c61a7a5d5a
+    note: KiCad and STEP.
+  sources:
+  - gh-minibed
+- id: mk3-power-panic
+  name: MK3 power panic board
+  group: add-ons
+  summary: A small board on the mains side of the power supply that reports a power cut to the printer.
+  known_by: '2017-12-01'
+  released_note: Date of the first commit.
+  facts:
+  - label: Versions
+    value: Revision 04, and one for the Delta PMZ-24V240WDAL supply
+    sources:
+    - gh-pp
+  used_in:
+  - prusa/mk3
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/MK3_Power_Panic'
+    url: https://github.com/prusa3d/MK3_Power_Panic/tree/1e06b5bda71ce04e9e037d47f6e5a86c51d3d358
+    note: KiCad.
+  sources:
+  - gh-pp
+- id: laser-filament-sensor-board
+  name: Laser filament sensor board
+  group: add-ons
+  summary: The board of the MK3 optical filament sensor, which detects filament and its movement.
+  known_by: '2017-12-01'
+  released_note: Date of the first commit.
+  facts:
+  - label: Sensor
+    value: PixArt PAT9125EL, 850 nm
+    sources:
+    - gh-laser
+  - label: Revisions
+    value: 02 and 02e
+    sources:
+    - gh-laser
+  used_in:
+  - prusa/mk3
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/PRUSA_Laser_filament_sensor'
+    url: https://github.com/prusa3d/PRUSA_Laser_filament_sensor/tree/b1083ae588b8c3baaa18a6c739257f3e0e32fd73
+    note: KiCad.
+  sources:
+  - gh-laser
+- id: ir-filament-sensor-board
+  name: IR filament sensor board
+  group: add-ons
+  summary: 'The board of the infrared filament sensor that replaced the laser one: an optical fork that a lever moves through.'
+  known_by: '2019-02-13'
+  released_note: Date of the first commit.
+  facts:
+  - label: Sensor
+    value: EE-SX1103 optical fork
+    sources:
+    - gh-ir
+  - label: Revisions
+    value: 0.1b, 0.4 and 0.4.1
+    sources:
+    - gh-ir
+  used_in:
+  - prusa/mk3s
+  - prusa/mk3s-plus
+  - prusa/mini
+  - prusa/mini-plus
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/MKxS-IR-sensor'
+    url: https://github.com/prusa3d/MKxS-IR-sensor/tree/6149b2daee65499d4f3bb7bbfa19146cbbe1c016
+    note: KiCad and STEP.
+  sources:
+  - gh-ir
+- id: mmu1-multiplexer
+  name: MMU1 stepper switch
+  group: add-ons
+  summary: The multiplexer of the first Multi Material upgrade. It passes one stepper driver output to one of four extruder
+    motors.
+  known_by: '2017-10-27'
+  released_note: Date of the first commit; the upgrade itself was announced in 2016.
+  facts:
+  - label: Outputs
+    value: Four motors, E0 to E3
+    sources:
+    - gh-mux
+  - label: Revision
+    value: '0.4'
+    sources:
+    - gh-mux
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/MK2mm_Stepper_switch'
+    url: https://github.com/prusa3d/MK2mm_Stepper_switch/tree/de7dd816b00a412b2f5aa74fabf11524aea055ff
+    note: KiCad.
+  sources:
+  - gh-mux
+- id: mm-control-2
+  name: MM control board (MMU2)
+  group: add-ons
+  summary: The controller board of the Multi Material Upgrade 2.0.
+  known_by: '2018-08-30'
+  released_note: Date of the first commit.
+  facts:
+  - label: Processor
+    value: ATmega32U4
+    sources:
+    - gh-mm2
+  - label: Drivers
+    value: TMC2130
+    sources:
+    - gh-mm2
+  - label: Revision
+    value: '03'
+    sources:
+    - gh-mm2
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/MM-control-2.0'
+    url: https://github.com/prusa3d/MM-control-2.0/tree/289a0a294250aa60c8f56f0c21346050669f8b6f
+    note: KiCad, STEP, parts list.
+  sources:
+  - gh-mm2
+- id: cw1-controller
+  name: CW1 controller board
+  summary: The main board of the Original Prusa CW1 washing and curing machine.
+  known_by: '2019-09-19'
+  released_note: Date the files were published.
+  facts:
+  - label: Processor
+    value: ATmega32U4
+    sources:
+    - gh-cwc
+  - label: Drivers
+    value: TMC2130, LT3476 LED driver
+    sources:
+    - gh-cwc
+  - label: Revision
+    value: 04c
+    sources:
+    - gh-cwc
+  used_in:
+  - Original Prusa CW1
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/CW-CONTROLLER-PCB'
+    url: https://github.com/prusa3d/CW-CONTROLLER-PCB/tree/29111fea5d88dfc4919158025a548def8b5351a3
+    note: KiCad and STEP.
+  sources:
+  - gh-cwc
+- id: cw1-led
+  name: CW1 UV LED boards
+  group: add-ons
+  summary: The UV light boards of the CW1.
+  known_by: '2019-09-19'
+  facts:
+  - label: LEDs
+    value: 14 footprints for LTPL-C034UVH405 405 nm LEDs across the panel
+    sources:
+    - gh-cwl
+  - label: Revision
+    value: 01c
+    sources:
+    - gh-cwl
+  used_in:
+  - Original Prusa CW1
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/CW-01-LED-PCB'
+    url: https://github.com/prusa3d/CW-01-LED-PCB/tree/a1ddcdea939691d0286e931c5165d8fe18d3e812
+    note: KiCad and STEP.
+  sources:
+  - gh-cwl
+- id: sl1-controller
+  name: SL1 motion controller board
+  summary: The board that drives the tilt and tower motors and the UV LED of the SL1. A separate A64 computer board runs the
+    screens.
+  known_by: '2019-09-19'
+  facts:
+  - label: Processor
+    value: ATmega32U4
+    sources:
+    - gh-slc
+  - label: Drivers
+    value: TMC2130, LT3476 LED driver
+    sources:
+    - gh-slc
+  - label: Revision
+    value: 06c
+    sources:
+    - gh-slc
+  used_in:
+  - prusa/sl1
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/SL-CONTROLLER-PCB'
+    url: https://github.com/prusa3d/SL-CONTROLLER-PCB/tree/0bc445dc30f88cf123082e117f293fcb090467ef
+    note: KiCad and STEP.
+  sources:
+  - gh-slc
+  - help-a64
+- id: prusa64
+  name: PrusA64 (SL1 computer)
+  group: computers
+  summary: The computer board of the SL1, with an Allwinner A64 ARM processor that also drives both screens.
+  facts:
+  - label: Processor
+    value: A64, ARM
+    sources:
+    - help-a64
+  open: unknown
+  used_in:
+  - prusa/sl1
+  note: No board files were found.
+  sources:
+  - help-a64
+- id: sl1-led
+  name: SL1 UV LED board
+  group: add-ons
+  summary: The UV light source of the SL1.
+  known_by: '2019-09-19'
+  facts:
+  - label: LEDs
+    value: 15 footprints for LTPL-C034UVH405 405 nm LEDs
+    sources:
+    - gh-sll
+  - label: Revision
+    value: 02c
+    sources:
+    - gh-sll
+  used_in:
+  - prusa/sl1
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/SL-LED-PCB'
+    url: https://github.com/prusa3d/SL-LED-PCB/tree/7e72ee983a768a46e72a2bb2b221f4beeb102798
+    note: KiCad and STEP.
+  sources:
+  - gh-sll
+- id: sl1-usb
+  name: SL1 USB and power button board
+  group: add-ons
+  summary: The front board of the SL1 with the USB socket and the lit power button.
+  known_by: '2019-09-19'
+  facts:
+  - label: Revision
+    value: '02'
+    sources:
+    - gh-slu
+  used_in:
+  - prusa/sl1
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/SL-USB-PCB'
+    url: https://github.com/prusa3d/SL-USB-PCB/tree/7702bd8366c01806e8ce98d8a39713482988333f
+    note: KiCad and STEP.
+  sources:
+  - gh-slu
+- id: sl1-power-supply
+  name: SL1 power supply board
+  group: add-ons
+  summary: The mains power board of the SL1, with inlet, switch and supply module.
+  known_by: '2019-09-20'
+  facts:
+  - label: Module
+    value: IRM-60-48 converter footprint
+    sources:
+    - gh-slp
+  - label: Revision
+    value: 1.4.1
+    sources:
+    - gh-slp
+  used_in:
+  - prusa/sl1
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/SL-PS-PCB'
+    url: https://github.com/prusa3d/SL-PS-PCB/tree/79dd35cac994cac26f43ace8532edda7c9983b15
+    note: KiCad and STEP.
+  sources:
+  - gh-slp
+- id: ir-mh-sensor
+  name: IR-MH sensor board
+  group: add-ons
+  summary: A reflective infrared sensor board that Prusa published with the SL1 and CW1 boards.
+  known_by: '2019-09-19'
+  facts:
+  - label: Sensor
+    value: TCRT5000L with an LMV321 amplifier
+    sources:
+    - gh-irmh
+  - label: Revision
+    value: '02'
+    sources:
+    - gh-irmh
+  note: The repository does not say which machine uses it.
+  open: full
+  licence: CC BY-SA 4.0
+  files:
+  - title: 'GitHub: prusa3d/IR-MH-sensor-PCB'
+    url: https://github.com/prusa3d/IR-MH-sensor-PCB/tree/bc212a1b6aeff2ab9bf600c770871f0a7407d54a
+    note: KiCad and STEP.
+  sources:
+  - gh-irmh
+- id: loveboard
+  name: LoveBoard
+  group: toolhead-boards
+  summary: The breakout board on the Nextruder that collects its cables and links them to the xBuddy board.
+  facts:
+  - label: Connects
+    value: One main cable to the xBuddy
+    sources:
+    - help-xb
+  open: partial
+  used_in:
+  - prusa/mk4
+  - prusa/mk4s
+  - prusa/core-one
+  - prusa/core-one-l
+  files:
+  - title: 'Prusa: LoveBoard circuit diagram, revision 38 (PDF)'
+    url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-MK4-LoveBoard-38.pdf
+  sources:
+  - help-xb
+  - open
+- id: xlcd
+  name: xLCD
+  group: screens
+  summary: The colour screen board of the 32-bit printers, with its own connector for accessories.
+  facts:
+  - label: Accessory pins
+    value: 3.3 V, 5 V, one open-drain output and I2C on connector P1
+    sources:
+    - help-acc
+  open: partial
+  used_in:
+  - prusa/mk4
+  - prusa/mk4s
+  - prusa/xl
+  - prusa/core-one
+  - prusa/core-one-l
+  files:
+  - title: 'Prusa: xLCD circuit diagram, revision 29 (PDF)'
+    url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-XL-MKx-xLCD-29.pdf
+  sources:
+  - help-acc
+  - open
+- id: xbuddy-extension
+  name: xBuddy extension board
+  group: add-ons
+  summary: An added board next to the xBuddy in the enclosed CORE One machines. Prusa publishes its circuit diagram.
+  open: partial
+  used_in:
+  - prusa/core-one
+  - prusa/core-one-l
+  files:
+  - title: 'Prusa: xBuddy extension circuit diagram, revision 06 (PDF)'
+    url: https://www.prusa3d.com/downloads/Electronics_drawings/MK4-xBuddyExtension-06.pdf
+  sources:
+  - open
+- id: dwarf
+  name: Dwarf
+  group: toolhead-boards
+  summary: The toolhead board of the XL, with its own processor and Trinamic driver, two buttons and a status light. One per
+    head.
+  known_by: '2022-11-10'
+  facts:
+  - label: Parts
+    value: Own CPU, Trinamic driver, status LED, two buttons
+    sources:
+    - blog-xl2
+  open: unknown
+  used_in:
+  - prusa/xl
+  - prusa/xl-plus
+  note: Prusa's open-source page showed the Dwarf schematic as still to come.
+  sources:
+  - blog-xl2
+  - open
+- id: modular-bed
+  name: XL modular bed board
+  group: add-ons
+  summary: The controller under the XL heated bed. It drives each tile of the bed and takes orders from the XLBuddy.
+  known_by: '2022-11-10'
+  open: unknown
+  used_in:
+  - prusa/xl
+  - prusa/xl-plus
+  note: Schematic marked as still to come on Prusa's open-source page.
+  sources:
+  - blog-xl2
+  - open
+- id: nfc-antenna
+  name: NFC antenna
+  group: add-ons
+  summary: A passive antenna that lets a phone write Wi-Fi details to the NFC chip on the xBuddy board.
+  facts:
+  - label: Connects
+    value: Cable to the antenna connector on the xBuddy
+    sources:
+    - help-nfc
+  open: unknown
+  used_in:
+  - prusa/mk4s
+  - prusa/core-one
+  sources:
+  - help-nfc
+  - help-35s
+- id: gpio-hackerboard
+  name: GPIO Hackerboard
+  group: add-ons
+  summary: An optional board on the I2C port of the xBuddy that adds eight pins which G-code can set and read.
+  facts:
+  - label: Pins
+    value: '8, open drain: 0-3 outputs, 4-7 inputs or outputs'
+    sources:
+    - help-gpio
+  - label: Connects
+    value: I2C port of the xBuddy
+    sources:
+    - shop-gpio
+  - label: Price
+    value: US$14.49 on 2026-12-25
+    sources:
+    - shop-gpio
+  - label: Needs
+    value: Firmware 6.2.0-alpha1 or newer
+    sources:
+    - help-gpio
+  open: partial
+  files:
+  - title: 'Prusa: GPIO circuit diagram, revision 02 (PDF)'
+    url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-MK4-Gpio-02-(BOM05).pdf
+  - title: 'Printables: GPIO Hackerboard'
+    url: https://www.printables.com/model/1128260-prusa-gpio-hackerboard
+  sources:
+  - help-gpio
+  - shop-gpio
+  - open
+- id: enclosure-basic-board
+  name: Enclosure Basic Board
+  group: add-ons
+  summary: The power and control board for the add-ons of the Original Prusa Enclosure, such as the filtration fan and the
+    LED strip.
+  facts:
+  - label: Price
+    value: US$37.99 with power supply on 2026-12-25
+    sources:
+    - shop-basic
+  open: partial
+  files:
+  - title: 'Prusa: enclosure electronics diagram (PDF)'
+    url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-MKx-EncosureBasic-09-1.pdf
+  sources:
+  - shop-basic
+  - open
+sources:
+- id: prusa-mini
+  title: 'Prusa blog: Original Prusa MINI announcement'
+  url: https://blog.prusa3d.com/original-prusa-mini-is-here-smart-and-compact-3d-printer_30887/
+  kind: manufacturer
+  date: '2019-10-12'
+  note: Read 2026-12-24.
+- id: prusa-buddy
+  title: 'GitHub: prusa3d/Buddy-board-MINI-PCB, README, file list and dates'
+  url: https://github.com/prusa3d/Buddy-board-MINI-PCB
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: prusa-xbuddy
+  title: 'Prusa: xBuddy circuit diagram, revision 44 (PDF)'
+  url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf
+  kind: manufacturer
+  date: '2023-08-31'
+  note: Read 2026-12-24.
+- id: prusa-xl
+  title: 'Prusa blog: XL update 2, a closer look at the electronics'
+  url: https://blog.prusa3d.com/xl-update-2-more-timelapses-a-closer-look-at-the-electronics-nextruder-news-and-schedule-update_72475/
+  kind: manufacturer
+  date: '2022-11-10'
+  note: Read 2026-12-24.
+- id: blog-xl2
+  title: 'Prusa blog: XL update 2'
+  url: https://blog.prusa3d.com/xl-update-2-more-timelapses-a-closer-look-at-the-electronics-nextruder-news-and-schedule-update_72475/
+  kind: manufacturer
+  date: '2022-11-10'
+  note: Read 2026-12-25.
+- id: gh-cwc
+  title: 'GitHub: prusa3d/CW-CONTROLLER-PCB, files and history'
+  url: https://github.com/prusa3d/CW-CONTROLLER-PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-cwl
+  title: 'GitHub: prusa3d/CW-01-LED-PCB, files and history'
+  url: https://github.com/prusa3d/CW-01-LED-PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-ir
+  title: 'GitHub: prusa3d/MKxS-IR-sensor, files and history'
+  url: https://github.com/prusa3d/MKxS-IR-sensor
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-irmh
+  title: 'GitHub: prusa3d/IR-MH-sensor-PCB, files and history'
+  url: https://github.com/prusa3d/IR-MH-sensor-PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-laser
+  title: 'GitHub: prusa3d/PRUSA_Laser_filament_sensor, files and history'
+  url: https://github.com/prusa3d/PRUSA_Laser_filament_sensor
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-minibed
+  title: 'GitHub: prusa3d/Heatbed-Mini-PCB, files and history'
+  url: https://github.com/prusa3d/Heatbed-Mini-PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-mk42
+  title: 'GitHub: prusa3d/Original-Prusa-i3, files and history'
+  url: https://github.com/prusa3d/Original-Prusa-i3/tree/MK2S
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-mk52
+  title: 'GitHub: prusa3d/Heatbed_MK52_magnetic, files and history'
+  url: https://github.com/prusa3d/Heatbed_MK52_magnetic
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-mm2
+  title: 'GitHub: prusa3d/MM-control-2.0, files and history'
+  url: https://github.com/prusa3d/MM-control-2.0
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-mux
+  title: 'GitHub: prusa3d/MK2mm_Stepper_switch, files and history'
+  url: https://github.com/prusa3d/MK2mm_Stepper_switch
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-pp
+  title: 'GitHub: prusa3d/MK3_Power_Panic, files and history'
+  url: https://github.com/prusa3d/MK3_Power_Panic
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-slc
+  title: 'GitHub: prusa3d/SL-CONTROLLER-PCB, files and history'
+  url: https://github.com/prusa3d/SL-CONTROLLER-PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-sll
+  title: 'GitHub: prusa3d/SL-LED-PCB, files and history'
+  url: https://github.com/prusa3d/SL-LED-PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-slp
+  title: 'GitHub: prusa3d/SL-PS-PCB, files and history'
+  url: https://github.com/prusa3d/SL-PS-PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-slu
+  title: 'GitHub: prusa3d/SL-USB-PCB, files and history'
+  url: https://github.com/prusa3d/SL-USB-PCB
+  kind: source-code
+  note: Read 2026-12-25.
+- id: help-35s
+  title: 'Prusa Knowledge Base: Upgrading the MK3.5 to the MK3.5S'
+  url: https://help.prusa3d.com/article/upgrading-the-mk3-5-to-the-mk3-5s_806066
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: help-a64
+  title: 'Prusa Knowledge Base: PrusA64 mainboard electronics wiring (SL1)'
+  url: https://help.prusa3d.com/article/prusa64-mainboard-electronics-wiring-sl1_196515
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: help-acc
+  title: 'Prusa Knowledge Base: Accessory connectors (MK4)'
+  url: https://help.prusa3d.com/article/accessory-connectors-mk4_622345
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: help-gpio
+  title: 'Prusa Knowledge Base: GPIO Module'
+  url: https://help.prusa3d.com/article/gpio-module_734695
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: help-nfc
+  title: 'Prusa Knowledge Base: NFC antenna'
+  url: https://help.prusa3d.com/article/nfc-antenna_725586
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: help-xb
+  title: 'Prusa Knowledge Base: xBuddy and LoveBoard electronics wiring'
+  url: https://help.prusa3d.com/article/xbuddy-and-loveboard-electronics-wiring-mk4-s-mk3-9-s_413095
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: open
+  title: 'Prusa: Open source at Prusa Research'
+  url: https://www.prusa3d.com/page/open-source-at-prusa-research_236812/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: shop-basic
+  title: 'Prusa shop: Basic Board and PSU for the Original Prusa Enclosure'
+  url: https://www.prusa3d.com/product/basic-board-and-psu-for-original-prusa-enclosure-for-filtration-unit-and-led/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: shop-gpio
+  title: 'Prusa shop: GPIO Hackerboard set'
+  url: https://www.prusa3d.com/product/gpio-hackerboard-set/
+  kind: manufacturer
+  note: Read 2026-12-25.

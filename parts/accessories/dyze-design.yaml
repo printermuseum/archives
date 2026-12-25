@@ -1,0 +1,28 @@
+maker: Dyze Design
+parts:
+- id: t-d500-thermistor
+  name: T-D500 high-temperature thermistor
+  group: electronics
+  summary: A 4.7 MΩ thermistor for 500 °C hot ends, listed for Dyze Design and Trianglelab.
+  known_by: '2026-12-25'
+  released_note: No date was read; the date the list was read.
+  facts:
+  - label: Resistance
+    value: 4.7 MΩ
+    sources:
+    - marlin-conf
+  - label: Limit
+    value: 500 °C
+    sources:
+    - marlin-conf
+  - label: Marlin
+    value: Sensor type 66; type 68 is the Dyze PT100 amplifier
+    sources:
+    - marlin-conf
+  sources:
+  - marlin-conf
+sources:
+- id: marlin-conf
+  title: 'Marlin: Configuration.h (temperature sensor list)'
+  url: https://github.com/MarlinFirmware/Marlin/blob/bugfix-2.1.x/Marlin/Configuration.h
+  kind: source-code

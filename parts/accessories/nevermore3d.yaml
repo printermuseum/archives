@@ -1,0 +1,164 @@
+maker: Nevermore3D
+about: Open activated-carbon and HEPA filters for enclosed printers.
+parts:
+- id: nevermore-micro
+  name: Nevermore Micro
+  group: cooling
+  summary: A printed recirculating filter that blows chamber air through bulk activated carbon. It became the usual
+    filter of Voron printers.
+  known_by: '2021-10-06'
+  released_note: First commit of the repository.
+  facts:
+  - label: Type
+    value: Recirculating activated-carbon filter inside the enclosure
+    sources:
+    - had-nm
+  - label: Media
+    value: Loose activated carbon, refilled from bulk
+    sources:
+    - had-nm
+  - label: Versions
+    value: V4 with one fan, V5 Duo with two
+    sources:
+    - gh-nevermore3d-nevermore-micro
+  - label: Project start
+    value: '2019'
+    sources:
+    - gh-nevermore3d-stealthmax
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/nevermore3d/Nevermore_Micro
+  note: The repository history begins 2021-10-06; the StealthMax readme says the project began in 2019.
+  sources:
+  - gh-nevermore3d-nevermore-micro
+  - had-nm
+  - gh-nevermore3d-stealthmax
+- id: nevermore-max
+  name: Nevermore Max
+  group: cooling
+  summary: The larger Nevermore carbon filter for printers around 300 mm and up. Its readme says StealthMax replaced
+    it.
+  known_by: '2021-10-06'
+  released_note: First commit of the repository.
+  facts:
+  - label: Type
+    value: Large recirculating carbon filter
+    sources:
+    - gh-nevermore3d-nevermore-max
+  - label: Fault
+    value: The long straight parts warped in ABS-type materials, the maker says
+    sources:
+    - gh-nevermore3d-nevermore-max
+  - label: Replaced by
+    value: Nevermore StealthMax
+    sources:
+    - gh-nevermore3d-nevermore-max
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/nevermore3d/Nevermore_Max
+  sources:
+  - gh-nevermore3d-nevermore-max
+  - had-nm
+- id: stealthmax
+  name: Nevermore StealthMax
+  group: cooling
+  summary: A carbon and HEPA filter with a built-in exhaust, mounted behind the printer.
+  known_by: '2023-04-08'
+  released_note: First commit of the repository.
+  based_on:
+  - name: Nevermore Max
+    sources:
+    - gh-nevermore3d-nevermore-max
+    part: nevermore3d/nevermore-max
+  facts:
+  - label: Filtration
+    value: Activated carbon and HEPA
+    sources:
+    - gh-nevermore3d-stealthmax
+  - label: Sizes
+    value: StealthMax and StealthMax S
+    sources:
+    - gh-nevermore3d-stealthmax
+  - label: Filter element
+    value: A robot-vacuum HEPA filter
+    sources:
+    - gh-nevermore3d-stealthmax-v2
+  - label: Controller
+    value: Works with the Nevermore controller
+    sources:
+    - gh-sanaahamel-nevermore-controller
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/nevermore3d/StealthMax
+  sources:
+  - gh-nevermore3d-stealthmax
+  - gh-nevermore3d-nevermore-max
+  - gh-sanaahamel-nevermore-controller
+  - gh-nevermore3d-stealthmax-v2
+- id: stealthmax-v2
+  name: Nevermore StealthMax V2
+  group: cooling
+  summary: The second StealthMax, with an H14 HEPA element made for it. Published as a release candidate.
+  known_by: '2025-03-11'
+  released_note: First commit of the repository.
+  based_on:
+  - name: Nevermore StealthMax
+    sources:
+    - gh-nevermore3d-stealthmax
+    part: nevermore3d/stealthmax
+  facts:
+  - label: HEPA
+    value: H14, made for the project
+    sources:
+    - gh-nevermore3d-stealthmax-v2
+  - label: Carbon
+    value: Loose activated carbon
+    sources:
+    - gh-nevermore3d-stealthmax-v2
+  - label: State on 2026-12-25
+    value: Release candidate 1 by the readme
+    sources:
+    - gh-nevermore3d-stealthmax-v2
+  open: partial
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/nevermore3d/Stealthmax_V2
+  note: No licence file was seen in the repository.
+  sources:
+  - gh-nevermore3d-stealthmax-v2
+  - gh-nevermore3d-stealthmax
+sources:
+- id: had-nm
+  title: 'Hackaday: Nevermore is what you get when engineers design air filters for 3D printers'
+  url: https://hackaday.com/2022/09/03/nevermore-is-what-you-get-when-engineers-design-air-filters-for-3d-printers
+  kind: review
+  date: '2022-09-03'
+- id: gh-nevermore3d-stealthmax
+  title: 'GitHub: nevermore3d/StealthMax (read 2026-12-25)'
+  url: https://github.com/nevermore3d/StealthMax
+  kind: source-code
+  note: First commit 2023-04-08, last 2025-06-29.
+- id: gh-nevermore3d-nevermore-micro
+  title: 'GitHub: nevermore3d/Nevermore_Micro (read 2026-12-25)'
+  url: https://github.com/nevermore3d/Nevermore_Micro
+  kind: source-code
+  note: First commit 2021-10-06, last 2025-01-01.
+- id: gh-nevermore3d-nevermore-max
+  title: 'GitHub: nevermore3d/Nevermore_Max (read 2026-12-25)'
+  url: https://github.com/nevermore3d/Nevermore_Max
+  kind: source-code
+  note: First commit 2021-10-06, last 2023-11-19.
+- id: gh-nevermore3d-stealthmax-v2
+  title: 'GitHub: nevermore3d/Stealthmax_V2 (read 2026-12-25)'
+  url: https://github.com/nevermore3d/Stealthmax_V2
+  kind: source-code
+  note: First commit 2025-03-11, last 2026-04-28.
+- id: gh-sanaahamel-nevermore-controller
+  title: 'GitHub: SanaaHamel/nevermore-controller (read 2026-12-25)'
+  url: https://github.com/SanaaHamel/nevermore-controller
+  kind: source-code
+  note: First commit 2023-05-01, last 2025-11-02.

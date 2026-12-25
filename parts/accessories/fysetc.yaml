@@ -3,8 +3,7 @@ parts:
 - id: mini-12864
   name: FYSETC Mini 12864
   group: displays
-  summary: A small graphic LCD with a knob and SD slot, in several versions with different backlights; common on
-    Klipper printers.
+  summary: A small graphic LCD with a knob and SD slot, in several versions with different backlights; common on Klipper printers.
   known_by: '2019-07-16'
   facts:
   - label: Versions
@@ -25,6 +24,117 @@ parts:
   sources:
   - fysetc-wiki
   - marlin-config
+- id: ad5m-universal-camera
+  name: FYSETC universal camera for Adventurer 5M
+  group: cameras
+  summary: A replacement camera for the Adventurer 5M series with its housing files published.
+  known_by: '2026-02-07'
+  released_note: Date the repository was created.
+  facts:
+  - label: Printers
+    value: Adventurer 5M and 5M Pro
+    sources:
+    - gh-fysetc
+  - label: Published
+    value: STL files of the housing, a firmware image and a flashing tool
+    sources:
+    - gh-fysetc
+  open: partial
+  licence: Apache-2.0
+  files:
+  - title: Repository
+    url: https://github.com/FYSETC/Adventurer_AD5M_AD5M-Pro_Series-Universal-Camera/tree/4d8652d1aad825a3df822d281ec6ee55e63768e7
+  sources:
+  - gh-fysetc
+- id: nevermore-controller-v2
+  name: FYSETC Nevermore Controller V2
+  group: cooling
+  summary: 'A carrier board for a Pico that wires a StealthMax V2 filter: 24 V in, fan connectors and a small screen.'
+  known_by: '2026-08-20'
+  released_note: First commit of the repository.
+  facts:
+  - label: Board size
+    value: 60 × 50 mm, holes 54 mm apart
+    sources:
+    - gh-fysetc-nevermore-controller-v2
+  - label: Controller
+    value: Replaceable Raspberry Pi Pico or Pico W
+    sources:
+    - gh-fysetc-nevermore-controller-v2
+  - label: Power
+    value: 24 V to 5 V at 2 A on board
+    sources:
+    - gh-fysetc-nevermore-controller-v2
+  - label: Fans
+    value: 2, 3 and 4 pin
+    sources:
+    - gh-fysetc-nevermore-controller-v2
+  - label: Screen
+    value: 1.28 inch
+    sources:
+    - gh-fysetc-nevermore-controller-v2
+  open: partial
+  licence: Apache-2.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/FYSETC/Nevermore_Controller_V2
+  sources:
+  - gh-fysetc-nevermore-controller-v2
+- id: portable-input-shaper
+  name: FYSETC Portable Input Shaper
+  group: electronics
+  summary: An RP2040 and accelerometer board on a USB-C cable, held on the print head only while Klipper measures resonances.
+  known_by: '2022-07-18'
+  released_note: First commit of the repository.
+  facts:
+  - label: Processor
+    value: RP2040
+    sources:
+    - gh-fysetc-fysetc-portableinputshaper
+  - label: Connection
+    value: USB-C to the Klipper host
+    sources:
+    - gh-fysetc-fysetc-portableinputshaper
+  - label: Fits
+    value: Holes for Afterburner and Stealthburner heads, and others
+    sources:
+    - gh-fysetc-fysetc-portableinputshaper
+  - label: Idea from
+    value: A video by Nero3D
+    sources:
+    - gh-fysetc-fysetc-portableinputshaper
+  open: partial
+  licence: GPL-2.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/FYSETC/FYSETC-PortableInputShaper
+  sources:
+  - gh-fysetc-fysetc-portableinputshaper
+- id: nozzle-input-shaper
+  name: FYSETC Nozzle Input Shaper
+  group: electronics
+  summary: An accelerometer that screws in place of the nozzle for a resonance test.
+  known_by: '2023-10-19'
+  released_note: First commit of the repository.
+  facts:
+  - label: Mount
+    value: In the nozzle thread
+    sources:
+    - gh-fysetc-nozzle-input-shaper
+  - label: Firmware
+    value: Klipper, pre-flashed
+    sources:
+    - gh-fysetc-nozzle-input-shaper
+  - label: Caution
+    value: Must be removed before the nozzle is heated
+    sources:
+    - gh-fysetc-nozzle-input-shaper
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/FYSETC/Nozzle-Input-Shaper
+  sources:
+  - gh-fysetc-nozzle-input-shaper
 sources:
 - id: marlin-config
   title: 'Marlin: Configuration.h, branch 2.1.x'
@@ -37,3 +147,23 @@ sources:
   kind: manufacturer
   date: '2019-07-16'
   note: Only the capture date was used. Read 2026-12-25.
+- id: gh-fysetc
+  title: 'GitHub: FYSETC/Adventurer_AD5M_AD5M-Pro_Series-Universal-Camera'
+  url: https://github.com/FYSETC/Adventurer_AD5M_AD5M-Pro_Series-Universal-Camera
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-fysetc-nevermore-controller-v2
+  title: 'GitHub: FYSETC/Nevermore_Controller_V2 (read 2026-12-25)'
+  url: https://github.com/FYSETC/Nevermore_Controller_V2
+  kind: source-code
+  note: First commit 2026-08-20, last 2026-12-22.
+- id: gh-fysetc-fysetc-portableinputshaper
+  title: 'GitHub: FYSETC/FYSETC-PortableInputShaper (read 2026-12-25)'
+  url: https://github.com/FYSETC/FYSETC-PortableInputShaper
+  kind: source-code
+  note: First commit 2022-07-18, last 2024-05-01.
+- id: gh-fysetc-nozzle-input-shaper
+  title: 'GitHub: FYSETC/Nozzle-Input-Shaper (read 2026-12-25)'
+  url: https://github.com/FYSETC/Nozzle-Input-Shaper
+  kind: source-code
+  note: First commit 2023-10-19, last 2026-02-03.

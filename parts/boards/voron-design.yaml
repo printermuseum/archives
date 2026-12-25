@@ -1,0 +1,35 @@
+maker: Voron Design
+parts:
+- id: klipper-expander
+  name: Voron Klipper Expander
+  summary: A small second controller for Klipper that adds outputs and inputs. It connects by USB and does not plug onto
+    the Pi header.
+  group: hats
+  facts:
+  - label: Processor
+    value: STM32F042F6P6
+    sources:
+    - gh-kexp
+  - label: Outputs
+    value: Four 3 A MOSFET outputs, one NeoPixel output
+    sources:
+    - gh-kexp
+  - label: Inputs
+    value: Two thermistors, GPIO header, I2C
+    sources:
+    - gh-kexp
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: KiCad, production files and mounts
+    url: https://github.com/VoronDesign/Voron-Hardware/tree/5e5fca5761380576a8bb77f7301cdee90afa0e6e/Klipper_Expander
+  sources:
+  - gh-kexp
+  known_by: '2026-01-19'
+  released_note: Date of the last push to the repository; the board is older.
+sources:
+- id: gh-kexp
+  title: 'GitHub: VoronDesign/Voron-Hardware'
+  url: https://github.com/VoronDesign/Voron-Hardware
+  kind: source-code
+  note: Read 2026-12-25.

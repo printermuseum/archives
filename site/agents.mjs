@@ -80,10 +80,10 @@ export function brandMd(b, { site, repo, byKey }) {
   return o.join('\n');
 }
 
-export const GROUPS = { 'multi-material': 'Multi-material', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', cooling: 'Fans and air', power: 'Lights and power', electronics: 'Adapters and sensors', stands: 'Stands and enclosures', automation: 'Automatic plate changing', other: 'Other' };
+export const GROUPS = { 'multi-material': 'Multi-material', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', cooling: 'Fans and air', lights: 'Lights', cameras: 'Cameras', power: 'Power', electronics: 'Adapters and sensors', stands: 'Stands and enclosures', automation: 'Automatic plate changing', other: 'Other' };
 export const SOFTWARE = { by: { maker: 'by the maker', community: 'by the community' }, state: { works: 'works', old: 'no longer kept up', gone: 'gone' } };
 
-export const BOARDGROUPS = { 'toolhead-boards': 'Toolhead boards', 'add-ons': 'Add-on boards and adapters', computers: 'Computers that run a printer', screens: 'Screens', 'board-software': 'Software for these boards' };
+export const BOARDGROUPS = { 'toolhead-boards': 'Toolhead boards', 'add-ons': 'Add-on boards and adapters', computers: 'Computers that run a printer', hats: 'Boards that plug onto them', screens: 'Screens', 'board-software': 'Software for these boards' };
 export function partsMd(title, list, { site, byKey }) {
   const grouped = list.some((p) => p.group);
   const o = [`# ${title} for desktop 3D printers, ${grouped ? 'by group, ' : ''}oldest first`, '', `Data (JSON): ${site}/api/v1/parts.json`, ''];

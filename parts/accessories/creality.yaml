@@ -208,6 +208,54 @@ parts:
   note: No release date was found.
   sources:
   - 3idea-nebula
+- id: k1-ai-camera
+  name: Creality AI Camera for K1 series
+  group: cameras
+  summary: The chamber camera of the K1 Max, sold separately for the K1, with failure and empty-bed checks run on the printer.
+  released: '2023-04-09'
+  released_note: Date of the K1 series announcement.
+  facts:
+  - label: Video
+    value: 1080p, as announced for the K1 Max
+    sources:
+    - creality-k1
+  - label: Printers
+    value: K1, K1 Max and K1C
+    sources:
+    - creality-aistore
+  - label: Checks
+    value: Warns and pauses when the build plate is missing or something was left on it
+    sources:
+    - creality-ai
+  software:
+  - name: Creality Helper Script
+    url: https://github.com/Guilouz/Creality-Helper-Script
+    by: community
+    state: old
+    note: Adds community features, including camera settings, to K1 series firmware. Last change 2025-05-21.
+  sources:
+  - creality-k1
+  - creality-ai
+  - creality-aistore
+  - gh-helper
+- id: k1-ai-lidar
+  name: Creality AI LiDAR
+  group: cameras
+  summary: A laser scanner on the toolhead that measures the first layer and filament flow, built into the K1 Max and sold
+    for the K1 and Nebula Pad.
+  released: '2023-04-09'
+  released_note: Date of the K1 series announcement.
+  facts:
+  - label: Use
+    value: Bed levelling, first-layer check and flow monitoring
+    sources:
+    - creality-k1
+  - label: Connection
+    value: To the toolhead of a K1 series printer, or with the Nebula Pad
+    sources:
+    - creality-k1
+  sources:
+  - creality-k1
 sources:
 - id: cfs-pre
   title: 'Creality blog: pre-sale of the K2 Plus x CFS combo'
@@ -346,4 +394,25 @@ sources:
   title: '3Idea: Creality Nebula Smart Kit'
   url: https://www.3idea.in/product-detail/creality-nebula-smart-kit
   kind: listing
+  note: Read 2026-12-25.
+- id: creality-k1
+  title: 'Creality blog: K1 series announcement'
+  url: https://www.creality.com/blog/creality-unveils-revolutionary-k1-series-and-celebrates-milestone-9th-anniversary
+  kind: manufacturer
+  date: '2023-04-09'
+  note: Read 2026-12-25.
+- id: creality-ai
+  title: 'Creality wiki: AI feature description'
+  url: https://wiki.creality.com/en/k1-flagship-series/k1-max/quick-start-guide/ai-feature-description
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: creality-aistore
+  title: 'Creality store: AI Camera for K1'
+  url: https://store.creality.com/products/creality-ai-camera-for-k1
+  kind: listing
+  note: Read 2026-12-25.
+- id: gh-helper
+  title: 'GitHub: Guilouz/Creality-Helper-Script'
+  url: https://github.com/Guilouz/Creality-Helper-Script
+  kind: community
   note: Read 2026-12-25.

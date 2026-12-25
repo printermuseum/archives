@@ -1,0 +1,57 @@
+maker: M5Stack
+parts:
+- id: unit-cams3
+  name: M5Stack Unit CamS3
+  group: cameras
+  summary: A small ESP32-S3 camera unit used as a network print camera and as a nozzle alignment camera.
+  aliases:
+  - Unit CamS3-5MP
+  known_by: '2026-12-25'
+  facts:
+  - label: Firmware support
+    value: Full in the Prusa firmware, with stream and card
+    sources:
+    - gh-prusaesp
+  software:
+  - name: Prusa-Firmware-ESP32-Cam
+    url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+    by: community
+    state: works
+    note: Prusa firmware that turns the board into a Prusa Connect camera. Full support. Last change 2026-12-16.
+  - name: M5Stack-Unit-CamS3-5MP firmware
+    url: https://github.com/jaysuk/M5Stack-Unit-CamS3-5MP
+    by: community
+    state: works
+    note: For the 5-megapixel OV3660 version, used with Duet Tool Align. Last change 2026-08-20.
+  sources:
+  - gh-prusaesp
+  - gh-jaysuk-cam
+- id: timer-camera
+  name: M5Stack Timer Camera
+  group: cameras
+  summary: A battery-capable ESP32 camera that the Prusa camera firmware supports.
+  known_by: '2026-12-25'
+  facts:
+  - label: Firmware support
+    value: Full in the Prusa firmware, no card and no flash LED
+    sources:
+    - gh-prusaesp
+  software:
+  - name: Prusa-Firmware-ESP32-Cam
+    url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+    by: community
+    state: works
+    note: Prusa firmware that turns the board into a Prusa Connect camera. Full support. Last change 2026-12-16.
+  sources:
+  - gh-prusaesp
+sources:
+- id: gh-prusaesp
+  title: 'GitHub: prusa3d/Prusa-Firmware-ESP32-Cam'
+  url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-jaysuk-cam
+  title: 'GitHub: jaysuk/M5Stack-Unit-CamS3-5MP'
+  url: https://github.com/jaysuk/M5Stack-Unit-CamS3-5MP
+  kind: source-code
+  note: Read 2026-12-25.

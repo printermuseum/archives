@@ -15,6 +15,149 @@ parts:
   note: No licence file seen.
   sources:
   - aus3d-probe
+- id: tinyfan
+  name: Aus3D TinyFan
+  group: electronics
+  summary: A plug-on board that gives RAMPS two more fan outputs.
+  known_by: '2015-08-10'
+  released_note: First commit of the repository.
+  facts:
+  - label: Fits
+    value: RAMPS, no soldering
+    sources:
+    - gh-aus3d-tinyfan
+  - label: Outputs
+    value: Two fans on pins D6 and D11
+    sources:
+    - gh-aus3d-tinyfan
+  - label: Power
+    value: 12 or 24 V from a screw terminal
+    sources:
+    - gh-aus3d-tinyfan
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/Aus3D/TinyFan
+  sources:
+  - gh-aus3d-tinyfan
+- id: mightyfan
+  name: Aus3D MightyFan
+  group: electronics
+  summary: A plug-on board that gives RAMPS four more fan outputs.
+  known_by: '2015-08-31'
+  released_note: First commit of the repository.
+  based_on:
+  - name: TinyFan
+    sources:
+    - gh-aus3d-tinyfan
+    part: aus3d/tinyfan
+  facts:
+  - label: Fits
+    value: RAMPS, no soldering
+    sources:
+    - gh-aus3d-mightyfan
+  - label: Outputs
+    value: Four fans on pins D4, D5, D6 and D11
+    sources:
+    - gh-aus3d-mightyfan
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/Aus3D/MightyFan
+  sources:
+  - gh-aus3d-mightyfan
+  - gh-aus3d-tinyfan
+- id: bigbed
+  name: Aus3D BigBed
+  group: print-surfaces
+  summary: A large open PCB heated bed in the style of the MK2 and MK3 boards.
+  known_by: '2016-06-04'
+  released_note: First commit of the repository.
+  based_on:
+  - name: RepRap PCB heated beds MK2, MK2b and MK3
+    sources:
+    - gh-aus3d-bigbed
+    part: reprap/pcb-heatbed-mk2
+  facts:
+  - label: Type
+    value: PCB heated bed
+    sources:
+    - gh-aus3d-bigbed
+  - label: State
+    value: Readme says it was in testing and not ready for use
+    sources:
+    - gh-aus3d-bigbed
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/Aus3D/BigBed
+  sources:
+  - gh-aus3d-bigbed
+- id: magnetic-encoder
+  name: Aus3D MagneticEncoder
+  group: electronics
+  summary: Breakout and module boards for reading a magnetic strip with an AMS encoder chip, for position feedback.
+  known_by: '2015-12-28'
+  released_note: First commit of the repository.
+  facts:
+  - label: Sensor
+    value: AS5311, later the NSE5310
+    sources:
+    - gh-aus3d-magneticencoder
+  - label: Interface
+    value: I2C from an on-board AVR on the module version
+    sources:
+    - gh-aus3d-magneticencoder
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/Aus3D/MagneticEncoder
+  sources:
+  - gh-aus3d-magneticencoder
+- id: nema17-encoder
+  name: Aus3D NEMA17 encoder
+  group: electronics
+  summary: A small AS5600 magnetic-angle board for the back of a NEMA 17 motor.
+  known_by: '2016-07-24'
+  released_note: First commit of the repository.
+  facts:
+  - label: Sensor
+    value: AS5600
+    sources:
+    - gh-aus3d-nema17-encoder
+  - label: For
+    value: NEMA 17 motors
+    sources:
+    - gh-aus3d-nema17-encoder
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/Aus3D/NEMA17-Encoder
+  sources:
+  - gh-aus3d-nema17-encoder
+- id: stepstick-tester
+  name: Aus3D StepStick tester
+  group: electronics
+  summary: A bench board that checks a plug-in stepper driver before it goes into a printer.
+  known_by: '2017-12-04'
+  released_note: First commit of the repository.
+  facts:
+  - label: Tests
+    value: StepStick-format driver modules
+    sources:
+    - gh-aus3d-stepsticktester
+  - label: Case
+    value: SolidWorks parts in the repository
+    sources:
+    - gh-aus3d-stepsticktester
+  open: full
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/Aus3D/StepstickTester
+  sources:
+  - gh-aus3d-stepsticktester
 sources:
 - id: aus3d-probe
   title: 'GitHub: Aus3D/z-probe'
@@ -22,3 +165,34 @@ sources:
   kind: source-code
   date: '2015-09-12'
   note: The date is the day the repository was created. Read 2026-12-25.
+- id: gh-aus3d-tinyfan
+  title: 'GitHub: Aus3D/TinyFan (read 2026-12-25)'
+  url: https://github.com/Aus3D/TinyFan
+  kind: source-code
+  note: First commit 2015-08-10, last 2016-10-20.
+- id: gh-aus3d-mightyfan
+  title: 'GitHub: Aus3D/MightyFan (read 2026-12-25)'
+  url: https://github.com/Aus3D/MightyFan
+  kind: source-code
+  note: First commit 2015-08-31, last 2015-09-11.
+- id: gh-aus3d-bigbed
+  title: 'GitHub: Aus3D/BigBed (read 2026-12-25)'
+  url: https://github.com/Aus3D/BigBed
+  kind: source-code
+  note: First commit 2016-06-04, last 2019-05-20.
+- id: gh-aus3d-magneticencoder
+  title: 'GitHub: Aus3D/MagneticEncoder (read 2026-12-25)'
+  url: https://github.com/Aus3D/MagneticEncoder
+  kind: source-code
+  note: First commit 2015-12-28, last 2017-06-09.
+- id: gh-aus3d-nema17-encoder
+  title: 'GitHub: Aus3D/NEMA17-Encoder (read 2026-12-25)'
+  url: https://github.com/Aus3D/NEMA17-Encoder
+  kind: source-code
+  note: First commit 2016-07-24, last 2016-09-03.
+- id: gh-aus3d-stepsticktester
+  title: 'GitHub: Aus3D/StepstickTester (read 2026-12-25)'
+  url: https://github.com/Aus3D/StepstickTester
+  kind: source-code
+  note: First commit 2017-12-04, last 2019-05-18.
+about: Australian maker of add-on boards with open design files.

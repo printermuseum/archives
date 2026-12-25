@@ -1,0 +1,142 @@
+maker: Logitech
+about: PC webcams that owners put on printers. Logitech did not sell them as printer parts.
+parts:
+- id: c270
+  name: Logitech HD Webcam C270
+  group: cameras
+  summary: A cheap 720p USB webcam that became one of the common cameras for OctoPrint printers, also rehoused in
+    printed mounts.
+  released: 2010-06
+  facts:
+  - label: Video
+    value: 720p
+    sources:
+    - logi-2010
+  - label: Price then
+    value: $39.99
+    sources:
+    - logi-2010
+  - label: Connection
+    value: USB
+    sources:
+    - logi-2010
+  software: &id001
+  - name: mjpg-streamer
+    url: https://github.com/jacksonliam/mjpg-streamer
+    by: community
+    state: old
+    note: The classic streamer for USB webcams. Last change 2024-08-08.
+  - name: uStreamer
+    url: https://github.com/pikvm/ustreamer
+    by: community
+    state: works
+    note: Last change 2026-12-20.
+  - name: crowsnest
+    url: https://github.com/mainsail-crew/crowsnest
+    by: community
+    state: works
+    note: Last change 2026-10-04.
+  files:
+  - title: Hackaday article on the printed arm conversion by Luc Eeckelaert
+    url: https://hackaday.com/2018/09/04/printed-it-logitech-c270-conversion/
+    note: The design files are on a site that was not opened.
+  sources:
+  - logi-2010
+  - engadget-2010
+  - had-c270
+  - obico-webcam
+- id: c920
+  name: Logitech HD Pro Webcam C920
+  group: cameras
+  summary: A 1080p USB webcam with autofocus, the usual step up from the C270 on printers.
+  released: 2012-01
+  facts:
+  - label: Video
+    value: 1080p, 15-megapixel stills
+    sources:
+    - logi-c920
+  - label: Price then
+    value: $99.99
+    sources:
+    - logi-c920
+  - label: Connection
+    value: USB
+    sources:
+    - logi-c920
+  software: *id001
+  sources:
+  - logi-c920
+  - obico-webcam
+- id: c922
+  name: Logitech C922 Pro Stream
+  group: cameras
+  summary: A C920 variant aimed at streaming, with 720p at 60 frames per second.
+  released: '2016'
+  facts:
+  - label: Video
+    value: 1080p at 30 frames per second or 720p at 60
+    sources:
+    - logi-c922
+  - label: Price then
+    value: $99.99
+    sources:
+    - logi-c922
+  software: *id001
+  sources:
+  - logi-c922
+- id: brio
+  name: Logitech BRIO 4K Pro
+  group: cameras
+  summary: Logitech's 4K webcam, for a sharper picture than the 1080p models.
+  released: '2017'
+  facts:
+  - label: Video
+    value: 4K, 5x zoom, HDR
+    sources:
+    - logi-brio
+  software: *id001
+  sources:
+  - logi-brio
+sources:
+- id: logi-2010
+  title: 'Logitech press release: family of HD webcams'
+  url: https://news.logitech.com/press-releases/news-details/2010/Logitech-Unveils-Family-of-HD-Webcams-and-Logitech-Vid-HD/default.aspx
+  kind: manufacturer
+  date: '2010'
+  note: Read 2026-12-25.
+- id: engadget-2010
+  title: 'Engadget: Logitech launches four HD webcams'
+  url: https://www.engadget.com/2010-06-10-logitech-launches-four-hd-webcams-we-preview-the-1080p-c910.html
+  kind: review
+  date: '2010-06-10'
+  note: Read 2026-12-25.
+- id: had-c270
+  title: 'Hackaday: Printed It, Logitech C270 conversion'
+  url: https://hackaday.com/2018/09/04/printed-it-logitech-c270-conversion/
+  kind: community
+  date: '2018-09-04'
+  note: Read 2026-12-25.
+- id: obico-webcam
+  title: 'Obico blog: best cameras for OctoPrint'
+  url: https://www.obico.io/blog/2021/11/16/octoprint-webcam/
+  kind: community
+  date: '2021-11-16'
+  note: Read 2026-12-25.
+- id: logi-c920
+  title: 'Logitech press release: full HD webcam C920'
+  url: https://news.logitech.com/press-releases/news-details/2012/Logitech-Unveils-Full-HD-Webcam-for-1080p-Video-Calling/default.aspx
+  kind: manufacturer
+  date: '2012'
+  note: Read 2026-12-25.
+- id: logi-c922
+  title: 'Logitech press release: C922 Pro Stream'
+  url: https://news.logitech.com/press-releases/news-details/2016/Stand-Out-From-the-Crowd-with-the-New-Logitech-C922-Pro-Stream-Webcam/default.aspx
+  kind: manufacturer
+  date: '2016'
+  note: Read 2026-12-25.
+- id: logi-brio
+  title: 'Logitech press release: BRIO 4K Pro webcam'
+  url: https://news.logitech.com/press-releases/news-details/2017/Logitech-Introduces-Its-Best-Webcam-Ever/default.aspx
+  kind: manufacturer
+  date: '2017'
+  note: Read 2026-12-25.

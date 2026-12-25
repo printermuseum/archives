@@ -81,6 +81,79 @@ parts:
     note: Last push 2026-12-14 (GitHub, seen 2026-12-25).
   sources:
   - ercf3
+- id: carrot-on-a-stick
+  name: Carrot on a Stick and Carrot on a Twig
+  group: lights
+  summary: LED boards that light each filament gate of an ERCF multi-material unit, chained without soldering.
+  designer: Shammy and XR Bunker, from Blamm's Disco on a Stick
+  known_by: '2025-09-17'
+  released_note: First commit of the board folder in ERCF_v3; a CAD model of the board is older, in ERCF_v2.
+  based_on:
+  - name: Disco on a Stick
+    sources:
+    - ercf3-lights
+    part: voron/disco-on-a-stick
+  facts:
+  - label: LED spacing
+    value: 23.05 mm, the same as ERCF filament blocks
+    sources:
+    - ercf3-lights
+  - label: First supplier
+    value: Fabreeko
+    sources:
+    - ercf3-lights
+  open: partial
+  licence: GPL-3.0 (licence file of ERCF_v3)
+  files:
+  - title: Gerbers for both boards
+    url: https://github.com/Carrot-collective/ERCF_v3/tree/514d78391bcfc17174c365badfa22bce2e454977/PCBs
+  sources:
+  - ercf3-lights
+- id: cottontail-buffer
+  name: ERCT and CottonTail buffer
+  group: multi-material
+  summary: A printed buffer that takes up slack filament between a multi-material unit and the extruder.
+  known_by: '2025-10-11'
+  released_note: First commit of the repository.
+  facts:
+  - label: Type
+    value: Filament buffer
+    sources:
+    - gh-carrot-collective-erct
+  - label: Used with
+    value: ERCF and other units
+    sources:
+    - gh-carrot-collective-erct
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/Carrot-collective/ERCT
+  sources:
+  - gh-carrot-collective-erct
+- id: filamentalist
+  name: Filamentalist rewinder
+  group: multi-material
+  summary: A rewinder with no motor or electronics that is driven by the filament itself and winds it back onto the spool
+    on unload.
+  known_by: '2025-10-11'
+  released_note: First commit of the repository.
+  facts:
+  - label: Type
+    value: Passive spool rewinder and buffer
+    sources:
+    - gh-carrot-collective-filamentalist
+  - label: Variants
+    value: Classic, FV3, enclosure
+    sources:
+    - gh-carrot-collective-filamentalist
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'Repository: design files and notes'
+    url: https://github.com/Carrot-collective/Filamentalist
+  sources:
+  - gh-carrot-collective-filamentalist
 sources:
 - id: ercf2
   title: 'GitHub: Carrot-collective/ERCF_v2'
@@ -94,3 +167,18 @@ sources:
   kind: source-code
   date: '2024-07-25'
   note: Repository created 2024-07-25 (GitHub). Read 2026-12-25.
+- id: ercf3-lights
+  title: 'ERCF_v3: PCBs/Carrot_on_a_Stick and Carrot_on_a_Twig'
+  url: https://github.com/Carrot-collective/ERCF_v3/tree/514d78391bcfc17174c365badfa22bce2e454977/PCBs
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-carrot-collective-erct
+  title: 'GitHub: Carrot-collective/ERCT (read 2026-12-25)'
+  url: https://github.com/Carrot-collective/ERCT
+  kind: source-code
+  note: First commit 2025-10-11, last 2026-02-06.
+- id: gh-carrot-collective-filamentalist
+  title: 'GitHub: Carrot-collective/Filamentalist (read 2026-12-25)'
+  url: https://github.com/Carrot-collective/Filamentalist
+  kind: source-code
+  note: First commit 2025-10-11, last 2026-03-26.

@@ -1,0 +1,44 @@
+maker: EPCOS (TDK)
+parts:
+- id: b57560g104f
+  name: EPCOS 100K B57560G104F thermistor
+  group: electronics
+  summary: A glass-bead 100 kΩ thermistor that was the reference choice in early firmware.
+  known_by: 2009-02
+  released_note: Date of the data sheet.
+  facts:
+  - label: Resistance
+    value: 100 kΩ at 25 °C
+    sources:
+    - klipper-temp
+  - label: Klipper points
+    value: 1641.9 Ω at 150 °C, 226.15 Ω at 250 °C
+    sources:
+    - klipper-temp
+  - label: Marlin
+    value: Sensor type 1, "best choice for EPCOS"
+    sources:
+    - marlin-conf
+  files:
+  - title: Data sheet (PDF)
+    url: https://www.tdk-electronics.tdk.com/inf/50/db/ntc_09/Glass_enc_Sensors__B57560__G560__G1560.pdf
+  used_in:
+  - printrbot/simple-pro
+  sources:
+  - klipper-temp
+  - marlin-conf
+  - epcos-ds
+sources:
+- id: klipper-temp
+  title: 'Klipper: temperature_sensors.cfg (sensor definitions)'
+  url: https://github.com/Klipper3d/klipper/blob/master/klippy/extras/temperature_sensors.cfg
+  kind: source-code
+- id: marlin-conf
+  title: 'Marlin: Configuration.h (temperature sensor list)'
+  url: https://github.com/MarlinFirmware/Marlin/blob/bugfix-2.1.x/Marlin/Configuration.h
+  kind: source-code
+- id: epcos-ds
+  title: 'EPCOS data sheet: B57560G glass-encapsulated NTC thermistors'
+  url: https://www.tdk-electronics.tdk.com/inf/50/db/ntc_09/Glass_enc_Sensors__B57560__G560__G1560.pdf
+  kind: manufacturer
+  date: 2009-02

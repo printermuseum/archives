@@ -1,0 +1,783 @@
+maker: Raspberry Pi
+parts:
+- id: pi-1
+  name: Raspberry Pi 1 Model A and Model B
+  summary: The first Raspberry Pi boards, with a 26-pin header. OctoPrint and early Klipper set-ups ran on them.
+  group: computers
+  released: '2012'
+  facts:
+  - label: Processor
+    value: Broadcom BCM2835, one ARM11 core at 700 MHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 256 MB or 512 MB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: Model A US$25, Model B US$35
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: OctoPi image runs on it; not in the list of recommended models
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Runs, but too slow to run it well; print stalls are common
+    sources:
+    - kl-faq
+  open: partial
+  files:
+  - title: Schematics, Model A/B revision 1.0 (archived)
+    url: https://web.archive.org/web/20140825202435/https://www.raspberrypi.org/documentation/hardware/raspberrypi/schematics/Raspberry-Pi-Rev-1.0-Model-AB-Schematics.pdf
+  - title: Schematics, revision 2.0 (archived)
+    url: https://web.archive.org/web/20140825202711/https://www.raspberrypi.org/documentation/hardware/raspberrypi/schematics/Raspberry-Pi-Rev-2.0-Model-AB-Schematics.pdf
+  - title: Schematics, revision 2.1 (archived)
+    url: https://web.archive.org/web/20140825202811/https://www.raspberrypi.org/documentation/hardware/raspberrypi/schematics/Raspberry-Pi-Rev-2.1-Model-AB-Schematics.pdf
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+- id: pi-1-plus
+  name: Raspberry Pi 1 Model A+ and Model B+
+  summary: The revised first generation, with the 40-pin header that later HATs use.
+  group: computers
+  released: 2014-07
+  released_note: Model B+ 2014-07; Model A+ 2014-11.
+  facts:
+  - label: Processor
+    value: Broadcom BCM2835, one ARM11 core at 700 MHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 256 MB or 512 MB (A+), 512 MB (B+)
+    sources:
+    - wp-rpi
+  - label: Price
+    value: Model A+ US$20
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: OctoPi image runs on it; not in the list of recommended models
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Runs, but too slow to run it well; print stalls are common
+    sources:
+    - kl-faq
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/576-raspberry-pi-model-b/documents/RP-008353-DS-1-raspberry-pi-b-plus-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+- id: pi-2-b
+  name: Raspberry Pi 2 Model B
+  summary: Four cores in place of one. It runs OctoPrint; Klipper calls it too slow to run well.
+  group: computers
+  released: 2015-02
+  facts:
+  - label: Processor
+    value: Broadcom BCM2836, four Cortex-A7 at 900 MHz; version 1.2 has BCM2837 with Cortex-A53
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 1 GB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$35
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: OctoPi image runs on it; not in the list of recommended models
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Runs, but too slow to run it well; print stalls are common
+    sources:
+    - kl-faq
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/506-raspberry-pi-2-model-b/documents/RP-008327-DS-1-raspberry-pi-2-b-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+- id: pi-3-b
+  name: Raspberry Pi 3 Model B
+  summary: The first Pi with Wi-Fi on the board, and for years the usual print host.
+  group: computers
+  released: 2016-02
+  facts:
+  - label: Processor
+    value: Broadcom BCM2837, four Cortex-A53 at 1.2 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 1 GB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$35
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: Recommended hardware
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Recommended hardware
+    sources:
+    - kl-faq
+  - label: MainsailOS
+    value: Recommended
+    sources:
+    - ms-rpi
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/520-raspberry-pi-3-model-b/documents/RP-008340-DS-1-raspberry-pi-3-b-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  - name: RatOS
+    url: https://github.com/Rat-OS/RatOS
+    by: community
+    state: works
+    note: Release 2.1.0 of 2026-03-05. Seen 2026-12-25.
+  - name: DuetPi
+    url: https://github.com/Duet3D/DuetPi
+    by: maker
+    state: works
+    note: Release of 2026-10-14. For Duet 3 in SBC mode. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+  - ms-rpi
+- id: pi-3-b-plus
+  name: Raspberry Pi 3 Model B+
+  summary: A faster Pi 3. OctoPrint recommends it and Duet 3 boards take it in SBC mode.
+  group: computers
+  released: 2018-03
+  facts:
+  - label: Processor
+    value: Broadcom BCM2837B0, four Cortex-A53 at 1.4 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 1 GB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$35
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: Recommended hardware
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Recommended hardware
+    sources:
+    - kl-faq
+  - label: Duet 3 SBC mode
+    value: Named as a supported computer
+    sources:
+    - duet-sbc
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/532-raspberry-pi-3-model-b/documents/RP-008339-DS-1-raspberry-pi-3-b-plus-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  - name: DuetPi
+    url: https://github.com/Duet3D/DuetPi
+    by: maker
+    state: works
+    note: Release of 2026-10-14. For Duet 3 in SBC mode. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+  - duet-sbc
+- id: pi-3-a-plus
+  name: Raspberry Pi 3 Model A+
+  summary: A smaller Pi 3 with one USB port and less memory.
+  group: computers
+  released: 2018-11
+  facts:
+  - label: Processor
+    value: Broadcom BCM2837B0, four Cortex-A53 at 1.4 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 512 MB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$25
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: OctoPi image runs on it; not in the list of recommended models
+    sources:
+    - octo-dl
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/512-raspberry-pi-3-model-a/documents/RP-008332-DS-1-raspberry-pi-3-a-plus-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  note: The Klipper FAQ recommends the "Raspberry Pi 3" without naming models.
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+- id: pi-4-b
+  name: Raspberry Pi 4 Model B
+  summary: Far faster than the Pi 3, with USB 3 and up to 8 GB. Recommended for OctoPrint and Klipper.
+  group: computers
+  released: 2019-06
+  facts:
+  - label: Processor
+    value: Broadcom BCM2711, four Cortex-A72 at 1.5 or 1.8 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 1 GB to 8 GB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$35 to 75
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: Recommended hardware
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Recommended hardware
+    sources:
+    - kl-faq
+  - label: MainsailOS
+    value: Recommended
+    sources:
+    - ms-rpi
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008345-DS-1-raspberry-pi-4-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  - title: Mechanical drawing (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  - name: RatOS
+    url: https://github.com/Rat-OS/RatOS
+    by: community
+    state: works
+    note: Release 2.1.0 of 2026-03-05. Seen 2026-12-25.
+  - name: DuetPi
+    url: https://github.com/Duet3D/DuetPi
+    by: maker
+    state: works
+    note: Release of 2026-10-14. For Duet 3 in SBC mode. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+  - ms-rpi
+- id: pi-5
+  name: Raspberry Pi 5
+  summary: The fifth generation. It runs both hosts; MainsailOS advises against it for webcam use.
+  group: computers
+  released: 2023-10
+  facts:
+  - label: Processor
+    value: Broadcom BCM2712, four Cortex-A76 at 2.4 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 1 GB to 16 GB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$50 to 120
+    sources:
+    - wp-rpi
+  - label: Klipper
+    value: Recommended hardware
+    sources:
+    - kl-faq
+  - label: MainsailOS
+    value: Supported, but not recommended with webcams
+    sources:
+    - ms-rpi
+  - label: OctoPrint
+    value: OctoPi image runs on the 4 and 8 GB models
+    sources:
+    - octo-dl
+  open: partial
+  files:
+  - title: Mechanical drawing (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  - name: DuetPi
+    url: https://github.com/Duet3D/DuetPi
+    by: maker
+    state: works
+    note: Release of 2026-10-14. For Duet 3 in SBC mode. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - kl-faq
+  - ms-rpi
+  - octo-dl
+- id: pi-400
+  name: Raspberry Pi 400
+  summary: A Pi 4 built into a keyboard. The OctoPi image runs on it.
+  group: computers
+  released: 2020-11
+  facts:
+  - label: Processor
+    value: Broadcom BCM2711, four Cortex-A72 at 1.8 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 4 GB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$70
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: OctoPi image runs on it; not in the list of recommended models
+    sources:
+    - octo-dl
+  open: 'no'
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+- id: pi-zero
+  name: Raspberry Pi Zero
+  summary: A very small single-core Pi without Wi-Fi.
+  group: computers
+  released: 2015-11
+  facts:
+  - label: Processor
+    value: Broadcom BCM2835, one ARM11 core at 1 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 512 MB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$5
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: Not recommended and not officially supported
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Runs, but too slow to run it well; print stalls are common
+    sources:
+    - kl-faq
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/579-raspberry-pi-zero/documents/RP-008366-DS-1-raspberry-pi-zero-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+- id: pi-zero-w
+  name: Raspberry Pi Zero W
+  summary: The Zero with Wi-Fi and Bluetooth. Prusa had owners plug one straight onto the MK3 mainboard.
+  group: computers
+  released: '2017-02-28'
+  facts:
+  - label: Processor
+    value: Broadcom BCM2835, one ARM11 core at 1 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 512 MB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$10
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: Not recommended and not officially supported
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Runs, but too slow to run it well; print stalls are common
+    sources:
+    - kl-faq
+  - label: Prusa MK3 and MK3S
+    value: Solder a header on and plug it into the printer board; the RPi port is set to On in the menu. Prusa no longer
+      keeps up its PrusaPrint image.
+    sources:
+    - prusa-zero
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/592-raspberry-pi-zero-w/documents/RP-008368-DS-1-raspberry-pi-zero-w-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+  - prusa-zero
+- id: pi-zero-2-w
+  name: Raspberry Pi Zero 2 W
+  summary: A Zero with four cores. It is the smallest Pi that OctoPrint and Klipper recommend.
+  group: computers
+  released: '2021-10-28'
+  facts:
+  - label: Processor
+    value: Broadcom BCM2710, four Cortex-A53 at 1 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 512 MB
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$15
+    sources:
+    - wp-rpi
+  - label: OctoPrint
+    value: Recommended hardware
+    sources:
+    - octo-dl
+  - label: Klipper
+    value: Recommended hardware
+    sources:
+    - kl-faq
+  - label: MainsailOS
+    value: Recommended
+    sources:
+    - ms-rpi
+  open: partial
+  files:
+  - title: Reduced schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008360-DS-1-raspberry-pi-zero-2-w-reduced-schematics.pdf
+    note: From datasheets.raspberrypi.com. No licence stated.
+  software:
+  - name: OctoPi
+    url: https://github.com/guysoft/OctoPi
+    by: community
+    state: works
+    note: Last push 2026-12-20; release 1.1.0 of 2025-05-05. Seen 2026-12-25.
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  sources:
+  - wp-rpi
+  - octo-dl
+  - kl-faq
+  - ms-rpi
+- id: cm1
+  name: Raspberry Pi Compute Module
+  summary: The Pi as a module on a SO-DIMM edge connector, for use on a carrier board.
+  group: computers
+  released: 2014-04
+  facts:
+  - label: Processor
+    value: Broadcom BCM2835, one ARM11 core at 700 MHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 512 MB, 4 GB eMMC
+    sources:
+    - wp-rpi
+  open: 'no'
+  sources:
+  - wp-rpi
+- id: cm3
+  name: Raspberry Pi Compute Module 3 and 3+
+  summary: The Pi 3 as a SO-DIMM module.
+  group: computers
+  released: 2017-01
+  released_note: CM3 2017-01; CM3+ 2019-01-28.
+  facts:
+  - label: Processor
+    value: Broadcom BCM2837, four Cortex-A53 at 1.2 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 1 GB; eMMC optional
+    sources:
+    - wp-rpi
+  - label: Price
+    value: CM3+ from US$25
+    sources:
+    - wp-rpi
+  open: 'no'
+  sources:
+  - wp-rpi
+- id: cm4
+  name: Raspberry Pi Compute Module 4
+  summary: The Pi 4 as a module. Printer boards and pads are built around it.
+  group: computers
+  released: 2020-10
+  facts:
+  - label: Processor
+    value: Broadcom BCM2711, four Cortex-A72 at 1.5 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 1 GB to 8 GB; eMMC optional
+    sources:
+    - wp-rpi
+  - label: Price
+    value: From US$25
+    sources:
+    - wp-rpi
+  open: partial
+  files:
+  - title: CM4 IO Board, KiCad files
+    url: https://pip-assets.raspberrypi.com/categories/1210-design-files/documents/RP-008173-DS-1-CM4IO-KiCAD.zip
+    note: The IO board, not the module.
+  sources:
+  - wp-rpi
+- id: cm5
+  name: Raspberry Pi Compute Module 5
+  summary: The Pi 5 as a module.
+  group: computers
+  released: 2024-11
+  facts:
+  - label: Processor
+    value: Broadcom BCM2712, four Cortex-A76 at 2.4 GHz
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 2 GB to 16 GB; eMMC optional
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$45
+    sources:
+    - wp-rpi
+  open: 'no'
+  sources:
+  - wp-rpi
+- id: pico
+  name: Raspberry Pi Pico and Pico W
+  summary: A microcontroller board, not a computer. Klipper runs on it as the printer controller or as a second one.
+  group: computers
+  released: 2021-01
+  released_note: Pico W 2022-06.
+  facts:
+  - label: Processor
+    value: RP2040, two Cortex-M0+ cores
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 264 KB RAM, 2 MB flash
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$4; Pico W US$6
+    sources:
+    - wp-rpi
+  - label: Klipper
+    value: Step rate benchmarks are published for it
+    sources:
+    - kl-bench
+  open: partial
+  files:
+  - title: Pico datasheet (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf
+  - title: Pico R3 KiCad files
+    url: https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008379-DS-1-RPi-Pico-R3-PUBLIC-20200119.zip
+  sources:
+  - wp-rpi
+  - kl-bench
+- id: pico-2
+  name: Raspberry Pi Pico 2 and Pico 2 W
+  summary: The second Pico, with a faster chip. Klipper supports it.
+  group: computers
+  released: 2024-08
+  facts:
+  - label: Processor
+    value: RP2350, two Cortex-M33 or two RISC-V cores
+    sources:
+    - wp-rpi
+  - label: Memory
+    value: 520 KB RAM, 4 MB flash
+    sources:
+    - wp-rpi
+  - label: Price
+    value: US$5; Pico 2 W US$7
+    sources:
+    - wp-rpi
+  - label: Klipper
+    value: Step rate benchmarks are published for the RP2350
+    sources:
+    - kl-bench
+  open: 'no'
+  sources:
+  - wp-rpi
+  - kl-bench
+- id: touch-display
+  name: Raspberry Pi Touch Display and Touch Display 2
+  summary: The maker's own touch screens, which connect to the Pi's display connector.
+  group: hats
+  released: '2015'
+  facts:
+  - label: Screen
+    value: 'First model: 7 inch capacitive, 2015. Touch Display 2: 2024, with 5 and 10 inch sizes added later.'
+    sources:
+    - wp-touch
+  - label: Price
+    value: Touch Display 2 US$60
+    sources:
+    - wp-touch
+  note: No printer-specific source was opened for it.
+  sources:
+  - wp-touch
+- id: hat-spec
+  name: Raspberry Pi HAT specification
+  summary: The rules and board outlines for add-on boards on the 40-pin header.
+  group: hats
+  facts:
+  - label: Outline
+    value: HAT, and the smaller Micro HAT since October 2018
+    sources:
+    - gh-hats
+  open: full
+  licence: BSD-3-Clause
+  files:
+  - title: 'GitHub: raspberrypi/hats'
+    url: https://github.com/raspberrypi/hats
+    note: Marked deprecated in favour of raspberrypi/utils.
+  sources:
+  - gh-hats
+sources:
+- id: wp-rpi
+  title: 'Wikipedia: Raspberry Pi'
+  url: https://en.wikipedia.org/wiki/Raspberry_Pi
+  kind: community
+  note: Read 2026-12-25.
+- id: octo-dl
+  title: 'OctoPrint: download page'
+  url: https://octoprint.org/download/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: kl-faq
+  title: 'Klipper documentation: FAQ'
+  url: https://www.klipper3d.org/FAQ.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ms-rpi
+  title: 'MainsailOS: Raspberry Pi guide'
+  url: https://docs.mainsail.xyz/mainsailos/getting-started/raspberry-pi/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: duet-sbc
+  title: 'Duet3D documentation: SBC setup for Duet 3'
+  url: https://docs.duet3d.com/en/User_manual/Machine_configuration/SBC_setup
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: prusa-zero
+  title: 'Prusa Knowledge Base: PrusaPrint (RPi Zero and OctoPrint)'
+  url: https://help.prusa3d.com/article/prusaprint-rpi-zero-and-octoprint_2180
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: kl-bench
+  title: 'Klipper documentation: Benchmarks'
+  url: https://www.klipper3d.org/Benchmarks.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wp-touch
+  title: 'Wikipedia: Raspberry Pi, accessories section'
+  url: https://en.wikipedia.org/wiki/Raspberry_Pi
+  kind: community
+  note: Read 2026-12-25.
+- id: gh-hats
+  title: 'GitHub: raspberrypi/hats'
+  url: https://github.com/raspberrypi/hats
+  kind: manufacturer
+  note: Read 2026-12-25.
