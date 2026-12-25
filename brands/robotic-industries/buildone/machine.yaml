@@ -1,0 +1,85 @@
+id: buildone
+brand: robotic-industries
+name: "BuildOne"
+aliases: [ "BuildOne Plus Edition", "BuildOne Deluxe Edition" ]
+tagline: "US$99 flat-packed printer from a 2017 Kickstarter"
+summary: "A small flat-packed printer with Wi-Fi and automatic bed levelling for US$99. All axes run on screws. It passed its Kickstarter goal within days in May 2017, and shipping was planned from September 2017. We found no source that says it reached its backers."
+released:
+  confidence: needs-source
+  note: "Shipping was planned from September 2017. The archived buildone.co page of 8 August 2018 is empty. We found no report of a delivery on 3DPrint.com, 3D Printing Industry or Hackaday."
+price:
+  value: 99
+  display: "US$99; Plus US$114; Deluxe US$149"
+  unit: "USD"
+  confidence: sourced
+  sources: [ threed, hackaday ]
+variants:
+  - id: plus
+    name: "Plus Edition"
+    differences: "PEI build plate. US$114."
+    sources: [ threed ]
+  - id: deluxe
+    name: "Deluxe Edition"
+    differences: "PEI build plate, heated bed and better display. US$149."
+    sources: [ threed ]
+kinematics: cartesian-bed-y
+kinematics_note: "Seen in the picture with 3DPrint.com’s article."
+key_facts:
+  - value: "US$99"
+    label: "Kickstarter price"
+  - value: "125 × 125 × 125"
+    label: "build volume, mm"
+  - value: "4 lb"
+    label: weight
+flags:
+  open_hardware: unknown
+  open_hardware_note: "The software is open source, 3DPrint.com says."
+specs:
+  build_volume:
+    value: { x: 125, y: 125, z: 125 }
+    display: "125 × 125 × 125 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ threed ]
+  bed:
+    value: "Unheated; heated on the Deluxe Edition"
+    confidence: sourced
+    sources: [ threed ]
+  bed_levelling:
+    value: "Automatic"
+    confidence: sourced
+    sources: [ threed ]
+  filament:
+    confidence: needs-source
+    note: "PLA, or ABS with the heated bed. The size is not stated."
+  connectivity:
+    value: "Wi-Fi"
+    confidence: sourced
+    sources: [ threed ]
+  weight:
+    value: "4 lb (1.8 kg)"
+    confidence: sourced
+    sources: [ threed ]
+  nozzle:
+    confidence: needs-source
+    note: "Not in the articles we read."
+electronics:
+  motion:
+    value: "NEMA 17 motors, all axes on lead screws"
+    confidence: sourced
+    sources: [ hackaday ]
+model:
+  status: wanted
+sources:
+  - id: threed
+    title: "3DPrint.com: news briefs, 26 May 2017"
+    url: "https://3dprint.com/176007/3d-printing-news-briefs-5-26-17/"
+    kind: review
+    date: "2017-05-26"
+    note: "Read 2026-12-25."
+  - id: hackaday
+    title: "Hackaday Links: 4 June 2017"
+    url: "https://hackaday.com/2017/06/04/hackaday-links-june-4-2017/"
+    kind: review
+    date: "2017-06-04"
+    note: "Read 2026-12-25."

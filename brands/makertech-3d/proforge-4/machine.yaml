@@ -1,0 +1,88 @@
+id: proforge-4
+brand: makertech-3d
+name: "ProForge 4"
+aliases: [ "Proforge 4", "ProForge 4.1", "ProForge 4.2" ]
+successor: proforge-5
+tagline: "Kit that changes between four print heads; Kickstarter, 2023"
+summary: "A large open-source kit that picks up one of up to four print heads. The makers name the E3D Tool Changer, the Voron and the VzBot as models for it. The Kickstarter raised US$300,000 from 185 backers in 2023. Version 4.2 followed. The maker now sells parts for it, and the ProForge 5 in its place."
+released:
+  confidence: needs-source
+  note: "3DPrint.com says that it “came to market” after the campaign of 2023. We found no date for the first deliveries."
+kinematics: other
+kinematics_note: "The makers’ description does not name the layout."
+key_facts:
+  - value: "400 × 300 × 400"
+    label: "build volume, mm"
+  - value: "4"
+    label: "print heads"
+  - value: "185"
+    label: backers
+flags:
+  open_hardware: full
+  open_hardware_note: "The maker calls it open source and publishes the files."
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 400, y: 300, z: 400 }
+        display: "400 × 300 × 400 mm"
+        sources: [ github-4 ]
+      - value: { x: 300, y: 400, z: 400 }
+        display: "300 × 400 × 400 mm"
+        sources: [ github-42 ]
+        note: "For version 4.2."
+    note: "The makers list the two sides in a different order for version 4.2."
+  bed_levelling:
+    value: "Bed scan of 2,500 points"
+    confidence: sourced
+    sources: [ github-42 ]
+    note: "Version 4.2."
+  hotend:
+    value: "The maker’s own high-flow hot end"
+    confidence: sourced
+    sources: [ github-4 ]
+  extruder:
+    value: "Up to four print heads, changed during the print"
+    confidence: sourced
+    sources: [ github-42 ]
+electronics:
+  mainboard:
+    value: "BigTreeTech boards"
+    confidence: sourced
+    sources: [ github-4 ]
+  motion:
+    value: "LDO motors, linear rails and Gates belts"
+    confidence: sourced
+    sources: [ github-4 ]
+firmware:
+  mainboard:
+    name: "Klipper"
+    confidence: sourced
+    sources: [ github-4, github-42 ]
+model:
+  status: wanted
+sources:
+  - id: github-4
+    title: "GitHub: Makertech3D/Proforge-4, README"
+    url: "https://github.com/Makertech3D/Proforge-4"
+    kind: source-code
+    date: "2025-05-08"
+    note: "Read 2026-12-25."
+  - id: github-42
+    title: "GitHub: Makertech3D/ProForge-4.2, README"
+    url: "https://github.com/Makertech3D/ProForge-4.2"
+    kind: source-code
+    date: "2025-06-08"
+    note: "Read 2026-12-25."
+  - id: threed-2024
+    title: "3DPrint.com: ProForge 250"
+    url: "https://3dprint.com/311558/proforge-250-3d-printer-boasts-two-printheads-for-roughly-1000/"
+    kind: review
+    date: "2024-07-22"
+    note: "Read 2026-12-25."
+  - id: pf4-page
+    title: "makertech3d.com: ProForge 4"
+    url: "https://www.makertech3d.com/pages/proforge-4"
+    kind: manufacturer
+    note: "Read 2026-12-25."

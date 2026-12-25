@@ -1,0 +1,101 @@
+id: stacker-500
+brand: stacker
+name: '500'
+aliases: [ "STACKER", "Stacker 500S" ]
+successor: s4
+tagline: "Two or four heads that print copies side by side; Kickstarter, 2015"
+summary: "The first Stacker prints up to four copies of a part at the same time, one per head. It was sold as a desktop model and as a taller “full height” one. It met its US$100,000 Kickstarter goal in under five hours in February 2015. 3DPrint.com wrote in 2017 that the maker delivered."
+released:
+  confidence: needs-source
+  note: "Kickstarter opened on 25 February 2015. A support page for backers existed in February 2016. We found no date for the first deliveries."
+price:
+  value: 3995
+  display: "US$3,995 for early backers; US$5,995 planned retail"
+  unit: "USD"
+  confidence: sourced
+  sources: [ tpi-2015 ]
+  note: "The later desktop 500S was listed at US$6,999 in June 2016."
+variants:
+  - id: desktop
+    name: "Desktop"
+    differences: "220 mm build height. Two or four heads."
+    sources: [ tpi-2015, ks-support ]
+  - id: full-height
+    name: "Full Height"
+    differences: "600 mm build height. Two or four heads."
+    sources: [ tpi-2015, ks-support ]
+kinematics: other
+kinematics_note: "Not stated in the pages and reports we read."
+frame: "Modular: the height, the frame and the number of heads can be changed"
+key_facts:
+  - value: "4"
+    label: "copies at once"
+  - value: "US$100,000"
+    label: "goal, met in under 5 hours"
+flags:
+  open_hardware: unknown
+  maker_closed: Maker closed
+specs:
+  build_volume:
+    value: { x: 450, y: 250, z: 220 }
+    display: "450 × 250 × 220 mm; full height 600 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ tpi-2015 ]
+    note: "The report writes 250 × 450 × 220 mm."
+  nozzle:
+    value: "Quick-change, one kind for PLA and ABS and one for hotter plastics"
+    confidence: sourced
+    sources: [ tpi-2015 ]
+    note: "The maker’s test print is for a 0.5 mm nozzle."
+  hotend:
+    value: "Stacker “Hybrid”"
+    confidence: sourced
+    sources: [ tpi-2015, ks-support ]
+  extruder:
+    value: "Two or four heads"
+    confidence: sourced
+    sources: [ ks-support ]
+  max_hotend_temp:
+    confidence: needs-source
+    note: "A spare heater block for the 500 and S4 has a fuse rated for 300 °C. That is not the printing limit."
+electronics:
+  motion:
+    value: "Polymer bearings that run dry"
+    confidence: sourced
+    sources: [ tpi-2015 ]
+electronics_note: "The support page offers firmware v92.8, one file for two heads and one for four. It does not name the firmware’s family."
+workflow_note: "Stacker Run on Windows. The maker sends Mac and Linux users to Repetier."
+model:
+  status: wanted
+sources:
+  - id: launch
+    title: "stacker3d.com: Introducing STACKER (archived 15 March 2015)"
+    url: "https://web.archive.org/web/20150315052604/http://stacker3d.com:80/introducing-stacker-new-kind-3d-printer/"
+    kind: manufacturer
+    date: "2015-02-06"
+    note: "The page carries a live box with the Kickstarter totals. Read 2026-12-25."
+  - id: tpi-2015
+    title: "3D Printing Industry: Stacker meets its Kickstarter goal in less than 5 hours"
+    url: "https://3dprintingindustry.com/news/colorfabb-partners-stacker-serious-professional-3d-printing-42424/"
+    kind: review
+    date: "2015-02-25"
+    note: "Read 2026-12-25."
+  - id: ks-support
+    title: "stacker3d.com: Kickstarter support page (archived 19 February 2016)"
+    url: "https://web.archive.org/web/20160219015144/http://stacker3d.com:80/kickstarter-support/"
+    kind: manufacturer
+    date: "2016-02-10"
+    note: "Read 2026-12-25."
+  - id: heater-block
+    title: "stacker3d.com: heater block assembly (archived 19 June 2016)"
+    url: "https://web.archive.org/web/20160619021230/http://stacker3d.com:80/product/stacker-3d-printer-heater-block-assembly/"
+    kind: manufacturer
+    date: "2016-06-19"
+    note: "Read 2026-12-25."
+  - id: threed-s2
+    title: "3DPrint.com: Stacker S2 on Kickstarter"
+    url: "https://3dprint.com/166546/stacker-3d-printer-kickstarter/"
+    kind: review
+    date: "2017-03-01"
+    note: "Read 2026-12-25."

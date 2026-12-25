@@ -1,0 +1,159 @@
+id: promega
+brand: m3d
+name: "Promega"
+tagline: "Large CoreXY printer sold on M3D’s own crowdfunding site, 2017"
+summary: "A large enclosed CoreXY printer with a cube of about 388 mm to print in. M3D opened orders in June 2017 on FitForLaunch, a crowdfunding site set up by its own chief executive. M3D said it had sold more than 660 by November 2017, for over US$800,000. It came with a hot end that mixes two filaments or one with two nozzles, and runs on a Duet 2 Maestro board."
+released:
+  value: 2017
+  display: "2017 (orders opened 15 June)"
+  confidence: sourced
+  sources: [ tpi-launch ]
+  note: "First shipments were expected within a month. We found no source for the date of the first delivery. The maker’s shop sold it in 2018 and 2019."
+price:
+  value: 1000
+  display: "US$1,000 for the first orders; US$3,500 planned"
+  unit: "USD"
+  confidence: sourced
+  sources: [ tpi-launch ]
+  note: "US$1,810 in November 2017 (M3D’s chief executive). US$1,150 in the maker’s shop in July 2019."
+kinematics: corexy
+kinematics_note: "The bed moves on Z, by belts."
+frame: "Aluminium, enclosed"
+key_facts:
+  - value: "388 mm cube"
+    label: "build volume"
+  - value: "660+"
+    label: "sold by November 2017, M3D says"
+flags:
+  open_hardware: unknown
+  open_hardware_note: "M3D calls it open source, apart from the heated bed."
+specs:
+  build_volume:
+    value: { x: 388, y: 388, z: 388 }
+    display: "388 × 388 × 388 mm (15.3 in cube)"
+    unit: mm
+    confidence: sourced
+    sources: [ tpi-launch, tpi-ceo ]
+  bed:
+    value: "Heated, two zones, so that the centre can be heated alone"
+    confidence: sourced
+    sources: [ tpi-ceo ]
+  bed_levelling:
+    value: "Automatic, with an infrared probe and a switch"
+    confidence: sourced
+    sources: [ docs, tpi-launch ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ tpi-launch ]
+  extruder:
+    value: "Direct drive, two motors"
+    confidence: sourced
+    sources: [ tpi-ceo ]
+  hotend:
+    value: "Compound (two filaments mixed in one nozzle) or K’tana (two nozzles)"
+    confidence: sourced
+    sources: [ tpi-ceo ]
+  max_hotend_temp:
+    display: "300 or 310 °C"
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 300
+        display: "300 °C"
+        sources: [ tpi-launch ]
+        note: "420 °C with an added thermocouple."
+      - value: 310
+        display: "270 to 310 °C"
+        sources: [ store ]
+  max_speed:
+    value: 300
+    display: "300 mm/s claimed; 40 to 80 mm/s typical"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ tpi-launch, tpi-ceo ]
+  layer_height:
+    value: "50 to 750 microns, by nozzle"
+    confidence: sourced
+    sources: [ tpi-launch, store ]
+  connectivity:
+    value: "Ethernet with a web page, USB and SD card"
+    confidence: sourced
+    sources: [ tpi-launch ]
+  weight:
+    display: "11.3 or 17.2 kg"
+    confidence: disputed
+    values:
+      - value: "25 lb"
+        display: "25 lb (11.3 kg)"
+        sources: [ tpi-launch ]
+        note: "Before production."
+      - value: "38 lb"
+        display: "38 lb (17.2 kg)"
+        sources: [ store ]
+  footprint:
+    confidence: disputed
+    values:
+      - value: "20 × 20 × 22 in"
+        display: "508 × 508 × 558 mm"
+        sources: [ tpi-launch ]
+        note: "Before production."
+      - value: "23.9 × 20.2 × 20.9 in"
+        display: "607 × 513 × 531 mm"
+        sources: [ store ]
+electronics:
+  mainboard:
+    value: "Duet 2 Maestro"
+    confidence: sourced
+    sources: [ tpi-ceo, page ]
+  drivers:
+    value: "Trinamic, on the board"
+    confidence: sourced
+    sources: [ tpi-ceo, page ]
+firmware:
+  mainboard:
+    name: "RepRapFirmware"
+    confidence: sourced
+    sources: [ repo ]
+    note: "The repository holds one set of configuration files for each hot end."
+model:
+  status: wanted
+sources:
+  - id: tpi-launch
+    title: "3D Printing Industry: M3D Promega pricing and technical specifications"
+    url: "https://3dprintingindustry.com/news/m3d-promega-3d-printer-pricing-technical-specifications-116093/"
+    kind: review
+    date: "2017-06-15"
+    note: "Read 2026-12-25."
+  - id: tpi-ceo
+    title: "3D Printing Industry: M3D’s chief executive gives details of the Promega"
+    url: "https://3dprintingindustry.com/news/m3d-ceo-gives-details-new-m3d-promega-3d-printer-124007/"
+    kind: review
+    date: "2017-11-07"
+    note: "Written by the maker. Read 2026-12-25."
+  - id: store
+    title: "store.printm3d.com: Promega (archived 20 July 2019)"
+    url: "https://web.archive.org/web/20190720203219/https://store.printm3d.com/collections/coupon-promega-only/products/promega-3d-printer"
+    kind: manufacturer
+    date: "2019-07-20"
+    note: "Read 2026-12-25."
+  - id: page
+    title: "store.printm3d.com: the Promega page (archived 25 December 2018)"
+    url: "https://web.archive.org/web/20181225200855/https://store.printm3d.com/pages/promega"
+    kind: manufacturer
+    date: "2018-12-25"
+    note: "Read 2026-12-25."
+  - id: docs
+    title: "Promega documentation (archived 17 August 2018)"
+    url: "https://web.archive.org/web/20180817070601/http://promega.printm3d.com/"
+    kind: manufacturer
+    date: "2018-08-17"
+    note: "Read 2026-12-25."
+  - id: repo
+    title: "PrintM3D/Promega (26c0d86): SD card files and slicer profiles"
+    url: "https://github.com/PrintM3D/Promega"
+    kind: manufacturer
+    date: "2019-05-06"
+    note: "Read 2026-12-25."

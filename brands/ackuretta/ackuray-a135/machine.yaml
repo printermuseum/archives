@@ -1,0 +1,93 @@
+id: ackuray-a135
+brand: ackuretta
+name: "Ackuray A135"
+tagline: "DLP resin printer with a servo-driven platform, 2017"
+summary: "A resin printer with a projector and a platform moved by a brushless servo motor with position feedback. It was announced in January 2017 from US$18,900, with eight resins for jewellers and dentists."
+released:
+  value: "2017-01"
+  display: "January 2017 (announced)"
+  confidence: sourced
+  sources: [ threed-a135 ]
+price:
+  value: 18900
+  display: "From US$18,900"
+  unit: "USD"
+  confidence: sourced
+  sources: [ threed-a135, a135 ]
+kinematics: resin-vat
+kinematics_note: "The light hardens the resin from below and the platform rises."
+process: resin-dlp
+key_facts:
+  - value: "70 microns"
+    label: "XY resolution"
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    display: "135 × 76 × 130 or 200 mm"
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 135, y: 76, z: 130 }
+        display: "135 × 76 × 130 mm"
+        sources: [ a135 ]
+      - value: { x: 135, y: 76, z: 200 }
+        display: "135 × 76 × 200 mm"
+        sources: [ threed-a135 ]
+    note: "The maker’s page and the launch report give different heights."
+  xy_resolution:
+    value: 70
+    display: "70 microns"
+    unit: microns
+    confidence: sourced
+    sources: [ a135, threed-a135 ]
+  light_source:
+    value: "DLP projector"
+    confidence: sourced
+    sources: [ a135, threed-a135 ]
+  wavelength:
+    value: 405
+    display: "405 nm"
+    unit: nm
+    confidence: sourced
+    sources: [ a135 ]
+    note: "The page prints “405μm”, a slip for nm."
+  layer_height:
+    value: "1 to 100 microns"
+    confidence: sourced
+    sources: [ a135 ]
+  weight:
+    value: 33
+    display: "33 kg"
+    unit: kg
+    confidence: sourced
+    sources: [ a135 ]
+  footprint:
+    value: "360 × 460 × 720 mm"
+    confidence: sourced
+    sources: [ a135 ]
+electronics:
+  motion:
+    value: "Closed-loop brushless servo on Z"
+    confidence: sourced
+    sources: [ threed-a135 ]
+  psu:
+    value: "AC 110–230 V, uses 100 W"
+    confidence: sourced
+    sources: [ a135 ]
+workflow_note: "Materialise Visualizer, with a three-year licence in the price."
+model:
+  status: wanted
+sources:
+  - id: a135
+    title: "ackuretta.com: Ackuray A135 (archived 23 March 2017)"
+    url: "https://web.archive.org/web/20170323230439/http://www.ackuretta.com:80/ackuray-dlp-range/a135/"
+    kind: manufacturer
+    date: "2017-03-23"
+    note: "Read 2026-12-25."
+  - id: threed-a135
+    title: "3DPrint.com: Ackuretta launches the Ackuray A135"
+    url: "https://3dprint.com/163042/ackuretta-launches-ackuray-a135/"
+    kind: review
+    date: "2017-01-29"
+    note: "Read 2026-12-25."

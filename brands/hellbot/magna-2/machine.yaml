@@ -1,0 +1,152 @@
+id: magna-2
+brand: hellbot
+name: "Magna 2"
+predecessor: magna-1
+tagline: "Two filaments, Wi-Fi and a Makerbase board, in four sizes"
+summary: "A printer with two Bowden extruders that share one nozzle, a magnetic bed, Wi-Fi and a 3.5 inch touch screen. It runs Marlin 2.0 on a Makerbase board. The 230 and 300 were on the maker’s site by January 2021, the 400 and 500 later."
+released:
+  confidence: needs-source
+  note: "The 230 and 300 were on the maker’s site by January 2021."
+price:
+  confidence: needs-source
+  note: "Not on the pages we read."
+variants:
+  - id: "230"
+    name: "Magna 2 230"
+    differences: "230 × 230 × 250 mm, 11 kg."
+    sources: [ magna-2-230 ]
+  - id: "300"
+    name: "Magna 2 300"
+    differences: "13.2 kg. The specification page repeats the size of the 230. The maker’s home page gives 300 × 300 × 400 mm for its 300 models."
+    sources: [ magna-2-300, home ]
+  - id: "400"
+    name: "Magna 2 400"
+    differences: "400 × 400 × 400 mm, 17.2 kg, automatic levelling, bed heated from the mains."
+    sources: [ magna-2-400 ]
+  - id: "500"
+    name: "Magna 2 500"
+    differences: "500 × 500 × 500 mm, 21 kg, automatic levelling, bed heated from the mains."
+    sources: [ magna-2-500 ]
+kinematics: cartesian-bed-y
+kinematics_note: "The bed moves forwards and back, as the maker’s pictures show."
+frame: "Aluminium and folded sheet metal"
+key_facts:
+  - value: "2 in 1"
+    label: "filaments into one nozzle"
+  - value: "500 mm"
+    label: "cube, largest size"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 230, y: 230, z: 250 }
+    display: "230 × 230 × 250 mm (230); up to 500 × 500 × 500 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ magna-2-230 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ magna-2-230 ]
+  extruder:
+    value: "One or two, Bowden, dual drive"
+    confidence: sourced
+    sources: [ magna-2-230, magna-2 ]
+  hotend:
+    value: "Two into one, one filament at a time"
+    confidence: sourced
+    sources: [ magna-2 ]
+  bed:
+    value: "Heated, magnetic, flexible"
+    confidence: sourced
+    sources: [ magna-2-230 ]
+  bed_levelling:
+    value: "By hand, guided at 5 points; 3D Touch probe on the 400 and 500"
+    confidence: sourced
+    sources: [ magna-2-230, magna-2-400 ]
+  max_speed:
+    value: 80
+    display: "80 mm/s; 50 mm/s advised"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ magna-2-230 ]
+  layer_height:
+    value: "0.1 to 0.4 mm"
+    confidence: sourced
+    sources: [ magna-2-230 ]
+  connectivity:
+    value: "Micro SD, USB and Wi-Fi"
+    confidence: sourced
+    sources: [ magna-2-230 ]
+  weight:
+    value: 11
+    display: "11 kg (230)"
+    unit: kg
+    confidence: sourced
+    sources: [ magna-2-230 ]
+  footprint:
+    value: "500 × 570 × 500 mm with filament (230)"
+    confidence: sourced
+    sources: [ magna-2-230 ]
+electronics:
+  mainboard:
+    value: "MKS Robin Nano V1.2, 32-bit"
+    confidence: sourced
+    sources: [ magna-2 ]
+  drivers:
+    value: "TMC2209"
+    confidence: sourced
+    sources: [ magna-2 ]
+  display:
+    value: "3.5 in colour touch screen"
+    confidence: sourced
+    sources: [ magna-2-230, magna-2 ]
+  psu:
+    value: "24 V, 14.6 A (230)"
+    confidence: sourced
+    sources: [ magna-2-230 ]
+firmware:
+  mainboard:
+    name: "Marlin"
+    version: "2.0"
+    confidence: sourced
+    sources: [ magna-2 ]
+model:
+  status: wanted
+sources:
+  - id: magna-2-230
+    title: "hellbot.xyz: Magna 2 230 specifications (archived 23 January 2021)"
+    url: "https://web.archive.org/web/20210123195939/https://hellbot.xyz/magna-2/especificaciones-magna-2-230/"
+    kind: manufacturer
+    date: "2021-01-23"
+    note: "In Spanish. Read 2026-12-25."
+  - id: magna-2-300
+    title: "hellbot.xyz: Magna 2 300 specifications (archived 23 January 2021)"
+    url: "https://web.archive.org/web/20210123212704/https://hellbot.xyz/magna-2/especificaciones-magna-2-300/"
+    kind: manufacturer
+    date: "2021-01-23"
+    note: "In Spanish. Read 2026-12-25."
+  - id: magna-2-400
+    title: "hellbot.xyz: Magna 2 400 specifications (archived 17 August 2022)"
+    url: "https://web.archive.org/web/20220817092951/https://hellbot.xyz/magna-2/especificaciones-magna-2-400/"
+    kind: manufacturer
+    date: "2022-08-17"
+    note: "In Spanish. Read 2026-12-25."
+  - id: magna-2-500
+    title: "hellbot.xyz: Magna 2 500 specifications (archived 17 August 2022)"
+    url: "https://web.archive.org/web/20220817094101/https://hellbot.xyz/magna-2/especificaciones-magna-2-500/"
+    kind: manufacturer
+    date: "2022-08-17"
+    note: "In Spanish. Read 2026-12-25."
+  - id: magna-2
+    title: "hellbot.xyz: Magna 2"
+    url: "https://hellbot.xyz/magna-2/"
+    kind: manufacturer
+    note: "In Spanish. Read 2026-12-25."
+  - id: home
+    title: "hellbot.xyz: home page"
+    url: "https://hellbot.xyz/"
+    kind: manufacturer
+    note: "In Spanish. Read 2026-12-25."

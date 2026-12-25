@@ -1,0 +1,120 @@
+id: proforge-5
+brand: makertech-3d
+name: "ProForge 5"
+predecessor: proforge-4
+tagline: "Large kit that changes between five print heads; Kickstarter, 2025"
+summary: "The largest ProForge, with up to five print heads. It can be closed in, with a filter for the fumes. On 31 July 2025 the Kickstarter stood at US$218,230, over four times its goal, with two weeks left. The maker’s shop sells it part-built; orders placed in December 2026 are to leave in January 2027. We found no count of the deliveries to backers."
+released:
+  confidence: needs-source
+  note: "The Kickstarter ran in summer 2025. We found no date for the first deliveries."
+variants:
+  - id: semi-assembled
+    name: "Semi-assembled"
+    differences: "From £1,848. The buyer chooses the parts."
+  - id: ultra
+    name: "ULTRA"
+    differences: "£2,699, with five print heads, enclosure and five dry boxes."
+price:
+  value: 1848
+  display: "From £1,848"
+  unit: "GBP"
+  confidence: sourced
+  sources: [ pf5-page ]
+  note: "Seen in December 2026."
+kinematics: corexy
+kinematics_note: "3DPrint.com calls it a 48 V Quad CoreXY."
+key_facts:
+  - value: "500 × 400 × 500"
+    label: "build volume, mm"
+  - value: "5"
+    label: "print heads"
+  - value: "600 mm/s"
+    label: "top speed"
+flags:
+  open_hardware: full
+  open_hardware_note: "The maker calls it open source and publishes the files."
+specs:
+  build_volume:
+    value: { x: 500, y: 400, z: 500 }
+    display: "500 × 400 × 500 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ github-5, threed-2025 ]
+  bed_levelling:
+    value: "Automatic, with an eddy current probe"
+    confidence: sourced
+    sources: [ github-5 ]
+  extruder:
+    value: "Up to five Smart Orbiter v3.5 direct extruders"
+    confidence: sourced
+    sources: [ threed-2025 ]
+  max_hotend_temp:
+    value: 300
+    display: "300 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ github-5 ]
+  max_bed_temp:
+    value: 120
+    display: "120 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ github-5 ]
+  max_speed:
+    value: 600
+    display: "600 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ threed-2025 ]
+  connectivity:
+    value: "Wi-Fi"
+    confidence: sourced
+    sources: [ threed-2025 ]
+electronics:
+  mainboard:
+    value: "BigTreeTech Octopus Pro with a Raspberry Pi 5"
+    confidence: sourced
+    sources: [ github-5 ]
+  display:
+    value: "5 inch touch screen"
+    confidence: sourced
+    sources: [ threed-2025 ]
+  motion:
+    value: "Gates belts and stainless steel rails"
+    confidence: sourced
+    sources: [ github-5 ]
+  psu:
+    value: "Mean Well"
+    confidence: sourced
+    sources: [ github-5 ]
+electronics_note: "The chamber reaches up to 50 °C at room temperature, says the maker."
+firmware:
+  mainboard:
+    name: "Klipper"
+    confidence: sourced
+    sources: [ github-5, threed-2025 ]
+model:
+  status: wanted
+sources:
+  - id: pf5-page
+    title: "makertech3d.com: ProForge 5"
+    url: "https://www.makertech3d.com/pages/proforge-5"
+    kind: manufacturer
+    note: "Read 2026-12-25."
+  - id: github-5
+    title: "GitHub: Makertech3D/ProForge-5, README"
+    url: "https://github.com/Makertech3D/ProForge-5"
+    kind: source-code
+    date: "2026-10-22"
+    note: "Read 2026-12-25."
+  - id: threed-2025
+    title: "3DPrint.com: news of 31 July 2025"
+    url: "https://3dprint.com/319621/3d-printing-news-briefs-7-31-2025/"
+    kind: review
+    date: "2025-07-31"
+    note: "Read 2026-12-25."
+  - id: pf5-ultra
+    title: "makertech3d.com: ProForge 5 ULTRA"
+    url: "https://www.makertech3d.com/products/proforge-5-ultra"
+    kind: manufacturer
+    note: "Read 2026-12-25."

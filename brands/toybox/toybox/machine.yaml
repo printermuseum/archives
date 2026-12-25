@@ -1,0 +1,88 @@
+id: toybox
+brand: toybox
+name: "Toybox"
+aliases: [ "Alpha One", "Toybox Alpha One" ]
+successor: alpha-two
+tagline: "Small one-touch printer for children, funded on Indiegogo"
+summary: "A small closed-sided printer for children. They choose a toy from a catalogue in an app and press print. The makers raised more than US$155,000 on Indiegogo. It was on general sale by 2019. The maker calls it the Alpha One since the Alpha Two came out."
+released:
+  confidence: needs-source
+  note: "On sale by May 2019, when 3DPrint.com wrote about it and mentioned a review from the year before. We found no source for the first deliveries. 3DPrint.com also says it is “reportedly” an altered Creatbot Super Mini. It does not say who reported it, so we do not list it as based on that printer."
+price:
+  value: 349
+  display: "US$349 in 2019; from US$299 in 2021"
+  unit: "USD"
+  confidence: sourced
+  sources: [ threed ]
+kinematics: cartesian-bed-z
+kinematics_note: "Judged from pictures of the Alpha Two, which has the same shape and build size."
+key_facts:
+  - value: "US$155,000+"
+    label: "raised on Indiegogo"
+  - value: "75 × 80 × 90"
+    label: "build volume, mm"
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value: { x: 75, y: 80, z: 90 }
+    display: "75 × 80 × 90 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ compare ]
+  bed:
+    value: "Removable flexible sheet (“EZ-Peel”)"
+    confidence: sourced
+    sources: [ starter ]
+    note: "The pages we read do not mention a heater."
+  nozzle:
+    confidence: needs-source
+    note: "Not on the maker’s pages or in the articles we read."
+  filament:
+    confidence: needs-source
+    note: "The maker sells its own PLA rolls. The Alpha Two takes 1.75 mm filament."
+  layer_height:
+    value: 0.2
+    display: "0.2 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ compare ]
+  connectivity:
+    value: "Wi-Fi, with a phone app and a website"
+    confidence: sourced
+    sources: [ threed, starter ]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 3
+        display: "3 kg (6.6 lb)"
+        sources: [ compare ]
+      - value: 2.7
+        display: "6 lb (2.7 kg)"
+        sources: [ threed ]
+  footprint:
+    value: "7.4 × 7.4 × 9.05 in (188 × 188 × 230 mm)"
+    confidence: sourced
+    sources: [ compare ]
+model:
+  status: wanted
+sources:
+  - id: threed
+    title: "3DPrint.com: let kids design with Toybox’s 3D printer"
+    url: "https://3dprint.com/240059/let-kids-design-with-toyboxs-3d-printer/"
+    kind: review
+    date: "2019-05-01"
+    note: "Read 2026-12-25."
+  - id: starter
+    title: "toybox.com: Toybox Starter Bundle (archived 9 May 2021)"
+    url: "https://web.archive.org/web/20210509023217/https://toybox.com/products/toybox-starter-bundle"
+    kind: manufacturer
+    date: "2021-05-09"
+    note: "Read 2026-12-25."
+  - id: compare
+    title: "toybox.com: Alpha One vs Alpha Two vs Comet (table)"
+    url: "https://toybox.com/cdn/shop/files/alpha1_v_alpha2_v_comet-abbrv.png?v=1728838834"
+    kind: manufacturer
+    date: "2024-11-12"
+    note: "A picture on the archived Comet page of 12 November 2024. Read 2026-12-25."

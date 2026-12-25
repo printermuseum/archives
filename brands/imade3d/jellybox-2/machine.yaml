@@ -1,0 +1,84 @@
+id: jellybox-2
+brand: imade3d
+name: "JellyBOX 2"
+tagline: "Second JellyBOX, with a door, two fans and a heated bed as an option"
+summary: "The second version of the zip-tied acrylic kit. It adds a clear front door and a second filament fan. A heated bed with a PEI surface was an option. The kit came with the hot end, extruder and electronics already put together."
+released:
+  confidence: needs-source
+  note: "Sold as new in May 2019. We found no source for the first sale."
+price:
+  value: 990
+  display: "US$990; US$1,075 with the heated bed"
+  unit: "USD"
+  confidence: sourced
+  sources: [ jb2 ]
+predecessor: jellybox
+successor: jellybox-3
+kinematics: cartesian-bed-y
+frame: "Laser-cut acrylic, held by zip ties"
+key_facts:
+  - value: "US$990"
+    label: "price of the kit, 2019"
+flags:
+  open_hardware: partial
+  open_hardware_note: "The designs are published under CC BY-NC-SA 4.0, the maker says. That licence bars commercial use."
+specs:
+  build_volume:
+    confidence: needs-source
+    note: "Not on the two shop pages we read."
+  bed:
+    value: "Unheated; heated with a PEI plate as an option"
+    confidence: sourced
+    sources: [ jb2, jb2-heated ]
+  max_bed_temp:
+    value: 80
+    display: "80 °C, with the heated bed"
+    unit: "°C"
+    confidence: sourced
+    sources: [ jb2-heated ]
+  hotend:
+    value: "E3D Lite6 with a 20 mm melt zone"
+    confidence: sourced
+    sources: [ jb2-heated ]
+  nozzle:
+    confidence: needs-source
+    note: "Not on the two shop pages we read."
+  filament:
+    confidence: needs-source
+    note: "Not on the two shop pages we read."
+electronics:
+  mainboard:
+    value: "RAMPS with an Arduino"
+    confidence: sourced
+    sources: [ jb2-heated ]
+  psu:
+    value: "12 V, 10 A, with the heated bed"
+    confidence: sourced
+    sources: [ jb2-heated ]
+firmware:
+  mainboard:
+    name: "Marlin"
+    confidence: sourced
+    sources: [ jb2-heated ]
+    note: "The maker’s own version."
+model:
+  status: wanted
+sources:
+  - id: jb2
+    title: "shop.imade3d.com: JellyBOX 2 Easy Build kit (archived 15 May 2019)"
+    url: "https://web.archive.org/web/20190515103940/http://shop.imade3d.com:80/english/jellybox-3dprinter-diy-kit/jellybox-easy-build-kit.html"
+    kind: manufacturer
+    date: "2019-05-15"
+    note: "Read 2026-12-25."
+  - id: jb2-heated
+    title: "shop.imade3d.com: JellyBOX 2 with the heated bed (archived 18 Aug 2019)"
+    url: "https://web.archive.org/web/20190818161510/http://shop.imade3d.com/jellybox-2-easy-build-kit-with-heated-bed.html"
+    kind: manufacturer
+    date: "2019-08-18"
+    note: "Read 2026-12-25."
+  - id: faq
+    title: "imade3d.com: questions (archived 18 January 2022)"
+    url: "https://web.archive.org/web/20220118083117/https://www.imade3d.com/faq/"
+    kind: manufacturer
+    date: "2022-01-18"
+    note: "Read 2026-12-25."

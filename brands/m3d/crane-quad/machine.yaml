@@ -1,0 +1,167 @@
+id: crane-quad
+brand: m3d
+name: "Crane Quad"
+aliases: [ "Crane", "Crane Bowden", "Crane Dual" ]
+tagline: "Bed-moving printer that mixes four filaments in one nozzle, 2018"
+summary: "A printer that feeds four filaments into one 0.35 mm nozzle and mixes them to make colours. M3D announced it in April 2018 and took orders on FitForLaunch, its chief executive’s crowdfunding site, from US$399. The first batch was expected to ship in August 2018. The Crane Bowden and Crane Dual are the same printer with one and two filaments."
+released:
+  value: 2018
+  display: "2018 (announced 23 April)"
+  confidence: sourced
+  sources: [ press, tpi ]
+  note: "First shipments were expected in August 2018. We found no source for the date of the first delivery. The maker’s shop sold it in 2019."
+price:
+  value: 399
+  display: "US$399 for early orders; US$899 in the maker’s shop in 2019"
+  unit: "USD"
+  confidence: sourced
+  sources: [ press ]
+  note: "The Crane series started at US$199."
+variants:
+  - id: bowden
+    name: "Crane Bowden"
+    differences: "One filament, with a Bowden tube. No Ethernet and no bed sensor."
+    sources: [ press ]
+  - id: dual
+    name: "Crane Dual"
+    differences: "Two filaments, direct drive, with the Compound mixing nozzle."
+    sources: [ press ]
+kinematics: cartesian-bed-y
+frame: "Aluminium extrusion, 2020 and 2040, with steel V rollers"
+key_facts:
+  - value: "4"
+    label: "filaments mixed in one nozzle"
+  - value: "US$399"
+    label: "first price"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    display: "214 × 214 × 230 or 230 × 230 × 250 mm"
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 214, y: 214, z: 230 }
+        display: "214 × 214 × 230 mm"
+        sources: [ press, tpi ]
+        note: "At the launch."
+      - value: { x: 230, y: 230, z: 250 }
+        display: "230 × 230 × 250 mm"
+        sources: [ store ]
+  bed:
+    value: "Heated"
+    confidence: sourced
+    sources: [ press ]
+  max_bed_temp:
+    value: 100
+    display: "100 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ press ]
+  bed_levelling:
+    value: "Bed sensor, on the Quad and Dual"
+    confidence: sourced
+    sources: [ press ]
+  nozzle:
+    value: 0.35
+    display: "0.35 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ press ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ press ]
+  extruder:
+    value: "QuadFusion head: direct drive, four motors"
+    confidence: sourced
+    sources: [ press ]
+  hotend:
+    value: "QuadFusion mixing hot end, 48 W heater"
+    confidence: sourced
+    sources: [ press ]
+  max_hotend_temp:
+    value: 270
+    display: "270 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ press, store ]
+  max_speed:
+    value: 80
+    display: "80 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ press, store ]
+  layer_height:
+    value: "25 to 500 microns"
+    confidence: sourced
+    sources: [ store ]
+  connectivity:
+    value: "Ethernet with a web page, USB and SD card"
+    confidence: sourced
+    sources: [ press ]
+  weight:
+    value: 8.5
+    display: "8.5 kg"
+    unit: kg
+    confidence: sourced
+    sources: [ press ]
+  footprint:
+    value: "380 × 480 × 430 mm"
+    confidence: sourced
+    sources: [ press ]
+electronics:
+  mainboard:
+    value: "Duet 2 Maestro"
+    confidence: sourced
+    sources: [ press, store ]
+  display:
+    value: "LCD"
+    confidence: sourced
+    sources: [ press ]
+  motion:
+    value: "NEMA 17 motors"
+    confidence: sourced
+    sources: [ press ]
+  psu:
+    value: "24 V DC, Mean Well"
+    confidence: sourced
+    sources: [ press ]
+  motor_current:
+    value: "1,000 mA; 480 mA for the extruders"
+    confidence: sourced
+    sources: [ repo ]
+firmware:
+  mainboard:
+    name: "RepRapFirmware"
+    confidence: sourced
+    sources: [ repo ]
+model:
+  status: wanted
+sources:
+  - id: press
+    title: "store.printm3d.com: M3D launches Crane Quad (archived 24 Aug 2019)"
+    url: "https://web.archive.org/web/20190824175846/https://store.printm3d.com/blogs/news/m3d-launches-crane-quad-3d-printer-the-world-s-first-full-color-palette-desktop-3d-printer-under-500"
+    kind: manufacturer
+    date: "2018-04-23"
+    note: "Read 2026-12-25."
+  - id: tpi
+    title: "3D Printing Industry: M3D launches sub-$500 color 3D printer"
+    url: "https://3dprintingindustry.com/news/m3d-launches-sub-500-color-3d-printer-desktop-134770/"
+    kind: review
+    date: "2018-06-18"
+    note: "Read 2026-12-25."
+  - id: store
+    title: "store.printm3d.com: the Crane Quad (archived 18 September 2019)"
+    url: "https://web.archive.org/web/20190918122041/https://store.printm3d.com/collections/3d-printers/products/the-crane-quad-3d-printer"
+    kind: manufacturer
+    date: "2019-09-18"
+    note: "Read 2026-12-25."
+  - id: repo
+    title: "PrintM3D/Crane (d910b81): SD card files and slicer profiles"
+    url: "https://github.com/PrintM3D/Crane"
+    kind: manufacturer
+    date: "2019-07-04"
+    note: "Read 2026-12-25."

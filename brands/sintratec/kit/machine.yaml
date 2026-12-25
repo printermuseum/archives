@@ -1,0 +1,139 @@
+id: kit
+brand: sintratec
+name: "Kit"
+aliases: [ "Sintratec Kit" ]
+tagline: "Laser sintering printer sold as a kit; 60 crowdfunding backers got the first"
+summary: "A printer that melts nylon powder with a blue laser, sold as a kit that takes one person about four days to build. The first 60 were sold in a crowdfunding campaign in 2014, and 3D Printing Industry says all 60 were delivered. Sintratec sold it for €4,999 from its own shop by January 2016, and still offered it in 2023."
+released:
+  value: 2015
+  display: "2015 (deliveries to backers under way in August)"
+  confidence: sourced
+  sources: [ kit-2015 ]
+  note: "3D Printing Industry gives 2016."
+price:
+  value: 4999
+  display: "€4,999"
+  unit: "EUR"
+  confidence: sourced
+  sources: [ shop-2016, tpi ]
+  note: "The campaign was planned at US$3,999. €4,990 in 2019, €5,898 in 2023."
+kinematics: other
+kinematics_note: "A laser melts the top of a bed of powder, layer by layer."
+process: other
+key_facts:
+  - value: "60"
+    label: "kits in the 2014 campaign"
+  - value: "€4,999"
+    label: "price in 2016"
+  - value: "4 days"
+    label: "to build"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 110, y: 110, z: 110 }
+    display: "110 × 110 × 110 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ kit-2015, tpi, kit-2023 ]
+    note: "The maker recommends 90 × 90 × 90 mm. The design of 2014 was to print 130 mm."
+  filament:
+    value: "PA12 nylon or TPE powder; no filament"
+    confidence: sourced
+    sources: [ kit-2019, brochure ]
+  light_source:
+    value: "Laser diode, 445 nm, 2.3 W"
+    confidence: sourced
+    sources: [ threed-oct ]
+    note: "From the design of October 2014, before the first deliveries."
+  layer_height:
+    confidence: disputed
+    values:
+      - value: "0.1 mm"
+        display: "0.1 mm"
+        sources: [ brochure, tpi ]
+      - value: "0.05–0.15 mm"
+        display: "0.05 to 0.15 mm"
+        sources: [ kit-2019 ]
+      - value: "0.1–0.15 mm"
+        display: "0.1 to 0.15 mm"
+        sources: [ kit-2023 ]
+  max_speed:
+    confidence: disputed
+    values:
+      - value: "5–20 mm/s"
+        display: "5 to 20 mm/s"
+        sources: [ kit-2019 ]
+      - value: "5–600 mm/s"
+        display: "5 to 600 mm/s"
+        sources: [ kit-2023 ]
+    note: "The speed of the laser spot."
+  max_bed_temp:
+    unit: "°C"
+    confidence: disputed
+    values:
+      - value: 150
+        display: "150 °C"
+        sources: [ kit-2019 ]
+      - value: 180
+        display: "180 °C at the surface"
+        sources: [ kit-2023 ]
+  connectivity:
+    value: "USB"
+    confidence: sourced
+    sources: [ kit-2015 ]
+  weight:
+    value: 36
+    display: "36 kg"
+    unit: kg
+    confidence: sourced
+    sources: [ kit-2023 ]
+  footprint:
+    value: "520 × 520 × 360 mm"
+    confidence: sourced
+    sources: [ kit-2023 ]
+model:
+  status: wanted
+sources:
+  - id: threed-oct
+    title: "3DPrint.com: the Sintratec desktop printer"
+    url: "https://3dprint.com/20602/sintratec-desktop-sls3dprinter/"
+    kind: review
+    date: "2014-10-22"
+    note: "Read 2026-12-25."
+  - id: kit-2015
+    title: "sintratec.com: the Kit (archived 29 August 2015)"
+    url: "https://web.archive.org/web/20150829000822/http://sintratec.com:80/kit"
+    kind: manufacturer
+    date: "2015-08-29"
+    note: "Read 2026-12-25."
+  - id: shop-2016
+    title: "shop.sintratec.com: Sintratec Kit (archived 4 January 2016)"
+    url: "https://web.archive.org/web/20160104200455/http://shop.sintratec.com:80/products/sintratec-kit"
+    kind: manufacturer
+    date: "2016-01-04"
+    note: "Read 2026-12-25."
+  - id: tpi
+    title: "3D Printing Industry: the Sintratec Kit wins an award in Poland"
+    url: "https://3dprintingindustry.com/news/award-winning-sls-3d-printing-sintratec-kit-132942/"
+    kind: review
+    date: "2018-05-01"
+    note: "Read 2026-12-25."
+  - id: kit-2019
+    title: "sintratec.com: the Kit (archived 21 August 2019)"
+    url: "https://web.archive.org/web/20190821024730/https://sintratec.com/product/sintratec-kit/"
+    kind: manufacturer
+    date: "2019-08-21"
+    note: "Read 2026-12-25."
+  - id: kit-2023
+    title: "sintratec.com: the Kit (archived 28 March 2023)"
+    url: "https://web.archive.org/web/20230328235704/https://sintratec.com/sls-3d-printer/sintratec-kit/"
+    kind: manufacturer
+    date: "2023-03-28"
+    note: "Read 2026-12-25."
+  - id: brochure
+    title: "Sintratec Kit brochure, version 3 (archived 27 October 2020)"
+    url: "https://web.archive.org/web/20201027200117/https://sintratec.com/wp-content/uploads/2018/07/Kit_Brochure_version_3_EN_Web-1.pdf"
+    kind: manufacturer
+    date: "2018-07-01"
+    note: "The date is that of the folder it was uploaded to. Read 2026-12-25."

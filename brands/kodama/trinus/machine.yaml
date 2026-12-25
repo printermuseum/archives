@@ -1,0 +1,156 @@
+id: trinus
+brand: kodama
+name: "Trinus"
+aliases: [ "Trinus3D", "Trinus 2 in 1", "Trinus Deluxe" ]
+tagline: "All-metal printer and laser engraver from a US$1.6 million Kickstarter"
+summary: "A small printer built from metal slides, each driven by a screw, in place of belts and rods. It comes in 11 parts and is put together in about half an hour. A laser head can replace the print head. It raised US$1,621,021 on Kickstarter in 2016 from more than 3,000 backers and began shipping that September."
+released:
+  value: "2016-09"
+  display: "September 2016 (first shipments to backers)"
+  confidence: sourced
+  sources: [ threed-shipping ]
+  note: "The article of 13 October 2016 says shipping began “last month”. Shop sales were expected in January 2017."
+price:
+  value: 299
+  display: "US$299; US$199 for the first backers"
+  unit: "USD"
+  confidence: sourced
+  sources: [ tpi-trinus, threed-trinus, shop-asia ]
+  note: "The Kodama shop in Europe asked €359.99 in September 2019."
+variants:
+  - id: laser
+    name: "Trinus 2 in 1"
+    differences: "Comes with the laser engraving head."
+    sources: [ threed-shipping ]
+  - id: deluxe
+    name: "Trinus Deluxe"
+    differences: "Adds the laser head, an aluminium enclosure, a heated bed with BuildTak and an LCD touch screen. US$649 as a pre-order in October 2016."
+    sources: [ threed-shipping ]
+  - id: v1-3
+    name: "Trinus 1.3"
+    differences: "A later version on sale in 2020 at US$299. Its quick start guide describes automatic bed levelling with a sensor."
+    sources: [ shop-asia, quick-start ]
+kinematics: cartesian-bed-y
+kinematics_note: "Seen in the maker’s pictures. Each axis is a slide with a screw."
+frame: "Aluminium and steel slides on a metal base"
+key_facts:
+  - value: "120 × 125 × 125"
+    label: "build volume, mm"
+  - value: "9.8 kg"
+    label: weight
+  - value: "US$1.6 million"
+    label: "raised on Kickstarter"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 120, y: 125, z: 125 }
+    display: "120 × 125 × 125 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ shop-eu, threed-trinus, tpi-trinus ]
+  bed:
+    value: "Unheated; a heated bed was an option"
+    confidence: sourced
+    sources: [ threed-trinus, threed-shipping ]
+  bed_levelling:
+    value: "Automatic with a sensor on version 1.3"
+    confidence: sourced
+    sources: [ quick-start ]
+    note: "The first version’s levelling is not described in the pages we read. A levelling bed was sold as an extra."
+  nozzle:
+    confidence: needs-source
+    note: "The shop says 0.2 to 0.6 mm nozzles fit, and sold a kit with 0.2, 0.4 and 0.6 mm. The size fitted at the factory is not stated."
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ shop-eu, threed-trinus ]
+  max_hotend_temp:
+    value: 250
+    display: "250 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ shop-eu ]
+  max_speed:
+    value: 150
+    display: "150 mm/s; up to 70 mm/s for good prints"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ shop-eu, threed-trinus ]
+  layer_height:
+    value: 0.05
+    display: "0.05 to 0.5 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ shop-eu, threed-trinus ]
+  connectivity:
+    value: "USB and SD card"
+    confidence: sourced
+    sources: [ threed-trinus ]
+  weight:
+    value: "9.8 kg"
+    confidence: sourced
+    sources: [ threed-trinus ]
+electronics:
+  motion:
+    value: "Single-axis slides with screws, no belts"
+    confidence: sourced
+    sources: [ shop-eu ]
+  psu:
+    value: "12 V, 10 A external supply"
+    confidence: sourced
+    sources: [ shop-asia ]
+    note: "Listed with version 1.3."
+  display:
+    value: "None as standard; an LCD touch screen was an option"
+    confidence: sourced
+    sources: [ threed-shipping ]
+electronics_note: "Kodama’s download page named the firmware files for the later board “Bardo”."
+workflow:
+  - step: "Slice"
+    text: "Use Kodama’s own Pango, or the maker’s profiles for Cura, Slic3r or Simplify3D."
+    alive: true
+  - step: "Print"
+    text: "Print from the SD card, or over USB."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: shop-eu
+    title: "kodama3d.com shop for Europe: Trinus (archived 19 Sep 2019)"
+    url: "https://web.archive.org/web/20190919184348/https://eu.kodama3d.com/products/trinus-3d-printer"
+    kind: manufacturer
+    date: "2019-09-19"
+    note: "Read 2026-12-25."
+  - id: shop-asia
+    title: "asia.kodama3d.com: Trinus 1.3 (archived 26 Sep 2020)"
+    url: "https://web.archive.org/web/20200926201348/https://asia.kodama3d.com/products/trinus-3d-printer"
+    kind: manufacturer
+    date: "2020-09-26"
+    note: "Read 2026-12-25."
+  - id: quick-start
+    title: "Kodama: Trinus quick start guide v1.3 (archived 21 Dec 2021)"
+    url: "https://web.archive.org/web/20211221200020/https://kodama3d.com/files/downloads/manuals/Trinus%20QSG%20v1.3.pdf"
+    kind: manufacturer
+    date: "2021-12-21"
+    note: "Read 2026-12-25."
+  - id: tpi-trinus
+    title: "3D Printing Industry: the all-metal Trinus to hit Kickstarter"
+    url: "https://3dprintingindustry.com/news/the-all-metal-trinus-3d-printer-to-hit-kickstarter-starting-at-199-75362/"
+    kind: review
+    date: "2016-03-25"
+    note: "Read 2026-12-25."
+  - id: threed-trinus
+    title: "3DPrint.com: the Trinus before its Kickstarter"
+    url: "https://3dprint.com/126486/trinus-3d-printer-kickstarter/"
+    kind: review
+    date: "2016-03-29"
+    note: "Read 2026-12-25."
+  - id: threed-shipping
+    title: "3DPrint.com: Kodama starts shipping the Trinus"
+    url: "https://3dprint.com/152362/trinus-3d-printer-laser-engraver/"
+    kind: review
+    date: "2016-10-13"
+    note: "Gives US$1,621,021 raised and more than 3,000 backers. Read 2026-12-25."

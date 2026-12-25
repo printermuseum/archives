@@ -1,0 +1,121 @@
+id: slash-plus
+brand: uniz
+name: "Slash Plus"
+aliases: [ "Slash+", "Slash Plus UDP" ]
+predecessor: slash
+successor: slash-2
+tagline: "Stiffer, more accurate Slash; later also with fast peeling (UDP)"
+summary: "An improved Slash with a frame stiffened by steel and carbon fibre, a brighter light and better accuracy. The maker’s site listed it in November 2017. The second Uniz Kickstarter of January 2018 offered it with “uni-directional peel” (UDP), which prints without lifting the part off the film for each layer."
+released:
+  value: 2017
+  display: "2017 (on the maker’s site in November)"
+  confidence: sourced
+  sources: [ specs-2017 ]
+  note: "We found no source for the first deliveries."
+discontinued:
+  value: 2023
+  display: "Support ended: notice of 30 November 2023"
+  confidence: sourced
+  sources: [ end-of-support ]
+price:
+  confidence: needs-source
+  note: "Not on the maker’s pages or in the articles we read."
+variants:
+  - id: udp
+    name: "Slash Plus UDP"
+    differences: "With uni-directional peel. The maker claims 360 mm/h."
+    sources: [ tpi-ces ]
+kinematics: resin-vat
+kinematics_note: "The screen lights the resin from below and the platform rises."
+process: resin-lcd
+key_facts:
+  - value: "192 × 120 × 200"
+    label: "build volume, mm"
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value: { x: 192, y: 120, z: 200 }
+    display: "192 × 120 × 200 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs-2017, plus ]
+  xy_resolution:
+    value: 75
+    display: "75 microns"
+    unit: microns
+    confidence: sourced
+    sources: [ specs-2017, plus ]
+  screen:
+    value: "2560 × 1600 LCD"
+    confidence: sourced
+    sources: [ specs-2017 ]
+  light_source:
+    confidence: disputed
+    values:
+      - value: "6000"
+        display: "Blue LED array, 6,000 lux"
+        sources: [ specs-2017 ]
+      - value: "5500"
+        display: "Blue LED array, 5,500 lux"
+        sources: [ plus ]
+  layer_height:
+    value: "10 to 300 microns"
+    confidence: sourced
+    sources: [ specs-2017, plus ]
+  max_speed:
+    value: "200 mm/h for thin walls (claimed)"
+    confidence: sourced
+    sources: [ specs-2017, plus ]
+  connectivity:
+    value: "USB, Wi-Fi and Ethernet"
+    confidence: sourced
+    sources: [ specs-2017, plus ]
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 14
+        display: "14 kg"
+        sources: [ specs-2017, plus ]
+      - value: 15
+        display: "15 kg"
+        sources: [ slash-2 ]
+        note: "In the comparison with the Slash 2."
+  footprint:
+    value: "350 × 400 × 530 mm"
+    confidence: sourced
+    sources: [ specs-2017, plus ]
+model:
+  status: wanted
+sources:
+  - id: specs-2017
+    title: "uniz3d.com: specifications of the Slash and Slash+ (archived 10 November 2017)"
+    url: "https://web.archive.org/web/20171110055617/http://uniz3d.com:80/techspecs"
+    kind: manufacturer
+    date: "2017-11-10"
+    note: "Read 2026-12-25."
+  - id: tpi-ces
+    title: "3D Printing Industry: Uniz to debut five printers at CES 2018"
+    url: "https://3dprintingindustry.com/news/uniz-debut-5-sla-3d-printers-udp-technology-ces-2018-126543/"
+    kind: review
+    date: "2017-12-22"
+    note: "Read 2026-12-25."
+  - id: plus
+    title: "uniz.com: Slash Plus (archived 22 October 2020)"
+    url: "https://web.archive.org/web/20201022152247/https://www.uniz.com/eu_en/3d-printers/slash-plus/"
+    kind: manufacturer
+    date: "2020-10-22"
+    note: "Read 2026-12-25."
+  - id: slash-2
+    title: "uniz.com: Slash 2 (archived 22 October 2020)"
+    url: "https://web.archive.org/web/20201022142327/https://www.uniz.com/eu_en/3d-printers/slash-2/"
+    kind: manufacturer
+    date: "2020-10-22"
+    note: "Read 2026-12-25."
+  - id: end-of-support
+    title: "uniz.com: announcement on discontinued products (archived 22 April 2024)"
+    url: "https://web.archive.org/web/20240422071632/https://www.uniz.com/eu_en/news/announcement-regarding-product-discontinuation/"
+    kind: manufacturer
+    date: "2023-11-30"
+    note: "Read 2026-12-25."
