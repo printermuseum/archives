@@ -1,0 +1,163 @@
+maker: Tool alignment camera projects
+parts:
+- id: tamv
+  name: TAMV (Tool Align Machine Vision)
+  group: cameras
+  summary: An upward-facing camera and Python program that finds each nozzle of a tool changer and works out its
+    X and Y offset.
+  designer: Danal Estes; later versions by HaythamB
+  known_by: '2020-06-05'
+  released_note: Date of the Duet3D copy of the repository.
+  facts:
+  - label: Controller
+    value: Duet with RepRapFirmware 2 or 3
+    sources:
+    - gh-tamv
+  - label: Camera
+    value: USB microscope; ordinary webcams are advised against
+    sources:
+    - gh-tamv
+  - label: Computer
+    value: Raspberry Pi or a PC with OpenCV
+    sources:
+    - gh-tamv
+  software:
+  - name: TAMV (HaythamB)
+    url: https://github.com/HaythamB/TAMV
+    by: community
+    state: works
+    note: Last change 2026-08-17.
+  - name: TAMV (first version)
+    url: https://github.com/Duet3D/TAMV
+    by: community
+    state: old
+    note: Last change 2020-05-10.
+  open: full
+  licence: MIT
+  sources:
+  - had-tamv
+  - gh-tamv-d3
+  - gh-tamv
+- id: ktamv
+  name: kTAMV
+  group: cameras
+  summary: 'TAMV rebuilt for Klipper: commands move the nozzle over an upward camera and measure the offsets.'
+  designer: TypQxQ
+  known_by: '2023-11-14'
+  based_on:
+  - name: TAMV
+    part: tamv/tamv
+    sources:
+    - gh-ktamv
+  facts:
+  - label: Controller
+    value: Klipper
+    sources:
+    - gh-ktamv
+  - label: Parts
+    value: A Klipper add-on and a small web server that does the image work
+    sources:
+    - gh-ktamv
+  software:
+  - name: kTAMV
+    url: https://github.com/TypQxQ/kTAMV
+    by: community
+    state: old
+    note: Last change 2024-04-02.
+  open: full
+  licence: GPL-3.0
+  sources:
+  - gh-ktamv
+- id: duet-tool-align
+  name: Duet Tool Align
+  group: cameras
+  summary: Camera tool alignment that runs inside the Duet Web Control page, with no extra program on a computer.
+  designer: jaysuk
+  known_by: '2026-06-17'
+  based_on:
+  - name: TAMV
+    part: tamv/tamv
+    sources:
+    - gh-dta
+  facts:
+  - label: Controller
+    value: RepRapFirmware tool changers; needs Duet Web Control 3.7 alpha or later
+    sources:
+    - gh-dta
+  - label: Camera
+    value: USB webcam or microscope, or an ESP32-S3 camera board
+    sources:
+    - gh-dta
+  software:
+  - name: duet-tool-align
+    url: https://github.com/jaysuk/duet-tool-align
+    by: community
+    state: works
+    note: Last change 2026-10-14.
+  sources:
+  - gh-dta
+- id: jubilee-inspection-camera
+  name: Jubilee camera inspection tool
+  group: cameras
+  summary: A tool for the Jubilee tool changer that carries a Raspberry Pi HQ Camera and a ring of LED strip to
+    look at items on the bed.
+  designer: Sonya Vasquez
+  known_by: '2022-12-28'
+  based_on:
+  - name: Raspberry Pi High Quality Camera
+    part: raspberry-pi/hq-camera
+    sources:
+    - gh-jubcam
+  facts:
+  - label: Lenses
+    value: C and CS mount, case up to 40 mm across
+    sources:
+    - gh-jubcam
+  - label: Light
+    value: COB LED strip
+    sources:
+    - gh-jubcam
+  - label: Cost
+    value: About $100 without the lens
+    sources:
+    - gh-jubcam
+  open: full
+  files:
+  - title: Assembly STEP
+    url: https://github.com/jubilee3d/rpi_camera_tool/blob/31657b1c19ebf67588f7d413c2459666904a5e2c/cads/step/camera_inspection_tool.STEP
+    note: 7.7 MB
+  note: The licence file is CC BY 4.0 text that names another Jubilee tool.
+  sources:
+  - gh-jubcam
+sources:
+- id: had-tamv
+  title: 'Hackaday: dial in a multi-headed printer with machine vision'
+  url: https://hackaday.com/2020/06/14/dial-in-your-multi-headed-3d-printer-with-2020-machine-vision/
+  kind: community
+  date: '2020-06-14'
+  note: Read 2026-12-25.
+- id: gh-tamv-d3
+  title: 'GitHub: Duet3D/TAMV'
+  url: https://github.com/Duet3D/TAMV
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-tamv
+  title: 'GitHub: HaythamB/TAMV'
+  url: https://github.com/HaythamB/TAMV
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-ktamv
+  title: 'GitHub: TypQxQ/kTAMV'
+  url: https://github.com/TypQxQ/kTAMV
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-dta
+  title: 'GitHub: jaysuk/duet-tool-align'
+  url: https://github.com/jaysuk/duet-tool-align
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-jubcam
+  title: 'GitHub: jubilee3d/rpi_camera_tool'
+  url: https://github.com/jubilee3d/rpi_camera_tool
+  kind: source-code
+  note: Read 2026-12-25.

@@ -193,6 +193,52 @@ parts:
   sources:
   - h2d-3dp
   - h2d-tom
+- id: chamber-camera
+  name: Bambu Lab chamber cameras (X1, P1, A1)
+  group: cameras
+  summary: The built-in cameras that watch prints and record timelapses on Bambu Lab printers.
+  known_by: '2022-06-25'
+  facts:
+  - label: X1 and P2S stream
+    value: RTSPS on the local network, port 322, access code needed
+    sources:
+    - gh-bambuapi
+  - label: A1 and P1 stream
+    value: 1280x720 JPEG frames over TCP port 6000
+    sources:
+    - gh-bambuapi
+  - label: X1 Carbon
+    value: Has a monitoring camera that the plain X1 lacked at launch
+    sources:
+    - cnx-x1
+  software:
+  - name: OpenBambuAPI (video notes)
+    url: https://github.com/Doridian/OpenBambuAPI
+    by: community
+    state: works
+    note: Documents the local video streams. Last change 2026-08-07.
+  - name: go2rtc
+    url: https://github.com/AlexxIT/go2rtc
+    by: community
+    state: works
+    note: Relays the streams to browsers and home automation. Last change 2026-12-22.
+  note: The maker site was not opened.
+  sources:
+  - cnx-x1
+  - gh-bambuapi
+  - gh-go2rtc
+- id: micro-lidar
+  name: Bambu Lab Micro Lidar (X1)
+  group: cameras
+  summary: A toolhead laser and camera that scans the first layer and calibrates flow on the X1.
+  known_by: '2022-06-25'
+  facts:
+  - label: Use
+    value: Bed levelling, calibration and print anomaly detection, with cameras and AI
+    sources:
+    - cnx-x1
+  sources:
+  - cnx-x1
 sources:
 - id: x1-tom
   title: 'Tom''s Hardware: Bambu Lab X1-Carbon review'
@@ -229,4 +275,20 @@ sources:
   url: https://www.tomshardware.com/3d-printing/bambu-lab-h2d-review
   kind: review
   date: '2025-03-25'
+  note: Read 2026-12-25.
+- id: cnx-x1
+  title: 'CNX Software: Bambu Lab X1 crowdfunding'
+  url: https://www.cnx-software.com/2022/06/25/bambu-lab-color-3d-printer-with-lidar-and-ai-for-improved-accuracy-ease-of-use/
+  kind: review
+  date: '2022-06-25'
+  note: Read 2026-12-25.
+- id: gh-bambuapi
+  title: 'GitHub: Doridian/OpenBambuAPI'
+  url: https://github.com/Doridian/OpenBambuAPI
+  kind: community
+  note: Read 2026-12-25.
+- id: gh-go2rtc
+  title: 'GitHub: AlexxIT/go2rtc'
+  url: https://github.com/AlexxIT/go2rtc
+  kind: source-code
   note: Read 2026-12-25.
