@@ -1,0 +1,157 @@
+id: creator
+brand: 3d-stuffmaker
+name: Creator
+aliases:
+  - cREATOR
+  - Creator Gen 2
+  - Creator PRO
+tagline: A small acrylic-cased printer that is easy to carry
+summary: The smallest 3D Stuffmaker, with an acrylic case. It was sold as a kit or assembled. The kit of 2013 has
+  a Gen6 board. The plate moves in Y, and two motors lift the head.
+released:
+  value: 2013
+  display: By 2013
+  confidence: needs-source
+  note: On sale by June 2013. The first sale date was not found.
+price:
+  value: 1295
+  display: US$1,295 assembled (March 2014); US$695 as a Gen 2 kit
+  unit: USD
+  confidence: sourced
+  sources:
+    - sm-shop
+  note: The Gen 2 kit price is from 3D Printing Industry, October 2014. The assembled Gen 2 was called PRO and cost
+    US$1,495.
+variants:
+  - id: gen2
+    name: Gen 2
+    differences: 'October 2014: 1.75 mm direct-feed extruder, quick-change nozzles with a fan, heavier print plate,
+      new wiring and belts.'
+    sources:
+      - 3dpi-sm
+kinematics: cartesian-bed-y
+frame: Acrylic panels
+key_facts:
+  - value: 110 × 130 × 105
+    label: build volume, mm
+  - value: 0.7 mm
+    label: standard nozzle
+  - value: PLA
+    label: only
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 120
+          y: 120
+          z: 120
+        display: 120 × 120 × 120 mm
+        sources:
+          - sm-spec
+        note: Specification sheet, 2013.
+      - value:
+          x: 110
+          y: 130
+          z: 105
+        display: 110 × 130 × 105 mm
+        sources:
+          - sm-shop
+        note: Shop page, March 2014.
+  bed:
+    value: 148 × 148 × 6 mm plate
+    confidence: sourced
+    sources:
+      - sm-spec
+      - sm-shop
+    note: The sources do not mention heating.
+  nozzle:
+    value: 0.7
+    display: 0.7 mm; 0.4 and 0.2 mm as options
+    unit: mm
+    confidence: sourced
+    sources:
+      - sm-spec
+      - sm-shop
+  filament:
+    value: 3
+    display: 3 mm; 1.75 mm on Gen 2
+    unit: mm
+    confidence: sourced
+    sources:
+      - sm-spec
+  extruder:
+    value: One; more heads were planned
+    confidence: sourced
+    sources:
+      - sm-spec
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sm-spec
+  weight:
+    value: 7
+    display: 7 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sm-shop
+  footprint:
+    value: 35 × 36 × 35 cm
+    confidence: sourced
+    sources:
+      - sm-shop
+electronics:
+  mainboard:
+    value: Gen6
+    confidence: sourced
+    sources:
+      - sm-kit
+  motion:
+    value: 'Four stepper motors: one for X, one for Y, two for Z; timing belts'
+    confidence: sourced
+    sources:
+      - sm-kit
+  psu:
+    value: 12 V, 5 A; not included with the kit
+    confidence: sourced
+    sources:
+      - sm-spec
+      - sm-shop
+workflow:
+  - step: Slicing and printing
+    text: RepSnapper, from a computer. Later kits came with the maker’s EasyPrint software.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sm-spec
+    title: '3dstuffmaker.com: technical specifications (archived)'
+    url: https://web.archive.org/web/20130626042239/http://www.3dstuffmaker.com:80/tech-specifications.pdf
+    kind: manufacturer
+    date: '2013-06-26'
+    note: Read 2026-12-25.
+  - id: sm-shop
+    title: '3dstuffmaker.com: Creator (archived)'
+    url: https://web.archive.org/web/20140324035916/http://www.3dstuffmaker.com:80/3d-printers/creator-3d-printer
+    kind: manufacturer
+    date: '2014-03-24'
+    note: Read 2026-12-25.
+  - id: 3dpi-sm
+    title: '3D Printing Industry: 3D Stuffmaker DIY 3D printers'
+    url: https://3dprintingindustry.com/news/3d-stuffmaker-diy-3d-printer-34898/
+    kind: review
+    date: '2014-10-20'
+    note: Read 2026-12-25.
+  - id: sm-kit
+    title: '3dstuffmaker.com: Creator DIY 3D printer kit (archived)'
+    url: https://web.archive.org/web/20130515054432/http://www.3dstuffmaker.com/creator-diy-3d-printer-kit/
+    kind: manufacturer
+    date: '2013-05-15'
+    note: Read 2026-12-25.

@@ -1,0 +1,218 @@
+id: gmax-2-pro
+brand: gcreate
+name: gMax 2 Pro
+aliases:
+  - gMax 2 PRO
+tagline: An 18-inch bed, a 400 °C hot end and a 32-bit board
+summary: The gMax 2 with a new 32-bit board, silent drivers, Hiwin rails, an 800 W bed and a hot end for 400 °C. The
+  size is still 18 × 18 × 24 inches. The maker sold it from US$4,895 by July 2021; 3D Printing Industry reported the
+  launch in May 2022. An enclosure was an extra.
+released:
+  confidence: disputed
+  values:
+    - value: 2022-05
+      display: May 2022 (reported as the launch)
+      sources:
+        - 3dpi-pro
+    - value: 2021-07
+      display: On sale by July 2021
+      sources:
+        - gc-pro-2021
+      note: The maker’s product page was already up when it was archived on 30 July 2021.
+price:
+  value: 4895
+  display: From US$4,895 (2021 and 2022)
+  unit: USD
+  confidence: sourced
+  sources:
+    - gc-pro-2021
+    - 3dpi-pro
+variants:
+  - id: enclosure
+    name: With enclosure
+    differences: A two-door enclosure that bolts to the frame of the printer.
+    sources:
+      - gc-pro
+      - 3dpi-pro
+  - id: dual
+    name: Dual extruder
+    differences: A second extruder, sold by the maker.
+    sources:
+      - gc-pro
+predecessor: gmax-2
+kinematics: other
+kinematics_note: The page names linear rails but does not say which axis moves the bed.
+frame: 80/20 aluminium profile, all-metal structure
+key_facts:
+  - value: 18 × 18 × 24 in
+    label: build volume
+  - value: 400 °C
+    label: hot end
+  - value: US$4,895
+    label: from, in 2021–2022
+flags:
+  open_hardware: unknown
+  open_hardware_note: The maker lists 3D files for download. The licence was not read.
+specs:
+  build_volume:
+    value:
+      x: 457
+      y: 457
+      z: 609
+    display: 18 × 18 × 24 in (457 × 457 × 609 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-pro
+      - 3dpi-pro
+    note: The maker’s page of July 2021 gave 476 × 457 × 607 mm.
+  bed:
+    value: Heated, 800 W, glass-fibre board (BuildTak G10FR4), switched by a solid state relay
+    confidence: sourced
+    sources:
+      - gc-pro
+      - 3dpi-pro
+  bed_levelling:
+    value: BLTouch probe, 144-point mesh
+    confidence: sourced
+    sources:
+      - gc-pro
+      - 3dpi-pro
+  nozzle:
+    value: 0.2–1.2 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-pro
+    note: Which size came fitted is not on the page.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-pro
+  extruder:
+    value: Direct drive; a dual extruder was sold
+    confidence: sourced
+    sources:
+      - gc-pro
+  hotend:
+    value: Slice Engineering Copperhead, all metal
+    confidence: sourced
+    sources:
+      - gc-pro
+      - gc-tool
+  max_hotend_temp:
+    value: 400
+    display: 400 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - gc-pro
+      - 3dpi-pro
+    note: The maker’s page of July 2021 gave 350 °C.
+  max_speed:
+    value: 200
+    display: up to 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - gc-pro
+    note: 3D Printing Industry prints “200+ mm/sec”.
+  layer_height:
+    value: 0.01–0.9 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  weight:
+    value: 36.3
+    display: about 80 lb (36.3 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+    note: Given for the version with the enclosure.
+  connectivity:
+    value: SD card, USB stick, USB
+    confidence: sourced
+    sources:
+      - gc-pro
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The maker gives the processor but not the name of the board.
+  mcu:
+    value: STM32 (ARM Cortex-M4)
+    confidence: sourced
+    sources:
+      - gc-pro
+      - 3dpi-pro
+  drivers:
+    value: Trinamic TMC2130
+    confidence: sourced
+    sources:
+      - gc-pro
+  display:
+    value: Colour touch screen
+    confidence: sourced
+    sources:
+      - gc-pro
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - gc-pro
+      - 3dpi-pro
+  motion:
+    value: Hiwin linear rails; homing without end switches
+    confidence: sourced
+    sources:
+      - gc-pro
+  psu:
+    value: Micro ATX, 120/240 V
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+firmware:
+  mainboard:
+    name: Marlin
+    version: '2.0'
+    confidence: sourced
+    sources:
+      - gc-pro
+workflow:
+  - step: Slicing
+    text: PrusaSlicer, Cura or Simplify3D with the maker’s profiles.
+    alive: true
+  - step: Printing
+    text: From SD card, USB stick or USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gc-pro
+    title: 'gCreate: gMax 2 PRO'
+    url: https://info609631.wixsite.com/mysite-1/gmax-2-pro
+    kind: manufacturer
+    date: '2026-12-25'
+    note: The maker’s address gcreate.com led to this site on the day it was read. Read 2026-12-25.
+  - id: gc-tool
+    title: 'gCreate: gMax 2 PRO toolheads'
+    url: https://info609631.wixsite.com/mysite-1/gmax-2-pro-toolheads
+    kind: manufacturer
+    date: '2026-12-25'
+    note: Read 2026-12-25.
+  - id: 3dpi-pro
+    title: '3D Printing Industry: gCreate launches gMax 2 PRO, specifications and pricing'
+    url: https://3dprintingindustry.com/news/gcreate-launches-new-large-format-gmax-2-pro-3d-printer-technical-specifications-and-pricing-208948/
+    kind: review
+    date: '2022-05-05'
+    note: Read 2026-12-25.
+  - id: gc-pro-2021
+    title: 'gcreate.com: gMax 2 PRO (archived)'
+    url: https://web.archive.org/web/20210730235334/https://www.gcreate.com/gmax-2-pro
+    kind: manufacturer
+    date: '2021-07-30'
+    note: Read 2026-12-25.

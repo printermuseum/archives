@@ -2,9 +2,9 @@ id: t-rex-2-plus
 brand: formbot
 name: T-Rex 2+
 tagline: A 400 mm printer with two independent heads, 2017
-summary: The large T-Rex with two heads that move on their own. Each one can use the whole bed. It has linear guides, a
-  ball screw, a wiper for the nozzles and automatic levelling. The shop says that it comes nearly built and takes 10 to
-  15 minutes to finish.
+summary: The large T-Rex with two heads that move on their own. Each one can use the whole bed. It has linear guides,
+  a ball screw, a wiper for the nozzles and automatic levelling. The shop says that it comes nearly built and takes
+  10 to 15 minutes to finish.
 released:
   value: 2017-06
   display: By June 2017
@@ -19,8 +19,19 @@ price:
   confidence: sourced
   sources:
     - trex2-page
+variants:
+  - id: '700'
+    name: 700 mm version
+    differences: 'Taller: 400 × 400 × 700 mm.'
+    sources:
+      - pb-trex
+  - id: laser
+    name: Laser engraver
+    differences: An extra head that engraves wood, cloth and other materials.
+    sources:
+      - pb-trex
 kinematics: cartesian-bed-y
-kinematics_note: The shop page does not name the motion. Thomas Sanladerer describes a moving bed on the Raptor 2.0, and
+kinematics_note: The pages do not name the motion. Thomas Sanladerer describes a moving bed on the Raptor 2.0, and
   the frames are of the same kind.
 frame: Metal
 key_facts:
@@ -64,8 +75,13 @@ specs:
       - trex2-page
     note: Brass.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: T-Rex 2+.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - pb-trex
+      - sd-files
   extruder:
     value: Two independent heads (IDEX) with a wiper
     confidence: sourced
@@ -78,31 +94,73 @@ specs:
       - trex2-page
   max_hotend_temp:
     confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: T-Rex 2+.'
+    note: The shop gives “over 350 °C”, but only for the high-temperature extruder, which was an extra.
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: T-Rex 2+.'
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - pb-trex
+    note: With the Keenovo heater upgrade.
   max_speed:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: T-Rex 2+.'
+    value: 180
+    display: 1–180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - pb-trex
+    note: The maker’s Cura settings print at 50 mm/s.
+  layer_height:
+    value: 0.05–0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - pb-trex
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: T-Rex 2+.'
+    value: 21
+    display: 21 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - pb-trex
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: T-Rex 2+.'
+    value: 700 × 630 × 750 mm
+    confidence: sourced
+    sources:
+      - pb-trex
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: T-Rex 2+.'
+    value: SD card, USB
+    confidence: sourced
+    sources:
+      - pb-trex
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: T-Rex 2+.'
+    note: Not in the shop listing or in the wiring sheet from the maker’s SD card. The firmware on the card was not
+      read.
+  display:
+    value: 3.5-inch graphic LCD
+    confidence: sourced
+    sources:
+      - pb-trex
+  probe:
+    value: BLTouch, 225 points
+    confidence: sourced
+    sources:
+      - pb-trex
   motion:
     value: Linear guides and a TBI ball screw
     confidence: sourced
     sources:
       - trex2-page
+  psu:
+    value: Mean Well
+    confidence: sourced
+    sources:
+      - pb-trex
+electronics_note: The bed heater has its own controller, set by hand at the printer, not by the G-code. An upgrade
+  kit with a solid state relay gave the board control of it. That kit means work on mains wiring.
 model:
   status: wanted
 sources:
@@ -112,3 +170,15 @@ sources:
     kind: manufacturer
     date: '2017-06-01'
     note: Read 2026-12-24.
+  - id: pb-trex
+    title: '3DPrintersBay: Formbot T-Rex 2+ (archived)'
+    url: https://web.archive.org/web/20180214170429/https://www.3dprintersbay.com/formbot-trex-3d-printer
+    kind: listing
+    date: '2018-02-14'
+    note: Read 2026-12-25.
+  - id: sd-files
+    title: 'GitHub: jim-edwards/Formbot, copy of the maker’s SD card for the T-Rex 2+'
+    url: https://github.com/jim-edwards/Formbot
+    kind: community
+    date: '2018-06-09'
+    note: The maker’s slicer settings and assembly sheets were read, not the firmware. Read 2026-12-25.

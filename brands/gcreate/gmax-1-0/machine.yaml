@@ -1,0 +1,185 @@
+id: gmax-1-0
+brand: gcreate
+name: gMax 1.0
+aliases:
+  - gMax
+tagline: 'The first gMax: a kit with a 16-inch bed, from Kickstarter'
+summary: The first printer from gCreate in Brooklyn. It was a kit to put together at home, with a print volume of
+  16 × 16 × 9 inches at a time when most desktop printers were small. It raised just under US$130,000 on Kickstarter
+  in 2013. It has an aluminium profile frame, over 50 printed parts, a RAMPS 1.4 board and Marlin.
+released:
+  value: 2013
+  display: 2013 (Kickstarter)
+  confidence: sourced
+  sources:
+    - 3dpi-pioneers
+    - 3dpi-pro
+  note: The campaign paid for the start of the company. The maker’s blog speaks of “Kickstarter December printers”,
+    so shipping ran into the winter; the first shipping date was not found.
+price:
+  confidence: needs-source
+  note: Not on the maker’s pages that were read. Kickstarter was not opened.
+successor: gmax-1-5
+kinematics: other
+kinematics_note: How the axes move is not confirmed. The product pages and the download list were read, not the build
+  manual.
+frame: 80/20 aluminium profile with over 50 printed parts
+key_facts:
+  - value: 16 × 16 × 9 in
+    label: build volume
+  - value: 35 lb
+    label: weight
+  - value: Under US$130,000
+    label: raised on Kickstarter
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker published the printed parts with a Creative Commons licence and the manuals under
+    CC BY-SA 3.0 US.
+specs:
+  build_volume:
+    value:
+      x: 406
+      y: 406
+      z: 229
+    display: 16 × 16 × 9 in (about 406 × 406 × 229 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+    note: The source gives inches. The millimetres are worked out from them.
+  bed:
+    confidence: needs-source
+    note: The page says the printer uses about 40 W “without heated bed”. It does not say what the bed is, or whether
+      a heater came with the kit.
+  bed_levelling:
+    confidence: needs-source
+    note: Not on the maker’s pages that were read.
+  nozzle:
+    value: 0.5
+    display: 0.5 mm recommended, or 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+  filament:
+    confidence: needs-source
+    note: The maker’s pages name PLA and ABS but not the diameter.
+  extruder:
+    value: Single or dual
+    confidence: sourced
+    sources:
+      - gc-gmax
+      - gc-manual
+  hotend:
+    value: J-head; made so that others such as the E3D could be fitted
+    confidence: sourced
+    sources:
+      - gc-gmax
+  layer_height:
+    value: 0.05–0.45 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+  weight:
+    value: 15.9
+    display: about 35 lb (15.9 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+  footprint:
+    value: 28.5 × 24 × 21.5 in (about 724 × 610 × 546 mm)
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+  connectivity:
+    value: USB, SD card
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+electronics:
+  mainboard:
+    value: RAMPS 1.4
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+  display:
+    value: LCD with an SD card reader
+    confidence: sourced
+    sources:
+      - gc-gmax
+  motion:
+    value: NEMA 17 motors, 1.68 A, 1.8° steps, 1/16 microstepping
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+  psu:
+    value: 300 W Micro ATX, 120/240 V
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+electronics_note: Printers of the December batch shipped with two aluminium angles under the bed in place of four.
+  Some beds sagged, so the maker sent those owners the missing two free of charge.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - gc-1
+      - gc-gmax
+workflow:
+  - step: Slicing
+    text: Slic3r, with settings from the maker.
+    alive: true
+  - step: Printing
+    text: From an SD card or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gc-1
+    title: 'gcreate.com: gMax Printer 1.0 (archived)'
+    url: https://web.archive.org/web/20141017054411/http://gcreate.com:80/gmax-printer-1-0/
+    kind: manufacturer
+    date: '2014-10-17'
+    note: Read 2026-12-25.
+  - id: gc-gmax
+    title: 'gcreate.com: gMax Printer, the shop page of the first model (archived)'
+    url: https://web.archive.org/web/20140823082121/http://gcreate.com:80/gmax-printer/
+    kind: manufacturer
+    date: '2014-08-23'
+    note: Read 2026-12-25.
+  - id: gc-ship
+    title: 'gcreate.com: gMax pre-sale orders are shipping (archived)'
+    url: https://web.archive.org/web/20140924220250/http://gcreate.com:80/gmax-pre-sale-orders-are-shipping-were-also-moving-on-up-and-out-soon/
+    kind: manufacturer
+    date: '2014-09-24'
+    note: The date is that of the copy; the post is older. Read 2026-12-25.
+  - id: gc-manual
+    title: 'gcreate.com: gMax Build and Calibration Manual 1.4.1, download page (archived)'
+    url: https://web.archive.org/web/20141016134840/http://gcreate.com:80/downloads/gmax-build-and-calibration-manual-1-4-1/
+    kind: manufacturer
+    date: '2014-08-10'
+    note: Only the download page was read, not the manual. Read 2026-12-25.
+  - id: 3dpi-pioneers
+    title: '3D Printing Industry: gCreate, Brooklyn’s Large-Format 3D Printer Pioneers'
+    url: https://3dprintingindustry.com/news/gcreate-brooklyns-large-format-3d-printer-pioneers-58977/
+    kind: review
+    date: '2015-10-06'
+    note: Read 2026-12-25.
+  - id: 3dpi-pro
+    title: '3D Printing Industry: gCreate launches gMax 2 PRO, specifications and pricing'
+    url: https://3dprintingindustry.com/news/gcreate-launches-new-large-format-gmax-2-pro-3d-printer-technical-specifications-and-pricing-208948/
+    kind: review
+    date: '2022-05-05'
+    note: Read 2026-12-25.

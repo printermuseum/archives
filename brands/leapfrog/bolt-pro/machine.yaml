@@ -1,0 +1,181 @@
+id: bolt-pro
+brand: leapfrog
+name: Bolt Pro
+tagline: The Bolt with linear guides and beds that swap, 2017
+summary: The Bolt made for longer use, launched in July 2017. Linear guides take the place of the round rods in Y.
+  The bed can be swapped for a second one, so the next print can start at once; a granite bed was an option. It also
+  gained magnetic doors, a status light and a better fan duct. A set of hot ends for 360 °C cost €300.
+released:
+  value: 2017-07
+  display: July 2017
+  confidence: sourced
+  sources:
+    - 3dp-pro
+price:
+  value: 6499
+  display: €6,499 without tax (July 2017)
+  unit: EUR
+  confidence: sourced
+  sources:
+    - lf-pro
+predecessor: bolt
+kinematics: other
+kinematics_note: Two heads move apart from each other. The sources do not say how the bed moves.
+frame: Aluminium frame, closed case
+key_facts:
+  - value: 330 × 320 × 205
+    label: build volume, mm
+  - value: '2'
+    label: separate heads
+  - value: €6,499
+    label: price in 2017
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 330
+          y: 320
+          z: 205
+        display: 330 × 320 × 205 mm
+        sources:
+          - lf-pro
+          - 3dpi-pro
+      - value:
+          x: 330
+          y: 320
+          z: 250
+        display: 330 × 320 × 250 mm
+        sources:
+          - 3dp-pro
+    note: The maker’s page and the review agree on 205 mm of height.
+  bed:
+    value: Heated borosilicate glass; granite as an option
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dp-pro
+  nozzle:
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dpi-pro
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  extruder:
+    value: Two direct-drive heads that move apart from each other
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dp-pro
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 265
+        display: 265 °C; 360 °C with the high-temperature hot end
+        sources:
+          - lf-pro
+      - value: 270
+        display: 270 °C; 360 °C with the high-temperature hot end
+        sources:
+          - 3dpi-pro
+  max_bed_temp:
+    value: 90
+    display: 90 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dpi-pro
+  max_speed:
+    value: 100 mm/s printing, 250 mm/s in travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dpi-pro
+  layer_height:
+    value: 0.05–0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dpi-pro
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 64
+        display: 64 kg
+        sources:
+          - lf-pro
+          - 3dp-pro
+      - value: 61
+        display: 61 kg
+        sources:
+          - 3dpi-pro
+  footprint:
+    value: 723 × 831 × 801 mm
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dpi-pro
+  connectivity:
+    value: Wi-Fi, web browser, OneDrive and Dropbox; webcam
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dp-pro
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not on the maker’s page or in the review.
+  display:
+    value: 7-inch touchscreen
+    confidence: sourced
+    sources:
+      - lf-pro
+      - 3dp-pro
+  motion:
+    value: 1.8° stepper motors at 1/32 step; linear guides in Y
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+      - lf-pro
+workflow:
+  - step: Slicing
+    text: Creatr by Materialise or Simplify3D, chosen with the order.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: lf-pro
+    title: 'lpfrg.com: Bolt Pro (archived)'
+    url: https://web.archive.org/web/20170710123436/https://www.lpfrg.com/en/bolt-pro-3d-printer/
+    kind: manufacturer
+    date: '2017-07-10'
+    note: Read 2026-12-25.
+  - id: 3dp-pro
+    title: '3DPrint.com: Leapfrog launches the Bolt Pro'
+    url: https://3dprint.com/180596/leapfrog-launches-bolt-pro-printer/
+    kind: review
+    date: '2017-07-11'
+    note: Read 2026-12-25.
+  - id: 3dpi-pro
+    title: '3D Printing Industry: Leapfrog Bolt Pro review'
+    url: https://3dprintingindustry.com/news/leapfrog-bolt-pro-3d-printer-review-124910/
+    kind: review
+    date: '2017-11-21'
+    note: Read 2026-12-25.

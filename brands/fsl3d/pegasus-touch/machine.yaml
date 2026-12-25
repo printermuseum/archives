@@ -1,0 +1,147 @@
+id: pegasus-touch
+brand: fsl3d
+name: Pegasus Touch
+tagline: Laser resin printer with a touchscreen and its own computer, 2014
+summary: A desktop resin printer by a Las Vegas maker of laser cutters. A 405 nm laser hardens the resin and mirrors
+  steer it. A Linux computer and a touchscreen are built in, so it can print without a PC. Its Kickstarter campaign
+  of January 2014 passed the US$100,000 goal in one day. A longer-lasting vat, the SuperVAT, came in January 2015.
+process: resin-laser
+released:
+  value: 2014
+  display: '2014'
+  confidence: sourced
+  sources:
+    - fsl-page
+    - fsl-man
+    - 3dpi-peg
+  note: The campaign ran in January 2014. The manual is dated May 2014. The first delivery date was not found.
+price:
+  value: 3499
+  display: US$3,499; US$2,750 as a pre-order (April 2014)
+  unit: USD
+  confidence: sourced
+  sources:
+    - fsl-page
+kinematics: resin-vat
+key_facts:
+  - value: 177 × 177 × 228
+    label: build volume, mm
+  - value: 405 nm
+    label: laser
+  - value: US$3,499
+    label: list price
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 177
+      y: 177
+      z: 228
+    display: 177 × 177 × 228 mm (7 × 7 × 9 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - fsl-page
+  max_speed:
+    value: 3000
+    display: 3,000 mm/s, the laser spot
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - fsl-page
+  layer_height:
+    value: 0.025–0.1 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - fsl-page
+  weight:
+    value: 29 lb
+    display: 29 lb (13 kg)
+    confidence: sourced
+    sources:
+      - fsl-page
+  footprint:
+    value: 11 × 14 × 22.5 in
+    display: 11 × 14 × 22.5 in (279 × 356 × 572 mm)
+    confidence: sourced
+    sources:
+      - fsl-page
+  connectivity:
+    value: USB and Ethernet; Wi-Fi with an adapter
+    confidence: sourced
+    sources:
+      - fsl-page
+  light_source:
+    value: Solid-state diode laser, steered by mirrors
+    confidence: sourced
+    sources:
+      - fsl-page
+  wavelength:
+    value: 405
+    display: 405 nm
+    unit: nm
+    confidence: sourced
+    sources:
+      - fsl-page
+  xy_resolution:
+    unit: microns
+    confidence: disputed
+    values:
+      - value: 250
+        display: about 250 microns
+        sources:
+          - fsl-page
+      - value: 80
+        display: about 80 microns
+        sources:
+          - fsl-man
+    note: Both are the maker’s figures for the size of the laser spot. The manual measures it at half power.
+  screen:
+    value: 4.3-inch touchscreen
+    confidence: sourced
+    sources:
+      - fsl-page
+electronics:
+  mainboard:
+    value: Built-in Linux computer, 1 GHz, 512 MB of memory
+    confidence: sourced
+    sources:
+      - fsl-page
+  psu:
+    value: 24 V, 2.5 A power brick
+    confidence: sourced
+    sources:
+      - fsl-man
+workflow:
+  - step: Slicing
+    text: RetinaCreate, the maker’s program.
+    alive: false
+model:
+  status: wanted
+sources:
+  - id: fsl-page
+    title: 'fsl3d.com: Pegasus Touch (archived)'
+    url: https://web.archive.org/web/20140425040920/http://www.fsl3d.com:80/pegasus-touch/
+    kind: manufacturer
+    date: '2014-04-25'
+    note: Read 2026-12-25.
+  - id: fsl-man
+    title: 'fsl3d.com: Pegasus Touch manual, 6 May 2014 (archived)'
+    url: https://web.archive.org/web/20140630061054/http://www.fsl3d.com:80/Downloads/FSL3D-Pegasus-Touch-3D-Printer-Manual-5-6-2014.pdf
+    kind: manufacturer
+    date: '2014-05-06'
+    note: Read 2026-12-25.
+  - id: fsl-vat
+    title: 'fsl3d.com: New product line, vat technology and resins (archived)'
+    url: https://web.archive.org/web/20150224195056/http://www.fsl3d.com:80/laser-3d-printing-startup-fsl3d-announces-new-product-line-vat-technology-breakthrough-new-performance-resins/
+    kind: manufacturer
+    date: 2015-01
+    note: Read 2026-12-25.
+  - id: 3dpi-peg
+    title: '3D Printing Industry: Pegasus Touch exceeds its goal in one day'
+    url: https://3dprintingindustry.com/news/new-pegasus-touch-laser-sl-3d-printer-exceeds-funding-goal-kickstarter-1-day-21960/
+    kind: review
+    date: '2014-01-07'
+    note: Read 2026-12-25.
