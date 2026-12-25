@@ -1,13 +1,15 @@
 maker: Panucatt Devices
-about: A maker of ready-built RepRap electronics.
+about: A maker of ready-built RepRap electronics in Irvine, California. Its name comes from a Filipino phrase for something
+  you measure with.
 ended: The shop is gone. In December 2026 its address led to a gambling site.
 parts:
   - id: azteeg-x1
     name: Azteeg X1
     designer: royco (Panucatt Devices)
     summary: 'A Sanguinololu sold as a finished board, with its full design files published.'
-    known_by: '2014-02'
-    released_note: No first sale date was found. The shop listed version 2.0 at US$70 in February 2014.
+    known_by: '2012-04-26'
+    released_note: Date of the oldest archived shop page, at US$73. The day it first sold was not found. Version 2.0 was
+      US$70 in February 2014.
     based_on:
       - name: Sanguinololu
         part: joem/sanguinololu
@@ -29,15 +31,16 @@ parts:
         url: https://web.archive.org/web/20130810045223/http://files.panucatt.com:80/datasheets/azteeg_x1_wiring.pdf
     sources:
       - wiki-azteeg-x1
+      - panucatt-x1
       - panucatt-2014
       - panucatt-files
   - id: azteeg-x3
     name: Azteeg X3 and X3 Pro
     designer: royco (Panucatt Devices)
     summary: A RAMPS and an Arduino Mega in one board, sold ready made. The Pro takes more drivers.
-    released: '2013'
-    released_note: On sale at US$109.99 on 10 January 2013, so it may date from 2012. The X3 Pro was US$135 in February
-      2014.
+    released: 2012-09
+    released_note: The shop said that pre-orders would ship from 7 September 2012, at US$109.99. The wiring drawing of version
+      2.0 is dated 13 June 2014. The X3 Pro was US$135 in February 2014.
     based_on:
       - name: RAMPS
         part: ultimachine/ramps-1.4
@@ -53,9 +56,18 @@ parts:
         sources:
           - wiki-azteeg-x3
       - label: Drivers
-        value: Five sockets on the X3
+        value: Five sockets on the X3, eight on the X3 Pro
         sources:
           - wiki-azteeg-x3
+          - panucatt-x3pro
+      - label: Version 2.0 of the X3
+        value: Four-layer board, driver current set by the firmware (with SD8825 drivers only), and a 2 A 5 V supply
+        sources:
+          - panucatt-x3-2015
+      - label: X3 Pro outputs
+        value: Eight for heaters, fans or lights, plus two for heated beds; up to five extruders
+        sources:
+          - panucatt-x3pro
     open: full
     licence: CC BY-SA 3.0
     files:
@@ -65,21 +77,32 @@ parts:
         url: https://web.archive.org/web/20250330014501/http://files.panucatt.com/datasheets/x3pro_sch_v1.0.zip
       - title: X3 wiring (PDF)
         url: https://web.archive.org/web/20140407231227/http://files.panucatt.com/datasheets/x3_wiring_diagram.pdf
+      - title: X3 version 2.0 wiring (PDF, June 2014)
+        url: https://web.archive.org/web/20150319054053/http://files.panucatt.com:80/datasheets/x3_v2_wiring.pdf
       - title: X3 Pro wiring (PDF)
         url: https://web.archive.org/web/20150225235412/http://files.panucatt.com:80/datasheets/x3pro_wiring.pdf
+      - title: X3 Pro pin list (PDF, February 2014)
+        url: https://web.archive.org/web/20240812185416/https://files.panucatt.com/datasheets/x3pro_pins.pdf
     note: The licence is the one the RepRap wiki gives. For the X3 Pro only the schematic was published, not the board layout.
     sources:
       - panucatt-x3-files
       - wiki-azteeg-x3
+      - panucatt-x3-2012
+      - panucatt-x3-2015
+      - panucatt-x3pro
+      - panucatt-x3v2-wiring
       - panucatt-2013
       - panucatt-2014
   - id: azteeg-x5-mini
     name: Azteeg X5 Mini
+    aliases:
+      - Azteeg X5 mini V2
+      - Azteeg X5 mini V3
+      - Azteeg X5 mini WiFi
     summary: A small 32-bit board that runs Smoothieware, cheaper and shorter than a Smoothieboard. UltiBots used version
       3 in its delta printer.
-    released: '2014'
-    released_note: The shop page was archived on 1 January 2015 with version 1.1 at US$109. The first sale was in 2014 at
-      the latest.
+    released: 2014-03
+    released_note: The shop took pre-orders at US$109 and said they would ship from 24 March 2014.
     based_on:
       - name: Smoothieboard
         part: smoothieware/smoothieboard
@@ -92,13 +115,36 @@ parts:
         sources:
           - panucatt-x5
       - label: Drivers
-        value: Four TI DRV8825 on version 1.1
+        value: Four TI DRV8825 on versions 1.0 and 1.1, four THB6128 on version 2, four plug-in sockets on version 3 and the
+          WiFi version
         sources:
           - panucatt-x5
+          - panucatt-x5-2014
+          - panucatt-x5-v3
+          - panucatt-x5-wifi
       - label: Firmware
         value: Smoothieware
         sources:
           - panucatt-x5
+      - label: Version 1.1 (wiring drawing dated 19 November 2014)
+        value: Better static protection, and a plug for the Viki 2 screen
+        sources:
+          - panucatt-x5-v11
+          - panucatt-x5-v11-wiring
+      - label: Version 2 (wiring drawing dated 25 January 2016)
+        value: Soldered THB6128 drivers with steps down to 1/128, a second fan output and a slightly larger board
+        sources:
+          - panucatt-x5-v3
+          - panucatt-x5-v2-wiring
+      - label: Version 3 (due to ship 10 June 2016, US$113)
+        value: Plug-in drivers and a network socket
+        sources:
+          - panucatt-x5-v3
+      - label: WiFi version (in the shop by 11 December 2017, US$113)
+        value: A WiFi module in place of the network socket, and protected inputs
+        sources:
+          - panucatt-x5-wifi-first
+          - panucatt-x5-wifi
     open: full
     licence: CERN OHL 1.2
     files:
@@ -106,13 +152,76 @@ parts:
         url: https://web.archive.org/web/20230523163804/http://files.panucatt.com/datasheets/x5mini_design_files.zip
       - title: Version 3 wiring (PDF)
         url: https://web.archive.org/web/20160705000820/http://files.panucatt.com:80/datasheets/x5mini_wiring_v3.pdf
+      - title: Version 1.0, board and schematic for DipTrace (April 2014)
+        url: https://web.archive.org/web/20140818084303/http://files.panucatt.com/datasheets/x5mini_v1.0_designfiles.zip
+      - title: Version 1.1 wiring (PDF)
+        url: https://web.archive.org/web/20150501011539/http://files.panucatt.com:80/datasheets/x5mini_wiring_v1_1.pdf
+      - title: Version 2 wiring (PDF)
+        url: https://web.archive.org/web/20160327114039/http://files.panucatt.com:80/datasheets/x5mini_wiring_v2.pdf
+      - title: WiFi version wiring (PDF, December 2017)
+        url: https://web.archive.org/web/20180324190645/http://files.panucatt.com:80/datasheets/x5mini_wifi_wiring.pdf
     used_in:
       - ultibots/kossel-250-v-slot
-    note: The design files come with the CERN OHL 1.2 licence text. A larger X5 GT was on sale for US$110 in January 2019;
-      its own page was not found.
+    note: The design files come with the CERN OHL 1.2 licence text. They cover versions 1 to 3; none were found for the WiFi
+      version. The shop said the firmware of its WiFi module was made by Luc Lebosse.
     sources:
       - panucatt-x5-files
       - panucatt-x5
+      - panucatt-x5-2014
+      - panucatt-x5-v11
+      - panucatt-x5-v3
+      - panucatt-x5-wifi-first
+      - panucatt-x5-wifi
+      - panucatt-x5-v11-wiring
+      - panucatt-x5-v2-wiring
+  - id: azteeg-x5-gt
+    name: Azteeg X5 GT
+    summary: The largest Smoothieware board from Panucatt, for printers, mills and laser cutters. It takes ordinary plug-in
+      drivers or the double-size "Bigfoot" ones.
+    released: 2016-12
+    released_note: The shop took pre-orders in November 2016 and said they would ship in the week of 5 December. It was in
+      stock in May 2017.
+    based_on:
+      - name: Smoothieboard
+        part: smoothieware/smoothieboard
+        note: The shop page credits Arthur Wolf.
+        sources:
+          - panucatt-x5gt-2016
+    facts:
+      - label: Processor
+        value: NXP LPC1769, 120 MHz
+        sources:
+          - panucatt-x5gt-2016
+      - label: Drivers
+        value: Five sockets, for Pololu-size or Bigfoot drivers
+        sources:
+          - panucatt-x5gt-2016
+      - label: Outputs
+        value: One heated bed, two hotends, two fans
+        sources:
+          - panucatt-x5gt-2016
+      - label: Firmware
+        value: Smoothieware
+        sources:
+          - panucatt-x5gt-2016
+      - label: Voltage
+        value: Up to 30 V on the main input, up to 48 V for the motors
+        sources:
+          - panucatt-x5gt-2016
+      - label: Price
+        value: US$110 without drivers
+        sources:
+          - panucatt-x5gt-2016
+          - panucatt-x5gt-2017
+          - panucatt-2019
+    open: unknown
+    used_in:
+      - matterhackers/pulse-dxe
+    note: Add-on boards brought a network socket, thermocouple inputs, or two more drivers (sold as experimental). No design
+      files were found.
+    sources:
+      - panucatt-x5gt-2016
+      - panucatt-x5gt-2017
       - panucatt-2019
   - id: re-arm
     name: Re-ARM
@@ -151,11 +260,340 @@ parts:
           - wiki-rearm
     open: unknown
     licence: GPL on the RepRap wiki
-    note: The wiki names Bob Kuhn as author, but this may mean the author of the page. No design files were found. That
-      Panucatt made it rests only on a reader comment under the Hackaday article.
+    note: The wiki names Bob Kuhn as author, but this may mean the author of the page. No design files were found. Panucatt's
+      shop sold it as its product RA1768, at US$49 in December 2016 and US$29 in April 2020.
     sources:
       - hackaday-rearm
       - wiki-rearm
+      - panucatt-rearm
+      - panucatt-g2c
+  - id: kinetica-g2c
+    name: Kinetica G2C
+    summary: A board that takes the place of the one in a Creality Ender 3, Ender 5 or CR-10, to run RepRapFirmware. It is
+      only known from a pre-order page.
+    known_by: '2020-04-29'
+    released_note: Date of the archived shop page, which offered it for pre-order at US$79 and out of stock. Nothing was found
+      that shows it was delivered.
+    based_on:
+      - name: Duet 2 Maestro
+        part: duet3d/duet-2-maestro
+        sources:
+          - panucatt-g2c
+      - name: Duet 2 WiFi
+        part: duet3d/duet-2-wifi
+        sources:
+          - panucatt-g2c
+    facts:
+      - label: Processor
+        value: Atmel SAM4S8C, 120 MHz
+        sources:
+          - panucatt-g2c
+      - label: Drivers
+        value: Four Trinamic TMC2209, soldered on
+        sources:
+          - panucatt-g2c
+      - label: Firmware
+        value: RepRapFirmware
+        sources:
+          - panucatt-g2c
+      - label: Network
+        value: WiFi module, with Ethernet as an option
+        sources:
+          - panucatt-g2c
+    open: unknown
+    sources:
+      - panucatt-g2c
+  - id: azteeg-g1
+    name: Azteeg G1
+    summary: A small board for hobby mills such as the Shapeoko, with an Arduino and three motor drivers in one. It runs GRBL
+      and was not made for printers.
+    known_by: '2012-09-21'
+    released_note: Date of the archived pre-order page, at US$79.99. It gave the end of September 2012 for delivery. A later
+      G1-328P with a separate driver board was US$89 in January 2013.
+    facts:
+      - label: Processor
+        value: ATmega328P
+        sources:
+          - panucatt-g1
+      - label: Drivers
+        value: Three TI DRV8811; three DRV8825 on the G1-328P kit
+        sources:
+          - panucatt-g1
+          - panucatt-g1-328
+      - label: Firmware
+        value: GRBL
+        sources:
+          - panucatt-g1
+      - label: Voltage
+        value: 12 to 30 V
+        sources:
+          - panucatt-g1
+    open: unknown
+    note: The shop page calls it open source, but no design files were found.
+    sources:
+      - panucatt-g1
+      - panucatt-g1-328
+  - id: gradus-m1-pro
+    name: Gradus M1 Pro
+    aliases:
+      - GM1 Pro
+    summary: A GRBL board for mills, laser cutters and plotters with up to three axes. It has
+      sockets for ordinary plug-in drivers and for the double-size "Bigfoot" ones.
+    released: 2016-01
+    released_note: The shop took pre-orders at US$75 and said they would ship on 29 January 2016. It was US$69 in November
+      2016.
+    facts:
+      - label: Drivers
+        value: Four sockets, Pololu-size or Bigfoot; the two middle ones move together
+        sources:
+          - panucatt-gm1
+      - label: Firmware
+        value: GRBL 0.9
+        sources:
+          - panucatt-gm1
+      - label: Voltage
+        value: Up to 48 V
+        sources:
+          - panucatt-gm1
+    open: unknown
+    files:
+      - title: Wiring (PDF, January 2016)
+        url: https://web.archive.org/web/20220510182442/http://files.panucatt.com/datasheets/m1pro.pdf
+    note: The shop page does not name the processor.
+    sources:
+      - panucatt-gm1
+      - panucatt-gm1-pdf
+      - panucatt-x5gt-2016
+  - id: surestepr
+    name: SureStepr plug-in drivers
+    aliases:
+      - SD82A
+      - SD82B
+      - SD8825
+      - SD6128
+      - SD5984
+      - SD2224
+      - SD2209
+    summary: Plug-in motor drivers in the Pololu size. On most of them the parts sit under the board, so a large heat sink
+      fits flat on top.
+    released: '2012'
+    released_note: The Azteeg X3 page offered the SD82A in September 2012. The SD82 guide is dated 16 October 2012.
+    based_on:
+      - name: Pololu stepper driver carrier
+        note: Same size and pins, but the motor pins of the SD82 are the other way round.
+        sources:
+          - panucatt-sd82
+    facts:
+      - label: SD82A and SD82B (2012)
+        value: Allegro A4982, up to 2 A and 35 V, 1/16 step
+        sources:
+          - panucatt-sd82
+          - panucatt-sd82-guide
+      - label: SD8825 (2013)
+        value: TI DRV8825, up to 2.5 A and 45 V, 1/32 step
+        sources:
+          - panucatt-sd8825
+          - panucatt-sd8825-guide
+      - label: SD6128 (2015)
+        value: THB6128, up to 2.2 A and 36 V, 1/128 step
+        sources:
+          - panucatt-sd6128
+          - panucatt-sd6128-guide
+      - label: SD5984 (by May 2016)
+        value: Allegro A5984, up to 2 A and 40 V, 1/32 step
+        sources:
+          - panucatt-sd5984
+      - label: SD2224 (by February 2018)
+        value: Trinamic TMC2224, up to 2 A and 36 V, 1/32 step
+        sources:
+          - panucatt-sd2224
+          - panucatt-x5-wifi
+      - label: SD2209 (by February 2020)
+        value: Trinamic TMC2209, up to 2.7 A and 28 V, 1/64 step
+        sources:
+          - panucatt-sd2209
+    open: partial
+    files:
+      - title: SD82A and SD82B guide (PDF)
+        url: https://web.archive.org/web/20140407234027/http://files.panucatt.com/datasheets/sd82_user_guide.pdf
+      - title: SD8825 guide (PDF)
+        url: https://web.archive.org/web/20130320001423/http://files.panucatt.com:80/datasheets/sd8825_user_guide.pdf
+      - title: SD6128 guide (PDF)
+        url: https://web.archive.org/web/20151129041906/http://files.panucatt.com:80/datasheets/sd6128_user_guide.pdf
+      - title: SD6128 schematic (PDF)
+        url: https://web.archive.org/web/20230812023647/http://files.panucatt.com/datasheets/sd6128_schematics.pdf
+    note: On the Azteeg X3 version 2.0, X3 Pro, X5 mini version 3 and X5 GT, the firmware can set the current of these drivers
+      through extra pins. The limits are the ones the shop gave; the guides say 8 to 35 V for the SD82, SD8825 and SD6128.
+      Only the SD6128 has an archived circuit diagram.
+    sources:
+      - panucatt-sd82
+      - panucatt-sd82-guide
+      - panucatt-sd8825
+      - panucatt-sd8825-guide
+      - panucatt-sd6128
+      - panucatt-sd6128-guide
+      - panucatt-sd5984
+      - panucatt-sd2224
+      - panucatt-sd2209
+      - panucatt-x3-2012
+      - panucatt-x3-2015
+      - panucatt-x3pro
+      - panucatt-x5-v3
+      - panucatt-x5-wifi
+      - panucatt-x5gt-2016
+  - id: bigfoot
+    name: Bigfoot drivers
+    aliases:
+      - BSD109A
+      - BSD2660
+      - BSD2100
+    summary: Plug-in motor drivers twice the size of the Pololu kind, for more current. They fit the Gradus M1 Pro and the
+      Azteeg X5 GT.
+    known_by: '2016-01-23'
+    released_note: Date of the M1 Pro page, which calls the size newly developed. The BSD109A was in stock in April 2016.
+    facts:
+      - label: BSD109A
+        value: Up to 3 A and 48 V, 1/32 step
+        sources:
+          - panucatt-bsd109a
+      - label: BSD2660
+        value: Trinamic TMC2660, set over SPI, up to 3 A and 28 V, 1/256 step
+        sources:
+          - panucatt-bsd2660
+      - label: BSD2100
+        value: Trinamic TMC2100, set with jumpers
+        sources:
+          - panucatt-x5gt-2016
+    open: unknown
+    note: The shop page does not name the chip of the BSD109A.
+    sources:
+      - panucatt-gm1
+      - panucatt-bsd109a
+      - panucatt-bsd2660
+      - panucatt-x5gt-2016
+  - id: viki
+    name: Viki LCD
+    summary: A control panel for printers with four lines of text, a knob, buttons and a card slot. It needs only a few wires,
+      because it talks over I2C.
+    released: '2013'
+    released_note: On 7 January 2013 the shop page said it was on Kickstarter. The final drawings are dated 13 March 2013.
+    based_on:
+      - name: Adafruit RGB LCD Shield
+        note: Works with the same Arduino library.
+        sources:
+          - panucatt-viki
+    facts:
+      - label: Screen
+        value: 20 × 4 characters
+        sources:
+          - panucatt-viki
+      - label: Connection
+        value: I2C, plus wires for the knob and the card
+        sources:
+          - panucatt-viki
+          - panucatt-viki-pins
+      - label: Price
+        value: US$75
+        sources:
+          - panucatt-viki
+    open: partial
+    files:
+      - title: Schematic, version 1.0 (PDF)
+        url: https://web.archive.org/web/20131101211050/http://files.panucatt.com:80/datasheets/viki_lcd_schematic.pdf
+      - title: Functions and pins (PDF)
+        url: https://web.archive.org/web/20131102001036/http://files.panucatt.com:80/datasheets/viki_functions.pdf
+      - title: 3D model (STEP)
+        url: https://web.archive.org/web/20140407131308/http://files.panucatt.com/datasheets/viki_lcd_step.zip
+        note: Not opened.
+      - title: Wiring (PDF, January 2015)
+        url: https://web.archive.org/web/20160308063610/http://files.panucatt.com/datasheets/viki_wiring_diagram.pdf
+    note: The Kickstarter page was not opened.
+    sources:
+      - panucatt-viki
+      - panucatt-viki-pins
+      - panucatt-viki-sch
+  - id: viki-2
+    name: Viki 2 and mini Viki
+    summary: The Viki with a graphic screen. The mini Viki is smaller and cheaper, without the coloured light ring.
+    known_by: '2015-01-23'
+    released_note: Date of the archived shop page, with five in stock at US$75. The mini Viki was US$44 in July 2016 and is
+      named on a shop page of July 2015.
+    based_on:
+      - name: Viki LCD
+        part: panucatt/viki
+        sources:
+          - panucatt-viki2
+    facts:
+      - label: Screen
+        value: 3 inch graphic on the Viki 2, 2.4 inch on the mini Viki, white on black
+        sources:
+          - panucatt-viki2
+          - panucatt-miniviki
+      - label: Connection
+        value: SPI
+        sources:
+          - panucatt-viki2
+          - panucatt-miniviki
+      - label: Firmware
+        value: Marlin, Smoothieware and Repetier
+        sources:
+          - panucatt-miniviki
+    open: unknown
+    note: Panucatt tested both on its own boards and on RAMPS and RAMBo.
+    sources:
+      - panucatt-viki2
+      - panucatt-miniviki
+      - panucatt-x5-v11
+  - id: wifi-backpack
+    name: WiFi Backpack
+    summary: A small board that goes on the back of a printer's screen. It gives the printer a web page and sends files to the
+      card in the screen.
+    known_by: '2019-06-23'
+    released_note: Date of the archived shop page, at US$16.50.
+    facts:
+      - label: Processor
+        value: ESP8266
+        sources:
+          - panucatt-wifi
+      - label: Firmware
+        value: Its own version of ESP3D
+        sources:
+          - panucatt-wifi
+      - label: Fits
+        value: Viki 2, or the RepRapDiscount text and graphic screens; a third version works alone
+        sources:
+          - panucatt-wifi
+    open: unknown
+    sources:
+      - panucatt-wifi
+  - id: helios
+    name: Helios heated bed
+    summary: A circuit-board heated bed that fits in place of the Prusa one. It is twice as thick, so it bends less.
+    known_by: '2012-09-21'
+    released_note: Date of the Azteeg X3 page that offers it for US$35 more. The guide is dated 8 November 2012. Alone it cost
+      US$40 in January 2013.
+    based_on:
+      - name: Prusa PCB heated bed
+        note: Same mounting holes, 209 mm apart.
+        sources:
+          - panucatt-helios-guide
+    facts:
+      - label: Size
+        value: 200 × 200 mm print area, 1/8 inch thick
+        sources:
+          - panucatt-helios-guide
+      - label: Power
+        value: 12 V, 1.1 ohm, 11 to 13 A when cold
+        sources:
+          - panucatt-helios-guide
+    open: unknown
+    files:
+      - title: Guide (PDF)
+        url: https://web.archive.org/web/20140406172848/http://files.panucatt.com/datasheets/helios_user_guide.pdf
+    sources:
+      - panucatt-helios
+      - panucatt-helios-guide
+      - panucatt-x3-2012
 sources:
   - id: wiki-azteeg-x1
     title: 'RepRap wiki: Azteeg X1 (archived 2015-02-17)'
@@ -175,6 +613,11 @@ sources:
     kind: manufacturer
     date: '2013-09-26'
     note: Read 2026-12-24.
+  - id: panucatt-now
+    title: panucatt.com in December 2026
+    kind: listing
+    date: '2026-12-24'
+    note: The address now leads to a gambling site. Do not follow it for board files. Read 2026-12-24.
   - id: wiki-azteeg-x3
     title: 'RepRap wiki: Azteeg X3 (archived 2015-02-11)'
     url: https://web.archive.org/web/20150211012523/http://reprap.org/wiki/Azteeg_X3
@@ -222,4 +665,244 @@ sources:
     url: https://web.archive.org/web/20180130164737/http://reprap.org/wiki/Re-ARM
     kind: community
     date: '2018-01-30'
+    note: Read 2026-12-24.
+  - id: panucatt-x1
+    title: 'Panucatt Devices: Azteeg X1 (archived 2012-04-26)'
+    url: https://web.archive.org/web/20120426124502/http://www.panucatt.com:80/azteeg_X1_reprap_3d_printer_controller_p/ax13dp.htm
+    kind: manufacturer
+    date: '2012-04-26'
+    note: Read 2026-12-24.
+  - id: panucatt-x3-2012
+    title: 'Panucatt Devices: Azteeg X3 (archived 2012-09-21)'
+    url: https://web.archive.org/web/20120921000010/http://www.panucatt.com:80/Azteeg_X3_reprap_3d_printer_controller_p/ax33dp.htm
+    kind: manufacturer
+    date: '2012-09-21'
+    note: Read 2026-12-24.
+  - id: panucatt-x3-2015
+    title: 'Panucatt Devices: Azteeg X3 version 2.0 (archived 2015-08-29)'
+    url: https://web.archive.org/web/20150829095916/http://www.panucatt.com:80/ProductDetails.asp?ProductCode=AX33DP
+    kind: manufacturer
+    date: '2015-08-29'
+    note: Read 2026-12-24.
+  - id: panucatt-x3pro
+    title: 'Panucatt Devices: Azteeg X3 Pro (archived 2014-04-07)'
+    url: https://web.archive.org/web/20140407232055/http://www.panucatt.com/Azteeg_X3_Pro_p/ax3pro.htm
+    kind: manufacturer
+    date: '2014-04-07'
+    note: Read 2026-12-24.
+  - id: panucatt-x3v2-wiring
+    title: 'Panucatt Devices: Azteeg X3 version 2.0 wiring (archived 2015-03-19)'
+    url: https://web.archive.org/web/20150319054053/http://files.panucatt.com:80/datasheets/x3_v2_wiring.pdf
+    kind: manufacturer
+    date: '2014-06-13'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-x5-2014
+    title: 'Panucatt Devices: Azteeg X5 mini, first shop page (archived 2014-04-07)'
+    url: https://web.archive.org/web/20140407232443/http://www.panucatt.com/azteeg_X5_mini_reprap_3d_printer_controller_p/ax5mini.htm
+    kind: manufacturer
+    date: '2014-04-07'
+    note: Read 2026-12-24.
+  - id: panucatt-x5-v11
+    title: 'Panucatt Devices: Azteeg X5 mini version 1.1 (archived 2015-07-29)'
+    url: https://web.archive.org/web/20150729160933/http://www.panucatt.com:80/azteeg_X5_mini_reprap_3d_printer_controller_p/ax5mini.htm
+    kind: manufacturer
+    date: '2015-07-29'
+    note: Read 2026-12-24.
+  - id: panucatt-x5-v11-wiring
+    title: 'Panucatt Devices: Azteeg X5 mini version 1.1 wiring (archived 2015-05-01)'
+    url: https://web.archive.org/web/20150501011539/http://files.panucatt.com:80/datasheets/x5mini_wiring_v1_1.pdf
+    kind: manufacturer
+    date: '2014-11-19'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-x5-v2-wiring
+    title: 'Panucatt Devices: Azteeg X5 mini version 2 wiring (archived 2016-03-27)'
+    url: https://web.archive.org/web/20160327114039/http://files.panucatt.com:80/datasheets/x5mini_wiring_v2.pdf
+    kind: manufacturer
+    date: '2016-01-25'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-x5-v3
+    title: 'Panucatt Devices: Azteeg X5 mini version 3 (archived 2016-06-09)'
+    url: https://web.archive.org/web/20160609085142/http://www.panucatt.com:80/azteeg_X5_mini_reprap_3d_printer_controller_p/ax5mini.htm
+    kind: manufacturer
+    date: '2016-06-09'
+    note: Read 2026-12-24.
+  - id: panucatt-x5-wifi-first
+    title: 'Panucatt Devices: Azteeg X5 mini WiFi, oldest copy found (archived 2017-12-11)'
+    url: https://web.archive.org/web/20171211011428/http://www.panucatt.com/azteeg_X5_mini_reprap_3d_printer_controller_p/ax5mini.htm
+    kind: manufacturer
+    date: '2017-12-11'
+    note: Read 2026-12-24.
+  - id: panucatt-x5-wifi
+    title: 'Panucatt Devices: Azteeg X5 mini WiFi (archived 2018-02-16)'
+    url: https://web.archive.org/web/20180216104910/http://www.panucatt.com/azteeg_X5_mini_reprap_3d_printer_controller_p/ax5mini.htm
+    kind: manufacturer
+    date: '2018-02-16'
+    note: Read 2026-12-24.
+  - id: panucatt-x5gt-2016
+    title: 'Panucatt Devices: Azteeg X5 GT (archived 2016-11-05)'
+    url: https://web.archive.org/web/20161105194923/http://www.panucatt.com:80/azteeg_X5_GT_reprap_3d_printer_controller_p/ax5gt.htm
+    kind: manufacturer
+    date: '2016-11-05'
+    note: Read 2026-12-24.
+  - id: panucatt-x5gt-2017
+    title: 'Panucatt Devices: Azteeg X5 GT (archived 2017-05-20)'
+    url: https://web.archive.org/web/20170520134203/http://www.panucatt.com:80/ProductDetails.asp?ProductCode=AX5GT
+    kind: manufacturer
+    date: '2017-05-20'
+    note: Read 2026-12-24.
+  - id: panucatt-rearm
+    title: 'Panucatt Devices: Re-ARM Controller for RAMPS (archived 2016-12-27)'
+    url: https://web.archive.org/web/20161227094015/http://www.panucatt.com:80/Re_ARM_for_RAMPS_p/ra1768.htm
+    kind: manufacturer
+    date: '2016-12-27'
+    note: Read 2026-12-24.
+  - id: panucatt-g2c
+    title: 'Panucatt Devices: Kinetica G2C (archived 2020-04-29)'
+    url: https://web.archive.org/web/20200429162534/http://www.panucatt.com:80/kinetica_g2c_reprap_3d_printer_controller_p/kg2c.htm
+    kind: manufacturer
+    date: '2020-04-29'
+    note: Read 2026-12-24.
+  - id: panucatt-g1
+    title: 'Panucatt Devices: Azteeg G1 CNC Controller (archived 2012-09-21)'
+    url: https://web.archive.org/web/20120921000452/http://www.panucatt.com:80/product_p/ag1cnc.htm
+    kind: manufacturer
+    date: '2012-09-21'
+    note: Read 2026-12-24.
+  - id: panucatt-g1-328
+    title: 'Panucatt Devices: Azteeg G1-328P (archived 2013-01-06)'
+    url: https://web.archive.org/web/20130106102624/http://www.panucatt.com:80/product_p/mcnc-3az-328p.htm
+    kind: manufacturer
+    date: '2013-01-06'
+    note: Read 2026-12-24.
+  - id: panucatt-gm1
+    title: 'Panucatt Devices: Gradus M1 Pro (archived 2016-01-23)'
+    url: https://web.archive.org/web/20160123222533/http://www.panucatt.com:80/product_p/gm1pro.htm
+    kind: manufacturer
+    date: '2016-01-23'
+    note: Read 2026-12-24.
+  - id: panucatt-gm1-pdf
+    title: 'Panucatt Devices: Gradus M1 Pro wiring (archived 2022-05-10)'
+    url: https://web.archive.org/web/20220510182442/http://files.panucatt.com/datasheets/m1pro.pdf
+    kind: manufacturer
+    date: '2016-01-17'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-sd82
+    title: 'Panucatt Devices: SureStepr SD82B (archived 2013-01-09)'
+    url: https://web.archive.org/web/20130109042602/http://www.panucatt.com:80/product_p/sd82b.htm
+    kind: manufacturer
+    date: '2013-01-09'
+    note: Read 2026-12-24.
+  - id: panucatt-sd82-guide
+    title: 'Panucatt Devices: SureStepr SD82A/B guide (archived 2014-04-07)'
+    url: https://web.archive.org/web/20140407234027/http://files.panucatt.com/datasheets/sd82_user_guide.pdf
+    kind: manufacturer
+    date: '2012-10-16'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-sd8825
+    title: 'Panucatt Devices: SureStepr SD8825 (archived 2013-02-06)'
+    url: https://web.archive.org/web/20130206233436/http://www.panucatt.com:80/product_p/sd8825.htm
+    kind: manufacturer
+    date: '2013-02-06'
+    note: Read 2026-12-24.
+  - id: panucatt-sd8825-guide
+    title: 'Panucatt Devices: SureStepr SD8825 guide (archived 2013-03-20)'
+    url: https://web.archive.org/web/20130320001423/http://files.panucatt.com:80/datasheets/sd8825_user_guide.pdf
+    kind: manufacturer
+    date: '2013-03-11'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-sd6128
+    title: 'Panucatt Devices: SureStepr SD6128 (archived 2015-10-18)'
+    url: https://web.archive.org/web/20151018002157/http://www.panucatt.com:80/product_p/sd6128.htm
+    kind: manufacturer
+    date: '2015-10-18'
+    note: Read 2026-12-24.
+  - id: panucatt-sd6128-guide
+    title: 'Panucatt Devices: SureStepr SD6128 guide (archived 2015-11-29)'
+    url: https://web.archive.org/web/20151129041906/http://files.panucatt.com:80/datasheets/sd6128_user_guide.pdf
+    kind: manufacturer
+    date: '2015-10-01'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-sd5984
+    title: 'Panucatt Devices: SureStepr SD5984 (archived 2016-05-30)'
+    url: https://web.archive.org/web/20160530211041/http://www.panucatt.com:80/product_p/sd5984.htm
+    kind: manufacturer
+    date: '2016-05-30'
+    note: Read 2026-12-24.
+  - id: panucatt-sd2224
+    title: 'Panucatt Devices: SureStepr SD2224 (archived 2018-03-15)'
+    url: https://web.archive.org/web/20180315015512/http://www.panucatt.com:80/product_p/sd2224.htm
+    kind: manufacturer
+    date: '2018-03-15'
+    note: Read 2026-12-24.
+  - id: panucatt-sd2209
+    title: 'Panucatt Devices: SureStepr SD2209 (archived 2020-02-07)'
+    url: https://web.archive.org/web/20200207091517/http://www.panucatt.com:80/product_p/sd2209.htm
+    kind: manufacturer
+    date: '2020-02-07'
+    note: Read 2026-12-24.
+  - id: panucatt-bsd109a
+    title: 'Panucatt Devices: Bigfoot BSD109A (archived 2016-04-02)'
+    url: https://web.archive.org/web/20160402123127/http://www.panucatt.com:80/product_p/bsd109a.htm
+    kind: manufacturer
+    date: '2016-04-02'
+    note: Read 2026-12-24.
+  - id: panucatt-bsd2660
+    title: 'Panucatt Devices: Bigfoot BSD2660 (archived 2019-02-14)'
+    url: https://web.archive.org/web/20190214040715/http://www.panucatt.com:80/product_p/bsd2260.htm
+    kind: manufacturer
+    date: '2019-02-14'
+    note: Read 2026-12-24.
+  - id: panucatt-viki
+    title: 'Panucatt Devices: ViKi LCD (archived 2013-01-07)'
+    url: https://web.archive.org/web/20130107214602/http://www.panucatt.com:80/product_p/vikilcd.htm
+    kind: manufacturer
+    date: '2013-01-07'
+    note: Read 2026-12-24.
+  - id: panucatt-viki-pins
+    title: 'Panucatt Devices: ViKi LCD functions and pins (archived 2013-11-02)'
+    url: https://web.archive.org/web/20131102001036/http://files.panucatt.com:80/datasheets/viki_functions.pdf
+    kind: manufacturer
+    date: '2013-03-13'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-viki-sch
+    title: 'Panucatt Devices: ViKi LCD schematic, version 1.0 (archived 2013-11-01)'
+    url: https://web.archive.org/web/20131101211050/http://files.panucatt.com:80/datasheets/viki_lcd_schematic.pdf
+    kind: manufacturer
+    date: '2013-03-13'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-viki2
+    title: 'Panucatt Devices: ViKi 2 Graphic LCD (archived 2015-01-23)'
+    url: https://web.archive.org/web/20150123020512/http://www.panucatt.com:80/product_p/vikilcd2.htm
+    kind: manufacturer
+    date: '2015-01-23'
+    note: Read 2026-12-24.
+  - id: panucatt-miniviki
+    title: 'Panucatt Devices: mini Viki Graphic LCD (archived 2016-07-06)'
+    url: https://web.archive.org/web/20160706094722/http://www.panucatt.com:80/product_p/miniviki.htm
+    kind: manufacturer
+    date: '2016-07-06'
+    note: Read 2026-12-24.
+  - id: panucatt-wifi
+    title: 'Panucatt Devices: WiFi Backpack (archived 2019-06-23)'
+    url: https://web.archive.org/web/20190623184451/http://www.panucatt.com:80/product_p/wb8266.htm
+    kind: manufacturer
+    date: '2019-06-23'
+    note: Read 2026-12-24.
+  - id: panucatt-helios
+    title: 'Panucatt Devices: Helios Heated Bed kit (archived 2013-01-06)'
+    url: https://web.archive.org/web/20130106102620/http://www.panucatt.com:80/product_p/hbp200.htm
+    kind: manufacturer
+    date: '2013-01-06'
+    note: Read 2026-12-24.
+  - id: panucatt-helios-guide
+    title: 'Panucatt Devices: Helios heated bed guide (archived 2014-04-06)'
+    url: https://web.archive.org/web/20140406172848/http://files.panucatt.com/datasheets/helios_user_guide.pdf
+    kind: manufacturer
+    date: '2012-11-08'
+    note: The date is that of the PDF. Read 2026-12-24.
+  - id: panucatt-about
+    title: 'Panucatt Devices: About us (archived 2012-09-20)'
+    url: https://web.archive.org/web/20120920235945/http://www.panucatt.com:80/AboutUs.asp
+    kind: manufacturer
+    date: '2012-09-20'
     note: Read 2026-12-24.

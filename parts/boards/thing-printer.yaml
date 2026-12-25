@@ -1,5 +1,6 @@
 maker: Thing-Printer
-about: The printer electronics shop of Elias Bakken and Intelligent Agent AS.
+about: The printer electronics shop of Elias Bakken and Intelligent Agent AS, a company in Oslo founded in 2010. The shop
+  is now at iagent.no and sells the Recore.
 parts:
   - id: replicape
     name: Replicape
@@ -30,7 +31,7 @@ parts:
       - title: The maker's blog and shop pages, 2013 to 2024
         url: https://github.com/printermuseum/iagent-site
         note: Our copy of iagent.no, with set-up guides for revision B3 and the story of how it was made.
-    note: The shop address now leads to the company's other work.
+    note: No longer sold. The shop moved from thing-printer.com to iagent.no.
     sources:
       - wiki-replicape
       - replicape-repo
@@ -64,6 +65,503 @@ parts:
     sources:
       - revolve-repo
       - revolve-page
+  - id: reach
+    name: Reach
+    designer: Elias Bakken
+    summary: An add-on board for the Replicape with three more motor drivers, heater outputs, fan outputs and thermistor
+      inputs, for printers with more than two extruders.
+    released: '2014-01-27'
+    released_note: Date the design files were put up for review. The post planned about five boards to test. The software
+      for it was ready on 4 February 2016. No shop page was found.
+    based_on:
+      - name: Replicape
+        part: thing-printer/replicape
+        note: It uses pins the Replicape leaves free.
+        sources:
+          - ia-reach
+    facts:
+      - label: Drivers
+        value: Three, down to 1/32 step
+        sources:
+          - ia-reach
+      - label: Outputs
+        value: Three for heaters and three for 12 V fans
+        sources:
+          - ia-reach
+    open: full
+    licence: CC BY-SA
+    files:
+      - title: 'GitHub: intelligent-agent/replicape'
+        url: https://github.com/intelligent-agent/replicape
+        note: The Eagle files for the Reach are in the same repository.
+    sources:
+      - ia-reach
+      - replicape-repo
+  - id: manga-screen
+    name: Manga Screen
+    aliases:
+      - Manga Screen 1
+    designer: Elias Bakken
+    summary: A 4.3 inch touch screen with an HDMI plug, powered over USB. It was made for the Replicape but works as a normal
+      small monitor.
+    known_by: '2015-01-06'
+    released_note: The shop's post of 6 January 2015 says the Kickstarter had ended and the first batch was not delivered
+      yet. The maker's wiki puts the Kickstarter in the first quarter of 2014. A second batch of 400 went on sale on
+      17 August 2015.
+    facts:
+      - label: Screen
+        value: 4.3 inch, 800 × 480
+        sources:
+          - ia-wiki-manga1
+      - label: Touch
+        value: Capacitive, two fingers, FT6206 chip
+        sources:
+          - ia-wiki-manga1
+          - ia-manga2-coming
+      - label: Connections
+        value: Micro HDMI for the picture, USB for power and touch
+        sources:
+          - ia-wiki-manga1
+          - ia-manga2-coming
+    open: unknown
+    files:
+      - title: Production files on Bitbucket
+        url: https://bitbucket.org/intelligentagent/manga-screen
+        note: Address given on the maker's wiki. It was not opened, so it may be gone.
+    note: Sold out. The maker's wiki says the LCD panel went out of production.
+    sources:
+      - ia-manga1
+      - ia-manga1-batch2
+      - ia-wiki-manga1
+      - ia-manga2-coming
+  - id: manga-screen-2
+    name: Manga Screen 2
+    designer: Elias Bakken
+    summary: The follow-up to the Manga Screen, in two sizes with phone-quality panels.
+    released: 2018-06
+    released_note: The big one had been sent to backers by 20 June 2018. Its Kickstarter ran in August 2017. The small one
+      was due by the end of that summer; the shop says the project was finished in August 2018.
+    based_on:
+      - name: Manga Screen
+        part: thing-printer/manga-screen
+        sources:
+          - ia-manga2-coming
+    facts:
+      - label: Big
+        value: 5.9 inch, 1080 × 1920
+        sources:
+          - ia-manga2-big
+          - ia-manga2-shipped
+      - label: Small
+        value: 4.8 inch, 720 × 1280
+        sources:
+          - ia-manga2-small
+          - ia-manga2-shipped
+      - label: Touch
+        value: Capacitive, ten fingers, Synaptics S3202 chip
+        sources:
+          - ia-manga2-coming
+          - ia-wiki-manga2
+      - label: Connections
+        value: Full-size HDMI and micro USB. It can also take its power over the HDMI cable.
+        sources:
+          - ia-wiki-manga2
+          - ia-manga2-shipped
+      - label: Price
+        value: $99 for either size (June 2018)
+        sources:
+          - ia-manga2-shipped
+    open: partial
+    files:
+      - title: 'GitHub: intelligent-agent/manga-screen-2'
+        url: https://github.com/intelligent-agent/manga-screen-2
+        note: STEP models of both sizes, added on 5 January 2021. No licence file and no circuit files.
+    note: Sold out. Some users broke the connector of the small one, and the shop sells a stronger one. The shop says a new
+      version is planned, with no date.
+    sources:
+      - ia-manga2-shipped
+      - ia-manga2-coming
+      - ia-manga2-big
+      - ia-manga2-small
+      - ia-manga2-conn
+      - ia-wiki-manga2
+      - manga2-repo
+  - id: recore
+    name: Recore
+    aliases:
+      - Recore A2
+      - Recore A3
+      - Recore A4
+      - Recore A5
+      - Recore A6
+      - Recore A7
+      - Recore A8
+    designer: Elias Bakken
+    summary: One board that is both the Linux computer and the printer controller. The motors are timed by a small extra
+      processor inside its main chip, so it needs no Raspberry Pi and no separate motor controller.
+    released: 2021-06
+    released_note: On 4 June 2021 the maker called it ready to ship to customers, at revision A5. Work began in 2019, and
+      a few early A4 boards were sent out before that.
+    based_on:
+      - name: Replicape
+        part: thing-printer/replicape
+        note: Same maker and the same idea, a Linux computer that times the motors itself. The maker compares its processor
+          with the one in the BeagleBone.
+        sources:
+          - ia-recore-printing
+    facts:
+      - label: Processor
+        value: Allwinner A64, four cores at 1 GHz, running Linux. Its built-in 300 MHz AR100 core drives the motors.
+        sources:
+          - ia-wiki-a8
+          - ia-recore-a8
+      - label: Second processor
+        value: STM32F031, which reads the sensors
+        sources:
+          - ia-wiki-a8
+          - ia-recore-test
+      - label: Memory
+        value: 1 GB of DDR3 and 8 GB of eMMC storage
+        sources:
+          - ia-wiki-a8
+      - label: Drivers
+        value: Six Trinamic TMC2209, soldered on
+        sources:
+          - ia-wiki-a8
+      - label: Outputs
+        value: Three heaters and a heated bed
+        sources:
+          - ia-wiki-a8
+      - label: Voltage
+        value: 12 to 24 V
+        sources:
+          - ia-wiki-a6
+          - ia-wiki-a7
+      - label: Firmware
+        value: Klipper, with Fluidd, Mainsail or OctoPrint
+        sources:
+          - ia-wiki-a8
+      - label: Price
+        value: $149 without VAT for the A7 and the A8 (December 2026)
+        sources:
+          - ia-shop-a7
+          - ia-shop-a8
+      - label: Revision A2 (circuit printed 15 December 2019)
+        value: Went to two testers and was never put into production. It could not start from its own storage.
+        sources:
+          - ia-wiki-a2
+          - recore-repo
+      - label: Revision A3 (circuit dated 18 March 2020)
+        value: Had a wiring error that held the network to 100 Mbit/s.
+        sources:
+          - ia-wiki-a3
+          - recore-repo
+      - label: Revision A4 (circuit dated 19 October 2020)
+        value: Early boards shipped from Norway. Devices that draw much power over USB could make it unstable.
+        sources:
+          - ia-wiki-a4
+          - recore-repo
+      - label: Revision A5 (announced 4 June 2021)
+        value: Small changes, mostly to make testing easier. Thermocouple readings were noisy, and the USB-C port only worked
+          at full speed.
+        sources:
+          - ia-recore-printing
+          - ia-wiki-a5
+      - label: Revision A6 (shipping 13 January 2022)
+        value: External sense resistors for the drivers, better static protection, two 5 V servo outputs, high-speed USB-C
+          and quieter thermocouple inputs.
+        sources:
+          - ia-recore-a6
+      - label: Revision A7 (files published 26 February 2023)
+        value: Cooler 5 V supply, separate overload protection for the fans, a built-in input capacitor, SPI on the two
+          motor expansion headers and a new USB hub chip.
+        sources:
+          - ia-wiki-a7
+          - recore-repo
+      - label: Revision A8 (shipping 24 June 2024)
+        value: JST connectors, eight board layers in place of six, an 8 A 5 V supply in place of 4 A, and enable pins for
+          the motors.
+        sources:
+          - ia-recore-a8
+          - ia-wiki-a8
+    open: partial
+    files:
+      - title: 'GitHub: intelligent-agent/Recore'
+        url: https://github.com/intelligent-agent/Recore
+        note: PDF circuit diagrams for A2 to A8, STEP models for A4, A6, A7 and A8, and the test results of each board. No
+          licence file.
+    note: The maker calls it "open schematic" and does not publish the board layout. As designed, the A6 could not take 24
+      V; the maker's fix was a capacitor across the input, added to the boards still in stock. The maker's wiki starts at
+      A2; nothing was found about an A0 or A1. The A8 was still on sale in December 2026.
+    sources:
+      - ia-recore-printing
+      - ia-recore-test
+      - ia-recore-a6
+      - ia-recore-a8
+      - ia-wiki-a2
+      - ia-wiki-a3
+      - ia-wiki-a4
+      - ia-wiki-a5
+      - ia-wiki-a6
+      - ia-wiki-a7
+      - ia-wiki-a8
+      - ia-shop-a7
+      - ia-shop-a8
+      - recore-repo
+  - id: recore-add-ons
+    name: Restep and Revolt
+    summary: Boards that plug onto a Recore and add motor drivers, for printers such as the Voron 2.4 that need more than
+      six.
+    known_by: '2023-07-11'
+    released_note: Date the 3D models of the Restep A1 and Revolt A0 were put on GitHub.
+    based_on:
+      - name: Recore
+        part: thing-printer/recore
+        note: They plug onto its expansion headers.
+        sources:
+          - ia-shop-restep
+          - ia-shop-revolt
+    facts:
+      - label: Restep
+        value: One Trinamic TMC2209
+        sources:
+          - ia-shop-restep
+      - label: Revolt
+        value: Two Trinamic TMC2160 with their own supply of up to 48 V, 3 A each
+        sources:
+          - ia-shop-revolt
+    open: partial
+    files:
+      - title: 'GitHub: intelligent-agent/Recore'
+        url: https://github.com/intelligent-agent/Recore
+        note: STEP models only.
+    sources:
+      - ia-shop-restep
+      - ia-shop-revolt
+      - recore-repo
+  - id: retool
+    name: Retool
+    summary: A print head board that needs only a USB cable. It is made for the Recore but works with other small computers
+      that run Klipper.
+    known_by: '2025-08-19'
+    released_note: Date in the shop's page list for the Retool A2. Its circuit was put on GitHub on 10 October 2025. Files
+      for a revision A3 followed in December 2026, when the wiki still called it in development.
+    facts:
+      - label: Processor
+        value: RP2040 on the A2, RP2354A on the A3
+        sources:
+          - ia-shop-retool
+          - ia-wiki-retool3
+      - label: Drivers
+        value: One Trinamic TMC2209
+        sources:
+          - ia-shop-retool
+      - label: Link
+        value: USB, with a second board (Resend) that adds the supply voltage to the cable
+        sources:
+          - ia-shop-retool
+      - label: Extras
+        value: ADXL345 accelerometer on the A2
+        sources:
+          - ia-shop-retool
+    open: partial
+    files:
+      - title: 'GitHub: intelligent-agent/Recore'
+        url: https://github.com/intelligent-agent/Recore
+        note: PDF circuit diagrams and STEP models.
+    sources:
+      - ia-shop-retool
+      - ia-wiki-retool3
+      - ia-product-list
+      - recore-repo
+  - id: redeem
+    name: Redeem (firmware)
+    summary: The firmware of the Replicape and Revolve. It is written in Python and runs under Linux on the BeagleBone; the
+      chip's small extra processors time the motors.
+    known_by: '2013-11-26'
+    released_note: Date of the post that says the software was split from the Replicape and named Redeem. The code history
+      starts on 1 January 2014.
+    ended: '2019'
+    facts:
+      - label: Runs on
+        value: Replicape and Revolve
+        sources:
+          - ia-wiki-redeem
+      - label: Last release
+        value: 2.2.1, tagged 11 April 2019
+        sources:
+          - redeem-repo
+    open: full
+    licence: GPL-3.0
+    files:
+      - title: 'GitHub: intelligent-agent/redeem'
+        url: https://github.com/intelligent-agent/redeem
+        note: Archived. The last change is dated 2 August 2019.
+    sources:
+      - ia-opkg
+      - ia-wiki-redeem
+      - redeem-repo
+  - id: toggle
+    name: Toggle (screen software)
+    summary: The touch screen program made for the Manga Screen. It shows the print and controls the machine, first with
+      Redeem and later on the Recore.
+    released: '2016-05-04'
+    released_note: Date version 1.0 was announced. The first code is dated 22 November 2013.
+    facts:
+      - label: Runs on
+        value: BeagleBone with a Replicape, and Recore
+        sources:
+          - toggle-repo
+          - ia-wiki-toggle
+      - label: Works with
+        value: OctoPrint
+        sources:
+          - ia-toggle
+          - ia-wiki-main
+      - label: Latest release
+        value: 1.4.2, tagged 14 September 2026
+        sources:
+          - toggle-repo
+    open: full
+    licence: CC BY-SA 2.0
+    files:
+      - title: 'GitHub: intelligent-agent/toggle'
+        url: https://github.com/intelligent-agent/toggle
+    sources:
+      - ia-toggle
+      - ia-wiki-toggle
+      - ia-wiki-main
+      - toggle-repo
+  - id: kamikaze
+    name: Kamikaze and Umikaze (system images)
+    summary: Ready-made Linux systems for a BeagleBone with a Replicape. They come with Redeem, OctoPrint and Toggle, so
+      nothing had to be installed by hand.
+    known_by: '2015-06-30'
+    released_note: Date of a post about a new Kamikaze image; it mentions an earlier one. An older image without that name
+      came out on 26 February 2014.
+    facts:
+      - label: Runs on
+        value: BeagleBone Black with a Replicape
+        sources:
+          - ia-kamikaze
+          - ia-wiki-umikaze
+      - label: Names
+        value: Kamikaze up to 2.1.0, the first community release, then Umikaze from 2.1.1
+        sources:
+          - ia-wiki-umikaze
+      - label: Based on
+        value: Debian for Kamikaze 1.1.0 and 2.0.8, Ubuntu 16.04 for 2.1.0 and Umikaze 2.1.1
+        sources:
+          - ia-wiki-umikaze
+    open: full
+    note: The Refactor repository grew out of this one. It still holds the tags 2.1.0 (26 January 2017) and 2.1.1 (3 September
+      2017).
+    sources:
+      - ia-kamikaze
+      - ia-flasher-2014
+      - ia-wiki-umikaze
+      - refactor-repo
+  - id: refactor
+    name: Refactor (system image)
+    summary: The Linux system the early Recores came with, also made for the Replicape. It took the maker's boards from Redeem to
+      Klipper.
+    released: '2021-08-06'
+    released_note: Date of the tag for version 3.0.0.
+    ended: '2023-12-05'
+    based_on:
+      - name: Kamikaze and Umikaze
+        part: thing-printer/kamikaze
+        note: Same repository.
+        sources:
+          - refactor-repo
+    facts:
+      - label: Runs on
+        value: Recore and Replicape
+        sources:
+          - refactor-repo
+      - label: Comes with
+        value: Klipper, and OctoPrint or Mainsail
+        sources:
+          - refactor-repo
+          - ia-wiki-refactor
+      - label: Last release
+        value: 3.2.0, tagged 5 December 2023
+        sources:
+          - refactor-repo
+    open: full
+    licence: AGPL-3.0
+    files:
+      - title: 'GitHub: intelligent-agent/Refactor'
+        url: https://github.com/intelligent-agent/Refactor
+    note: The maker's wiki now calls it the legacy system. Rebuild took its place.
+    sources:
+      - refactor-repo
+      - ia-wiki-refactor
+      - ia-wiki-main
+  - id: rebuild
+    name: Rebuild (system image)
+    summary: The current Linux system for the Recore. The A8 came with it installed.
+    released: '2024-05-14'
+    released_note: Date of the tag for version 1.0.0. Version 0.1.0 is tagged 5 December 2023.
+    based_on:
+      - name: Refactor
+        part: thing-printer/refactor
+        note: The maker says most of the difference is in how the images are built.
+        sources:
+          - ia-reflash
+    facts:
+      - label: Runs on
+        value: Recore A5, A6, A7 and A8
+        sources:
+          - rebuild-repo
+      - label: Comes with
+        value: Klipper, and Fluidd, Mainsail or OctoPrint
+        sources:
+          - rebuild-repo
+          - ia-wiki-rebuild
+      - label: Latest release
+        value: 1.1.0, tagged 18 September 2026
+        sources:
+          - rebuild-repo
+    open: full
+    files:
+      - title: 'GitHub: intelligent-agent/Rebuild'
+        url: https://github.com/intelligent-agent/Rebuild
+        note: GitHub shows no licence for it.
+    note: A version 1.2.0 was being tested in December 2026.
+    sources:
+      - rebuild-repo
+      - ia-wiki-rebuild
+      - ia-wiki-rebuild12
+      - ia-reflash
+      - ia-recore-a8
+  - id: reflash
+    name: Reflash (installer)
+    summary: A USB stick system that puts Refactor or Rebuild on a Recore. It is needed because the Recore keeps its software
+      in soldered storage and not on a card.
+    released: '2022-08-07'
+    released_note: Date of the first full release tag, 0.0.3. Version 1.0.0 is tagged 14 May 2024.
+    facts:
+      - label: Runs on
+        value: Recore
+        sources:
+          - reflash-repo
+          - ia-wiki-reflash
+      - label: Latest release
+        value: 1.1.0, tagged 18 September 2026
+        sources:
+          - reflash-repo
+    open: full
+    licence: AGPL-3.0
+    files:
+      - title: 'GitHub: intelligent-agent/Reflash'
+        url: https://github.com/intelligent-agent/Reflash
+    note: Since version 1.0.0 the board starts from the stick when it is plugged in. The first time, a button on the board
+      must be held down.
+    sources:
+      - reflash-repo
+      - ia-reflash
+      - ia-wiki-reflash
 sources:
   - id: wiki-replicape
     title: 'RepRap wiki: Replicape (archived 2014-11-10)'
@@ -87,3 +585,262 @@ sources:
     kind: manufacturer
     date: '2019-07-21'
     note: Read 2026-12-24.
+  - id: ia-reach
+    title: 'Intelligent Agent: Reach expansion board for Replicape ready for review'
+    url: https://www.iagent.no/2014/01/27/reach-expansion-board-replicape-ready-review/
+    kind: manufacturer
+    date: '2014-01-27'
+    note: 'The date the software was ready is in a link back from a later post, shown under the article. Read 2026-12-24.'
+  - id: ia-manga1
+    title: 'Intelligent Agent: Manga Screen'
+    url: https://www.iagent.no/2015/01/06/mangascreen/
+    kind: manufacturer
+    date: '2015-01-06'
+    note: 'Read 2026-12-24.'
+  - id: ia-manga1-batch2
+    title: 'Intelligent Agent: Manga Screen, second batch'
+    url: https://www.iagent.no/2015/08/17/manga-screen-second-batch/
+    kind: manufacturer
+    date: '2015-08-17'
+    note: 'Read 2026-12-24.'
+  - id: ia-manga2-coming
+    title: 'Intelligent Agent: Manga Screen 2 is coming to Kickstarter'
+    url: https://www.iagent.no/2017/06/11/manga-screen-2-coming-kickstarter/
+    kind: manufacturer
+    date: '2017-06-11'
+    note: 'Read 2026-12-24.'
+  - id: ia-manga2-shipped
+    title: 'Intelligent Agent: Manga Screen 2 Big has shipped'
+    url: https://www.iagent.no/2018/06/20/manga-screen-2-big-shipped/
+    kind: manufacturer
+    date: '2018-06-20'
+    note: 'Read 2026-12-24.'
+  - id: ia-manga2-big
+    title: 'Intelligent Agent shop: Manga Screen 2 Big'
+    url: https://www.iagent.no/product/manga-screen-2-big/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-manga2-small
+    title: 'Intelligent Agent shop: Manga Screen 2 Small'
+    url: https://www.iagent.no/product/manga-screen-2-small/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-manga2-conn
+    title: 'Intelligent Agent shop: Manga Screen 2 Small Connector'
+    url: https://www.iagent.no/product/manga-screen-2-small-connector/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-manga1
+    title: 'Maker''s wiki: Manga Screen 1'
+    url: https://wiki.iagent.no/wiki/Manga_Screen_1
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-manga2
+    title: 'Maker''s wiki: Manga Screen 2'
+    url: https://wiki.iagent.no/wiki/Manga_Screen_2
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: manga2-repo
+    title: 'GitHub: intelligent-agent/manga-screen-2, file list and commit dates'
+    url: https://github.com/intelligent-agent/manga-screen-2
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-recore-printing
+    title: 'Intelligent Agent: Recore is Finally Printing!'
+    url: https://www.iagent.no/2021/06/04/recore-is-finally-printing/
+    kind: manufacturer
+    date: '2021-06-04'
+    note: 'Read 2026-12-24.'
+  - id: ia-recore-test
+    title: 'Intelligent Agent: How Recore is Tested and Calibrated'
+    url: https://www.iagent.no/2021/08/03/how-recore-is-tested-and-calibrated/
+    kind: manufacturer
+    date: '2021-08-03'
+    note: 'Read 2026-12-24.'
+  - id: ia-recore-a6
+    title: 'Intelligent Agent: Recore rev A6 is shipping'
+    url: https://www.iagent.no/2022/01/13/recore-rev-a6-is-shipping/
+    kind: manufacturer
+    date: '2022-01-13'
+    note: 'Read 2026-12-24.'
+  - id: ia-recore-a8
+    title: 'Intelligent Agent: Recore A8 is now shipping!'
+    url: https://www.iagent.no/2024/06/24/recore-a8-is-now-shippping/
+    kind: manufacturer
+    date: '2024-06-24'
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-a2
+    title: 'Maker''s wiki: Recore A2'
+    url: https://wiki.iagent.no/wiki/Recore_A2
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-a3
+    title: 'Maker''s wiki: Recore A3'
+    url: https://wiki.iagent.no/wiki/Recore_A3
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-a4
+    title: 'Maker''s wiki: Recore A4'
+    url: https://wiki.iagent.no/wiki/Recore_A4
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-a5
+    title: 'Maker''s wiki: Recore A5'
+    url: https://wiki.iagent.no/wiki/Recore_A5
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-a6
+    title: 'Maker''s wiki: Recore A6'
+    url: https://wiki.iagent.no/wiki/Recore_A6
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-a7
+    title: 'Maker''s wiki: Recore A7'
+    url: https://wiki.iagent.no/wiki/Recore_A7
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-a8
+    title: 'Maker''s wiki: Recore A8'
+    url: https://wiki.iagent.no/wiki/Recore_A8
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-shop-a7
+    title: 'Intelligent Agent shop: Recore A7'
+    url: https://www.iagent.no/product/recore-a7/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-shop-a8
+    title: 'Intelligent Agent shop: Recore A8'
+    url: https://www.iagent.no/product/recore/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: recore-repo
+    title: 'GitHub: intelligent-agent/Recore, README, circuit diagrams and commit dates'
+    url: https://github.com/intelligent-agent/Recore
+    kind: manufacturer
+    note: 'The circuit dates are those printed on the diagrams; the A2 diagram has none, so the date of its PDF is used. Read 2026-12-24.'
+  - id: ia-shop-restep
+    title: 'Intelligent Agent shop: Restep A1'
+    url: https://www.iagent.no/product/restep-a1/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-shop-revolt
+    title: 'Intelligent Agent shop: Revolt'
+    url: https://www.iagent.no/product/revolt/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-shop-retool
+    title: 'Intelligent Agent shop: Retool A2'
+    url: https://www.iagent.no/product/retool-a2/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-retool3
+    title: 'Maker''s wiki: Retool A3'
+    url: https://wiki.iagent.no/wiki/Retool_A3
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-product-list
+    title: 'Intelligent Agent shop: list of product pages with the date each was last changed'
+    url: https://www.iagent.no/product-sitemap.xml
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-opkg
+    title: 'Intelligent Agent: Distribute software with opkg for BeagleBone Black'
+    url: https://www.iagent.no/2013/11/26/distribute-software-opkg-beaglebone-black-2/
+    kind: manufacturer
+    date: '2013-11-26'
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-redeem
+    title: 'Maker''s wiki: Redeem'
+    url: https://wiki.iagent.no/wiki/Redeem
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: redeem-repo
+    title: 'GitHub: intelligent-agent/redeem, README, licence and release dates'
+    url: https://github.com/intelligent-agent/redeem
+    kind: manufacturer
+    note: 'The code was not opened. Read 2026-12-24.'
+  - id: ia-toggle
+    title: 'Intelligent Agent: Toggle 1.0'
+    url: https://www.iagent.no/2016/05/04/toggle-1-0/
+    kind: manufacturer
+    date: '2016-05-04'
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-toggle
+    title: 'Maker''s wiki: Toggle'
+    url: https://wiki.iagent.no/wiki/Toggle
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-main
+    title: 'Maker''s wiki: Main Page'
+    url: https://wiki.iagent.no/wiki/Main_Page
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: toggle-repo
+    title: 'GitHub: intelligent-agent/toggle, README and release dates'
+    url: https://github.com/intelligent-agent/toggle
+    kind: manufacturer
+    note: 'The code was not opened. Read 2026-12-24.'
+  - id: ia-kamikaze
+    title: 'Intelligent Agent: New Kamikaze CNC image released'
+    url: https://www.iagent.no/2015/06/30/new-kamikaze-cnc-image-released/
+    kind: manufacturer
+    date: '2015-06-30'
+    note: 'Read 2026-12-24.'
+  - id: ia-flasher-2014
+    title: 'Intelligent Agent: Replicape BBB flasher ready for download'
+    url: https://www.iagent.no/2014/02/26/replicape-bbb-flasher-ready-download/
+    kind: manufacturer
+    date: '2014-02-26'
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-umikaze
+    title: 'Maker''s wiki: Umikaze'
+    url: https://wiki.iagent.no/wiki/Umikaze
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: refactor-repo
+    title: 'GitHub: intelligent-agent/Refactor, README and release dates'
+    url: https://github.com/intelligent-agent/Refactor
+    kind: manufacturer
+    note: 'The code was not opened. Read 2026-12-24.'
+  - id: ia-wiki-refactor
+    title: 'Maker''s wiki: Refactor'
+    url: https://wiki.iagent.no/wiki/Refactor
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: rebuild-repo
+    title: 'GitHub: intelligent-agent/Rebuild, README and release dates'
+    url: https://github.com/intelligent-agent/Rebuild
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-rebuild
+    title: 'Maker''s wiki: Rebuild v1.1.0'
+    url: https://wiki.iagent.no/wiki/Rebuild
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-wiki-rebuild12
+    title: 'Maker''s wiki: Rebuild v1.2.0'
+    url: https://wiki.iagent.no/wiki/Rebuild_v1.2.0
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-reflash
+    title: 'Intelligent Agent: Reflash, a new way to upgrade firmware'
+    url: https://www.iagent.no/2024/05/08/reflash-a-new-way-to-upgrade-firmware/
+    kind: manufacturer
+    date: '2024-05-08'
+    note: 'Read 2026-12-24.'
+  - id: reflash-repo
+    title: 'GitHub: intelligent-agent/Reflash, README and release dates'
+    url: https://github.com/intelligent-agent/Reflash
+    kind: manufacturer
+    note: 'The code was not opened. Read 2026-12-24.'
+  - id: ia-wiki-reflash
+    title: 'Maker''s wiki: Reflash v1.1.0'
+    url: https://wiki.iagent.no/wiki/Reflash
+    kind: manufacturer
+    note: 'Read 2026-12-24.'
+  - id: ia-about
+    title: 'Intelligent Agent: About'
+    url: https://www.iagent.no/about/
+    kind: manufacturer
+    note: 'Read 2026-12-24.'

@@ -1,0 +1,253 @@
+id: pulse-xe
+brand: matterhackers
+name: Pulse XE
+aliases:
+  - Pulse XE - NylonX Advanced Materials 3D Printer
+tagline: A Pulse equipped for NylonX and other abrasive filament
+summary: 'A Pulse with the extras for nylon and carbon-fibre filament already fitted: a Garolite bed, a Bondtech extruder,
+  an E3D V6 hotend and a hard nozzle. MatterHackers made it to print its own NylonX without changes.'
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: MatterHackers says the Pulse is based on the open source Prusa i3. It does not say which version.
+  sources:
+    - xe-2019
+    - open-source-repo
+released:
+  value: '2018'
+  display: 2018 (by March)
+  confidence: sourced
+  sources:
+    - breakdown-2018
+    - teacher-review
+  note: The article of 20 March 2018 describes it, as read in a copy from August 2019. No announcement was found.
+price:
+  value: 999
+  display: US$999 in July 2019
+  confidence: sourced
+  sources:
+    - xe-2019
+    - xe-2021
+    - xe-2022
+  note: 'The list price then was US$1,324. Other options change the price: the archived pages show US$1,274 in February
+    2021 and US$994 in June 2022.'
+variants:
+  - id: mid-2019
+    name: 2019 model
+    differences: Bondtech QR extruder, Olsson Ruby nozzle, filament sensor and a Mini-RAMBo controller. A Viki 2 screen,
+      an enclosure (US$249 in white) and the 32-bit Azteeg X5 GT were extras.
+    sources:
+      - xe-2019
+  - id: pro-bundle
+    name: NylonX Professional Bundle
+    differences: US$1,496.31 in September 2019, sold with filament and accessories.
+    sources:
+      - xe-pro-2019
+  - id: e-series
+    name: E-Series model (February 2021)
+    differences: 24 V power supply and bed, a screen as standard, a Bondtech BMG extruder and a hardened steel nozzle. The
+      ruby nozzle and a Slice Engineering Mosquito hotend became extras.
+    sources:
+      - xe-2021
+  - id: snap
+    name: SNAP model (June 2022)
+    differences: Quick-change toolhead, magnetic Garolite bed, filament sensor and screen as standard. Build volume 250
+      × 220 × 210 mm.
+    sources:
+      - xe-2022
+kinematics: cartesian-bed-y
+kinematics_note: 'The maker gives the Prusa i3 as the design: the bed moves in Y and the print head in X and Z.'
+key_facts:
+  - value: 250 × 220 × 215
+    label: build volume, mm
+  - value: Garolite
+    label: bed surface, for nylon
+  - value: US$999
+    label: July 2019
+flags:
+  open_hardware: partial
+  open_hardware_note: MatterHackers published the printed parts (STL), many STEP files, the heated bed boards and wiring
+    diagrams. The repository has no licence file.
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 220
+      z: 215
+    display: 250 × 220 × 215 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2021
+    note: The June 2022 page gives 210 mm in Z.
+  bed:
+    value: Heated, with a LayerLock Garolite surface
+    confidence: sourced
+    sources:
+      - xe-2019
+  bed_levelling:
+    value: Automatic, BLTouch probe; 9 points in 2019, 25 points in 2021
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2021
+  nozzle:
+    value: 0.4
+    display: 0.4 mm; Olsson Ruby in 2019, hardened steel by 2021
+    unit: mm
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2021
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - xe-2019
+  extruder:
+    value: Bondtech QR in 2019, Bondtech BMG by 2021
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2021
+  hotend:
+    value: E3D V6
+    confidence: sourced
+    sources:
+      - xe-2019
+  max_hotend_temp:
+    value: 300
+    display: Up to 300 °C (2019); 290 ± 5 °C (2022)
+    unit: °C
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2022
+  max_bed_temp:
+    value: 120
+    display: 120 °C (2019); 115 ± 5 °C (2022)
+    unit: °C
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2022
+  max_speed:
+    value: 60
+    display: Prints at up to 60 mm/s, moves at up to 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - xe-2019
+  layer_height:
+    value: 0.03
+    display: 0.03 to 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - xe-2019
+  footprint:
+    value: 559 × 464 × 584 mm in 2019; 590 × 555 × 625 mm in 2021, with screen and wires
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2021
+  connectivity:
+    value: USB; SD card on models with a screen
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2022
+electronics:
+  mainboard:
+    value: UltiMachine Mini-RAMBo in 2019, Einsy RAMBo by June 2022
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2022
+      - xe-2021
+      - breakdown-2020
+    note: The February 2021 page still names the Mini-RAMBo. The article of October 2020 says every E-Series Pulse has a
+      board with Trinamic drivers, which the Mini-RAMBo lacks.
+  display:
+    value: None in 2019 (Viki 2 as an extra); a screen as standard by February 2021
+    confidence: sourced
+    sources:
+      - xe-2019
+      - xe-2021
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - xe-2019
+  psu:
+    value: 24 V from the E-Series on
+    confidence: sourced
+    sources:
+      - xe-2021
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - xe-2022
+      - v1-firmware-repo
+    note: The June 2022 page gives Marlin. With the 32-bit Azteeg X5 GT the printer ran Smoothieware.
+model:
+  status: wanted
+sources:
+  - id: xe-2019
+    title: 'MatterHackers shop: Pulse XE (archived 2019-07-23)'
+    url: https://web.archive.org/web/20190723111123/https://www.matterhackers.com/store/l/pulse-xe-nylonx-3d-printer/sk/MFG0HF92
+    kind: manufacturer
+    date: '2019-07-23'
+    note: Read 2026-12-24.
+  - id: xe-pro-2019
+    title: 'MatterHackers shop: Pulse XE NylonX Professional Bundle (archived 2019-09-17)'
+    url: https://web.archive.org/web/20190917143907/https://www.matterhackers.com/store/l/pulse-xe-3d-printer-nylonx-advanced-materials-professional-bundle/sk/MEHA2GS7
+    kind: manufacturer
+    date: '2019-09-17'
+    note: Read 2026-12-24.
+  - id: xe-2021
+    title: 'MatterHackers shop: Pulse XE (archived 2021-02-22)'
+    url: https://web.archive.org/web/20210222040148/https://www.matterhackers.com/store/l/pulse-xe-nylonx-advanced-materials-3d-printer/sk/M8AJS2ES
+    kind: manufacturer
+    date: '2021-02-22'
+    note: Read 2026-12-24.
+  - id: xe-2022
+    title: 'MatterHackers shop: Pulse XE (archived 2022-06-28)'
+    url: https://web.archive.org/web/20220628101702/https://www.matterhackers.com/store/l/pulse-xe-nylonx-advanced-materials-3d-printer
+    kind: manufacturer
+    date: '2022-06-28'
+    note: Read 2026-12-24.
+  - id: breakdown-2018
+    title: 'MatterHackers: Tech Breakdown: Pulse 3D Printer (20 March 2018, archived 2019-08-24)'
+    url: https://web.archive.org/web/20190824010145/https://www.matterhackers.com/articles/tech-breakdown-pulse-3d-printer
+    kind: manufacturer
+    date: '2018-03-20'
+    note: Read 2026-12-24.
+  - id: breakdown-2020
+    title: 'MatterHackers: Tech Breakdown: Pulse, the customizable 3D printer (15 October 2020, archived 2021-08-04)'
+    url: https://web.archive.org/web/20210804081542/https://www.matterhackers.com/articles/tech-breakdown-pulse-the-customizeable-3d-printer
+    kind: manufacturer
+    date: '2020-10-15'
+    note: Read 2026-12-24.
+  - id: open-source-repo
+    title: 'GitHub: MatterHackers/PulseOpenSource, README, file list and commit history'
+    url: https://github.com/MatterHackers/PulseOpenSource
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: v1-firmware-repo
+    title: 'GitHub: MatterHackers/PulseV1Firmware, README, licence and commit history'
+    url: https://github.com/MatterHackers/PulseV1Firmware
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: teacher-review
+    title: 'MatterHackers: a teacher''s review of the Pulse XE (22 February 2021, archived 2021-03-05)'
+    url: https://web.archive.org/web/20210305171746/https://www.matterhackers.com/articles/education-ambassador-review-pulse-xe-3d-printer
+    kind: manufacturer
+    date: '2021-02-22'
+    note: Read 2026-12-24.

@@ -1,0 +1,173 @@
+id: pulse-dxe
+brand: matterhackers
+name: Pulse DXE
+aliases:
+  - Pulse Dual Extrusion
+tagline: The two-extruder Pulse, for nylon with support material
+summary: A Pulse XE with two extruders and two hotends. It was made to print nylon parts together with a support material
+  that breaks away or dissolves. It ran Smoothieware on Panucatt's 32-bit Azteeg X5 GT and was sold as a bundle for US$2,795.
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: The shop page calls it the next step after the Pulse XE. MatterHackers says its Pulse printers are based on the
+    Prusa i3.
+  sources:
+    - dxe-2019
+    - open-source-repo
+released:
+  value: 2019-08
+  display: August 2019 or earlier
+  confidence: sourced
+  sources:
+    - dxe-2019
+  note: Date of the oldest archived shop page. The printed parts were published on 11 February 2020. No announcement was
+    found.
+price:
+  value: 2795
+  display: US$2,795 as a bundle (August 2019)
+  confidence: sourced
+  sources:
+    - dxe-2019
+  note: The list price was US$2,999.
+variants:
+  - id: e-series
+    name: E-Series parts
+    differences: A second set of DXE parts, for the E Frame, was published on 5 April 2021. No shop page for this version
+      was read.
+    sources:
+      - open-source-repo
+kinematics: cartesian-bed-y
+kinematics_note: 'The maker gives the Prusa i3 as the design: the bed moves in Y and the print head in X and Z.'
+key_facts:
+  - value: '2'
+    label: extruders and hotends
+  - value: 250 × 220 × 215
+    label: build volume, mm
+  - value: US$2,795
+    label: bundle, August 2019
+flags:
+  open_hardware: partial
+  open_hardware_note: MatterHackers published the printed parts (STL), many STEP files, the heated bed boards and wiring
+    diagrams. The repository has no licence file.
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 220
+      z: 215
+    display: 250 × 220 × 215 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - dxe-2019
+    note: Smaller when both extruders are used. The page does not say by how much.
+  bed:
+    value: Heated, LayerLock Garolite on a magnetic FlexPlate
+    confidence: sourced
+    sources:
+      - dxe-2019
+  bed_levelling:
+    value: Automatic, BLTouch probe, 9 points
+    confidence: sourced
+    sources:
+      - dxe-2019
+  nozzle:
+    value: 0.4
+    display: Two Olsson Ruby nozzles, 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - dxe-2019
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - dxe-2019
+  extruder:
+    value: Two Bondtech QR
+    confidence: sourced
+    sources:
+      - dxe-2019
+  hotend:
+    value: Two E3D V6
+    confidence: sourced
+    sources:
+      - dxe-2019
+  max_hotend_temp:
+    value: 295
+    display: Above 295 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - dxe-2019
+    note: The page writes ">295°C".
+  max_bed_temp:
+    value: 120
+    display: 120 °C, set in the firmware
+    unit: °C
+    confidence: sourced
+    sources:
+      - dxe-2019
+  max_speed:
+    value: 60
+    display: Prints at up to 60 mm/s, moves at up to 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - dxe-2019
+  layer_height:
+    value: 0.03
+    display: 0.03 to 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - dxe-2019
+  footprint:
+    value: 600 × 578 × 584 mm with wires; about 680 mm wide with a spool
+    confidence: sourced
+    sources:
+      - dxe-2019
+  connectivity:
+    value: USB; a Viki 2 screen with a microSD slot was an extra
+    confidence: sourced
+    sources:
+      - dxe-2019
+electronics:
+  mainboard:
+    value: Panucatt Azteeg X5 GT
+    confidence: sourced
+    sources:
+      - dxe-2019
+  display:
+    value: None; Viki 2 as an extra
+    confidence: sourced
+    sources:
+      - dxe-2019
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - dxe-2019
+firmware:
+  mainboard:
+    name: Smoothieware
+    confidence: sourced
+    sources:
+      - dxe-2019
+model:
+  status: wanted
+sources:
+  - id: dxe-2019
+    title: 'MatterHackers shop: Pulse DXE, Dual Extrusion 3D Printer Bundle (archived 2019-08-07)'
+    url: https://web.archive.org/web/20190807225002/https://www.matterhackers.com/store/l/pulse-dxe-dual-extrusion-nylonx-3d-printer-bundle/sk/MTA2JNPM
+    kind: manufacturer
+    date: '2019-08-07'
+    note: Read 2026-12-24.
+  - id: open-source-repo
+    title: 'GitHub: MatterHackers/PulseOpenSource, README, file list and commit history'
+    url: https://github.com/MatterHackers/PulseOpenSource
+    kind: manufacturer
+    note: Read 2026-12-24.
