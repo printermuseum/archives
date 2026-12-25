@@ -80,7 +80,7 @@ export function brandMd(b, { site, repo, byKey }) {
   return o.join('\n');
 }
 
-export const GROUPS = { 'multi-material': 'Several filaments', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', other: 'Other' };
+export const GROUPS = { 'multi-material': 'Several filaments', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', cooling: 'Fans and air', power: 'Lights and power', electronics: 'Adapters and sensors', stands: 'Stands and enclosures', automation: 'Clearing and swapping plates', other: 'Other' };
 export const SOFTWARE = { by: { maker: 'by the maker', community: 'by the community' }, state: { works: 'works', old: 'no longer kept up', gone: 'gone' } };
 
 export function partsMd(title, list, { site, byKey }) {
