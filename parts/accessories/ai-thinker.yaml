@@ -1,0 +1,48 @@
+maker: Ai-Thinker
+parts:
+- id: esp32-cam
+  name: Ai-Thinker ESP32-CAM
+  group: cameras
+  summary: A very cheap ESP32 board with a small camera and card slot, used as a Wi-Fi print camera without any
+    computer.
+  known_by: '2020-03-10'
+  facts:
+  - label: Processor
+    value: ESP32-S
+    sources:
+    - rnt-esp32cam
+  - label: Camera
+    value: OV2640
+    sources:
+    - rnt-esp32cam
+  - label: Storage
+    value: microSD slot
+    sources:
+    - rnt-esp32cam
+  - label: Firmware support
+    value: Full in the Prusa firmware, with stream, card and flash LED
+    sources:
+    - gh-prusaesp
+  software:
+  - name: Prusa-Firmware-ESP32-Cam
+    url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+    by: community
+    state: works
+    note: Prusa firmware that turns the board into a Prusa Connect camera. Full support. Last change 2026-12-16.
+  note: The board is older than the date shown; no release date was found. No schematic from Ai-Thinker itself was
+    found; a schematic picture is on the Random Nerd Tutorials page.
+  sources:
+  - rnt-esp32cam
+  - gh-prusaesp
+sources:
+- id: rnt-esp32cam
+  title: 'Random Nerd Tutorials: ESP32-CAM AI-Thinker pinout guide'
+  url: https://randomnerdtutorials.com/esp32-cam-ai-thinker-pinout/
+  kind: community
+  date: '2020-03-10'
+  note: Read 2026-12-25.
+- id: gh-prusaesp
+  title: 'GitHub: prusa3d/Prusa-Firmware-ESP32-Cam'
+  url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+  kind: source-code
+  note: Read 2026-12-25.

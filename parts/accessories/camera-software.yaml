@@ -1,0 +1,358 @@
+maker: Camera software for printers
+parts:
+- id: webcam-streaming-software
+  name: Webcam streaming programs
+  group: cameras
+  summary: The programs that turn a camera on a printer computer into a stream a browser can show.
+  known_by: '2013-06-07'
+  released_note: Date of the GitHub copy of mjpg-streamer, which is itself a fork of an older SourceForge project.
+  facts:
+  - label: mjpg-streamer
+    value: Sends JPEG frames from USB or Pi cameras over the network
+    sources:
+    - gh-mjpg
+  - label: uStreamer
+    value: Made for PiKVM; multithreaded MJPEG with hardware encoding on a Pi
+    sources:
+    - gh-ustreamer
+  - label: camera-streamer
+    value: Hardware MJPEG and H264 for low delay, Pi CSI cameras included
+    sources:
+    - gh-camstreamer
+  - label: crowsnest
+    value: Webcam service for several cameras, used with MainsailOS
+    sources:
+    - gh-crowsnest
+  - label: go2rtc
+    value: Converts between many camera protocols with little delay
+    sources:
+    - gh-go2rtc
+  software:
+  - name: mjpg-streamer
+    url: https://github.com/jacksonliam/mjpg-streamer
+    by: community
+    state: old
+    note: Last change 2024-08-08.
+  - name: uStreamer
+    url: https://github.com/pikvm/ustreamer
+    by: community
+    state: works
+    note: GPL-3.0. Last change 2026-12-20.
+  - name: camera-streamer
+    url: https://github.com/ayufan/camera-streamer
+    by: community
+    state: works
+    note: Last change 2026-12-10.
+  - name: crowsnest
+    url: https://github.com/mainsail-crew/crowsnest
+    by: community
+    state: works
+    note: GPL-3.0. Last change 2026-10-04.
+  - name: go2rtc
+    url: https://github.com/AlexxIT/go2rtc
+    by: community
+    state: works
+    note: MIT. Last change 2026-12-22.
+  - name: sonar
+    url: https://github.com/mainsail-crew/sonar
+    by: community
+    state: works
+    note: Wi-Fi keepalive helper for MainsailOS. Last change 2026-09-22.
+  open: full
+  sources:
+  - gh-mjpg
+  - gh-ustreamer
+  - gh-camstreamer
+  - gh-crowsnest
+  - gh-go2rtc
+- id: octolapse
+  name: Octolapse
+  group: cameras
+  summary: An OctoPrint plugin that parks the print head before each picture, so timelapses hold still.
+  designer: FormerLurker
+  known_by: '2017-11-04'
+  released_note: Date the repository was created.
+  facts:
+  - label: Runs on
+    value: OctoPrint 1.3.9 or later
+    sources:
+    - gh-octolapse
+  - label: Triggers
+    value: Each layer, height steps, time, or chosen G-code
+    sources:
+    - gh-octolapse
+  software:
+  - name: Octolapse
+    url: https://github.com/FormerLurker/Octolapse
+    by: community
+    state: works
+    note: Last change 2026-03-24.
+  open: full
+  licence: AGPL-3.0
+  sources:
+  - gh-octolapse
+- id: moonraker-timelapse
+  name: moonraker-timelapse
+  group: cameras
+  summary: The timelapse add-on for Klipper printers running Moonraker.
+  known_by: '2021-10-17'
+  released_note: Date the repository was created.
+  facts:
+  - label: Runs on
+    value: Moonraker
+    sources:
+    - gh-mtl
+  software:
+  - name: moonraker-timelapse
+    url: https://github.com/mainsail-crew/moonraker-timelapse
+    by: community
+    state: works
+    note: Last change 2026-07-31.
+  open: full
+  licence: GPL-3.0
+  sources:
+  - gh-mtl
+- id: obico
+  name: Obico (The Spaghetti Detective)
+  group: cameras
+  summary: Watches the camera for failed prints and can warn or pause; runs as a service or on a server of the owner.
+  aliases:
+  - The Spaghetti Detective
+  known_by: '2019-03-29'
+  facts:
+  - label: Method
+    value: A neural network looks for spaghetti in camera frames
+    sources:
+    - nv-obico
+  - label: Name
+    value: Renamed to Obico on 2022-05-26
+    sources:
+    - nv-obico
+  - label: Works with
+    value: OctoPrint and Klipper
+    sources:
+    - gh-obico
+  software:
+  - name: obico-server
+    url: https://github.com/TheSpaghettiDetective/obico-server
+    by: maker
+    state: works
+    note: Last change 2026-12-24.
+  - name: OctoPrint-Obico
+    url: https://github.com/TheSpaghettiDetective/OctoPrint-Obico
+    by: maker
+    state: works
+    note: Last change 2026-12-21.
+  - name: moonraker-obico
+    url: https://github.com/TheSpaghettiDetective/moonraker-obico
+    by: maker
+    state: works
+    note: Last change 2026-12-21.
+  open: full
+  licence: AGPL-3.0
+  sources:
+  - had-spag
+  - nv-obico
+  - gh-obico
+- id: octoeverywhere-gadget
+  name: OctoEverywhere Gadget
+  group: cameras
+  summary: The failure detection of the OctoEverywhere remote access service.
+  known_by: '2026-12-25'
+  facts:
+  - label: Price
+    value: Free, with paid supporter extras such as stronger models and automatic pausing
+    sources:
+    - oe-gadget
+  software:
+  - name: OctoEverywhere plugin
+    url: https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere
+    by: maker
+    state: works
+    note: OctoPrint, Klipper, Elegoo and Bambu Lab printers. Last change 2026-12-23.
+  note: The plugin is AGPL-3.0; the service itself is not published.
+  sources:
+  - oe-gadget
+  - gh-oe
+- id: printwatch
+  name: PrintWatch (PrintPal)
+  group: cameras
+  summary: An OctoPrint plugin that sends camera frames to a model that looks for print defects.
+  known_by: '2021-12-02'
+  released_note: Date the repository was created.
+  facts:
+  - label: Actions
+    value: Email or SMS, pause or stop, heater off, or a custom action
+    sources:
+    - gh-pw
+  software:
+  - name: OctoPrint-PrintWatch
+    url: https://github.com/printpal-io/OctoPrint-PrintWatch
+    by: maker
+    state: old
+    note: Last change 2025-09-26.
+  licence: AGPL-3.0 (plugin)
+  sources:
+  - gh-pw
+- id: printguard
+  name: PrintGuard
+  group: cameras
+  summary: Free failure detection that runs wholly on the owner's own machine and pauses the print.
+  designer: Oliver Bravery
+  known_by: '2025-05-10'
+  released_note: Date the repository was created.
+  facts:
+  - label: Where it runs
+    value: A local computer beside the printer; no cloud account
+    sources:
+    - gh-pg
+  - label: Based on
+    value: Began as a university dissertation project
+    sources:
+    - gh-pg
+  software:
+  - name: PrintGuard
+    url: https://github.com/oliverbravery/PrintGuard
+    by: community
+    state: works
+    note: Last change 2026-12-22.
+  open: full
+  licence: GPL-2.0
+  sources:
+  - gh-pg
+- id: prusa-connect-camera-api
+  name: Prusa Connect camera API and tools
+  group: cameras
+  summary: 'Prusa''s interface for third-party cameras: a camera sends snapshots to Prusa Connect with a token.'
+  known_by: '2024-03-03'
+  released_note: Date of the earliest of the current script repositories read; the interface is older.
+  facts:
+  - label: Sends
+    value: Snapshots and camera information, after linking a camera to a printer with a token
+    sources:
+    - prusa-api
+  software:
+  - name: Prusa-Firmware-ESP32-Cam
+    url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+    by: maker
+    state: works
+    note: ESP32 camera boards. Last change 2026-12-16.
+  - name: prusa-connect-camera-script
+    url: https://github.com/nvtkaszpir/prusa-connect-camera-script
+    by: community
+    state: works
+    note: Shell script for Linux computers. Apache-2.0. Last change 2026-10-02.
+  - name: prusa_connect_rtsp
+    url: https://github.com/jtee3d/prusa_connect_rtsp
+    by: community
+    state: old
+    note: Uses RTSP network cameras. Last change 2024-01-06.
+  - name: PrusaConnect-Webcam
+    url: https://github.com/BenVeghte/PrusaConnect-Webcam
+    by: community
+    state: old
+    note: USB webcams. GPL-3.0. Last change 2024-08-03.
+  sources:
+  - prusa-api
+  - gh-prusaesp
+  - gh-pcs
+  - gh-pcrtsp
+  - gh-pcweb
+sources:
+- id: gh-mjpg
+  title: 'GitHub: jacksonliam/mjpg-streamer'
+  url: https://github.com/jacksonliam/mjpg-streamer
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-ustreamer
+  title: 'GitHub: pikvm/ustreamer'
+  url: https://github.com/pikvm/ustreamer
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-camstreamer
+  title: 'GitHub: ayufan/camera-streamer'
+  url: https://github.com/ayufan/camera-streamer
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-crowsnest
+  title: 'GitHub: mainsail-crew/crowsnest'
+  url: https://github.com/mainsail-crew/crowsnest
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-go2rtc
+  title: 'GitHub: AlexxIT/go2rtc'
+  url: https://github.com/AlexxIT/go2rtc
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-octolapse
+  title: 'GitHub: FormerLurker/Octolapse'
+  url: https://github.com/FormerLurker/Octolapse
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-mtl
+  title: 'GitHub: mainsail-crew/moonraker-timelapse'
+  url: https://github.com/mainsail-crew/moonraker-timelapse
+  kind: source-code
+  note: Read 2026-12-25.
+- id: had-spag
+  title: 'Hackaday: finding plastic spaghetti with machine learning'
+  url: https://hackaday.com/2019/03/29/finding-plastic-spaghetti-with-machine-learning/
+  kind: community
+  date: '2019-03-29'
+  note: Read 2026-12-25.
+- id: nv-obico
+  title: 'NVIDIA blog: Spaghetti Detective, Jetson project of the month'
+  url: https://developer.nvidia.com/blog/jetson-project-of-the-month-spaghetti-detective-is-on-the-case/
+  kind: community
+  date: '2021-11-16'
+  note: Read 2026-12-25.
+- id: gh-obico
+  title: 'GitHub: TheSpaghettiDetective/obico-server'
+  url: https://github.com/TheSpaghettiDetective/obico-server
+  kind: source-code
+  note: Read 2026-12-25.
+- id: oe-gadget
+  title: 'OctoEverywhere: Gadget'
+  url: https://octoeverywhere.com/gadget
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-oe
+  title: 'GitHub: QuinnDamerell/OctoPrint-OctoEverywhere'
+  url: https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-pw
+  title: 'GitHub: printpal-io/OctoPrint-PrintWatch'
+  url: https://github.com/printpal-io/OctoPrint-PrintWatch
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-pg
+  title: 'GitHub: oliverbravery/PrintGuard'
+  url: https://github.com/oliverbravery/PrintGuard
+  kind: source-code
+  note: Read 2026-12-25.
+- id: prusa-api
+  title: 'Prusa Knowledge Base: Prusa Connect camera API'
+  url: https://help.prusa3d.com/article/prusa-connect-camera-api_569012
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-prusaesp
+  title: 'GitHub: prusa3d/Prusa-Firmware-ESP32-Cam'
+  url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-pcs
+  title: 'GitHub: nvtkaszpir/prusa-connect-camera-script'
+  url: https://github.com/nvtkaszpir/prusa-connect-camera-script
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-pcrtsp
+  title: 'GitHub: jtee3d/prusa_connect_rtsp'
+  url: https://github.com/jtee3d/prusa_connect_rtsp
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-pcweb
+  title: 'GitHub: BenVeghte/PrusaConnect-Webcam'
+  url: https://github.com/BenVeghte/PrusaConnect-Webcam
+  kind: source-code
+  note: Read 2026-12-25.

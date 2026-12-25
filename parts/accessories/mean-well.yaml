@@ -1,0 +1,160 @@
+maker: Mean Well
+about: Maker of the enclosed power supplies found in most kit and later factory printers.
+parts:
+- id: lrs-series
+  name: Mean Well LRS series
+  group: power
+  summary: Low, fanless or fan-cooled enclosed supplies in 12 and 24 V. The LRS-200 and LRS-350 are the common printer
+    upgrade and the choice of most open-design parts lists.
+  known_by: '2026-12-25'
+  released_note: 'No launch date was read: meanwell.com refuses automated reading.'
+  facts:
+  - label: LRS-100-24
+    value: Named for the Voron 0
+    sources:
+    - v0
+  - label: LRS-150-24
+    value: Named for the Voron 0.1
+    sources:
+    - v01
+  - label: LRS-200-12 and -24
+    value: Named for the Voron 1.6 and 1.8
+    sources:
+    - v16
+    - v18
+  - label: LRS-350-24
+    value: 24 V 350 W, in the LulzBot SideKick 747 and named for the Voron Switchwire
+    sources:
+    - sk747
+    - vsw
+  used_in:
+  - lulzbot/sidekick-747
+  sources:
+  - v0
+  - v01
+  - v18
+  - v16
+  - sk747
+  - vsw
+- id: rs-25-5
+  name: Mean Well RS-25-5
+  group: power
+  summary: A small 5 V supply added beside the main one to feed a Raspberry Pi.
+  known_by: '2026-12-25'
+  released_note: No launch date was read.
+  facts:
+  - label: Output
+    value: 5 V
+    sources:
+    - v22
+  - label: Named for
+    value: Voron 2.2
+    sources:
+    - v22
+  sources:
+  - v22
+- id: rsp-500-24
+  name: Mean Well RSP-500-24
+  group: power
+  summary: The 500 W supply with a fan and power-factor correction built into the larger LulzBot printers.
+  known_by: '2026-12-25'
+  released_note: No launch date was read.
+  facts:
+  - label: Output
+    value: 24 V, 21 A, 500 W
+    sources:
+    - taz6-spec
+  used_in:
+  - lulzbot/taz-6
+  - lulzbot/taz-pro
+  - lulzbot/taz-workhorse
+  sources:
+  - taz6-spec
+  - taz6-bom
+  - tazpro-bom
+  - tazwh-bom
+- id: rs-150
+  name: Mean Well RS-150
+  group: power
+  summary: The 150 W enclosed supply of the Velleman Vertex kit, the subject of a safety notice from Velleman.
+  known_by: '2021-02-27'
+  released_note: Date of the capture of the notice.
+  facts:
+  - label: Output
+    value: 150 W
+    sources:
+    - vertex-safety
+  used_in:
+  - velleman/vertex
+  sources:
+  - vertex-safety
+- id: epp-200-24
+  name: Mean Well EPP-200-24
+  group: power
+  summary: A small open-frame 24 V supply that fits inside a portable printer.
+  known_by: '2026-12-25'
+  released_note: No launch date was read.
+  facts:
+  - label: Output
+    value: 24 V, 200 W
+    sources:
+    - jm
+  - label: Used in
+    value: JourneyMaker and other Positron designs
+    sources:
+    - jm
+  sources:
+  - jm
+sources:
+- id: v0
+  title: Voron 0 (specifications)
+  url: https://vorondesign.com/voron0
+  kind: manufacturer
+- id: v01
+  title: Voron 0.1 (specifications)
+  url: https://vorondesign.com/voron0.1
+  kind: manufacturer
+- id: v18
+  title: Voron 1.8 (specifications)
+  url: https://vorondesign.com/voron1.8
+  kind: manufacturer
+- id: v16
+  title: Voron 1.6 (specifications)
+  url: https://vorondesign.com/voron1.6
+  kind: manufacturer
+- id: v22
+  title: Voron 2.2 (specifications)
+  url: https://vorondesign.com/voron2.2
+  kind: manufacturer
+- id: vsw
+  title: Voron Switchwire (specifications)
+  url: https://vorondesign.com/voron_switchwire
+  kind: manufacturer
+- id: sk747
+  title: LulzBot SideKick 747 brochure
+  url: https://download.lulzbot.com/SideKick/Documents/SideKick%20747%20Brochure%20v3.pdf
+  kind: manufacturer
+- id: taz6-bom
+  title: LulzBot TAZ 6.0 bill of materials
+  url: https://download.lulzbot.com/TAZ/6.0/production_docs/TAZ6-BOM.ods
+  kind: manufacturer
+- id: taz6-spec
+  title: LulzBot TAZ 6 specification sheet
+  url: https://download.lulzbot.com/TAZ/6.02/documentation/Spec_Sheet/TAZ6_SpecSheet_FINAL.pdf
+  kind: manufacturer
+- id: tazpro-bom
+  title: LulzBot TAZ Pro bill of materials
+  url: https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/production_docs/bom/BoM_TAZ_Pro_KT-PR0050NA_OCA.csv
+  kind: manufacturer
+- id: tazwh-bom
+  title: LulzBot TAZ Workhorse bill of materials
+  url: https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/production_docs/bom/KT-PR0051NA_TAZ_Workhorse_OCA_BOM.csv
+  kind: manufacturer
+- id: vertex-safety
+  title: Velleman K8400 safety concern notice (web.archive.org)
+  url: https://web.archive.org/web/20210227153150/https://www.velleman.eu/downloads/files/vertex/k8400_safety_concern.pdf
+  kind: archive
+- id: jm
+  title: 'GitHub: mcfazio2001/JourneyMaker-Positron'
+  url: https://github.com/mcfazio2001/JourneyMaker-Positron
+  kind: source-code

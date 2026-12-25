@@ -1,0 +1,125 @@
+maker: Community
+parts:
+- id: android-phones
+  name: Old Android phones as print hosts
+  summary: An old phone runs OctoPrint or Klipper and talks to the printer over its USB port.
+  group: computers
+  known_by: '2021'
+  facts:
+  - label: OctoPrint
+    value: Octo4a app; no root needed; the phone camera works
+    sources:
+    - octo4a
+  - label: Klipper
+    value: klipper-on-android runs it with Termux
+    sources:
+    - koa
+  - label: Limit
+    value: Some phones cannot charge and act as USB host at once
+    sources:
+    - octo4a
+  software:
+  - name: Octo4a
+    url: https://github.com/feelfreelinux/octo4a
+    by: community
+    state: old
+    note: Last push 2025-08-28; release 2.1.0 of 2024-07-14. Seen 2026-12-25.
+  - name: klipper-on-android
+    url: https://github.com/rogenth/klipper-on-android
+    by: community
+    state: works
+    note: Repository seen 2026-12-25; activity not checked.
+  sources:
+  - octo4a
+  - koa
+- id: tv-boxes
+  name: Android TV boxes running Armbian
+  summary: Cheap TV boxes with Linux put on them serve as print hosts. Support varies from box to box.
+  group: computers
+  known_by: '2020-09-01'
+  facts:
+  - label: Example
+    value: MXQ Pro 4K, Rockchip RK3228a, with Armbian, OctoPrint and Klipper
+    sources:
+    - tvbox
+  software:
+  - name: 'Guide: MXQ Pro 4K'
+    url: https://github.com/luizete/tvbox-linux-printer
+    by: community
+    state: old
+    note: Last push 2020-09-01.
+  sources:
+  - tvbox
+- id: thin-clients
+  name: Used thin clients and old PCs
+  summary: A second-hand thin client or old computer with Linux replaces a Raspberry Pi.
+  group: computers
+  known_by: '2022-11-04'
+  facts:
+  - label: Klipper
+    value: Runs on x86 hardware as well as ARM boards
+    sources:
+    - kl-faq
+  - label: Example
+    value: A thin client set up as a Klipper host
+    sources:
+    - had-thin
+  sources:
+  - had-thin
+  - kl-faq
+  - depau
+- id: openwrt-routers
+  name: Routers and Wi-Fi boxes running KlipperWrt
+  summary: Klipper on OpenWrt devices such as the Creality Wi-Fi Box.
+  group: computers
+  known_by: '2021-02-28'
+  facts:
+  - label: Klipper
+    value: With fluidd, Mainsail or Duet Web Control
+    sources:
+    - kwrt
+  software:
+  - name: KlipperWrt
+    url: https://github.com/ihrapsa/KlipperWrt
+    by: community
+    state: old
+    note: Last push 2024-12-15; the readme sends users to the shivajiva101 fork.
+  sources:
+  - kwrt
+sources:
+- id: octo4a
+  title: 'GitHub: feelfreelinux/octo4a'
+  url: https://github.com/feelfreelinux/octo4a
+  kind: source-code
+  note: Read 2026-12-25.
+- id: koa
+  title: 'GitHub: rogenth/klipper-on-android'
+  url: https://github.com/rogenth/klipper-on-android
+  kind: source-code
+  note: Read 2026-12-25.
+- id: tvbox
+  title: 'GitHub: luizete/tvbox-linux-printer'
+  url: https://github.com/luizete/tvbox-linux-printer
+  kind: community
+  note: Read 2026-12-25.
+- id: had-thin
+  title: 'Hackaday: thin client and smartphone step in'
+  url: https://hackaday.com/2022/11/04/thin-client-and-smartphone-step-in-for-3d-printers-raspberry-pi-and-touchscreen/
+  kind: review
+  note: Read 2026-12-25.
+  date: '2022-11-04'
+- id: kl-faq
+  title: 'Klipper documentation: FAQ'
+  url: https://www.klipper3d.org/FAQ.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: depau
+  title: '3D printing wiki by depau: devices for OctoPrint'
+  url: https://depau.github.io/3dprint-wiki/wiki/hardware/octoprint-devices
+  kind: community
+  note: Read 2026-12-25.
+- id: kwrt
+  title: 'GitHub: ihrapsa/KlipperWrt'
+  url: https://github.com/ihrapsa/KlipperWrt
+  kind: source-code
+  note: Read 2026-12-25.

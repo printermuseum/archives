@@ -1,0 +1,64 @@
+maker: WLED project
+parts:
+- id: wled-controller
+  name: WLED light controller
+  group: lights
+  summary: Firmware that turns a small ESP32 or ESP8266 board into a Wi-Fi controller for addressable strips; Klipper
+    users drive printer lights with it through Moonraker.
+  known_by: '2022-08-30'
+  released_note: Date of the first commit of a guide for using it with Klipper; WLED itself is older.
+  facts:
+  - label: Connects by
+    value: HTTP over the network or a serial port
+    sources:
+    - moonraker-cfg
+  - label: Runs on
+    value: ESP8266 or ESP32
+    sources:
+    - wled-klipper
+  open: full
+  licence: EUPL-1.2
+  files:
+  - title: Firmware source
+    url: https://github.com/wled/WLED
+  software:
+  - name: WLED
+    url: https://github.com/wled/WLED
+    by: community
+    state: works
+    note: Repository last changed 2026-12-24.
+  - name: Moonraker [wled]
+    url: https://github.com/Arksine/moonraker/blob/0ffa32919c5ea67d15cbffb086f11868bb652e9c/docs/configuration.md
+    by: community
+    state: works
+    note: Repository last changed 2026-12-25.
+  - name: WLED_Klipper guide
+    url: https://github.com/Gliptopolis/WLED_Klipper
+    by: community
+    state: old
+    note: Repository last changed 2022-10-24.
+  - name: OctoPrint-WLED
+    url: https://github.com/cp2004/OctoPrint-WLED
+    by: community
+    state: old
+    note: Repository last changed 2023-12-27.
+  sources:
+  - wled-repo
+  - moonraker-cfg
+  - wled-klipper
+sources:
+- id: wled-repo
+  title: WLED repository
+  url: https://github.com/wled/WLED
+  kind: source-code
+  note: Read 2026-12-25.
+- id: moonraker-cfg
+  title: 'Moonraker documentation: [wled]'
+  url: https://github.com/Arksine/moonraker/blob/0ffa32919c5ea67d15cbffb086f11868bb652e9c/docs/configuration.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: wled-klipper
+  title: WLED_Klipper guide
+  url: https://github.com/Gliptopolis/WLED_Klipper
+  kind: community
+  note: Read 2026-12-25.

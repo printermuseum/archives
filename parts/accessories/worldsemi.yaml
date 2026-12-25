@@ -1,0 +1,137 @@
+maker: Worldsemi
+parts:
+- id: ws2812b
+  name: WS2812 / WS2812B (NeoPixel)
+  group: lights
+  summary: 'An RGB LED with its own controller inside: one data wire runs from LED to LED, so a single pin sets
+    every colour in a chain. It is the usual 5 V pixel on printers.'
+  aliases:
+  - NeoPixel
+  - WS2812
+  - WS2812B-2020
+  known_by: 2013-02
+  released_note: A reader comment on Hackaday dates a driver library for WS2812 strips to February 2013; the article
+    itself says the chip came in the second half of 2013.
+  facts:
+  - label: Name
+    value: NeoPixel is Adafruit's brand for these addressable pixels, built on the WS2812 LED and WS2811 driver
+    sources:
+    - wiki-neopixel
+  - label: Voltage
+    value: 5 V
+    sources:
+    - quinled
+  - label: Versions
+    value: WS2812 first, then the sturdier WS2812B; many parts sold as WS2812 are from other makers
+    sources:
+    - tinygo-ws
+  - label: Forms
+    value: Strips, rings, sticks, matrices and single boards
+    sources:
+    - wiki-neopixel
+  - label: Printer board outputs
+    value: The Voron guide lists a NeoPixel or 5 V RGB output on SKR 1.4, SKR Mini E3 v1.2 to v3.0, SKR Pico, Octopus
+      and Fysetc Spider; other pins give 3.3 V data and may need a resistor or level shifter
+    sources:
+    - voron-neoguide
+  software:
+  - name: Klipper [neopixel]
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/docs/Config_Reference.md
+    by: community
+    state: works
+    note: WS2812 and compatible; not on the Raspberry Pi 'linux mcu'. Read 2026-12-25.
+  - name: klipper-led_effect
+    url: https://github.com/julianschill/klipper-led_effect
+    by: community
+    state: works
+    note: Repository last changed 2026-03-16. Animations for Klipper.
+  - name: klipper-virtual_leds
+    url: https://github.com/MapleLeafMakers/klipper-virtual_leds
+    by: community
+    state: works
+    note: Repository last changed 2026-10-29. Virtual chains made of parts of real ones.
+  - name: Marlin NEOPIXEL_LED and M150
+    url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/Configuration.h
+    by: community
+    state: works
+    note: Printer event LEDs, up to two strips. Read 2026-12-25.
+  - name: RepRapFirmware M150
+    url: https://docs.duet3d.com/en/User_manual/Reference/Gcodes
+    by: community
+    state: works
+    note: RGB and RGBW NeoPixel and DotStar strips set up with M950. Read 2026-12-25.
+  - name: OctoPrint WS281x LED Status
+    url: https://github.com/cp2004/OctoPrint-WS281x_LED_Status
+    by: community
+    state: works
+    note: Repository last changed 2024-12-14. Drives a strip from the Raspberry Pi.
+  - name: OctoPrint LED Strip Control
+    url: https://github.com/google/OctoPrint-LEDStripControl
+    by: community
+    state: old
+    note: Repository last changed 2020-01-28. M150 to Raspberry Pi GPIO.
+  - name: Klipper-WS281x_LED_Status
+    url: https://github.com/11chrisadams11/Klipper-WS281x_LED_Status
+    by: community
+    state: old
+    note: Repository last changed 2023-03-06.
+  - name: lumenraker
+    url: https://github.com/BesbesCat/lumenraker
+    by: community
+    state: works
+    note: Repository last changed 2026-04-15. ESP32 strip controller for Moonraker.
+  - name: klipper-led-state
+    url: https://github.com/nezg/klipper-led-state
+    by: community
+    state: works
+    note: Repository last changed 2026-04-11. ESP32 status strip for Moonraker.
+  - name: Aurora
+    url: https://github.com/MakesBadDecisions/Aurora
+    by: community
+    state: works
+    note: Repository last changed 2025-12-13. Automatic effects for Klipper.
+  - name: lightspeed
+    url: https://github.com/ozancs/lightspeed
+    by: community
+    state: works
+    note: Repository last changed 2026-12-09. Klipper effects with a web controller.
+  note: 'adafruit.com refuses automated reading, so Adafruit''s own pages on the name were not used. Sources disagree
+    on the year: the article says 2013, a commenter says 2012.'
+  sources:
+  - tinygo-ws
+  - wiki-neopixel
+  - hackaday-ws
+  - klipper-cfg
+  - quinled
+  - voron-neoguide
+sources:
+- id: tinygo-ws
+  title: 'TinyGo tour: WS2812'
+  url: https://tinygo.org/tour/ws2812/intro/
+  kind: community
+  note: Read 2026-12-25.
+- id: wiki-neopixel
+  title: 'Wikipedia: NeoPixel'
+  url: https://en.wikipedia.org/wiki/NeoPixel
+  kind: community
+  note: Read 2026-12-25.
+- id: hackaday-ws
+  title: 'Hackaday: Can you live without the WS2812? (2019-03-26)'
+  url: https://hackaday.com/2019/03/26/can-you-live-without-the-ws2812/
+  kind: review
+  note: Read 2026-12-25.
+- id: klipper-cfg
+  title: 'Klipper documentation: Config Reference, LED sections'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/docs/Config_Reference.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: quinled
+  title: 'QuinLED: What digital LED chip to choose'
+  url: https://quinled.info/2019/06/02/what-digital-led-chip-to-choose/
+  kind: community
+  note: Read 2026-12-25.
+- id: voron-neoguide
+  title: 'Voron documentation: Neopixel guide'
+  url: https://docs.vorondesign.com/community/howto/drachenkatze/neopixel_guide.html
+  kind: community
+  note: Read 2026-12-25.

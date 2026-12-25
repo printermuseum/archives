@@ -1,0 +1,49 @@
+maker: Pine64
+parts:
+- id: pine-a64
+  name: Pine A64
+  summary: An early cheap 64-bit board.
+  group: computers
+  released: '2016'
+  facts:
+  - label: Processor
+    value: Allwinner A64, four Cortex-A53 at 1.2 GHz
+    sources:
+    - wp-pine
+  sources:
+  - wp-pine
+- id: rock64
+  name: Pine64 ROCK64 and RockPro64
+  summary: Rockchip boards, suggested for OctoPrint as Pi substitutes.
+  group: computers
+  released: 2017-07
+  facts:
+  - label: Processor
+    value: 'Rock64: Rockchip RK3328; RockPro64: RK3399'
+    sources:
+    - wp-pine
+    - depau
+  - label: OctoPrint
+    value: Rock64 is in octocitrico's tested list
+    sources:
+    - citrico
+  sources:
+  - wp-pine
+  - depau
+  - citrico
+sources:
+- id: wp-pine
+  title: 'Wikipedia: Pine64'
+  url: https://en.wikipedia.org/wiki/Pine64
+  kind: community
+  note: Read 2026-12-25.
+- id: depau
+  title: '3D printing wiki by depau: devices for OctoPrint'
+  url: https://depau.github.io/3dprint-wiki/wiki/hardware/octoprint-devices
+  kind: community
+  note: Read 2026-12-25.
+- id: citrico
+  title: 'GitHub: ludiazv/octocitrico, readme and release files'
+  url: https://github.com/ludiazv/octocitrico
+  kind: source-code
+  note: Read 2026-12-25.
