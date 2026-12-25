@@ -1,0 +1,145 @@
+id: ono
+brand: ono
+name: "ONO"
+aliases: [ "OLO", "OLO smartphone 3D printer" ]
+tagline: "US$99 resin printer lit by a phone; no source for delivery to backers found"
+summary: "A small resin printer with no light of its own. A phone lies face up under the resin tank, and its screen hardens a resin made for visible light. It raised US$2.3 million on Kickstarter in 2016 as the OLO. The maker reported delays in December 2017 and still took pre-orders in August 2020. We found no source that says it reached its backers."
+released:
+  confidence: needs-source
+  note: "We found no date for a first delivery. Make saw it work in September 2017 and reported that delivery had been pushed back again. 3DPrint.com wrote in March 2017 that the team said it would start delivering to the first backers the next day. The company reported more delays in December 2017."
+price:
+  value: 99
+  display: "US$99 (Kickstarter, 2016)"
+  unit: "USD"
+  confidence: sourced
+  sources: [ threed-launch, make ]
+kinematics: resin-vat
+process: resin-lcd
+frame: "Plastic body"
+key_facts:
+  - value: "US$99"
+    label: "Kickstarter price"
+  - value: "US$2.3 million"
+    label: "raised from 16,000 backers"
+  - value: "780 g"
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: "No design files were found."
+specs:
+  build_volume:
+    value: { x: 72, y: 124, z: 52 }
+    display: "72 × 124 × 52 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ printer-page ]
+  xy_resolution:
+    value: 42
+    display: "Up to 42 microns, depending on the phone"
+    unit: microns
+    confidence: sourced
+    sources: [ printer-page ]
+  screen:
+    value: "The user’s own phone, up to 5.8 in"
+    confidence: sourced
+    sources: [ printer-page ]
+  light_source:
+    value: "The white light of the phone screen"
+    confidence: sourced
+    sources: [ printer-page, home-2020 ]
+  layer_height:
+    value: 0.036
+    display: "From 0.036 mm; 0.12 mm in Quick Print mode"
+    unit: mm
+    confidence: sourced
+    sources: [ printer-page ]
+  bed:
+    value: "Removable aluminium plate"
+    confidence: sourced
+    sources: [ final-design ]
+  bed_levelling:
+    value: "Sensors reset the Z height before every print"
+    confidence: sourced
+    sources: [ printer-page ]
+  resin:
+    value: "ONO daylight resins: hard, flexible and castable"
+    confidence: sourced
+    sources: [ printer-page, threed-launch ]
+    note: "The film under the tank was made to last at least 10 prints."
+  connectivity:
+    value: "A cable to the phone’s headphone socket, and a phone app"
+    confidence: sourced
+    sources: [ final-design ]
+  weight:
+    value: "780 g"
+    confidence: sourced
+    sources: [ printer-page ]
+  footprint:
+    value: "180 × 128 × 185 mm"
+    confidence: sourced
+    sources: [ printer-page ]
+electronics:
+  motion:
+    value: "One motor, for Z"
+    confidence: sourced
+    sources: [ threed-launch ]
+  display:
+    value: "None; the phone app shows the print"
+    confidence: sourced
+    sources: [ printer-page ]
+  psu:
+    value: "USB, from a charger or a power bank"
+    confidence: sourced
+    sources: [ final-design, printer-page ]
+    note: "The first design ran on four AA batteries."
+electronics_note: "The app sends commands as sound through the headphone socket. In December 2017 the company said some phones sent weak or noisy signals, and that a new board with an audio conditioner solved it."
+workflow:
+  - step: "Print"
+    text: "Load or make a model in the ONO phone app, put the phone under the tank, pour in the resin and start."
+    alive: false
+workflow_note: "We did not check whether the phone app still works."
+model:
+  status: wanted
+sources:
+  - id: printer-page
+    title: "ono3d.net: The printer (archived 7 Jan 2018)"
+    url: "https://web.archive.org/web/20180107163344/https://www.ono3d.net/3d-printer/"
+    kind: manufacturer
+    date: "2018-01-07"
+    note: "Read 2026-12-25."
+  - id: home-2020
+    title: "ono3d.net: home page (archived 13 Aug 2020)"
+    url: "https://web.archive.org/web/20200813023342/https://www.ono3d.net/homepage-2/"
+    kind: manufacturer
+    date: "2020-08-13"
+    note: "Pre-orders were still open. Read 2026-12-25."
+  - id: final-design
+    title: "ono3d.net: Final design, 24 August 2016 (archived 1 Sep 2016)"
+    url: "https://web.archive.org/web/20160901165253/http://www.ono3d.net:80/final-design/"
+    kind: manufacturer
+    date: "2016-08-24"
+    note: "Read 2026-12-25."
+  - id: board
+    title: "ono3d.net: ONO team finds solution to major board issues (archived 23 Sep 2020)"
+    url: "https://web.archive.org/web/20200923172841/https://www.ono3d.net/ono-team-finds-solution-major-board-issues/"
+    kind: manufacturer
+    date: "2017-12-05"
+    note: "Read 2026-12-25."
+  - id: make
+    title: "Make: phone-screen-driven Ono 3D printer in action at Maker Faire New York"
+    url: "https://makezine.com/article/maker-news/ono-3d-printer-in-action-at-maker-faire-new-york/"
+    kind: review
+    date: "2017-10-26"
+    note: "Gives US$2.3 million from over 16,000 backers. Read 2026-12-25."
+  - id: threed-launch
+    title: "3DPrint.com: the OLO smartphone 3D printer on Kickstarter"
+    url: "https://3dprint.com/126173/phone-3d-print-olo-kickstarter/"
+    kind: review
+    date: "2016-03-25"
+    note: "Read 2026-12-25."
+  - id: threed-delivery
+    title: "3DPrint.com: Kickstarter campaigns, with an ONO delivery update"
+    url: "https://3dprint.com/168699/kickstarter-campaigns-3d-printing/"
+    kind: review
+    date: "2017-03-22"
+    note: "Read 2026-12-25."

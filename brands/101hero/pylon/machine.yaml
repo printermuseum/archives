@@ -1,0 +1,110 @@
+id: pylon
+brand: 101hero
+name: "Pylon"
+aliases: [ "101Hero Mini", "101Hero 3D printer", "Hero101" ]
+tagline: "The US$49 delta printer from a 2016 Kickstarter"
+summary: "A small delta printer that came almost built and worked from a memory card. It went on Kickstarter in May 2016 for US$49, with a goal of US$20,000. It had US$40,217 from 418 backers with 28 days to go. The maker said in December 2016 that shipping had started."
+released:
+  value: 2016
+  display: "By 9 December 2016 (shipping had started)"
+  confidence: sourced
+  sources: [ quick-start ]
+  note: "The maker’s blog told those still waiting that shipping had begun."
+price:
+  value: 49
+  display: "US$49 (Kickstarter, 2016)"
+  unit: "USD"
+  confidence: sourced
+  sources: [ tpi, home ]
+  note: "The December 2016 shop page said “under 99 US Dollars”."
+variants:
+  - id: developer-version
+    name: "Developer Version (DV)"
+    differences: "Has a USB port and takes the user’s own sliced files. The maker gave a Cura 15.02.1 profile for it."
+    sources: [ faq, cura ]
+kinematics: delta
+kinematics_note: "Seen in the picture with the launch article. No page we read names it in words."
+key_facts:
+  - value: "US$49"
+    label: "Kickstarter price"
+  - value: "3.9 lb"
+    label: weight
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 150, y: 150, z: 100 }
+    display: "150 mm base × 100 mm high"
+    unit: mm
+    confidence: sourced
+    sources: [ tpi ]
+    note: "The article gives a base print area of 150 mm and a height of 100 mm, from the campaign."
+  filament:
+    value: 1.75
+    display: "1.75 mm PLA, ABS, HIPS or nylon"
+    unit: mm
+    confidence: sourced
+    sources: [ tpi ]
+  max_hotend_temp:
+    value: 249
+    display: "480 °F (about 249 °C)"
+    unit: "°C"
+    confidence: sourced
+    sources: [ tpi ]
+  layer_height:
+    value: 0.05
+    display: "0.05 to 0.35 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ tpi ]
+  connectivity:
+    value: "Memory card; USB on the Developer Version"
+    confidence: sourced
+    sources: [ tpi, faq ]
+  weight:
+    value: "3.9 lb"
+    confidence: sourced
+    sources: [ tpi ]
+  nozzle:
+    confidence: needs-source
+    note: "Not in the launch article or on the pages of 101hero.com we read."
+  bed:
+    confidence: needs-source
+    note: "Not in the launch article or on the pages of 101hero.com we read."
+workflow:
+  - step: "Slice"
+    text: "Slice in Cura or Slic3r and copy the file to the memory card."
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: tpi
+    title: "3D Printing Industry: $49 printer smashes Kickstarter goal"
+    url: "https://3dprintingindustry.com/news/49-printer-smashes-kickstarter-goal-79313/"
+    kind: review
+    date: "2016-05-20"
+    note: "Based on the campaign and its first prototype. Read 2026-12-25."
+  - id: home
+    title: "101hero.com: home page (archived 21 May 2016)"
+    url: "https://web.archive.org/web/20160521172232/http://www.101hero.com:80/"
+    kind: manufacturer
+    date: "2016-05-21"
+    note: "Read 2026-12-25."
+  - id: quick-start
+    title: "101hero.com blog: quick start of the Pylon (archived 9 Dec 2016)"
+    url: "https://web.archive.org/web/20161209133631/http://www.101hero.com:80/blog/quick-start-of-101hero-pylon-3d-printer"
+    kind: manufacturer
+    date: "2016-12-09"
+    note: "Read 2026-12-25."
+  - id: faq
+    title: "101hero.com: FAQ (archived 16 Dec 2016)"
+    url: "https://web.archive.org/web/20161216015329/http://www.101hero.com:80/faq"
+    kind: manufacturer
+    date: "2016-12-16"
+    note: "Read 2026-12-25."
+  - id: cura
+    title: "101hero.com: Cura config (archived 10 Jun 2017)"
+    url: "https://web.archive.org/web/20170610083300/http://www.101hero.com/cura-config"
+    kind: manufacturer
+    date: "2017-06-10"
+    note: "Read 2026-12-25."

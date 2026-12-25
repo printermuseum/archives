@@ -1,0 +1,105 @@
+id: proforge-300
+brand: makertech-3d
+name: "ProForge 300"
+aliases: [ "ProForge 250" ]
+tagline: "Kit with up to three print heads; Kickstarter as the ProForge 250, July 2024"
+summary: "A smaller ProForge that changes between up to three print heads. It went to Kickstarter in July 2024 as the ProForge 250. The maker made it larger after comments from backers, and renamed it. Backers were to get it by November 2024. The shop later sold three versions as kits, and all were sold out when we looked. We found no count of the deliveries."
+released:
+  confidence: needs-source
+  note: "Planned for November 2024. We found no date for the first deliveries."
+variants:
+  - id: base
+    name: "BASE"
+    differences: "One, two or three print heads."
+  - id: max
+    name: "MAX"
+    differences: "Three print heads and a closed case with a filter."
+  - id: ultra
+    name: "ULTRA"
+    differences: "As the MAX, with E3D Revo print heads."
+price:
+  value: 1097
+  display: "US$1,097 on Kickstarter"
+  unit: "USD"
+  confidence: sourced
+  sources: [ threed-2024 ]
+  note: "£679 to £1,228 in the maker’s summer sale."
+kinematics: corexy
+kinematics_note: "The maker calls it Quad-Core XY: four motors move the head."
+key_facts:
+  - value: "300 × 300 × 300"
+    label: "build volume, mm"
+  - value: "3"
+    label: "print heads at most"
+  - value: "48 V"
+    label: "motor supply"
+flags:
+  open_hardware: full
+  open_hardware_note: "The maker calls it open source and publishes the files."
+specs:
+  build_volume:
+    value: { x: 300, y: 300, z: 300 }
+    display: "300 × 300 × 300 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ pf300-page, github-300 ]
+    note: "250 mm each way when the campaign opened."
+  bed_levelling:
+    value: "Automatic tilt and bed scan"
+    confidence: sourced
+    sources: [ pf300-page ]
+  extruder:
+    value: "Up to three print heads with Orbiter V3 extruders"
+    confidence: sourced
+    sources: [ pf300-page ]
+  max_hotend_temp:
+    value: 300
+    display: "300 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ pf300-page ]
+  max_bed_temp:
+    value: 120
+    display: "120 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ pf300-page ]
+electronics:
+  drivers:
+    value: "TMC5160"
+    confidence: sourced
+    sources: [ pf300-page ]
+  display:
+    value: "Touch screen"
+    confidence: sourced
+    sources: [ pf300-page ]
+  psu:
+    value: "48 V supply for the motion system"
+    confidence: sourced
+    sources: [ pf300-page ]
+electronics_note: "It has a camera and filament sensors."
+firmware:
+  mainboard:
+    name: "Klipper"
+    confidence: sourced
+    sources: [ pf300-page, github-300 ]
+model:
+  status: wanted
+sources:
+  - id: pf300-page
+    title: "makertech3d.com: ProForge 300"
+    url: "https://www.makertech3d.com/pages/proforge-300"
+    kind: manufacturer
+    note: "Read 2026-12-25."
+  - id: github-300
+    title: "GitHub: Makertech3D/ProForge300, README"
+    url: "https://github.com/Makertech3D/ProForge300"
+    kind: source-code
+    date: "2026-03-25"
+    note: "Read 2026-12-25."
+  - id: threed-2024
+    title: "3DPrint.com: ProForge 250"
+    url: "https://3dprint.com/311558/proforge-250-3d-printer-boasts-two-printheads-for-roughly-1000/"
+    kind: review
+    date: "2024-07-22"
+    note: "Read 2026-12-25."

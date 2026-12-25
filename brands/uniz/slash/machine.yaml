@@ -1,0 +1,117 @@
+id: slash
+brand: uniz
+name: "Slash"
+successor: slash-plus
+tagline: "Early LCD resin printer; US$571,926 on Kickstarter in 2016"
+summary: "A resin printer that hardens a whole layer at once through an LCD screen, with liquid cooling between the light and the screen so that it can print fast. It raised US$571,926 from 552 backers on Kickstarter in March and April 2016. Delivery was planned from December 2016. 3DPrint.com wrote in January 2018 that it was delivered."
+released:
+  confidence: needs-source
+  note: "Planned for December 2016 to February 2017. The maker’s shop listed it in November 2017. 3DPrint.com says it “was delivered to customers” but gives no date."
+discontinued:
+  confidence: needs-source
+  note: "Uniz ended repairs for its older models on 1 March 2024. The notice does not name the first Slash."
+price:
+  value: 999
+  display: "US$999 for the first backers; US$1,999 list"
+  unit: "USD"
+  confidence: sourced
+  sources: [ threed-ces, threed-launch ]
+  note: "US$1,299 for orders right after the campaign."
+kinematics: resin-vat
+kinematics_note: "The screen lights the resin from below and the platform rises."
+process: resin-lcd
+key_facts:
+  - value: "US$571,926"
+    label: "raised on Kickstarter"
+  - value: "552"
+    label: backers
+  - value: "200 mm/h"
+    label: "claimed top speed, thin walls"
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    display: "192 × 120 × 200 mm (122 in 2016)"
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 192, y: 122, z: 200 }
+        display: "192 × 122 × 200 mm"
+        sources: [ specs-2016 ]
+      - value: { x: 192, y: 120, z: 200 }
+        display: "192 × 120 × 200 mm"
+        sources: [ specs-2017 ]
+  xy_resolution:
+    value: 75
+    display: "75 microns"
+    unit: microns
+    confidence: sourced
+    sources: [ specs-2016, specs-2017 ]
+  screen:
+    value: "2560 × 1600 LCD"
+    confidence: sourced
+    sources: [ specs-2016, specs-2017 ]
+  light_source:
+    value: "Blue LED array, liquid-cooled"
+    confidence: sourced
+    sources: [ specs-2016, specs-2017 ]
+  layer_height:
+    value: "10 to 300 microns"
+    confidence: sourced
+    sources: [ specs-2016, specs-2017 ]
+  max_speed:
+    value: "200 mm/h for thin walls, 1,000 cc/h for solid parts (claimed)"
+    confidence: sourced
+    sources: [ specs-2016, specs-2017 ]
+  resin:
+    value: "Bottle on the side; the level in the vat is kept automatically"
+    confidence: sourced
+    sources: [ specs-2016 ]
+  connectivity:
+    value: "USB, Wi-Fi and Ethernet"
+    confidence: sourced
+    sources: [ specs-2017 ]
+    note: "The 2016 page lists USB and Wi-Fi only."
+  weight:
+    value: 12
+    display: "12 kg"
+    unit: kg
+    confidence: sourced
+    sources: [ specs-2016, specs-2017 ]
+  footprint:
+    value: "350 × 400 × 530 mm"
+    confidence: sourced
+    sources: [ specs-2017 ]
+model:
+  status: wanted
+sources:
+  - id: threed-launch
+    title: "3DPrint.com: Uniz launches the Slash on Kickstarter"
+    url: "https://3dprint.com/126565/"
+    kind: review
+    date: "2016-03-29"
+    note: "Read 2026-12-25."
+  - id: threed-end
+    title: "3DPrint.com: the Slash campaign closes at US$571,926"
+    url: "https://3dprint.com/131852/"
+    kind: review
+    date: "2016-04-28"
+    note: "Read 2026-12-25."
+  - id: specs-2016
+    title: "uniz3d.com: specifications (archived 13 August 2016)"
+    url: "https://web.archive.org/web/20160813100529/http://uniz3d.com:80/tech-specs"
+    kind: manufacturer
+    date: "2016-08-13"
+    note: "Read 2026-12-25."
+  - id: specs-2017
+    title: "uniz3d.com: specifications of the Slash and Slash+ (archived 10 November 2017)"
+    url: "https://web.archive.org/web/20171110055617/http://uniz3d.com:80/techspecs"
+    kind: manufacturer
+    date: "2017-11-10"
+    note: "Read 2026-12-25."
+  - id: threed-ces
+    title: "3DPrint.com: Uniz at CES 2018, with UDP"
+    url: "https://3dprint.com/200099/uniz-udp-ces-interview/"
+    kind: review
+    date: "2018-01-12"
+    note: "Read 2026-12-25."

@@ -1,0 +1,146 @@
+id: developers-kit
+brand: voxel8
+name: "Developer’s Kit"
+tagline: "Prints plastic and silver ink wiring in one part, 2015"
+summary: "A desktop printer with two heads. One melts PLA, the other presses out silver ink that conducts electricity and dries at room temperature. The bed lifts off, so that chips can be set into a half-made part and printing can go on. It was sold in advance for US$8,999 from January 2015, not on a crowdfunding site. The maker planned to ship from late 2015."
+released:
+  confidence: needs-source
+  note: "Pre-orders opened in January 2015, to ship from late 2015. Support pages of July 2019 write to owners. We found no date for the first deliveries."
+price:
+  value: 8999
+  display: "US$8,999 as a pre-order"
+  unit: "USD"
+  confidence: sourced
+  sources: [ pre-order, threed-2015 ]
+  note: "Or US$500 down and US$8,499 before shipping."
+kinematics: corexy
+kinematics_note: "The maker calls it “a novel implementation of CoreXY”."
+frame: "C-shaped body with an acrylic hood"
+key_facts:
+  - value: "0.25 mm"
+    label: "silver trace width"
+  - value: "5 minutes"
+    label: "until the ink can be touched"
+flags:
+  open_hardware: none
+  open_hardware_note: "The support page says no electrical or mechanical drawings come with it."
+  cloud_note: "Slicing ran on the maker’s web service, or on a self-hosted “Enterprise” version. We did not check whether it still runs."
+  maker_closed: Maker bought by Kornit Digital in 2021
+specs:
+  build_volume:
+    display: "150 × 150 × 100 mm (announced as 100 × 150 × 100)"
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 150, y: 100, z: 100 }
+        display: "100 × 150 × 100 mm"
+        sources: [ printer ]
+        note: "As announced."
+      - value: { x: 150, y: 150, z: 100 }
+        display: "150 × 150 × 100 mm"
+        sources: [ specs, hardware-faq ]
+        note: "Later support pages."
+  bed:
+    value: "Aluminium, on a magnetic kinematic mount, heated"
+    confidence: sourced
+    sources: [ printer, hardware-faq ]
+    note: "The maker’s answers of April 2015 say the first printers need no heated bed."
+  bed_levelling:
+    value: "Automatic, in software"
+    confidence: sourced
+    sources: [ printer, hardware-faq ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ specs ]
+  extruder:
+    value: "One melts PLA; one presses out silver ink with air"
+    confidence: sourced
+    sources: [ printer ]
+    note: "The air pump is inside the printer."
+  layer_height:
+    unit: microns
+    confidence: disputed
+    values:
+      - value: 100
+        display: "100 microns"
+        sources: [ specs ]
+      - value: 200
+        display: "200 microns"
+        sources: [ hardware-faq ]
+        note: "With the standard nozzle."
+  xy_resolution:
+    value: 15
+    display: "15 microns"
+    unit: microns
+    confidence: sourced
+    sources: [ faq, hardware-faq ]
+  homing:
+    value: "Optical end stops"
+    confidence: sourced
+    sources: [ hardware-faq ]
+  connectivity:
+    value: "Ethernet and Wi-Fi"
+    confidence: sourced
+    sources: [ specs, hardware-faq ]
+  weight:
+    value: 23
+    display: "About 23 kg"
+    unit: kg
+    confidence: sourced
+    sources: [ hardware-faq ]
+  footprint:
+    value: "About 18.5 × 24 × 16 in (470 × 610 × 406 mm)"
+    confidence: sourced
+    sources: [ hardware-faq ]
+electronics:
+  display:
+    value: "4.3 in touch screen"
+    confidence: sourced
+    sources: [ printer ]
+  psu:
+    value: "120–220 V, 6 A"
+    confidence: sourced
+    sources: [ hardware-faq ]
+workflow_note: "Parts with wiring were drawn in Autodesk Wire. Slicing ran in the browser (Chrome or Firefox)."
+model:
+  status: wanted
+sources:
+  - id: printer
+    title: "voxel8.co: 3D printer hardware (archived 19 April 2015)"
+    url: "https://web.archive.org/web/20150419073143/http://www.voxel8.co/printer/"
+    kind: manufacturer
+    date: "2015-04-19"
+    note: "Read 2026-12-25."
+  - id: faq
+    title: "voxel8.co: questions and answers (archived 19 April 2015)"
+    url: "https://web.archive.org/web/20150419012937/http://www.voxel8.co/faq/"
+    kind: manufacturer
+    date: "2015-04-19"
+    note: "Read 2026-12-25."
+  - id: pre-order
+    title: "voxel8.co: pre-order (archived 19 April 2015)"
+    url: "https://web.archive.org/web/20150419015947/http://www.voxel8.co/pre-order"
+    kind: manufacturer
+    date: "2015-04-19"
+    note: "Read 2026-12-25."
+  - id: specs
+    title: "Voxel8 support: printer specifications (archived 17 July 2019)"
+    url: "https://web.archive.org/web/20190717231537/https://support.voxel8.co/hc/en-us/articles/207434163-Printer-Specifications"
+    kind: manufacturer
+    date: "2019-07-17"
+    note: "Read 2026-12-25."
+  - id: hardware-faq
+    title: "Voxel8 support: hardware FAQ (archived 17 July 2019)"
+    url: "https://web.archive.org/web/20190717231406/https://support.voxel8.co/hc/en-us/articles/207420363-Hardware-FAQ"
+    kind: manufacturer
+    date: "2019-07-17"
+    note: "Read 2026-12-25."
+  - id: threed-2015
+    title: "3DPrint.com: Voxel8 shows its electronics printer"
+    url: "https://3dprint.com/35085/voxel8-electronics-3d-printer/"
+    kind: review
+    date: "2015-01-05"
+    note: "Read 2026-12-25."

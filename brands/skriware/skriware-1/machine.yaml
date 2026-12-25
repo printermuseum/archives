@@ -1,0 +1,136 @@
+id: skriware-1
+brand: skriware
+name: '1'
+aliases: [ "Skriware" ]
+tagline: "One-tap home printer from a 2015 Kickstarter"
+summary: "A steel-cased printer for people new to 3D printing. A touch screen opens an online library of ready models, and one tap starts a print. The print surface is magnetic and bends to free the part. It was funded on Kickstarter in December 2015 and sold by the maker afterwards."
+released:
+  value: 2016
+  display: "2016 (on presale in July)"
+  confidence: sourced
+  sources: [ tpi-interview, interview ]
+  note: "The maker’s chief executive said in April 2018 that it launched “nearly two years ago”."
+price:
+  display: "US$799 on presale, US$999 later"
+  unit: "USD"
+  confidence: disputed
+  values:
+    - value: 799
+      display: "US$799 (presale, July 2016)"
+      sources: [ tpi-interview ]
+    - value: 999
+      display: "US$999 (August 2017)"
+      sources: [ threed-dartmouth ]
+successor: skriware-2
+kinematics: cartesian-bed-y
+kinematics_note: "Seen in the maker’s pictures: the bed sits low on the front rail and the head rides up on rods."
+frame: "Steel case, in several colours"
+key_facts:
+  - value: "150 × 150 × 130"
+    label: "build volume, mm"
+flags:
+  open_hardware: none
+  open_hardware_note: "No design files were found."
+specs:
+  build_volume:
+    value: { x: 150, y: 150, z: 130 }
+    display: "150 × 150 × 130 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ spec ]
+  bed:
+    value: "Magnetic, removable, not heated in the specification"
+    confidence: sourced
+    sources: [ spec, page-1 ]
+    note: "The specification gives no bed temperature."
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ spec ]
+  filament:
+    value: 1.75
+    display: "1.75 mm PLA"
+    unit: mm
+    confidence: sourced
+    sources: [ spec ]
+    note: "The 2019 page also names PET-G."
+  max_hotend_temp:
+    value: 235
+    display: "235 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ spec, page-1 ]
+  layer_height:
+    value: 0.05
+    display: "0.05 to 0.3 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ spec, page-1 ]
+  connectivity:
+    value: "Wi-Fi, Ethernet and USB drive"
+    confidence: sourced
+    sources: [ spec, page-1 ]
+  footprint:
+    value: "330 × 345 × 425 mm"
+    confidence: sourced
+    sources: [ spec ]
+electronics:
+  display:
+    value: "Colour touch screen"
+    confidence: sourced
+    sources: [ spec, page-1 ]
+  psu:
+    value: "100–230 V, 90 W at peak"
+    confidence: sourced
+    sources: [ spec ]
+firmware:
+  mainboard:
+    name: "Skriware’s own firmware"
+    confidence: sourced
+    sources: [ tpi-interview ]
+workflow:
+  - step: "Print"
+    text: "Pick a model from Skrimarket on the screen, or print from a USB drive."
+    alive: false
+workflow_note: "We did not check whether Skrimarket still serves the Skriware 1."
+model:
+  status: wanted
+sources:
+  - id: spec
+    title: "skriware.com: technical specification (archived 6 Jun 2017)"
+    url: "https://web.archive.org/web/20170606063554/http://skriware.com/Skriware-technical-specification.pdf"
+    kind: manufacturer
+    date: "2017-06-06"
+    note: "Read 2026-12-25."
+  - id: page-1
+    title: "skriware.com: Skriware 1 (archived 20 Aug 2019)"
+    url: "https://web.archive.org/web/20190820120459/https://skriware.com/printers/skriware-1"
+    kind: manufacturer
+    date: "2019-08-20"
+    note: "Read 2026-12-25."
+  - id: tpi-kickstarter
+    title: "3D Printing Industry: Skriware on Kickstarter"
+    url: "https://3dprintingindustry.com/news/skriware-is-reaching-out-to-everyone-with-one-click-3d-printing-62735/"
+    kind: review
+    date: "2015-12-01"
+    note: "Read 2026-12-25."
+  - id: tpi-interview
+    title: "3D Printing Industry: an interview with Skriware"
+    url: "https://3dprintingindustry.com/news/one-click-printing-interview-skriware-87159/"
+    kind: review
+    date: "2016-07-15"
+    note: "Read 2026-12-25."
+  - id: threed-dartmouth
+    title: "3DPrint.com: Skriware and Dartmouth College"
+    url: "https://3dprint.com/185042/skriware-dartmouth-education/"
+    kind: review
+    date: "2017-08-22"
+    note: "Read 2026-12-25."
+  - id: interview
+    title: "3DPrint.com: interview with Karol Górnowicz"
+    url: "https://3dprint.com/211180/interview-with-karol-gornowicz/"
+    kind: review
+    date: "2018-04-26"
+    note: "Read 2026-12-25."

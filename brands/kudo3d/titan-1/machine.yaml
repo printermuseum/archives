@@ -1,0 +1,109 @@
+id: titan-1
+brand: kudo3d
+name: "Titan 1"
+tagline: "Tall DLP resin printer, funded on Kickstarter in 2014"
+summary: "A resin printer with a 1080p projector and room for parts almost 250 mm tall. Its flexible resin tank peels away from each layer by itself, which Kudo3D calls passive self-peeling. It raised US$687,116 on Kickstarter in 2014 and was sold as a part-built machine."
+released:
+  confidence: needs-source
+  note: "The Kickstarter ran from 27 May to 26 June 2014. By 1 April 2015 new orders shipped within two to three weeks. The date of the first delivery is not in the pages we read."
+price:
+  value: 2999
+  display: "US$2,999 to US$3,099 (June 2015)"
+  unit: "USD"
+  confidence: sourced
+  sources: [ shop ]
+  note: "The price depended on the cover. 3DPrint.com says it started at under US$2,000 on Kickstarter."
+successor: titan-2
+kinematics: resin-vat
+process: resin-dlp
+frame: "Metal"
+key_facts:
+  - value: "249 mm"
+    label: "build height"
+  - value: "US$687,116"
+    label: "raised on Kickstarter"
+flags:
+  open_hardware: partial
+  open_hardware_note: "The control boards are open designs: an Arduino Mega 2560 and RAMPS 1.4."
+specs:
+  build_volume:
+    value: { x: 175, y: 97, z: 249 }
+    display: "6.9 × 3.8 × 9.8 in (175 × 97 × 249 mm)"
+    unit: mm
+    confidence: sourced
+    sources: [ titan2-page ]
+    note: "At 92 micron pixels. At 38 microns it is 2.8 × 1.5 in."
+  xy_resolution:
+    value: 38
+    display: "38 to 92 microns, set by moving the projector"
+    unit: microns
+    confidence: sourced
+    sources: [ titan2-page ]
+  layer_height:
+    value: 0.005
+    display: "From 0.005 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ titan2-page ]
+  light_source:
+    value: "1920 × 1080 DLP projector"
+    confidence: sourced
+    sources: [ shop ]
+  resin:
+    value: "Flexible self-peeling tank (PSP)"
+    confidence: sourced
+    sources: [ titan1-campaign ]
+  connectivity:
+    value: "USB to a PC"
+    confidence: sourced
+    sources: [ titan2-page ]
+  weight:
+    value: "30 lb (13.5 kg)"
+    confidence: sourced
+    sources: [ titan2-page ]
+  footprint:
+    value: "16.1 × 13.7 × 33.6 in"
+    confidence: sourced
+    sources: [ titan2-page ]
+electronics:
+  mainboard:
+    value: "Arduino Mega 2560 with RAMPS 1.4"
+    confidence: sourced
+    sources: [ shop ]
+  motion:
+    value: "Industrial linear stage on Z"
+    confidence: sourced
+    sources: [ shop ]
+model:
+  status: wanted
+sources:
+  - id: titan2-page
+    title: "kudo3d.com: Titan 2 and Titan 2 HR, with a table of all three (archived 15 Nov 2016)"
+    url: "https://web.archive.org/web/20161115075023/http://www.kudo3d.com:80/titan2-and-titan2-hr/"
+    kind: manufacturer
+    date: "2016-11-15"
+    note: "Read 2026-12-25."
+  - id: titan1-campaign
+    title: "kudo3d.com: Titan 1 campaign results (archived 9 Mar 2015)"
+    url: "https://web.archive.org/web/20150309165320/http://www.kudo3d.com:80/blog/2014/06/30/press-release-titan-1-successful-kickstarter-campaign-and-future-plans/"
+    kind: manufacturer
+    date: "2014-06-30"
+    note: "Read 2026-12-25."
+  - id: shop
+    title: "kudo3d.com shop: Titan 1 (archived 13 Jun 2015)"
+    url: "https://web.archive.org/web/20150613040149/http://www.kudo3d.com:80/shop/diamond-titan-1/"
+    kind: manufacturer
+    date: "2015-06-13"
+    note: "Read 2026-12-25."
+  - id: shipping
+    title: "kudo3d.com: Titan 1 shipping in 2 to 3 weeks (archived 4 Apr 2015)"
+    url: "https://web.archive.org/web/20150404002912/http://www.kudo3d.com:80/blog/2015/04/01/high-speed-printing-video-titan-1/"
+    kind: manufacturer
+    date: "2015-04-01"
+    note: "Read 2026-12-25."
+  - id: threed-bean
+    title: "3DPrint.com: the Bean on Kickstarter"
+    url: "https://3dprint.com/176829/bean-3d-printer-kudo3d/"
+    kind: review
+    date: "2017-06-05"
+    note: "Read 2026-12-25."

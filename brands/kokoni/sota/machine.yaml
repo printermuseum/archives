@@ -1,0 +1,74 @@
+id: sota
+brand: kokoni
+name: "SOTA"
+tagline: "Round printer that builds parts upside down; Kickstarter, 2023"
+summary: "A closed, round printer that works upside down, which the maker says keeps its weight low and its shaking small. It claims 600 mm/s. It was shown at CES in January 2023 and went to Kickstarter on 25 April 2023. In November 2024 the maker showed what it called the mass-production version. We found no source for its build volume or for deliveries."
+released:
+  confidence: needs-source
+  note: "Kickstarter opened on 25 April 2023. In its report on Formnext 2024 the maker says the SOTA can be bought on its site."
+price:
+  confidence: needs-source
+  note: "Not in the reports we read. The maker’s product page did not load."
+kinematics: other
+kinematics_note: "The part hangs from a plate at the top and the nozzle points up. How the axes move is not stated."
+frame: "Metal"
+key_facts:
+  - value: "600 mm/s"
+    label: "claimed top speed"
+  - value: "21,000 mm/s²"
+    label: "claimed acceleration"
+  - value: "7"
+    label: "colours, with the colour unit"
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    confidence: needs-source
+    note: "Not in the maker’s two posts or in the two reports we read."
+  max_speed:
+    value: 600
+    display: "600 mm/s (claimed)"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ sota-launch, threed-sota ]
+  bed_levelling:
+    value: "Automatic, with an optical radar"
+    confidence: sourced
+    sources: [ sota-launch ]
+  connectivity:
+    value: "Wi-Fi"
+    confidence: sourced
+    sources: [ sota-launch ]
+electronics:
+  motion:
+    value: "Closed-loop stepper motors, linear rail and ball screw"
+    confidence: sourced
+    sources: [ sota-launch ]
+workflow_note: "Run from the maker’s phone app. A camera watches for failed prints (3D Printing Industry, January 2023)."
+model:
+  status: wanted
+sources:
+  - id: sota-launch
+    title: "kokoni3d.com: SOTA unveiled at CES (archived 21 May 2024)"
+    url: "https://web.archive.org/web/20240521074928/https://www.kokoni3d.com/blogs/blog/kokoni-sota-the-fastest-consumer-grade-3d-printer-on-the-market-unveiled-at-ces"
+    kind: manufacturer
+    date: "2023-01-05"
+    note: "Read 2026-12-25."
+  - id: threed-sota
+    title: "3DPrint.com: Kokoni launches the SOTA on Kickstarter"
+    url: "https://3dprint.com/300278/3d-printing-news-briefs-5-17-2023/"
+    kind: review
+    date: "2023-05-17"
+    note: "Read 2026-12-25."
+  - id: tpi-ces
+    title: "3D Printing Industry: 3D printing at CES 2023"
+    url: "https://3dprintingindustry.com/news/ces-2023-every-major-3d-printing-update-from-this-years-consumer-technology-showcase-219611/"
+    kind: review
+    date: "2023-01-09"
+    note: "Read 2026-12-25."
+  - id: formnext-2024
+    title: "kokoni3d.com: Formnext 2024 recap (archived 12 February 2025)"
+    url: "https://web.archive.org/web/20250212210338/https://www.kokoni3d.com/blogs/blog/formnext-2024-recap-kokoni-sota-kokoni-ecmax-and-kokoni-new-products"
+    kind: manufacturer
+    date: "2025-01-25"
+    note: "Read 2026-12-25."

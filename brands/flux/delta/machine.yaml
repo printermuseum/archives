@@ -1,0 +1,121 @@
+id: delta
+brand: flux
+name: "Delta"
+aliases: [ "FLUX All-in-One", "Flux 3D printer" ]
+tagline: "Delta with magnetic heads to print, engrave, draw and scan; Kickstarter, 2014"
+summary: "A delta printer whose tool heads hold on with magnets. There were heads for printing, laser engraving and drawing, and it could scan. The Kickstarter opened in November 2014 and raised US$1.6 million, says the maker. Rewards were planned for July 2015. The maker wrote that by April 2016 it had shipped the printer to 64 countries. We found no count of the printers sent."
+released:
+  value: 2016
+  display: "Shipped to 64 countries by April 2016"
+  confidence: sourced
+  sources: [ about-2017 ]
+  note: "Planned for July 2015. We found no date for the first deliveries."
+price:
+  value: 499
+  display: "US$499 for the first kits on Kickstarter"
+  unit: "USD"
+  confidence: sourced
+  sources: [ threed-2014, tpi-2014 ]
+  note: "Up to US$1,999 for a version with a metal frame."
+kinematics: delta
+key_facts:
+  - value: "Ø 170 × 180"
+    label: "build volume, mm"
+  - value: "200 mW"
+    label: "engraving laser"
+  - value: "US$1.6 M"
+    label: "raised on Kickstarter"
+flags:
+  open_hardware: unknown
+  open_hardware_note: "The maker published firmware. We did not find design files."
+specs:
+  build_volume:
+    value: { x: 170, y: 170, z: 180 }
+    display: "170 mm diameter × 180 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ site-2016, threed-2014 ]
+  nozzle:
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ site-2016 ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ site-2016 ]
+    note: "PLA and others."
+  layer_height:
+    value: "0.05 to 0.3 mm"
+    confidence: sourced
+    sources: [ site-2016 ]
+  xy_resolution:
+    value: "0.02 mm"
+    confidence: sourced
+    sources: [ site-2016 ]
+  connectivity:
+    value: "USB and Wi-Fi"
+    confidence: sourced
+    sources: [ site-2016 ]
+  weight:
+    value: 5.4
+    display: "5.4 kg"
+    unit: kg
+    confidence: sourced
+    sources: [ site-2016 ]
+  footprint:
+    value: "305 × 265 × 550 mm"
+    confidence: sourced
+    sources: [ site-2016 ]
+electronics:
+  mcu:
+    value: "ATmega on the mainboard, STM32 in the tool head, and a Raspberry Pi"
+    confidence: sourced
+    sources: [ github ]
+  psu:
+    value: "110 or 220 V mains"
+    confidence: sourced
+    sources: [ site-2016 ]
+electronics_note: "Engraving head: 200 mW at 405 nm, on a circle of 170 mm. Scanner: 5 mW at 650 nm, for objects up to 140 mm across and 85 mm high."
+firmware:
+  mainboard:
+    name: "FLUX delta-mainboard"
+    confidence: sourced
+    sources: [ github ]
+workflow_note: "FLUX Studio, for Mac, Windows and Linux."
+model:
+  status: wanted
+sources:
+  - id: site-2016
+    title: "flux3dp.com (archived 8 March 2016)"
+    url: "https://web.archive.org/web/20160308062405/https://flux3dp.com/"
+    kind: manufacturer
+    date: "2016-03-08"
+    note: "Read 2026-12-25."
+  - id: about-2017
+    title: "flux3dp.com: About (archived 8 March 2017)"
+    url: "https://web.archive.org/web/20170308081426/http://flux3dp.com/about/"
+    kind: manufacturer
+    date: "2017-03-08"
+    note: "Read 2026-12-25."
+  - id: threed-2014
+    title: "3DPrint.com: FLUX passes its Kickstarter goal"
+    url: "https://3dprint.com/24317/flux-3d-printer-scanner-laser/"
+    kind: review
+    date: "2014-11-11"
+    note: "Read 2026-12-25."
+  - id: tpi-2014
+    title: "3D Printing Industry: Flux on Kickstarter"
+    url: "https://3dprintingindustry.com/news/flux-3d-printer-kickstarter-38352/"
+    kind: review
+    date: "2014-12-18"
+    note: "Read 2026-12-25."
+  - id: github
+    title: "GitHub: flux3dp/flux-delta"
+    url: "https://github.com/flux3dp/flux-delta"
+    kind: source-code
+    date: "2021-02-04"
+    note: "Read 2026-12-25."

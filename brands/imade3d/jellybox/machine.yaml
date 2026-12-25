@@ -1,0 +1,128 @@
+id: jellybox
+brand: imade3d
+name: "JellyBOX"
+aliases: [ "Jellybox", "JellyBOX Original" ]
+successor: jellybox-2
+tagline: "Clear acrylic kit held together by zip ties, for schools, 2016"
+summary: "A kit for schools with a frame of clear laser-cut acrylic panels held by zip ties. It takes four to six hours to build and can be taken apart for the next class. The wiring diagram is etched into the back panel. The maker sold it on its own site from March 2016 for US$799. We found no crowdfunding campaign."
+released:
+  value: 2016
+  display: "2016 (shipping planned from the second week of April)"
+  confidence: sourced
+  sources: [ page, hackaday ]
+price:
+  value: 799
+  display: "US$799 as a kit"
+  unit: "USD"
+  confidence: sourced
+  sources: [ page, hackaday ]
+  note: "US$949 as tested by Make in November 2016, already built."
+kinematics: cartesian-bed-y
+frame: "6 mm laser-cut acrylic, held by zip ties"
+key_facts:
+  - value: "4 to 6 hours"
+    label: "to build"
+  - value: "71.1 dB"
+    label: "loudest, measured by Make"
+flags:
+  open_hardware: partial
+  open_hardware_note: "The designs are published under CC BY-NC-SA 4.0, the maker says. That licence bars commercial use."
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 170, y: 160, z: 130 }
+        display: "170 × 160 × 130 mm"
+        sources: [ page ]
+      - value: { x: 170, y: 160, z: 150 }
+        display: "170 × 160 × 150 mm"
+        sources: [ make ]
+  bed:
+    value: "3 mm aluminium, not heated"
+    confidence: sourced
+    sources: [ page, make ]
+    note: "A heated bed was an option by November 2016."
+  bed_levelling:
+    value: "Automatic, with a proximity sensor"
+    confidence: sourced
+    sources: [ page ]
+  nozzle:
+    confidence: needs-source
+    note: "Not on the maker’s pages or in the articles we read."
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page, make ]
+  extruder:
+    value: "Quick-swap"
+    confidence: sourced
+    sources: [ page ]
+  max_hotend_temp:
+    value: 245
+    display: "245 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ make ]
+  layer_height:
+    confidence: needs-source
+    note: "The maker claims “as low as 20 microns”."
+  connectivity:
+    value: "USB and SD card"
+    confidence: sourced
+    sources: [ page ]
+  footprint:
+    value: "390 × 365 × 365 mm"
+    confidence: sourced
+    sources: [ page ]
+electronics:
+  mainboard:
+    value: "RAMPS with an Arduino"
+    confidence: sourced
+    sources: [ page ]
+  display:
+    value: "Full Graphic Smart Controller"
+    confidence: sourced
+    sources: [ page ]
+  motion:
+    value: "NEMA 17 motors; belts on X and Y, ACME screws on Z"
+    confidence: sourced
+    sources: [ page ]
+  psu:
+    value: "12 V, 8 A"
+    confidence: sourced
+    sources: [ page ]
+firmware:
+  mainboard:
+    name: "Marlin"
+    confidence: sourced
+    sources: [ make ]
+model:
+  status: wanted
+sources:
+  - id: page
+    title: "imade3d.com: Jellybox (archived 22 March 2016)"
+    url: "https://web.archive.org/web/20160322065407/http://www.imade3d.com:80/jellybox/"
+    kind: manufacturer
+    date: "2016-03-22"
+    note: "Read 2026-12-25."
+  - id: hackaday
+    title: "Hackaday: Jellybox, a STEM-oriented printer"
+    url: "https://hackaday.com/2016/03/19/mrrf-jellybox-a-stem-oriented-printer/"
+    kind: review
+    date: "2016-03-19"
+    note: "Read 2026-12-25."
+  - id: make
+    title: "Make: reviewed, Jellybox"
+    url: "https://makezine.com/products/3dprinters/jellybox/"
+    kind: review
+    date: "2016-11-07"
+    note: "Read 2026-12-25."
+  - id: faq
+    title: "imade3d.com: questions (archived 18 January 2022)"
+    url: "https://web.archive.org/web/20220118083117/https://www.imade3d.com/faq/"
+    kind: manufacturer
+    date: "2022-01-18"
+    note: "Read 2026-12-25."

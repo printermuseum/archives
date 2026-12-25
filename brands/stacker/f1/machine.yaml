@@ -1,0 +1,74 @@
+id: f1
+brand: stacker
+name: "F1"
+tagline: "Desktop printer for offices; US$290,010 on Kickstarter in 2020"
+summary: "Stacker’s first small printer, with a bed that moves forwards and back. Its safety circuits cut the heaters off without help from the firmware. The Kickstarter goal of US$100,000 was met within 24 hours, and more than 700 backers pledged US$290,010 by September 2020. The maker’s shop listed it in February 2021. We found no source for the deliveries to backers."
+released:
+  confidence: needs-source
+  note: "The campaign closed in September 2020. The maker’s shop listed the F1 in February 2021."
+price:
+  confidence: needs-source
+  note: "Not in the report or on the archived page we read."
+kinematics: cartesian-bed-y
+kinematics_note: "As pictures of the printer show."
+frame: "Rigid frame on V-slot wheels, with a damped chassis"
+key_facts:
+  - value: "US$290,010"
+    label: "raised on Kickstarter"
+  - value: "285 mm"
+    label: cube
+flags:
+  open_hardware: unknown
+  maker_closed: Maker closed
+specs:
+  build_volume:
+    value: { x: 285, y: 285, z: 285 }
+    display: "285 × 285 × 285 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ threed-f1 ]
+  bed:
+    value: "Spring steel plate with PEI and PC sheets by BuildTak"
+    confidence: sourced
+    sources: [ threed-f1 ]
+  bed_levelling:
+    value: "Automatic"
+    confidence: sourced
+    sources: [ threed-f1 ]
+  nozzle:
+    value: "Slice Engineering, vanadium-alloyed steel, quick-change"
+    confidence: sourced
+    sources: [ f1, threed-f1 ]
+  extruder:
+    value: "Four gears, with steel reduction gears"
+    confidence: sourced
+    sources: [ threed-f1 ]
+  hotend:
+    value: "Changed in seconds"
+    confidence: sourced
+    sources: [ f1 ]
+  max_hotend_temp:
+    confidence: needs-source
+    note: "A separate circuit cuts the power above 325 °C. That is not the printing limit."
+electronics:
+  psu:
+    value: "Artesyn LCM600, 600 W"
+    confidence: sourced
+    sources: [ f1, threed-f1 ]
+electronics_note: "The hot end has two temperature sensors. Extra circuits cut the heater’s power without the firmware (3DPrint.com, September 2020)."
+workflow_note: "Came with a Simplify3D licence and Repetier Server."
+model:
+  status: wanted
+sources:
+  - id: threed-f1
+    title: "3DPrint.com: Stacker funds the F1 on Kickstarter"
+    url: "https://3dprint.com/272695/stacker-successfully-funds-industrial-office-f1-3d-printer-on-kickstarter/"
+    kind: review
+    date: "2020-09-10"
+    note: "Read 2026-12-25."
+  - id: f1
+    title: "stacker3d.com: best in class reliability (archived 26 February 2021)"
+    url: "https://web.archive.org/web/20210226093109/https://stacker3d.com/best-in-class-3d-printer-reliability/"
+    kind: manufacturer
+    date: "2021-02-26"
+    note: "Read 2026-12-25."

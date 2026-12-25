@@ -1,0 +1,112 @@
+id: ibox-nano
+brand: ibox-printers
+name: "iBox Nano"
+tagline: "A 1.1 kg resin printer with an LCD, from a 2014 Kickstarter"
+summary: "A very small resin printer in clear acrylic. It hardens resin with LEDs behind an LCD, an early use of the method that low-cost resin printers took up later. A Raspberry Pi inside serves its web page over Wi-Fi, and it can run from a battery. It raised US$456,953 on Kickstarter in 2014 from more than 1,700 backers."
+released:
+  confidence: needs-source
+  note: "The shop expected it on 2 February 2015. 3D Printing Industry wrote in 2016 that the printers were delivered, with no date."
+price:
+  value: 299
+  display: "US$299 (list); US$189 to US$269 on Kickstarter"
+  unit: "USD"
+  confidence: sourced
+  sources: [ page, tpi-launch ]
+  note: "The shop showed US$299.99 in November 2014. 3DPrint.com gives the Kickstarter steps."
+kinematics: resin-vat
+process: resin-lcd
+frame: "Laser-cut clear acrylic (PMMA)"
+key_facts:
+  - value: "40 × 20 × 90"
+    label: "build volume, mm"
+  - value: "1.1 kg"
+    label: weight
+  - value: "2.7 W"
+    label: "power while printing"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 40, y: 20, z: 90 }
+    display: "40 × 20 × 90 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ page, tpi-launch, threed ]
+  xy_resolution:
+    value: 328
+    display: "328 microns"
+    unit: microns
+    confidence: sourced
+    sources: [ page, threed ]
+  screen:
+    value: "LCD that masks the light; size and pixels not given"
+    confidence: sourced
+    sources: [ tpi-launch, threed ]
+  light_source:
+    value: "UV LEDs"
+    confidence: sourced
+    sources: [ tpi-launch ]
+  layer_height:
+    value: 0.1
+    display: "0.00039 to 0.1 mm (0.39 to 100 microns)"
+    unit: mm
+    confidence: sourced
+    sources: [ page ]
+  resin:
+    value: "iBox resin or MakerJuice G+"
+    confidence: sourced
+    sources: [ page, threed ]
+  connectivity:
+    value: "Wi-Fi, from a web browser"
+    confidence: sourced
+    sources: [ page, tpi-launch ]
+  weight:
+    value: "1.1 kg"
+    confidence: sourced
+    sources: [ page ]
+    note: "The first reports said 3 lb."
+  footprint:
+    value: "85 × 110 × 235 mm"
+    confidence: sourced
+    sources: [ page ]
+electronics:
+  mainboard:
+    value: "Raspberry Pi"
+    confidence: sourced
+    sources: [ tpi-launch ]
+  psu:
+    value: "5 V; about 500 mA while printing. A battery pack was an option"
+    confidence: sourced
+    sources: [ page, tpi-launch ]
+workflow:
+  - step: "Print"
+    text: "Open the printer’s own web page over Wi-Fi and send it a model."
+    alive: true
+workflow_note: "The web page runs on the printer. We did not check it on a real one."
+model:
+  status: wanted
+sources:
+  - id: page
+    title: "iboxprinters.com: iBox Nano (archived 19 Nov 2014)"
+    url: "https://web.archive.org/web/20141119005334/http://www.iboxprinters.com:80/ibox-nano"
+    kind: manufacturer
+    date: "2014-11-19"
+    note: "Taken before the first deliveries. Read 2026-12-25."
+  - id: tpi-launch
+    title: "3D Printing Industry: Will the $299 iBox Nano be the next big thing in resin?"
+    url: "https://3dprintingindustry.com/news/ibox-nano-3d-printer-resin-36110/"
+    kind: review
+    date: "2014-11-10"
+    note: "Read 2026-12-25."
+  - id: tpi-what
+    title: "3D Printing Industry: What happened to iBox?"
+    url: "https://3dprintingindustry.com/news/what-happened-to-ibox-78397/"
+    kind: review
+    date: "2016-05-08"
+    note: "Read 2026-12-25."
+  - id: threed
+    title: "3DPrint.com: the iBox Nano on Kickstarter"
+    url: "https://3dprint.com/19667/ibox-nano-cheap-3d-printer/"
+    kind: review
+    date: "2014-10-16"
+    note: "Read 2026-12-25."

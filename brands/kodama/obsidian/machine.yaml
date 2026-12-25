@@ -1,0 +1,118 @@
+id: obsidian
+brand: kodama
+name: "Obsidian"
+tagline: "The US$99 printer that passed US$1 million on Kickstarter in 2017"
+summary: "A small printer in a rounded black or white case, with its bed on the Z axis. The basic model cost US$99, and the Plus and Deluxe added a touch screen and more. The Kickstarter opened in June 2017 and had passed US$1 million with nine days left. We found no source that says when, or if, it reached the backers."
+released:
+  confidence: needs-source
+  note: "A shop page archived in December 2020 said it would go on sale “later this year”, after the Kickstarter and pre-orders had been filled. We found no date for a first delivery."
+price:
+  value: 99
+  display: "US$99; US$250 for the Deluxe"
+  unit: "USD"
+  confidence: sourced
+  sources: [ threed-obsidian, obsidian-page ]
+  note: "The Deluxe price is from 3D Printing Industry. Kodama had announced an early price of US$49."
+variants:
+  - id: plus
+    name: "Obsidian Plus"
+    differences: "Adds a touch screen and power-loss recovery."
+    sources: [ threed-obsidian, obsidian-shop ]
+  - id: deluxe
+    name: "Obsidian Deluxe"
+    differences: "Adds a phone app, a camera and a heated bed. US$250."
+    sources: [ threed-obsidian, tpi-obsidian ]
+kinematics: cartesian-bed-z
+kinematics_note: "Seen in the maker’s pictures: the bed rides in slots at the back. 3DPrint.com calls it a “QuadRap style” printer."
+frame: "Aluminium body in black or white"
+key_facts:
+  - value: "US$99"
+    label: "basic model"
+  - value: "120 × 120 × 120"
+    label: "build volume, mm"
+  - value: "5.5 kg"
+    label: weight
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 120, y: 120, z: 120 }
+    display: "120 × 120 × 120 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ obsidian-page, threed-obsidian ]
+  bed:
+    value: "Unheated; a heated bed was a US$40 option"
+    confidence: sourced
+    sources: [ threed-obsidian ]
+  filament:
+    confidence: needs-source
+    note: "The size is not stated in the pages we read. PLA is standard, and other plastics need the heated bed."
+  max_hotend_temp:
+    value: 250
+    display: "250 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ obsidian-page ]
+    note: "Given before the campaign."
+  max_speed:
+    value: 60
+    display: "60 mm/s"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ threed-obsidian ]
+  layer_height:
+    value: 0.05
+    display: "0.05 to 0.35 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ obsidian-page ]
+  hotend:
+    value: "PTFE tube and nozzle in one piece, held by one screw"
+    confidence: sourced
+    sources: [ threed-obsidian ]
+  connectivity:
+    value: "USB; SD card and Wi-Fi as an upgrade"
+    confidence: sourced
+    sources: [ obsidian-page ]
+  weight:
+    value: "5.5 kg"
+    confidence: sourced
+    sources: [ threed-obsidian ]
+electronics:
+  display:
+    value: "3.2 in touch screen on the Plus and Deluxe"
+    confidence: sourced
+    sources: [ obsidian-page, threed-obsidian ]
+  motion:
+    value: "NEMA 17 motor"
+    confidence: sourced
+    sources: [ threed-obsidian ]
+electronics_note: "Power-loss recovery runs on the screen’s board, so the basic model does not have it. Kodama says the firmware is not its own closed one, but does not name it."
+model:
+  status: wanted
+sources:
+  - id: obsidian-page
+    title: "obsidian.kodama3d.com (archived 27 Apr 2017)"
+    url: "https://web.archive.org/web/20170427142024/https://obsidian.kodama3d.com/"
+    kind: manufacturer
+    date: "2017-04-27"
+    note: "Written before the campaign. Read 2026-12-25."
+  - id: obsidian-shop
+    title: "us.kodama3d.com: Obsidian (archived 12 Dec 2020)"
+    url: "https://web.archive.org/web/20201212020533/https://us.kodama3d.com/pages/obsidian-9723864"
+    kind: manufacturer
+    date: "2020-12-12"
+    note: "Read 2026-12-25."
+  - id: threed-obsidian
+    title: "3DPrint.com: the Obsidian passes US$1 million"
+    url: "https://3dprint.com/181505/obsidian-printer-adorn3d-jewelry/"
+    kind: review
+    date: "2017-07-19"
+    note: "Written with nine days of the campaign left. Read 2026-12-25."
+  - id: tpi-obsidian
+    title: "3D Printing Industry: Kodama exceeds its Kickstarter goal"
+    url: "https://3dprintingindustry.com/news/3d-printing-news-sliced-apple-esa-olaf-diegel-kodama-potent-rope-117557/"
+    kind: review
+    date: "2017-07-04"
+    note: "Read 2026-12-25."

@@ -1,0 +1,110 @@
+id: hidra
+brand: hellbot
+name: "Hidra"
+tagline: "Two heads that move apart (IDEX), 2021"
+summary: "A printer with two heads that move on their own. They print the same part twice, print a mirrored pair, or share one part in two materials. The larger Hidra Plus prints 300 × 300 × 350 mm."
+released:
+  confidence: needs-source
+  note: "On the maker’s site by June 2021."
+price:
+  confidence: needs-source
+  note: "Not on the pages we read."
+variants:
+  - id: plus
+    name: "Hidra Plus"
+    differences: "300 × 300 × 350 mm."
+    sources: [ hidra ]
+kinematics: cartesian-bed-y
+kinematics_note: "The bed moves forwards and back, as the maker’s pictures show. Two heads share the X beam and move apart from each other (IDEX)."
+frame: "Aluminium and folded sheet metal"
+key_facts:
+  - value: "2"
+    label: "independent heads"
+  - value: "4"
+    label: "printing modes"
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value: { x: 220, y: 220, z: 250 }
+    display: "220 × 220 × 250 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ hidra-specs, hidra ]
+  filament:
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [ hidra-specs ]
+  extruder:
+    value: "Two, direct, MK8 type"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  max_hotend_temp:
+    value: 250
+    display: "250 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  bed:
+    value: "Heated, magnetic, flexible"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  max_bed_temp:
+    value: 90
+    display: "90 °C"
+    unit: "°C"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  bed_levelling:
+    value: "By hand, guided at 5 points"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  max_speed:
+    value: 80
+    display: "80 mm/s; 50 mm/s advised"
+    unit: "mm/s"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  layer_height:
+    value: "0.1 to 0.4 mm"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  connectivity:
+    value: "Micro SD and USB"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  weight:
+    value: 13
+    display: "13 kg"
+    unit: kg
+    confidence: sourced
+    sources: [ hidra-specs ]
+electronics:
+  drivers:
+    value: "TMC2208"
+    confidence: sourced
+    sources: [ hidra ]
+  display:
+    value: "3.5 in colour touch screen"
+    confidence: sourced
+    sources: [ hidra-specs ]
+  psu:
+    value: "24 V, 14.6 A"
+    confidence: sourced
+    sources: [ hidra-specs ]
+model:
+  status: wanted
+sources:
+  - id: hidra-specs
+    title: "hellbot.xyz: Hidra specifications (archived 26 September 2021)"
+    url: "https://web.archive.org/web/20210926214302/https://hellbot.xyz/impresora3d-fdm-hidra/especificaciones-hidra/"
+    kind: manufacturer
+    date: "2021-09-26"
+    note: "In Spanish. Read 2026-12-25."
+  - id: hidra
+    title: "hellbot.xyz: Hidra"
+    url: "https://hellbot.xyz/impresora3d-fdm-hidra/"
+    kind: manufacturer
+    note: "In Spanish. Read 2026-12-25."
