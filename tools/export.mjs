@@ -366,7 +366,7 @@ function designDoc(d, { base, repo }) {
   return {
     id: d.id, title: d.title, rev: d.rev || '', licence: d.licence, credit: d.credit, source_url: d.source_url, format: d.format, route: d.route, native: d.native,
     colour: d.colour || null, colour_known: Boolean(d.colour_known), components: d.components ?? null, placeholders: d.placeholders,
-    picture: d.placeholders ? null : url(d.picture), model: d.placeholders ? null : url(d.model), model_size: d.placeholders ? null : d.model_size ?? null,
+    picture: d.placeholders === 0 ? url(d.picture) : null, model: d.placeholders === 0 ? url(d.model) : null, model_size: d.placeholders === 0 ? d.model_size ?? null : null,
     board: at(d.board), schematics: (d.schematics || []).map(at), repo,
     files: d.files.map((f) => ({ path: f.path, url: url(f.path), kind: f.kind, label: f.label, size: f.size ?? null, badge: designBadge(f, d) })),
   };

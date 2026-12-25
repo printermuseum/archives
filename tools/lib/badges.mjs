@@ -36,6 +36,7 @@ export function fileBadge(f, brand) {
 
 /** A file of a design (parts/designs.json). `official: false` marks a board somebody other than the maker changed. */
 export function designBadge(f, design) {
-  if (f.kind === 'original') return design.official === false || f.official === false ? COMMUNITY : OFFICIAL;
+  const changed = design.official === false || f.official === false || /\bchanged by\b/i.test(design.rev || '');
+  if (f.kind === 'original') return changed ? COMMUNITY : OFFICIAL;
   return f.kind === 'converted' || f.kind === 'view' ? ours() : null;
 }
