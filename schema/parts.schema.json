@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://printermuseum.xyz/schema/parts.schema.json",
-  "title": "History of parts: parts/{boards,hotends,extruders,accessories}/{maker}.yaml",
+  "title": "History of parts: parts/{boards,drivers,hotends,extruders,accessories}/{maker}.yaml",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -107,8 +107,8 @@
                 },
                 "part": {
                   "type": "string",
-                  "pattern": "^[a-z0-9-]+/[a-z0-9.-]+$",
-                  "description": "maker/id in the same folder, when it has an entry"
+                  "pattern": "^([a-z]+/)?[a-z0-9-]+/[a-z0-9.-]+$",
+                  "description": "maker/id in the same folder, or kind/maker/id in another one, when it has an entry"
                 },
                 "note": {
                   "type": "string"

@@ -183,7 +183,7 @@ A pull request is even better: read [AGENTS.md](${repo}/blob/main/AGENTS.md) and
 
 ## Parts
 
-Each board, hotend, extruder and accessory also has its own page: \`${site}/parts/<kind>/<maker>/<part>/index.md\`. Boards with published design files list them there.
+Each board, stepper driver, hotend, extruder and accessory also has its own page: \`${site}/parts/<kind>/<maker>/<part>/index.md\`. Boards with published design files list them there.
 
 ${kinds.map(([k, t, n]) => `- [${t}](${site}/parts/${k}/index.md): ${n}, oldest first`).join('\n')}
 

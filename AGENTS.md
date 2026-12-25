@@ -22,7 +22,7 @@ node tools/cad-report.mjs <file.step>                 # measure CAD
 - `brands/<brand>/<printer>/machine.yaml`: facts, as sold. Example: `brands/printrbot/simple-pro/`.
 - `brands/<brand>/<printer>/files.yaml`: firmware, manuals, CAD, each with licence and origin.
 - `brands/<brand>/<printer>/mods/`: changes people made. Never mix them into `machine.yaml`.
-- `parts/{boards,hotends,extruders,accessories}/<maker>.yaml`: the history of parts and accessories. A picture is
+- `parts/{boards,drivers,hotends,extruders,accessories}/<maker>.yaml`: the history of parts and accessories. A picture is
   `parts/<kind>/photos/<maker>-<id>.jpg|png|webp`.
 - Schemas: `schema/`. Field names: `schema/fields.yaml`.
 

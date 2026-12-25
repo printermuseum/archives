@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { ROOT, loadAll, loadParts, partPhoto, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
+import { ROOT, loadAll, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
 import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
 import { loadDesigns } from './lib/designs.mjs';
 import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL } from './lib/badges.mjs';
@@ -279,8 +279,8 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   const parts = partFiles.flatMap((f) => f.data.parts.map((p) => ({
     kind: f.kind, key: `${f.kind}/${f.maker}/${p.id}`, name: p.name, maker: f.data.maker, aliases: p.aliases || [], designer: p.designer || null, summary: p.summary,
     released: p.released || null, known_by: p.released ? null : p.known_by || null, released_note: p.released_note || null, ended: p.ended || null, year: Number((p.released || p.known_by || '').slice(0, 4)) || null,
-    based_on: (p.based_on || []).map((b) => ({ name: b.name, part: partKeys.has(`${f.kind}/${b.part}`) ? `${f.kind}/${b.part}` : null, note: b.note || null })),
-    led_to: partFiles.filter((x) => x.kind === f.kind).flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part === `${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
+    based_on: (p.based_on || []).map((b) => ({ name: b.name, part: b.part && partKeys.has(partRef(f.kind, b.part)) ? partRef(f.kind, b.part) : null, note: b.note || null })),
+    led_to: partFiles.flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part && partRef(x.kind, b.part) === `${f.kind}/${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
     facts: (p.facts || []).map(({ label, value }) => ({ label, value })), open: p.open || null, licence: p.licence || null, files: (p.files || []).map((x) => ({ ...x, badge: fromMaker(x.url, brandOf.get(f.maker)) ? OFFICIAL : null })),
     designs: designsOf(`${f.kind}/${f.maker}/${p.id}`),
     group: p.group || null, software: p.software || [],

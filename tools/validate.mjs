@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { ROOT, BRANDS_DIR, loadAll, loadParts, readYaml, rel, PART_KINDS } from './lib/data.mjs';
+import { ROOT, BRANDS_DIR, loadAll, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
 import { loadDesigns, designProblems, DESIGNS_FILE } from './lib/designs.mjs';
 
 export const LIMITS = {
@@ -192,7 +192,7 @@ export function partProblems(parts, machineIndex) {
       if (f.kind !== 'accessories' && p.group) say('group is for accessories only');
       seen.add(p.id);
       for (const id of [...(p.sources || []), ...(p.based_on || []).flatMap((b) => b.sources || []), ...(p.facts || []).flatMap((x) => x.sources || [])]) if (!ids.has(id)) say(`unknown source "${id}"`);
-      for (const b of p.based_on || []) if (b.part && !keys.has(`${f.kind}/${b.part}`)) say(`based_on "${b.part}" has no entry yet`, true);
+      for (const b of p.based_on || []) if (b.part && !keys.has(partRef(f.kind, b.part))) say(`based_on "${b.part}" has no entry yet`, true);
       for (const m of p.used_in || []) if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(m) && !machineIndex.has(m)) say(`used_in "${m}" has no page yet`, true);
     }
   }
