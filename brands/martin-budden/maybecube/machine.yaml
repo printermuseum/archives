@@ -1,0 +1,132 @@
+id: maybecube
+brand: martin-budden
+name: MaybeCube
+aliases: [MC350, MC300]
+tagline: A CoreXY printer in several sizes, larger sibling of the BabyCube
+summary: 'A CoreXY printer by Martin Budden, larger than the BabyCube and with an aluminium frame. The number in the
+  name is the length of the profiles: MC350 is the standard, and MC300, MC250 and MC400 are other sizes. Martin Budden
+  built the MC300. Power supply, boards and motors are inside the frame, and it can be closed with panels. The bed
+  hangs on one side. The parts for the MC300 cost about £430. The pages of the project do not agree on how much the
+  MC350 can print.'
+variants:
+- id: mc350
+  name: MC350
+  differences: The standard size.
+  sources: [mc]
+- id: mc300
+  name: MC300
+  differences: 185 × 185 × 200 mm. The one that Martin Budden built.
+  sources: [mc]
+- id: mc400
+  name: MC400
+  differences: 275 × 275 × 285 mm.
+  sources: [mc]
+- id: mc250
+  name: MC250
+  differences: Only a concept.
+  sources: [mc]
+released:
+  value: '2021-04-27'
+  display: 27 April 2021 (repository started)
+  confidence: sourced
+  sources: [mc]
+price:
+  value: 430
+  display: About £430 for the parts of the MC300
+  confidence: sourced
+  sources: [mc]
+  note: With an E3D hotend. About £400 with a copy. The MC350 is slightly more. Without filament.
+kinematics: corexy
+frame: 2040 aluminium profiles with hidden joints
+key_facts:
+- value: 225 mm
+  label: square print area, MC350
+- value: '4'
+  label: sizes
+- value: £430
+  label: parts of the MC300
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC-SA 4.0: not for commercial use. Designed by Martin Budden.'
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+    - value: {x: 225, y: 225, z: 200}
+      display: 225 × 225 × 200 mm
+      sources: [mc]
+      note: Start of the read me file.
+    - value: {x: 225, y: 225, z: 235}
+      display: 225 × 225 × 235 mm
+      sources: [mc]
+      note: Table of sizes.
+    - value: {x: 226, y: 210, z: 240}
+      display: 226 × 210 × 240 mm
+      sources: [mc]
+      note: Table that compares printers.
+    note: For the MC350. All three are in the same read me file.
+  bed:
+    value: Voron Trident plate for 250 mm with a 200 × 200 mm silicone heater
+    confidence: sourced
+    sources: [mb]
+  extruder:
+    value: Smart Orbiter V3, direct drive
+    confidence: sourced
+    sources: [mb]
+  hotend:
+    value: Part of the Smart Orbiter V3
+    confidence: sourced
+    sources: [mb]
+  footprint:
+    unit: mm
+    confidence: disputed
+    values:
+    - value: {width: 405, depth: 475, height: 415}
+      display: 405 × 475 × 415 mm
+      sources: [mc]
+      note: Start of the read me file.
+    - value: {width: 390, depth: 390, height: 470}
+      display: 390 × 390 × 470 mm
+      sources: [mc]
+      note: Table of sizes.
+    note: For the MC350.
+electronics:
+  mainboard:
+    value: BigTreeTech Manta M8P V2.0
+    confidence: sourced
+    sources: [mb]
+    note: Written as Manta 8MP in the parts list.
+  motion:
+    value: MGN12 linear rails on X and Y, 12 mm rods on Z; Z motor with built-in leadscrew
+    confidence: sourced
+    sources: [mb]
+  psu:
+    value: NIUGUY CB-500W-24V
+    confidence: sourced
+    sources: [mb]
+firmware:
+  mainboard:
+    name: Marlin or Klipper
+    config: In the repository, in documents
+    confidence: sourced
+    sources: [mc]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: OpenSCAD and STL files are in the repository.
+sources:
+- id: mc
+  title: 'GitHub: martinbudden/MaybeCube'
+  url: 'https://github.com/martinbudden/MaybeCube'
+  kind: source-code
+  date: '2024-09-24'
+  note: Read me file, licence and list of files. Started on 27 April 2021. Read 24 December 2026.
+- id: mb
+  title: 'MaybeCube MC350: assembly instructions and parts list'
+  url: 'https://github.com/martinbudden/MaybeCube/blob/main/MC350/readme.md'
+  kind: manufacturer
+  note: Read 24 December 2026.

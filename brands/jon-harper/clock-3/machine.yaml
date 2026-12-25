@@ -1,0 +1,119 @@
+id: clock-3
+brand: jon-harper
+name: Clock-3
+aliases: [Clock 3]
+tagline: An insulated CoreXY printer with its motors outside
+summary: A closed CoreXY printer by Jon Harper for plastics such as ABS. Foam panels keep the heat in, up to 60 °C.
+  The motors and boards are outside the hot space. Air goes through a HEPA and a carbon filter. The bed is the stock
+  heated bed of a Creality CR-10, and most other parts are common ones too. It first printed on 21 December 2021. The
+  files stopped at a test version, 0.4.5, and Jon Harper halted the work because the CAD file had become too tangled.
+released:
+  value: '2021-12-13'
+  display: 13 December 2021 (repository started)
+  confidence: sourced
+  sources: [ck]
+discontinued:
+  value: '2022'
+  display: 2022 (development halted)
+  confidence: sourced
+  sources: [ck]
+  note: The last change in the repository is of 4 November 2022.
+price:
+  confidence: needs-source
+  note: The parts list has no prices. The questions page says there is no kit.
+kinematics: corexy
+frame: 2020 aluminium profiles with foam panels
+key_facts:
+- value: 300 × 300 × 350
+  label: mm
+- value: 60 °C
+  label: inside, at most
+- value: Outside
+  label: motors and boards
+flags:
+  open_hardware: partial
+  open_hardware_note: GPL-3.0. The CAD model was not published. Designed by Jon Harper.
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 350}
+    display: 300 × 300 × 350 mm
+    unit: mm
+    confidence: sourced
+    sources: [cd]
+  bed:
+    value: Heated bed of the Creality CR-10, 310 × 310 mm, with a magnetic steel sheet
+    confidence: sourced
+    sources: [cd]
+  bed_levelling:
+    value: BLTouch and two Z motors
+    confidence: sourced
+    sources: [cd]
+  extruder:
+    value: BMG, direct drive
+    confidence: sourced
+    sources: [cd]
+  hotend:
+    value: E3D V6 or a compatible one
+    confidence: sourced
+    sources: [cd]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [cd]
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [cd]
+  footprint:
+    value: {width: 640, depth: 675, height: 875}
+    display: 640 × 675 × 875 mm
+    unit: mm
+    confidence: sourced
+    sources: [cd]
+electronics:
+  mainboard:
+    value: BigTreeTech Octopus V1.1 and Raspberry Pi 4B
+    confidence: sourced
+    sources: [cd]
+  display:
+    value: Mini 12864
+    confidence: sourced
+    sources: [cd]
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources: [cd]
+  motion:
+    value: MGN12 linear rails; two Tr8×4 leadscrews on Z
+    confidence: sourced
+    sources: [ck, cd]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [cd]
+    note: On MainsailOS.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: Only STL files were published.
+sources:
+- id: ck
+  title: 'GitHub: jon-harper/clock-3'
+  url: 'https://github.com/jon-harper/clock-3'
+  kind: source-code
+  date: '2022-11-04'
+  note: Read me file, licence and list of files. Started on 13 December 2021. Read 24 December 2026.
+- id: cd
+  title: 'Clock 3 documentation: features'
+  url: 'https://jon-harper.github.io/clock-3/'
+  kind: manufacturer
+  date: '2022-04-11'
+  note: Read in the repository, in docs/about. Features, goals and questions. Read 24 December 2026.

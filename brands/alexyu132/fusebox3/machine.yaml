@@ -1,0 +1,78 @@
+id: fusebox3
+brand: alexyu132
+name: FuseBox3
+tagline: The FuseBox with linear rails and a belt-driven bed
+summary: The third FuseBox by alexyu132, made for faster printing at a higher price than the older ones. All parts can
+  still be bought ready-made. The head runs on linear rails. The bed has steel rods at both sides, and one motor lifts
+  it with two belts at a ratio of 4 to 1. The motors moved to the back, so the frame is narrower than that of the
+  FuseBox2R while the bed is larger. The read me file says that it is still being developed; the last change was in
+  February 2024.
+released:
+  value: '2020-02-20'
+  display: 20 February 2020 (repository started)
+  confidence: sourced
+  sources: [f3]
+price:
+  confidence: needs-source
+  note: The parts list has no prices.
+predecessor: fusebox2
+kinematics: corexy
+frame: 2020 aluminium profiles
+key_facts:
+- value: 235 mm
+  label: cube
+- value: '4:1'
+  label: belt drive for the bed
+- value: 350 × 372 × 427
+  label: mm frame
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. Designed by alexyu132.
+specs:
+  build_volume:
+    value: {x: 235, y: 235, z: 235}
+    display: 235 × 235 × 235 mm
+    unit: mm
+    confidence: sourced
+    sources: [f3]
+    note: Called the safe build area. The axes can travel 238 mm.
+  extruder:
+    value: Bowden
+    confidence: sourced
+    sources: [f3]
+  hotend:
+    value: E3D V6 type
+    confidence: sourced
+    sources: [f3]
+  footprint:
+    value: {width: 350, depth: 372, height: 427}
+    display: 350 × 372 × 427 mm
+    unit: mm
+    confidence: sourced
+    sources: [f3]
+    note: The frame.
+electronics:
+  motion:
+    value: MGN9 linear rails on Y, one MGN12 on X, 8 mm rods and belts on Z
+    confidence: sourced
+    sources: [f3, f3b]
+    note: The list of specifications also says dual leadscrew. The text describes a drive with belts only.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STL files are in the repository.
+sources:
+- id: f3
+  title: 'GitHub: alexyu132/fusebox3'
+  url: 'https://github.com/alexyu132/fusebox3'
+  kind: source-code
+  date: '2024-02-02'
+  note: Read me file, licence and list of files. Started on 20 February 2020. Read 24 December 2026.
+- id: f3b
+  title: FuseBox3 parts list
+  url: 'https://github.com/alexyu132/fusebox3/blob/master/documentation/BOM.md'
+  kind: manufacturer
+  note: Read 24 December 2026.

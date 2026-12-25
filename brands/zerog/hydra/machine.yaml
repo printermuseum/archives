@@ -1,0 +1,98 @@
+id: hydra
+brand: zerog
+name: Hydra
+aliases: [ZeroG Hydra]
+tagline: A three-point bed for the Ender 5 and the Mercury One.1
+summary: A bed system by ZeroG, not a whole printer. It replaces the bed lift of a Creality Ender 5, 5 Pro or 5 Plus,
+  and is made to go with the Mercury One.1. Three arms on linear rails each have their own motor and leadscrew, so the
+  printer can level the bed itself. The bed is a thick aluminium plate. The first files came out in May 2022. Shops
+  sell kits; ZeroG says it does not own them.
+variants:
+- id: pro
+  name: Ender 5 and 5 Pro size
+  differences: 255 or 275 mm bed, 400 mm rails.
+  sources: [bomh, bedh]
+- id: plus
+  name: Ender 5 Plus size
+  differences: 377 × 370 mm bed, 500 mm rails. There is a drawing for 410 mm too.
+  sources: [bomh, bedh]
+released:
+  value: '2022-05-22'
+  display: 22 May 2022 (first files)
+  confidence: sourced
+  sources: [gd]
+  note: The FAQ still called it an alpha version.
+price:
+  confidence: needs-source
+  note: The pages that were read give no price.
+built_on:
+  relation: derived
+  name: Creality Ender 5
+  machine: creality/ender-5
+  note: Uses the frame of an Ender 5, 5 Pro or 5 Plus.
+  sources: [bomh]
+kinematics: corexy
+kinematics_note: As part of a Mercury One.1. Hydra itself only moves the bed up and down.
+frame: Frame of the Ender 5, with one more 2020 profile
+key_facts:
+- value: '3'
+  label: motors for the bed
+- value: 8–10 mm
+  label: bed plate
+- value: '2'
+  label: sizes
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC-SA 4.0: not for commercial use. Designed by ZeroG.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The documentation gives bed sizes, not the printed volume.
+  bed:
+    value: Aluminium plate, 255 × 255, 275 × 275 or 377 × 370 mm, with a heater mat and a solid state relay
+    confidence: sourced
+    sources: [bomh, bedh]
+    note: ZeroG recommends a plate 8 to 10 mm thick.
+  bed_levelling:
+    value: Three points, each with its own motor
+    confidence: sourced
+    sources: [faq, bomh]
+electronics:
+  motion:
+    value: Three MGN12 rails, three TR8 leadscrews and three NEMA 17 motors for the bed
+    confidence: sourced
+    sources: [bomh]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+workflow_note: Hydra is part of a printer; the slicer is the one used with that printer.
+model:
+  status: wanted
+  note: CAD for both sizes is in the repository.
+sources:
+- id: gd
+  title: 'GitHub: ZeroGDesign/docs'
+  url: 'https://github.com/ZeroGDesign/docs'
+  kind: source-code
+  date: '2024-06-29'
+  note: List of changes. Started on 22 October 2021. The first Hydra files and instructions came on 22 May 2022. Read
+    24 December 2026.
+- id: faq
+  title: 'ZeroG docs: questions'
+  url: 'https://github.com/ZeroGDesign/docs/blob/dc8f6b2bcd8e4f90dd403626079e40d5c450bfcb/docs/pages/menu/menu_faq.md'
+  kind: manufacturer
+  date: '2024-06-29'
+  note: Copy of the site in its repository. Read 24 December 2026.
+- id: bomh
+  title: 'ZeroG docs: Hydra bill of material'
+  url: 'https://github.com/ZeroGDesign/docs/blob/dc8f6b2bcd8e4f90dd403626079e40d5c450bfcb/docs/pages/manual/build/Hydra/bill_of_material.md'
+  kind: manufacturer
+  date: '2024-06-29'
+  note: Read 24 December 2026.
+- id: bedh
+  title: 'ZeroG docs: Hydra heated bed drawings'
+  url: 'https://github.com/ZeroGDesign/docs/blob/dc8f6b2bcd8e4f90dd403626079e40d5c450bfcb/docs/pages/manual/build/Hydra/bed_drawings.md'
+  kind: manufacturer
+  date: '2024-06-29'
+  note: Read 24 December 2026.

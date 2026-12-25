@@ -1,0 +1,149 @@
+id: delta-flyer
+brand: rolohaun
+name: Delta Flyer
+aliases: [Delta Flyer Refit]
+tagline: A small delta kit by Rolohaun, Kanrog and LDO, 2025
+summary: A small delta printer by Rolohaun and Kanrog, sold as a kit by LDO Motors. Three carriages run on linear
+  rails and hold the head with carbon fibre arms that the builder glues. The bed is 150 mm wide. It prints a round
+  area of 115 mm. The kit has all but the printed parts. Switches made of light, not contacts, find the ends of the
+  rails. The site was started in October 2025.
+released:
+  value: '2025-10'
+  display: October 2025 (documentation started)
+  confidence: sourced
+  sources: [kd, ldb]
+  note: LDO's page with the contents of the kit has the number 2510.
+price:
+  value: 389.99
+  display: US$389.99 for the kit
+  confidence: sourced
+  sources: [kbd]
+  note: KB3D, on 24 December 2026. Without printed parts.
+kinematics: delta
+frame: Three 2020 aluminium profiles of 350 mm, with printed ends and polycarbonate side panels
+key_facts:
+- value: 115 mm
+  label: round print area
+- value: 180 mm/s
+  label: speed
+- value: US$389.99
+  label: kit
+flags:
+  open_hardware: unknown
+  open_hardware_note: 'The STL files are free to download, says the project. Their licence was not found: Printables
+    could not be read. Designed by Rolohaun and Kanrog.'
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+    - value: {x: 115, y: 115, z: 110}
+      display: 115 mm round, 110 mm high
+      sources: [lmd]
+      note: LDO.
+    - value: {x: 115, y: 115, z: 115}
+      display: 115 mm round, 115 mm high
+      sources: [kbd]
+      note: KB3D, a shop.
+  bed_levelling:
+    value: By hand
+    confidence: sourced
+    sources: [lmd]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources: [lmd]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [lmd]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [lmd]
+  max_bed_temp:
+    value: 105
+    display: 105 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [lmd]
+  max_speed:
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [lmd]
+  bed:
+    value: Aluminium plate, 150 mm, with a polyimide heater and a textured spring steel sheet
+    confidence: sourced
+    sources: [ldb]
+  extruder:
+    value: BMG, Bowden
+    confidence: sourced
+    sources: [kd, ldb]
+  hotend:
+    value: Trianglelab TCHC TR6
+    confidence: sourced
+    sources: [ldb]
+  homing:
+    value: Optical end stops, one on each rail
+    confidence: sourced
+    sources: [ldb, kd]
+electronics:
+  mainboard:
+    value: BigTreeTech DZ01, with the computer for Klipper on it
+    confidence: sourced
+    sources: [ldb, lmd]
+  display:
+    value: None
+    confidence: sourced
+    sources: [lmd]
+  motion:
+    value: Three MGN9C linear rails of 300 mm, 6 mm belts and LDO NEMA 17 motors
+    confidence: sourced
+    sources: [ldb]
+  psu:
+    value: AC adapter
+    confidence: sourced
+    sources: [ldb]
+firmware:
+  mainboard:
+    name: Klipper
+    config: printer.cfg in the repository
+    confidence: sourced
+    sources: [kd]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code. OrcaSlicer has a profile for it.
+  alive: true
+model:
+  status: wanted
+  note: STL files are on Printables; no CAD was found.
+sources:
+- id: kd
+  title: 'GitHub: Kanrog/Delta-Flyer'
+  url: 'https://github.com/Kanrog/Delta-Flyer'
+  kind: source-code
+  date: '2026-06-06'
+  note: Read me file, home page and draft build manual. Started on 6 October 2025. Read 24 December 2026.
+- id: ldb
+  title: 'LDO documentation: Delta Flyer kit BOM'
+  url: 'https://docs.ldomotors.com/en/deltaflyer/bom-2510'
+  kind: manufacturer
+  note: Contents of the kit. Read 24 December 2026.
+- id: lmd
+  title: 'LDO Motion: Delta Flyer kit'
+  url: 'https://ldomotion.com/products/delta-flyer-kit'
+  kind: manufacturer
+  note: Specification table. Read 24 December 2026.
+- id: kbd
+  title: 'KB3D shop: LDO Delta Flyer kit'
+  url: 'https://kb-3d.com/store/shop-kits-machines/6566-ldo-delta-flyer-3d-printer-build-kit-by-rolohaun-6975415159954.html'
+  kind: listing
+  note: Read 24 December 2026.

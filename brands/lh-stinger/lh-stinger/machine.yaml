@@ -1,0 +1,152 @@
+id: lh-stinger
+brand: lh-stinger
+name: LH Stinger
+aliases: [LHS]
+tagline: A fast printer with a moving bed, made from six profiles
+summary: An open design by LH for a very fast printer with a moving bed. The frame is a cross of six thick aluminium
+  profiles. The bed runs on a light carbon fibre carriage that is pulled by two motors. The electronics are in a
+  separate box. LH gives 400 to 600 mm/s for daily printing. Builders can buy the parts from the list, or the kit by
+  FYSETC, which has other electronics and another hotend. Printed parts are not in the kit.
+variants:
+- id: self-sourced
+  name: Parts list
+  differences: 36 V motors, Octopus Pro board, Dragon HF hotend and Orbiter 2.5 extruder.
+  sources: [gs]
+- id: fysetc-rev1
+  name: FYSETC kit, revision 1
+  differences: The first kit.
+  sources: [kit]
+- id: fysetc-rev2
+  name: FYSETC kit, revision 2
+  differences: 48 V motors with TMC5160 drivers, FYSETC Spider V3.0 H7 board, Dragon UHF hotend and Sherpa Mini
+    extruder. The bed carriage comes glued and the motor shafts are longer.
+  sources: [gs, kit]
+released:
+  value: '2024-08-25'
+  display: 25 August 2024 (version 1.0)
+  confidence: sourced
+  sources: [gs]
+  note: The repository was started on 10 September 2023. The first beta is of 26 September 2023.
+price:
+  value: 699
+  display: US$699 for the FYSETC kit, revision 2
+  confidence: sourced
+  sources: [gs, sb]
+  note: With a discount code from the read me file. Without printed parts and without a Raspberry Pi.
+kinematics: cartesian-bed-y
+frame: Six aluminium T-slot profiles of the 30 series, up to 30 × 90 mm
+key_facts:
+- value: 400–600
+  label: mm/s daily printing
+- value: '6'
+  label: frame profiles
+- value: 200 × 200
+  label: mm carbon fibre bed
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC-SA 4.0: not for commercial use. Designed by LH.'
+specs:
+  build_volume:
+    value: {x: 235, y: 235, z: 200}
+    display: 235 × 235 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [gs]
+    note: The most it can do. The usual bed is 200 × 200 mm. The height is 180 to 200 mm, depending on hotend and
+      extruder (wiki).
+  bed:
+    value: Carbon fibre plate, 200 × 200 mm, with a 200 W polyimide heater; a 235 × 235 mm bed is possible
+    confidence: sourced
+    sources: [gs]
+  bed_levelling:
+    value: Two Z motors level the X axis
+    confidence: sourced
+    sources: [gs]
+  filament:
+    confidence: needs-source
+    note: The read me file does not give the filament size.
+  extruder:
+    value: LDO Orbiter 2.5, direct drive
+    confidence: sourced
+    sources: [gs]
+    note: Sherpa Mini in the FYSETC kit.
+  hotend:
+    value: Dragon HF with an extender
+    confidence: sourced
+    sources: [gs]
+    note: Dragon UHF in the FYSETC kit.
+  max_speed:
+    value: 600
+    display: 400 to 600 mm/s for daily printing
+    unit: mm/s
+    confidence: sourced
+    sources: [gs]
+    note: LH gives 1,000 mm/s as the limit of the moving parts.
+  footprint:
+    value: {width: 460, depth: 467}
+    display: 460 × 467 mm
+    unit: mm
+    confidence: sourced
+    sources: [dim]
+    note: With the 200 mm bed. 460 × 490 mm with the 235 mm bed.
+electronics:
+  mainboard:
+    value: BigTreeTech Octopus Pro 1.1
+    confidence: sourced
+    sources: [gs]
+    note: FYSETC Spider V3.0 H7 in the FYSETC kit.
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2240
+    confidence: sourced
+    sources: [gs, sb]
+    note: TMC5160 in the FYSETC kit.
+  probe:
+    value: Annex Engineering Quickdraw
+    confidence: sourced
+    sources: [gs]
+  motion:
+    value: MGN12H linear rails on all axes; two motors for Y; 9 mm belts on Y, 6 mm on the others
+    confidence: sourced
+    sources: [gs]
+  psu:
+    value: 24 V and 36 V
+    confidence: sourced
+    sources: [gs]
+    note: 24 V and 48 V in the FYSETC kit.
+firmware:
+  mainboard:
+    name: Klipper or Kalico
+    config: In the repository, in Config/Klipper_Config
+    confidence: sourced
+    sources: [gs]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and Fusion 360 files are in the repository.
+sources:
+- id: gs
+  title: 'GitHub: lhndo/LH-Stinger'
+  url: 'https://github.com/lhndo/LH-Stinger'
+  kind: source-code
+  date: '2026-09-30'
+  note: Read me file, licence, list of files and tags (R1.0B1 26 September 2023, R1.0 25 August 2024). Started on 10
+    September 2023. Read 24 December 2026.
+- id: kit
+  title: 'LH Stinger wiki: FYSETC kit'
+  url: 'https://github.com/lhndo/LH-Stinger/wiki/FYSETC-Kit'
+  kind: manufacturer
+  note: Says what changed between the two kits. Read 24 December 2026.
+- id: dim
+  title: 'LH Stinger wiki: dimensions'
+  url: 'https://github.com/lhndo/LH-Stinger/wiki/Dimensions'
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: sb
+  title: LH Stinger parts list (shared spreadsheet)
+  url: 'https://docs.google.com/spreadsheets/d/1s8ulLfThmbuy1G_40MvkXXL2oVx9PZhvpAY9hMxqYbg/'
+  kind: manufacturer
+  note: Linked from the read me file. Read 24 December 2026.

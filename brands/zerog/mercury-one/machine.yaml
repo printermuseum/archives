@@ -1,0 +1,72 @@
+id: mercury-one
+brand: zerog
+name: Mercury One
+aliases: [ZeroG Mercury One, Mercury 1]
+tagline: A CoreXY gantry for the frame of an Ender 5, 2021
+summary: A design that turns a Creality Ender 5 into a CoreXY printer. It starts from the frame of the Ender 5 and
+  adds a new gantry on linear rails. ZeroG says it was inspired by Voron. The first files were public in February 2021
+  and the release called One came in May 2021. In 2022 the Mercury One.1 took its place.
+released:
+  value: '2021-05-24'
+  display: 24 May 2021 (release One)
+  confidence: sourced
+  sources: [gm]
+  note: The repository was started on 3 February 2021. The first beta is of 10 April 2021.
+price:
+  confidence: needs-source
+  note: The FAQ gives at least US$280, but it was written for the Mercury One and the One.1 together.
+successor: mercury-one-1
+built_on:
+  relation: derived
+  name: Creality Ender 5
+  machine: creality/ender-5
+  note: Uses the frame of an Ender 5.
+  sources: [faq]
+kinematics: corexy
+frame: Aluminium frame of the Ender 5, with one 370 mm profile added
+key_facts:
+- value: CoreXY
+  label: on an Ender 5 frame
+- value: '3'
+  label: linear rails
+- value: GPL 3.0
+  label: licence
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 3.0. Designed by ZeroG.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The read me file and the FAQ give no size. The repository was read.
+electronics:
+  motion:
+    value: Three MGN12H linear rails of 300 mm
+    confidence: sourced
+    sources: [gm]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [faq]
+    note: Highly recommended by ZeroG, not required.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: A STEP file of the whole printer is in the repository.
+sources:
+- id: gm
+  title: 'GitHub: ZeroGDesign/Mercury'
+  url: 'https://github.com/ZeroGDesign/Mercury'
+  kind: source-code
+  date: '2023-09-20'
+  note: Read me file, licence, list of files, tags BETA1 (10 April 2021) and One (24 May 2021). Started on 3 February
+    2021. Read 24 December 2026.
+- id: faq
+  title: 'ZeroG docs: questions'
+  url: 'https://github.com/ZeroGDesign/docs/blob/dc8f6b2bcd8e4f90dd403626079e40d5c450bfcb/docs/pages/menu/menu_faq.md'
+  kind: manufacturer
+  date: '2024-06-29'
+  note: Copy of the site in its repository. Read 24 December 2026.

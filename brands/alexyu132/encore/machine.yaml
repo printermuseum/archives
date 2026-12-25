@@ -1,0 +1,92 @@
+id: encore
+brand: alexyu132
+name: Encore
+tagline: A small CoreXY printer with a printed body, 2026
+summary: 'A small CoreXY printer by alexyu132 with a body that is printed in full: no metal profiles and no machined
+  parts of its own. alexyu132 says the whole printer is slightly smaller than a Voron 0, with a footprint like that of
+  a filament box. The parts fit on a 225 mm bed. The head, the Z axis and the outer panels can be taken off one by
+  one. It uses the bed of a Voron 0 and a hotend like that of the Bambu Lab X1 and P1. The build guide was not
+  finished when we read it.'
+released:
+  value: '2026-05-22'
+  display: 22 May 2026 (first files)
+  confidence: sourced
+  sources: [en]
+price:
+  confidence: needs-source
+  note: The parts list has no prices.
+kinematics: corexy
+frame: Printed; no metal profiles
+key_facts:
+- value: 120 mm
+  label: cube
+- value: '0'
+  label: metal profiles
+- value: 219 × 221 × 262
+  label: mm body
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. Designed by alexyu132.
+specs:
+  build_volume:
+    value: {x: 120, y: 120, z: 120}
+    display: About 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources: [en]
+  bed:
+    value: Heated bed of the Voron 0, with a magnetic PEI sheet
+    confidence: sourced
+    sources: [enb]
+  bed_levelling:
+    value: By hand, three screws
+    confidence: sourced
+    sources: [enb]
+  extruder:
+    value: Bowden, for example a BMG
+    confidence: sourced
+    sources: [enb, en]
+  hotend:
+    value: Bambu Lab X1 or P1 hotend, or a copy
+    confidence: sourced
+    sources: [enb]
+  footprint:
+    value: {width: 219, depth: 221, height: 262}
+    display: 219 × 221 × 262 mm
+    unit: mm
+    confidence: sourced
+    sources: [en]
+    note: The body, without the Bowden parts.
+electronics:
+  mainboard:
+    value: Any board with the outline of the Ender 3 board
+    confidence: sourced
+    sources: [enb]
+    note: alexyu132 uses a Mellow Fly E3 Pro V3.
+  motion:
+    value: MGN9C linear rails on X and Y; 8 mm rods and a leadscrew on Z
+    confidence: sourced
+    sources: [en, enb]
+  psu:
+    value: 24 V, 6 A
+    confidence: sourced
+    sources: [enb]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STL files are in the repository.
+sources:
+- id: en
+  title: 'GitHub: alexyu132/encore'
+  url: 'https://github.com/alexyu132/encore'
+  kind: source-code
+  date: '2026-05-22'
+  note: Read me file, licence and list of files. Read 24 December 2026.
+- id: enb
+  title: Encore parts list
+  url: 'https://github.com/alexyu132/encore/blob/main/documentation/BOM.md'
+  kind: manufacturer
+  note: Read 24 December 2026.

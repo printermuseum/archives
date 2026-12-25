@@ -1,0 +1,59 @@
+id: rook-2020-scalable
+brand: rolohaun
+name: Rook 2020 Scalable
+tagline: Kanrog's Rook 2020 that can be any size
+summary: A changed version of the Rook 2020 by Rolohaun, made by Kanrog. The builder chooses the size; a calculator
+  gives the lengths of profiles and rails. Three belts lift the bed. It uses the parts list of the Rook 2020 and some
+  more hardware. The first files came out in May 2023. The read me file says that the full parts list still had to be
+  tested.
+released:
+  value: '2023-05-15'
+  display: 15 May 2023 (repository started)
+  confidence: sourced
+  sources: [ks]
+price:
+  confidence: needs-source
+  note: The read me file gives no price.
+built_on:
+  relation: derived
+  name: Rolohaun Rook 2020
+  note: Same parts list with more hardware.
+  sources: [ks]
+kinematics: corexy
+kinematics_note: From the Rook, which the designer calls CoreXY. The read me file of this version does not say so.
+frame: 2020 aluminium profile, 150 mm longer than the bed is wide
+key_facts:
+- value: any
+  label: size
+- value: '3'
+  label: belts for the bed
+- value: CC0
+  label: licence
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC0: anyone may use it for anything. Designed by Kanrog after Rolohaun''s Rook 2020.'
+specs:
+  build_volume:
+    value: Chosen by the builder
+    confidence: sourced
+    sources: [ks]
+    note: 'Example in the read me file: 350 mm profiles and 300 mm uprights give 200 × 200 × 200 mm.'
+electronics:
+  motion:
+    value: MGN9C linear rails on X and Z, MGN12C on Y; three belts on Z
+    confidence: sourced
+    sources: [ks]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP files are in the repository.
+sources:
+- id: ks
+  title: 'GitHub: Kanrog/Rook-2020-Scalable'
+  url: 'https://github.com/Kanrog/Rook-2020-Scalable'
+  kind: source-code
+  date: '2024-03-19'
+  note: Read me file, licence and list of files. Started on 15 May 2023. Read 24 December 2026.

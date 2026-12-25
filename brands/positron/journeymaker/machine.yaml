@@ -1,0 +1,110 @@
+id: journeymaker
+brand: positron
+name: JourneyMaker
+aliases: [JourneyMaker-Positron]
+tagline: A Positron with fewer machined parts, by Voxolite
+summary: 'A Positron by mcfazio2001, who sells the machined parts for it as Voxolite. It joins the Positron V3 and the
+  Positron LT: some parts are machined, but fewer than on the V3, and it has the leadscrew, the toothed belts and the
+  built-in power supply of the LT. The extruder is new. It folds up like the others. The files of version 2.3 were
+  shared in March 2024.'
+released:
+  value: '2024-03-30'
+  display: 30 March 2024 (first files, version 2.3)
+  confidence: sourced
+  sources: [jm]
+price:
+  value: 526.76
+  display: About US$527 for the parts
+  confidence: sourced
+  sources: [jb]
+  note: Total of the parts list, without shipping and tools.
+built_on:
+  relation: derived
+  name: Positron V3
+  machine: positron/v3
+  note: Many changes come from the Positron LT.
+  sources: [jm]
+kinematics: corexy
+kinematics_note: The hotend is under the bed and prints upward.
+frame: Machined parts by Voxolite and printed parts
+key_facts:
+- value: 180 × 180 × 173
+  label: mm
+- value: 2.6 kg
+  label: at the lightest
+- value: US$527
+  label: parts
+flags:
+  open_hardware: full
+  open_hardware_note: GPL licence file; the read me file adds non-commercial use only. Designed by mcfazio2001
+    (Voxolite) from the V3 by Kralyn and the LT by Audiotronix.
+specs:
+  build_volume:
+    value: {x: 180, y: 180, z: 173}
+    display: 180 × 180 × 173 mm
+    unit: mm
+    confidence: sourced
+    sources: [jm]
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [jm]
+  max_bed_temp:
+    value: 100
+    display: 80 to 100 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [jm]
+  max_speed:
+    value: 250
+    display: 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [jm]
+    note: 'The read me file adds: not limited to. 350 mm/s for travel.'
+  weight:
+    value: 2.6
+    display: 2.6 to 3 kg, with the power supply
+    unit: kg
+    confidence: sourced
+    sources: [jm]
+  footprint:
+    value: {width: 200, depth: 200}
+    display: About 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [jm]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Pico and Raspberry Pi Zero 2 W
+    confidence: sourced
+    sources: [jm, jb]
+  motion:
+    value: Linear rails MGN12C, MGN9C and MGW9C; 3 mm GT2 belts on X and Y; leadscrew on Z; three 17HS08-1004S motors
+    confidence: sourced
+    sources: [jm, jb]
+  psu:
+    value: Mean Well EPP-200-24, 24 V and 200 W, inside the printer
+    confidence: sourced
+    sources: [jm, jb]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP files of the whole printer are in the repository.
+sources:
+- id: jm
+  title: 'GitHub: mcfazio2001/JourneyMaker-Positron'
+  url: 'https://github.com/mcfazio2001/JourneyMaker-Positron'
+  kind: source-code
+  date: '2026-04-02'
+  note: Read me file, licence and list of files. First files on 30 March 2024, version 2.3. Read 24 December 2026.
+- id: jb
+  title: JourneyMaker parts list (spreadsheet in the repository)
+  url: 'https://github.com/mcfazio2001/JourneyMaker-Positron'
+  kind: manufacturer
+  note: The file JourneyMaker BOM (Voxolite.com).xlsx. Read 24 December 2026.

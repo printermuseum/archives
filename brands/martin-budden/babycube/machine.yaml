@@ -1,0 +1,123 @@
+id: babycube
+brand: martin-budden
+name: BabyCube
+aliases: [BC200]
+tagline: A 20 cm CoreXY cube with a printed frame
+summary: A small CoreXY printer by Martin Budden. The frame is printed, and all its parts fit on the bed of an Ender
+  3. The power supply, boards and motors sit inside a cube of about 20 cm. The head runs on linear rails; the bed on
+  two steel rods. The design uses a 100 mm heated bed and prints a little more than 90 × 80 × 60 mm. The parts cost
+  about £290 in May 2021. The guide shows every step. A version with a carbon fibre frame was begun but is marked as
+  work in progress.
+variants:
+- id: bc200
+  name: BC200
+  differences: The standard version, with a 100 mm bed.
+  sources: [bc]
+- id: bed-120
+  name: 120 mm bed
+  differences: The same printer with a 120 mm print plate.
+  sources: [bc]
+- id: bc220cf
+  name: BC220CF
+  differences: Carbon fibre frame. Work in progress.
+  sources: [bc]
+released:
+  value: '2021-04-27'
+  display: 27 April 2021 (repository started)
+  confidence: sourced
+  sources: [bc]
+price:
+  value: 290
+  display: About £290 for the parts, May 2021
+  confidence: sourced
+  sources: [bc]
+  note: With an E3D hotend. About £250 with a copy. Without filament.
+kinematics: corexy
+frame: Printed, with an aluminium base plate
+key_facts:
+- value: 20 cm
+  label: cube
+- value: 90 × 80 × 60
+  label: mm print space
+- value: £290
+  label: parts in 2021
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC-SA 4.0: not for commercial use. Designed by Martin Budden.'
+specs:
+  build_volume:
+    value: {x: 90, y: 80, z: 60}
+    display: Just over 90 × 80 × 60 mm
+    unit: mm
+    confidence: sourced
+    sources: [bc]
+  bed:
+    value: OpenBuilds heated bed, 100 × 100 mm
+    confidence: sourced
+    sources: [bb, bc]
+  extruder:
+    value: MK10 dual pulley, Bowden
+    confidence: sourced
+    sources: [bb, bc]
+  hotend:
+    value: E3D V6
+    confidence: sourced
+    sources: [bc]
+  homing:
+    value: Without switches, on all axes
+    confidence: sourced
+    sources: [bc]
+  footprint:
+    value: {width: 220, depth: 204, height: 203}
+    display: 220 × 204 × 203 mm
+    unit: mm
+    confidence: sourced
+    sources: [bc]
+    note: 'The cube. With display, extruder and feet: 248 × 272 × 211 mm.'
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V2.0
+    confidence: sourced
+    sources: [bb, bc]
+  drivers:
+    value: tmc2209
+    display: TMC2209
+    confidence: sourced
+    sources: [bc]
+  display:
+    value: BigTreeTech TFT35 V3.0
+    confidence: sourced
+    sources: [bb, bc]
+  motion:
+    value: MGN9 linear rails on X and Y, rods on Z; NEMA 14 motors for X and Y, NEMA 17 for Z and extruder
+    confidence: sourced
+    sources: [bc, bb]
+  psu:
+    value: 120 W power brick, inside the frame
+    confidence: sourced
+    sources: [bb, bc]
+firmware:
+  mainboard:
+    name: Marlin or Klipper
+    config: In the repository, in documents
+    confidence: sourced
+    sources: [bc]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: OpenSCAD and STL files are in the repository.
+sources:
+- id: bc
+  title: 'GitHub: martinbudden/BabyCube'
+  url: 'https://github.com/martinbudden/BabyCube'
+  kind: source-code
+  date: '2024-11-06'
+  note: Read me file, licence and list of files. Started on 27 April 2021. Read 24 December 2026.
+- id: bb
+  title: 'BabyCube BC200: assembly instructions and parts list'
+  url: 'https://github.com/martinbudden/BabyCube/blob/main/BC200/readme.md'
+  kind: manufacturer
+  note: Read 24 December 2026.

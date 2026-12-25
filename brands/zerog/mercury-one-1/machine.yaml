@@ -1,0 +1,146 @@
+id: mercury-one-1
+brand: zerog
+name: Mercury One.1
+aliases: [Mercury 1.1, M1.1]
+tagline: The second CoreXY conversion for the Ender 5
+summary: The second CoreXY gantry by ZeroG for the frame of a Creality Ender 5, 5 Pro or 5 Plus. It has new stepper
+  towers, front towers and X joints, and takes the EVA 2.4 print head. The builder keeps the frame and buys two
+  motors, rails, belts and a hotend. Shops such as Fabreeko, 3DO and West3D sell kits; ZeroG says it does not own
+  them. It can also go into ZeroG's own frame, the Nebula.
+variants:
+- id: pro
+  name: Ender 5 and 5 Pro size
+  differences: 370 mm X profile and three 330 mm rails.
+  sources: [bom1]
+- id: plus
+  name: Ender 5 Plus size
+  differences: 500 mm X profile and three 450 mm rails.
+  sources: [bom1]
+- id: light
+  name: Lightweight gantry
+  differences: A lighter X profile, by choice. It only works with the rail on top.
+  sources: [ch1, bomn]
+released:
+  value: '2022-08'
+  display: August 2022 (files on the site)
+  confidence: sourced
+  sources: [gm, gd]
+  note: Its folder in the documentation repository has files from April 2022.
+price:
+  value: 280
+  display: From about US$280
+  confidence: sourced
+  sources: [faq]
+  note: ZeroG's own guess for the parts, without the Ender 5. It depends on where they are bought.
+predecessor: mercury-one
+built_on:
+  relation: derived
+  name: Creality Ender 5
+  machine: creality/ender-5
+  note: Uses the frame of an Ender 5, 5 Pro or 5 Plus.
+  sources: [faq, bom1]
+kinematics: corexy
+frame: Aluminium frame of the Ender 5, with a new X profile
+key_facts:
+- value: US$280
+  label: least cost of the parts
+- value: '3'
+  label: MGN12H rails
+- value: EVA 2.4
+  label: print head
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC-SA 4.0: not for commercial use. Designed by ZeroG.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The CAD files are named 235 and 370 after the bed. No page that was read gives the printed volume.
+  bed:
+    value: None in the bill of materials; a 275 × 275 mm Hydra bed fits
+    confidence: sourced
+    sources: [bom1, bedh]
+    note: ZeroG says a 275 mm bed needs 330 mm rails and costs 3 to 8 mm of travel on Y.
+  hotend:
+    value: Rapido HF, as recommended
+    confidence: sourced
+    sources: [bom1]
+  max_speed:
+    value: 450
+    display: 60 to 450 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [faq]
+    note: What builders got, says ZeroG. It depends on the tuning.
+electronics:
+  mainboard:
+    value: By choice; ZeroG lists the LDO Leviathan, BigTreeTech Kraken, Octopus Pro and Manta M8P
+    confidence: sourced
+    sources: [mb]
+  motion:
+    value: Three MGN12H linear rails, 6 mm belts and two NEMA 17 motors
+    confidence: sourced
+    sources: [bom1]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [faq]
+    note: Highly recommended by ZeroG, not required.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP files of the whole printer in two sizes are in the repository.
+sources:
+- id: gm
+  title: 'GitHub: ZeroGDesign/Mercury'
+  url: 'https://github.com/ZeroGDesign/Mercury'
+  kind: source-code
+  date: '2023-09-20'
+  note: Read me file, licence, list of files, tags BETA1 (10 April 2021) and One (24 May 2021). Started on 3 February
+    2021. Read 24 December 2026.
+- id: gd
+  title: 'GitHub: ZeroGDesign/docs'
+  url: 'https://github.com/ZeroGDesign/docs'
+  kind: source-code
+  date: '2024-06-29'
+  note: List of changes. Started on 22 October 2021. The first Hydra files and instructions came on 22 May 2022. Read
+    24 December 2026.
+- id: faq
+  title: 'ZeroG docs: questions'
+  url: 'https://github.com/ZeroGDesign/docs/blob/dc8f6b2bcd8e4f90dd403626079e40d5c450bfcb/docs/pages/menu/menu_faq.md'
+  kind: manufacturer
+  date: '2024-06-29'
+  note: Copy of the site in its repository. Read 24 December 2026.
+- id: bom1
+  title: 'ZeroG docs: Mercury One.1 bill of material'
+  url: 'https://github.com/ZeroGDesign/docs/blob/dc8f6b2bcd8e4f90dd403626079e40d5c450bfcb/docs/pages/manual/build/mercury_one_1/bill_of_material.md'
+  kind: manufacturer
+  date: '2024-06-29'
+  note: The page says that the list is not complete. Read 24 December 2026.
+- id: ch1
+  title: 'ZeroG docs: Mercury One.1 changelog'
+  url: 'https://github.com/ZeroGDesign/docs/blob/dc8f6b2bcd8e4f90dd403626079e40d5c450bfcb/docs/pages/changelog/changelog_mercury.md'
+  kind: manufacturer
+  date: '2024-02-19'
+  note: Read 24 December 2026.
+- id: bedh
+  title: 'ZeroG docs: Hydra heated bed drawings'
+  url: 'https://github.com/ZeroGDesign/docs/blob/dc8f6b2bcd8e4f90dd403626079e40d5c450bfcb/docs/pages/manual/build/Hydra/bed_drawings.md'
+  kind: manufacturer
+  date: '2024-06-29'
+  note: Read 24 December 2026.
+- id: bomn
+  title: 'ZeroG documentation: Mercury One.1 bill of material'
+  url: 'https://github.com/ZeroGDesign/documentation/blob/d5551e5f8e47fba700d74fbfe22262f054d165c0/projects/mercury-one.1/bill-of-material.md'
+  kind: manufacturer
+  date: '2026-12-21'
+  note: Read 24 December 2026.
+- id: mb
+  title: 'ZeroG documentation: motherboards'
+  url: 'https://github.com/ZeroGDesign/documentation/blob/d5551e5f8e47fba700d74fbfe22262f054d165c0/docs/electronics/motherboards.md'
+  kind: manufacturer
+  date: '2026-12-21'
+  note: The page says that the list is not complete. Read 24 December 2026.

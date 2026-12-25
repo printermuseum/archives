@@ -1,0 +1,139 @@
+id: rook-mk1
+brand: rolohaun
+name: Rook MK1
+tagline: The Rook with a belt-driven bed, 2022
+summary: The second version of the Rook. The frame is still printed, but a belt lifts the bed in place of two
+  leadscrews, and the bed carrier also takes the heated bed of the Voron V0. The parts cost US$260 or US$300,
+  depending on which page you read. Rolohaun later moved the files to Printables and marked the repository as out of
+  date. Fabreeko and LDO Motors sold kits, without the printed parts. The LDO kit has another board and hotend.
+variants:
+- id: fabreeko
+  name: Fabreeko kit
+  differences: Printed parts changed by Fabreeko, with a panel; settings for the SKR Mini E3 V3 or the SKR Pico. The
+    files are from June 2023.
+  sources: [fr]
+- id: ldo
+  name: LDO kit
+  differences: BigTreeTech M4P board with TMC2209 drivers, Klipper, the Rookery print head and a Trianglelab TCHC TR6
+    hotend. No printed parts and no screen. US$349.99 at KB3D.
+  sources: [lmr, kbr]
+released:
+  value: '2022-12-21'
+  display: 21 December 2022
+  confidence: sourced
+  sources: [gr]
+price:
+  confidence: disputed
+  values:
+  - value: 260
+    display: About US$260
+    sources: [gr]
+    note: Read me file.
+  - value: 303.5
+    display: US$303.50
+    sources: [b1]
+    note: Total of the parts list.
+predecessor: rook
+kinematics: corexy
+frame: Printed; no metal profiles (LDO writes aluminium for its kit)
+key_facts:
+- value: 110 mm
+  label: cube, LDO kit
+- value: '4'
+  label: motors
+- value: '0'
+  label: metal profiles
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC 4.0: not for commercial use. Designed by Rolohaun.'
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+    - value: {x: 110, y: 110, z: 110}
+      display: 110 × 110 × 110 mm
+      sources: [lmr]
+      note: LDO, for its kit.
+    - value: {x: 120, y: 120}
+      display: 120 × 120 mm, no height given
+      sources: [gr]
+      note: Rolohaun's read me file.
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [lmr]
+    note: For the LDO kit.
+  bed:
+    value: Funssor bed for the Rook with a 100 × 100 mm heater
+    confidence: sourced
+    sources: [b1]
+  extruder:
+    value: BMG by Trianglelab, Bowden
+    confidence: sourced
+    sources: [b1]
+  hotend:
+    value: Trianglelab CHC for the CR-10, ceramic heater
+    confidence: sourced
+    sources: [b1]
+  homing:
+    value: Without switches on X and Y; an Omron switch on Z
+    confidence: sourced
+    sources: [b1]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V3
+    confidence: sourced
+    sources: [b1]
+  motion:
+    value: MGN9C linear rails on X and Y, 8 mm rods and a belt on Z; four NEMA 17 motors
+    confidence: sourced
+    sources: [b1, gr]
+  psu:
+    value: 24 V, 6 A power brick
+    confidence: sourced
+    sources: [b1]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [lmr, fr]
+    note: In the kits. The read me file names no firmware.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: A STEP file is in the repository.
+sources:
+- id: gr
+  title: 'GitHub: rolohaun/Rook'
+  url: 'https://github.com/rolohaun/Rook'
+  kind: source-code
+  date: '2023-06-26'
+  note: Read me files of the MK1 and of the first version, licence, list of files and list of changes. Started on 12
+    November 2022. MK1 since 21 December 2022. Read 24 December 2026.
+- id: b1
+  title: Rook MK1 parts list (shared spreadsheet)
+  url: 'https://docs.google.com/spreadsheets/d/1oHDEvndkkvPFOBis4atrHRHK_DMTvttFUFWDg2He6To/'
+  kind: manufacturer
+  note: Linked from the read me file. Read 24 December 2026.
+- id: fr
+  title: 'GitHub: Fabreeko/Rook'
+  url: 'https://github.com/Fabreeko/Rook'
+  kind: source-code
+  date: '2024-05-06'
+  note: Read me file and list of files. Started on 5 June 2023. Read 24 December 2026.
+- id: lmr
+  title: 'LDO Motion: Rook MK1 kit'
+  url: 'https://ldomotion.com/products/rook-mk1'
+  kind: manufacturer
+  note: Specification table. Read 24 December 2026.
+- id: kbr
+  title: 'KB3D shop: LDO Rook MK1 kit'
+  url: 'https://kb-3d.com/store/ldo/1292-ldo-motors-diy-3d-printer-kit-rook-mk1-1721650656445.html'
+  kind: listing
+  note: Read 24 December 2026.
