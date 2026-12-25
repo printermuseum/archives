@@ -1,0 +1,42 @@
+maker: Sovol
+parts:
+- id: klipper-screen
+  name: Sovol Klipper Screen
+  group: displays
+  summary: A 5-inch Klipper touch screen computer for Sovol printers.
+  aliases:
+  - KliPad 50
+  facts:
+  - label: Screen
+    value: 5 inch capacitive IPS, 800 x 480
+    sources:
+    - 3djake-sovol-screen
+  - label: Extra
+    value: Input shaping with an ADXL345 accelerometer
+    sources:
+    - 3djake-sovol-screen
+  - label: Board
+    value: Community images name it MKS-KLIPAD50
+    sources:
+    - tmtest
+  software:
+  - name: Armbian images for the screen
+    url: https://torte71.github.io/tmteststuff/
+    by: community
+    state: works
+    note: Images up to v27 listed (seen 2026-12-25).
+  note: No release date was found.
+  sources:
+  - 3djake-sovol-screen
+  - tmtest
+sources:
+- id: 3djake-sovol-screen
+  title: '3DJake: Sovol Klipper Screen'
+  url: https://www.3djake.uk/sovol/klipper-screen
+  kind: listing
+  note: Read 2026-12-25.
+- id: tmtest
+  title: 'TM Test Stuff: custom images for the Sovol screen'
+  url: https://torte71.github.io/tmteststuff/
+  kind: community
+  note: Read 2026-12-25.

@@ -318,6 +318,45 @@
                   "object",
                   "null"
                 ]
+              },
+              "badge": {
+                "$ref": "defs.schema.json#/$defs/badge"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "step_size": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "viewers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "url",
+              "size_mb",
+              "credit"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "size_mb": {
+                "type": "number"
+              },
+              "credit": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
               }
             }
           }

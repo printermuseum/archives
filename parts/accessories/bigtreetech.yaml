@@ -1,0 +1,3173 @@
+maker: BIGTREETECH
+parts:
+- id: vivid
+  name: BIGTREETECH ViViD
+  group: multi-material
+  summary: A four-filament unit for Klipper printers that dries the filament while it feeds.
+  aliases:
+  - BIQU ViViD
+  - VVD
+  known_by: '2025-12-30'
+  released_note: Date the file repository was created. The unit was announced before this.
+  facts:
+  - label: Firmware
+    value: Klipper
+    sources:
+    - vivid-shop
+  - label: Drying
+    value: Built in, can run while printing
+    sources:
+    - vivid-shop
+  - label: Tags
+    value: Reads filament tags; a reader per lane
+    sources:
+    - vivid-shop
+    - vivid-hh
+  - label: Boards
+    value: The unit and its buffer are two controller boards
+    sources:
+    - vivid-hh
+  open: partial
+  files:
+  - title: User manual V1.0.2, STL files and examples
+    url: https://github.com/bigtreetech/BIGTREETECH_ViViD
+  software:
+  - name: Happy Hare (Klipper MMU driver)
+    url: https://github.com/moggieuk/Happy-Hare
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: KlipperScreen Happy Hare Edition
+    url: https://github.com/moggieuk/KlipperScreen-Happy-Hare-Edition
+    by: community
+    state: works
+    note: Last push 2026-12-02 (GitHub, seen 2026-12-25).
+  - name: AFC-Klipper-Add-On
+    url: https://github.com/AFCProject/AFC-Klipper-Add-On
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - vivid-shop
+  - vivid-repo
+  - vivid-hh
+- id: eddy
+  name: BTT Eddy
+  group: probes
+  summary: An eddy current probe in USB and coil forms for Klipper.
+  known_by: '2024-04-22'
+  released_note: Date the repository was created.
+  facts:
+  - label: Versions
+    value: Eddy USB and Eddy Coil
+    sources:
+    - eddy-readme
+  - label: Firmware
+    value: Mainline Klipper; the BigTreeTech fork is no longer needed
+    sources:
+    - eddy-readme
+  software:
+  - name: Eddy files and configurations
+    url: https://github.com/bigtreetech/Eddy
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 62 open issues (seen 2026-12-25).
+  sources:
+  - eddy-repo
+  - eddy-readme
+- id: microprobe
+  name: BTT MicroProbe
+  group: probes
+  summary: A very small bed probe from BigTreeTech.
+  known_by: '2022-09-24'
+  released_note: Date the repository was created.
+  software:
+  - name: MicroProbe files
+    url: https://github.com/bigtreetech/MicroProbe
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 36 open issues (seen 2026-12-25).
+  note: No specifications were read.
+  sources:
+  - microprobe-repo
+- id: btt-tft
+  name: BTT TFT touch screens
+  group: displays
+  summary: Colour touch screens that replace a printer's LCD. They work by serial in touch mode or copy a 12864 LCD over the
+    ribbon cables.
+  aliases:
+  - TFT24
+  - TFT28
+  - TFT35
+  - TFT43
+  - TFT50
+  - TFT70
+  - TFT35 E3
+  known_by: '2019-07-16'
+  released_note: Date the firmware repository was created.
+  facts:
+  - label: Sizes
+    value: 2.4 to 7 inch
+    sources:
+    - tft-readme
+  - label: Modes
+    value: Touch mode over serial, or Marlin mode on EXP1 and EXP2
+    sources:
+    - tft-readme
+  licence: GPL-3.0 (firmware)
+  software:
+  - name: TouchScreenFirmware
+    url: https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware
+    by: maker
+    state: works
+    note: Also runs some MKS TFTs, maintained by volunteers. Last change 2026-11-19, 13 open issues (seen 2026-12-25).
+  sources:
+  - tft-repo
+  - tft-readme
+- id: knomi
+  name: KNOMI
+  group: displays
+  summary: A small round screen on the toolhead that shows the printer's state over Wi-Fi.
+  known_by: '2023-03-20'
+  released_note: Date the repository was created.
+  facts:
+  - label: Versions
+    value: KNOMI and KNOMI 2
+    sources:
+    - knomi-repo
+  - label: Firmware
+    value: Klipper only for KNOMI 2 for Stealthburner
+    sources:
+    - knomi-shop
+  software:
+  - name: KNOMI firmware and configuration
+    url: https://github.com/bigtreetech/KNOMI
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 50 open issues (seen 2026-12-25).
+  sources:
+  - knomi-repo
+  - knomi-shop
+- id: panda-touch
+  name: Panda Touch
+  group: displays
+  summary: A 5-inch wireless touch screen made for Bambu Lab printers.
+  known_by: '2024-01-25'
+  released_note: Date the repository was created; the first manual is dated 2024-01-27.
+  facts:
+  - label: Screen
+    value: 5-inch touch screen
+    sources:
+    - knomi-shop
+  - label: Printers
+    value: Bambu Lab X1, P1 and A1, over Wi-Fi
+    sources:
+    - knomi-shop
+  files:
+  - title: Manual, January 2024 (English)
+    url: https://raw.githubusercontent.com/bigtreetech/PandaTouch/master/Panda_Touch_Manual_20240127.pdf
+  software:
+  - name: Firmware releases and CAD
+    url: https://github.com/bigtreetech/PandaTouch
+    by: maker
+    state: works
+    note: Last change 2026-12-11, 106 open issues (seen 2026-12-25).
+  sources:
+  - pandatouch-repo
+  - knomi-shop
+- id: pad-7
+  name: BTT Pad 7
+  group: displays
+  summary: A 7-inch screen with a CB1 compute module inside that runs Klipper for the printer.
+  known_by: '2022-12-29'
+  released_note: Date the repository was created; review dated 2023-05-02.
+  facts:
+  - label: Screen
+    value: 7-inch IPS touch screen
+    sources:
+    - cnx-pad7
+  - label: Computer
+    value: CB1 module (Allwinner H616); takes a Raspberry Pi CM4
+    sources:
+    - cnx-pad7
+  software:
+  - name: Pad7 files
+    url: https://github.com/bigtreetech/Pad7
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 15 open issues (seen 2026-12-25).
+  - name: CB1 operating system images
+    url: https://github.com/bigtreetech/CB1
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 170 open issues (seen 2026-12-25).
+  - name: KlipperScreen
+    url: https://github.com/KlipperScreen/KlipperScreen
+    by: community
+    state: works
+    note: The usual touch interface for Klipper screens. Last change 2026-12-24, 28 open issues (seen 2026-12-25).
+  sources:
+  - cnx-pad7
+  - pad7-repo
+- id: smart-filament-sensor
+  name: BTT Smart Filament Sensor (SFS) V1.0
+  group: filament-sensors
+  summary: A filament sensor that watches movement, so it can catch a jam as well as a runout.
+  known_by: '2019-10-17'
+  released_note: Date the repository was created; in the shop by 2019-12-07.
+  facts:
+  - label: Price
+    value: US$17.85, December 2019
+    sources:
+    - sfs-v1-shop
+  software:
+  - name: Manuals and examples
+    url: https://github.com/bigtreetech/smart-filament-detection-module
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 72 open issues (seen 2026-12-25).
+  sources:
+  - sfs-v1-shop
+  - sfs-repo
+- id: sfs-v2
+  name: BTT SFS V2.0
+  group: filament-sensors
+  summary: The second sensor, with an encoder, pulley and microswitch.
+  known_by: '2023-09-30'
+  released_note: Earliest capture of the maker's announcement.
+  based_on:
+  - name: BTT Smart Filament Sensor V1.0
+    sources:
+    - sfs-v2-news
+    part: bigtreetech/smart-filament-sensor
+  facts:
+  - label: Detects
+    value: Clog, runout, tangle and extruder fault
+    sources:
+    - sfs-v2-news
+  - label: Sensing
+    value: Encoder, pulley and microswitch
+    sources:
+    - sfs-v2-news
+  - label: Detection length
+    value: 2.88 mm in theory
+    sources:
+    - sfs-v2-news
+  - label: Firmware
+    value: Klipper, Marlin and RepRapFirmware
+    sources:
+    - sfs-v2-news
+  software:
+  - name: Manuals and examples
+    url: https://github.com/bigtreetech/smart-filament-detection-module
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 72 open issues (seen 2026-12-25).
+  sources:
+  - sfs-v2-news
+  - sfs-repo
+- id: s42b
+  group: motion
+  name: BIGTREETECH S42B
+  summary: A closed-loop driver board for a NEMA 17 motor that corrects lost steps.
+  known_by: '2020-01-04'
+  released_note: Date the repository was made.
+  facts:
+  - label: Does
+    value: Compares the commanded and measured angle and corrects the error
+    sources:
+    - s42-repo
+  files:
+  - title: 'GitHub: manuals and firmware'
+    url: https://github.com/bigtreetech/BIGTREETECH-S42B-V1.0
+  software:
+  - name: Open FOC firmware for S42B and S57B V2.0
+    url: https://github.com/jajmangold/btt-s42b-s57b-foc
+    by: community
+    state: works
+    note: MIT. Last change 2026-10-17. Its page calls the boards discontinued.
+  sources:
+  - s42-repo
+  - s42-foc
+- id: mmu2-dip
+  name: BTT MMU2-DIP
+  group: multi-material
+  summary: A replacement control board for the Prusa MMU2 with plug-in stepper drivers.
+  known_by: '2020-11-24'
+  released_note: Date the repository was created.
+  facts:
+  - label: Based on
+    value: Ported from Prusa's MM-control-01 firmware
+    sources:
+    - mmu2-dip-repo
+  - label: Processor
+    value: STM32F0
+    sources:
+    - mmu2-dip-repo
+  - label: Drivers
+    value: Takes BIGTREETECH plug-in drivers, with TMC stall detection on TMC2209 and TMC2130
+    sources:
+    - mmu2-dip-repo
+  open: partial
+  software:
+  - name: MMU2-DIP firmware and STEP files
+    url: https://github.com/bigtreetech/MMU2-DIP
+    by: maker
+    state: old
+    note: Last commit 2022-08-08, 18 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - mmu2-dip-repo
+- id: bmcu-370
+  name: BIQU BMCU-370
+  group: multi-material
+  summary: A four-channel filament changer for Bambu Lab printers, built on the community BMCU design.
+  known_by: '2026-03-10'
+  released_note: Date of the first version of the wiki page.
+  facts:
+  - label: Filaments
+    value: '4'
+    sources:
+    - wiki-bmcu370
+  - label: Printers
+    value: Bambu Lab A1, A1 mini, P1P, P1S, X1C, X1E
+    sources:
+    - wiki-bmcu370
+  - label: Controller
+    value: CH32V203C8T6
+    sources:
+    - wiki-bmcu370
+  - label: Sold as
+    value: Assembled kit or DIY kit
+    sources:
+    - wiki-bmcu370
+  - label: RFID
+    value: 'No'
+    sources:
+    - wiki-bmcu370
+  software:
+  - name: BMCU firmware images
+    url: https://github.com/bigtreetech/BMCU
+    by: maker
+    state: works
+    note: Last commit 2026-03-13, 0 open issues and pull requests (seen 2026-12-25).
+  note: The wiki credits the original design to 4061N, names BIQU as the only official partner of that project, and says printer
+    firmware updates may stop it working.
+  sources:
+  - wiki-bmcu370
+  - bmcu-repo
+- id: panda-bamboo-feeder
+  name: BIQU Panda Bamboo Feeder
+  group: multi-material
+  summary: A powered filament buffer that loads, unloads and switches to a second spool when one runs out.
+  known_by: '2026-04-01'
+  released_note: Date the repository was created.
+  facts:
+  - label: Spools
+    value: One unit switches between two; up to three units give four spools
+    sources:
+    - panda-bamboo-feeder-repo
+  - label: Printers
+    value: Most FDM printers; made for Bambu Lab X1, P1, P2 and A1
+    sources:
+    - panda-bamboo-feeder-repo
+  - label: Controller
+    value: ESP32-S3
+    sources:
+    - panda-bamboo-feeder-repo
+  - label: Power
+    value: 24 V 3 A
+    sources:
+    - panda-bamboo-feeder-repo
+  - label: Control
+    value: Buttons, web page or the BQ app
+    sources:
+    - panda-bamboo-feeder-repo
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Panda Bamboo Feeder files
+    url: https://github.com/bigtreetech/Panda_Bamboo_Feeder
+    by: maker
+    state: works
+    note: Last commit 2026-04-09, 16 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-bamboo-feeder-repo
+  - wiki-panda-bamboo-feeder
+- id: bqdry-mini
+  name: BIQU BQDry Mini
+  group: filament-care
+  summary: A small BIQU dryer add-on. The one guide published for it fits it to a Bambu Lab AMS Lite, with covers that close
+    in the spools.
+  known_by: '2026-09-22'
+  released_note: Date the repository was created.
+  facts:
+  - label: Fits
+    value: Bambu Lab AMS Lite, per the only published guide
+    sources:
+    - bqdry-mini-repo
+  files:
+  - title: AMS Lite enclosure installation guide (English)
+    url: https://raw.githubusercontent.com/bigtreetech/BQDry_Mini/f8bb6c69aa655a145ab003adff79b6ea116b9674/Manual/AMS-Lite-Mod/AMS_lite_BQDry_Mini_Installation_Guide_EN.pdf
+  note: No heating specification was found.
+  sources:
+  - bqdry-mini-repo
+- id: popcap
+  name: BIQU PopCap
+  group: stands
+  summary: A clear polycarbonate lid that closes in the Snapmaker U1.
+  known_by: '2026-03-19'
+  released_note: Date of the first version of the wiki page.
+  facts:
+  - label: Material
+    value: Polycarbonate
+    sources:
+    - wiki-pop-cap
+  - label: Size
+    value: 506 x 315 x 315 mm
+    sources:
+    - wiki-pop-cap
+  - label: Printer
+    value: Snapmaker U1
+    sources:
+    - wiki-pop-cap
+  - label: Openings
+    value: Magnetic sloped door, tool slots on top
+    sources:
+    - wiki-pop-cap
+  sources:
+  - wiki-pop-cap
+- id: hermit-crab
+  name: BIQU Hermit Crab
+  group: toolheads
+  summary: 'A quick-change X carriage: a spring clip holds the upper half, so a hot end or a laser head can be swapped by
+    hand.'
+  known_by: '2021-08-30'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Mounts on
+    value: POM wheel sliders or an MGN12H rail
+    sources:
+    - hermitcrab-hermit-crab-user-manual
+  - label: Heads
+    value: Hot ends and laser heads
+    sources:
+    - hermitcrab-hermit-crab-user-manual
+  open: partial
+  software:
+  - name: Hermit Crab files and Klipper setup
+    url: https://github.com/bigtreetech/HermitCrab
+    by: maker
+    state: works
+    note: Last commit 2025-05-07, 19 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - hermitcrab-hermit-crab-user-manual
+  - hermitcrab-repo
+- id: hermit-crab-2
+  name: BIQU Hermit Crab 2
+  group: toolheads
+  summary: 'The lighter second Hermit Crab: a fixed plate on the carriage and tool plates that swap quickly, with a CAN or
+    USB board.'
+  known_by: '2023-06-14'
+  released_note: Date of the first version of the manual.
+  based_on:
+  - name: BIQU Hermit Crab
+    part: bigtreetech/hermit-crab
+    sources:
+    - hermitcrab-repo
+  facts:
+  - label: Heads
+    value: One fixed plate and several tool plates
+    sources:
+    - hermitcrab-hermit-crab-2-can-user-manual
+  - label: Connection
+    value: CAN or USB
+    sources:
+    - hermitcrab-hermit-crab-2-can-user-manual
+  - label: Sensors
+    value: PT100, PT1000 or NTC100K
+    sources:
+    - hermitcrab-hermit-crab-2-can-user-manual
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/HermitCrab/8eadd693935c882d33b57fd40aa31393f7a58a1d/HermitCrab2/Hermit%20Crab%202%20CAN%20User%20Manual.pdf
+  software:
+  - name: Hermit Crab files
+    url: https://github.com/bigtreetech/HermitCrab
+    by: maker
+    state: works
+    note: Last commit 2025-05-07, 19 open issues and pull requests (seen 2026-12-25).
+  - name: Klipper
+    url: https://github.com/Klipper3d/klipper
+    by: community
+    state: works
+    note: The firmware the maker manual sets the board up for (read 2026-12-25).
+  sources:
+  - hermitcrab-hermit-crab-2-can-user-manual
+  - hermitcrab-repo
+- id: panda-treat
+  name: BIQU Panda Treat
+  group: toolheads
+  summary: A toolhead add-on that lets a 3D printer print edible ink on biscuits, cakes and foam.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Parts
+    value: Control board, edible ink cartridge, printed mounts, cables, web app
+    sources:
+    - wiki-panda-treat
+  - label: Printer cables
+    value: For A1, P1 and X1C style connections
+    sources:
+    - wiki-panda-treat
+  sources:
+  - wiki-panda-treat
+- id: pad-5
+  name: BTT Pad 5
+  aliases:
+  - Raspberry pad 5
+  group: displays
+  summary: A 5-inch touch screen carrier that takes a Raspberry Pi compute module, to run Klipper on the printer.
+  known_by: '2022-02-23'
+  released_note: Date of the first version of the V1.0 manual.
+  facts:
+  - label: Screen
+    value: 5-inch 800 x 480 IPS touch screen
+    sources:
+    - pad5-v1-manual
+  - label: Computer
+    value: V1.0 takes a Raspberry Pi CM4
+    sources:
+    - pad5-v1-manual
+  - label: V2.0, December 2025
+    value: Takes CM5, CM4, CB2 or CB1
+    sources:
+    - pad5-bigtreetech-pad5-v2-0-user-manual
+  open: partial
+  files:
+  - title: V1.0 manual
+    url: https://raw.githubusercontent.com/bigtreetech/Pad5/acaa2b417362d0d05ed15a084403744990a9dbf6/Pad5-V1.0/BIGTREETECH%20Raspberry%20pad%205%20V1.0%20%20Manual.pdf
+  - title: V2.0 manual
+    url: https://raw.githubusercontent.com/bigtreetech/Pad5/acaa2b417362d0d05ed15a084403744990a9dbf6/Pad5-V2.0/BIGTREETECH%20Pad5%20V2.0%20User%20Manual.pdf
+  software:
+  - name: Pad 5 files
+    url: https://github.com/bigtreetech/Pad5
+    by: maker
+    state: works
+    note: Last commit 2026-03-25, 20 open issues and pull requests (seen 2026-12-25).
+  - name: KlipperScreen
+    url: https://github.com/KlipperScreen/KlipperScreen
+    by: community
+    state: works
+    note: The usual touch interface for Klipper screens (seen 2026-12-25).
+  sources:
+  - pad5-v1-manual
+  - pad5-bigtreetech-pad5-v2-0-user-manual
+  - pad5-repo
+- id: hdmi5
+  name: BTT HDMI5
+  group: displays
+  summary: A 5-inch HDMI touch screen, used with a Raspberry Pi or as a PC monitor.
+  known_by: '2022-08-09'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Screen
+    value: 5-inch IPS, 800 x 480, 5-point touch
+    sources:
+    - hdmi5-v10-manual
+  - label: Connection
+    value: HDMI for picture, USB Type-C for touch and power
+    sources:
+    - hdmi5-v10-manual
+  - label: Power
+    value: 5 V
+    sources:
+    - hdmi5-v10-manual
+  - label: Revision
+    value: V1.2 (May 2024) adds a speaker
+    sources:
+    - hdmi5-v12-manual
+  open: partial
+  files:
+  - title: V1.0 manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20HDMI5/Hardware/BIGTREETECH%20HDMI5%20V1.0%20User%20Manual.pdf
+  - title: V1.2 manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20HDMI5%20V1.2/Hardware/BIGTREETECH%20HDMI5%20V1.2%20User%20Manual.pdf
+  sources:
+  - hdmi5-v10-manual
+  - hdmi5-v12-manual
+  - bigtreetech-touchscreenhardware-repo
+- id: hdmi7
+  name: BTT HDMI7
+  group: displays
+  summary: A 7-inch HDMI touch screen, used with a Raspberry Pi or as a PC monitor.
+  known_by: '2022-08-15'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Screen
+    value: 7-inch IPS, 1024 x 600, 5-point touch
+    sources:
+    - hdmi7-v10-manual
+  - label: Connection
+    value: HDMI for picture, USB Type-C for touch and power
+    sources:
+    - hdmi7-v10-manual
+  - label: Power
+    value: 5 V
+    sources:
+    - hdmi7-v10-manual
+  - label: Revision
+    value: V1.2 (November 2023) moves the power and HDMI ports inside the screen outline
+    sources:
+    - hdmi7-v12-manual
+  open: partial
+  files:
+  - title: V1.0 manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20HDMI7%20V1.0/Hardware/BIGTREETECH%20HDMI7%20V1.0%20User%20Manual.pdf
+  - title: V1.2 manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20HDMI7%20V1.2/Hardware/BIGTREETECH%20HDMI7%20V1.2%20User%20Manual.pdf
+  sources:
+  - hdmi7-v10-manual
+  - hdmi7-v12-manual
+  - bigtreetech-touchscreenhardware-repo
+- id: pi-tft
+  name: BTT Pi TFT43, TFT50 and TFT70
+  group: displays
+  summary: Touch screens that plug into the display (DSI) port of a Raspberry Pi, with the Pi mounted on the back.
+  known_by: '2020-06-03'
+  released_note: Date the hardware repository was created; the guides carry no date.
+  facts:
+  - label: Sizes
+    value: 4.3, 5 and 7 inch
+    sources:
+    - pi-tft43-manual
+  - label: Resolution
+    value: 800 x 480
+    sources:
+    - pi-tft43-manual
+  - label: Connection
+    value: DSI ribbon cable
+    sources:
+    - pi-tft43-manual
+  - label: Brightness
+    value: Set by a rotary knob
+    sources:
+    - pi-tft43-manual
+  open: partial
+  files:
+  - title: Pi TFT43 user guide
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20Pi%20TFT43%20V2.0%20Github/Hardware/BTT-Pi%20TFT43%20user%20manual.pdf
+  - title: Pi TFT50 user guide
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20Pi%20TFT50%20V2.0%20Github/Hardware/BTT-Pi%20TFT50%20user%20manual.pdf
+  - title: Pi TFT70 user guide
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20Pi%20TFT70%20V2.0%20Github/Hardware/BTT-Pi%20TFT70%20user%20manual.pdf
+  sources:
+  - pi-tft43-manual
+  - pi-tft50-manual
+  - pi-tft70-manual
+  - bigtreetech-touchscreenhardware-repo
+- id: tft43-dip
+  name: BTT TFT43-DIP
+  group: displays
+  summary: A 4.3-inch capacitive touch screen for the parallel (DPI) pins of a Raspberry Pi.
+  known_by: '2021-09-08'
+  released_note: Date the repository was created.
+  facts:
+  - label: Resolution
+    value: 800 x 480
+    sources:
+    - tft43-dip-repo
+  - label: Setup
+    value: A few lines in the Raspberry Pi config.txt and a touch overlay file
+    sources:
+    - tft43-dip-repo
+  software:
+  - name: TFT43-DIP setup files
+    url: https://github.com/bigtreetech/TFT43-DIP
+    by: maker
+    state: works
+    note: Last commit 2025-06-20, 1 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - tft43-dip-repo
+- id: tft35-spi
+  name: BTT TFT35 SPI
+  group: displays
+  summary: A 3.5-inch screen driven over SPI by the board it plugs into, which makes it cheaper than a screen with its own
+    processor.
+  known_by: '2023-01-30'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Screen
+    value: 3.5-inch, 480 x 320
+    sources:
+    - tft35-spi-v1-guide
+  - label: V1.0
+    value: Plugs into EXP1 and EXP2 and needs the maker's motherboard firmware
+    sources:
+    - tft35-spi-v1-guide
+  - label: V2.1
+    value: FPC cable; the manual gives Linux setup for CB1
+    sources:
+    - tft35-spi-v21-manual
+  open: partial
+  files:
+  - title: V1.0 guide
+    url: https://raw.githubusercontent.com/bigtreetech/TFT35-SPI/4485281d6c91e4b84f09aab9b3390adb087814e3/v1/BTT%20TFT35-SPI%20V1.0%20User%20Guide.pdf
+  - title: V2.1 manual
+    url: https://raw.githubusercontent.com/bigtreetech/TFT35-SPI/4485281d6c91e4b84f09aab9b3390adb087814e3/v2/BIGTREETECH%20TFT35%20SPI%20V2.1%20User%20Manual.pdf
+  software:
+  - name: TFT35 SPI files
+    url: https://github.com/bigtreetech/TFT35-SPI
+    by: maker
+    state: works
+    note: Last commit 2024-05-27, 15 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - tft35-spi-v1-guide
+  - tft35-spi-v21-manual
+  - tft35-spi-repo
+- id: btt-mini12864
+  name: BTT Mini12864
+  group: displays
+  summary: A small 128 x 64 LCD with an RGB backlight that connects like an ordinary 12864 screen.
+  known_by: '2021-03-29'
+  released_note: Date the repository was created.
+  facts:
+  - label: Connection
+    value: EXP1 and EXP2; V2.0 also has an FPC connector
+    sources:
+    - mini12864-v2-manual
+  - label: Extras
+    value: RGB backlight, buzzer, SD card slot
+    sources:
+    - mini12864-v2-manual
+  - label: Firmware
+    value: Marlin and Klipper settings in the manual
+    sources:
+    - mini12864-v2-manual
+  open: partial
+  files:
+  - title: V1.0 manual
+    url: https://raw.githubusercontent.com/bigtreetech/MINI-12864/99c2185fad5697c588f57e52af28c6abcf45f2e6/mini12864_v1.0/Hardware/Bigtreetech%20Mini12864%20V1.0%20User%20Manual.pdf
+  - title: V2.0 manual
+    url: https://raw.githubusercontent.com/bigtreetech/MINI-12864/99c2185fad5697c588f57e52af28c6abcf45f2e6/mini12864_v2.0/Hardware/BIGTREETECH%20Mini12864%20V2.0%20User%20Manual.pdf
+  software:
+  - name: Mini12864 files
+    url: https://github.com/bigtreetech/MINI-12864
+    by: maker
+    state: old
+    note: Last commit 2022-12-06, 23 open issues and pull requests (seen 2026-12-25).
+  - name: Marlin
+    url: https://github.com/MarlinFirmware/Marlin
+    by: community
+    state: works
+    note: The maker manual gives the Marlin settings (read 2026-12-25).
+  - name: Klipper
+    url: https://github.com/Klipper3d/klipper
+    by: community
+    state: works
+    note: The firmware the maker manual sets the board up for (read 2026-12-25).
+  sources:
+  - mini12864-v2-manual
+  - mini-12864-repo
+- id: k-touch
+  name: BTT K-Touch
+  group: displays
+  summary: A wireless touch screen for Klipper printers, also listed by the maker as Klipper Touch.
+  known_by: '2024-07-22'
+  released_note: Date the repository was created.
+  facts:
+  - label: Printed parts
+    value: A back plate and wrenches are published as STEP and STL
+    sources:
+    - k-touch-repo
+  files:
+  - title: Firmware and printed parts
+    url: https://github.com/bigtreetech/K-Touch
+  software:
+  - name: K-Touch firmware and files
+    url: https://github.com/bigtreetech/K-Touch
+    by: maker
+    state: works
+    note: Last commit 2025-01-15, 43 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - k-touch-repo
+  - bttwiki-ktouch
+- id: panda-knomi
+  name: Panda Knomi
+  group: displays
+  summary: A small round screen for Bambu Lab printers that shows print status with animated pictures.
+  known_by: '2025-02-27'
+  released_note: Date the repository was created.
+  facts:
+  - label: Reads
+    value: Status from the printer over Wi-Fi; it sends no commands
+    sources:
+    - pandaknomi-repo
+  - label: Mounting
+    value: Printable mounts away from the toolhead, for A1, P1 and X1
+    sources:
+    - pandaknomi-repo
+  - label: Pictures
+    value: Own GIFs and theme packs
+    sources:
+    - pandaknomi-repo
+  software:
+  - name: Firmware and themes
+    url: https://github.com/bigtreetech/PandaKnomi
+    by: maker
+    state: works
+    note: Last commit 2026-10-28, 31 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandaknomi-repo
+- id: panda-knomi-3d
+  name: Panda Knomi 3D
+  group: displays
+  summary: A later Panda Knomi for Bambu Lab printers with downloadable themes.
+  known_by: '2025-09-11'
+  released_note: Date the repository was created.
+  facts:
+  - label: Reads
+    value: Status from the printer only
+    sources:
+    - pandaknomi3d-repo
+  software:
+  - name: Firmware and themes
+    url: https://github.com/bigtreetech/PandaKnomi3D
+    by: maker
+    state: works
+    note: Last commit 2026-12-01, 5 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandaknomi3d-repo
+- id: creator-knomi-hi
+  name: Creator Knomi Hi
+  group: displays
+  summary: A customisable Knomi screen sold under the Creator name.
+  known_by: '2025-08-06'
+  released_note: Date the repository was created.
+  software:
+  - name: Firmware
+    url: https://github.com/bigtreetech/Creator_Knomi_Hi
+    by: maker
+    state: works
+    note: Last commit 2025-08-12, 6 open issues and pull requests (seen 2026-12-25).
+  note: Which printer it is made for is not stated in the repository.
+  sources:
+  - creator-knomi-hi-repo
+- id: popknomi
+  name: PopKnomi
+  group: displays
+  summary: A Knomi screen for the Snapmaker U1.
+  known_by: '2026-10-04'
+  released_note: Date the repository was created.
+  software:
+  - name: Firmware
+    url: https://github.com/bigtreetech/PopKnomi
+    by: maker
+    state: works
+    note: Last commit 2026-10-04, 3 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - popknomi-repo
+  - wiki-pop-cap
+- id: panda-pad
+  name: Panda Pad
+  group: displays
+  summary: A detachable touch screen with a battery for the Bambu Lab P1P and P1S.
+  known_by: '2024-01-17'
+  released_note: Date of the announcement article.
+  facts:
+  - label: Printers
+    value: Bambu Lab P1P and P1S
+    sources:
+    - 3dpi-panda
+  - label: AMS
+    value: Up to 4 AMS units, on up to 10 printers
+    sources:
+    - 3dpi-panda
+  - label: Battery
+    value: Built in, up to 30 minutes off the printer
+    sources:
+    - 3dpi-panda
+  sources:
+  - 3dpi-panda
+- id: sd-tf-cloud
+  name: BTT SD/TF Cloud V1.0
+  group: remote-control
+  summary: A Wi-Fi card that sits in a printer board's SD or microSD slot, so files can be sent without moving a card.
+  known_by: '2020-05-19'
+  released_note: Date the repository was created.
+  facts:
+  - label: Module
+    value: ESP-12S (ESP8266)
+    sources:
+    - btt-sd-tf-cloud-v1-0-btt-sd-tf-cloud-v1-0-instruction
+  - label: Needs
+    value: A card slot wired for SPI; SDIO slots do not work
+    sources:
+    - btt-sd-tf-cloud-v1-0-btt-sd-tf-cloud-v1-0-instruction
+  open: partial
+  files:
+  - title: Instruction
+    url: https://raw.githubusercontent.com/bigtreetech/BTT-SD-TF-Cloud-V1.0/5f53d7c366cac384e7def7894a2040a74e534a91/Hardware/BTT%20SD%26TF%20Cloud%20V1.0%20Instruction.pdf
+  - title: Firmware image
+    url: https://raw.githubusercontent.com/bigtreetech/BTT-SD-TF-Cloud-V1.0/5f53d7c366cac384e7def7894a2040a74e534a91/Firmware/Wifi_SD.ino.generic.bin
+  software:
+  - name: Firmware and manual
+    url: https://github.com/bigtreetech/BTT-SD-TF-Cloud-V1.0
+    by: maker
+    state: old
+    note: Last commit 2020-06-29, 33 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - btt-sd-tf-cloud-v1-0-btt-sd-tf-cloud-v1-0-instruction
+  - btt-sd-tf-cloud-v1-0-repo
+- id: rrf-wifi
+  name: BTT RRF WiFi V1.0
+  group: remote-control
+  summary: A Wi-Fi module that plugs into the screen headers of an SKR board running RepRapFirmware.
+  known_by: '2020-07-31'
+  released_note: Date the repository was created.
+  facts:
+  - label: Connection
+    value: EXP1 and EXP2
+    sources:
+    - btt-expansion-module-btt-rrf-wifi-v1-0-user-manual
+  - label: Boards
+    value: SKR 1.1, 1.3 and 1.4
+    sources:
+    - btt-expansion-module-btt-rrf-wifi-v1-0-user-manual
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/BTT-Expansion-module/4cf90ecc7e540eec37715e2c8b220e05e5a669fc/BTT%20RRF%20WiFi/BTT%20RRF%20WiFi%20V1.0%20User%20Manual.pdf
+  software:
+  - name: RepRapFirmware for STM32 and LPC boards
+    url: https://github.com/gloomyandy/RepRapFirmware
+    by: community
+    state: works
+    note: The firmware the manual points to (read 2026-12-25).
+  sources:
+  - btt-expansion-module-btt-rrf-wifi-v1-0-user-manual
+  - btt-expansion-module-repo
+- id: s42a
+  name: BIGTREETECH S42A
+  group: motion
+  summary: A closed-loop driver board for a NEMA 17 motor, based on the Mechaduino design.
+  known_by: '2019-03-11'
+  released_note: Date the repository was created.
+  based_on:
+  - name: Mechaduino
+    sources:
+    - bigtreetech-s42a-v1-0-repo
+  - name: nano_stepper by Misfittech
+    sources:
+    - bigtreetech-s42a-v1-0-repo
+  facts:
+  - label: Processor
+    value: ATSAMD21G18A
+    sources:
+    - bigtreetech-s42a-v1-0-manual-for-42-stepper-motor-closed-loop
+  - label: Driver
+    value: A4954
+    sources:
+    - bigtreetech-s42a-v1-0-manual-for-42-stepper-motor-closed-loop
+  - label: Encoder
+    value: AS5047D
+    sources:
+    - bigtreetech-s42a-v1-0-manual-for-42-stepper-motor-closed-loop
+  - label: Motor supply
+    value: 12 to 24 V
+    sources:
+    - bigtreetech-s42a-v1-0-manual-for-42-stepper-motor-closed-loop
+  - label: Current
+    value: 800 mA default, 2000 mA maximum
+    sources:
+    - bigtreetech-s42a-v1-0-manual-for-42-stepper-motor-closed-loop
+  open: partial
+  licence: Hardware CC BY-SA 4.0; firmware GPL v3 for non-commercial use, as stated in the README
+  files:
+  - title: Manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-S42A-V1.0/5ac6654b8725dd1dee877b2c6095f8b3c1f39dae/Manual%20for%2042%20Stepper%20Motor%20Closed%20Loop%20Driver%20Board.pdf
+  software:
+  - name: Firmware and manuals
+    url: https://github.com/bigtreetech/BIGTREETECH-S42A-V1.0
+    by: maker
+    state: old
+    note: Last commit 2019-04-08, 5 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - bigtreetech-s42a-v1-0-manual-for-42-stepper-motor-closed-loop
+  - bigtreetech-s42a-v1-0-repo
+- id: adxl345
+  name: BTT ADXL345 V2.0
+  group: electronics
+  summary: A USB accelerometer module for measuring a printer's resonances with Klipper input shaping.
+  known_by: '2023-08-23'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Sensor
+    value: ADXL345
+    sources:
+    - adxl345-bigtreetech-adxl345-v2-0-user-manual-202
+  - label: Processor
+    value: RP2040
+    sources:
+    - adxl345-bigtreetech-adxl345-v2-0-user-manual-202
+  - label: Connection
+    value: USB 2.0
+    sources:
+    - adxl345-bigtreetech-adxl345-v2-0-user-manual-202
+  - label: Data rate
+    value: 0.1 to 3200 Hz
+    sources:
+    - adxl345-bigtreetech-adxl345-v2-0-user-manual-202
+  - label: Firmware
+    value: Klipper only
+    sources:
+    - adxl345-bigtreetech-adxl345-v2-0-user-manual-202
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/ADXL345/e2cfab0f9017286f400729cbe4554fb014362ac9/BIGTREETECH%20ADXL345%20V2.0%20User%20Manual_20250507.pdf
+  software:
+  - name: BTT ADXL345 V2.0 files
+    url: https://github.com/bigtreetech/ADXL345
+    by: maker
+    state: works
+    note: Last commit 2025-10-09, 2 open issues and pull requests (seen 2026-12-25).
+  - name: Klipper
+    url: https://github.com/Klipper3d/klipper
+    by: community
+    state: works
+    note: The firmware the maker manual sets the board up for (read 2026-12-25).
+  sources:
+  - adxl345-bigtreetech-adxl345-v2-0-user-manual-202
+  - adxl345-repo
+- id: s2dw
+  name: BTT S2DW (LIS2DW) V1.0
+  group: electronics
+  summary: A USB accelerometer module for measuring a printer's resonances with Klipper input shaping.
+  known_by: '2023-08-23'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Sensor
+    value: LIS2DW
+    sources:
+    - lis2dw-bigtreetech-s2dw-v1-0-user-manual-202505
+  - label: Processor
+    value: RP2040
+    sources:
+    - lis2dw-bigtreetech-s2dw-v1-0-user-manual-202505
+  - label: Connection
+    value: USB 2.0
+    sources:
+    - lis2dw-bigtreetech-s2dw-v1-0-user-manual-202505
+  - label: Data rate
+    value: 1.6 to 1600 Hz
+    sources:
+    - lis2dw-bigtreetech-s2dw-v1-0-user-manual-202505
+  - label: Firmware
+    value: Klipper only
+    sources:
+    - lis2dw-bigtreetech-s2dw-v1-0-user-manual-202505
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/LIS2DW/d899378ecb9946481d286d24df1f297b5f5c74a3/BIGTREETECH%20S2DW%20V1.0%20User%20Manual_20250507.pdf
+  software:
+  - name: BTT S2DW (LIS2DW) V1.0 files
+    url: https://github.com/bigtreetech/LIS2DW
+    by: maker
+    state: works
+    note: Last commit 2025-05-07, 6 open issues and pull requests (seen 2026-12-25).
+  - name: Klipper
+    url: https://github.com/Klipper3d/klipper
+    by: community
+    state: works
+    note: The firmware the maker manual sets the board up for (read 2026-12-25).
+  sources:
+  - lis2dw-bigtreetech-s2dw-v1-0-user-manual-202505
+  - lis2dw-repo
+- id: belter
+  name: BIQU Belter
+  group: electronics
+  summary: A digital belt tension gauge, with a web tool that turns its reading into tension.
+  known_by: '2024-07-10'
+  released_note: Date the repository was created.
+  facts:
+  - label: Modes
+    value: Compare two belts, or measure one
+    sources:
+    - belter-belt-tension-tool-repo
+  - label: Calibration
+    value: Belter reading and belt thickness; optional test weights from 500 to 2000 g
+    sources:
+    - belter-belt-tension-tool-repo
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Belter calculation tool
+    url: https://belter.bttwiki.com/
+    by: maker
+    state: works
+    note: Web page answered on 2026-12-25.
+  - name: Printed parts and notes
+    url: https://github.com/bigtreetech/Belter-belt-tension-Tool
+    by: maker
+    state: works
+    note: Last commit 2026-12-21, 4 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - belter-belt-tension-tool-repo
+- id: relay
+  name: BTT Relay
+  group: power
+  summary: A mains relay module that switches the printer off when a print ends.
+  known_by: '2019-12-06'
+  released_note: Date the repository was created.
+  facts:
+  - label: V1.0 input
+    value: 125 to 250 V AC
+    sources:
+    - relay-v10-manual
+  - label: V1.2 input
+    value: 85 to 265 V AC; 3.3 to 5 V logic
+    sources:
+    - relay-v12-manual
+  - label: V1.2 adds
+    value: A small microcontroller, power-cut detection and 5 V short-circuit cut-off
+    sources:
+    - relay-v12-manual
+  - label: Needs
+    value: PS_ON and M81 set up in the firmware and slicer
+    sources:
+    - relay-v10-manual
+  open: partial
+  files:
+  - title: V1.0 manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-Relay-V1.2/e682215141f6a69a17a5585ca0e2011a98fc3270/BIGTREETECH%20Relay%20V1.2/BIGTREETECH%20Relay%20V1.0/Hardware/Relay%20Module%20V1.0%20user%20manual.pdf
+  - title: V1.2 instructions
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-Relay-V1.2/e682215141f6a69a17a5585ca0e2011a98fc3270/BIGTREETECH%20Relay%20V1.2/BIGTREETECH%20Relay%20V1.2/Relay%20V1.2-Operating%20Instruction.pdf
+  software:
+  - name: Marlin
+    url: https://github.com/MarlinFirmware/Marlin
+    by: community
+    state: works
+    note: The maker manual gives the Marlin settings (read 2026-12-25).
+  sources:
+  - relay-v10-manual
+  - relay-v12-manual
+  - bigtreetech-relay-v1-2-repo
+- id: mini-ups
+  name: BTT MINI UPS V2.0
+  group: power
+  summary: A power-cut detector for 12 V printers, so a print can be resumed.
+  known_by: '2019-09-27'
+  released_note: Date the repository was created.
+  facts:
+  - label: Input
+    value: 10 to 12 V DC; above 13 V the module burns out
+    sources:
+    - mini-ups-manual
+  - label: Signal
+    value: Goes high when the supply falls below 10 V, on a spare endstop input
+    sources:
+    - mini-ups-manual
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-MINI-UPS-V2.0/d2b0908d711211d77b5355e3c6bf6a59be260c8b/miniUPS_V2.0%20%2812V%29/MINI%20UPS%20V2.0%20user%20manual-2019-11-29.pdf
+  software:
+  - name: Marlin
+    url: https://github.com/MarlinFirmware/Marlin
+    by: community
+    state: works
+    note: The maker manual gives the Marlin settings (read 2026-12-25).
+  sources:
+  - mini-ups-manual
+  - bigtreetech-mini-ups-v2-0-repo
+- id: ups-24v
+  name: BTT UPS 24V V1.0
+  group: power
+  summary: A supercapacitor module for 24 V printers that keeps them running long enough to save the print position.
+  known_by: '2019-09-27'
+  released_note: Date the repository was created.
+  facts:
+  - label: Storage
+    value: Nine 2.7 V 5 F supercapacitors
+    sources:
+    - ups-24v-manual
+  - label: Input
+    value: 24 V DC
+    sources:
+    - ups-24v-manual
+  - label: Logic
+    value: 3.3 or 5 V
+    sources:
+    - ups-24v-manual
+  open: partial
+  files:
+  - title: Manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-MINI-UPS-V2.0/d2b0908d711211d77b5355e3c6bf6a59be260c8b/BTT%20UPS%2024V%20V1.0/BTT%20UPS%2024V%20V1.0%20Manual-2019-11-29.pdf
+  sources:
+  - ups-24v-manual
+  - bigtreetech-mini-ups-v2-0-repo
+- id: sksm
+  name: BTT SKSM
+  group: power
+  summary: A supercapacitor power-cut module for Klipper printers on 12 to 24 V.
+  known_by: '2024-04-19'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Storage
+    value: Two 2.7 V 20 F supercapacitors
+    sources:
+    - sksm-bigtreetech-sksm-v1-0-user-manual
+  - label: Outputs
+    value: 5 V 2 A for the computer
+    sources:
+    - sksm-bigtreetech-sksm-v1-0-user-manual
+  - label: Hold-up
+    value: 13 seconds at 5 W
+    sources:
+    - sksm-bigtreetech-sksm-v1-0-user-manual
+  - label: Firmware
+    value: Klipper
+    sources:
+    - sksm-bigtreetech-sksm-v1-0-user-manual
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/SKSM/281ff7c2221b41bca3d18f1a151a84d23a7e2cd1/BIGTREETECH%20SKSM%20V1.0%20User%20Manual.pdf
+  software:
+  - name: SKSM files and DIN mounts
+    url: https://github.com/bigtreetech/SKSM
+    by: maker
+    state: works
+    note: Last commit 2024-05-22, 1 open issues and pull requests (seen 2026-12-25).
+  - name: Klipper
+    url: https://github.com/Klipper3d/klipper
+    by: community
+    state: works
+    note: The firmware the maker manual sets the board up for (read 2026-12-25).
+  sources:
+  - sksm-bigtreetech-sksm-v1-0-user-manual
+  - sksm-repo
+- id: max31865
+  name: BTT MAX31865 and EZ31865
+  group: electronics
+  summary: A plug-in board that reads PT100 and PT1000 temperature sensors through a driver socket.
+  known_by: '2021-06-21'
+  released_note: Date the repository was created.
+  facts:
+  - label: Sensors
+    value: PT100 or PT1000, 2, 3 or 4 wire
+    sources:
+    - bigtreetech-max31865-bigtreetech-max31865-v2-0-manual
+  - label: Shape
+    value: Same footprint as a stepper driver module
+    sources:
+    - bigtreetech-max31865-bigtreetech-max31865-v2-0-manual
+  - label: Versions
+    value: MAX31865 V1.0 and V2.0, EZ31865 V1.0
+    sources:
+    - bigtreetech-max31865-repo
+  open: partial
+  files:
+  - title: V2.0 manual
+    url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-MAX31865/ed0dcb1206833edfa67b44be0189809ae8e62fef/BIGTREETECH%20MAX31865%20V2.0/BIGTREETECH%20MAX31865%20V2.0%20Manual.pdf
+  sources:
+  - bigtreetech-max31865-bigtreetech-max31865-v2-0-manual
+  - bigtreetech-max31865-repo
+- id: u2c
+  name: BTT U2C
+  group: electronics
+  summary: A USB to CAN adapter, so a Raspberry Pi can talk to CAN toolhead boards.
+  known_by: '2022-04-23'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Does
+    value: Turns a USB port into a CAN bus with several connectors
+    sources:
+    - u2c-bigtreetech-u2c-v1-0-v1-1-user-manual
+  - label: Chips
+    value: STM32F072 on V1; STM32G0B1 on V2 firmware
+    sources:
+    - u2c-repo
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/U2C/b195e64cb570adefeaf2b5b62a5d57fc957094f9/BIGTREETECH%20U2C%20V1.0%26V1.1%20User%20Manual.pdf
+  software:
+  - name: U2C firmware and manuals
+    url: https://github.com/bigtreetech/U2C
+    by: maker
+    state: old
+    note: Last commit 2023-01-16, 10 open issues and pull requests (seen 2026-12-25).
+  - name: Klipper
+    url: https://github.com/Klipper3d/klipper
+    by: community
+    state: works
+    note: The firmware the maker manual sets the board up for (read 2026-12-25).
+  sources:
+  - u2c-bigtreetech-u2c-v1-0-v1-1-user-manual
+  - u2c-repo
+- id: io2can
+  name: BTT IO2CAN
+  group: electronics
+  summary: An adapter that adds a CAN port to a Raspberry Pi or CB1 through the pin header.
+  known_by: '2023-01-30'
+  released_note: Date the repository was created.
+  facts:
+  - label: CAN chip
+    value: MCP2515 over SPI
+    sources:
+    - io2can-repo
+  - label: Hosts
+    value: Raspberry Pi, CM4 or CB1, chosen by a switch
+    sources:
+    - io2can-repo
+  open: partial
+  software:
+  - name: Setup notes and hardware PDFs
+    url: https://github.com/bigtreetech/IO2CAN
+    by: maker
+    state: old
+    note: Last commit 2023-01-30, 5 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - io2can-repo
+- id: ceb
+  name: BTT CEB V1.0
+  group: electronics
+  summary: A CAN bus splitter board that mounts along a frame extrusion.
+  known_by: '2024-04-18'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Ports
+    value: Five 2-pin CAN ports, one XT30 and one RJ11
+    sources:
+    - ceb-bigtreetech-ceb-v1-0-user-manual
+  - label: Power
+    value: 12 to 24 V DC
+    sources:
+    - ceb-bigtreetech-ceb-v1-0-user-manual
+  - label: Protection
+    value: ESD and surge parts, selectable 120 ohm terminator
+    sources:
+    - ceb-bigtreetech-ceb-v1-0-user-manual
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/CEB/33ed5e0cc478fce2cb91826c96f1caead6663cb1/BIGTREETECH%20CEB%20V1.0%20User%20Manual.pdf
+  software:
+  - name: CEB files and mounts
+    url: https://github.com/bigtreetech/CEB
+    by: maker
+    state: works
+    note: Last commit 2024-04-23, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - ceb-bigtreetech-ceb-v1-0-user-manual
+  - ceb-repo
+- id: hbb
+  name: BTT HBB and HBB Fe
+  group: electronics
+  summary: A seven-key USB macro keypad for Klipper.
+  known_by: '2024-04-17'
+  released_note: Date of the first version of the manual.
+  facts:
+  - label: Keys
+    value: Seven switches, each with an RGB light
+    sources:
+    - hbb-bigtreetech-hbb-fe-v1-0-user-manual
+  - label: Connection
+    value: USB
+    sources:
+    - hbb-bigtreetech-hbb-fe-v1-0-user-manual
+  - label: Cases
+    value: Printable
+    sources:
+    - hbb-bigtreetech-hbb-fe-v1-0-user-manual
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/HBB/d5524dc6e475cb9497b80fc153e4b9a60d98307d/BIGTREETECH%20HBB%26FE%20V1.0%20User%20Manual.pdf
+  software:
+  - name: HBB files
+    url: https://github.com/bigtreetech/HBB
+    by: maker
+    state: works
+    note: Last commit 2026-08-31, 2 open issues and pull requests (seen 2026-12-25).
+  - name: Klipper
+    url: https://github.com/Klipper3d/klipper
+    by: community
+    state: works
+    note: The firmware the maker manual sets the board up for (read 2026-12-25).
+  sources:
+  - hbb-bigtreetech-hbb-fe-v1-0-user-manual
+  - hbb-repo
+- id: k-hub
+  name: BTT K-HUB V1
+  group: electronics
+  summary: A USB 2.0 hub with its own 24 V supply for Klipper printers with several USB boards.
+  known_by: '2026-03-11'
+  released_note: Date the repository was created.
+  facts:
+  - label: Ports
+    value: Four USB-A, 5 V 1.5 A each
+    sources:
+    - wiki-iot-khub-v1
+  - label: Power
+    value: 24 V 3 A or 5 V
+    sources:
+    - wiki-iot-khub-v1
+  - label: Extras
+    value: 24 V fan output, printable case
+    sources:
+    - wiki-iot-khub-v1
+  open: partial
+  software:
+  - name: Case files
+    url: https://github.com/bigtreetech/K-Hub
+    by: maker
+    state: works
+    note: Last commit 2026-03-13, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - k-hub-repo
+  - wiki-iot-khub-v1
+- id: writer
+  name: BTT Writer V1.0
+  group: electronics
+  summary: A USB serial adapter for flashing and debugging printer boards and ESP-01S Wi-Fi modules.
+  known_by: '2019-12-03'
+  released_note: Date the repository was created.
+  facts:
+  - label: Chip
+    value: CH340
+    sources:
+    - btt-writer-v1-0-btt-writer-v1-0-manual
+  - label: Logic
+    value: 3.3 or 5 V by jumper
+    sources:
+    - btt-writer-v1-0-btt-writer-v1-0-manual
+  open: partial
+  files:
+  - title: Manual
+    url: https://raw.githubusercontent.com/bigtreetech/BTT-WRITER-V1.0/032e8e89e1ea6e2af14d3464338d1446f9ee4c4d/BTT%20Writer%20V1.0%20manual.pdf
+  sources:
+  - btt-writer-v1-0-btt-writer-v1-0-manual
+  - btt-writer-v1-0-repo
+- id: universal-turbo-kit
+  name: BIQU Universal Turbo Kit
+  aliases:
+  - CPAP kit
+  group: cooling
+  summary: A kit for adding a high-pressure remote blower for part cooling, driven like an ordinary fan.
+  known_by: '2024-05-29'
+  released_note: Date the repository was created.
+  facts:
+  - label: Blower
+    value: Wonsmart WS7040, up to 45,000 rpm
+    sources:
+    - universal-turbo-kit-repo
+  - label: Pressure and flow
+    value: 6.6 kPa and 14.7 CFM maximum
+    sources:
+    - universal-turbo-kit-repo
+  - label: Includes
+    value: Adapter board, cables, air filter, Voron 2.4 exhaust hood parts
+    sources:
+    - universal-turbo-kit-repo
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/Universal-Turbo-Kit/0a4ea4ac05cc6f11e631289ce7a1b6dd2d376bd5/Manual/Universal%20Turbo%20Kit%20User%20Manual.pdf
+  software:
+  - name: Models and manual
+    url: https://github.com/bigtreetech/Universal-Turbo-Kit
+    by: maker
+    state: works
+    note: Last commit 2024-08-11, 1 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - universal-turbo-kit-repo
+- id: eco-turbo-kit
+  name: BIQU Eco Turbo Kit
+  group: cooling
+  summary: A cheaper remote blower part-cooling kit with a Nidec blower.
+  known_by: '2024-10-31'
+  released_note: Date the repository was created.
+  facts:
+  - label: Blower
+    value: Nidec, with a controller adapter board
+    sources:
+    - eco-turbo-kit-repo
+  - label: Includes
+    value: Voron 2.4 exhaust hood parts and reference models
+    sources:
+    - eco-turbo-kit-repo
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Models
+    url: https://github.com/bigtreetech/Eco-Turbo-Kit
+    by: maker
+    state: works
+    note: Last commit 2024-11-14, 6 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - eco-turbo-kit-repo
+- id: panda-branch
+  name: Panda Branch
+  group: power
+  summary: A power board that adds USB outputs to Bambu Lab printers.
+  known_by: '2024-08-27'
+  released_note: Date the repository was created.
+  facts:
+  - label: Outputs
+    value: Four USB-A 5 V, plus the AMS or AMS Lite connector
+    sources:
+    - wiki-panda-branch
+  - label: Input
+    value: 24 V
+    sources:
+    - wiki-panda-branch
+  - label: Printers
+    value: X1, P1 and A1
+    sources:
+    - wiki-panda-branch
+  open: partial
+  software:
+  - name: Panda Branch files
+    url: https://github.com/bigtreetech/Panda-Branch
+    by: maker
+    state: works
+    note: Last commit 2025-04-16, 2 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-branch-repo
+  - wiki-panda-branch
+- id: panda-branch-plus
+  name: Panda Branch Plus
+  group: power
+  summary: A later Panda Branch with its own firmware and printed cases for A1, A1 mini and P1.
+  known_by: '2025-09-12'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Branch Plus files
+    url: https://github.com/bigtreetech/PandaBranchPlus
+    by: maker
+    state: works
+    note: Last commit 2025-11-20, 5 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandabranchplus-repo
+- id: panda-hub
+  name: Panda Hub
+  group: power
+  summary: A small board that turns the USB port of a Bambu Lab P1P or P1S into two power outlets.
+  known_by: '2024-06-21'
+  released_note: Date the repository was created.
+  facts:
+  - label: Limit
+    value: 5 V 1.5 A in total, power only, no USB data
+    sources:
+    - wiki-panda-hub
+  - label: Size
+    value: 33 x 20 mm
+    sources:
+    - wiki-panda-hub
+  open: partial
+  software:
+  - name: Panda Hub files
+    url: https://github.com/bigtreetech/Panda-Hub
+    by: maker
+    state: works
+    note: Last commit 2025-06-03, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-hub-repo
+  - wiki-panda-hub
+- id: panda-hub-plus
+  name: Panda Hub Plus
+  group: power
+  summary: A later Panda Hub with printed mounts for A1, A1 mini and P1.
+  known_by: '2025-09-12'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Hub Plus files
+    url: https://github.com/bigtreetech/PandaHubPlus
+    by: maker
+    state: works
+    note: Last commit 2025-09-12, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandahubplus-repo
+- id: panda-hub-px2
+  name: Panda Hub PX2
+  group: power
+  summary: An in-chamber power module for the Bambu Lab P2S and X2D.
+  known_by: '2026-09-04'
+  released_note: Date the repository was created.
+  facts:
+  - label: Outputs
+    value: Two USB-A and two 24 V
+    sources:
+    - panda-hub-px2-repo
+  - label: Printers
+    value: P2S and X2D
+    sources:
+    - panda-hub-px2-repo
+  software:
+  - name: Panda Hub PX2 files
+    url: https://github.com/bigtreetech/Panda-Hub-PX2
+    by: maker
+    state: works
+    note: Last commit 2026-09-04, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-hub-px2-repo
+- id: panda-tap
+  name: Panda Tap
+  group: power
+  summary: A slim power board for the Bambu Lab P2S and X2D.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Outputs
+    value: Two 24 V 1 A and two USB-C 5 V
+    sources:
+    - wiki-panda-tap
+  - label: Input
+    value: 24 V
+    sources:
+    - wiki-panda-tap
+  - label: Size
+    value: 102 x 63 x 18 mm
+    sources:
+    - wiki-panda-tap
+  sources:
+  - wiki-panda-tap
+- id: panda-pwr
+  name: Panda PWR
+  group: power
+  summary: A Wi-Fi power switch for a printer and its accessories, with switched USB outputs.
+  known_by: '2024-08-21'
+  released_note: Date the repository was created.
+  facts:
+  - label: Module
+    value: ESP8684, 2.4 GHz Wi-Fi
+    sources:
+    - pandapwr-repo
+  - label: Control
+    value: Web page, HTTP or Panda Touch
+    sources:
+    - pandapwr-repo
+  software:
+  - name: Firmware, HTTP API and MQTT notes
+    url: https://github.com/bigtreetech/PandaPWR
+    by: maker
+    state: works
+    note: Last commit 2025-09-25, 21 open issues and pull requests (seen 2026-12-25).
+  - name: HA-Panda-PWR (Home Assistant)
+    url: https://github.com/62fixolab/HA-Panda-PWR
+    by: community
+    state: works
+    note: Linked from the maker README (seen 2026-12-25).
+  sources:
+  - pandapwr-repo
+- id: panda-lux
+  name: Panda Lux
+  group: power
+  summary: A white LED light bar that mounts by magnet in Bambu Lab P1 and X1 printers.
+  known_by: '2024-01-17'
+  released_note: Named as upcoming in an announcement article of that date.
+  facts:
+  - label: LEDs
+    value: 31, 6000 K
+    sources:
+    - wiki-panda-lux
+  - label: Power
+    value: 5 V
+    sources:
+    - wiki-panda-lux
+  sources:
+  - wiki-panda-lux
+  - 3dpi-panda
+- id: panda-lux-rgb-px
+  name: Panda Lux RGB PX
+  group: power
+  summary: A white and RGB light bar for the P1 and X1 that follows the printer's state over Wi-Fi.
+  known_by: '2025-09-12'
+  released_note: Date the repository was created.
+  facts:
+  - label: Controller
+    value: ESP32
+    sources:
+    - panda-lux-rgb-repo
+  - label: Control
+    value: Web page
+    sources:
+    - panda-lux-rgb-repo
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Panda Lux RGB PX files
+    url: https://github.com/bigtreetech/Panda-Lux-RGB
+    by: maker
+    state: works
+    note: Last commit 2025-09-15, 13 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-lux-rgb-repo
+- id: panda-lux-rgb-px2
+  name: Panda Lux RGB PX2
+  group: power
+  summary: Two RGB light bars and the Panda Hub PX2 for the Bambu Lab P2S and X2D.
+  known_by: '2026-09-04'
+  released_note: Date the repository was created.
+  facts:
+  - label: Printers
+    value: P2S and X2D
+    sources:
+    - panda-lux-rgb-px2-repo
+  - label: Control
+    value: Web page, with over-the-air updates
+    sources:
+    - panda-lux-rgb-px2-repo
+  software:
+  - name: Panda Lux RGB PX2 files
+    url: https://github.com/bigtreetech/Panda-Lux-RGB-PX2
+    by: maker
+    state: works
+    note: Last commit 2026-09-04, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-lux-rgb-px2-repo
+- id: panda-aura
+  name: Panda Aura
+  group: power
+  summary: RGB lighting with a Wi-Fi control box for Bambu Lab A1 and A1 mini.
+  known_by: '2025-09-14'
+  released_note: Date the repository was created.
+  software:
+  - name: Firmware
+    url: https://github.com/bigtreetech/PandaAura
+    by: maker
+    state: works
+    note: Last commit 2025-09-15, 0 open issues and pull requests (seen 2026-12-25).
+  - name: A1 Plus firmware
+    url: https://github.com/bigtreetech/Panda_Aura_A1_Plus
+    by: maker
+    state: works
+    note: Last commit 2026-07-09, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandaaura-repo
+  - wiki-panda-aura-a1
+- id: panda-rgb-controller
+  name: Panda RGB Controller
+  group: power
+  summary: A Wi-Fi controller for 5 V and 24 V RGB strips that follows the printer.
+  known_by: '2025-09-14'
+  released_note: Date the repository was created.
+  facts:
+  - label: Controller
+    value: ESP32-C3
+    sources:
+    - wiki-panda-rgb-controller
+  - label: Input
+    value: 24 V 3 A
+    sources:
+    - wiki-panda-rgb-controller
+  - label: Board
+    value: 100 x 25 mm
+    sources:
+    - wiki-panda-rgb-controller
+  software:
+  - name: Panda RGB Controller files
+    url: https://github.com/bigtreetech/PandaRGBController
+    by: maker
+    state: works
+    note: Last commit 2026-09-17, 4 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandargbcontroller-repo
+  - wiki-panda-rgb-controller
+- id: panda-status
+  name: Panda Status
+  group: power
+  summary: A status light bar that copies the H2D style of printer status lights on other Bambu Lab printers.
+  known_by: '2025-07-28'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Status files
+    url: https://github.com/bigtreetech/Panda_Status
+    by: maker
+    state: works
+    note: Last commit 2026-06-05, 30 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-status-repo
+  facts:
+  - label: Connects
+    value: Wi-Fi; P2S support from firmware V1.0.2, Home Assistant from V2.0.0
+    sources:
+    - panda-status-repo
+- id: panda-status-p2
+  name: Panda Status P2
+  group: power
+  summary: The one-piece version of Panda Status for the P2S and X2D.
+  known_by: '2026-06-12'
+  released_note: Date the repository was created.
+  facts:
+  - label: Controller
+    value: ESP32-C3
+    sources:
+    - wiki-panda-status-p2
+  - label: Power
+    value: USB-C 5 V
+    sources:
+    - wiki-panda-status-p2
+  - label: Extras
+    value: Sound pickup for lighting effects
+    sources:
+    - wiki-panda-status-p2
+  software:
+  - name: Panda Status P2 files
+    url: https://github.com/bigtreetech/Panda_Status_P2
+    by: maker
+    state: works
+    note: Last commit 2026-06-12, 1 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-status-p2-repo
+  - wiki-panda-status-p2
+- id: popstatus
+  name: PopStatus
+  group: power
+  summary: A status light bar for the Snapmaker U1.
+  known_by: '2026-06-25'
+  released_note: Date the repository was created.
+  facts:
+  - label: Controller
+    value: ESP32-C3
+    sources:
+    - wiki-popstatus
+  - label: Power
+    value: USB-C 5 V 3 A
+    sources:
+    - wiki-popstatus
+  - label: Control
+    value: Web page or BIQU app
+    sources:
+    - wiki-popstatus
+  software:
+  - name: PopStatus files
+    url: https://github.com/bigtreetech/PopStatus
+    by: maker
+    state: works
+    note: Last commit 2026-11-25, 1 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - popstatus-repo
+  - wiki-popstatus
+- id: panda-alarm
+  name: Panda Alarm
+  group: power
+  summary: A Wi-Fi light and speaker that announces finished or failed prints, meant for print farms.
+  known_by: '2025-09-08'
+  released_note: Date the repository was created.
+  facts:
+  - label: Alerts
+    value: Nine RGB LEDs and a 3 W speaker
+    sources:
+    - wiki-panda-alarm
+  - label: Controller
+    value: ESP32-C3
+    sources:
+    - wiki-panda-alarm
+  - label: Power
+    value: USB-A 5 V
+    sources:
+    - wiki-panda-alarm
+  - label: Printers
+    value: Bambu Lab P series
+    sources:
+    - wiki-panda-alarm
+  software:
+  - name: Panda Alarm files
+    url: https://github.com/bigtreetech/PandaAlarm
+    by: maker
+    state: works
+    note: Last commit 2025-09-15, 6 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandaalarm-repo
+  - wiki-panda-alarm
+- id: panda-bifrost
+  name: Panda Bifrost
+  group: other
+  summary: A Panda series module for Bambu Lab printers. Its repository holds firmware and case files and says nothing about
+    its use.
+  known_by: '2025-11-14'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Bifrost files
+    url: https://github.com/bigtreetech/PandaBifrost
+    by: maker
+    state: works
+    note: Last commit 2025-11-21, 2 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandabifrost-repo
+- id: panda-sense
+  name: Panda Sense
+  group: electronics
+  summary: A temperature and humidity sensor for inside the chamber, read by the Panda Touch.
+  known_by: '2025-03-21'
+  released_note: Date the repository was created.
+  facts:
+  - label: Sensor
+    value: AHT30
+    sources:
+    - wiki-panda-sense
+  - label: Needs
+    value: Panda Touch firmware 1.0.6 or later
+    sources:
+    - wiki-panda-sense
+  open: partial
+  software:
+  - name: Panda Sense files
+    url: https://github.com/bigtreetech/PandaSense
+    by: maker
+    state: works
+    note: Last commit 2025-05-08, 2 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandasense-repo
+  - wiki-panda-sense
+- id: panda-sense-pro
+  name: Panda Sense Pro
+  group: electronics
+  summary: An air quality monitor with its own colour screen.
+  known_by: '2026-06-25'
+  released_note: Date the repository was created.
+  facts:
+  - label: Measures
+    value: Temperature, humidity, PM2.5, PM10, CO2, formaldehyde, TVOC, AQI
+    sources:
+    - wiki-panda-sense-pro
+  - label: Screen
+    value: 3.5-inch colour
+    sources:
+    - wiki-panda-sense-pro
+  - label: Controller
+    value: ESP32-S3
+    sources:
+    - wiki-panda-sense-pro
+  - label: Power
+    value: USB-C 5 V 2 A
+    sources:
+    - wiki-panda-sense-pro
+  open: partial
+  software:
+  - name: Panda Sense Pro files
+    url: https://github.com/bigtreetech/PandaSensePro
+    by: maker
+    state: works
+    note: Last commit 2026-09-03, 9 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandasensepro-repo
+  - wiki-panda-sense-pro
+- id: panda-breath
+  name: Panda Breath
+  group: cooling
+  summary: A chamber heater and air filter for Bambu Lab printers.
+  known_by: '2025-12-24'
+  released_note: Date the repository was created.
+  facts:
+  - label: Heater
+    value: 300 W PTC, up to 60 C chamber
+    sources:
+    - panda-breath-repo
+  - label: Filter
+    value: HEPA and activated carbon
+    sources:
+    - panda-breath-repo
+  - label: Control
+    value: Wi-Fi (ESP32), follows the bed temperature
+    sources:
+    - panda-breath-repo
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Panda Breath files
+    url: https://github.com/bigtreetech/Panda_Breath
+    by: maker
+    state: works
+    note: Last commit 2026-12-25, 36 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-breath-repo
+- id: panda-lungs
+  name: Panda Lungs
+  group: cooling
+  summary: An air filter unit that runs while the printer prints and watches VOC levels.
+  known_by: '2026-07-13'
+  released_note: Date the repository was created.
+  facts:
+  - label: Printers
+    value: P1S, X1E, and A1 in an enclosure
+    sources:
+    - wiki-panda-lungs
+  - label: Controller
+    value: ESP32-C3
+    sources:
+    - wiki-panda-lungs
+  - label: Weight
+    value: 700 g
+    sources:
+    - wiki-panda-lungs
+  software:
+  - name: Panda Lungs files
+    url: https://github.com/bigtreetech/PandaLungs
+    by: maker
+    state: works
+    note: Last commit 2026-07-13, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandalungs-repo
+  - wiki-panda-lungs
+- id: panda-vent
+  name: Panda Vent
+  group: cooling
+  summary: A riser under the top glass that opens a vent according to the print, with status lights.
+  known_by: '2026-04-03'
+  released_note: Date the repository was created.
+  facts:
+  - label: Printers
+    value: P1, P2, X1, X2 and other enclosed printers
+    sources:
+    - wiki-panda-vent
+  - label: Connection
+    value: Local MQTT to Bambu Lab printers
+    sources:
+    - wiki-panda-vent
+  - label: Lights
+    value: WS2812 strips
+    sources:
+    - wiki-panda-vent
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Panda Vent files
+    url: https://github.com/bigtreetech/Panda-Vent
+    by: maker
+    state: works
+    note: Last commit 2026-06-24, 1 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-vent-repo
+  - wiki-panda-vent
+- id: panda-jet
+  name: Panda Jet
+  group: cooling
+  summary: A replacement part-cooling duct for the Bambu Lab P1 and X1.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Material
+    value: MJF nylon
+    sources:
+    - wiki-panda-jet
+  - label: Weight
+    value: 13.6 g
+    sources:
+    - wiki-panda-jet
+  sources:
+  - wiki-panda-jet
+- id: panda-jetpack
+  name: Panda Jetpack
+  group: cooling
+  summary: A light nylon front cover and fan duct for the Bambu Lab P1 and X1.
+  known_by: '2025-09-14'
+  released_note: Date the repository was created.
+  facts:
+  - label: Material
+    value: MJF nylon
+    sources:
+    - wiki-panda-jetpack
+  - label: Printers
+    value: P1 and X1
+    sources:
+    - wiki-panda-jetpack
+  software:
+  - name: Jetpack V2 firmware
+    url: https://github.com/bigtreetech/PandaJetpackV2
+    by: maker
+    state: works
+    note: Last commit 2025-09-15, 4 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandajetpackv2-repo
+  - wiki-panda-jetpack
+- id: panda-cooler-a1
+  name: Panda Cooler A1
+  group: cooling
+  summary: A clip-on fan and RGB light that cools the extruder motor of the A1 and A1 mini.
+  known_by: '2025-09-14'
+  released_note: Date the repository was created.
+  facts:
+  - label: Controller
+    value: ESP32
+    sources:
+    - pandacoolera1-repo
+  - label: Claimed effect
+    value: Motor 15 to 25 C cooler
+    sources:
+    - pandacoolera1-repo
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Panda Cooler A1 files
+    url: https://github.com/bigtreetech/PandaCoolerA1
+    by: maker
+    state: works
+    note: Last commit 2025-11-27, 3 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandacoolera1-repo
+- id: panda-breeze
+  name: Panda Breeze
+  group: cooling
+  summary: A crossflow part-cooling fan and print light for the Bambu Lab A1.
+  known_by: '2025-07-21'
+  released_note: Date the repository was created.
+  facts:
+  - label: Mounts
+    value: On the X axis
+    sources:
+    - wiki-panda-breeze
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Panda Breeze files
+    url: https://github.com/bigtreetech/Panda-Breeze
+    by: maker
+    state: works
+    note: Last commit 2025-08-12, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-breeze-repo
+  - wiki-panda-breeze
+- id: panda-turbo-kit
+  name: Panda Turbo Kit
+  group: cooling
+  summary: A magnetic remote-blower part-cooling upgrade for the Bambu Lab P1 and X1.
+  known_by: '2025-06-17'
+  released_note: Date the repository was created.
+  facts:
+  - label: Blower
+    value: Wonsmart WS7040, up to 45,000 rpm
+    sources:
+    - panda-turbo-kit-repo
+  - label: Flow
+    value: 14.7 CFM maximum
+    sources:
+    - panda-turbo-kit-repo
+  - label: Claimed effect
+    value: Three times the stock airflow
+    sources:
+    - panda-turbo-kit-repo
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  software:
+  - name: Panda Turbo Kit files
+    url: https://github.com/bigtreetech/Panda-Turbo-Kit
+    by: maker
+    state: works
+    note: Last commit 2025-07-16, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-turbo-kit-repo
+- id: panda-den
+  name: Panda Den
+  group: stands
+  summary: 'Steel workstations with drawers that a Bambu Lab printer stands on: Den Air for A, P and X printers, Den H2 also
+    for H2.'
+  known_by: '2026-03-18'
+  released_note: Date of the first version of the wiki pages.
+  facts:
+  - label: Den Air
+    value: 456 x 388 x 191 mm
+    sources:
+    - wiki-panda-den-air
+  - label: Den H2
+    value: 595 x 495 x 185 mm
+    sources:
+    - wiki-panda-den-h2
+  sources:
+  - wiki-panda-den-air
+  - wiki-panda-den-h2
+  - pandaden-repo
+  software:
+  - name: Printable add-ons
+    url: https://github.com/bigtreetech/PandaDen
+    by: maker
+    state: works
+    note: Last commit 2025-09-15, 1 open issues and pull requests (seen 2026-12-25).
+- id: panda-station
+  name: Panda Station
+  group: stands
+  summary: Printable add-ons for a Panda Station stand, including Gridfinity storage and RGB strip clips.
+  known_by: '2025-09-14'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Station files
+    url: https://github.com/bigtreetech/PandaStation
+    by: maker
+    state: works
+    note: Last commit 2025-09-15, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandastation-repo
+- id: panda-stack
+  name: Panda Stack
+  group: stands
+  summary: Printable parts for a printer stand with build plate storage, in the Panda series.
+  known_by: '2025-12-02'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Stack files
+    url: https://github.com/bigtreetech/PandaStack
+    by: maker
+    state: works
+    note: Last commit 2025-12-02, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandastack-repo
+- id: panda-perch
+  name: Panda Perch
+  group: stands
+  summary: Printable shelves and holders in the Panda series, with a version for the H2D.
+  known_by: '2025-08-01'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Perch files
+    url: https://github.com/bigtreetech/Panda_Perch
+    by: maker
+    state: works
+    note: Last commit 2025-08-01, 0 open issues and pull requests (seen 2026-12-25).
+  - name: H2D files
+    url: https://github.com/bigtreetech/PandaPerchH2D
+    by: maker
+    state: works
+    note: Last commit 2025-12-08, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-perch-repo
+  - pandaperchh2d-repo
+- id: panda-edge
+  name: Panda Edge
+  group: other
+  summary: A Panda series part for which only a bracket model is published.
+  known_by: '2025-05-08'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Edge files
+    url: https://github.com/bigtreetech/PandaEdge
+    by: maker
+    state: works
+    note: Last commit 2025-05-08, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pandaedge-repo
+- id: panda-fur
+  name: Panda Fur
+  group: stands
+  summary: A faux leather wrap for the outside of Bambu Lab P1 and X1 printers.
+  known_by: '2025-07-18'
+  released_note: Date the repository was created.
+  software:
+  - name: Panda Fur files
+    url: https://github.com/bigtreetech/Panda-Fur
+    by: maker
+    state: works
+    note: Last commit 2025-07-18, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - panda-fur-repo
+- id: panda-ptfree
+  name: Panda PTFree
+  group: other
+  summary: A small tool for removing PTFE tube from fittings.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  sources:
+  - wiki-panda-ptfree
+- id: panda-hotend-wizard
+  name: Panda Hotend Wizard
+  group: other
+  summary: A bench station that heats a removed Bambu Lab style hot end so a clog can be cleared.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Heater
+    value: 100 W, up to 290 C
+    sources:
+    - wiki-panda-hotend-wizard
+  - label: Power
+    value: 24 V 5 A
+    sources:
+    - wiki-panda-hotend-wizard
+  sources:
+  - wiki-panda-hotend-wizard
+- id: popstation-mini
+  name: PopStation mini
+  group: other
+  summary: A BIQU accessory for the Snapmaker U1 feeders, with a desktop app that changes the preload distance.
+  known_by: '2026-09-18'
+  released_note: Date the repository was created.
+  facts:
+  - label: App
+    value: Windows, macOS and Linux; connects over the network with root access enabled
+    sources:
+    - pop-station-mini-repo
+  - label: Printed part
+    value: STL and 3MF
+    sources:
+    - pop-station-mini-repo
+  software:
+  - name: PopStation mini setup app
+    url: https://github.com/bigtreetech/pop-station-mini
+    by: maker
+    state: works
+    note: Last commit 2026-12-01, 0 open issues and pull requests (seen 2026-12-25).
+  sources:
+  - pop-station-mini-repo
+- id: biqu-vault
+  name: BIQU Vault
+  group: stands
+  summary: A rack with lit cross members, in two sizes called F50 and L46.
+  known_by: '2026-11-23'
+  released_note: Date the repository was created.
+  facts:
+  - label: Sizes
+    value: F50 and L46
+    sources:
+    - biqu-vault-repo
+  - label: Parts
+    value: Uprights, main cross members with LEDs, round cross members
+    sources:
+    - biqu-vault-repo
+  files:
+  - title: F50 assembly guide
+    url: https://raw.githubusercontent.com/bigtreetech/BIQU-Vault/5f0767bcea8d2df994ddcff18da1bc7026be5b87/Assembly-Guide/BIQU%20Vault-F50%201015.pdf
+  - title: L46 assembly guide
+    url: https://raw.githubusercontent.com/bigtreetech/BIQU-Vault/5f0767bcea8d2df994ddcff18da1bc7026be5b87/Assembly-Guide/BIQU%20Vault-L46%201015.pdf
+  note: No page saying what it is meant to hold was read; it is filed here as storage.
+  sources:
+  - biqu-vault-repo
+- id: cryogrip-pro
+  name: BIQU CryoGrip Pro
+  group: print-surfaces
+  summary: Spring-steel build plates that hold prints with little bed heat, sold as Frostbite and Glacier lines.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Lines
+    value: Frostbite and Glacier
+    sources:
+    - wiki-cyrogrippro
+  sources:
+  - wiki-cyrogrippro
+- id: pyrogrip
+  name: BIQU PyroGrip
+  group: print-surfaces
+  summary: Spring-steel build plates with a gold PEI powder coat.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Surface
+    value: Gold PEI powder coat on spring stainless steel
+    sources:
+    - wiki-pyrogrip
+  sources:
+  - wiki-pyrogrip
+- id: designer-plate
+  name: BIQU Designer plates
+  group: print-surfaces
+  summary: Build plates that leave a pattern on the bottom of PLA, PETG and TPU prints.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Patterns
+    value: Carbon fibre, diamond, honeycomb, houndstooth
+    sources:
+    - wiki-designer
+  sources:
+  - wiki-designer
+sources:
+- id: vivid-shop
+  title: 'Biqu Equipment: BIGTREETECH ViViD product page'
+  url: https://biqu.equipment/products/biqu-vivid
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: vivid-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH_ViViD'
+  url: https://github.com/bigtreetech/BIGTREETECH_ViViD
+  kind: source-code
+  date: '2025-12-30'
+  note: Repository created 2025-12-30 (GitHub). Read 2026-12-25.
+- id: vivid-hh
+  title: 'Happy Hare documentation: Getting Started with BTT ViViD'
+  url: https://github.com/moggieuk/Happy-Hare-Doc/blob/HEAD/doc/GettingStarted-ViViD.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: eddy-readme
+  title: BTT Eddy installation guide
+  url: https://raw.githubusercontent.com/bigtreetech/Eddy/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: eddy-repo
+  title: 'GitHub: bigtreetech/Eddy'
+  url: https://github.com/bigtreetech/Eddy
+  kind: source-code
+  date: '2024-04-22'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: microprobe-repo
+  title: 'GitHub: bigtreetech/MicroProbe'
+  url: https://github.com/bigtreetech/MicroProbe
+  kind: source-code
+  date: '2022-09-24'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: tft-readme
+  title: BTT TouchScreenFirmware README
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenFirmware/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: tft-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-TouchScreenFirmware'
+  url: https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware
+  kind: source-code
+  date: '2019-07-16'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: knomi-repo
+  title: 'GitHub: bigtreetech/KNOMI'
+  url: https://github.com/bigtreetech/KNOMI
+  kind: source-code
+  date: '2023-03-20'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: knomi-shop
+  title: 'Biqu shop: KNOMI 2'
+  url: https://biqu.equipment/products/bigtreetech-knomi-2-for-voron-stealthburner
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandatouch-repo
+  title: 'GitHub: bigtreetech/PandaTouch'
+  url: https://github.com/bigtreetech/PandaTouch
+  kind: source-code
+  date: '2024-01-25'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: cnx-pad7
+  title: 'CNX Software: BIGTREETECH Pad 7'
+  url: https://www.cnx-software.com/2023/05/02/bigtreetech-pad-7-7-inch-3d-printer-control-display-runs-klipper-on-allwinner-h616-som-or-raspberry-pi-cm4/
+  kind: review
+  date: '2023-05-02'
+  note: Read 2026-12-25.
+- id: pad7-repo
+  title: 'GitHub: bigtreetech/Pad7'
+  url: https://github.com/bigtreetech/Pad7
+  kind: source-code
+  date: '2022-12-29'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: sfs-v1-shop
+  title: 'Biqu shop: BTT SFS V1.0 (archived 2019-12-07)'
+  url: https://web.archive.org/web/20191207191543/https://www.biqu.equipment/products/btt-sfs-v1-0-smart-filament-sensor-detection-stuck-blocking-filament-module
+  kind: manufacturer
+  date: '2019-12-07'
+  note: Read 2026-12-25.
+- id: sfs-repo
+  title: 'GitHub: bigtreetech/smart-filament-detection-module'
+  url: https://github.com/bigtreetech/smart-filament-detection-module
+  kind: source-code
+  date: '2019-10-17'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: sfs-v2-news
+  title: 'BIGTREETECH news: SFS V2.0 (archived 2023-09-30)'
+  url: https://web.archive.org/web/20230930201122/https://bigtree-tech.com/blogs/news/new-release-bigtreetech-sfs-v2-0
+  kind: manufacturer
+  date: '2023-09-30'
+  note: Read 2026-12-25.
+- id: s42-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-S42B-V1.0'
+  url: https://github.com/bigtreetech/BIGTREETECH-S42B-V1.0
+  kind: source-code
+  note: Read 2026-12-25.
+- id: s42-foc
+  title: 'GitHub: jajmangold/btt-s42b-s57b-foc'
+  url: https://github.com/jajmangold/btt-s42b-s57b-foc
+  kind: source-code
+  note: Read 2026-12-25.
+- id: mmu2-dip-repo
+  title: 'GitHub: bigtreetech/MMU2-DIP, README and file list'
+  url: https://github.com/bigtreetech/MMU2-DIP
+  kind: source-code
+  date: '2020-11-24'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-bmcu370
+  title: 'BIGTREETECH wiki source: BMCU-370'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/bmcu370/bmcu370.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bmcu-repo
+  title: 'GitHub: bigtreetech/BMCU, README and file list'
+  url: https://github.com/bigtreetech/BMCU
+  kind: source-code
+  date: '2026-03-13'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: panda-bamboo-feeder-repo
+  title: 'GitHub: bigtreetech/Panda_Bamboo_Feeder, README and file list'
+  url: https://github.com/bigtreetech/Panda_Bamboo_Feeder
+  kind: source-code
+  date: '2026-04-01'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-bamboo-feeder
+  title: 'BIGTREETECH wiki source: Panda Bamboo Feeder'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-bamboo-feeder/panda-bamboo-feeder.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bqdry-mini-repo
+  title: 'GitHub: bigtreetech/BQDry_Mini, README and file list'
+  url: https://github.com/bigtreetech/BQDry_Mini
+  kind: source-code
+  date: '2026-09-22'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-pop-cap
+  title: 'BIGTREETECH wiki source: PopCap (Chinese), which names PopKnomi'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/docs/more-series/pop-module/pop-cap/pop-cap.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: hermitcrab-hermit-crab-user-manual
+  title: Hermit Crab user manual
+  url: https://raw.githubusercontent.com/bigtreetech/HermitCrab/8eadd693935c882d33b57fd40aa31393f7a58a1d/HermitCrab1/HERMIT%20CRAB%20USER%20MANUAL.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: hermitcrab-repo
+  title: 'GitHub: bigtreetech/HermitCrab, README and file list'
+  url: https://github.com/bigtreetech/HermitCrab
+  kind: source-code
+  date: '2021-08-30'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: hermitcrab-hermit-crab-2-can-user-manual
+  title: Hermit Crab 2 series user manual
+  url: https://raw.githubusercontent.com/bigtreetech/HermitCrab/8eadd693935c882d33b57fd40aa31393f7a58a1d/HermitCrab2/Hermit%20Crab%202%20CAN%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wiki-panda-treat
+  title: 'BIGTREETECH wiki source: Panda Treat'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-treat/panda-treat.mdx
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pad5-v1-manual
+  title: BIGTREETECH Raspberry pad 5 V1.0 manual
+  url: https://raw.githubusercontent.com/bigtreetech/Pad5/acaa2b417362d0d05ed15a084403744990a9dbf6/Pad5-V1.0/BIGTREETECH%20Raspberry%20pad%205%20V1.0%20%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pad5-bigtreetech-pad5-v2-0-user-manual
+  title: BIGTREETECH Pad5 V2.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/Pad5/acaa2b417362d0d05ed15a084403744990a9dbf6/Pad5-V2.0/BIGTREETECH%20Pad5%20V2.0%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pad5-repo
+  title: 'GitHub: bigtreetech/Pad5, README and file list'
+  url: https://github.com/bigtreetech/Pad5
+  kind: source-code
+  date: '2022-03-03'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: hdmi5-v10-manual
+  title: BTT HDMI5 V1.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20HDMI5/Hardware/BIGTREETECH%20HDMI5%20V1.0%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: hdmi5-v12-manual
+  title: BTT HDMI5 V1.2 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20HDMI5%20V1.2/Hardware/BIGTREETECH%20HDMI5%20V1.2%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bigtreetech-touchscreenhardware-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-TouchScreenHardware, README and file list'
+  url: https://github.com/bigtreetech/BIGTREETECH-TouchScreenHardware
+  kind: source-code
+  date: '2020-06-03'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: hdmi7-v10-manual
+  title: BTT HDMI7 V1.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20HDMI7%20V1.0/Hardware/BIGTREETECH%20HDMI7%20V1.0%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: hdmi7-v12-manual
+  title: BTT HDMI7 V1.2 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20HDMI7%20V1.2/Hardware/BIGTREETECH%20HDMI7%20V1.2%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pi-tft43-manual
+  title: BIGTREETECH Pi TFT43 V2.0 user guide
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20Pi%20TFT43%20V2.0%20Github/Hardware/BTT-Pi%20TFT43%20user%20manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pi-tft50-manual
+  title: BIGTREETECH Pi TFT50 V2.0 user guide
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20Pi%20TFT50%20V2.0%20Github/Hardware/BTT-Pi%20TFT50%20user%20manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pi-tft70-manual
+  title: BIGTREETECH Pi TFT70 V2.0 user guide
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenHardware/163055486a896ad98a54dac8a06fbe3bdf14135d/BTT%20Pi%20TFT70%20V2.0%20Github/Hardware/BTT-Pi%20TFT70%20user%20manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: tft43-dip-repo
+  title: 'GitHub: bigtreetech/TFT43-DIP, README and file list'
+  url: https://github.com/bigtreetech/TFT43-DIP
+  kind: source-code
+  date: '2021-09-08'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: tft35-spi-v1-guide
+  title: BTT TFT35-SPI V1.0 user guide
+  url: https://raw.githubusercontent.com/bigtreetech/TFT35-SPI/4485281d6c91e4b84f09aab9b3390adb087814e3/v1/BTT%20TFT35-SPI%20V1.0%20User%20Guide.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: tft35-spi-v21-manual
+  title: BIGTREETECH TFT35 SPI V2.1 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/TFT35-SPI/4485281d6c91e4b84f09aab9b3390adb087814e3/v2/BIGTREETECH%20TFT35%20SPI%20V2.1%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: tft35-spi-repo
+  title: 'GitHub: bigtreetech/TFT35-SPI, README and file list'
+  url: https://github.com/bigtreetech/TFT35-SPI
+  kind: source-code
+  date: '2023-01-30'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: mini12864-v2-manual
+  title: BIGTREETECH Mini12864 V2.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/MINI-12864/99c2185fad5697c588f57e52af28c6abcf45f2e6/mini12864_v2.0/Hardware/BIGTREETECH%20Mini12864%20V2.0%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mini-12864-repo
+  title: 'GitHub: bigtreetech/MINI-12864, README and file list'
+  url: https://github.com/bigtreetech/MINI-12864
+  kind: source-code
+  date: '2021-03-29'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: k-touch-repo
+  title: 'GitHub: bigtreetech/K-Touch, README and file list'
+  url: https://github.com/bigtreetech/K-Touch
+  kind: source-code
+  date: '2024-07-22'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: bttwiki-ktouch
+  title: 'BIGTREETECH wiki: Klipper Touch (K-Touch)'
+  url: https://global.bttwiki.com/Klipper%20Touch.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandaknomi-repo
+  title: 'GitHub: bigtreetech/PandaKnomi, README and file list'
+  url: https://github.com/bigtreetech/PandaKnomi
+  kind: source-code
+  date: '2025-02-27'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandaknomi3d-repo
+  title: 'GitHub: bigtreetech/PandaKnomi3D, README and file list'
+  url: https://github.com/bigtreetech/PandaKnomi3D
+  kind: source-code
+  date: '2025-09-11'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: creator-knomi-hi-repo
+  title: 'GitHub: bigtreetech/Creator_Knomi_Hi, README and file list'
+  url: https://github.com/bigtreetech/Creator_Knomi_Hi
+  kind: source-code
+  date: '2025-08-06'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: popknomi-repo
+  title: 'GitHub: bigtreetech/PopKnomi, README and file list'
+  url: https://github.com/bigtreetech/PopKnomi
+  kind: source-code
+  date: '2026-10-04'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: 3dpi-panda
+  title: '3D Printing Industry: Third-party Panda Series upgrades unveiled for Bambu Lab 3D printers'
+  url: https://3dprintingindustry.com/news/third-party-panda-series-upgrades-unveiled-for-bambu-lab-3d-printers-227674/
+  kind: review
+  date: '2024-01-17'
+  note: Read 2026-12-25.
+- id: btt-sd-tf-cloud-v1-0-btt-sd-tf-cloud-v1-0-instruction
+  title: BTT SD/TF Cloud V1.0 instruction
+  url: https://raw.githubusercontent.com/bigtreetech/BTT-SD-TF-Cloud-V1.0/5f53d7c366cac384e7def7894a2040a74e534a91/Hardware/BTT%20SD%26TF%20Cloud%20V1.0%20Instruction.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: btt-sd-tf-cloud-v1-0-repo
+  title: 'GitHub: bigtreetech/BTT-SD-TF-Cloud-V1.0, README and file list'
+  url: https://github.com/bigtreetech/BTT-SD-TF-Cloud-V1.0
+  kind: source-code
+  date: '2020-05-19'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: btt-expansion-module-btt-rrf-wifi-v1-0-user-manual
+  title: BTT RRF WiFi V1.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/BTT-Expansion-module/4cf90ecc7e540eec37715e2c8b220e05e5a669fc/BTT%20RRF%20WiFi/BTT%20RRF%20WiFi%20V1.0%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: btt-expansion-module-repo
+  title: 'GitHub: bigtreetech/BTT-Expansion-module, README and file list'
+  url: https://github.com/bigtreetech/BTT-Expansion-module
+  kind: source-code
+  date: '2020-07-31'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: bigtreetech-s42a-v1-0-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-S42A-V1.0, README and file list'
+  url: https://github.com/bigtreetech/BIGTREETECH-S42A-V1.0
+  kind: source-code
+  date: '2019-03-11'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: bigtreetech-s42a-v1-0-manual-for-42-stepper-motor-closed-loop
+  title: Manual for the 42 stepper motor closed loop driver board
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-S42A-V1.0/5ac6654b8725dd1dee877b2c6095f8b3c1f39dae/Manual%20for%2042%20Stepper%20Motor%20Closed%20Loop%20Driver%20Board.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: adxl345-bigtreetech-adxl345-v2-0-user-manual-202
+  title: BTT ADXL345 V2.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/ADXL345/e2cfab0f9017286f400729cbe4554fb014362ac9/BIGTREETECH%20ADXL345%20V2.0%20User%20Manual_20250507.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: adxl345-repo
+  title: 'GitHub: bigtreetech/ADXL345, README and file list'
+  url: https://github.com/bigtreetech/ADXL345
+  kind: source-code
+  date: '2023-09-08'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: lis2dw-bigtreetech-s2dw-v1-0-user-manual-202505
+  title: BTT S2DW (LIS2DW) V1.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/LIS2DW/d899378ecb9946481d286d24df1f297b5f5c74a3/BIGTREETECH%20S2DW%20V1.0%20User%20Manual_20250507.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: lis2dw-repo
+  title: 'GitHub: bigtreetech/LIS2DW, README and file list'
+  url: https://github.com/bigtreetech/LIS2DW
+  kind: source-code
+  date: '2023-09-08'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: belter-belt-tension-tool-repo
+  title: 'GitHub: bigtreetech/Belter-belt-tension-Tool, README and file list'
+  url: https://github.com/bigtreetech/Belter-belt-tension-Tool
+  kind: source-code
+  date: '2024-07-10'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: relay-v10-manual
+  title: BIGTREETECH Relay Module V1.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-Relay-V1.2/e682215141f6a69a17a5585ca0e2011a98fc3270/BIGTREETECH%20Relay%20V1.2/BIGTREETECH%20Relay%20V1.0/Hardware/Relay%20Module%20V1.0%20user%20manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: relay-v12-manual
+  title: BIGTREETECH Relay V1.2 operating instruction
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-Relay-V1.2/e682215141f6a69a17a5585ca0e2011a98fc3270/BIGTREETECH%20Relay%20V1.2/BIGTREETECH%20Relay%20V1.2/Relay%20V1.2-Operating%20Instruction.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bigtreetech-relay-v1-2-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-Relay-V1.2, README and file list'
+  url: https://github.com/bigtreetech/BIGTREETECH-Relay-V1.2
+  kind: source-code
+  date: '2019-12-06'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: mini-ups-manual
+  title: MINI UPS V2.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-MINI-UPS-V2.0/d2b0908d711211d77b5355e3c6bf6a59be260c8b/miniUPS_V2.0%20%2812V%29/MINI%20UPS%20V2.0%20user%20manual-2019-11-29.pdf
+  kind: manufacturer
+  date: '2019-11-29'
+  note: Read 2026-12-25.
+- id: bigtreetech-mini-ups-v2-0-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-MINI-UPS-V2.0, README and file list'
+  url: https://github.com/bigtreetech/BIGTREETECH-MINI-UPS-V2.0
+  kind: source-code
+  date: '2019-09-27'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: ups-24v-manual
+  title: BTT UPS 24V V1.0 manual
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-MINI-UPS-V2.0/d2b0908d711211d77b5355e3c6bf6a59be260c8b/BTT%20UPS%2024V%20V1.0/BTT%20UPS%2024V%20V1.0%20Manual-2019-11-29.pdf
+  kind: manufacturer
+  date: '2019-11-29'
+  note: Read 2026-12-25.
+- id: sksm-bigtreetech-sksm-v1-0-user-manual
+  title: BIGTREETECH SKSM V1.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/SKSM/281ff7c2221b41bca3d18f1a151a84d23a7e2cd1/BIGTREETECH%20SKSM%20V1.0%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: sksm-repo
+  title: 'GitHub: bigtreetech/SKSM, README and file list'
+  url: https://github.com/bigtreetech/SKSM
+  kind: source-code
+  date: '2024-04-24'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: bigtreetech-max31865-bigtreetech-max31865-v2-0-manual
+  title: BIGTREETECH MAX31865 V2.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-MAX31865/ed0dcb1206833edfa67b44be0189809ae8e62fef/BIGTREETECH%20MAX31865%20V2.0/BIGTREETECH%20MAX31865%20V2.0%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bigtreetech-max31865-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-MAX31865, README and file list'
+  url: https://github.com/bigtreetech/BIGTREETECH-MAX31865
+  kind: source-code
+  date: '2021-06-21'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: u2c-bigtreetech-u2c-v1-0-v1-1-user-manual
+  title: BIGTREETECH U2C user manual
+  url: https://raw.githubusercontent.com/bigtreetech/U2C/b195e64cb570adefeaf2b5b62a5d57fc957094f9/BIGTREETECH%20U2C%20V1.0%26V1.1%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: u2c-repo
+  title: 'GitHub: bigtreetech/U2C, README and file list'
+  url: https://github.com/bigtreetech/U2C
+  kind: source-code
+  date: '2022-05-20'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: io2can-repo
+  title: 'GitHub: bigtreetech/IO2CAN, README and file list'
+  url: https://github.com/bigtreetech/IO2CAN
+  kind: source-code
+  date: '2023-01-30'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: ceb-bigtreetech-ceb-v1-0-user-manual
+  title: BIGTREETECH CEB V1.0 user manual
+  url: https://raw.githubusercontent.com/bigtreetech/CEB/33ed5e0cc478fce2cb91826c96f1caead6663cb1/BIGTREETECH%20CEB%20V1.0%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ceb-repo
+  title: 'GitHub: bigtreetech/CEB, README and file list'
+  url: https://github.com/bigtreetech/CEB
+  kind: source-code
+  date: '2024-04-19'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: hbb-bigtreetech-hbb-fe-v1-0-user-manual
+  title: BIGTREETECH HBB and HBB Fe user manual
+  url: https://raw.githubusercontent.com/bigtreetech/HBB/d5524dc6e475cb9497b80fc153e4b9a60d98307d/BIGTREETECH%20HBB%26FE%20V1.0%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: hbb-repo
+  title: 'GitHub: bigtreetech/HBB, README and file list'
+  url: https://github.com/bigtreetech/HBB
+  kind: source-code
+  date: '2024-04-19'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-iot-khub-v1
+  title: 'BIGTREETECH wiki source: K HUB (Chinese)'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/docs/board-docs/iot-series/iot-khub-v1/iot-khub-v1.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: k-hub-repo
+  title: 'GitHub: bigtreetech/K-Hub, README and file list'
+  url: https://github.com/bigtreetech/K-Hub
+  kind: source-code
+  date: '2026-03-11'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: btt-writer-v1-0-btt-writer-v1-0-manual
+  title: BTT Writer V1.0 manual
+  url: https://raw.githubusercontent.com/bigtreetech/BTT-WRITER-V1.0/032e8e89e1ea6e2af14d3464338d1446f9ee4c4d/BTT%20Writer%20V1.0%20manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: btt-writer-v1-0-repo
+  title: 'GitHub: bigtreetech/BTT-WRITER-V1.0, README and file list'
+  url: https://github.com/bigtreetech/BTT-WRITER-V1.0
+  kind: source-code
+  date: '2019-12-03'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: universal-turbo-kit-repo
+  title: 'GitHub: bigtreetech/Universal-Turbo-Kit, README and file list'
+  url: https://github.com/bigtreetech/Universal-Turbo-Kit
+  kind: source-code
+  date: '2024-05-29'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: eco-turbo-kit-repo
+  title: 'GitHub: bigtreetech/Eco-Turbo-Kit, README and file list'
+  url: https://github.com/bigtreetech/Eco-Turbo-Kit
+  kind: source-code
+  date: '2024-10-31'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-branch
+  title: 'BIGTREETECH wiki source: Panda Branch'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-branch/panda-branch.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: panda-branch-repo
+  title: 'GitHub: bigtreetech/Panda-Branch, README and file list'
+  url: https://github.com/bigtreetech/Panda-Branch
+  kind: source-code
+  date: '2024-08-27'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandabranchplus-repo
+  title: 'GitHub: bigtreetech/PandaBranchPlus, README and file list'
+  url: https://github.com/bigtreetech/PandaBranchPlus
+  kind: source-code
+  date: '2025-09-12'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-hub
+  title: 'BIGTREETECH wiki source: Panda Hub'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-hub/panda-hub.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: panda-hub-repo
+  title: 'GitHub: bigtreetech/Panda-Hub, README and file list'
+  url: https://github.com/bigtreetech/Panda-Hub
+  kind: source-code
+  date: '2024-06-21'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandahubplus-repo
+  title: 'GitHub: bigtreetech/PandaHubPlus, README and file list'
+  url: https://github.com/bigtreetech/PandaHubPlus
+  kind: source-code
+  date: '2025-09-12'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: panda-hub-px2-repo
+  title: 'GitHub: bigtreetech/Panda-Hub-PX2, README and file list'
+  url: https://github.com/bigtreetech/Panda-Hub-PX2
+  kind: source-code
+  date: '2026-09-04'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-tap
+  title: 'BIGTREETECH wiki source: Panda Tap'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-tap/panda-tap.mdx
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandapwr-repo
+  title: 'GitHub: bigtreetech/PandaPWR, README and file list'
+  url: https://github.com/bigtreetech/PandaPWR
+  kind: source-code
+  date: '2024-08-21'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-lux
+  title: 'BIGTREETECH wiki source: Panda Lux'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-lux/panda-lux.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: panda-lux-rgb-repo
+  title: 'GitHub: bigtreetech/Panda-Lux-RGB, README and file list'
+  url: https://github.com/bigtreetech/Panda-Lux-RGB
+  kind: source-code
+  date: '2025-09-12'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: panda-lux-rgb-px2-repo
+  title: 'GitHub: bigtreetech/Panda-Lux-RGB-PX2, README and file list'
+  url: https://github.com/bigtreetech/Panda-Lux-RGB-PX2
+  kind: source-code
+  date: '2026-09-04'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandaaura-repo
+  title: 'GitHub: bigtreetech/PandaAura, README and file list'
+  url: https://github.com/bigtreetech/PandaAura
+  kind: source-code
+  date: '2025-09-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-aura-a1
+  title: 'BIGTREETECH wiki source: Panda Aura A1'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-aura-a1/panda-aura-a1.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wiki-panda-rgb-controller
+  title: 'BIGTREETECH wiki source: Panda RGB Controller (Chinese)'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/docs/panda-series/module/panda-rgb-controller/panda-rgb-controller.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandargbcontroller-repo
+  title: 'GitHub: bigtreetech/PandaRGBController, README and file list'
+  url: https://github.com/bigtreetech/PandaRGBController
+  kind: source-code
+  date: '2025-09-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: panda-status-repo
+  title: 'GitHub: bigtreetech/Panda_Status, README and file list'
+  url: https://github.com/bigtreetech/Panda_Status
+  kind: source-code
+  date: '2025-07-28'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-status-p2
+  title: 'BIGTREETECH wiki source: Panda Status P2'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-status-p2/panda-status-p2.mdx
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: panda-status-p2-repo
+  title: 'GitHub: bigtreetech/Panda_Status_P2, README and file list'
+  url: https://github.com/bigtreetech/Panda_Status_P2
+  kind: source-code
+  date: '2026-06-12'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-popstatus
+  title: 'BIGTREETECH wiki source: PopStatus'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/more-series/pop-module/popstatus/popstatus.mdx
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: popstatus-repo
+  title: 'GitHub: bigtreetech/PopStatus, README and file list'
+  url: https://github.com/bigtreetech/PopStatus
+  kind: source-code
+  date: '2026-06-25'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-alarm
+  title: 'BIGTREETECH wiki source: Panda Alarm'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-alarm/panda-alarm.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandaalarm-repo
+  title: 'GitHub: bigtreetech/PandaAlarm, README and file list'
+  url: https://github.com/bigtreetech/PandaAlarm
+  kind: source-code
+  date: '2025-09-08'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandabifrost-repo
+  title: 'GitHub: bigtreetech/PandaBifrost, README and file list'
+  url: https://github.com/bigtreetech/PandaBifrost
+  kind: source-code
+  date: '2025-11-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-sense
+  title: 'BIGTREETECH wiki source: Panda Sense'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/panda-touch/panda-touch-extra/panda-sense/panda-sense.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandasense-repo
+  title: 'GitHub: bigtreetech/PandaSense, README and file list'
+  url: https://github.com/bigtreetech/PandaSense
+  kind: source-code
+  date: '2025-03-21'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-sense-pro
+  title: 'BIGTREETECH wiki source: Panda Sense Pro'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-sense-pro/panda-sense-pro.mdx
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandasensepro-repo
+  title: 'GitHub: bigtreetech/PandaSensePro, README and file list'
+  url: https://github.com/bigtreetech/PandaSensePro
+  kind: source-code
+  date: '2026-06-25'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: panda-breath-repo
+  title: 'GitHub: bigtreetech/Panda_Breath, README and file list'
+  url: https://github.com/bigtreetech/Panda_Breath
+  kind: source-code
+  date: '2025-12-24'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-lungs
+  title: 'BIGTREETECH wiki source: Panda Lungs'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-lungs/panda-lungs.mdx
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandalungs-repo
+  title: 'GitHub: bigtreetech/PandaLungs, README and file list'
+  url: https://github.com/bigtreetech/PandaLungs
+  kind: source-code
+  date: '2026-07-13'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-vent
+  title: 'BIGTREETECH wiki source: Panda Vent'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-vent/panda-vent.mdx
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: panda-vent-repo
+  title: 'GitHub: bigtreetech/Panda-Vent, README and file list'
+  url: https://github.com/bigtreetech/Panda-Vent
+  kind: source-code
+  date: '2026-04-03'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-jet
+  title: 'BIGTREETECH wiki source: Panda Jet'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-jet/panda-jet.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wiki-panda-jetpack
+  title: 'BIGTREETECH wiki source: Panda Jetpack'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-jetpack/panda-jetpack.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandajetpackv2-repo
+  title: 'GitHub: bigtreetech/PandaJetpackV2, README and file list'
+  url: https://github.com/bigtreetech/PandaJetpackV2
+  kind: source-code
+  date: '2025-09-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandacoolera1-repo
+  title: 'GitHub: bigtreetech/PandaCoolerA1, README and file list'
+  url: https://github.com/bigtreetech/PandaCoolerA1
+  kind: source-code
+  date: '2025-09-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-breeze
+  title: 'BIGTREETECH wiki source: Panda Breeze'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-breeze/panda-breeze.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: panda-breeze-repo
+  title: 'GitHub: bigtreetech/Panda-Breeze, README and file list'
+  url: https://github.com/bigtreetech/Panda-Breeze
+  kind: source-code
+  date: '2025-07-21'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: panda-turbo-kit-repo
+  title: 'GitHub: bigtreetech/Panda-Turbo-Kit, README and file list'
+  url: https://github.com/bigtreetech/Panda-Turbo-Kit
+  kind: source-code
+  date: '2025-06-17'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-den-air
+  title: 'BIGTREETECH wiki source: Panda Den Air'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-den-air/panda-den-air.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wiki-panda-den-h2
+  title: 'BIGTREETECH wiki source: Panda Den H2'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-den-h2/panda-den-h2.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandaden-repo
+  title: 'GitHub: bigtreetech/PandaDen, README and file list'
+  url: https://github.com/bigtreetech/PandaDen
+  kind: source-code
+  date: '2025-09-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandastation-repo
+  title: 'GitHub: bigtreetech/PandaStation, README and file list'
+  url: https://github.com/bigtreetech/PandaStation
+  kind: source-code
+  date: '2025-09-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandastack-repo
+  title: 'GitHub: bigtreetech/PandaStack, README and file list'
+  url: https://github.com/bigtreetech/PandaStack
+  kind: source-code
+  date: '2025-12-02'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: panda-perch-repo
+  title: 'GitHub: bigtreetech/Panda_Perch, README and file list'
+  url: https://github.com/bigtreetech/Panda_Perch
+  kind: source-code
+  date: '2025-08-01'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandaperchh2d-repo
+  title: 'GitHub: bigtreetech/PandaPerchH2D, README and file list'
+  url: https://github.com/bigtreetech/PandaPerchH2D
+  kind: source-code
+  date: '2025-12-08'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: pandaedge-repo
+  title: 'GitHub: bigtreetech/PandaEdge, README and file list'
+  url: https://github.com/bigtreetech/PandaEdge
+  kind: source-code
+  date: '2025-05-08'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: panda-fur-repo
+  title: 'GitHub: bigtreetech/Panda-Fur, README and file list'
+  url: https://github.com/bigtreetech/Panda-Fur
+  kind: source-code
+  date: '2025-07-18'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-ptfree
+  title: 'BIGTREETECH wiki source: Panda PTFree (Chinese)'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/docs/panda-series/module/panda-ptfree/panda-ptfree.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wiki-panda-hotend-wizard
+  title: 'BIGTREETECH wiki source: Panda Hotend Wizard'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/module/panda-hotend-wizard/panda-hotend-wizard.mdx
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pop-station-mini-repo
+  title: 'GitHub: bigtreetech/pop-station-mini, README and file list'
+  url: https://github.com/bigtreetech/pop-station-mini
+  kind: source-code
+  date: '2026-09-18'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: biqu-vault-repo
+  title: 'GitHub: bigtreetech/BIQU-Vault, README and file list'
+  url: https://github.com/bigtreetech/BIQU-Vault
+  kind: source-code
+  date: '2026-11-23'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-cyrogrippro
+  title: 'BIGTREETECH wiki source: BIQU CryoGrip Pro (Chinese)'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/docs/accessories-docs/build-plate/cyrogrippro/cyrogrippro.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wiki-pyrogrip
+  title: 'BIGTREETECH wiki source: BIQU PyroGrip (Chinese)'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/docs/accessories-docs/build-plate/pyrogrip/pyrogrip.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wiki-designer
+  title: 'BIGTREETECH wiki source: BIQU Designer plates (Chinese)'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/docs/accessories-docs/build-plate/designer/designer.md
+  kind: manufacturer
+  note: Read 2026-12-25.

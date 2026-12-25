@@ -2,291 +2,472 @@ maker: Creality
 about: A large printer maker in Shenzhen. It published the files of its first boards in 2018, but no board files were found
   for the later stock boards.
 parts:
-  - id: melzi-1.1
-    name: Creality V1.1.x boards (Melzi type)
-    aliases:
-      - CR-10 Motherboard
-      - CR10 Melzi 1.1.2
-      - V1.1.3
-      - V1.1.4
-    summary: The 8-bit board of the CR-10 and the first Ender 3. Creality itself calls it a Melzi. The SKR mini E3 and the
-      Cheetah were made to take its place.
-    known_by: '2018-06-30'
-    released_note: No release date was found. Creality put the Ender 3 board files on GitHub on 30 June 2018 and those of
-      the CR-10 on 28 December 2018, when it called the board "now fully Open Source".
-    based_on:
-      - name: Melzi 2.0
-        part: reprappro/melzi
-        note: Creality itself calls the CR-10 board "CR10 Melzi 1.1.2".
-        sources:
-          - cr-melzi
-    facts:
-      - label: Processor
-        value: ATmega1284P, from the CR-10 parts list
-        sources:
-          - cr-bom
-      - label: Drivers
-        value: Four A4988, soldered on
-        sources:
-          - cr-bom
-          - cr-114
-          - hackaday-ender-tmc
-      - label: Price
-        value: US$49.99 for V1.1.4, August 2019
-        sources:
-          - cr-114
-    open: full
-    licence: GPL-3.0
-    files:
-      - title: 'GitHub: Creality3DPrinting/CR10-Melzi-1.1.2'
-        url: https://github.com/Creality3DPrinting/CR10-Melzi-1.1.2
-        note: Board layout file, PDF circuit diagram and parts list.
-      - title: 'GitHub: Creality3DPrinting/Ender-3'
-        url: https://github.com/Creality3DPrinting/Ender-3
-        note: Folder "Ender-3 PCB" with the board layout and parts list.
-    used_in:
-      - creality/cr-10
-      - creality/ender-3
-      - creality/ender-3-pro
-      - creality/ender-5
-    note: The Ender 3 and Ender 3 Pro changed to the V4.2.2 board later without a new name. Creality says that V1.1.4 and
-      V1.1.5 are no longer sold.
+- id: melzi-1.1
+  name: Creality V1.1.x boards (Melzi type)
+  aliases:
+  - CR-10 Motherboard
+  - CR10 Melzi 1.1.2
+  - V1.1.3
+  - V1.1.4
+  summary: The 8-bit board of the CR-10 and the first Ender 3. Creality itself calls it a Melzi. The SKR mini E3 and the Cheetah
+    were made to take its place.
+  known_by: '2018-06-30'
+  released_note: No release date was found. Creality put the Ender 3 board files on GitHub on 30 June 2018 and those of the
+    CR-10 on 28 December 2018, when it called the board "now fully Open Source".
+  based_on:
+  - name: Melzi 2.0
+    part: reprappro/melzi
+    note: Creality itself calls the CR-10 board "CR10 Melzi 1.1.2".
     sources:
-      - cr-melzi
-      - cr-cr10
-      - cr-bom
-      - cr-ender3
-      - cr-114
-      - hackaday-ender-tmc
-      - btt-minie3
-      - fy-cheetah
-  - id: v1.1.5
-    name: Creality V1.1.5 silent board
-    aliases:
-      - V1.15
-    summary: An 8-bit board with silent drivers. The 32-bit V4.2.7 took its place.
-    known_by: '2020-06'
-    released_note: No release date was found. It was a new part of the Ender 5 Pro in Creality's blog post of June 2020.
-    based_on:
-      - name: Creality V1.1.4
-        part: creality/melzi-1.1
-        sources:
-          - cr-427
-    facts:
-      - label: Processor
-        value: 8-bit
-        sources:
-          - cr-427
-      - label: Drivers
-        value: TMC2208
-        sources:
-          - cr-427
-          - cr-e5blog
-      - label: Firmware
-        value: Marlin 1.1.8 or 1.1.9; the two pages differ
-        sources:
-          - cr-e5blog
-          - cr-427
-    open: unknown
-    used_in:
-      - creality/ender-5-pro
-    note: 'The archive has two boards for the Ender 5 Pro: this one and the V4.2.2.'
+    - cr-melzi
+  facts:
+  - label: Processor
+    value: ATmega1284P, from the CR-10 parts list
     sources:
-      - cr-427
-      - cr-e5blog
-  - id: v2.1
-    name: Creality V2.1 and V2.2 boards
-    summary: Boards for Creality's larger printers.
-    released: '2018'
-    released_note: The V2.1 spare part page was archived on 10 June 2018. The board may be older.
-    facts:
-      - label: Voltage
-        value: 12 V
-        sources:
-          - cr-v21
-    open: unknown
-    used_in:
-      - creality/cr-10s
-      - creality/ender-5-plus
-    note: The CR-10S page in this archive says that its firmware is set up as if for a RAMPS 1.3. The V2.2 of the Ender
-      5 Plus comes from one review; no page by Creality describes it.
+    - cr-bom
+  - label: Drivers
+    value: Four A4988, soldered on
     sources:
-      - cr-v21
-  - id: v4.2.2
-    name: Creality V4.2.2
-    summary: Creality's move to 32 bits. The same number was sold with different drivers, so the number alone does not say
-      whether a printer is quiet.
-    released: '2020'
-    released_note: Year of the Ender 3 V2, which had it from the start. No exact date was found.
-    based_on:
-      - name: Creality V1.1.x
-        part: creality/melzi-1.1
-        note: It took over in the same printers.
-        sources:
-          - cr-427
-    facts:
-      - label: Processor
-        value: 32-bit; the chip was not named in the pages read
-        sources:
-          - cr-427
-      - label: Drivers
-        value: TMC2209 in the Ender 3 V2, by a shop page; the Ender 3 Pro page in this archive lists HR4988
-        sources:
-          - mh-e3v2
-    open: unknown
-    used_in:
-      - creality/ender-3-v2
-      - creality/ender-3
-      - creality/ender-3-pro
-      - creality/ender-5-pro
+    - cr-bom
+    - cr-114
+    - hackaday-ender-tmc
+  - label: Price
+    value: US$49.99 for V1.1.4, August 2019
     sources:
-      - cr-427
-      - mh-e3v2
-  - id: v4.2.7
-    name: Creality V4.2.7 silent board
-    summary: The upgrade board that Creality sold for the whole Ender family.
-    released_note: No release date was found.
-    based_on:
-      - name: Creality V4.2.2
-        part: creality/v4.2.2
-        sources:
-          - cr-427
-    facts:
-      - label: Processor
-        value: 32-bit
-        sources:
-          - cr-427
-      - label: Drivers
-        value: TMC2225
-        sources:
-          - cr-427
-      - label: Firmware
-        value: Marlin 2.0.1
-        sources:
-          - cr-427
-      - label: Voltage
-        value: 24 V
-        sources:
-          - cr-427
-    open: unknown
-    note: Sold as a part. It is not listed here as the stock board of any printer.
-    sources:
-      - cr-427
-  - id: free-runs
-    name: Creality "Free runs" silent board
-    summary: A later upgrade board made for high speed, with Klipper as well as Marlin.
-    released: '2022-10-24'
-    released_note: Date the GitHub repository was made.
-    facts:
-      - label: Processor
-        value: STM32F401
-        sources:
-          - cr-silent2209
-      - label: Drivers
-        value: TMC2209 with a UART link
-        sources:
-          - cr-silent2209
-    open: partial
-    licence: GPL-3.0
-    files:
-      - title: 'GitHub: CrealityOfficial/E3-Free-runs-Silent-Motherboard'
-        url: https://github.com/CrealityOfficial/E3-Free-runs-Silent-Motherboard
-        note: PDF drawings.
-    sources:
-      - cr-silent2209
-  - id: k1-board
-    name: Creality K1 board (CR4CU220812S12)
-    summary: The mainboard of the K1. Its part name points to an X2000E processor and TMC2209 drivers.
-    released: '2023'
-    released_note: Year of the K1. The spare part page was archived on 21 January 2024.
-    facts:
-      - label: Processor
-        value: X2000E, from the name of the part
-        sources:
-          - cr-k1
-      - label: Drivers
-        value: TMC2209, from the name of the part
-        sources:
-          - cr-k1
-    open: 'no'
-    used_in:
-      - creality/k1
-    sources:
-      - cr-k1
-sources:
-  - id: cr-melzi
-    title: 'GitHub: Creality3DPrinting/CR10-Melzi-1.1.2, description, file list and dates'
+    - cr-114
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: 'GitHub: Creality3DPrinting/CR10-Melzi-1.1.2'
     url: https://github.com/Creality3DPrinting/CR10-Melzi-1.1.2
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: cr-cr10
-    title: 'GitHub: Creality3DPrinting/CR-10, file list and dates'
-    url: https://github.com/Creality3DPrinting/CR-10
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: cr-bom
-    title: 'GitHub: Creality3DPrinting/CR-10, CR-10 Motherboard BOM.xlsx'
-    url: https://github.com/Creality3DPrinting/CR-10
-    kind: manufacturer
-    date: '2018-12-28'
-    note: Read 2026-12-24.
-  - id: cr-ender3
-    title: 'GitHub: Creality3DPrinting/Ender-3, file list and dates'
+    note: Board layout file, PDF circuit diagram and parts list.
+  - title: 'GitHub: Creality3DPrinting/Ender-3'
     url: https://github.com/Creality3DPrinting/Ender-3
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: cr-114
-    title: 'Creality 3D shop: Standard Version 1.1.4 Mainboard (archived 2019-08-22)'
-    url: https://web.archive.org/web/20190822195830/https://www.creality3d.shop/products/creality3d-1-1-4-mainboard-for-ender-3-ender-3-pro-ender-5
-    kind: manufacturer
-    date: '2019-08-22'
-    note: Read 2026-12-24.
-  - id: hackaday-ender-tmc
-    title: 'Hackaday: A Little Rewiring Teaches A Creality Ender 3 New Tricks'
-    url: https://hackaday.com/2020/02/14/a-little-rewiring-teaches-a-creality-ender-3-new-tricks/
-    kind: review
-    date: '2020-02-14'
-    note: Read 2026-12-24.
-  - id: btt-minie3
-    title: 'GitHub: bigtreetech/BIGTREETECH-SKR-mini-E3, README, file list and dates'
-    url: https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: fy-cheetah
-    title: 'GitHub: FYSETC/FYSETC-Cheetah, README, file list and dates'
-    url: https://github.com/FYSETC/FYSETC-Cheetah
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: cr-427
-    title: 'Creality: V4.2.7 silent board'
-    url: https://www.creality3dofficial.com/products/creality-silent-mainboard-v4-2-7
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: cr-e5blog
-    title: 'Creality blog: The difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
-    url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
-    kind: manufacturer
-    date: '2020-06-23'
-    note: Read 2026-12-24.
-  - id: cr-v21
-    title: 'Creality: CR-10S V2.1 mainboard (archived 2018-06-10)'
-    url: https://web.archive.org/web/20180610073021/http://www.creality3d.cn:80/newest-official-creality-3d-upgrade-cr-10s-v21-mainboard-motherboard-for-creality-3d-cr-10s-3d-printer-original-supply-p00151p1.html
-    kind: manufacturer
-    date: '2018-06-10'
-    note: Read 2026-12-24.
-  - id: mh-e3v2
-    title: 'MatterHackers: Creality Ender 3 V2'
-    url: https://www.matterhackers.com/store/l/creality3d-ender-3-v2-3d-printer-kit/sk/MA948Z36
-    kind: listing
-    note: Read 2026-12-24.
-  - id: cr-silent2209
-    title: 'GitHub: CrealityOfficial/E3-Free-runs-Silent-Motherboard, README, file list and dates'
+    note: Folder "Ender-3 PCB" with the board layout and parts list.
+  used_in:
+  - creality/cr-10
+  - creality/ender-3
+  - creality/ender-3-pro
+  - creality/ender-5
+  note: The Ender 3 and Ender 3 Pro changed to the V4.2.2 board later without a new name. Creality says that V1.1.4 and V1.1.5
+    are no longer sold.
+  sources:
+  - cr-melzi
+  - cr-cr10
+  - cr-bom
+  - cr-ender3
+  - cr-114
+  - hackaday-ender-tmc
+  - btt-minie3
+  - fy-cheetah
+- id: v1.1.5
+  name: Creality V1.1.5 silent board
+  aliases:
+  - V1.15
+  summary: An 8-bit board with silent drivers. The 32-bit V4.2.7 took its place.
+  known_by: 2020-06
+  released_note: No release date was found. It was a new part of the Ender 5 Pro in Creality's blog post of June 2020.
+  based_on:
+  - name: Creality V1.1.4
+    part: creality/melzi-1.1
+    sources:
+    - cr-427
+  facts:
+  - label: Processor
+    value: 8-bit
+    sources:
+    - cr-427
+  - label: Drivers
+    value: TMC2208
+    sources:
+    - cr-427
+    - cr-e5blog
+  - label: Firmware
+    value: Marlin 1.1.8 or 1.1.9; the two pages differ
+    sources:
+    - cr-e5blog
+    - cr-427
+  open: unknown
+  used_in:
+  - creality/ender-5-pro
+  note: 'The archive has two boards for the Ender 5 Pro: this one and the V4.2.2.'
+  sources:
+  - cr-427
+  - cr-e5blog
+- id: v2.1
+  name: Creality V2.1 and V2.2 boards
+  summary: Boards for Creality's larger printers.
+  released: '2018'
+  released_note: The V2.1 spare part page was archived on 10 June 2018. The board may be older.
+  facts:
+  - label: Voltage
+    value: 12 V
+    sources:
+    - cr-v21
+  open: unknown
+  used_in:
+  - creality/cr-10s
+  - creality/ender-5-plus
+  - sovol/sv01
+  - sovol/sv03
+  note: The CR-10S page in this archive says that its firmware is set up as if for a RAMPS 1.3. The V2.2 of the Ender 5 Plus
+    comes from one review; no page by Creality describes it.
+  sources:
+  - cr-v21
+- id: v4.2.2
+  name: Creality V4.2.2
+  summary: Creality's move to 32 bits. The same number was sold with different drivers, so the number alone does not say whether
+    a printer is quiet.
+  released: '2020'
+  released_note: Year of the Ender 3 V2, which had it from the start. No exact date was found.
+  based_on:
+  - name: Creality V1.1.x
+    part: creality/melzi-1.1
+    note: It took over in the same printers.
+    sources:
+    - cr-427
+  facts:
+  - label: Processor
+    value: 32-bit; the chip was not named in the pages read
+    sources:
+    - cr-427
+  - label: Drivers
+    value: TMC2209 in the Ender 3 V2, by a shop page; the Ender 3 Pro page in this archive lists HR4988
+    sources:
+    - mh-e3v2
+  - label: Processor versions
+    value: STM32F103RC or RE; a GD32F103 version also exists
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - creality/ender-3-v2
+  - creality/ender-3
+  - creality/ender-3-pro
+  - creality/ender-5-pro
+  - sovol/sv01-pro
+  sources:
+  - cr-427
+  - mh-e3v2
+  - marlin-boards
+- id: v4.2.7
+  name: Creality V4.2.7 silent board
+  summary: The upgrade board that Creality sold for the whole Ender family.
+  released_note: No release date was found.
+  based_on:
+  - name: Creality V4.2.2
+    part: creality/v4.2.2
+    sources:
+    - cr-427
+  facts:
+  - label: Processor
+    value: 32-bit
+    sources:
+    - cr-427
+  - label: Drivers
+    value: TMC2225
+    sources:
+    - cr-427
+  - label: Firmware
+    value: Marlin 2.0.1
+    sources:
+    - cr-427
+  - label: Voltage
+    value: 24 V
+    sources:
+    - cr-427
+  open: unknown
+  note: Sold as a part. It is not listed here as the stock board of any printer.
+  sources:
+  - cr-427
+- id: free-runs
+  name: Creality "Free runs" silent board
+  summary: A later upgrade board made for high speed, with Klipper as well as Marlin.
+  released: '2022-10-24'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32F401
+    sources:
+    - cr-silent2209
+  - label: Drivers
+    value: TMC2209 with a UART link
+    sources:
+    - cr-silent2209
+  open: partial
+  licence: GPL-3.0
+  files:
+  - title: 'GitHub: CrealityOfficial/E3-Free-runs-Silent-Motherboard'
     url: https://github.com/CrealityOfficial/E3-Free-runs-Silent-Motherboard
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: cr-k1
-    title: 'Creality wiki: K1 mainboard kit (archived 2024-01-21)'
-    url: https://web.archive.org/web/20240121085728/http://wiki.creality.com/en/k1-flagship-series/k1/service-part/mainboard-kit
-    kind: manufacturer
-    date: '2024-01-21'
-    note: Read 2026-12-24.
+    note: PDF drawings.
+  sources:
+  - cr-silent2209
+- id: k1-board
+  name: Creality K1 board (CR4CU220812S12)
+  summary: The mainboard of the K1. Its part name points to an X2000E processor and TMC2209 drivers.
+  released: '2023'
+  released_note: Year of the K1. The spare part page was archived on 21 January 2024.
+  facts:
+  - label: Processor
+    value: X2000E, from the name of the part
+    sources:
+    - cr-k1
+  - label: Drivers
+    value: TMC2209, from the name of the part
+    sources:
+    - cr-k1
+  open: 'no'
+  used_in:
+  - creality/k1
+  sources:
+  - cr-k1
+- id: v2.5.2
+  name: Creality V2.5.2
+  summary: An 8-bit ATmega2560 board used in the CR-10 V3.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: ATmega2560
+    sources:
+    - kl-printer-creality-cr10-v3-2020
+  - label: Printers
+    value: CR-10 V2 and V3
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - creality/cr-10-v2
+  sources:
+  - kl-printer-creality-cr10-v3-2020
+  - marlin-boards
+- id: v4.2.10
+  name: Creality V4.2.10
+  summary: A board of the 4.2 family made for the CR-30 belt printer.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: STM32F103
+    sources:
+    - kl-generic-creality-v4-2-10
+    - marlin-boards
+  - label: Printers
+    value: CR-30
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - creality/cr-30
+  sources:
+  - kl-generic-creality-v4-2-10
+  - marlin-boards
+- id: v4.3.1
+  name: Creality V4.3.1
+  summary: A further STM32F103 board, sold in sub-versions a to d.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: STM32F103RC or RE
+    sources:
+    - marlin-boards
+  open: unknown
+  sources:
+  - marlin-boards
+- id: v4.5.x
+  name: Creality V4.5.2 and V4.5.3
+  summary: The boards of the CR-6 SE and CR-6 Max.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: STM32F103RC or RE
+    sources:
+    - marlin-boards
+  - label: Versions
+    value: 4.5.2 early, 4.5.3 later
+    sources:
+    - kl-printer-creality-cr6se-2020
+    - marlin-boards
+  open: unknown
+  used_in:
+  - creality/cr-6-se
+  - creality/cr-6-max
+  sources:
+  - kl-printer-creality-cr6se-2020
+  - marlin-boards
+- id: v5.2.1
+  name: Creality V5.2.1
+  summary: An STM32F103VE board that Sovol used in the SV04.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: STM32F103VE
+    sources:
+    - marlin-boards
+  - label: Printers
+    value: Sovol SV04
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - sovol/sv04
+  sources:
+  - marlin-boards
+- id: v2.4.s1
+  name: Creality CR-FDM-v2.4.S1 and v2.5.S1
+  summary: The boards of the Ender-3 S1 family, Ender-7 and CR-10 Smart Pro.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: STM32F103 or STM32F401
+    sources:
+    - kl-printer-creality-ender3-s1-2021
+    - marlin-boards
+  - label: Versions
+    value: 2.4.S1 V101 (Ender-7), 2.4.S1_301 (Ender-3 S1), 2.4.S1_200 (Sermoon V1), 2.5.S1 (CR-10 Smart Pro)
+    sources:
+    - marlin-boards
+    - kl-printer-creality-cr10-smart-pro-2022
+  open: unknown
+  used_in:
+  - creality/ender-3-s1
+  - creality/ender-3-s1-pro
+  - creality/ender-3-s1-plus
+  - creality/ender-7
+  - creality/sermoon-v1
+  - creality/cr-10-smart-pro
+  sources:
+  - kl-printer-creality-ender3-s1-2021
+  - kl-printer-creality-cr10-smart-pro-2022
+  - marlin-boards
+- id: cr4ns
+  name: Creality CR4NS boards
+  summary: Later boards with their own part numbers, in the Ender-5 S1 and Ender-3 V3 SE.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: 'CR4NS200141C13: STM32F401RE; CR4NS200320C13: GD32F303RE'
+    sources:
+    - marlin-boards
+  - label: Printers
+    value: Ender-5 S1, Ender-3 V3 SE
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - creality/ender-5-s1
+  - creality/ender-3-v3-se
+  sources:
+  - marlin-boards
+sources:
+- id: cr-melzi
+  title: 'GitHub: Creality3DPrinting/CR10-Melzi-1.1.2, description, file list and dates'
+  url: https://github.com/Creality3DPrinting/CR10-Melzi-1.1.2
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: cr-cr10
+  title: 'GitHub: Creality3DPrinting/CR-10, file list and dates'
+  url: https://github.com/Creality3DPrinting/CR-10
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: cr-bom
+  title: 'GitHub: Creality3DPrinting/CR-10, CR-10 Motherboard BOM.xlsx'
+  url: https://github.com/Creality3DPrinting/CR-10
+  kind: manufacturer
+  date: '2018-12-28'
+  note: Read 2026-12-24.
+- id: cr-ender3
+  title: 'GitHub: Creality3DPrinting/Ender-3, file list and dates'
+  url: https://github.com/Creality3DPrinting/Ender-3
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: cr-114
+  title: 'Creality 3D shop: Standard Version 1.1.4 Mainboard (archived 2019-08-22)'
+  url: https://web.archive.org/web/20190822195830/https://www.creality3d.shop/products/creality3d-1-1-4-mainboard-for-ender-3-ender-3-pro-ender-5
+  kind: manufacturer
+  date: '2019-08-22'
+  note: Read 2026-12-24.
+- id: hackaday-ender-tmc
+  title: 'Hackaday: A Little Rewiring Teaches A Creality Ender 3 New Tricks'
+  url: https://hackaday.com/2020/02/14/a-little-rewiring-teaches-a-creality-ender-3-new-tricks/
+  kind: review
+  date: '2020-02-14'
+  note: Read 2026-12-24.
+- id: btt-minie3
+  title: 'GitHub: bigtreetech/BIGTREETECH-SKR-mini-E3, README, file list and dates'
+  url: https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: fy-cheetah
+  title: 'GitHub: FYSETC/FYSETC-Cheetah, README, file list and dates'
+  url: https://github.com/FYSETC/FYSETC-Cheetah
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: cr-427
+  title: 'Creality: V4.2.7 silent board'
+  url: https://www.creality3dofficial.com/products/creality-silent-mainboard-v4-2-7
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: cr-e5blog
+  title: 'Creality blog: The difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+  url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+  kind: manufacturer
+  date: '2020-06-23'
+  note: Read 2026-12-24.
+- id: cr-v21
+  title: 'Creality: CR-10S V2.1 mainboard (archived 2018-06-10)'
+  url: https://web.archive.org/web/20180610073021/http://www.creality3d.cn:80/newest-official-creality-3d-upgrade-cr-10s-v21-mainboard-motherboard-for-creality-3d-cr-10s-3d-printer-original-supply-p00151p1.html
+  kind: manufacturer
+  date: '2018-06-10'
+  note: Read 2026-12-24.
+- id: mh-e3v2
+  title: 'MatterHackers: Creality Ender 3 V2'
+  url: https://www.matterhackers.com/store/l/creality3d-ender-3-v2-3d-printer-kit/sk/MA948Z36
+  kind: listing
+  note: Read 2026-12-24.
+- id: cr-silent2209
+  title: 'GitHub: CrealityOfficial/E3-Free-runs-Silent-Motherboard, README, file list and dates'
+  url: https://github.com/CrealityOfficial/E3-Free-runs-Silent-Motherboard
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: cr-k1
+  title: 'Creality wiki: K1 mainboard kit (archived 2024-01-21)'
+  url: https://web.archive.org/web/20240121085728/http://wiki.creality.com/en/k1-flagship-series/k1/service-part/mainboard-kit
+  kind: manufacturer
+  date: '2024-01-21'
+  note: Read 2026-12-24.
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-creality-cr10-v3-2020
+  title: 'Klipper: config/printer-creality-cr10-v3-2020.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-cr10-v3-2020.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-generic-creality-v4-2-10
+  title: 'Klipper: config/generic-creality-v4.2.10.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/generic-creality-v4.2.10.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-creality-cr6se-2020
+  title: 'Klipper: config/printer-creality-cr6se-2020.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-cr6se-2020.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-creality-ender3-s1-2021
+  title: 'Klipper: config/printer-creality-ender3-s1-2021.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-ender3-s1-2021.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-creality-cr10-smart-pro-2022
+  title: 'Klipper: config/printer-creality-cr10-smart-pro-2022.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-cr10-smart-pro-2022.cfg
+  kind: community
+  note: Read 2026-12-25.

@@ -1,0 +1,172 @@
+maker: Duet3D
+parts:
+- id: smart-effector
+  name: Smart Effector
+  group: probes
+  summary: A delta effector that lets the hot end itself work as the bed probe.
+  known_by: '2019-02-08'
+  facts:
+  - label: Fits
+    value: Delta printers
+    sources:
+    - duet-smarteffector
+  - label: Probe
+    value: The hot end, so there is no probe offset to tilt
+    sources:
+    - duet-smarteffector
+  - label: Price
+    value: GBP 45.00, February 2019
+    sources:
+    - duet-smarteffector
+  sources:
+  - duet-smarteffector
+- id: scanning-z-probe
+  name: Duet 3 Scanning Z Probe
+  group: probes
+  summary: An eddy current board with a coil that maps the bed without moving Z.
+  known_by: '2024-02-26'
+  released_note: Date the hardware repository was created.
+  facts:
+  - label: Chip
+    value: LDC1612, with an accelerometer
+    sources:
+    - duet-szp
+  - label: Connection
+    value: CAN-FD to a Duet 3 board
+    sources:
+    - duet-szp
+  - label: Firmware
+    value: RepRapFirmware 3.5 or later
+    sources:
+    - duet-szp
+  open: full
+  software:
+  - name: Hardware files
+    url: https://github.com/Duet3D/Duet3-ScanningZProbe
+    by: maker
+    state: works
+    note: Last change 2025-09-22, 0 open issues (seen 2026-12-25).
+  sources:
+  - duet-szp
+  - duet-szp-repo
+- id: laser-filament-monitor
+  name: Duet3D Laser Filament Monitor
+  group: filament-sensors
+  summary: A sensor that watches the filament move with a laser and pauses the print on a runout, jam or grinding.
+  known_by: '2018-11-02'
+  released_note: Date the firmware repository was created.
+  facts:
+  - label: Sensing
+    value: Laser optical sensor, amount and direction of movement
+    sources:
+    - duet-laser
+  - label: Connection
+    value: To a Duet board, which compares commanded and measured length
+    sources:
+    - duet-laser
+  - label: Status
+    value: No longer made; Duet3D points to the rotating magnet monitor
+    sources:
+    - duet-laser
+  licence: GPL-3.0 (firmware)
+  software:
+  - name: LaserFilamentMonitor firmware
+    url: https://github.com/Duet3D/LaserFilamentMonitor
+    by: maker
+    state: works
+    note: Last change 2026-05-27, 0 open issues (seen 2026-12-25).
+  - name: Hardware files
+    url: https://github.com/Duet3D/FilamentMonitors
+    by: maker
+    state: works
+    note: Last change 2025-02-22, 0 open issues (seen 2026-12-25).
+  note: The end of production is not dated.
+  sources:
+  - duet-laser
+  - duet-laser-repo
+- id: magnetic-filament-monitor
+  name: Duet3D Rotating Magnet Filament Monitor
+  group: filament-sensors
+  summary: The filament turns a hobbed magnet, and the board compares that with what the extruder was told to push.
+  known_by: '2019-02-14'
+  released_note: Date the firmware repository was created.
+  facts:
+  - label: Filament
+    value: 1.75 mm as assembled; community housings for 2.85 mm
+    sources:
+    - duet-magnet
+  - label: Sensing
+    value: AS5601 magnetic encoder on an ATtiny44A
+    sources:
+    - duet-magnet
+  - label: Versions
+    value: Kit or assembled; v1.0, v2.0 and v3.0 housings
+    sources:
+    - duet-magnet
+    - duet-fm-shop
+  - label: Connection
+    value: Single-wire protocol to Duet 2 or Duet 3
+    sources:
+    - duet-magnet
+    - duet-fm-shop
+  licence: GPL-3.0 (firmware)
+  software:
+  - name: MagneticFilamentMonitor firmware
+    url: https://github.com/Duet3D/MagneticFilamentMonitor
+    by: maker
+    state: works
+    note: Last change 2026-05-27, 0 open issues (seen 2026-12-25).
+  - name: Hardware files
+    url: https://github.com/Duet3D/FilamentMonitors
+    by: maker
+    state: works
+    note: Last change 2025-02-22, 0 open issues (seen 2026-12-25).
+  sources:
+  - duet-magnet
+  - duet-fm-shop
+  - duet-magnet-repo
+sources:
+- id: duet-smarteffector
+  title: 'Duet3D: Smart Effector for delta printers (archived 2019-02-08)'
+  url: https://web.archive.org/web/20190208072927/https://www.duet3d.com/DeltaSmartEffector
+  kind: manufacturer
+  date: '2019-02-08'
+  note: Read 2026-12-25.
+- id: duet-szp
+  title: 'Duet3D documentation: Duet 3 Scanning Z Probe'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Scanning_Z_Probe
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: duet-szp-repo
+  title: 'GitHub: Duet3D/Duet3-ScanningZProbe'
+  url: https://github.com/Duet3D/Duet3-ScanningZProbe
+  kind: source-code
+  date: '2024-02-26'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: duet-laser
+  title: 'Duet3D documentation: Laser Filament Monitor'
+  url: https://docs.duet3d.com/Duet3D_hardware/Accessories/Laser_Filament_Monitor
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: duet-laser-repo
+  title: 'GitHub: Duet3D/LaserFilamentMonitor'
+  url: https://github.com/Duet3D/LaserFilamentMonitor
+  kind: source-code
+  date: '2018-11-02'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: duet-magnet
+  title: 'Duet3D documentation: Magnetic Filament Monitor'
+  url: https://docs.duet3d.com/Duet3D_hardware/Accessories/Rotating_Magnet_Filament_Monitor
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: duet-fm-shop
+  title: 'Duet3D: Filament Monitor product page'
+  url: https://www.duet3d.com/filamentmonitor/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: duet-magnet-repo
+  title: 'GitHub: Duet3D/MagneticFilamentMonitor'
+  url: https://github.com/Duet3D/MagneticFilamentMonitor
+  kind: source-code
+  date: '2019-02-14'
+  note: The date is the day the repository was created. Read 2026-12-25.

@@ -1,0 +1,106 @@
+maker: Think3DPrint3D
+about: Its shop and blog now point to Duet3D.
+parts:
+- id: panelolu
+  name: Panelolu
+  group: displays
+  summary: An LCD and click wheel for Sanguinololu boards, so a printer can run without a computer.
+  designer: Jason Thompson (circuit board)
+  known_by: '2012-07-20'
+  released_note: The circuit board post; the breadboard design is older.
+  facts:
+  - label: Fits
+    value: Sanguinololu; also Printrboard and RAMPS
+    sources:
+    - t3-panelolu2
+  - label: Firmware
+    value: Marlin, Ultipanel code
+    sources:
+    - t3-panelolu2
+  - label: Status
+    value: Replaced by the Panelolu2
+    sources:
+    - t3-panelolu
+  software:
+  - name: Design files
+    url: https://github.com/T3P3/Panelolu1
+    by: maker
+    state: old
+    note: Last change 2013-08-04, 0 open issues (seen 2026-12-25).
+  sources:
+  - t3-panelolu
+  - t3-panelolu2
+- id: panelolu2
+  name: Panelolu2
+  group: displays
+  summary: The second Panelolu, which drives the screen over I2C and so needs fewer pins.
+  known_by: '2013-02-15'
+  based_on:
+  - name: Panelolu
+    sources:
+    - t3-panelolu2
+    part: think3dprint3d/panelolu
+  facts:
+  - label: Connection
+    value: I2C port expander (MCP23017), one ribbon cable
+    sources:
+    - t3-panelolu2
+  - label: Extras
+    value: Buzzer and three status LEDs
+    sources:
+    - t3-panelolu2
+  - label: Adapters
+    value: Sanguinololu, Melzi, Printrboard, RAMPS
+    sources:
+    - t3-shop
+  - label: Price
+    value: GBP 38.35 with VAT, November 2013
+    sources:
+    - t3-shop
+  open: full
+  licence: GPL-3.0
+  software:
+  - name: Eagle and SCAD files
+    url: https://github.com/T3P3/Panelolu2
+    by: maker
+    state: old
+    note: Last change 2013-10-27, 1 open issues (seen 2026-12-25).
+  - name: Marlin LCD_I2C_PANELOLU2
+    url: https://github.com/MarlinFirmware/Marlin
+    by: community
+    state: works
+    note: Listed in Configuration.h (seen 2026-12-25).
+  sources:
+  - t3-panelolu2
+  - t3-shop
+  - t3-p2-readme
+  - marlin-config
+sources:
+- id: t3-panelolu2
+  title: 'Think3DPrint3D blog: Panelolu2'
+  url: http://blog.think3dprint3d.com/2013/02/panelolu2.html
+  kind: manufacturer
+  date: '2013-02-15'
+  note: Read 2026-12-25.
+- id: t3-panelolu
+  title: 'Think3DPrint3D blog: Panelolu circuit board'
+  url: http://blog.think3dprint3d.com/2012/07/panelolu-circuit-board.html
+  kind: manufacturer
+  date: '2012-07-20'
+  note: Read 2026-12-25.
+- id: t3-shop
+  title: 'Think3DPrint3D shop: Panelolu2 (archived 2013-11-09)'
+  url: https://web.archive.org/web/20131109084105/http://www.think3dprint3d.com:80/Panelolu2
+  kind: manufacturer
+  date: '2013-11-09'
+  note: Read 2026-12-25.
+- id: t3-p2-readme
+  title: T3P3/Panelolu2 README
+  url: https://raw.githubusercontent.com/T3P3/Panelolu2/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: marlin-config
+  title: 'Marlin: Configuration.h, branch 2.1.x'
+  url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/2.1.x/Marlin/Configuration.h
+  kind: source-code
+  note: Read 2026-12-25.
