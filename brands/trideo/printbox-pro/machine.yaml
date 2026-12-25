@@ -1,0 +1,158 @@
+id: printbox-pro
+brand: trideo
+name: PrintBox Pro
+aliases:
+- PRINTbox PRO
+- PrintBox Pro Extended
+tagline: PrintBox for workshops, with auto levelling
+summary: 'The PrintBox for professional use: 300 × 300 × 350 mm, BLTouch auto levelling, a filament sensor, an E3D
+  v6 hotend and a part-closed print space. The Extended version prints 500 mm high.'
+released:
+  confidence: needs-source
+  note: On the maker’s site by July 2019. The date of launch was not found.
+price:
+  value: 129999
+  display: AR$129,999 plus 10.5% VAT (July 2019)
+  unit: ARS
+  confidence: sourced
+  sources:
+  - page-pro
+  note: The Extended was AR$149,999 plus VAT.
+variants:
+- id: extended
+  name: PrintBox Pro Extended
+  differences: 300 × 300 × 500 mm print volume; 550 × 510 × 790 mm outside.
+  sources:
+  - sheet-extended
+  - page-extended
+kinematics: cartesian-bed-z
+kinematics_note: The bed moves up and down. Seen in the maker’s photos; no page we read names the motion system.
+frame: White panels (seen in the maker’s photos)
+key_facts:
+- value: 30 × 30 × 35 cm
+  label: print volume
+- value: 300 °C
+  label: hotend
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 350
+    display: 300 × 300 × 350 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - sheet
+    - page-pro
+  bed:
+    value: Silicone-heated, 30 × 30 cm
+    confidence: sourced
+    sources:
+    - sheet
+  bed_levelling:
+    value: Automatic, BLTouch
+    confidence: sourced
+    sources:
+    - sheet
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, with a pack of spare sizes
+    unit: mm
+    confidence: sourced
+    sources:
+    - sheet
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - sheet
+  hotend:
+    value: E3D v6 (original)
+    confidence: sourced
+    sources:
+    - sheet
+  max_hotend_temp:
+    value: 300
+    display: 300 °C (400 °C optional)
+    unit: °C
+    confidence: sourced
+    sources:
+    - sheet
+  max_bed_temp:
+    value: 200
+    display: 200 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - sheet
+  max_speed:
+    value: 150
+    display: 30 to 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - sheet
+  layer_height:
+    value: 0.08
+    display: Down to 0.08 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - sheet
+  footprint:
+    value: 550 × 510 × 630 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - sheet
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+    - sheet
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not on the technical sheet or the product page.
+  probe:
+    value: BLTouch; filament end sensor
+    confidence: sourced
+    sources:
+    - sheet
+workflow:
+- step: Slice
+  text: Slice in TrideoSoft, the maker’s version of Slic3r for Windows, or in another slicer.
+  alive: true
+- step: Print
+  text: Copy the G-code to an SD card and print from the screen.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: sheet
+  title: 'Trideo: PrintBox Pro technical sheet'
+  url: https://uploads-ssl.webflow.com/54af011215f048364af527e7/5b19bc79a0b2a2b6e3300723_pro.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: sheet-extended
+  title: 'Trideo: PrintBox Pro Extended technical sheet'
+  url: https://uploads-ssl.webflow.com/54af011215f048364af527e7/5b19bd7af6162489bf045c01_Extended.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: page-pro
+  title: 'trideo3d.com: PrintBox Pro page (archived 2019-07-18)'
+  url: https://web.archive.org/web/20190718091022/https://www.trideo3d.com/printbox-pro
+  kind: manufacturer
+  date: '2019-07-18'
+  note: Read 2026-12-25.
+- id: page-extended
+  title: 'trideo3d.com: PrintBox Pro Extended page (archived 2019-07-18)'
+  url: https://web.archive.org/web/20190718091604/https://www.trideo3d.com/printbox-pro-extended
+  kind: manufacturer
+  date: '2019-07-18'
+  note: Read 2026-12-25.

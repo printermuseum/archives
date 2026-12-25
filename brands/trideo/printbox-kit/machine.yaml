@@ -1,0 +1,188 @@
+id: printbox-kit
+brand: trideo
+name: PrintBox Kit
+aliases:
+- PRINTbox KIT
+tagline: The PrintBox as a partly built kit
+summary: The PrintBox as a partly built kit, with a 200 mm cube print volume. It came with an assembly manual and
+  video lessons. Trideo took advance orders in 2016.
+released:
+  value: 2016
+  display: 2016 (advance sale until 11 July, shipping before 10 August)
+  confidence: sourced
+  sources:
+  - presale
+  note: The page gives no year; it was captured on 13 August 2016.
+price:
+  value: 21500
+  display: AR$21,500 plus 10.5% VAT (July 2017)
+  unit: ARS
+  confidence: sourced
+  sources:
+  - home-2017
+kinematics: cartesian-bed-z
+kinematics_note: The bed moves up and down. Seen in the maker’s photos; no page we read names the motion system.
+frame: Aluminium profiles with screwed-on tan panels (seen in the maker’s photos)
+key_facts:
+- value: 200 mm
+  label: cube print volume
+- value: '2016'
+  label: first sold
+flags:
+  open_hardware: unknown
+  open_hardware_note: The firmware and the slicer are on GitHub. We found no design files for the machine.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - datasheet
+    note: The firmware allows 205 × 205 × 200 mm of travel.
+  bed:
+    confidence: needs-source
+    note: The firmware has a bed sensor (type 1). The technical sheet does not mention a heated bed.
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - datasheet
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - datasheet
+  extruder:
+    confidence: needs-source
+    note: Single. The sheet names the hotend only.
+  hotend:
+    value: J-Head Mk V-BV
+    confidence: sourced
+    sources:
+    - datasheet
+  max_hotend_temp:
+    value: 245
+    display: 245 °C (firmware limit)
+    unit: °C
+    confidence: sourced
+    sources:
+    - firmware
+  max_bed_temp:
+    value: 130
+    display: 130 °C (firmware limit)
+    unit: °C
+    confidence: sourced
+    sources:
+    - firmware
+  homing:
+    value: Endstop switches at the minimum of X, Y and Z
+    confidence: sourced
+    sources:
+    - firmware
+  max_speed:
+    value: 120
+    display: Printing 30 to 120 mm/s; travel 30 to 300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - datasheet
+  layer_height:
+    value: 0.08
+    display: Down to 0.08 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - datasheet
+  footprint:
+    value: 447 × 408 × 485 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - datasheet
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+    - datasheet
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega 2560
+    confidence: sourced
+    sources:
+    - datasheet
+  mcu:
+    value: ATmega2560 (Arduino Mega 2560)
+    confidence: sourced
+    sources:
+    - datasheet
+  display:
+    value: Full Graphic Smart Controller LCD with SD card reader
+    confidence: sourced
+    sources:
+    - datasheet
+  motion:
+    value: 'Steps per mm: X 80, Y 80, Z 2560, extruder 184. Z is driven by M8 threaded rods.'
+    confidence: sourced
+    sources:
+    - firmware
+    - acme
+electronics_note: 'From the maker’s firmware: Marlin, board 33 (RAMPS 1.3/1.4 with extruder, fan and bed outputs),
+  250000 baud. Hotend sensor type 5 (ATC Semitec 104GT-2, 4.7k pull-up). Bed sensor type 1 (EPCOS 100k). Endstops
+  at the minimum of X, Y and Z; the maximum ones are turned off. pins.h is Marlin’s own file. X and Y use 80 steps
+  per mm here, not the 160 of the other PrintBox models. The maker’s 2018 upgrade post says the Kit moves Z on M8
+  threaded rods, and shows how to fit 8 mm ACME screws instead.'
+firmware:
+  mainboard:
+    name: Marlin (Trideo configuration)
+    config: Marlin/Configuration.h
+    rollback_file: firmware
+    confidence: sourced
+    sources:
+    - firmware
+workflow:
+- step: Slice
+  text: Slice in TrideoSoft, the maker’s version of Slic3r for Windows, or in another slicer.
+  alive: true
+- step: Print
+  text: Copy the G-code to an SD card and print from the screen.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: datasheet
+  title: 'Trideo: PrintBox Kit technical sheet (kit.pdf)'
+  url: http://documents.trideo3d.com/kit.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: presale
+  title: 'trideo3d.com: PrintBox Kit presale page (archived 2016-08-13)'
+  url: https://web.archive.org/web/20160813053552/http://www.trideo3d.com/preventa-printbox-kit
+  kind: manufacturer
+  date: '2016-08-13'
+  note: Read 2026-12-25.
+- id: home-2017
+  title: 'trideo3d.com: home page with the three models (archived 2017-07-10)'
+  url: https://web.archive.org/web/20170710210957/https://www.trideo3d.com/
+  kind: manufacturer
+  date: '2017-07-10'
+  note: Read 2026-12-25.
+- id: firmware
+  title: 'Trideo/PrintBox-Kit: Marlin firmware (Configuration.h, pins.h)'
+  url: https://github.com/Trideo/PrintBox-Kit/blob/df415381069a73dc2859ae8a8719375b4f0ca876/Marlin/Configuration.h
+  kind: source-code
+  date: '2016-09-15'
+  note: Read 2026-12-25.
+- id: acme
+  title: 'trideo3d.com: Upgrade to ACME screws: PrintBox and PrintBox Kit (post dated 26 July 2018) (archived 2019-08-18)'
+  url: https://web.archive.org/web/20190818024339/http://www.trideo3d.com/blog/actualizacion-barras-acme-printbox-y-printbox-kit
+  kind: manufacturer
+  date: '2019-08-18'
+  note: Read 2026-12-25.
