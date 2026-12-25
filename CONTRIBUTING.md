@@ -91,7 +91,7 @@ metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lis
 An accessory is something added beside a printer and needs a `group`: `multi-material`, `probes`, `displays`,
 `remote-control`, `filament-sensors`, `filament-care`, `filament-making`, `toolheads`, `print-surfaces`, `finishing`,
 `motion`, `cooling`, `lights`, `cameras`, `power`, `electronics`, `stands`, `automation` or `other`. A board that is not a printer's main board has one too: `toolhead-boards`, `add-ons`,
-`computers`, `hats`, `screens` or `board-software`. Any part may list `software` (name, url, `by`: maker or community, `state`: works, old or gone,
+`computers`, `hats`, `screens`, `board-software` or `smoothie-designs`. Any part may list `software` (name, url, `by`: maker or community, `state`: works, old or gone,
 note with the date you looked). A picture goes in `parts/<kind>/photos/<maker>-<id>.jpg` (or png, webp; 1.5 MB at
 most), under the same rules as printer photos.
 

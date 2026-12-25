@@ -9,7 +9,12 @@ parts:
     released_note: Date the design files, manual and settings for version 1.2 were published. The repository dates from
       5 May 2022. Files for version 1.3 were added on 9 July 2025.
     facts:
-      - label: Processor
+      - label: Processor, version 1.2
+        value: STM32F446, 180 MHz
+        sources:
+          - ldo-lev-12
+          - ldo-lev
+      - label: Processor, version 1.3
         value: STM32H743, 480 MHz
         sources:
           - ldo-lev
@@ -17,14 +22,64 @@ parts:
         value: Five TMC2209 and two TMC5160 rated 48 V, soldered on
         sources:
           - ldo-lev
+      - label: Outputs
+        value: One hotend, one heated bed, four fans at 5 or 24 V, a dimmed LED strip and a Neopixel strip
+        sources:
+          - ldo-lev
+      - label: Inputs
+        value: Four thermistors, three end stops, a filament sensor and a Z probe
+        sources:
+          - ldo-lev
+      - label: Raspberry Pi
+        value: Mounts on the board and gets its power from it
+        sources:
+          - ldo-lev
     open: full
     licence: GPL-3.0
     files:
       - title: 'GitHub: MotorDynamicsLab/Leviathan'
         url: https://github.com/MotorDynamicsLab/Leviathan
-        note: KiCad files for versions 1.2 and 1.3. The files were not opened.
+        note: KiCad files, schematics, manuals, 3D models and Klipper settings for versions 1.2 and 1.3.
+      - title: Setup guide for version 1.3
+        url: https://ldomotion.com/guides/voron-leviathan-v1-3
+        note: Bootloader, Klipper over USB, CAN or UART, wiring and Raspberry Pi mounting.
+      - title: Setup guide for version 1.2
+        url: https://ldomotion.com/guides/voron-leviathan-v12
+      - title: Manual for version 1.3 (PDF)
+        url: https://github.com/MotorDynamicsLab/Leviathan/blob/master/Manual/Leviathan_V1.3_Manual.pdf
+      - title: Manual for version 1.2 (PDF)
+        url: https://github.com/MotorDynamicsLab/Leviathan/blob/master/Manual/Leviathan_V1.2_Manual.pdf
+      - title: 'Our copy: printermuseum/Leviathan'
+        url: https://github.com/printermuseum/Leviathan
     sources:
       - ldo-lev
+      - ldo-lev-12
+  - id: leviathan-extension
+    group: add-ons
+    name: Leviathan Extension Board
+    summary: Plugs onto the Leviathan and adds two more motor drivers, two fans and two thermistors.
+    released: '2025-04-22'
+    released_note: Date the GitHub repository was made.
+    facts:
+      - label: Drivers
+        value: Two TMC5160, 24 to 48 V
+        sources:
+          - ldo-lev-ext
+      - label: Adds
+        value: Two fan ports at 12 or 24 V, two thermistor ports and a buzzer
+        sources:
+          - ldo-lev-ext
+    open: full
+    licence: GPL-3.0
+    files:
+      - title: 'GitHub: MotorDynamicsLab/LeviathanExt'
+        url: https://github.com/MotorDynamicsLab/LeviathanExt
+        note: KiCad files and a 3D model.
+      - title: 'GitHub: MotorDynamicsLab/Leviathan-Ext-Template'
+        url: https://github.com/MotorDynamicsLab/Leviathan-Ext-Template
+        note: An empty KiCad project for making an extension board of your own.
+    sources:
+      - ldo-lev-ext
   - id: picobilical
     group: toolhead-boards
     name: Picobilical
@@ -80,6 +135,16 @@ sources:
     url: https://github.com/MotorDynamicsLab/Leviathan
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: ldo-lev-12
+    title: 'LDO Motion: VORON Leviathan V1.2'
+    url: https://ldomotion.com/products/voron-leviathan-v12
+    kind: manufacturer
+    note: Read 2026-12-25. The board files for version 1.2 name the same processor.
+  - id: ldo-lev-ext
+    title: 'GitHub: MotorDynamicsLab/LeviathanExt, README'
+    url: https://github.com/MotorDynamicsLab/LeviathanExt
+    kind: manufacturer
+    note: Read 2026-12-25.
   - id: ldo-pico
     title: 'GitHub: MotorDynamicsLab/LDO-Picobilical, file list and dates'
     url: https://github.com/MotorDynamicsLab/LDO-Picobilical
