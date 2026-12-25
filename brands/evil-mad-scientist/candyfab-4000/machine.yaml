@@ -1,0 +1,95 @@
+id: candyfab-4000
+brand: evil-mad-scientist
+name: CandyFab 4000
+aliases:
+  - CF4k
+tagline: Prints big objects in sugar with hot air, 2007
+summary: A home-made powder printer that melts sugar with a thin stream of hot air. It was put together from wood, old HP
+  plotter parts and a car jack for about US$500. It printed objects up to 61 × 34 × 23 cm and was shown at the Bay Area Maker
+  Faire in 2007. Only one was made.
+released:
+  value: 2007
+  confidence: sourced
+  sources:
+    - site
+price:
+  value: 500
+  display: About US$500 in parts
+  confidence: sourced
+  sources:
+    - site
+  note: What the builders spent. It was not for sale.
+kinematics: cartesian-bed-z
+kinematics_note: The hot air nozzle moves in X and Y over a bed of sugar. The floor of the bed sinks for each layer.
+process: other
+frame: Plywood and lumber, with a canvas liner
+key_facts:
+  - value: 610 × 340 × 230
+    label: print volume, mm
+  - value: Sugar
+    label: print material
+  - value: US$500
+    label: cost of the parts
+flags:
+  open_hardware: unknown
+  open_hardware_note: The designers meant the design to be open. No drawings or licence were found on their page.
+specs:
+  build_volume:
+    value:
+      x: 610
+      y: 340
+      z: 230
+    display: 61 × 34 × 23 cm (24 × 13.5 × 9 in)
+    unit: mm
+    confidence: sourced
+    sources:
+      - site
+  bed:
+    value: Wooden box with a floor that moves on drawer slides; holds a little more than 100 lb of sugar
+    confidence: sourced
+    sources:
+      - site
+  hotend:
+    value: Hot air heater from a soldering station, 500 W element; later a 50 W and a 55 W heater of their own make
+    confidence: sourced
+    sources:
+      - site
+    note: The page calls these heater versions 2.0 and 2.1.
+  xy_resolution:
+    value: Lines about 3 mm wide at first; pixels of about 1.6 mm with the later heater
+    confidence: sourced
+    sources:
+      - site
+  layer_height:
+    value: 3
+    display: About 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - site
+    note: The thickness of the top layer in the first prints.
+electronics:
+  mainboard:
+    value: MAKE Controller, with their own drive boards
+    confidence: sourced
+    sources:
+      - site
+  mcu:
+    value: ATmega168 on each of the X and Y boards
+    confidence: sourced
+    sources:
+      - site
+  motion:
+    value: Plotter motors with encoders and belts on X and Y; a changed car jack on Z
+    confidence: sourced
+    sources:
+      - site
+model:
+  status: wanted
+sources:
+  - id: site
+    title: 'The CandyFab Project: CandyFab, a DIY 3D sugar printer'
+    url: https://candyfab.org/
+    kind: manufacturer
+    date: 2014
+    note: The designers' own history of the three machines, written after the project ended. Read 25 December 2026.

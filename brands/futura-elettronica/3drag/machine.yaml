@@ -1,0 +1,182 @@
+id: 3drag
+brand: futura-elettronica
+name: 3Drag
+tagline: An Italian kit with a bed that moves in X and Y, 2013
+summary: A kit printer of aluminium profiles. The bed moves in both flat directions, and the extruder sits on an arm that
+  only goes up and down, so the heavy extruder does not have to move fast. Screws at the end switches set the zero point.
+  The design team wanted a simple build that takes RepRap electronics and software. Velleman sold it as the K8200.
+released:
+  value: '2013-04-08'
+  display: By April 2013
+  confidence: sourced
+  sources:
+    - kit
+price:
+  value: 720
+  display: €720
+  confidence: sourced
+  sources:
+    - kit
+kinematics: other
+kinematics_note: The bed moves in X and Y. The arm with the extruder moves only up and down.
+frame: Aluminium profiles
+key_facts:
+  - value: 200 × 200 × 200
+    label: print volume, mm
+  - value: Bed
+    label: moves in X and Y
+  - value: K8200
+    label: its name at Velleman
+flags:
+  open_hardware: partial
+  open_hardware_note: The wiki has drawings of the plastic parts. It names no licence for them.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+      - kit
+  bed:
+    value: 215 × 215 mm
+    confidence: sourced
+    sources:
+      - kit
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+      - kit
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+  extruder:
+    value: One, fixed to the arm of the Z axis
+    confidence: sourced
+    sources:
+      - kit
+  homing:
+    value: Switches with screws for fine setting
+    confidence: sourced
+    sources:
+      - wiki
+  max_speed:
+    value: 200
+    display: 200 mm/s; 120 mm/s typical
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - wiki
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - wiki
+      - kit
+  weight:
+    confidence: disputed
+    values:
+      - value: 9.0
+        display: 9.0 kg
+        sources:
+          - wiki
+      - value: 8.7
+        display: 8.7 kg
+        sources:
+          - kit
+        note: With power supply.
+  footprint:
+    value: 600 × 430 × 590 mm
+    confidence: sourced
+    sources:
+      - wiki
+      - kit
+electronics:
+  mainboard:
+    value: Sanguinololu 1.3a, later the 3Drag controller
+    confidence: sourced
+    sources:
+      - kit
+      - ctl
+  mcu:
+    value: ATmega2560 on the 3Drag controller
+    confidence: sourced
+    sources:
+      - ctl
+  drivers:
+    value: 4 Pololu boards or the same type
+    confidence: sourced
+    sources:
+      - ctl
+  motion:
+    value: 4 NEMA 17 motors, 8 and 10 mm rods with ball bearings
+    confidence: sourced
+    sources:
+      - wiki
+  psu:
+    confidence: disputed
+    values:
+      - value: 15 V, 3 A
+        sources:
+          - wiki
+      - value: 12 V, 3 A
+        sources:
+          - kit
+  usb:
+    value: FTDI chip
+    confidence: sourced
+    sources:
+      - wiki
+      - kit
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: RepRap Mendel
+  machine: reprap/mendel
+  note: The wiki calls it "our mechanical interpretation of a RepRap" and lists the Mendel as its parent.
+  sources:
+    - wiki
+sources:
+  - id: kit
+    title: '3ders.org: 3Drag 3D printer kit'
+    url: http://www.3ders.org/articles/20130408-3drag-3d-printer-kit.html
+    kind: review
+    date: '2013-04-08'
+    note: Read 25 December 2026.
+  - id: wiki
+    title: 'RepRap wiki: 3drag'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/3drag.md
+    kind: community
+    date: '2022-05-02'
+    note: Our copy, revision 189590. Written by the designer. Read 25 December 2026.
+  - id: ctl
+    title: 'RepRap wiki: 3Drag controller'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/3Drag_controller.md
+    kind: community
+    date: '2016-06-03'
+    note: Our copy, revision 175485. Written by the designer. Read 25 December 2026.
+  - id: choc
+    title: '3ders.org: How to modify a 3Drag printer to print chocolate'
+    url: http://www.3ders.org/articles/20141022-print-yourself-a-treat-how-to-modify-a-3drag-printer-to-print-chocolate.html
+    kind: review
+    date: '2014-10-22'
+    note: Read 25 December 2026.

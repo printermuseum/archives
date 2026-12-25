@@ -1,0 +1,76 @@
+id: dc-20
+brand: gabriele-rossetti
+name: DC-20
+aliases:
+  - Deltacomb DC-20
+tagline: The second Deltacomb, with 10 mm shafts, 2019
+summary: The later Deltacomb. Its parts list has six flanged steel shafts, 10 mm thick and 470 mm long, and sliding bearings
+  of PTFE. Magnets hold the arm joints. The firmware files are for revisions 3 and 4, with names that mark a heated bed (HB),
+  two extruders (2E) and a version FC.
+variants:
+  - id: rev-3
+    name: Revision 3
+    differences: Has a parts list and a building guide. A firmware for a heated bed is marked experimental.
+    sources:
+      - dc20
+  - id: rev-4
+    name: Revision 4
+    differences: Only firmware files, plain and for the options HB, 2E and FC. The repository does not explain FC.
+    sources:
+      - dc20
+released:
+  value: '2019-04-29'
+  display: 29 April 2019 (first files)
+  confidence: sourced
+  sources:
+    - dc20
+price:
+  confidence: needs-source
+  note: The parts list adds up to 397.65 without naming a currency or saying what is in the sum.
+predecessor: deltacomb
+kinematics: delta
+frame: Flat panels, screwed together
+key_facts:
+  - value: 10 mm
+    label: shafts
+  - value: GT2
+    label: belts with a steel core
+flags:
+  open_hardware: partial
+  open_hardware_note: CC BY-NC 3.0, which does not allow selling.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at the parts list and the list of files. The building guide in Italian was not read.
+  bed:
+    value: Round glass plate, held by three clamps
+    confidence: sourced
+    sources:
+      - dc20
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS 1.4
+    confidence: sourced
+    sources:
+      - dc20
+  motion:
+    value: 17HS4401 motors, 16-tooth GT2 pulleys, 6 mm GT2 belts with a steel core, 10 mm shafts with PTFE bearings
+    confidence: sourced
+    sources:
+      - dc20
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Deltacomb
+  machine: gabriele-rossetti/deltacomb
+  note: It carries the name of the Deltacomb and shares its layout of parts.
+  sources:
+    - dc20
+sources:
+  - id: dc20
+    title: 'GitHub: Deltacomb3D/DC-20'
+    url: https://github.com/Deltacomb3D/DC-20/tree/2c2b6f34a9f17d08e1d8904add17f95751595cd4
+    kind: source-code
+    date: '2020-01-07'
+    note: Parts list of revision 3 and list of files. First files on 29 April 2019. Read 25 December 2026.

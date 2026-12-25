@@ -1,0 +1,104 @@
+id: most-delta
+brand: michigan-tech-most
+name: MOST Delta
+tagline: A delta printer that one person can build in a day, 2013
+summary: A delta printer after the Rostock, designed for workshops. Plywood boards join the printed corners. Longer or shorter
+  boards change the size. It runs from a closed 12 V power brick, which is safer around children than an open supply. All
+  printed parts are PLA, pulleys too. There is no heated bed.
+released:
+  value: '2013-10-04'
+  display: 4 October 2013 (building guide)
+  confidence: sourced
+  sources:
+    - delta
+price:
+  confidence: needs-source
+  note: Looked at the building guide.
+successor: athena
+kinematics: delta
+frame: Printed corners joined by plywood boards
+key_facts:
+  - value: Ø250 × 240
+    label: print volume, mm
+  - value: 1 day
+    label: to build
+  - value: 12 V
+    label: power brick
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 2.0 for the files; the guide is CC BY-SA 3.0.
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 250
+      z: 240
+    display: Cylinder, 250 mm across, 240 mm high
+    unit: mm
+    confidence: sourced
+    sources:
+      - delta
+      - athena
+  bed:
+    value: Not heated
+    confidence: sourced
+    sources:
+      - delta
+  nozzle:
+    value: 0.5 mm
+    confidence: sourced
+    sources:
+      - delta
+  filament:
+    value: 1.75 mm; PLA, or ABS on a base of PLA
+    confidence: sourced
+    sources:
+      - delta
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+      - delta
+electronics:
+  mainboard:
+    value: Melzi
+    confidence: sourced
+    sources:
+      - delta
+  motion:
+    value: Open T5 belts with printed pulleys; 8 mm steel rods; magnetic joints
+    confidence: sourced
+    sources:
+      - delta
+  psu:
+    value: 12 V brick, 5 or 6 A
+    confidence: sourced
+    sources:
+      - delta
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    confidence: sourced
+    sources:
+      - delta
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Rostock
+  machine: kossel/rostock
+  sources:
+    - delta
+sources:
+  - id: delta
+    title: 'Appropedia: Delta Build Overview:MOST'
+    url: https://www.appropedia.org/Delta_Build_Overview:MOST
+    kind: manufacturer
+    date: '2013-10-04'
+    note: Building guide by the group. Read 25 December 2026.
+  - id: athena
+    title: 'Appropedia: Athena 3D printer'
+    url: https://www.appropedia.org/Athena_Build_Overview
+    kind: manufacturer
+    date: '2015-05-02'
+    note: Building guide by the group. Read 25 December 2026.

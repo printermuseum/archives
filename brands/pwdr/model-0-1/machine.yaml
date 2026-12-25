@@ -1,0 +1,125 @@
+id: model-0-1
+brand: pwdr
+name: Model 0.1
+aliases:
+  - Pwdr Model 0.1
+tagline: An open powder printer with an inkjet cartridge, 2012
+summary: 'A printer that builds parts in powder. It has two bins with floors that move: one holds fresh powder, the other
+  the part. A roller spreads a layer and an HP inkjet cartridge prints a binder of water and alcohol. The chassis is laser-cut
+  acrylic, and all parts can be bought. One layer takes about a minute.'
+released:
+  value: 2012-08
+  display: By August 2012
+  confidence: sourced
+  sources:
+    - home
+    - hackaday
+price:
+  value: 1077.49
+  display: About €1,077 in parts
+  confidence: sourced
+  sources:
+    - doc
+  note: The home page says about €1,000.
+kinematics: other
+kinematics_note: The cartridge moves in X and Y on belts. Two pistons move the powder bins.
+process: other
+frame: Laser-cut acrylic, 8 mm
+key_facts:
+  - value: 125 × 125 × 125
+    label: print volume, mm
+  - value: Powder
+    label: and an inkjet cartridge
+  - value: €1,077
+    label: in parts
+flags:
+  open_hardware: partial
+  open_hardware_note: The licence bars commercial use.
+specs:
+  build_volume:
+    value:
+      x: 125
+      y: 125
+      z: 125
+    display: 125 × 125 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - home
+  filament:
+    value: Powder such as gypsum, with 20 % alcohol in water as binder
+    confidence: sourced
+    sources:
+      - home
+  hotend:
+    value: HP C6602A inkjet cartridge
+    confidence: sourced
+    sources:
+      - doc
+      - man
+  xy_resolution:
+    value: 96 dots per inch
+    confidence: sourced
+    sources:
+      - home
+  max_speed:
+    value: About 1 minute per layer
+    confidence: sourced
+    sources:
+      - home
+  layer_height:
+    value: 0.05
+    display: From 0.05 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - home
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with a board for the cartridge
+    confidence: sourced
+    sources:
+      - doc
+      - man
+  drivers:
+    value: 2 BigEasy Driver, 3 EasyDriver
+    confidence: sourced
+    sources:
+      - doc
+  motion:
+    value: GT2 belts on X and Y, 6 mm lead screws on the pistons
+    confidence: sourced
+    sources:
+      - doc
+  psu:
+    value: 24 V supply and a computer power supply
+    confidence: sourced
+    sources:
+      - doc
+model:
+  status: wanted
+sources:
+  - id: home
+    title: 'Pwdr: open source powder-based rapid prototyping machine'
+    url: http://pwdr.github.io/
+    kind: manufacturer
+    date: '2012-08-07'
+    note: Page by the makers. Read 25 December 2026.
+  - id: hackaday
+    title: 'Hackaday: Pwdr, the open source powder printer'
+    url: https://hackaday.com/2012/08/08/pwdr-the-open-source-powder-printer
+    kind: review
+    date: '2012-08-08'
+    note: Read 25 December 2026.
+  - id: doc
+    title: 'Pwdr: documentation'
+    url: http://pwdr.github.io/documentation.html
+    kind: manufacturer
+    date: '2012'
+    note: Building steps and bill of materials. Read 25 December 2026.
+  - id: man
+    title: 'Pwdr: user manual'
+    url: http://pwdr.github.io/usermanual.html
+    kind: manufacturer
+    date: '2012'
+    note: Read 25 December 2026.

@@ -1,0 +1,91 @@
+id: deltacomb
+brand: gabriele-rossetti
+name: Deltacomb
+aliases:
+  - DC-02
+tagline: A quiet delta printer in a box, with magnetic joints, 2017
+summary: A delta printer in a box of flat panels, 300 × 385 mm on the table and 500 mm high. The print space is a cylinder
+  190 mm wide and 230 mm high. Magnets hold the ends of the arms, so the joints have no play. Cables run inside the box. The
+  designer puts the noise at less than 50 dB.
+released:
+  value: '2017'
+  confidence: sourced
+  sources:
+    - wiki
+  note: The year the wiki gives. The first files are from August 2016.
+price:
+  confidence: needs-source
+  note: Looked at the wiki page and the repository.
+successor: dc-20
+kinematics: delta
+frame: Flat panels, screwed together
+key_facts:
+  - value: Ø190 × 230
+    label: print volume, mm
+  - value: < 50 dB
+    label: noise, by the designer
+flags:
+  open_hardware: partial
+  open_hardware_note: CC BY-NC 3.0, which does not allow selling.
+specs:
+  build_volume:
+    value:
+      x: 190
+      y: 190
+      z: 230
+    display: Cylinder, 190 mm across, 230 mm high
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+  bed:
+    value: Round glass plate, held by three clamps, not heated
+    confidence: sourced
+    sources:
+      - repo
+      - wiki
+    note: The wiki offers a heated bed as an upgrade kit.
+  footprint:
+    value: 300 × 385 × 500 mm
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: Arduino Mega with RAMPS 1.4
+    confidence: sourced
+    sources:
+      - repo
+  drivers:
+    value: Four A4988
+    confidence: sourced
+    sources:
+      - repo
+  motion:
+    value: GT2 belts; two shafts for each carriage, with plastic bushings; magnetic joints
+    confidence: sourced
+    sources:
+      - repo
+      - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Rostock
+  machine: kossel/rostock
+  note: The wiki says it uses some basic principles of the Rostock.
+  sources:
+    - wiki
+sources:
+  - id: wiki
+    title: 'RepRap wiki: Deltacomb'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Deltacomb.md
+    kind: community
+    date: '2019-04-30'
+    note: Our copy, revision 185517. Written by the designer. Read 25 December 2026.
+  - id: repo
+    title: 'GitHub: kaleidoscopeit/Deltacomb'
+    url: https://github.com/kaleidoscopeit/Deltacomb/tree/d4fc170be767020416e9b247735d92d26bb390d4
+    kind: source-code
+    date: '2017-09-29'
+    note: Parts list and list of files. First files on 16 August 2016. Read 25 December 2026.

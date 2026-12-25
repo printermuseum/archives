@@ -1,0 +1,102 @@
+id: i3-berlin
+brand: laydrop
+name: i3 Berlin
+tagline: A Prusa i3 with an anodised aluminium frame, from Berlin, 2015
+summary: A Prusa i3 changed after monthly building workshops in Berlin. It has a frame of anodised aluminium plates. The power
+  supply, board and display are built in, and the cables come ready made, so nothing needs soldering. An all-metal extruder
+  reaches 300 °C. It was sold as a kit.
+released:
+  value: '2015-08-15'
+  display: August 2015 (wiki page)
+  confidence: sourced
+  sources:
+    - wiki
+discontinued:
+  value: 2017-10
+  display: By October 2017
+  confidence: sourced
+  sources:
+    - wiki
+  note: The wiki page then says it is being discontinued.
+price:
+  confidence: needs-source
+  note: The parts list has prices, which were not added up. The price of the kit was not found.
+successor_note: YOUin3D.com GmbH followed with the YOUin3D pro one.
+kinematics: cartesian-bed-y
+frame: Anodised aluminium plates
+key_facts:
+  - value: 300 °C
+    label: hot end
+  - value: '3'
+    label: screws to level the bed
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 2.0.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at the wiki page, the read me file and the parts list.
+  bed:
+    value: MK2B heated bed
+    confidence: sourced
+    sources:
+      - repo
+  bed_levelling:
+    value: By hand, with three thumbwheels
+    confidence: sourced
+    sources:
+      - wiki
+  extruder:
+    value: All-metal extruder, also for flexible filament
+    confidence: sourced
+    sources:
+      - wiki
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The parts list has no board. The repository has a case for the RUMBA.
+  display:
+    value: Graphic LCD
+    confidence: sourced
+    sources:
+      - repo
+  motion:
+    value: GT2 belts, LM8UU bearings, six NEMA 17 motors; endstops with Hall sensors
+    confidence: sourced
+    sources:
+      - repo
+  psu:
+    value: 350 W
+    confidence: sourced
+    sources:
+      - repo
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  sources:
+    - wiki
+    - repo
+sources:
+  - id: wiki
+    title: 'RepRap wiki: I3Berlin'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/I3Berlin.md
+    kind: community
+    date: '2017-10-20'
+    note: Our copy, revision 180764. Written by the makers. Read 25 December 2026.
+  - id: repo
+    title: 'GitHub: laydrop/i3-Berlin'
+    url: https://github.com/laydrop/i3-Berlin/tree/d843631fb8e4a9f37b20a97a8e57c1d60549328c
+    kind: source-code
+    date: '2018-06-19'
+    note: Read me file and parts list. First files on 17 August 2015. The read me says the project is abandoned. Read 25 December
+      2026.

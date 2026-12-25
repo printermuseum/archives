@@ -1,0 +1,111 @@
+id: hydra-16a
+brand: hyrel-3d
+name: Hydra 16A
+aliases:
+  - 16A Hydra
+  - 16A-S
+  - 16A-T
+  - HYDRA 340
+  - HYDRA 640
+tagline: The large Hyrel, which also mills and cuts with a laser
+summary: A large machine that stands on the floor and carries five tools at once, with room for five more. It prints, mills
+  and drills circuit boards, and can hold a 40 W laser. Two bed sizes were on sale in 2019, 400 × 300 mm and 600 × 400 mm,
+  and two heights. The bed heats to 120 or 200 °C.
+variants:
+  - id: 16a-s
+    name: 16A-S, Standard
+    differences: 250 mm of Z.
+    sources:
+      - p19
+  - id: 16a-t
+    name: 16A-T, Tall
+    differences: 500 mm of Z.
+    sources:
+      - p19
+released:
+  value: '2017-03-08'
+  display: 8 March 2017 (as HYDRA 340 and 640)
+  confidence: sourced
+  sources:
+    - hydra
+  note: The page of 2019 calls it 16A. 3ders.org gives the 340 the same smaller bed and the 640 the same larger one.
+price:
+  confidence: needs-source
+  note: Looked at the overview of 2019 and 3ders.org, which says prices were not yet known.
+kinematics: other
+kinematics_note: The pages read give the drives of each axis and do not say which parts move.
+key_facts:
+  - value: 600 × 400 × 500
+    label: largest print volume, mm
+  - value: 200 °C
+    label: bed, as an option
+  - value: '5'
+    label: tools
+flags:
+  open_hardware: unknown
+  open_hardware_note: The page read says nothing about open files.
+specs:
+  build_volume:
+    value:
+      x: 400
+      y: 300
+      z: 250
+    display: 400 × 300 or 600 × 400 mm; 250 or 500 mm high
+    unit: mm
+    confidence: sourced
+    sources:
+      - p19
+  extruder:
+    value: Five tool positions; a second yoke adds five more
+    confidence: sourced
+    sources:
+      - p19
+      - wp
+  max_bed_temp:
+    value: 120
+    display: 120 or 200 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - p19
+  xy_resolution:
+    value: 6 µm steps, accurate to 60 µm
+    confidence: sourced
+    sources:
+      - p19
+  max_speed:
+    value: 50
+    display: 3000 mm/min advised, 50 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - p19
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the overview of 2019.
+  motion:
+    value: Belts on X and Y, ball screw on Z; motors with encoders
+    confidence: sourced
+    sources:
+      - p19
+model:
+  status: wanted
+sources:
+  - id: p19
+    title: 'Hyrel 3D: Printers'
+    url: https://web.archive.org/web/20191020121030/http://www.hyrel3d.com/printers/
+    kind: manufacturer
+    date: '2019-10-20'
+    note: Archived copy. Read 25 December 2026.
+  - id: hydra
+    title: '3ders.org: Hyrel HYDRA 3D printer'
+    url: http://www.3ders.org/articles/20170308-hyrels-five-headed-hydra-3d-printer-can-complete-herculean-tasks-like-pcb-printing.html
+    kind: review
+    date: '2017-03-08'
+    note: Read 25 December 2026.
+  - id: wp
+    title: 'Wikipedia: Hyrel 3D'
+    url: https://en.wikipedia.org/wiki/Hyrel_3D
+    kind: community
+    note: Read 25 December 2026.

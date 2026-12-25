@@ -1,0 +1,125 @@
+id: shapercube-1
+brand: shapercube
+name: Version 1
+aliases:
+  - Shapercube 1.0
+  - Shapercube 1.1
+tagline: A 26 kg RepRap of aluminium plates
+summary: The first Shapercube, a RepRap with a full frame of aluminium plates. It has large NEMA 23 motors on the axes and
+  a slow geared motor that pushes the filament. It takes its power from a computer power supply. It was sold as a kit, and
+  two people can build it in a weekend. The heater came ready made, because many builders found that part the hardest.
+variants:
+  - id: 1-0
+    name: '1.0'
+    differences: The version in the specifications.
+    sources:
+      - spec1
+  - id: 1-1
+    name: '1.1'
+    differences: Listed on the wiki with its own instructions.
+    sources:
+      - home
+released:
+  confidence: needs-source
+  note: Looked at four pages of the wiki and the shop. By February 2012 it was listed as an earlier version.
+price:
+  confidence: needs-source
+  note: Looked at the same pages.
+successor: shapercube-2
+kinematics: other
+kinematics_note: How the axes move is not described in the pages read.
+frame: Water-jet cut aluminium plates
+key_facts:
+  - value: 185 × 160 × 130
+    label: print volume, mm
+  - value: 26 kg
+    label: weight
+  - value: NEMA 23
+    label: motors
+flags:
+  open_hardware: full
+  open_hardware_note: GPL v2, as the RepRap. Drawings and part files were on the makers' wiki.
+specs:
+  build_volume:
+    value:
+      x: 185
+      y: 160
+      z: 130
+    display: About 185 × 160 × 130 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - spec1
+  nozzle:
+    value: 0.5
+    display: 0.5 mm, can be changed
+    unit: mm
+    confidence: sourced
+    sources:
+      - spec1
+  extruder:
+    value: Slow geared DC motor
+    confidence: sourced
+    sources:
+      - spec1
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - spec1
+  weight:
+    value: 26
+    display: About 26 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - spec1
+  footprint:
+    value: 580 × 510 × 700 mm
+    confidence: sourced
+    sources:
+      - spec1
+electronics:
+  mainboard:
+    value: Arduino Mega
+    confidence: sourced
+    sources:
+      - spec1
+  motion:
+    value: NEMA 23 motors
+    confidence: sourced
+    sources:
+      - spec1
+  psu:
+    value: Computer power supply (ATX)
+    confidence: sourced
+    sources:
+      - spec1
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: RepRap Darwin
+  machine: reprap/darwin
+  note: The makers say it was inspired by the Darwin and that its mechanics are a complete redesign.
+  sources:
+    - wiki
+sources:
+  - id: spec1
+    title: 'Shapercube wiki: r2 specifications'
+    url: https://web.archive.org/web/20120511105304/http://wiki.shapercube.com/wagn/r2_specifications
+    kind: manufacturer
+    date: '2012-05-11'
+    note: Archived copy. Specifications of version 1.0 by the makers. Read 25 December 2026.
+  - id: home
+    title: 'Shapercube wiki: Home'
+    url: https://web.archive.org/web/20120202192132/http://wiki.shapercube.com/Home
+    kind: manufacturer
+    date: '2012-02-02'
+    note: Archived copy. Read 25 December 2026.
+  - id: wiki
+    title: 'Shapercube wiki: Shapercube'
+    url: https://web.archive.org/web/20120712205827/http://wiki.shapercube.com/wagn/Shapercube
+    kind: manufacturer
+    date: '2012-07-12'
+    note: Archived copy. Page by the makers. Read 25 December 2026.

@@ -1,0 +1,167 @@
+id: artifex
+brand: 3d-maker-world
+name: Artifex
+aliases:
+  - 3DMakerWorld Artifex
+tagline: An open printer with a 230 × 310 mm bed, sold as a kit or built, 2014
+summary: 'An open printer with a large bed, built on the frame of the MendelMax 2.0. X and Y run on linear rails. The bed
+  heats to 120 °C with 200 W at 24 V. The maker sold it in four ways: hardware only, without the printed parts, as a complete
+  kit, or ready built.'
+variants:
+  - id: hardware
+    name: Hardware kit
+    differences: The bought hardware from the packing list.
+    sources:
+      - wiki
+  - id: essential
+    name: Essential kit
+    differences: Everything except the printed parts.
+    sources:
+      - wiki
+  - id: complete
+    name: Complete kit
+    differences: Hardware, electronics, printed parts and tools.
+    sources:
+      - wiki
+  - id: assembled
+    name: Fully assembled
+    differences: Built and ready to set up.
+    sources:
+      - wiki
+released:
+  value: 2014-01
+  display: January 2014
+  confidence: sourced
+  sources:
+    - wiki
+    - repo
+  note: First wiki page 31 December 2013; first files 9 January 2014.
+price:
+  value: 1495
+  display: US$1,495 for the complete kit, US$1,895 built
+  confidence: sourced
+  sources:
+    - shop
+  note: List prices of December 2014. Each was then US$100 less.
+successor: artifex-2
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion
+key_facts:
+  - value: 230 × 310 × 190
+    label: print volume, mm
+  - value: 120 °C
+    label: bed
+  - value: 300 mm/s
+    label: moving
+flags:
+  open_hardware: full
+  open_hardware_note: CC BY-SA 3.0.
+specs:
+  build_volume:
+    value:
+      x: 230
+      y: 310
+      z: 190
+    display: 230 × 310 × 190 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+    note: The makers say it can go to 220 mm in the middle of the X axis.
+  bed:
+    value: Heated, 24 V, 200 W
+    confidence: sourced
+    sources:
+      - wiki
+  nozzle:
+    value: 0.35 mm
+    confidence: sourced
+    sources:
+      - wiki
+  filament:
+    value: 1.75 mm; PLA and ABS
+    confidence: sourced
+    sources:
+      - wiki
+  hotend:
+    value: MakerGear
+    confidence: sourced
+    sources:
+      - wiki
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - wiki
+  max_speed:
+    value: 150
+    display: 150 mm/s printing, 300 mm/s moving
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - wiki
+    note: 100 mm/s for outer walls.
+  layer_height:
+    value: From 0.05 mm
+    confidence: sourced
+    sources:
+      - wiki
+  weight:
+    value: 11
+    display: 11 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - wiki
+  footprint:
+    value: 484 × 482 × 480 mm
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: RAMBo
+    confidence: sourced
+    sources:
+      - wiki
+  motion:
+    value: Linear rails and GT2 belts on X and Y; smooth shafts and ACME lead screws on Z
+    confidence: sourced
+    sources:
+      - wiki
+  psu:
+    value: Mains 110 or 220 V; the bed runs at 24 V
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: MendelMax 2.0
+  machine: reprap/mendelmax-2
+  note: The maker says the frame is based on it.
+  sources:
+    - wiki
+    - repo
+sources:
+  - id: wiki
+    title: 'RepRap wiki: Artifex'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Artifex.md
+    kind: community
+    date: '2014-01-11'
+    note: Our copy, revision 114817. Written by the maker. Read 25 December 2026.
+  - id: repo
+    title: 'GitHub: 3dmakerworld/artifex'
+    url: https://github.com/3dmakerworld/artifex/tree/4f1ed45636e64a497c7909eb0bbd2d6801e9740f
+    kind: source-code
+    date: '2014-01-10'
+    note: Read me file and list of files. First files on 9 January 2014. Read 25 December 2026.
+  - id: shop
+    title: '3D Maker World: 3D printers'
+    url: https://web.archive.org/web/20141230155826/http://www.3dmakerworld.com/store/3dprinters
+    kind: manufacturer
+    date: '2014-12-30'
+    note: Archived copy. Read 25 December 2026.

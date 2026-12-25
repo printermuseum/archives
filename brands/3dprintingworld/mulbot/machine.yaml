@@ -1,0 +1,110 @@
+id: mulbot
+brand: 3dprintingworld
+name: Mulbot
+tagline: A printer with printed bearings, belt and lead screws, 2019
+summary: A self-build printer that is printed as far as possible. The frame and the linear bearings are printed, with 4.5
+  mm steel balls. The bed moves on a printed rack, the print head on a printed belt of flexible plastic, and the Z axis on
+  printed lead screws. The largest parts need a printer with more room than the Mulbot itself has.
+released:
+  value: '2019-04-15'
+  display: 15 April 2019 (files on GitHub)
+  confidence: sourced
+  sources:
+    - repo
+  note: The wiki page dates from December 2018.
+price:
+  value: 250
+  display: US$250–300 in parts
+  confidence: sourced
+  sources:
+    - wiki
+kinematics: cartesian-bed-y
+frame: Printed parts in PLA, less than 2 kg of filament
+key_facts:
+  - value: 175 × 200 × 150
+    label: print volume, mm
+  - value: Printed
+    label: bearings, belt and screws
+  - value: US$250–300
+    label: in parts
+flags:
+  open_hardware: full
+  open_hardware_note: GPL on the wiki page.
+specs:
+  build_volume:
+    value:
+      x: 175
+      y: 200
+      z: 150
+    display: 175 × 200 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+      - repo
+    note: With the two-fan shroud. With the surround shroud it is 145 × 200 × 150 mm.
+  bed:
+    value: Loose glass plate, 8.5 inches square, not heated
+    confidence: sourced
+    sources:
+      - wiki
+  filament:
+    value: 1.75 mm; PLA, TPU and PETG
+    confidence: sourced
+    sources:
+      - wiki
+    note: The width comes from the filament tube in the parts list.
+  extruder:
+    value: SeeMeCNC EZR, with a Bowden tube
+    confidence: sourced
+    sources:
+      - wiki
+  hotend:
+    value: E3D V6 Lite
+    confidence: sourced
+    sources:
+      - wiki
+  footprint:
+    value: 461 × 377 × 402 mm
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: Arduino Mega with RAMPS 1.4
+    confidence: sourced
+    sources:
+      - wiki
+  motion:
+    value: 'X: printed belt and pulleys. Y: printed herringbone rack and pinion. Z: printed trapezoidal screws and nuts'
+    confidence: sourced
+    sources:
+      - wiki
+      - repo
+  psu:
+    value: 12 V, 150 W
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: The wiki gives i3 as its base.
+  sources:
+    - wiki
+sources:
+  - id: repo
+    title: 'GitHub: 3dprintingworld/Mulbot'
+    url: https://github.com/3dprintingworld/Mulbot/tree/f7d53bd43b51e61448ca1c70feb428bb25be7282
+    kind: source-code
+    date: '2021-08-07'
+    note: Read me file by the designer. First files on 15 April 2019. Read 25 December 2026.
+  - id: wiki
+    title: 'RepRap wiki: Mulbot'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Mulbot.md
+    kind: community
+    date: '2023-01-21'
+    note: Our copy, revision 189874. Read 25 December 2026.

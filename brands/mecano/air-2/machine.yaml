@@ -1,0 +1,102 @@
+id: air-2
+brand: mecano
+name: Air 2
+aliases:
+  - Prusa Air 2
+  - RepRap Air 2
+tagline: The stiffer second RepRap Air, 2012
+summary: The second RepRap Air. A fourth acrylic piece holds the frame square, the uprights stand 250 mm apart where the first
+  had 234 mm, and the heated bed sits 10 mm lower. There are holes for the cables. The wiki puts the parts at about €500 and
+  the whole printer at about €800.
+released:
+  value: '2012-05-11'
+  display: 11 May 2012 (wiki page)
+  confidence: sourced
+  sources:
+    - wiki2
+price:
+  value: 800
+  display: About €800
+  confidence: sourced
+  sources:
+    - wiki2
+  note: Of which about €500 for material.
+predecessor: air
+kinematics: cartesian-bed-y
+frame: Four pieces of 6 mm acrylic, with M8 threaded rods between them
+key_facts:
+  - value: 190 × 180 × 100
+    label: print volume, mm
+  - value: '4'
+    label: acrylic plates
+  - value: €800
+    label: about
+flags:
+  open_hardware: full
+  open_hardware_note: GPL.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value:
+          x: 190
+          y: 180
+          z: 100
+        display: 190 × 180 × 100 mm
+        sources:
+          - wiki2
+        note: In the list of specifications.
+      - value:
+          x: 190
+          y: 190
+          z: 100
+        display: 190 × 190 × 100 mm
+        sources:
+          - wiki2
+        note: In the text on the changes.
+    note: The same page gives both.
+  bed:
+    value: Heated bed
+    confidence: sourced
+    sources:
+      - wiki2
+  extruder:
+    value: Extruder by Jonas Kuehling
+    confidence: sourced
+    sources:
+      - wiki2
+  max_speed:
+    value: 70
+    display: 70 mm/s printing, 120 mm/s moving
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - wiki2
+    note: Speeds that worked for the authors.
+electronics:
+  mainboard:
+    value: Any that suits a Prusa Mendel
+    confidence: sourced
+    sources:
+      - wiki2
+  motion:
+    value: T2.5 belts with aluminium pulleys; linear bearings on Y; 8 mm smooth rods
+    confidence: sourced
+    sources:
+      - wiki2
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa Mendel (iteration 2)
+  machine: reprap/prusa-mendel-iteration-2
+  note: It uses the printed parts of iteration 2.
+  sources:
+    - wiki2
+sources:
+  - id: wiki2
+    title: 'RepRap wiki: Air 2'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Air_2.md
+    kind: community
+    date: '2015-06-14'
+    note: Our copy, revision 150028. Read 25 December 2026.

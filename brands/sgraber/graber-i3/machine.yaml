@@ -1,0 +1,120 @@
+id: graber-i3
+brand: sgraber
+name: Graber i3
+aliases:
+  - Graber
+tagline: A Prusa i3 with no printed parts, 2013
+summary: A Prusa i3 redrawn so that all of the frame and the parts that carry the axes are cut from 6 mm board by a laser
+  or a small milling machine. Only the extruder is not cut. It prints 200 × 200 × 200 mm, as the Prusa i3 does.
+variants:
+  - id: atx
+    name: Graber ATX
+    differences: Drawings with a place for an ATX computer power supply.
+    sources:
+      - repo
+released:
+  value: '2013-03-05'
+  display: 5 March 2013 (first files)
+  confidence: sourced
+  sources:
+    - repo
+price:
+  confidence: needs-source
+  note: The wiki names shops that sold the cut parts and gives no price.
+kinematics: cartesian-bed-y
+frame: MDF, 6 mm, laser-cut; two sheets of 810 × 460 mm
+key_facts:
+  - value: 200 × 200 × 200
+    label: print volume, mm
+  - value: 6 mm
+    label: laser-cut MDF
+  - value: '0'
+    label: printed parts in the frame
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 3.0. The designer asks people who sell it to help pay for the work.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - repo
+      - wiki
+  bed:
+    value: MK2B heated bed
+    confidence: sourced
+    sources:
+      - wiki
+  nozzle:
+    value: 0.3
+    display: 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+  extruder:
+    value: Geared extruder with a Wade gear
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 R3 with RAMPS 1.4
+    confidence: sourced
+    sources:
+      - wiki
+  drivers:
+    value: stepstick
+    display: A4988 boards
+    confidence: sourced
+    sources:
+      - wiki
+  display:
+    value: 128 × 64 smart controller, optional
+    confidence: sourced
+    sources:
+      - wiki
+  motion:
+    value: Five NEMA 17 motors; GT2 belts on X and Y; two M5 threaded rods on Z; 8 mm smooth rods
+    confidence: sourced
+    sources:
+      - wiki
+  psu:
+    value: 12 V, 15 A
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  sources:
+    - repo
+    - wiki
+sources:
+  - id: repo
+    title: 'GitHub: sgraber/Graber'
+    url: https://github.com/sgraber/Graber/tree/d48a610023262c9bedd03f99c93482dcb0130032
+    kind: source-code
+    date: '2013-08-04'
+    note: Read me file by the designer. First files on 5 March 2013. Read 25 December 2026.
+  - id: wiki
+    title: 'RepRap wiki: Graber i3'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Graber_i3.md
+    kind: community
+    date: '2022-12-02'
+    note: Our copy, revision 189839. Read 25 December 2026.

@@ -1,0 +1,97 @@
+id: ummd
+brand: mark-rehorst
+name: Ultra MegaMax Dominator
+aliases:
+  - UMMD
+tagline: A tall, closed CoreXY printer with a belt-lifted bed, 2017
+summary: A closed printer about 1.5 m tall for prints up to 695 mm high. The head moves by CoreXY and belts lift the bed.
+  All axes run on linear guides. The bed is a cast aluminium plate on a mount that lets it grow with heat without bending.
+  White and ultraviolet lamps light the inside. The designer shared the design file but no parts list.
+released:
+  value: '2017-07-21'
+  display: 21 July 2017
+  confidence: sourced
+  sources:
+    - ummd
+price:
+  confidence: needs-source
+  note: Looked at the designer's pages. It was a design to build, not a product.
+kinematics: corexy
+frame: 40 × 40 mm aluminium profile with double-walled polycarbonate panels
+key_facts:
+  - value: 300 × 300 × 695
+    label: print volume, mm
+  - value: CoreXY
+    label: with a belt for Z
+  - value: 35 kg
+    label: weight
+flags:
+  open_hardware: partial
+  open_hardware_note: Design file on YouMagine; licence not checked.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 695
+    display: 300 × 300 × 695 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - ummd
+  bed:
+    value: Cast aluminium with PEI, 750 W mains heater, on a kinematic mount
+    confidence: sourced
+    sources:
+      - ummd
+      - el
+  weight:
+    value: 35
+    display: About 35 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - ummd
+  footprint:
+    value: 610 × 530 mm, about 1.5 m tall
+    confidence: sourced
+    sources:
+      - ummd
+electronics:
+  mainboard:
+    value: SmoothieBoard
+    confidence: sourced
+    sources:
+      - ummd
+      - el
+    note: Later changed to a Duet.
+  display:
+    value: RepRapDiscount graphic LCD
+    confidence: sourced
+    sources:
+      - el
+  motion:
+    value: Belts on all axes, linear guides
+    confidence: sourced
+    sources:
+      - ummd
+  psu:
+    value: MeanWell LRS-200-24, 24 V 8.8 A; the bed runs on mains power
+    confidence: sourced
+    sources:
+      - el
+model:
+  status: wanted
+sources:
+  - id: ummd
+    title: 'Mark Rehorst: Ultra MegaMax Dominator (UMMD) 3D Printer'
+    url: https://drmrehorst.blogspot.com/2017/07/ultra-megamax-dominator-3d-printer.html
+    kind: manufacturer
+    date: '2017-07-21'
+    note: Page by the designer, with later changes at the top. Read 25 December 2026.
+  - id: el
+    title: 'Mark Rehorst: UMMD 3D Printer Electronics'
+    url: https://drmrehorst.blogspot.com/2017/08/ummd-3d-printer-electronics.html
+    kind: manufacturer
+    date: '2017-08-02'
+    note: Page by the designer. Read 25 December 2026.
