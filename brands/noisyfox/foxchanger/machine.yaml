@@ -1,0 +1,78 @@
+id: foxchanger
+brand: noisyfox
+name: FoxChanger
+tagline: A tool changer for the Voron 2.4 and Trident, after the Prusa XL
+summary: A set of parts that lets a Voron 2.4 or a Voron Trident change its print heads. The lock that holds the head follows
+  the one in the Prusa XL. Apart from the printed parts, everything can be bought ready made. The bed rests on four small
+  sensors that feel the nozzle touch it. A switch with a steel ball measures the distance between the nozzles.
+released:
+  value: '2024-06-09'
+  display: June 2024 (repository started)
+  confidence: sourced
+  sources: [fx]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: That of the printer it goes on.
+frame: That of the printer it goes on
+key_facts:
+  - value: '4'
+    label: sensors under the bed
+  - value: CC BY 4.0
+    label: licence
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY 4.0. Designer: Noisyfox. Parts list: in the read me file.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: It depends on the printer. The page gives no number.
+  bed_levelling:
+    value: Four 20 mm piezo discs under the bed feel the nozzle touch it
+    confidence: sourced
+    sources: [fx]
+  extruder:
+    value: Sherpa Zero ECAS by diedirk, slightly changed
+    confidence: sourced
+    sources: [fx]
+  hotend:
+    value: Dragon Burner head by chirpy2605, with another mount
+    confidence: sourced
+    sources: [fx]
+electronics:
+  mainboard:
+    value: That of the printer, with a Mellow Fly SHT-36 V2 CAN board on each head
+    confidence: sourced
+    sources: [fx]
+  probe:
+    value: Piezo sensor under the bed; a micro switch with a 6 mm ball lines up the nozzles
+    confidence: sourced
+    sources: [fx]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [fx]
+    note: With Viesturs Zariņš's klipper-toolchanger.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V2.4 or Voron Trident
+  machine: voron/v2-4
+  note: The page names both. The left XY joint has to be changed.
+  sources: [fx]
+sources:
+  - id: fx
+    title: 'GitHub: Noisyfox/FoxChanger'
+    url: https://github.com/Noisyfox/FoxChanger/tree/ed7ae1c91e8f04b8963e671cd5021b15d4a7e373
+    kind: source-code
+    date: '2024-10-02'
+    note: Read me file with the parts list, and page on the Klipper settings. Repository started on 9 June 2024. Read 24
+      December 2026.

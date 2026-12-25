@@ -1,0 +1,66 @@
+id: micron2020
+brand: printers-for-ants
+name: Micron2020
+tagline: The Micron scaled up to 20 mm extrusion
+summary: A larger Micron, made with 20 mm extrusion and NEMA 17 motors. The parts come in sizes for 250, 300 and 350 mm.
+  The repository was started in October 2022, but the first parts came in July 2026. The CAD of the whole printer followed
+  in October 2026, with covers for the Z belts, a door, bed fans and an air filter. The repository has no manual and no
+  parts list.
+variants:
+  - id: '250'
+    name: 250 mm
+    differences: Skirts for this size are in the repository.
+    sources: [m2]
+  - id: '300'
+    name: 300 mm
+    differences: Skirts for this size are in the repository.
+    sources: [m2]
+  - id: '350'
+    name: 350 mm
+    differences: Skirts for this size are in the repository.
+    sources: [m2]
+released:
+  value: '2026-07-10'
+  display: July 2026 (first files)
+  confidence: sourced
+  sources: [m2]
+  note: The repository was started on 28 October 2022 with only a read me file.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: 'A scaled-up Micron: the gantry moves in Z on belts.'
+frame: 2020 aluminium extrusion
+key_facts:
+  - value: 250–350
+    label: mm sizes
+  - value: '2020'
+    label: extrusion
+  - value: NEMA 17
+    label: motors
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: hartk1213. Parts list: none yet.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The repository has skirts for 250, 300 and 350 mm. No print volume is given.
+electronics:
+  motion:
+    value: NEMA 17 motors; the page advises BFI front idlers and BZI Z idlers
+    confidence: sourced
+    sources: [m2]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+sources:
+  - id: m2
+    title: 'GitHub: PrintersForAnts/Micron2020'
+    url: https://github.com/PrintersForAnts/Micron2020/tree/474476380e80913f44524f3e0150b5151c27314c
+    kind: source-code
+    date: '2026-10-27'
+    note: Read me file, list of files and list of changes. Repository started on 28 October 2022. Read 24 December 2026.

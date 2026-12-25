@@ -1,0 +1,115 @@
+id: tri-zero
+brand: zruncho3d
+name: Tri-Zero
+aliases: [T0, TriZero]
+tagline: A Voron V0 with its bed on three belts
+summary: An upgrade that gives the Voron V0 a bed on three belts, one at each corner of a triangle. Three motors move them,
+  so the printer can level its own bed. The gantry stays as it was. The V0 has one lead screw and a bed that hangs from
+  the back. The frame does not have to come apart. A larger size, Plus50, adds 50 mm in X and Y. Hex-Zero and Dueling Zero
+  are based on it.
+variants:
+  - id: standard
+    name: V0 size
+    differences: 120 × 120 mm bed. No new extrusions are needed; the V0 bed frame is used again.
+    sources: [tz]
+  - id: plus50
+    name: Plus50 (T0+)
+    differences: 50 mm more travel in X and Y, 170 × 170 mm. 250 mm and 400 mm extrusions, 200 mm rails and a larger bed.
+      Z stays at 120 mm, or grows by 50 mm with 200 mm rails. Came with release alpha-6, October 2022.
+    sources: [tz]
+released:
+  value: '2021-11-07'
+  display: November 2021 (repository started)
+  confidence: sourced
+  sources: [tz]
+  note: The first complete release was alpha-5, on 16 February 2022.
+price:
+  value: 100
+  display: Under $100 for the upgrade parts
+  confidence: sourced
+  sources: [tz]
+  note: The designer's own estimate for the V0 size. The page also gives about $150 to $300 for the Plus50. The currency
+    is written only as $.
+kinematics: corexy
+frame: 1515 aluminium extrusion, closed
+key_facts:
+  - value: '3'
+    label: belts on Z
+  - value: 120 or 170
+    label: mm bed travel
+  - value: Alpha-6
+    label: last release
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Zruncho (zruncho3d). Parts list: the file PARTS.md in the repository.'
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: 120 × 120 × 120 mm; Plus50 about 170 × 170 mm wide
+    unit: mm
+    confidence: sourced
+    sources: [tz]
+  bed:
+    value: V0 bed on a T-shaped frame made of the old bed extrusions; three screws hold it
+    confidence: sourced
+    sources: [tz]
+  bed_levelling:
+    value: Automatic, with a probe and three Z motors
+    confidence: sourced
+    sources: [tz]
+  homing:
+    value: Optional Z switch behind the bed, which the nozzle presses
+    confidence: sourced
+    sources: [tz]
+electronics:
+  mainboard:
+    value: Any board with six motor drivers, or the V0 board and a small second board
+    confidence: sourced
+    sources: [tz]
+  probe:
+    value: ZeroClick, a probe that the head picks up
+    confidence: sourced
+    sources: [tz]
+  display:
+    value: 'By choice: 4.3 inch touchscreen, Mini 12864, the V0 display, or none'
+    confidence: sourced
+    sources: [tz]
+  motion:
+    value: Three NEMA 14 or NEMA 17 motors on Z, each straight on its belt with a 16-tooth pulley; MGN9C rail advised for
+      X
+    confidence: sourced
+    sources: [tz]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [tz]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0.1
+  machine: voron/v0-1
+  note: The build guide takes all other parts from the V0.1.
+  sources: [tz]
+sources:
+  - id: tz
+    title: 'GitHub: zruncho3d/tri-zero'
+    url: https://github.com/zruncho3d/tri-zero/tree/16ffa62ee27fda8cd667a1c7c67d906c60a2dd72
+    kind: source-code
+    date: '2022-11-02'
+    note: Read me file, parts list, page on the Plus50 size and list of changes. Repository started on 7 November 2021.
+      Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

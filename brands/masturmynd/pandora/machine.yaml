@@ -1,0 +1,63 @@
+id: pandora
+brand: masturmynd
+name: Pandora
+aliases: [Pandora Gantry]
+tagline: A gantry with more travel for the Voron V0
+summary: 'A gantry for the Voron V0 that moves further than the original in the same frame: 142 mm in X and 127 mm in Y.
+  The extra room is for a nozzle brush, a purge bucket or a probe. The X rail moves to the front of the gantry and gets
+  longer. The gantry sits about 8 mm higher, and the stock side panels no longer fit. Pandora''s Box and Hex-Zero use this
+  gantry.'
+released:
+  value: '2022-08-25'
+  display: August 2022 (repository started)
+  confidence: sourced
+  sources: [pa]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+frame: That of the Voron V0
+key_facts:
+  - value: 142 mm
+    label: X travel
+  - value: 127 mm
+    label: Y travel
+  - value: +8 mm
+    label: gantry height
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: MasturMynd. Parts list: in the read me file.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: 'The page gives travel, not print volume: 142 × 127 mm. The bed is that of the V0.'
+  homing:
+    value: 'Without switches on X and Y: the motors feel the end of the axis'
+    confidence: sourced
+    sources: [pa]
+    note: The page says switches were being worked on.
+electronics:
+  motion:
+    value: MGN9H or MGN9C rail of 180 to 200 mm on X; F623 bearings on 3 mm pins
+    confidence: sourced
+    sources: [pa]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0
+  machine: voron/v0
+  note: The page says it fits the stock V0 frame. It does not say which V0.
+  sources: [pa]
+sources:
+  - id: pa
+    title: 'GitHub: masturmynd/Pandora'
+    url: https://github.com/masturmynd/Pandora/tree/1975fb832b6acee5788cd5cd0c669fdce6323789
+    kind: source-code
+    date: '2023-02-03'
+    note: Read me file with the parts list. Repository started on 25 August 2022. Read 24 December 2026.

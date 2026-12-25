@@ -1,0 +1,93 @@
+id: double-dragon
+brand: zruncho3d
+name: Double Dragon
+aliases: [X0]
+tagline: A Voron V0 with two print heads on one rail
+summary: An upgrade that gives the Voron V0 a second print head on the same X rail. Each head can park at its own side,
+  so one part can have two colours or two materials. The frame gets 100 mm wider, the X rail 100 mm longer, and there are
+  two more motors for Y. Most of the larger V0 parts are used again. The only release is alpha-1.
+released:
+  value: '2021-12-31'
+  display: 31 December 2021 (alpha-1)
+  confidence: sourced
+  sources: [dd]
+  note: The first prints with both heads were on 2 January 2022.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: other
+kinematics_note: Hybrid CoreXY with two carriages on X (IDEX) and two extra motors for Y.
+frame: 1515 aluminium extrusion, 100 mm wider than the V0
+key_facts:
+  - value: '2'
+    label: print heads
+  - value: +100 mm
+    label: width
+  - value: Alpha-1
+    label: only release
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Zruncho (zruncho3d). Parts list: not finished; the read me file names the extra
+    parts.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The read me file gives no height. With the 120 × 120 mm bed of the V0, it says one part in two materials can be
+      up to 114 mm in X and about 120 mm in Y.
+  bed:
+    value: 120 × 120 mm as on the V0; a bed 100 mm wider or more by choice
+    confidence: sourced
+    sources: [dd]
+  extruder:
+    value: Two, each on its own head
+    confidence: sourced
+    sources: [dd]
+  hotend:
+    value: Two V0.1 Mini Afterburner heads, or another head that fits the V0 carriage
+    confidence: sourced
+    sources: [dd]
+electronics:
+  mainboard:
+    value: Any board, or boards, with enough motor drivers; the sample settings are for a BigTreeTech Octopus
+    confidence: sourced
+    sources: [dd]
+  psu:
+    value: More power than the V0 has, such as one UHP-200, one LRS-350-24 or two LRS-100-24
+    confidence: sourced
+    sources: [dd]
+    note: The designer used two LRS-100-24.
+  motion:
+    value: 250 mm MGN9 rail with two MGN9C carriages on X; two extra NEMA 14 motors for Y
+    confidence: sourced
+    sources: [dd]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [dd]
+    note: Standard Klipper. Copy and mirror printing had not been tested.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0.1
+  machine: voron/v0-1
+  note: Most of the larger V0.1 parts are used again.
+  sources: [dd]
+sources:
+  - id: dd
+    title: 'GitHub: zruncho3d/double-dragon'
+    url: https://github.com/zruncho3d/double-dragon/tree/a620b045686d485edcfea3915def13ea8697b5bd
+    kind: source-code
+    date: '2022-06-18'
+    note: Read me file. Repository started on 1 January 2022. Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

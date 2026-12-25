@@ -1,0 +1,89 @@
+id: boxzero
+brand: zruncho3d
+name: BoxZero
+aliases: [B0]
+tagline: A Voron V0 with a full box frame and no top box
+summary: An upgrade that takes the top box off a Voron V0 and makes the frame a full box of extrusion. The footprint stays
+  the same and the printer gets a little taller, with more room for the cable to the head. The belts go round extra bearings
+  to clear the new uprights. It was made to go with Tri-Zero, and also fits Double Dragon.
+variants:
+  - id: a
+    name: Option A
+    differences: Four new 300 mm uprights.
+    sources: [bz]
+  - id: b
+    name: Option B
+    differences: Two new 300 mm uprights at the back; the front ones are joined from 100 and 200 mm pieces.
+    sources: [bz]
+  - id: c
+    name: Option C
+    differences: 100 and 200 mm pieces only, like a fixed top box.
+    sources: [bz]
+  - id: d
+    name: Option D
+    differences: Four uprights of 350 mm or more, with small corner braces.
+    sources: [bz]
+released:
+  value: '2022-04-18'
+  display: 18 April 2022 (alpha-1)
+  confidence: sourced
+  sources: [bz, tz]
+price:
+  value: 60
+  display: About $60 for the upgrade parts
+  confidence: sourced
+  sources: [bz]
+  note: The designer's own estimate. The currency is written only as $.
+kinematics: corexy
+frame: 1515 aluminium extrusion, a full box with printed corners
+key_facts:
+  - value: 300 mm
+    label: uprights
+  - value: '1515'
+    label: extrusion
+  - value: $60
+    label: upgrade parts
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Zruncho (zruncho3d). Parts list: in the read me file.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The read me file does not give one. It says the footprint is that of the V0.
+electronics:
+  motion:
+    value: V0 gantry with changed motor blocks and eight extra F623 bearings; front idlers taken from Double Dragon
+    confidence: sourced
+    sources: [bz]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0.1
+  machine: voron/v0-1
+  note: The page compares it with the V0.1 and lists only the extra parts.
+  sources: [bz]
+sources:
+  - id: bz
+    title: 'GitHub: zruncho3d/BoxZero'
+    url: https://github.com/zruncho3d/BoxZero/tree/54bc228c5d81fba967d7a6b9e2fd85915297c2e9
+    kind: source-code
+    date: '2022-12-10'
+    note: Read me file. Repository started on 12 April 2022. Read 24 December 2026.
+  - id: tz
+    title: 'GitHub: zruncho3d/tri-zero'
+    url: https://github.com/zruncho3d/tri-zero/tree/16ffa62ee27fda8cd667a1c7c67d906c60a2dd72
+    kind: source-code
+    date: '2022-11-02'
+    note: Read me file, parts list, page on the Plus50 size and list of changes. Repository started on 7 November 2021.
+      Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

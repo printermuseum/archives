@@ -1,0 +1,98 @@
+id: hex-zero
+brand: alexander-t-moss
+name: Hex-Zero
+aliases: [HX0, HexZero]
+tagline: Tri-Zero and the Pandora gantry in one printer
+summary: 'A small closed printer that joins two earlier designs: the three-belt bed of Tri-Zero and the Pandora gantry with
+  its longer travel. The designer wanted a stiffer bed and parts that are easier to print, with a honeycomb look. It starts
+  from a Voron V0, and can also be built from nothing. The first test release was in July 2024.'
+variants:
+  - id: alpha
+    name: v0.0-alpha
+    differences: Tagged 29 July 2024.
+    sources: [hx]
+  - id: v0-1
+    name: v0.1
+    differences: Tagged 10 September 2024.
+    sources: [hx]
+released:
+  value: '2023-04-14'
+  display: April 2023 (repository started)
+  confidence: sourced
+  sources: [hx]
+price:
+  value: 125
+  display: About $125 to $190 (£100 to £150) to convert a V0
+  confidence: sourced
+  sources: [hx]
+  note: The designer's own estimate. The dollar amount is written only as $.
+kinematics: corexy
+kinematics_note: The bed moves in Z on three belts.
+frame: 1515 aluminium extrusion, closed
+key_facts:
+  - value: '3'
+    label: belts on Z
+  - value: v0.1
+    label: last tagged release
+  - value: KGLM-03
+    label: ball joints
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Alexander-T-Moss. Parts list: a shared spreadsheet that makes a list for your
+    choices.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The pages that were read do not give one.
+  bed_levelling:
+    value: Automatic, with a probe and three Z motors
+    confidence: sourced
+    sources: [hx]
+  hotend:
+    value: Hex-Burner, a version of the Dragon Burner head
+    confidence: sourced
+    sources: [hb]
+electronics:
+  mainboard:
+    value: By choice in the configurator; its example is a Mellow Fly D5 with a Raspberry Pi
+    confidence: sourced
+    sources: [hb]
+  probe:
+    value: 'By choice: Klicky, SlideSwipe or ZeroClick'
+    confidence: sourced
+    sources: [hx]
+  motion:
+    value: KGLM-03 ball joints under the bed; bearings on bolts or on pins
+    confidence: sourced
+    sources: [hx]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0.2
+  machine: voron/v0-2
+  note: The page calls the V0.2 the real root of the project. It also uses Tri-Zero and the Pandora gantry.
+  sources: [hx]
+sources:
+  - id: hx
+    title: 'GitHub: Alexander-T-Moss/Hex-Zero'
+    url: https://github.com/Alexander-T-Moss/Hex-Zero/tree/787f6e545b910815651c996a02d4157d8a7003f1
+    kind: source-code
+    date: '2026-01-30'
+    note: Read me file, questions and answers, and releases. Repository started on 14 April 2023. Read 24 December 2026.
+  - id: hb
+    title: Hex-Zero parts list and configurator
+    url: https://docs.google.com/spreadsheets/d/1rqf1-H34D0NAQSOrVUcAvukW5k4i_Hs-t34R7qeSDDk/edit
+    kind: source-code
+    note: The first sheet of the spreadsheet that the read me file links to. The sheet with the finished list was not opened.
+      Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

@@ -1,0 +1,57 @@
+id: trident-maximus
+brand: masturmynd
+name: Trident-Maximus
+tagline: A Voron Trident in 30 mm extrusion
+summary: A stronger Voron Trident, with 30 mm extrusion, large NEMA 23 motors on the gantry and 9 mm belts. The page has
+  one line of text, a picture and a CAD file. All the files are from one day in August 2023. The STL files are announced
+  but not there; the page says to export them from the CAD.
+released:
+  value: '2023-08-24'
+  display: 24 August 2023
+  confidence: sourced
+  sources: [tm]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: That of the Voron Trident.
+frame: 3030 aluminium extrusion
+key_facts:
+  - value: '3030'
+    label: extrusion
+  - value: NEMA 23
+    label: A and B motors
+  - value: 9 mm
+    label: belts
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: MasturMynd. Parts list: none.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The page gives no size.
+electronics:
+  motion:
+    value: NEMA 23 motors on A and B; 9 mm belts
+    confidence: sourced
+    sources: [tm]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: A STEP file is in the repository. There are no STL files.
+built_on:
+  relation: derived
+  name: Voron Trident
+  machine: voron/trident
+  note: The page calls it a Voron Trident with other extrusion, motors and belts.
+  sources: [tm]
+sources:
+  - id: tm
+    title: 'GitHub: masturmynd/Trident-Maximus'
+    url: https://github.com/masturmynd/Trident-Maximus/tree/4f45a3509bbdc13dbd911464bc18bad80a7354f3
+    kind: source-code
+    date: '2023-08-24'
+    note: Read me file (one line) and list of files. Repository started on 24 August 2023. Read 24 December 2026.

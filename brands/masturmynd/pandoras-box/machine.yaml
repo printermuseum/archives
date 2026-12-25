@@ -1,0 +1,99 @@
+id: pandoras-box
+brand: masturmynd
+name: Pandora's Box
+aliases: [Pandoras Box]
+tagline: A Voron V0 with more travel and a bed on three belts
+summary: 'A small closed printer based on the Voron V0. It has the Pandora gantry, with more travel in X and Y, and a bed
+  on three belts that the printer levels by itself. It is only a little taller than a V0. There are two parts lists: one
+  for a new printer and one for changing a V0.2. The assembly manual has 127 pages.'
+variants:
+  - id: new
+    name: New build
+    differences: The whole parts list, with 350, 200 and 100 mm MakerBeam XL.
+    sources: [pb]
+  - id: v0-2
+    name: Upgrade of a Voron V0.2
+    differences: 'A shorter list: four 350 mm uprights, three Z motors, a new board, one new X rail, bearings and panels.'
+    sources: [pb]
+released:
+  value: '2022-09-10'
+  display: September 2022 (repository started)
+  confidence: sourced
+  sources: [pb]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: The bed moves in Z on three belts.
+frame: 15 mm MakerBeam XL extrusion with 350 mm uprights, closed
+key_facts:
+  - value: 142 mm
+    label: X travel
+  - value: 127 mm
+    label: Y and Z travel
+  - value: '127'
+    label: page manual
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: MasturMynd. Parts list: in the read me file and as two CSV files.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: 'The travel is given, not the print volume: 142 mm in X and 127 mm in Y and Z (3D Printers… for ants). The bed
+      is 120 × 120 mm.'
+  bed:
+    value: 120 × 120 mm MIC6 aluminium plate, 1/4 inch thick, with PEI and a 100 × 100 mm, 60 W, 24 V heater
+    confidence: sourced
+    sources: [pb]
+  bed_levelling:
+    value: Automatic, with three Z motors; it also measures the shape of the bed
+    confidence: sourced
+    sources: [pb]
+  extruder:
+    value: Bondtech BMG parts with a flat NEMA 14 motor
+    confidence: sourced
+    sources: [pb]
+electronics:
+  mainboard:
+    value: BigTreeTech Manta M8P with a Raspberry Pi Compute Module 4; or a Manta M5P with a CAN board on the head
+    confidence: sourced
+    sources: [pb]
+  psu:
+    value: Mean Well LRS-150-24; UHP-200-24 as a stronger choice
+    confidence: sourced
+    sources: [pb]
+  motion:
+    value: Five 150 mm MGN7H rails and one 200 mm MGN9H; two NEMA 14 motors for X and Y, three NEMA 17 for Z
+    confidence: sourced
+    sources: [pb]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: needs-source
+    note: The repository has settings files named printer.cfg, the name Klipper uses. No page that was read names the firmware.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0.2
+  machine: voron/v0-2
+  note: The page says it is a changed Voron V0. The list for an upgrade starts from the V0.2.
+  sources: [pb]
+sources:
+  - id: pb
+    title: 'GitHub: masturmynd/Pandoras_Box'
+    url: https://github.com/masturmynd/Pandoras_Box/tree/fb7fd2a3fe0527fc9a5daa4ce6ab616977b41a57
+    kind: source-code
+    date: '2026-02-09'
+    note: Read me file, two parts lists, list of files and assembly manual (127 pages, 22 May 2023). Repository started
+      on 10 September 2022. Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

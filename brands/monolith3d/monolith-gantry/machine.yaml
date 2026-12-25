@@ -1,0 +1,84 @@
+id: monolith-gantry
+brand: monolith3d
+name: Monolith Gantry
+aliases: [Monolith]
+tagline: A stiffer gantry for the Voron 2.4 and Trident
+summary: A new gantry for the Voron 2.4 and the Voron Trident. The belt path is 10 to 15 cm shorter than the original, and
+  the shafts turn in bearings held on both sides. It can have two motors or four, and belts of 6, 9 or 10 mm. The parts
+  are printed or cut from sheet metal; LDO sells a milled metal version. It changes only the gantry, not the rest of the
+  printer.
+variants:
+  - id: printed
+    name: Printed
+    differences: Printed parts; filament with fibres is advised for wide belts.
+    sources: [mo]
+  - id: sheet
+    name: Sheet metal
+    differences: Keeps heat away from the motors, but is more work and makes more noise.
+    sources: [mo]
+  - id: ldo
+    name: LDO milled kit
+    differences: 2026. Milled parts for two or four motors and 9 or 10 mm belts, for printers of 250 to 350 mm. No belts,
+      motors or print head. The first batch had bearing holes of the wrong depth, which LDO corrected with shims.
+    sources: [mk]
+released:
+  value: '2023-09-08'
+  display: September 2023 (repository started)
+  confidence: sourced
+  sources: [mo]
+  note: The first CAD files came on 1 December 2023. Release R0 is tagged 12 July 2024, v1.0 on 18 December 2024 and v1.5
+    on 7 November 2026.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: On the Voron 2.4 the gantry moves in Z. On the Trident the bed does.
+frame: That of the printer; stiffer uprights or panels are advised with four motors and wide belts
+key_facts:
+  - value: 2 or 4
+    label: XY motors
+  - value: 6, 9 or 10
+    label: mm belts
+  - value: 10–15 cm
+    label: shorter belts
+flags:
+  open_hardware: partial
+  open_hardware_note: 'CC BY-NC-SA 4.0: you may share and change it, but not sell it. Designer: CloakedWayne. Parts list:
+    in the folder BOM and in the Monolith Builder on the web.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: It is that of the printer. The page gives 1 to 13 mm of extra travel, by version.
+electronics:
+  motion:
+    value: MGN9H rails on Y, turned to the inside; NEMA 17 motors with shafts of at least 35 mm for 6 mm belts and 37 mm
+      for 9 mm belts
+    confidence: sourced
+    sources: [mo, mk]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V2.4 and Voron Trident
+  machine: voron/v2-4
+  note: There is a version for each. Our page for the Trident is under Voron too.
+  sources: [mo, mk]
+sources:
+  - id: mo
+    title: 'GitHub: Monolith3D/Monolith_Gantry'
+    url: https://github.com/Monolith3D/Monolith_Gantry/tree/6c4a47a543d1c8338c88024846118feaf5547bd3
+    kind: source-code
+    date: '2026-12-10'
+    note: Read me file, questions and answers, thanks, and release tags. Repository started on 8 September 2023. Read 24
+      December 2026.
+  - id: mk
+    title: 'GitHub: Monolith3D/LDO_Monolith_Gantry_Kits'
+    url: https://github.com/Monolith3D/LDO_Monolith_Gantry_Kits/tree/710457a385fe2552f0a307f0f97148e2654899fd
+    kind: source-code
+    date: '2026-12-10'
+    note: Read me file, page on the kits and batch notes. Repository started on 1 April 2026. Read 24 December 2026.

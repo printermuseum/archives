@@ -1,0 +1,98 @@
+id: tiny-t
+brand: printers-for-ants
+name: Tiny-T
+aliases: [TinyT]
+tagline: The Voron Trident with a 150 mm bed
+summary: A Voron Trident made smaller, with a print space of 150 mm on each side. Unlike the Salad Fork it keeps the 20
+  mm extrusion of the Trident. Three lead screws move the bed. Revision 2.0, of January 2023, went back to 400 mm uprights
+  and added a top box, a single front door and a new rear panel.
+variants:
+  - id: r1
+    name: Revision 1.0
+    differences: Tagged 28 November 2022.
+    sources: [tt]
+  - id: r2
+    name: Revision 2.0
+    differences: Tagged 17 January 2023. Top box, 400 mm uprights, panels 25 mm shorter, single front door, new rear panel
+      and bed.
+    sources: [tt]
+released:
+  value: '2022-02-14'
+  display: February 2022 (repository started)
+  confidence: sourced
+  sources: [tt]
+  note: The first message in the repository says the design was moving to Printers for Ants, so it may have been public
+    elsewhere before.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: The bed moves in Z on three lead screws.
+frame: 2020 aluminium extrusion, closed, with a top box
+key_facts:
+  - value: 150 mm
+    label: cube
+  - value: '2020'
+    label: extrusion
+  - value: '3'
+    label: lead screws
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: thiagolocatelli, who made most of the changes in the repository. Parts list: in
+    the read me file, without screws.'
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 150 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [tt, ants]
+  bed:
+    value: 150 × 150 mm with a 120 × 120 mm, 120 W, 24 V heater and a PEI sheet
+    confidence: sourced
+    sources: [tt]
+  extruder:
+    value: LDO Orbiter or LDO Galileo Clockwork
+    confidence: sourced
+    sources: [tt]
+electronics:
+  display:
+    value: Fysetc Mini 12864 V2.1
+    confidence: sourced
+    sources: [tt]
+  probe:
+    value: 'Boop: the nozzle touches the bed'
+    confidence: sourced
+    sources: [tt]
+  motion:
+    value: Six 200 mm MGN9H rails; two NEMA 17 motors for X and Y; three V0.1 Z motors with a 150 mm screw
+    confidence: sourced
+    sources: [tt]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron Trident
+  machine: voron/trident
+  note: The page gives the Trident repository as its source.
+  sources: [tt]
+sources:
+  - id: tt
+    title: 'GitHub: PrintersForAnts/Tiny-T'
+    url: https://github.com/PrintersForAnts/Tiny-T/tree/37d585807ffb728d41c61a3a482798e1fdb4402b
+    kind: source-code
+    date: '2025-01-12'
+    note: Read me file (revision 2.0) and list of files. Repository started on 14 February 2022. Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

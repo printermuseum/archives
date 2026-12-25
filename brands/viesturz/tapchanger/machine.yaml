@@ -1,0 +1,105 @@
+id: tapchanger
+brand: viesturz
+name: Tapchanger
+aliases: [TapChanger, Voron TapChanger]
+tagline: A nozzle probe and tool changer for the Voron 2
+summary: A set of parts that lets a Voron 2 change its print heads. The nozzle is also the bed probe. A shuttle without
+  wires or motors holds the head with small bearings that roll on steel rods, and magnets pull it into place. The first
+  version was made from the Voron Tap probe. The page says six heads fit in a printer with a 350 mm frame. StealthChanger
+  began from this design.
+variants:
+  - id: legacy
+    name: First version
+    differences: Made from the Voron Tap probe with its rail turned round. Kept in the folder Legacy.
+    sources: [tc]
+  - id: rods
+    name: Rods version
+    differences: Six 3 × 8 × 3 mm bearings roll on 3 mm rods, round or square.
+    sources: [tc]
+  - id: pads
+    name: Pads version
+    differences: Six 623 bearings roll on steel pads. Stiffer, but more work to make.
+    sources: [tc]
+released:
+  value: '2023-03-26'
+  display: March 2023 (repository started)
+  confidence: sourced
+  sources: [tc]
+  note: The newest version in the list is V4.3. The versions have no dates.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: 'That of the Voron 2: the gantry moves in Z and the bed stays still.'
+frame: That of the Voron 2, with a top box about 200 mm high
+key_facts:
+  - value: '6'
+    label: heads in a 350 mm frame
+  - value: V4.3
+    label: newest version
+  - value: 4 mm
+    label: probe travel
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Viesturs Zariņš (viesturz). Parts list: the file Tapchanger/BOM.md in the repository.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: It depends on the printer. The page gives no number for the space lost.
+  bed_levelling:
+    value: The nozzle touches the bed; an OptoTap sensor sees the head move
+    confidence: sourced
+    sources: [tc]
+  hotend:
+    value: Dragon Burner head; Stealthburner and Mini Stealthburner with less support
+    confidence: sourced
+    sources: [tc]
+electronics:
+  mainboard:
+    value: That of the printer; a CAN board on each head is advised
+    confidence: sourced
+    sources: [tc]
+  probe:
+    value: OptoTap; needed on the first head
+    confidence: sourced
+    sources: [tc]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [tc]
+    note: With the designer's own extension, klipper-toolchanger.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron 2
+  machine: voron/v2-4
+  note: The page says it is for the Voron 2 and links to its repository. It does not name a version.
+  sources: [tc]
+sources:
+  - id: tc
+    title: 'GitHub: viesturz/tapchanger'
+    url: https://github.com/viesturz/tapchanger/tree/a7b19f99a2ef520485082251917403a5bfd542cd
+    kind: source-code
+    date: '2025-12-31'
+    note: Read me file with its list of versions, parts list, dock and top box pages. Repository started on 26 March 2023.
+      Read 24 December 2026.
+  - id: tl
+    title: 'GitHub: viesturz/TapChanger-lite'
+    url: https://github.com/viesturz/TapChanger-lite/tree/56f208bfe0f508861e24d21b484776fbe803b168
+    kind: source-code
+    date: '2023-09-18'
+    note: 'Read me file: it is now the main Tapchanger. Repository started on 9 June 2023. Read 24 December 2026.'
+  - id: sc
+    title: 'GitHub: DraftShift/StealthChanger'
+    url: https://github.com/DraftShift/StealthChanger/tree/2bbd25f99a248e0e64e1e6cac0359db6f65a412f
+    kind: source-code
+    date: '2026-12-12'
+    note: Read me file, wiki pages (home, parts list, team, vendors) and list of changes. Repository started on 2 December
+      2023. Read 24 December 2026.

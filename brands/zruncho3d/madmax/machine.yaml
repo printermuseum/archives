@@ -1,0 +1,96 @@
+id: madmax
+brand: zruncho3d
+name: MadMax
+tagline: Print heads that change on magnets, for printers with a fixed gantry
+summary: A set of parts that turns a CoreXY printer into one that changes its print heads. It starts from a printer you
+  already have, such as a Voron Trident, a Voron V0, a Micron or a Tri-Zero. Six magnets hold the head on pins and screws,
+  with no motor and no lock. The head docks with X and Y movement only, so the gantry does not have to move up and down.
+  It is a beta; the page shows 13 printers, all with two heads.
+variants:
+  - id: mgn9
+    name: MGN9H carriage
+    differences: For a 9 mm rail and 6 mm belts.
+    sources: [mx]
+  - id: mgn12
+    name: MGN12H carriage
+    differences: For a 12 mm rail and 6 or 9 mm belts.
+    sources: [mx]
+released:
+  value: '2025-03-10'
+  display: March 2025 (repository started)
+  confidence: sourced
+  sources: [mx]
+  note: 'Closed tests came first: beta-1 on 8 June 2024, beta-2 on 12 September 2024 and beta-3 on 4 November 2024.'
+price:
+  value: 100
+  display: About $100 for the upgrade parts
+  confidence: sourced
+  sources: [mx]
+  note: The designer's own estimate. The currency is written only as $.
+kinematics: corexy
+kinematics_note: The kinematics is that of the printer it goes on. It needs a rail that faces the front and a head that
+  moves in X and Y.
+frame: That of the printer it goes on
+key_facts:
+  - value: '2'
+    label: heads in the builds shown
+  - value: '6'
+    label: magnets on each side
+  - value: Beta
+    label: state
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Zruncho (zruncho3d). Parts list: the file BOM.md in the repository, marked as
+    early.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: It depends on the printer. The page says some width or depth is lost when two heads are used.
+  bed_levelling:
+    value: 'The coupling can work as a probe: the nozzle touches the bed and lifts the head off its contacts'
+    confidence: sourced
+    sources: [mx]
+  hotend:
+    value: 'By choice: heads such as A4T, AntHead, DragonBrick, RapidBrick, OmniBrick and XOL'
+    confidence: sourced
+    sources: [mx]
+electronics:
+  probe:
+    value: Built into the coupling between head and carriage
+    confidence: sourced
+    sources: [mx]
+  motion:
+    value: MGN9H or MGN12H rail on X
+    confidence: sourced
+    sources: [mx]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [mx]
+    note: With Viesturs Zariņš's klipper-toolchanger; two other tool-change extensions are named too.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron Trident and other CoreXY printers
+  note: It is an upgrade for several printers. The page names the Voron Trident and V0, Micron, Salad Fork, Tri-Zero and
+    Pandora's Box.
+  sources: [mx]
+sources:
+  - id: mx
+    title: 'GitHub: zruncho3d/madmax'
+    url: https://github.com/zruncho3d/madmax/tree/277a63cbb696f937fbf9d883a8d8c46a658cd6d9
+    kind: source-code
+    date: '2025-12-21'
+    note: Read me file, parts list and story of the design. Repository started on 10 March 2025. Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

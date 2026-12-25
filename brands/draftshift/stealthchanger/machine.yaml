@@ -1,0 +1,117 @@
+id: stealthchanger
+brand: draftshift
+name: StealthChanger
+tagline: Print heads that change on pins and magnets, for the Voron 2.4
+summary: A set of parts that lets a Voron 2.4, or a similar printer with a moving gantry, change its print heads. A shuttle
+  on the X rail picks up a head with steel pins, bushings and magnets, and leaves it in a dock at the front. The head can
+  also slide up a little, so the nozzle works as the bed probe. The design is based on Tapchanger. The team is called DraftShift
+  Design. LDO and Fysetc sell parts for it.
+variants:
+  - id: v1
+    name: V1
+    differences: The first design, from December 2023. Its files are in the folder Legacy.
+    sources: [sc]
+  - id: v1-1
+    name: V1.1
+    differences: June 2024. Stiffer shuttle and head plates and a more exact probe. Parts of V1 do not fit it.
+    sources: [sc]
+  - id: ldo
+    name: LDO kits
+    differences: 'Three kits, sold apart. Base kit: milled metal shuttle, Nitehawk Hexa USB board for six heads, and a probe
+      that measures the distance between nozzles. Tool and dock kit: the parts for one head and its dock, without extruder
+      and hotend. Top box and door kit: extrusions, screws and panels.'
+    sources: [ld]
+released:
+  value: '2023-12-02'
+  display: December 2023 (repository started)
+  confidence: sourced
+  sources: [sc]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: 'That of the printer it goes on: a CoreXY with a gantry that moves in Z.'
+frame: That of the printer, with docks at the front and a higher top
+key_facts:
+  - value: V1.1
+    label: present version
+  - value: '3'
+    label: pins per head
+  - value: 4 mm
+    label: pins
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: the DraftShift Design team. Parts list: on the wiki.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: It depends on the printer. The documentation says little is lost in X and Y, but there is less height under the
+      docks.
+  bed_levelling:
+    value: The nozzle touches the bed; an OptoTap sensor sees the head move on its pins
+    confidence: sourced
+    sources: [sc, dc]
+  hotend:
+    value: 'By choice: Stealthburner, Dragon Burner, Rapid Burner, Yavoth, AntHead, A4T, XOL, Jabberwocky or Archetype Blackbird
+      heads'
+    confidence: sourced
+    sources: [sc]
+electronics:
+  mainboard:
+    value: That of the printer. A CAN or USB board on each head is close to a must
+    confidence: sourced
+    sources: [sc, ld]
+  probe:
+    value: OptoTap, one on each head
+    confidence: sourced
+    sources: [sc]
+  motion:
+    value: For an MGN12 rail on X; MGN9 needs an extra part, the shuttle keeper
+    confidence: sourced
+    sources: [dc]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [sc]
+    note: With an extension for tool changes; the documentation describes klipper-toolchanger-easy.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V2.4
+  machine: voron/v2-4
+  note: The wiki says it is for the Voron 2.4. The documentation adds other printers with a flying gantry. The first design
+    comes from Tapchanger.
+  sources: [sc, dc]
+sources:
+  - id: sc
+    title: 'GitHub: DraftShift/StealthChanger'
+    url: https://github.com/DraftShift/StealthChanger/tree/2bbd25f99a248e0e64e1e6cac0359db6f65a412f
+    kind: source-code
+    date: '2026-12-12'
+    note: Read me file, wiki pages (home, parts list, team, vendors) and list of changes. Repository started on 2 December
+      2023. Read 24 December 2026.
+  - id: dc
+    title: 'GitHub: DraftShift/Docs'
+    url: https://github.com/DraftShift/Docs/tree/6cfa7bfe767c32f82dc6e4e903fdf9a2f30e6e6a
+    kind: source-code
+    date: '2026-12-21'
+    note: 'Pages of the documentation: start, StealthChanger, modular dock and getting started. Read 24 December 2026.'
+  - id: ld
+    title: 'LDO documentation: StealthChanger kit'
+    url: https://docs.ldomotors.com/stealthchanger
+    kind: manufacturer
+    note: What is in the three LDO kits. Read 24 December 2026.
+  - id: tc
+    title: 'GitHub: viesturz/tapchanger'
+    url: https://github.com/viesturz/tapchanger/tree/a7b19f99a2ef520485082251917403a5bfd542cd
+    kind: source-code
+    date: '2025-12-31'
+    note: Read me file with its list of versions, parts list, dock and top box pages. Repository started on 26 March 2023.
+      Read 24 December 2026.

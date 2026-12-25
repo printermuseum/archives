@@ -1,0 +1,106 @@
+id: f-zero
+brand: zruncho3d
+name: F-Zero
+aliases: [F0]
+tagline: A Voron V0 with a gantry that climbs on four belts
+summary: An upgrade that turns the Voron V0 into a printer with a flying gantry. The bed stays still. Four motors lift the
+  gantry on belts, and the printer levels it by itself, as a Voron 2.4 does. It keeps the V0 gantry, print head and many
+  other parts, so parts from V0 kits still fit. It can also be built from nothing. The printer is about 50 mm deeper than
+  a V0.
+released:
+  value: '2021-06-07'
+  display: June 2021 (first STL files)
+  confidence: sourced
+  sources: [fz]
+  note: The first print was on 26 June 2021. The whole CAD followed on 17 October 2021.
+price:
+  value: 200
+  display: About $200 or less to upgrade a V0
+  confidence: sourced
+  sources: [fz]
+  note: The designer's own estimate. The currency is written only as $.
+kinematics: corexy
+kinematics_note: The bed is fixed. Four motors move the gantry in Z on belts.
+frame: 1515 aluminium extrusion, closed, with printed corners
+key_facts:
+  - value: '4'
+    label: Z motors
+  - value: About 120 mm
+    label: cube
+  - value: '1515'
+    label: extrusion
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Zruncho (zruncho3d). Parts list: a shared spreadsheet, linked from the read me
+    file.'
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: About 120 mm on each side
+    unit: mm
+    confidence: sourced
+    sources: [fz]
+  bed_levelling:
+    value: 'Quad gantry levelling: the printer probes the bed and levels the gantry with its four Z motors'
+    confidence: sourced
+    sources: [fz]
+  homing:
+    value: 'A Z endstop kit: a screw that slides in a sleeve above a small switch board'
+    confidence: sourced
+    sources: [fzb]
+electronics:
+  mainboard:
+    value: 'By choice: Fysetc Spider, BigTreeTech Octopus, or a second SKR Mini E3 beside the first board'
+    confidence: sourced
+    sources: [fzb]
+  drivers:
+    value: TMC2209, seven of them with the Spider or the Octopus
+    confidence: sourced
+    sources: [fzb]
+  probe:
+    value: Klicky
+    confidence: sourced
+    sources: [fz, fzb]
+  motion:
+    value: Four NEMA 14 or NEMA 17 motors on Z with a belt reduction; MGN7H rails, or one MGN9C rail on X
+    confidence: sourced
+    sources: [fz, fzb]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [fz]
+    note: The read me file names sample Klipper settings.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0.1
+  machine: voron/v0-1
+  note: The parts list gives only what is not in a V0.1.
+  sources: [fz, fzb]
+sources:
+  - id: fz
+    title: 'GitHub: zruncho3d/f-zero'
+    url: https://github.com/zruncho3d/f-zero/tree/06a560c466f3c0f02115cc6d32788d100000c1cc
+    kind: source-code
+    date: '2022-03-07'
+    note: Read me file with its dated list of changes. Repository started on 8 June 2021. Read 24 December 2026.
+  - id: fzb
+    title: F-Zero parts list
+    url: https://docs.google.com/spreadsheets/d/1EkonubBAvg1huz3OgxQa6iyDdansaWyFQbpp1GPkiBE/edit
+    kind: source-code
+    note: The list linked from the read me file. It gives the parts that are not in a Voron V0.1. Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.
