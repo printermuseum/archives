@@ -115,7 +115,7 @@ if (results) {
     const all = [
       ...s.entries.filter((e) => e.type === 'brand' || e.type === 'machine').map((e) => ({ kind: e.type === 'brand' ? 'Brands' : 'Printers', title: e.title, text: e.text, url: `${base}${e.key}/` })),
       ...(f?.files || []).map((x) => ({ kind: 'Files', title: x.name, text: x.description || '', url: `${base}${x.machine}/` })),
-      ...(q?.parts || []).map((x) => ({ kind: 'Parts', title: x.name, text: `${x.maker}. ${x.summary} ${x.aliases.join(' ')}`, url: `${base}parts/${x.kind}/#${x.key.split('/').slice(1).join('-')}` })),
+      ...(q?.parts || []).map((x) => ({ kind: 'Parts', title: x.name, text: `${x.maker}. ${x.summary} ${x.aliases.join(' ')}`, url: `${base}parts/${x.key}/` })),
       ...(w?.projects || []).map((x) => ({ kind: 'Software', title: x.name, text: `${x.description || ''} ${x.source}`, url: x.url })),
     ];
     const score = (h) => (terms.every((t) => h.title.toLowerCase().includes(t)) ? 0 : 1);
@@ -140,3 +140,45 @@ if (results) {
   input.addEventListener('input', run);
   run();
 }
+
+// Viewers: nothing big loads until its button is pressed. Then the viewer takes the button's place.
+const addStyle = (el, attrs) => { for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
+const make = {
+  async model(src, title) {
+    self.ModelViewerElement = { ...self.ModelViewerElement, meshoptDecoderLocation: `${base}vendor/meshopt_decoder.js` };
+    await import(`${base}vendor/model-viewer.min.js`);
+    return addStyle(document.createElement('model-viewer'), { src: src[0], alt: title, 'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '0deg 35deg auto', 'shadow-intensity': '0.6', exposure: '1' });
+  },
+  async kicad(src, title) {
+    await import(`${base}vendor/kicanvas.js`);
+    const el = addStyle(document.createElement('kicanvas-embed'), { controls: 'full', controlslist: 'nodownload', 'aria-label': title });
+    for (const s of src) el.append(addStyle(document.createElement('kicanvas-source'), { src: s }));
+    return el;
+  },
+  async svg(src, title) {
+    const el = document.createElement('div');
+    for (const [i, s] of src.entries()) {
+      const a = addStyle(document.createElement('a'), { href: s });
+      a.append(addStyle(document.createElement('img'), { src: s, alt: src.length > 1 ? `${title}, sheet ${i + 1}` : title, loading: 'lazy' }));
+      el.append(a);
+    }
+    return el;
+  },
+  async frame(src, title) {
+    return addStyle(document.createElement('iframe'), { src: src[0], title, loading: 'lazy', allow: 'fullscreen; xr-spatial-tracking', allowfullscreen: '' });
+  },
+};
+for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', async () => {
+  b.disabled = true;
+  const label = b.querySelector('.btn');
+  const was = label.textContent;
+  label.textContent = 'Loading';
+  try {
+    const el = await make[b.dataset.view](b.dataset.src.split(' '), b.dataset.title);
+    b.parentElement.classList.add('open');
+    b.replaceWith(el);
+  } catch {
+    b.disabled = false;
+    label.textContent = `${was}: it did not load, try again`;
+  }
+});
