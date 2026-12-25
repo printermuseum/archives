@@ -255,8 +255,7 @@ const known = years.filter(Boolean);
 
 async function home() {
   let body = `<section class="intro"><h1>${machines.length} printers, ${known[0]} to ${known.at(-1)}, as they were made.</h1><p>Specs with their sources, manuals, firmware and CAD, kept so these machines can be run, repaired and rebuilt.</p>
-  <div class="filter kinds" role="group" aria-label="Show one kind of printer">${[['', 'All printers'], ['filament', 'Filament'], ['resin', 'Resin']].map(([k, n]) => `<button type="button" data-kind-filter="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div>
-  <div class="filter" role="group" aria-label="Show one brand"><button type="button" data-filter="" aria-pressed="true">All brands</button>${idx.brands.filter((b) => machines.some((m) => m.brand === b.id)).map((b) => `<button type="button" data-filter="${b.id}" aria-pressed="false">${esc(b.name)}</button>`).join('')}</div></section>`;
+  <div class="filter"><div role="group" aria-label="Show one kind of printer">${[['', 'All printers'], ['filament', 'Filament'], ['resin', 'Resin']].map(([k, n]) => `<button type="button" data-kind-filter="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div><select id="brand" aria-label="Show one brand"><option value="">All brands</option>${idx.brands.filter((b) => machines.some((m) => m.brand === b.id)).map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></div></section>`;
   body += `<section class="wall time" aria-label="Printers by year">${(await Promise.all(machines.map((m, i) => exhibit(m, 'brand', m.year !== machines[i - 1]?.year)))).join('')}</section>`;
   body += `<p class="key">${volume({ x: 200, y: 200, z: 200 }, 0.1)}<span>The box beside each name is what it can print, all drawn to one scale. This one is 200 mm on each side.</span></p>`;
   page('', { title: '', desc: `${machines.length} desktop 3D printers as they were made: sourced specs, manuals, firmware and CAD.`, body, cls: 'home' });

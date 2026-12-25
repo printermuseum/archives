@@ -34,9 +34,9 @@ main>section:first-child,.main>section:first-child{margin-top:0}
 .intro h1{font-size:clamp(1.6rem,3vw,2.5rem)}.intro p{font-size:1.1rem;margin:.4rem 0 1rem}
 .filter{display:flex;flex-wrap:wrap;gap:.5rem}
 button{font:inherit;cursor:pointer}
-.filter.kinds{margin-bottom:.75rem}.filter button[hidden]{display:none}
-.filter button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:.4rem .9rem}
-.filter button:hover{border-color:var(--tape)}
+.filter>div{display:flex;gap:.5rem}
+.filter button,.filter select{font:inherit;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:.4rem .9rem}
+.filter select{max-width:16rem;cursor:pointer}.filter button:hover,.filter select:hover{border-color:var(--tape)}
 .filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 /* The wall */
 .wall.time{margin-top:clamp(2rem,3.5vw,3rem);grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
@@ -107,7 +107,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem var(--edge) 2.5rem;displa
 footer p{margin:0}footer a{margin-right:1.1rem}footer p:first-child a{margin:0}
 [hidden]{display:none!important}
 @media(max-width:62rem){.thin .facts{columns:1}.hero,.columns{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:44rem){.filter{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1*var(--edge));padding-right:var(--edge);scrollbar-width:none}.filter button{flex:none}.wall,.wall.time{grid-template-columns:repeat(2,minmax(0,1fr))}.stand{padding:0 .4rem}.stand:has(img){height:9.5rem}.fact{grid-template-columns:7rem minmax(0,1fr)}.bar form,.bar input{width:100%}.bar nav{gap:0 .9rem;order:3;font-size:.97rem}.name{width:100%}}
+@media(max-width:44rem){.filter select{flex:1 1 100%;max-width:none}.wall,.wall.time{grid-template-columns:repeat(2,minmax(0,1fr))}.stand{padding:0 .4rem}.stand:has(img){height:9.5rem}.fact{grid-template-columns:7rem minmax(0,1fr)}.bar form,.bar input{width:100%}.bar nav{gap:0 .9rem;order:3;font-size:.97rem}.name{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Parts timelines */
