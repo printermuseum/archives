@@ -125,6 +125,168 @@ parts:
   - duet-magnet
   - duet-fm-shop
   - duet-magnet-repo
+- id: ir-probe
+  name: Duet3D IR Probe
+  group: probes
+  summary: Height sensor that finds the bed by comparing the reflected light of two infrared LEDs.
+  known_by: '2017-04-06'
+  facts:
+  - label: Connects to
+    value: Probe header on Duet boards
+    sources:
+    - w-ir
+  - label: Highest ambient temperature
+    value: 85 C
+    sources:
+    - w-ir
+  open: unknown
+  note: No Duet3D design files were found. dc42/OrmerodSensorBoard holds the designs of the earlier Ormerod sensor boards.
+  sources:
+  - w-ir
+- id: roto-filament-monitor
+  name: Duet3D Roto Filament Monitor
+  group: filament-sensors
+  summary: Magnetic filament monitor that fits the sensor slot of the E3D Revo Roto extruder.
+  known_by: '2024-10-30'
+  facts:
+  - label: Encoder
+    value: AS5601
+    sources:
+    - w-roto
+  - label: Connects to
+    value: Duet 3 Roto Toolboard over I2C
+    sources:
+    - w-roto
+  open: partial
+  licence: CERN OHL 1.2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/FilamentMonitors'
+    url: https://github.com/Duet3D/FilamentMonitors
+  sources:
+  - w-roto
+  - gh-fm
+- id: pt100-daughterboard
+  name: PT100 Temperature Daughterboard
+  group: electronics
+  summary: Two-channel PT100 sensor board that plugs into the SPI daughterboard header of a Duet.
+  known_by: '2017-04-01'
+  facts:
+  - label: Channels
+    value: Two
+    sources:
+    - w-pt100-daughterboard
+  open: full
+  files:
+  - title: 'GitHub: Duet3D/TempDaughterboards'
+    url: https://github.com/Duet3D/TempDaughterboards
+  sources:
+  - w-pt100-daughterboard
+  - gh-pt100-daughterboard
+- id: thermocouple-daughterboard
+  name: Thermocouple Daughterboard
+  group: electronics
+  summary: Two-channel thermocouple board for the SPI daughterboard header of a Duet.
+  known_by: '2017-04-01'
+  facts:
+  - label: Channels
+    value: Two
+    sources:
+    - w-thermocouple-daughterboard
+  open: full
+  files:
+  - title: 'GitHub: Duet3D/TempDaughterboards'
+    url: https://github.com/Duet3D/TempDaughterboards
+  sources:
+  - w-thermocouple-daughterboard
+  - gh-thermocouple-daughterboard
+- id: adc-daughterboard
+  name: Duet 3 ADC Daughterboard
+  group: electronics
+  summary: Two high-resolution analogue inputs on the SPI daughterboard header, for signals such as pressure feedback.
+  known_by: '2025-01-14'
+  facts:
+  - label: Channels
+    value: Two
+    sources:
+    - w-adc-daughterboard
+  open: partial
+  files:
+  - title: 'GitHub: Duet3D/ADCDaughterboard'
+    url: https://github.com/Duet3D/ADCDaughterboard
+  note: Only a STEP model is published.
+  sources:
+  - w-adc-daughterboard
+  - gh-adc-daughterboard
+- id: accelerometer
+  name: Duet3D Accelerometer
+  group: electronics
+  summary: Small LIS3DH accelerometer board for measuring vibration, to tune input shaping.
+  known_by: '2023-07-21'
+  facts:
+  - label: Connects to
+    value: SPI daughterboard header
+    sources:
+    - w-accelerometer
+  open: full
+  files:
+  - title: 'GitHub: Duet3D/Duet3D-Accelerometer'
+    url: https://github.com/Duet3D/Duet3D-Accelerometer
+  note: Published files are version 0.2; the documentation also names 1.0.
+  sources:
+  - w-accelerometer
+  - gh-accelerometer
+- id: magnetic-encoder
+  name: Duet3D Magnetic Encoder
+  group: motion
+  summary: Motor position sensor read from a magnet on the rear of the motor shaft, for closed-loop control with the 1HCL.
+  known_by: '2021-09-16'
+  facts:
+  - label: Sensor
+    value: AS5047D or AS5047P
+    sources:
+    - w-magnetic-encoder
+  open: partial
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Magnetic-Encoder'
+    url: https://github.com/Duet3D/Duet3-Magnetic-Encoder
+  note: Schematics and STEP only.
+  sources:
+  - w-magnetic-encoder
+  - gh-magnetic-encoder
+- id: duetscreen
+  name: DuetScreen 7
+  group: displays
+  summary: Seven-inch Linux touch screen for machines running RepRapFirmware.
+  facts:
+  - label: Processor
+    value: Allwinner T113-S3
+    sources:
+    - w-duetscreen
+  - label: Display
+    value: 1024x600, capacitive touch
+    sources:
+    - w-duetscreen
+  - label: Software
+    value: LVGL on a Buildroot Linux
+    sources:
+    - w-duetscreen
+  open: partial
+  licence: GPL-3.0 (software)
+  files:
+  - title: 'GitHub: Duet3D/DuetScreen'
+    url: https://github.com/Duet3D/DuetScreen
+  - title: 'GitHub: Duet3D/buildroot-duetscreen'
+    url: https://github.com/Duet3D/buildroot-duetscreen
+  note: The hardware design is not published; a STEP model and dimension drawing are.
+  sources:
+  - w-duetscreen
+  - gh-ds
+  software:
+  - name: DuetScreen
+    url: https://github.com/Duet3D/DuetScreen
+    by: maker
+    state: works
+    note: Looked 2026-12-25; last commit 2026-12-15. Includes a PC simulator.
 sources:
 - id: duet-smarteffector
   title: 'Duet3D: Smart Effector for delta printers (archived 2019-02-08)'
@@ -170,3 +332,94 @@ sources:
   kind: source-code
   date: '2019-02-14'
   note: The date is the day the repository was created. Read 2026-12-25.
+- id: w-ir
+  title: 'Duet3D documentation: IR Probe'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Accessories/IR_Probe.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: w-roto
+  title: 'Duet3D documentation: Roto Filament Monitor'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Accessories/Roto_Filament_Monitor.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-fm
+  title: 'GitHub: Duet3D/FilamentMonitors'
+  url: https://github.com/Duet3D/FilamentMonitors
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-pt100-daughterboard
+  title: 'Duet3D documentation: PT100 Temperature Daughterboard'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Accessories/PT100_Temperature_Daughterboard.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-pt100-daughterboard
+  title: 'GitHub: Duet3D/TempDaughterboards'
+  url: https://github.com/Duet3D/TempDaughterboards
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-thermocouple-daughterboard
+  title: 'Duet3D documentation: Thermocouple Daughterboard'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Accessories/Thermocouple_Daughterboard.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-thermocouple-daughterboard
+  title: 'GitHub: Duet3D/TempDaughterboards'
+  url: https://github.com/Duet3D/TempDaughterboards
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-adc-daughterboard
+  title: 'Duet3D documentation: Duet 3 ADC Daughterboard'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Accessories/Duet_3_ADC_daughterboard.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-adc-daughterboard
+  title: 'GitHub: Duet3D/ADCDaughterboard'
+  url: https://github.com/Duet3D/ADCDaughterboard
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-accelerometer
+  title: 'Duet3D documentation: Duet3D Accelerometer'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Accessories/Duet3D_Accelerometer.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-accelerometer
+  title: 'GitHub: Duet3D/Duet3D-Accelerometer'
+  url: https://github.com/Duet3D/Duet3D-Accelerometer
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-magnetic-encoder
+  title: 'Duet3D documentation: Duet3D Magnetic Encoder'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Accessories/Magnetic_Encoder.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-magnetic-encoder
+  title: 'GitHub: Duet3D/Duet3-Magnetic-Encoder'
+  url: https://github.com/Duet3D/Duet3-Magnetic-Encoder
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-duetscreen
+  title: 'Duet3D documentation: DuetScreen'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Accessories/DuetScreen.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-ds
+  title: 'GitHub: Duet3D/DuetScreen'
+  url: https://github.com/Duet3D/DuetScreen
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+about: Tony Lock and David Crocker began Duet3D as a joint venture in 2014 and made it a company in 2019.

@@ -1,0 +1,112 @@
+id: mojo
+brand: stratasys
+name: Mojo
+summary: A small desktop FDM printer of May 2012, at US$9,900 as a complete pack. The print head and spool were
+  one part, the QuickPack Print Engine. It printed ABSplus with SR-30 soluble support.
+released:
+  value: 2012-05
+  display: May 2012
+  confidence: sourced
+  sources:
+  - mojo-pr
+discontinued:
+  value: 2017-02
+  display: February 2017 (end of sale)
+  confidence: sourced
+  sources:
+  - lifecycle
+  - eos
+  note: The Stratasys page gives the date as 2/29/2017. 2017 had no 29 February. A Stratasys notice, as posted to
+    a Google group, gives 29 February 2024 as the end of service.
+price:
+  value: 9900
+  display: US$9,900 (3D Print Pack)
+  unit: USD
+  confidence: sourced
+  sources:
+  - mojo-pr
+process: filament
+kinematics: corexy
+kinematics_note: 'A conversion project says it reuses the printer’s CoreXY mechanics. Source: sigmondkukla/Stratasys-Mojo-Conversion.'
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 127
+      y: 127
+      z: 127
+    display: 127 × 127 × 127 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - mojo-guide
+    - mojo-spec
+  layer_height:
+    value: 0.178
+    display: 0.178 mm (0.007 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - mojo-spec
+  weight:
+    value: 28.2
+    display: 28.2 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - mojo-guide
+  footprint:
+    value: 630 × 521 × 470 mm (W × D × H)
+    confidence: sourced
+    sources:
+    - mojo-guide
+  filament:
+    confidence: needs-source
+    note: Spool and head come as one QuickPack. The diameter was not on the pages read.
+  extruder:
+    value: Two QuickPack Print Engines, each with its own head
+    confidence: sourced
+    sources:
+    - mojo-guide
+workflow:
+- step: Slicer
+  text: Mojo Print Wizard processed STL files on the user’s computer.
+  alive: false
+- step: Printing
+  text: Mojo 3D printer software on a host computer with a USB cable sent the jobs.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: mojo-pr
+  title: Stratasys Gets Its Mojo With New 3D Printer
+  url: https://investors.stratasys.com/news-events/press-releases/detail/30/x
+  kind: manufacturer
+  date: '2012-05-08'
+  note: Read 2026-12-25.
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: eos
+  title: Stratasys end of service notice, as posted to a Google group
+  url: https://groups.google.com/g/3d-printing-tips--tricks/c/k1GcSFMapgQ
+  kind: community
+  note: Read 2026-12-25.
+- id: mojo-guide
+  title: 'Stratasys: Mojo user guide'
+  url: https://support.stratasys.com/-/preview-pdf/public1/fdm-technical-resources/printers/mojo/user-guide---en---mojo.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mojo-spec
+  title: 'Stratasys: Mojo spec sheet'
+  url: https://support.stratasys.com/-/preview-pdf/public1/products/fdm-legacy/mojo/mojo---en-fdm-spec-sheet.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mojo-conv
+  title: sigmondkukla/Stratasys-Mojo-Conversion (README)
+  url: https://github.com/sigmondkukla/Stratasys-Mojo-Conversion
+  kind: community
+  note: Read 2026-12-25.

@@ -1,0 +1,89 @@
+id: uprint
+brand: stratasys
+name: uPrint
+summary: The desktop-sized Dimension of January 2009, at US$14,900. It printed ivory ABSplus with soluble supports
+  in a 203 × 152 × 152 mm space. HP sold it as the Designjet 3D.
+released:
+  value: 2009-01
+  display: January 2009
+  confidence: sourced
+  sources:
+  - pr-uprint
+price:
+  value: 14900
+  display: US$14,900
+  unit: USD
+  confidence: sourced
+  sources:
+  - pr-uprint
+successor: uprint-se
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The head moves over a platen that steps down (the manual speaks of a Z stage platen).
+flags:
+  open_hardware: none
+specs:
+  filament:
+    confidence: needs-source
+    note: The filament comes in Stratasys cartridges or spools. The diameter was not on the pages read.
+  connectivity:
+    value: Ethernet TCP/IP 10/100
+    confidence: sourced
+    sources:
+    - dim-uprint
+  build_volume:
+    value:
+      x: 203
+      y: 152
+      z: 152
+    display: 203 × 152 × 152 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - dim-uprint
+    - uprint-guide
+  layer_height:
+    value: 0.254
+    display: 0.254 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - dim-uprint
+    - uprint-guide
+  weight:
+    value: 76
+    display: 76 kg with one material bay, 94 kg with two
+    unit: kg
+    confidence: sourced
+    sources:
+    - dim-uprint
+  footprint:
+    value: 635 × 660 × 787 mm (940 mm high with two bays)
+    confidence: sourced
+    sources:
+    - dim-uprint
+workflow:
+- step: Slicer
+  text: CatalystEX (or the older Catalyst) sliced STL files into CMB files and sent them over the network. GrabCAD
+    Print can still prepare jobs, but Stratasys no longer supports these printers there.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: pr-uprint
+  title: 'Stratasys: the uPrint Personal 3D Printer'
+  url: https://investors.stratasys.com/news-events/press-releases/detail/97/x
+  kind: manufacturer
+  date: '2009-01-26'
+  note: Read 2026-12-25.
+- id: dim-uprint
+  title: 'dimensionprinting.com: uPrint specifications (archived)'
+  url: https://web.archive.org/web/20090201175527/http://dimensionprinting.com:80/3d-printers/printing-productspecs-uprint.aspx
+  kind: manufacturer
+  date: '2009-02-01'
+  note: Read 2026-12-25.
+- id: uprint-guide
+  title: 'Stratasys: uPrint and uPrint Plus user guide (copy on GoEngineer)'
+  url: https://cdn.goengineer.com/uprint-and-uprint-plus-3d-printer-user-guide_goengineer.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.

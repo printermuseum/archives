@@ -155,7 +155,7 @@ export function progress(m) {
   const kind = (...k) => held.some((f) => k.includes(f.kind));
   return [
     ['A page with its history and sources', true],
-    ['A clean picture of a stock one', Boolean(m.photos?.data.photos?.length)],
+    ['A clean picture of a stock one', Boolean(m.photos?.data.photos?.some((p) => p.background !== 'scene'))],
     [`Stock specifications${noSpec.length ? `: still wanted ${noSpec.join(', ')}` : ''}`, !noSpec.length],
     [`Every fact confirmed${weak.length ? `: to check ${[...new Set(weak)].slice(0, 8).join(', ')}` : ''}`, !weak.length],
     ['Which control board and electronics it uses', Boolean(d.electronics && Object.keys(d.electronics).length)],

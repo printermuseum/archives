@@ -1,0 +1,75 @@
+id: fdm-2000
+brand: stratasys
+name: FDM 2000
+summary: A benchtop FDM machine of 1997 with a 254 mm cube of build space, for ABS, ABSi and casting wax. It had
+  breakaway supports. It was run from a workstation with QuickSlice and later Insight.
+released:
+  value: 1997
+  display: '1997'
+  confidence: sourced
+  sources:
+  - ge-fdm
+  - turkcad
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The head moves over a platen that steps down (the manual speaks of a Z stage platen).
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 254
+      y: 254
+      z: 254
+    display: 254 × 254 × 254 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - fdm2000-guide
+    - turkcad
+    - ss-fdm2000
+  layer_height:
+    value: 0.178
+    display: 0.007, 0.010 or 0.014 in (0.178 to 0.356 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+    - fdm2000-guide
+  footprint:
+    value: 26 × 36 in bench space, 45.5 in high
+    confidence: sourced
+    sources:
+    - fdm2000-guide
+  connectivity:
+    value: Ethernet with a fixed IP address
+    confidence: sourced
+    sources:
+    - ss-fdm2000
+workflow:
+- step: Slicer
+  text: Insight sliced STL files into SML files, which were sent to the machine. The 2001 manual describes this.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: ge-fdm
+  title: 'GoEngineer: FDM history timeline'
+  url: https://www.goengineer.com/3d-printing/fused-deposition-modeling
+  kind: community
+  note: Read 2026-12-25.
+- id: turkcad
+  title: 'TurkCADCAM: Autofabrication technologies, extruding (in Turkish)'
+  url: https://www.turkcadcam.net/rapor/autofab/tech-deposition-extruding
+  kind: community
+  note: Read 2026-12-25.
+- id: fdm2000-guide
+  title: 'Stratasys: FDM 2000/3000/8000 manual (dated 10 May 2001)'
+  url: https://support.stratasys.com/-/preview-pdf/public1/fdm-technical-resources/printers/fdm-2000-3000-8000/user-guide---fdm-2000-3000-8000.pdf
+  kind: manufacturer
+  date: '2001-05-10'
+  note: Read 2026-12-25.
+- id: ss-fdm2000
+  title: 'Stratasys support: FDM 2000/3000/8000'
+  url: https://support.stratasys.com/en/Printers/FDM-Legacy/FDM-2000-3000-8000
+  kind: manufacturer
+  note: Read 2026-12-25.

@@ -318,6 +318,232 @@ parts:
   sources:
   - r-duetpi
   - duet-sbc
+- id: duet-0.3
+  name: Duet 0.3 and 0.4
+  summary: Early revisions of the first Duet, published as Eagle files before the board went on sale.
+  known_by: '2013-12-30'
+  open: full
+  licence: CERN OHL 1.2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet-2-Hardware/tree/master/Archive_Files'
+    url: https://github.com/Duet3D/Duet-2-Hardware/tree/master/Archive_Files
+  sources:
+  - gh-duet2
+- id: duex4
+  name: Duex4
+  summary: Expansion board that added four stepper drivers to the first Duet family.
+  known_by: '2015-04-12'
+  facts:
+  - label: Revisions
+    value: 0.2 and 0.2a
+    sources:
+    - gh-duet2
+  open: full
+  licence: CERN OHL 1.2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet-2-Hardware/tree/master/Archive_Files'
+    url: https://github.com/Duet3D/Duet-2-Hardware/tree/master/Archive_Files
+  sources:
+  - gh-duet2
+- id: duex2-duex5
+  name: DueX2 and DueX5
+  aliases:
+  - Duex2
+  - Duex5
+  summary: Expansion boards for the Duet 2 WiFi and Ethernet. DueX5 adds up to five stepper and heater channels; DueX2 is
+    the same board with three left unfitted.
+  known_by: '2017-01-12'
+  facts:
+  - label: Channels
+    value: Up to 5 (DueX5), 2 (DueX2, discontinued)
+    sources:
+    - w-duex
+  - label: Connects to
+    value: Duet 2 WiFi or Ethernet
+    sources:
+    - w-duex
+  open: full
+  licence: CERN OHL 1.2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet-2-Hardware/tree/master/Duet_Expansion'
+    url: https://github.com/Duet3D/Duet-2-Hardware/tree/master/Duet_Expansion
+  sources:
+  - w-duex
+  - gh-duet2
+- id: expansion-breakout
+  name: Duet Expansion Breakout Board
+  summary: Plugs into the Duet 2 expansion header to drive external motor drivers that take differential signals.
+  known_by: '2017-07-13'
+  facts:
+  - label: Connects to
+    value: Duet 2 WiFi or Ethernet expansion header
+    sources:
+    - w-bob
+  open: full
+  licence: CERN OHL 1.2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet-2-Hardware/tree/master/Duet_Expansion'
+    url: https://github.com/Duet3D/Duet-2-Hardware/tree/master/Duet_Expansion
+  sources:
+  - w-bob
+  - gh-duet2
+- id: duet-3-3hc
+  name: Duet 3 Expansion 3HC
+  summary: CAN-FD expansion board with three high-current stepper drivers.
+  known_by: '2020-02-28'
+  facts:
+  - label: Connects by
+    value: CAN-FD
+    sources:
+    - w-duet-3-3hc
+  open: full
+  licence: CERN-OHL-W v2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Expansion-3HC'
+    url: https://github.com/Duet3D/Duet3-Expansion-3HC
+  sources:
+  - w-duet-3-3hc
+  - gh-duet-3-3hc
+- id: duet-3-1xd
+  name: Duet 3 Expansion 1XD
+  summary: CAN-FD board that gives step, direction and enable signals to an external motor controller.
+  known_by: '2020-06-15'
+  facts:
+  - label: Connects by
+    value: CAN-FD
+    sources:
+    - w-duet-3-1xd
+  open: full
+  licence: CERN-OHL-W v2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Expansion-1XD'
+    url: https://github.com/Duet3D/Duet3-Expansion-1XD
+  sources:
+  - w-duet-3-1xd
+  - gh-duet-3-1xd
+- id: duet-3-1hcl
+  name: Duet 3 Expansion 1HCL
+  summary: CAN-FD closed-loop stepper driver board with position feedback inputs.
+  known_by: '2022-06-17'
+  facts:
+  - label: Drivers
+    value: One high-current, closed loop
+    sources:
+    - w-duet-3-1hcl
+  open: full
+  licence: CERN-OHL-W v2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Expansion-1HCL'
+    url: https://github.com/Duet3D/Duet3-Expansion-1HCL
+  note: Versions 2.0 and 2.0a have schematics only; 1.0a is the newest published board file.
+  sources:
+  - w-duet-3-1hcl
+  - gh-duet-3-1hcl
+- id: duet-3-m23cl
+  name: Duet 3 Motor 23CL
+  summary: NEMA 23 closed-loop motors with built-in CAN-FD electronics.
+  known_by: '2023-10-17'
+  facts:
+  - label: Connects by
+    value: CAN-FD on M8 connectors
+    sources:
+    - w-duet-3-m23cl
+  open: partial
+  licence: CERN-OHL-W v2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet3-M23CL'
+    url: https://github.com/Duet3D/Duet3-M23CL
+  note: Only STEP models are published.
+  sources:
+  - w-duet-3-m23cl
+  - gh-duet-3-m23cl
+- id: duet-3-roto-toolboard
+  name: Duet 3 Roto Toolboard
+  summary: Tool board made to fit the E3D Revo Roto extruder.
+  known_by: '2023-11-30'
+  facts:
+  - label: Connects by
+    value: CAN-FD
+    sources:
+    - w-duet-3-roto-toolboard
+  open: partial
+  licence: CERN-OHL-W v2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet3-RotoToolboard'
+    url: https://github.com/Duet3D/Duet3-RotoToolboard
+  note: Schematic and STEP only.
+  sources:
+  - w-duet-3-roto-toolboard
+  - gh-duet-3-roto-toolboard
+- id: duet-3-tool-distribution
+  name: Duet 3 Tool Distribution Board
+  summary: Breaks out CAN and power for several tool boards.
+  known_by: '2020-02-28'
+  facts:
+  - label: Revisions
+    value: 0.5 and 1.0; wiring changed at 1.0
+    sources:
+    - w-duet-3-tool-distribution
+  open: partial
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Tool-Distribution-Board'
+    url: https://github.com/Duet3D/Duet3-Tool-Distribution-Board
+  sources:
+  - w-duet-3-tool-distribution
+  - gh-duet-3-tool-distribution
+- id: duet-3-wifi-module
+  name: Duet 3 WiFi Module
+  summary: Plug-in Wi-Fi module for the Duet 3 6HC mainboard.
+  known_by: '2023-07-19'
+  open: full
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Wifi-Module'
+    url: https://github.com/Duet3D/Duet3-Wifi-Module
+  sources:
+  - gh-wifi
+- id: duet-3-mini-2plus
+  name: Duet 3 Expansion Mini 2+
+  summary: Adds two TMC2209 drivers to the Duet 3 Mini 5+.
+  known_by: '2021-08-05'
+  facts:
+  - label: Drivers
+    value: Two TMC2209
+    sources:
+    - w-duet-3-mini-2plus
+  open: partial
+  licence: CERN-OHL-W v2 with additional Duet3D terms
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Mini5plus'
+    url: https://github.com/Duet3D/Duet3-Mini5plus
+  note: Schematic and STEP only.
+  sources:
+  - w-duet-3-mini-2plus
+  - gh-duet-3-mini-2plus
+- id: duet-3-mini-2xd
+  name: Duet 3 Expansion Mini 2XD
+  summary: Adds two outputs for external motor drivers to the Duet 3 Mini 5+.
+  facts:
+  - label: Outputs
+    value: Two step, direction, enable; 5 V
+    sources:
+    - w-2xd
+  open: 'no'
+  sources:
+  - w-2xd
+- id: maestro-dual-stepper
+  name: Duet 2 Maestro Dual Stepper Driver Module
+  summary: Plugs into the Duet 2 Maestro to add two TMC2224 drivers.
+  facts:
+  - label: Drivers
+    value: Two TMC2224
+    sources:
+    - w-dual
+  open: partial
+  licence: CERN OHL 1.2 with additional Duet3D terms
+  note: Only a schematic PDF is published.
+  sources:
+  - w-dual
+  - gh-duet2
 sources:
 - id: duet-announce
   title: 'Think3dPrint3d blog: Duet, an Arduino Due compatible 3D printer controller'
@@ -418,4 +644,124 @@ sources:
   title: 'Duet3D documentation: SBC setup for Duet 3'
   url: https://docs.duet3d.com/en/User_manual/Machine_configuration/SBC_setup
   kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-duet2
+  title: 'GitHub: Duet3D/Duet-2-Hardware'
+  url: https://github.com/Duet3D/Duet-2-Hardware
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-duex
+  title: 'Duet3D documentation: DueX2 and DueX5'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_2_family/DueX2_and_DueX5.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: w-bob
+  title: 'Duet3D documentation: Duet Expansion Breakout Board'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_2_family/Duet_Expansion_Breakout_Board.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: w-duet-3-3hc
+  title: 'Duet3D documentation: Duet 3 Expansion 3HC'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_3_family/Duet_3_Expansion_3HC.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-duet-3-3hc
+  title: 'GitHub: Duet3D/Duet3-Expansion-3HC'
+  url: https://github.com/Duet3D/Duet3-Expansion-3HC
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-duet-3-1xd
+  title: 'Duet3D documentation: Duet 3 Expansion 1XD'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_3_family/Duet_3_Expansion_1XD.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-duet-3-1xd
+  title: 'GitHub: Duet3D/Duet3-Expansion-1XD'
+  url: https://github.com/Duet3D/Duet3-Expansion-1XD
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-duet-3-1hcl
+  title: 'Duet3D documentation: Duet 3 Expansion 1HCL'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_3_family/Duet_3_Expansion_1HCL.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-duet-3-1hcl
+  title: 'GitHub: Duet3D/Duet3-Expansion-1HCL'
+  url: https://github.com/Duet3D/Duet3-Expansion-1HCL
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-duet-3-m23cl
+  title: 'Duet3D documentation: Duet 3 Motor 23CL'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_3_family/Duet_3_Motor_23CL.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-duet-3-m23cl
+  title: 'GitHub: Duet3D/Duet3-M23CL'
+  url: https://github.com/Duet3D/Duet3-M23CL
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-duet-3-roto-toolboard
+  title: 'Duet3D documentation: Duet 3 Roto Toolboard'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_3_family/Duet_3_Roto_Toolboard.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-duet-3-roto-toolboard
+  title: 'GitHub: Duet3D/Duet3-RotoToolboard'
+  url: https://github.com/Duet3D/Duet3-RotoToolboard
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-duet-3-tool-distribution
+  title: 'Duet3D documentation: Duet 3 Tool Distribution Board'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_3_family/Duet_3_Tool_Distribution_Board.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-duet-3-tool-distribution
+  title: 'GitHub: Duet3D/Duet3-Tool-Distribution-Board'
+  url: https://github.com/Duet3D/Duet3-Tool-Distribution-Board
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: gh-wifi
+  title: 'GitHub: Duet3D/Duet3-Wifi-Module'
+  url: https://github.com/Duet3D/Duet3-Wifi-Module
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-duet-3-mini-2plus
+  title: 'Duet3D documentation: Duet 3 Expansion Mini 2+'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_3_family/Duet_3_Expansion_Mini_2%2B.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: gh-duet-3-mini-2plus
+  title: 'GitHub: Duet3D/Duet3-Mini5plus'
+  url: https://github.com/Duet3D/Duet3-Mini5plus
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25. Dates are first commits of each folder.
+- id: w-2xd
+  title: 'Duet3D documentation: Duet 3 Expansion Mini 2XD'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_3_family/Duet_3_Expansion_Mini_2XD.md
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Read 2026-12-25.
+- id: w-dual
+  title: 'Duet3D documentation: Dual Stepper Driver Expansion Module'
+  url: https://github.com/Duet3D/wiki-content/blob/83c4b0574d95b8d1586380774d4797fc4ce9e21c/Duet3D_hardware/Duet_2_family/Dual_Stepper_Driver_Expansion_Module.md
+  kind: manufacturer
+  date: '2026-12-22'
   note: Read 2026-12-25.

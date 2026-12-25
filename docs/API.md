@@ -26,6 +26,8 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | `mods.json` | Every mod, flat. |
 | `timeline.json` | Brand founded/closed and machine release events, sorted, each with its confidence. |
 | `compare.json` | Every comparable field of every machine, for compare tables without N requests. |
+| `guides.json` | How-to guides: title, summary, the printers each is for, and the text in Markdown. |
+| `slicers.json` | Slicers and printing programs: dates, what each grew out of, milestones, our copy. |
 | `software.json` | Firmware, software and open hardware projects copied into the printermuseum organisation, by group. |
 | `coverage.json` | Dated posts and videos about 3D printers by eight authors, oldest first, each linked to the printers it covers. |
 | `parts.json` | Boards, stepper drivers (`kind: drivers`), hotends, extruders and accessories. Accessories have a `group`; any part may have `software` (`{name, url, by, state, note}`) and a `picture`. `designs` lists a board's design files with full addresses (picture, 3D model, KiCad board, schematics, files), from `parts/designs.json`. `model` and `picture` are null while a part still has no 3D model. Each part also has a page at `parts/{kind}/{maker}/{id}/`, with `index.md`. |

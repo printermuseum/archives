@@ -1,0 +1,93 @@
+id: objet30
+brand: stratasys
+name: Objet30
+summary: The larger desktop PolyJet printer beside the Objet24, with several rigid resins and one like polypropylene.
+  Later versions were the Pro, OrthoDesk, Scholar, Dental Prime and V5.
+released:
+  value: 2010-12
+  display: December 2010 (shown at EuroMold)
+  confidence: sourced
+  sources:
+  - pr-objet
+variants:
+- id: v3
+  name: Objet30 V3 Pro, Prime, OrthoDesk
+  differences: End of sale 31 December 2020
+  sources:
+  - lifecycle
+- id: v5
+  name: Objet30 V5 Pro and Prime
+  differences: End of sale 15 May 2023
+  sources:
+  - lifecycle
+process: other
+kinematics: other
+kinematics_note: 'PolyJet: print heads jet resin onto a tray and lamps cure it.'
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 294
+      y: 192
+      z: 148.6
+    display: 294 × 192 × 148.6 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - o30-spec
+    note: The maker gives the tray as 300 × 200 × 150 mm and the net build size as this.
+  layer_height:
+    value: 0.028
+    display: 28 microns
+    unit: mm
+    confidence: sourced
+    sources:
+    - o30-spec
+  weight:
+    value: 106
+    display: 106 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - o30-spec
+    - o-site
+  resin:
+    value: PolyJet photopolymer in cartridges, with gel-like support
+    confidence: sourced
+    sources:
+    - o30-spec
+  connectivity:
+    confidence: needs-source
+    note: Not read on the Objet30 pages.
+workflow:
+- step: Slicer
+  text: Objet Studio turned STL files into jobs.
+  alive: false
+- step: Slicer
+  text: GrabCAD Print supports the Objet30 V3 and V5 models, except dental.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: pr-objet
+  title: 'Objet: two new desktop 3D printers (PR Newswire)'
+  url: https://www.prnewswire.com/news-releases/objet-launches-two-new-desktop-3d-printers-starting-at-19900-and-demonstrates-new-advanced-materials-at-euromold-2010-111179644.html
+  kind: manufacturer
+  date: '2010-12-02'
+  note: Read 2026-12-25.
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: o30-spec
+  title: 'Stratasys: Objet30 spec sheet'
+  url: https://support.stratasys.com/-/preview-pdf/public1/products/polyjet/objet30-v2/objet30---en-polyjet-spec-sheet.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: o-site
+  title: 'Stratasys: Objet24/30 family V3 site preparation guide'
+  url: https://support.stratasys.com/-/preview-pdf/public1/pj-technical-resources/site-preparation-guide/objet24-30-v3-v2/all-regions/objet24-30-v3-site-preparation-guide---english.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.

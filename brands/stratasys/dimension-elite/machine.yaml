@@ -1,0 +1,123 @@
+id: dimension-elite
+brand: stratasys
+name: Dimension Elite
+summary: 'A floor-standing Dimension for finer parts: 0.178 mm layers, ABSplus, soluble supports and a 203 × 203
+  × 305 mm build space.'
+released:
+  confidence: needs-source
+  note: Sold by February 2008. The launch date was not found.
+discontinued:
+  value: 2017-02
+  display: February 2017 (end of sale)
+  confidence: sourced
+  sources:
+  - lifecycle
+  - eos
+  note: The Stratasys page gives the date as 2/29/2017. 2017 had no 29 February. A Stratasys notice, as posted to
+    a Google group, gives 29 February 2024 as the end of service.
+price:
+  value: 32900
+  display: US$32,900 (2008), later US$29,900
+  unit: USD
+  confidence: sourced
+  sources:
+  - pr-1200es
+  - eng-price
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The head moves over a platen that steps down (the manual speaks of a Z stage platen).
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 203
+      y: 203
+      z: 305
+    display: 203 × 203 × 305 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - el-spec
+    - el-guide
+    - dim-elite
+  layer_height:
+    value: 0.178
+    display: 0.178 or 0.254 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - el-spec
+    - el-guide
+  weight:
+    confidence: disputed
+    unit: kg
+    values:
+    - value: 136
+      display: 136 kg (300 lb)
+      sources:
+      - el-spec
+      - dim-elite
+    - value: 128
+      display: 128 kg (282 lb)
+      sources:
+      - el-guide
+  footprint:
+    value: 686 × 914 × 1041 mm
+    confidence: sourced
+    sources:
+    - el-spec
+    - dim-elite
+  filament:
+    confidence: needs-source
+    note: The filament comes in Stratasys cartridges or spools. The diameter was not on the pages read.
+  connectivity:
+    value: Ethernet TCP/IP
+    confidence: sourced
+    sources:
+    - dim-elite
+workflow:
+- step: Slicer
+  text: CatalystEX (or the older Catalyst) sliced STL files into CMB files and sent them over the network. GrabCAD
+    Print can still prepare jobs, but Stratasys no longer supports these printers there.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: eos
+  title: Stratasys end of service notice, as posted to a Google group
+  url: https://groups.google.com/g/3d-printing-tips--tricks/c/k1GcSFMapgQ
+  kind: community
+  note: Read 2026-12-25.
+- id: pr-1200es
+  title: 'Stratasys: the Dimension 1200es Series'
+  url: https://investors.stratasys.com/news-events/press-releases/detail/133/x
+  kind: manufacturer
+  date: '2008-02-26'
+  note: Read 2026-12-25.
+- id: eng-price
+  title: 'Engineering.com: Dimension reduces prices for Elite and 1200es'
+  url: https://www.engineering.com/dimension-reduces-prices-for-elite-and-1200es-series-3d-printers/
+  kind: review
+  note: Read 2026-12-25.
+- id: el-spec
+  title: 'Stratasys: Dimension Elite spec sheet'
+  url: https://support.stratasys.com/-/preview-pdf/public1/products/fdm-legacy/dimension/dimension-elite---en-fdm-spec-sheet.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: el-guide
+  title: 'Stratasys: Dimension Elite and 768 user guide'
+  url: https://support.stratasys.com/-/preview-pdf/public1/fdm-technical-resources/printers/dimension-elite-and-768/user-guide---en---dimension-elite-and-768.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: dim-elite
+  title: 'dimensionprinting.com: Dimension Elite specifications (archived)'
+  url: https://web.archive.org/web/20080515222425/http://www.dimensionprinting.com:80/3d-printers/printing-productspecs-elite.aspx
+  kind: manufacturer
+  date: '2008-05-15'
+  note: Read 2026-12-25.
