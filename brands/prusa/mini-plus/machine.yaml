@@ -99,8 +99,13 @@ electronics_note: "The filament sensor is an optional extra."
 firmware:
   mainboard:
     name: Prusa-Firmware-Buddy
+    version: 9.2.0
     confidence: sourced
-    sources: [ gh-buddy ]
+    sources:
+      - gh-buddy
+      - downloads-fw
+    note: 'First version found: 4.0.0, 2019-12-10. Latest or last: 9.2.0, 2026-12-17. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-nov2020
@@ -141,3 +146,8 @@ sources:
     url: "https://github.com/prusa3d/Prusa-Firmware-Buddy"
     kind: source-code
     note: "Repository description and release list only. The code was not read. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

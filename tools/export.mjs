@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { ROOT, loadAll, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
+import { ROOT, loadAll, loadGuides, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
 import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
 import { loadDesigns } from './lib/designs.mjs';
 import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL } from './lib/badges.mjs';
@@ -263,6 +263,8 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       timeline: 'timeline.json',
       compare: 'compare.json',
       software: 'software.json',
+      guides: 'guides.json',
+      slicers: 'slicers.json',
       parts: 'parts.json',
       coverage: 'coverage.json',
       search: 'search.json',
@@ -271,6 +273,8 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   });
   // Projects copied into the organisation: software/projects.yaml, kept by tools/forks/list.mjs.
   const software = readYaml(path.join(ROOT, 'software', 'projects.yaml'));
+  put('guides.json', { api_version: API_VERSION, generated, guides: loadGuides() });
+  put('slicers.json', { api_version: API_VERSION, generated, programs: readYaml(path.join(ROOT, 'software', 'slicers.yaml')).programs });
   put('software.json', { api_version: API_VERSION, generated, groups: software.groups, projects: software.projects });
   const names = new Map(machineSummaries.map((m) => [m.key, m.full_name]));
   const partKeys = new Set(partFiles.flatMap((f) => f.data.parts.map((p) => `${f.kind}/${f.maker}/${p.id}`)));

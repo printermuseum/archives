@@ -3,6 +3,7 @@
 // replaced without touching the data.   node site/build.mjs <api dir> <out dir>
 // SITE_BASE: path the site is served under (default /archives/). Pages are plain HTML; site.js only adds filtering,
 // sorting and search.
+import { markdown, anchor } from './md.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -197,6 +198,7 @@ function relatives(m, S) {
 }
 
 // ---- Page frame
+const GUIDES = readIf('guides.json')?.guides || [];
 const PARTS = readIf('parts.json')?.parts || [];
 const PARTKIND = { boards: ['Boards', 'Control boards'], drivers: ['Drivers', 'Stepper drivers'], hotends: ['Hotends', 'Hotends'], extruders: ['Extruders', 'Extruders'], accessories: ['Accessories', 'Accessories'] };
 const COVER = readIf('coverage.json') || { authors: [], items: [] };
@@ -364,6 +366,8 @@ async function machine(key) {
     const listed = m.files.filter((f) => fileUrl(f));
     body += `<section><h2>Files</h2>${badgeKey([...listed, ...m.files, ...vs].map((f) => f.badge))}${models ? `<h3>3D models</h3><ul class="files">${models}</ul>` : ''}${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => item(fileUrl(f), f.name, f.description || '', [f.size ? kb(f.size) : '', /^(not|none) stated$/i.test(f.licence) ? 'licence not stated' : /^not confirmed/i.test(f.licence) ? 'licence not confirmed' : f.licence, f.status === 'archived' ? '' : (f.sha256 ? 'copy kept, not published here' : 'not archived yet'), f.cad_origin === 'unofficial' ? cadWords(false, f.cad_check) : ''], f.badge, f.sha256)).join('')}</ul>`).join('')}</section>`;
   }
+  const how = GUIDES.filter((g) => g.printers.includes(m.key));
+  if (how.length) body += `<section><h2>Guides</h2>${guideList(how, 'link')}</section>`;
   if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
   if (m.variants.length) body += `<section class="prose"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'Versions' : 'Versions sold'}</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
   if (m.mods.length) body += `<section><h2>Changes people made</h2><p>Everything above is stock. These are not.</p><dl class="facts wide">${m.mods.map((x) => `<div class="fact"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}</dd></div>`).join('')}</dl></section>`;
@@ -401,10 +405,39 @@ function files() {
   const big = idx.brands.map((b) => read(`brands/${b.id}.json`)).filter((b) => /^https?:/.test(b.mirror?.manifest || ''));
   page('files/', { title: 'Files', desc: 'Firmware, CAD and manuals in the archive.', body: `<h1>Files</h1><div class="filter needs-js">${finder(".pf", "main>section", "Find a printer or file")}</div><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${big.length + collections.length ? '<a href="#collections">Complete collections</a>' : ''}</nav>${badgeKey(all.map((f) => f.badge))}${big.length + collections.length ? `<section class="wide" id="collections"><h2>Complete collections</h2>${big.map((b) => `<p class="pf"><a href="${esc(b.mirror.manifest)}"><b>${esc(b.name)}</b></a>: ${esc(b.mirror.note)}</p>`).join('')}${collections.map((c) => `<p class="pf"><a href="${esc(c.url)}"><b>${esc(c.name)}</b></a>: ${esc(c.note)}</p>`).join('')}<p>Website copies are ours, not the shops'. Text and pictures belong to each shop; buy there.</p></section>` : ''}<section id="by-printer"><h2>By printer</h2>${[...by].sort((a, b) => order(byKey.get(a[0]), byKey.get(b[0]))).map(([k, fs_]) => `<div class="pf"><h3><a href="${BASE}${k}/">${esc(byKey.get(k)?.full_name || k)}</a></h3><ul class="files">${fs_.map((f) => `<li><span>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : esc(f.name)}${badge(f.badge)}</span><span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', f.licence].filter(Boolean).map(esc).join(', ')}</small></li>`).join('')}</ul></div>`).join('')}</section>` });
 }
+const guideList = (list, name = 'title') => `<ul class="guides">${list.map((g) => `<li><a href="${BASE}software/guides/${g.id}/"><b>${esc(g[name])}</b></a><span>${esc(g.summary)}</span></li>`).join('')}</ul>`;
+function guides() {
+  for (const g of GUIDES) {
+    const on = g.printers.map((k) => byKey.get(k)).filter(Boolean);
+    const heads = [...g.text.matchAll(/^## (.+)$/gm)].map((x) => x[1]);
+    page(`software/guides/${g.id}/`, { title: g.title, desc: g.summary, md: `# ${g.title}\n\n${g.text}\n`, body: `<article class="prose guide"><p class="crumb"><a href="${BASE}software/">Software</a></p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.summary)}</p><nav class="jump" aria-label="On this page">${heads.map((x) => `<a href="#${anchor(x)}">${esc(x)}</a>`).join('')}</nav>${markdown(g.text)}${on.length ? `<h2>Printers this is for</h2><p>${on.map((m) => `<a href="${BASE}${m.key}/">${esc(m.full_name)}</a>`).join(', ')}</p>` : ''}</article>` });
+  }
+}
+const SLICERS = readIf('slicers.json')?.programs || [];
+function slicers() {
+  if (!SLICERS.length) return;
+  const at = new Map(SLICERS.map((p) => [p.id, p]));
+  const yr = (x) => x?.value.slice(0, 4);
+  const when = (p) => { const a = yr(p.first_release), b = yr(p.last_release); return a && b ? (a === b ? a : p.state === 'active' ? `${a} to today` : `${a} to ${b}`) : a ? `from ${a}` : b ? `last release ${b}` : ''; };
+  const STATE = { active: 'still developed', dormant: 'no longer developed', ended: 'ended' };
+  const OPEN = { yes: 'open source', partial: 'partly open source', no: 'closed' };
+  const KINDS = [['slicer', 'Slicers'], ['host', 'Programs that run the printer'], ['resin-slicer', 'For resin printers']];
+  const sort = (l) => [...l].sort((a, b) => (yr(a.first_release) || '9999').localeCompare(yr(b.first_release) || '9999') || a.name.localeCompare(b.name));
+  const kids = (id) => sort(SLICERS.filter((p) => p.based_on === id));
+  const branch = (p) => `<li><a href="#${p.id}">${esc(p.name)}</a>${yr(p.first_release) ? ` <small>${yr(p.first_release)}</small>` : ''}${kids(p.id).length ? `<ul>${kids(p.id).map(branch).join('')}</ul>` : ''}</li>`;
+  const roots = sort(SLICERS.filter((p) => !p.based_on && kids(p.id).length));
+  const brandName = new Map(idx.brands.map((b) => [b.id, b.name]));
+  const one = (p) => {
+    const c = (id) => { const i = p.sources.findIndex((s) => s.id === id); return i < 0 ? '' : ` <a class="cite" href="${esc(p.sources[i].url)}" title="${esc(p.sources[i].title)}">${i + 1}</a>`; };
+    const rel = (l, x) => (x ? `<div class="fact"><dt>${l}</dt><dd>${esc(x.value)}${x.version ? `, ${esc(x.version)}` : ''}${c(x.source)}</dd></div>` : '');
+    return `<article class="program" id="${p.id}"><h3>${esc(p.name)}</h3><p class="quiet">${[p.maker, when(p), OPEN[p.open], STATE[p.state]].filter(Boolean).map(esc).join(', ')}</p><p>${esc(p.summary)}</p><dl class="facts">${p.based_on ? `<div class="fact"><dt>Grew out of</dt><dd><a href="#${p.based_on}">${esc(at.get(p.based_on).name)}</a></dd></div>` : ''}${rel('First release', p.first_release)}${rel('Latest release', p.last_release)}${p.licence ? `<div class="fact"><dt>Licence</dt><dd>${esc(p.licence)}</dd></div>` : ''}${p.used_by ? `<div class="fact"><dt>Makers</dt><dd>${p.used_by.map((b) => `<a href="${BASE}${b}/">${esc(brandName.get(b))}</a>`).join(', ')}</dd></div>` : ''}</dl>${p.milestones ? `<details><summary>History</summary><ol class="history">${p.milestones.map((m) => `<li><time>${esc(m.date)}</time> ${m.version ? `<b>${esc(m.version)}</b>: ` : ''}${esc(m.what)}${c(m.source)}</li>`).join('')}</ol></details>` : ''}<p class="acts">${p.our_copy ? `<a href="https://github.com/printermuseum/${esc(p.our_copy)}">Source code, our copy</a>` : ''}${p.repo ? `<a href="${esc(p.repo)}">Original project</a>` : ''}${p.versions ? `<a href="${esc(p.repo)}/releases">${p.versions} versions to download</a>` : ''}${(p.downloads || []).filter((u) => !p.repo || !u.startsWith(p.repo)).slice(0, 2).map((u, i, l) => `<a href="${esc(u)}">Old versions${l.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}</p></article>`;
+  };
+  page('software/slicers/', { title: 'Slicers', desc: `${SLICERS.length} slicers and printing programs, where each came from, and where to get old versions.`, body: `<section class="intro small"><p class="crumb"><a href="${BASE}software/">Software</a></p><h1>${SLICERS.length} slicers and printing programs, and where each came from</h1><p>Most slicers in use today go back to two programs: Slic3r and Cura.</p></section><div class="filter needs-js">${finder('.program', 'main>section[id]', 'Find a program')}</div><nav class="jump" aria-label="On this page"><a href="#tree">Family tree</a>${KINDS.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('')}</nav><section id="tree"><h2>Family tree</h2><div class="tree">${roots.map((p) => `<ul>${branch(p)}</ul>`).join('')}</div></section>${KINDS.map(([k, n]) => `<section id="${k}"><h2>${n}</h2><div class="programs">${sort(SLICERS.filter((p) => p.kind === k)).map(one).join('')}</div></section>`).join('')}` });
+}
 function software() {
   const s = readIf('software.json');
   if (!s) return page('software/', { title: 'Software', desc: 'Firmware and software for 3D printers.', body: '<h1>Software</h1><p>The list is being built.</p>' });
-  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section><div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
+  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section>${SLICERS.length || GUIDES.length ? `<section><h2>Start here</h2><ul class="guides">${SLICERS.length ? `<li><a href="${BASE}software/slicers/"><b>Slicers and where they came from</b></a><span>${SLICERS.length} programs from Skeinforge to today, with a family tree and old versions.</span></li>` : ''}${guideList(GUIDES).replace(/^<ul class="guides">|<\/ul>$/g, '')}</ul></section>` : ''}<div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
 }
 // ---- Boards, stepper drivers, hotends and extruders: one timeline each, with what each grew out of and led to. Accessories: by group.
 const partLink = (x) => (x.part ? `<a href="${BASE}parts/${x.part}/">${esc(x.name)}</a>` : esc(x.name));
@@ -576,7 +609,7 @@ fs.cpSync(path.join(here, 'static'), out, { recursive: true });
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); software(); await parts(); await partPages(); movedPages(); await yearPages(); help(); rest(); forAgents();
+compare(); files(); guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); help(); rest(); forAgents();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);

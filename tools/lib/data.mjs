@@ -70,6 +70,18 @@ export function loadAll() {
   return brands;
 }
 
+/** The how-to guides in guides/: facts at the top between --- lines, the text in Markdown under them. */
+export function loadGuides() {
+  const dir = path.join(ROOT, 'guides');
+  if (!isDir(dir)) return [];
+  return fs.readdirSync(dir).filter((n) => n.endsWith('.md')).sort().map((n) => {
+    const [, head, text] = fs.readFileSync(path.join(dir, n), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) || [];
+    if (!head) throw new Error(`guides/${n}: starts with a --- block holding title and summary`);
+    const { title, summary, link, printers = [] } = YAML.parse(head);
+    return { id: n.slice(0, -3), title, summary, link: link || title, printers, text: text.trim() };
+  });
+}
+
 /** Commits that touched a path, newest first. Empty outside a git checkout or in a shallow clone. */
 export function gitHistory(p, limit = 50) {
   try {

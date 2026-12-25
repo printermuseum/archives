@@ -108,9 +108,15 @@ electronics_note: "It has a camera in the chamber, a HEPA and carbon filter, and
 firmware:
   mainboard:
     name: Klipper
+    version: 1.3.56
     confidence: sourced
-    sources: [ page-ht90, downloads-prusa ]
-    note: "Prusa's download page lists firmware 1.3.56, dated 4 June 2026."
+    sources:
+      - page-ht90
+      - downloads-prusa
+      - downloads-fw
+    note: 'Prusa''s download page lists firmware 1.3.56, dated 4 June 2026. First version found: 1.3.56, 2026-06-04. Latest
+      or last: 1.3.56, 2026-06-04. No end of support date was found.'
+    rollback_file: firmware-latest
 model: { status: wanted }
 sources:
   - id: blog-ht90
@@ -149,3 +155,8 @@ sources:
     url: "https://help.prusa3d.com/downloads"
     kind: manufacturer
     note: "Firmware dates. Read 2026-12-24."
+  - id: downloads-fw
+    title: 'Prusa: Firmware & Downloads'
+    url: https://help.prusa3d.com/downloads
+    kind: manufacturer
+    note: Version lists. Read 2026-12-25.

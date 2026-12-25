@@ -1,0 +1,93 @@
+id: f370
+brand: stratasys
+name: F370
+summary: 'The largest F123 printer: 356 × 254 × 356 mm, four spools, and an Insight licence as well as GrabCAD Print.
+  A carbon-fibre version, F370 CR, came later.'
+released:
+  value: 2017-02
+  display: February 2017 (shipping from late March)
+  confidence: sourced
+  sources:
+  - pr-f123
+variants:
+- id: cr
+  name: F370 CR
+  differences: Version for carbon-fibre filled materials
+  sources:
+  - f123-site
+  - lifecycle
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The site preparation guide speaks of a servo and belt driven XY gantry. The oven has a build tray
+  that moves in Z.
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 356
+      y: 254
+      z: 356
+    display: 356 × 254 × 356 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - f123-site
+  layer_height:
+    confidence: needs-source
+    note: Slice heights of 0.178, 0.254 and 0.33 mm are listed by material and tip. The full table was not read
+      per model.
+  weight:
+    value: 227
+    display: 227 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - f123-spec
+  footprint:
+    value: 1626 × 864 × 711 mm
+    confidence: sourced
+    sources:
+    - f123-spec
+  filament:
+    confidence: needs-source
+    note: The filament comes in Stratasys cartridges or spools. The diameter was not on the pages read.
+  extruder:
+    value: Two model and two support spools with changeover
+    confidence: sourced
+    sources:
+    - f123-spec
+  connectivity:
+    value: Ethernet, Wi-Fi ready and USB stick
+    confidence: sourced
+    sources:
+    - f123-spec
+    - f123-site
+workflow:
+- step: Slicer
+  text: GrabCAD Print, a free download from Stratasys, makes CMB files.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: pr-f123
+  title: 'Stratasys: the F123 Series'
+  url: https://investors.stratasys.com/news-events/press-releases/detail/379/x
+  kind: manufacturer
+  date: '2017-02-06'
+  note: Read 2026-12-25.
+- id: f123-site
+  title: 'Stratasys: F123 Series site preparation guide'
+  url: https://support.stratasys.com/-/preview-pdf/public1/fdm-technical-resources/printers/f123-series/f123-series-site-preparation-guide---english.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: f123-spec
+  title: 'Stratasys: F120 and F123 Series spec sheet'
+  url: https://support.stratasys.com/-/preview-pdf/public1/products/fdm/f123-series/f120-and-f123-series---spec-sheet/f120-and-f123-series---en-fdm-spec-sheet.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
