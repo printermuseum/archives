@@ -1,0 +1,91 @@
+id: delta-pi
+brand: makershop
+name: Delta-Pi
+aliases:
+  - DeltaPi
+tagline: Delta with rollers on square steel tubes, 2013
+summary: An open delta printer by Mike Paauwe in the style of the Rostock, with no parts taken from it. Its carriages run
+  on the corners of square stainless tubes, on small bearings held by a printed spring. The wires go through the tubes.
+  A prototype was built and printed.
+released:
+  value: 2013-01
+  display: January 2013 (first wiki page)
+  confidence: sourced
+  sources:
+    - wiki
+  note: The wiki article begins on 27 January 2013.
+price:
+  confidence: needs-source
+  note: Not given in the sources listed on this page.
+built_on:
+  relation: derived
+  name: Johann Rocholl's Rostock
+  machine: kossel/rostock
+  note: In layout only. The designer reused no parts.
+  sources:
+    - wiki
+kinematics: delta
+frame: Three square stainless-steel tubes, 19 or 20 mm, between two boards
+key_facts:
+  - value: '30'
+    label: small bearings in all
+  - value: 6 mm
+    label: carbon arms
+flags:
+  open_hardware: full
+  open_hardware_note: The wiki page says GPL. SolidWorks files are on GitHub.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not on the wiki page.
+  bed:
+    confidence: needs-source
+    note: The CAD has a part called HBP; the wiki page does not describe the bed.
+  bed_levelling:
+    value: By hand
+    confidence: sourced
+    sources:
+      - wiki
+    note: A probe was tried and dropped by January 2014.
+  nozzle:
+    confidence: needs-source
+    note: Not given in the sources listed on this page.
+  filament:
+    confidence: needs-source
+    note: Not on the wiki page.
+  extruder:
+    value: One, Bowden, after the Airtripper design
+    confidence: sourced
+    sources:
+      - wiki
+  hotend:
+    value: KISS hot end at first, E3D by January 2014
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not given in the sources listed on this page.
+  motion:
+    value: S2M or GT2 belts, 6 mm; ten 623ZZ bearings to each tower
+    confidence: sourced
+    sources:
+      - wiki
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    confidence: sourced
+    sources:
+      - wiki
+    note: Marlin at first, and again for a short time.
+model:
+  status: wanted
+  note: SolidWorks files of the whole machine are in the repository. There is no STEP file.
+sources:
+  - id: wiki
+    title: 'RepRap wiki: Delta-Pi'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Delta-Pi.md
+    kind: community
+    date: '2016-10-21'
+    note: Written by the designer. Revision of 21 October 2016. Read 2026-12-25.

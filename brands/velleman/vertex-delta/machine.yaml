@@ -1,0 +1,107 @@
+id: vertex-delta
+brand: velleman
+name: Vertex Delta
+aliases:
+  - K8800
+tagline: Delta in a part-built kit, 2018
+summary: Velleman's delta printer, sold as a "hybrid" kit that needs no soldering. It calibrates itself and corrects for
+  the bed, and it stops when the filament runs out. The CAD and the firmware are public.
+released:
+  value: 2018
+  display: '2018'
+  confidence: sourced
+  sources:
+    - show
+  note: Velleman showed it as new at a fair in the Netherlands on 7 and 8 March 2018.
+price:
+  value: 749
+  display: €749 (kit)
+  confidence: sourced
+  sources:
+    - shop19
+  note: August 2019.
+kinematics: delta
+frame: Not described on the maker's shop page
+key_facts:
+  - value: 200 × 225
+    label: print diameter and height, mm
+  - value: €749
+    label: kit
+  - value: 0.35 mm
+    label: nozzle
+flags:
+  open_hardware: full
+  open_hardware_note: The CAD of the parts is on GitHub under CC BY-NC-SA, which does not allow commercial use.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 225
+    display: 200 mm diameter × 225 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop19
+    note: x and y hold the diameter.
+  bed:
+    value: Round, 200 mm
+    confidence: sourced
+    sources:
+      - shop19
+  bed_levelling:
+    value: Automatic calibration and bed compensation
+    confidence: sourced
+    sources:
+      - shop19
+  nozzle:
+    value: 0.35
+    display: 0.35 mm, fits E3D
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop19
+  filament:
+    value: 1.75
+    display: 1.75 mm, with a run-out sensor
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop19
+  extruder:
+    value: One
+    confidence: needs-source
+    note: The number is not stated on the maker's shop page.
+  hotend:
+    confidence: needs-source
+    note: Not given in the sources listed on this page.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not given in the sources listed on this page.
+firmware:
+  mainboard:
+    name: The maker's own set, on GitHub
+    confidence: sourced
+    sources:
+      - shop19
+    note: '-'
+workflow:
+  - step: Slicer
+    text: Cura, or Repetier-Host with CuraEngine or Slic3r.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: shop19
+    title: 'Velleman: Vertex Delta in the shop'
+    url: https://web.archive.org/web/20190822234105/https://vertex3dprinter.eu/product/vertex-delta/
+    kind: manufacturer
+    date: '2019-08-22'
+    note: Read 2026-12-25.
+  - id: show
+    title: 'Velleman: Meet the new Vertex Delta at RapidPro 2018'
+    url: https://web.archive.org/web/20190822234456/https://vertex3dprinter.eu/meet-new-vertex-delta-rapidpro/
+    kind: manufacturer
+    date: '2018-02-28'
+    note: Read 2026-12-25.

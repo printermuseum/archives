@@ -2,38 +2,38 @@ id: k8200
 brand: velleman
 name: K8200
 aliases:
-  - 3D Printer K8200
+- 3D Printer K8200
 tagline: A 200 mm printer kit from an electronics shop brand, 2013
-summary: Velleman’s first 3D printer, a kit made of aluminium profiles. It has a heated bed of 200 × 200 mm, prints
-  200 mm high and takes 3 mm filament. The bed moves in both X and Y; the head only goes up and down. It went on sale
-  in 2013, also through the British shop chain Maplin. The design builds on RepRap and the Sanguinololu board.
+summary: Velleman’s first 3D printer, a kit made of aluminium profiles. It is the 3Drag by Futura Elettronica of Italy under
+  another name. It has a heated bed of 200 × 200 mm, prints 200 mm high and takes 3 mm filament. The bed moves in both X
+  and Y; the head only goes up and down. It went on sale in 2013, also through the British shop chain Maplin. The design
+  builds on RepRap and the Sanguinololu board.
 released:
-  value: 2013
-  display: '2013'
+  value: '2013-07-04'
+  display: 4 July 2013
   confidence: sourced
   sources:
-    - 3dpi-vk
-    - mk-vertex
-  note: Velleman took pre-orders in June 2013 and named July for delivery.
+  - vel
+  note: Date given in April 2013. The kit was shown on 23 April 2013.
 price:
   value: 699
   display: €699, recommended price for Europe
   unit: EUR
   confidence: sourced
   sources:
-    - vk-home
+  - vk-home
   note: Maplin sold it at £699.99 with tax; Velleman’s own pre-order price was £599 without tax.
 successor: vertex
 kinematics: other
 kinematics_note: The bed moves in X and Y. The head moves only in Z.
 frame: Aluminium profiles, 27.5 mm wide
 key_facts:
-  - value: 200 × 200 × 200
-    label: build volume, mm
-  - value: €699
-    label: as a kit
-  - value: 3 mm
-    label: filament
+- value: 200 × 200 × 200
+  label: build volume, mm
+- value: €699
+  label: as a kit
+- value: 3 mm
+  label: filament
 flags:
   open_hardware: partial
   open_hardware_note: The data sheet says that the hardware and firmware are open source and based on RepRap and Sanguinololu.
@@ -48,16 +48,16 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-      - vk-home
-      - vk-data
-      - 3dpi-vk
+    - vk-home
+    - vk-data
+    - 3dpi-vk
   bed:
     value: Heated
     confidence: sourced
     sources:
-      - vk-home
-      - vk-data
-      - vk-shop
+    - vk-home
+    - vk-data
+    - vk-shop
   bed_levelling:
     confidence: needs-source
     note: Not in the data sheet, on the product page or in the safety part of the manual.
@@ -67,27 +67,27 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-      - vk-data
-      - 3dpi-vk
+    - vk-data
+    - 3dpi-vk
   filament:
     value: 3
     display: 3 mm PLA or ABS
     unit: mm
     confidence: sourced
     sources:
-      - vk-home
-      - vk-data
-      - vk-shop
+    - vk-home
+    - vk-data
+    - vk-shop
   extruder:
     value: One, fixed to the Z axis
     confidence: sourced
     sources:
-      - mk-vertex
+    - mk-vertex
   hotend:
     value: Thermistor NTC 100K
     confidence: sourced
     sources:
-      - 3dpi-vk
+    - 3dpi-vk
     note: The make of the hot end is not named in the sources read.
   max_hotend_temp:
     value: 270
@@ -95,124 +95,154 @@ specs:
     unit: °C
     confidence: sourced
     sources:
-      - vk-man
+    - vk-man
   max_bed_temp:
     value: 60
     display: 60 °C
     unit: °C
     confidence: sourced
     sources:
-      - vk-man
+    - vk-man
   max_speed:
     value: 150–300 mm/s, by object; 120 mm/s typical
     unit: mm/s
     confidence: sourced
     sources:
-      - vk-data
-      - 3dpi-vk
+    - vk-data
+    - 3dpi-vk
   layer_height:
     value: 0.20–0.25 mm
     unit: mm
     confidence: sourced
     sources:
-      - vk-data
-      - 3dpi-vk
+    - vk-data
+    - 3dpi-vk
   weight:
     value: 8.7
     display: 8.7 kg with the power supply
     unit: kg
     confidence: sourced
     sources:
-      - vk-data
+    - vk-data
   footprint:
     value: 600 × 450 × 600 mm
     confidence: sourced
     sources:
-      - vk-data
+    - vk-data
   connectivity:
     value: USB; the printer needs a computer
     confidence: sourced
     sources:
-      - vk-data
-      - 3dpi-vk
+    - vk-data
+    - 3dpi-vk
 electronics:
   mainboard:
     value: Velleman’s own board, derived from the Sanguinololu
     confidence: sourced
     sources:
-      - vk-data
-      - 3dpi-vk
+    - vk-data
+    - 3dpi-vk
   motion:
     value: Four NEMA 17 motors, 8 and 10 mm linear ball bearings
     confidence: sourced
     sources:
-      - vk-data
-      - 3dpi-vk
+    - vk-data
+    - 3dpi-vk
   psu:
     confidence: disputed
     values:
-      - value: 12 V, 3 A at most
-        display: 12 V, 3 A at most
-        sources:
-          - vk-data
-          - 3dpi-vk
-      - value: 15 V DC
-        display: 15 V DC
-        sources:
-          - vk-man
+    - value: 12 V, 3 A at most
+      display: 12 V, 3 A at most
+      sources:
+      - vk-data
+      - 3dpi-vk
+    - value: 15 V DC
+      display: 15 V DC
+      sources:
+      - vk-man
   usb:
     value: FTDI USB to serial
     confidence: sourced
     sources:
-      - vk-data
-      - 3dpi-vk
+    - vk-data
+    - 3dpi-vk
+  display:
+    value: None; the VM8201 as an extra
+    confidence: sourced
+    sources:
+    - wiki
 firmware:
   mainboard:
     name: RepRap-compatible firmware from Velleman
     confidence: sourced
     sources:
-      - vk-data
+    - vk-data
     note: The sheet does not name it. The firmware itself was not read.
 workflow:
-  - step: Slicing and printing
-    text: Repetier 0.84 or later on a computer joined by USB.
-    alive: true
+- step: Slicing and printing
+  text: Repetier 0.84 or later on a computer joined by USB.
+  alive: true
 model:
   status: wanted
 sources:
-  - id: vk-home
-    title: 'k8200.eu: the K8200 page before launch (archived)'
-    url: https://web.archive.org/web/20130427025410/http://www.k8200.eu:80/
-    kind: manufacturer
-    date: '2013-04-27'
-    note: Read 2026-12-25.
-  - id: vk-data
-    title: 'velleman.eu: K8200 data sheet, German (archived)'
-    url: https://web.archive.org/web/20130919020244/http://www.velleman.eu:80/downloads/0/infosheets/datasheet_k8200_d.pdf
-    kind: manufacturer
-    date: 2012-05
-    note: The sheet prints “Mai 2012” as its date; it was archived on 19 September 2013. The other languages in the
-      archive are damaged files. Read 2026-12-25.
-  - id: vk-man
-    title: 'Velleman: K8200 user manual, safety part'
-    url: https://cdn.velleman.eu/downloads/0/user/usermanual_k8200.pdf?id=412554&lang=en
-    kind: manufacturer
-    note: The product page on velleman.eu leads to this file. Read 2026-12-25.
-  - id: vk-shop
-    title: 'velleman.eu: K8200 product page (archived)'
-    url: https://web.archive.org/web/20260410085124/https://www.velleman.eu/products/view/3d-printer-k8200/?id=412554&country=us&lang=en
-    kind: manufacturer
-    date: '2026-04-10'
-    note: Read 2026-12-25.
-  - id: 3dpi-vk
-    title: '3D Printing Industry: Velleman and Maplin swoop into the 3D printer space'
-    url: https://3dprintingindustry.com/news/velleman-maplin-swoop-into-the-3d-printer-space-13268/
-    kind: review
-    date: '2013-06-20'
-    note: Read 2026-12-25.
-  - id: mk-vertex
-    title: 'Make: Velleman Vertex 3D printer kit, two extruders, solid value'
-    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/velleman-vertex-3d-printer-kit-two-extruders-solid-value/
-    kind: review
-    date: '2015-11-05'
-    note: Read 2026-12-25.
+- id: vk-home
+  title: 'k8200.eu: the K8200 page before launch (archived)'
+  url: https://web.archive.org/web/20130427025410/http://www.k8200.eu:80/
+  kind: manufacturer
+  date: '2013-04-27'
+  note: Read 2026-12-25.
+- id: vk-data
+  title: 'velleman.eu: K8200 data sheet, German (archived)'
+  url: https://web.archive.org/web/20130919020244/http://www.velleman.eu:80/downloads/0/infosheets/datasheet_k8200_d.pdf
+  kind: manufacturer
+  date: 2012-05
+  note: The sheet prints “Mai 2012” as its date; it was archived on 19 September 2013. The other languages in the archive
+    are damaged files. Read 2026-12-25.
+- id: vk-man
+  title: 'Velleman: K8200 user manual, safety part'
+  url: https://cdn.velleman.eu/downloads/0/user/usermanual_k8200.pdf?id=412554&lang=en
+  kind: manufacturer
+  note: The product page on velleman.eu leads to this file. Read 2026-12-25.
+- id: vk-shop
+  title: 'velleman.eu: K8200 product page (archived)'
+  url: https://web.archive.org/web/20260410085124/https://www.velleman.eu/products/view/3d-printer-k8200/?id=412554&country=us&lang=en
+  kind: manufacturer
+  date: '2026-04-10'
+  note: Read 2026-12-25.
+- id: 3dpi-vk
+  title: '3D Printing Industry: Velleman and Maplin swoop into the 3D printer space'
+  url: https://3dprintingindustry.com/news/velleman-maplin-swoop-into-the-3d-printer-space-13268/
+  kind: review
+  date: '2013-06-20'
+  note: Read 2026-12-25.
+- id: mk-vertex
+  title: 'Make: Velleman Vertex 3D printer kit, two extruders, solid value'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/velleman-vertex-3d-printer-kit-two-extruders-solid-value/
+  kind: review
+  date: '2015-11-05'
+  note: Read 2026-12-25.
+- id: vel
+  title: '3ders.org: Conrad store now sells 3D printer for less than 700 Euro'
+  url: http://www.3ders.org/articles/20130430-conrad-online-store-now-sells-velleman-3d-printer-kit.html
+  kind: review
+  date: '2013-04-30'
+  note: Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: 3drag'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/3drag.md
+  kind: community
+  date: '2022-05-02'
+  note: Our copy, revision 189590. Written by the designer. Read 25 December 2026.
+- id: kit
+  title: '3ders.org: 3Drag 3D printer kit'
+  url: http://www.3ders.org/articles/20130408-3drag-3d-printer-kit.html
+  kind: review
+  date: '2013-04-08'
+  note: Read 25 December 2026.
+built_on:
+  relation: rebrand
+  name: Futura Elettronica 3Drag
+  machine: futura-elettronica/3drag
+  note: The 3Drag page says the kit was also marketed by Velleman as the K8200.
+  sources:
+  - wiki

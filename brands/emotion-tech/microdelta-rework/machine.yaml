@@ -1,0 +1,211 @@
+id: microdelta-rework
+brand: emotion-tech
+name: MicroDelta Rework
+tagline: Steel delta kit with a 32-bit board, 2016
+summary: The successor of the µDelta. Two blocks of folded stainless steel replace the acrylic, and the arms and carriages
+  are injection-moulded. eMotion Tech designed its 32-bit eMotronic board for it. A removable sensor lets it calibrate itself.
+released:
+  value: 2016-11
+  display: by November 2016
+  confidence: sourced
+  sources:
+    - home1611
+  note: On the shop's home page on 5 November 2016, and not there on 5 June 2016.
+price:
+  value: 400
+  display: €400 (kit), with tax
+  confidence: sourced
+  sources:
+    - home1612
+    - shop18
+    - page20
+  note: December 2016 to September 2020. €600 ready-built in August 2020.
+variants:
+  - id: heated-bed
+    name: Heated bed
+    differences: Option, €40.
+    sources:
+      - shop18
+      - page20
+  - id: screen
+    name: Graphic screen
+    differences: 128 × 64 pixels with a card slot. Option, €40.
+    sources:
+      - shop18
+      - page20
+  - id: led
+    name: LED light
+    differences: Option, €10 in January 2018.
+    sources:
+      - shop18
+  - id: assembled
+    name: Ready-built
+    differences: €600 in August 2020.
+    sources:
+      - built20
+predecessor: udelta
+kinematics: delta
+frame: Two blocks of folded stainless steel, joined by 10 mm chromed rods
+key_facts:
+  - value: 150 × 200
+    label: print diameter and height, mm
+  - value: €400
+    label: kit
+  - value: 96 MHz
+    label: 32-bit board
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 200
+    display: 150 mm diameter × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page20
+    note: The bed is round. x and y hold its diameter.
+  bed:
+    value: Not heated; heated bed as an option
+    confidence: sourced
+    sources:
+      - page20
+  bed_levelling:
+    value: Automatic calibration, with a sensor fitted for the purpose
+    confidence: sourced
+    sources:
+      - page20
+      - manual
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page20
+  extruder:
+    value: One, away from the head, with an all-aluminium drive
+    confidence: sourced
+    sources:
+      - page20
+  hotend:
+    value: Hexagon
+    confidence: sourced
+    sources:
+      - manual
+  max_hotend_temp:
+    value: 270
+    display: 270 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - manual
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 100
+        display: 100 °C
+        sources:
+          - page20
+        note: In the description.
+      - value: 110
+        display: 110 °C
+        sources:
+          - page20
+        note: In the specification table.
+    note: For the optional heated bed. The maker gives both on one page.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.1–0.4 mm
+        sources:
+          - manual
+      - value: 0.1–0.35 mm
+        sources:
+          - page20
+  footprint:
+    value: 261 × 285 mm, 530 mm tall
+    confidence: sourced
+    sources:
+      - page20
+electronics:
+  mainboard:
+    value: eMotronic, 32-bit, 96 MHz
+    confidence: sourced
+    sources:
+      - manual
+      - page20
+  display:
+    value: None as standard; graphic screen as an option
+    confidence: sourced
+    sources:
+      - page20
+  probe:
+    value: Removable levelling sensor
+    confidence: sourced
+    sources:
+      - manual
+  motion:
+    value: Belts, NEMA 17 motors, moulded arms, plain bearings on 10 mm rods
+    confidence: sourced
+    sources:
+      - page20
+      - manual
+  psu:
+    value: 24 V, 150 W
+    confidence: sourced
+    sources:
+      - manual
+workflow:
+  - step: Slicer
+    text: Repetier-Host, with a plugin from the maker.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: home1611
+    title: Reprap-France home page
+    url: https://web.archive.org/web/20161105005657/https://www.reprap-france.com/
+    kind: manufacturer
+    date: '2016-11-05'
+    note: Compared with the copy of 5 June 2016, https://web.archive.org/web/20160605182517/http://www.reprap-france.com/.
+      Read 2026-12-25.
+  - id: home1612
+    title: Reprap-France home page
+    url: https://web.archive.org/web/20161216134715/https://www.reprap-france.com/
+    kind: manufacturer
+    date: '2016-12-16'
+    note: Read 2026-12-25.
+  - id: shop18
+    title: 'Reprap-France: MicroDelta Rework'
+    url: https://web.archive.org/web/20180123174231/https://www.reprap-france.com/produit/1234568619-imprimante-3d-microdelta-rework
+    kind: manufacturer
+    date: '2018-01-23'
+    note: Read 2026-12-25.
+  - id: page20
+    title: 'eMotion Tech: MicroDelta Rework kit'
+    url: https://web.archive.org/web/20200924215211/https://www.emotion-tech.com/imprimante-3d-microdelta-rework-en-kit
+    kind: manufacturer
+    date: '2020-09-24'
+    note: Read 2026-12-25.
+  - id: built20
+    title: 'eMotion Tech: MicroDelta Rework, ready-built'
+    url: https://web.archive.org/web/20200808234007/https://www.emotion-tech.com/imprimante-3d-microdelta-rework-plugplay
+    kind: manufacturer
+    date: '2020-08-08'
+    note: Read 2026-12-25.
+  - id: manual
+    title: 'eMotion Tech: MicroDelta Rework assembly instructions, version 1.6.30'
+    url: https://data.emotion-tech.com/files/microdelta_rework/technical/Documentation%20-%20User%20guide/MicroDelta%20Rework_KIT_Assembly%20instructions.pdf
+    kind: manufacturer
+    date: '2018-03-05'
+    note: Read 2026-12-25.

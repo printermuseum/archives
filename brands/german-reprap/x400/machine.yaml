@@ -1,0 +1,208 @@
+id: x400
+brand: german-reprap
+name: X400
+aliases:
+  - PRotos X400
+  - X400 CE
+  - X400 CE PRO
+  - X400 PRO
+tagline: Large kit that became a factory machine, 2012
+summary: A large printer with a 400 mm square bed. It first came as a kit, the PRotos X400, and from April 2013 also ready-built
+  as the X400 CE. One trapezoid screw drives the Z axis, and the electronics follow RepRap. The CE PRO of 2014 adds a heated
+  bed, two extruders and a screen.
+released:
+  value: 2012-12
+  display: by December 2012
+  confidence: sourced
+  sources:
+    - taipei
+  note: The maker showed a print from it in a blog post whose address carries the date 6 December 2012.
+price:
+  value: 2258.62
+  display: €2,258.62 (kit), with tax
+  confidence: sourced
+  sources:
+    - kit
+  note: August 2013. The X400 CE was €5,710.81 in March 2014.
+variants:
+  - id: kit
+    name: X400 kit
+    differences: All mechanical and electronic parts, with one direct-drive extruder.
+    sources:
+      - kit
+  - id: ce
+    name: X400 CE
+    differences: Ready-built, with an acrylic case.
+    sources:
+      - ce
+  - id: ce-pro
+    name: X400 CE PRO
+    differences: Ready-built, with heated bed, two extruders (0.3 and 0.5 mm nozzles) and LCD.
+    sources:
+      - pro
+kinematics: other
+kinematics_note: The maker's pages do not say how X and Y move. The rods of the X axis stand one above the other, and one
+  trapezoid screw drives Z.
+frame: Large open frame; acrylic case on the CE
+key_facts:
+  - value: 400 × 400 × 350
+    label: build volume, mm
+  - value: €2,258.62
+    label: kit
+  - value: 40 kg
+    label: weight
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 400
+          y: 400
+          z: 350
+        display: 400 × 400 × 350 mm
+        sources:
+          - kit
+          - ce
+          - pro
+      - value:
+          x: 390
+          y: 400
+          z: 330
+        display: 390 × 400 × 330 mm
+        sources:
+          - table
+        note: X400 PRO, September 2015.
+    note: The later figure is for the X400 PRO with two extruders.
+  bed:
+    value: Heated bed as an option; standard on the CE PRO
+    confidence: sourced
+    sources:
+      - ce
+      - pro
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - pro
+      - table
+    note: The CE PRO has a second one of 0.3 mm.
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - pro
+      - table
+  extruder:
+    value: One direct drive, second as an option; two on the CE PRO
+    confidence: sourced
+    sources:
+      - kit
+      - pro
+  hotend:
+    confidence: needs-source
+    note: Not given in the sources listed on this page.
+  max_speed:
+    value: 150
+    display: 10–150 mm/s printing; 300 mm/s travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - table
+  layer_height:
+    value: 0.1 mm
+    confidence: sourced
+    sources:
+      - kit
+      - ce
+      - table
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 40
+        display: 40 kg
+        sources:
+          - ce
+          - pro
+        note: '2014.'
+      - value: 55
+        display: about 55 kg
+        sources:
+          - table
+        note: X400 PRO, September 2015.
+  footprint:
+    value: 660 × 660 mm, 770 mm tall
+    confidence: sourced
+    sources:
+      - ce
+      - pro
+    note: The comparison table of 2015 gives 700 × 700 × 700 mm for the X400 PRO.
+electronics:
+  mainboard:
+    value: Electronics that work with RepRap software
+    confidence: sourced
+    sources:
+      - kit
+      - ce
+  display:
+    value: LCD as an option; standard on the CE PRO
+    confidence: sourced
+    sources:
+      - ce
+      - pro
+  motion:
+    value: Trapezoid screw on Z, hardened rods
+    confidence: sourced
+    sources:
+      - kit
+      - ce
+firmware:
+  mainboard:
+    name: Repetier, one set-up for each choice of extruder and bed
+    confidence: sourced
+    sources:
+      - list
+model:
+  status: wanted
+sources:
+  - id: taipei
+    title: 'German RepRap: X400 prints Taipei 101'
+    url: https://web.archive.org/web/20140831151414/https://www.germanreprap.com/de/news/blog/20121206-X400-druckt-Taipei-101
+    kind: manufacturer
+    date: '2012-12-06'
+    note: Read 2026-12-25.
+  - id: kit
+    title: 'German RepRap shop: X400 kit'
+    url: https://web.archive.org/web/20130806042232/https://shop.germanreprap.com/de/X4001
+    kind: manufacturer
+    date: '2013-08-06'
+    note: Read 2026-12-25.
+  - id: ce
+    title: 'German RepRap shop: X400 CE'
+    url: https://web.archive.org/web/20140328025412/https://shop.germanreprap.com/de/X400-CE
+    kind: manufacturer
+    date: '2014-03-28'
+    note: Read 2026-12-25.
+  - id: pro
+    title: 'German RepRap shop: X400 CE PRO'
+    url: https://web.archive.org/web/20140715035031/https://shop.germanreprap.com/de/X400-CE-PRO-Edition
+    kind: manufacturer
+    date: '2014-07-15'
+    note: Read 2026-12-25.
+  - id: table
+    title: 'German RepRap: comparison of printers'
+    url: https://web.archive.org/web/20150911225411/https://www.germanreprap.com/3d-druckervergleich/
+    kind: manufacturer
+    date: '2015-09-11'
+    note: Read 2026-12-25.
+  - id: list
+    title: 'German RepRap: X400 firmware, single extruder with heated bed (ZIP)'
+    url: https://web.archive.org/web/20140702210539/https://www.germanreprap.com/content/06-support/04-firmware/Repetier_X400_single-DD2_HB_beta.zip
+    kind: manufacturer
+    date: '2014-07-02'
+    note: Name of the file only. It was not opened. Read 2026-12-25.

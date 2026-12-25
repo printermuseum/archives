@@ -1,0 +1,103 @@
+id: cossel
+brand: cdaringe
+name: cOssel
+aliases:
+  - COssel
+tagline: A large Kossel on 20 mm extrusion with open rails, 2013
+summary: A large delta printer by cdaringe, based on Johann Rocholl's Kossel. It uses thicker 20 mm extrusion, wheels on
+  OpenRail in place of linear rails, and by default two print heads and a heated bed. The designer has marked it as no longer
+  looked after.
+released:
+  value: 2013-06
+  display: June 2013 (first wiki page)
+  confidence: sourced
+  sources:
+    - wiki
+  note: The wiki article begins on 29 June 2013.
+price:
+  confidence: needs-source
+  note: Not given in the sources listed on this page.
+built_on:
+  relation: derived
+  name: Johann Rocholl's Kossel
+  machine: kossel/mini-kossel
+  note: Our page is for the Mini Kossel.
+  sources:
+    - wiki
+    - repo
+kinematics: delta
+frame: 20 × 20 mm aluminium extrusion with printed corners
+key_facts:
+  - value: 20 × 20 mm
+    label: frame extrusion
+  - value: '2'
+    label: print heads by default
+  - value: 800 mm
+    label: length of the uprights
+flags:
+  open_hardware: full
+  open_hardware_note: The wiki page says GPL. The repository has STEP and STL files.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The wiki page and the readme give no print size.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+      - wiki
+  bed_levelling:
+    value: Infrared probe, experimental
+    confidence: sourced
+    sources:
+      - wiki
+    note: The designer says the sensors were not repeatable enough to use.
+  nozzle:
+    confidence: needs-source
+    note: Not on the wiki page.
+  filament:
+    confidence: needs-source
+    note: Not on the wiki page.
+  extruder:
+    value: Two, Bowden, for geared motors
+    confidence: sourced
+    sources:
+      - wiki
+  hotend:
+    value: Two on one platform, with a fan
+    confidence: sourced
+    sources:
+      - wiki
+  homing:
+    value: Optical end stops
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: RAMPS
+    confidence: sourced
+    sources:
+      - repo
+    note: 'From the file names: the repository has a bracket for a RAMPS board. The firmware file was not opened.'
+  motion:
+    value: GT2 belts; carriages with wheels on 700 mm OpenRail; NEMA 17 motors
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+  note: The repository has a STEP file of the whole machine, cad/assembly.STEP.
+sources:
+  - id: wiki
+    title: 'RepRap wiki: COssel'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/COssel.md
+    kind: community
+    date: '2018-01-21'
+    note: Written by the designer. Revision of 21 January 2018. Read 2026-12-25.
+  - id: repo
+    title: 'GitHub: cdaringe/cOssel'
+    url: https://github.com/cdaringe/cOssel/tree/726dbcfa1f85f9809751726ca3ce6595cbc5dde6
+    kind: source-code
+    date: '2014-12-29'
+    note: Readme and file list only. Read 2026-12-25.
