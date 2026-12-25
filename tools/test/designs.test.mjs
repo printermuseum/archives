@@ -68,7 +68,9 @@ test('accessories: a group is required there and not allowed elsewhere, and soft
   const part = (kind, over) => [{ kind, maker: 'x', file: `parts/${kind}/x.yaml`, data: { maker: 'X', sources: [{ id: 'a', title: 'Abc', kind: 'community' }], parts: [{ id: 'one', name: 'One', summary: 's', sources: ['a'], ...over }] } }];
   const msgs = (files) => partProblems(files, new Set()).map((x) => x.msg);
   assert.ok(msgs(part('accessories', {})).some((m) => /needs a group/.test(m)));
-  assert.ok(msgs(part('hotends', { group: 'other' })).some((m) => /accessories only/.test(m)));
+  assert.ok(msgs(part('hotends', { group: 'other' })).some((m) => /does not belong to hotends/.test(m)));
+  assert.ok(msgs(part('boards', { group: 'probes' })).some((m) => /does not belong to boards/.test(m)));
+  assert.ok(!msgs(part('boards', { group: 'add-ons' })).some((m) => /does not belong/.test(m)));
   const software = [{ name: 'App', url: 'https://example.org/', by: 'community', state: 'old' }];
   const api = buildApi({ history: false, designs: null, partFiles: part('accessories', { group: 'probes', software }) });
   assert.deepEqual(checkApi(api.files), []);
