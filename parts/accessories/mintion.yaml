@@ -2,9 +2,8 @@ maker: Mintion
 parts:
 - id: beagle-camera
   name: Mintion Beagle Camera
-  group: remote-control
-  summary: A camera that connects to a printer by USB, controls it over Wi-Fi and makes timelapses without a separate
-    computer.
+  group: cameras
+  summary: A camera that connects to a printer by USB, controls it over Wi-Fi and makes timelapses without a separate computer.
   aliases:
   - Beagleprint
   known_by: '2022-07-15'
@@ -21,6 +20,19 @@ parts:
   sources:
   - make-beagle
   - 3dpi-beagle
+- id: nozzle-camera
+  name: Mintion Nozzle Camera
+  group: cameras
+  summary: A nozzle camera sold by Mintion, the maker of the Beagle camera; Obico named it as a partner nozzle camera.
+  known_by: '2026-12-25'
+  facts:
+  - label: Use
+    value: Close view of the nozzle, for Obico first-layer checks
+    sources:
+    - obico-nozzle
+  note: No specification was read from the maker.
+  sources:
+  - obico-nozzle
 sources:
 - id: make-beagle
   title: 'Make: Review: Beagleprint Camera and Control System'
@@ -34,3 +46,8 @@ sources:
   kind: review
   date: '2023-04-06'
   note: Read 2026-12-25.
+- id: obico-nozzle
+  title: 'Obico: how to install a nozzle camera'
+  url: https://www.obico.io/docs/user-guides/first_layer_ai/nozzle-camera-printer-installation/
+  kind: community
+  note: The guide is marked deprecated. Read 2026-12-25.

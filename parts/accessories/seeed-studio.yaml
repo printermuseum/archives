@@ -1,0 +1,57 @@
+maker: Seeed Studio
+parts:
+- id: xiao-esp32s3-sense
+  name: Seeed Studio XIAO ESP32S3 Sense
+  group: cameras
+  summary: A thumb-sized ESP32-S3 board with a plug-on camera and microphone board, small enough for a toolhead
+    or frame camera.
+  known_by: '2026-12-25'
+  released_note: Date the Prusa firmware list was read; the board is older.
+  facts:
+  - label: Processor
+    value: ESP32-S3R8, dual core, up to 240 MHz
+    sources:
+    - seeed-s3
+  - label: Camera
+    value: Detachable; OV2640 at first, then OV3660, now OV5640 fixed focus
+    sources:
+    - seeed-s3
+  - label: Network
+    value: 2.4 GHz Wi-Fi and Bluetooth LE 5.0
+    sources:
+    - seeed-s3
+  software:
+  - name: Prusa-Firmware-ESP32-Cam
+    url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+    by: community
+    state: works
+    note: Prusa firmware that turns the board into a Prusa Connect camera. Full support. Last change 2026-12-16.
+  open: partial
+  files:
+  - title: Sense V1.51 schematic and board files
+    url: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3-Sense_V1.51_SCH&PCB_260611.zip
+    note: 6.0 MB
+  - title: Sense V1.51 schematic (PDF)
+    url: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_V1.51_SCH_260611.pdf
+    note: 5.4 MB
+  - title: 3D model of the Sense board
+    url: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip
+    note: 8.8 MB
+  - title: Housing top STEP
+    url: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp
+  - title: Housing bottom STEP
+    url: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp
+  sources:
+  - seeed-s3
+  - gh-prusaesp
+sources:
+- id: seeed-s3
+  title: 'Seeed Studio wiki: XIAO ESP32-S3 series'
+  url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-prusaesp
+  title: 'GitHub: prusa3d/Prusa-Firmware-ESP32-Cam'
+  url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+  kind: source-code
+  note: Read 2026-12-25.

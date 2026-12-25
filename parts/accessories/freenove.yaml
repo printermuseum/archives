@@ -1,0 +1,74 @@
+maker: Freenove
+parts:
+- id: esp32-wrover-cam
+  name: Freenove ESP32-WROVER camera board
+  group: cameras
+  summary: An ESP32 development board with a camera, one of the boards the Prusa camera firmware supports.
+  known_by: '2021-06-22'
+  released_note: Date of the maker repository.
+  facts:
+  - label: Model
+    value: FNK0060
+    sources:
+    - gh-fnwrover
+  - label: Firmware support
+    value: Full in the Prusa firmware, no card
+    sources:
+    - gh-prusaesp
+  software:
+  - name: Prusa-Firmware-ESP32-Cam
+    url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+    by: community
+    state: works
+    note: Prusa firmware that turns the board into a Prusa Connect camera. Full support. Last change 2026-12-16.
+  files:
+  - title: Maker repository
+    url: https://github.com/Freenove/Freenove_ESP32_WROVER_Board
+    note: about 250 MB
+  sources:
+  - gh-fnwrover
+  - gh-prusaesp
+- id: esp32-s3-wroom-cam
+  name: Freenove ESP32-S3-WROOM camera board
+  group: cameras
+  summary: The ESP32-S3 version of the Freenove camera board.
+  known_by: '2022-11-10'
+  released_note: Date of the maker repository.
+  facts:
+  - label: Model
+    value: FNK0085
+    sources:
+    - gh-fns3
+  - label: Firmware support
+    value: Full in the Prusa firmware, with stream and card
+    sources:
+    - gh-prusaesp
+  software:
+  - name: Prusa-Firmware-ESP32-Cam
+    url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+    by: community
+    state: works
+    note: Prusa firmware that turns the board into a Prusa Connect camera. Full support. Last change 2026-12-16.
+  files:
+  - title: Maker repository
+    url: https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board
+    note: about 310 MB
+  sources:
+  - gh-fns3
+  - gh-prusaesp
+sources:
+- id: gh-fnwrover
+  title: 'GitHub: Freenove/Freenove_ESP32_WROVER_Board'
+  url: https://github.com/Freenove/Freenove_ESP32_WROVER_Board
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-prusaesp
+  title: 'GitHub: prusa3d/Prusa-Firmware-ESP32-Cam'
+  url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-fns3
+  title: 'GitHub: Freenove/Freenove_ESP32_S3_WROOM_Board'
+  url: https://github.com/Freenove/Freenove_ESP32_S3_WROOM_Board
+  kind: source-code
+  note: Read 2026-12-25.

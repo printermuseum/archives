@@ -1,0 +1,144 @@
+maker: Community designs
+parts:
+- id: endoscope-nozzle-cam
+  name: Endoscope nozzle cameras (home-made)
+  group: cameras
+  summary: Owners cut open cheap USB inspection cameras, refocus them and clip them beside the nozzle. This came
+    before nozzle cameras were sold ready made.
+  known_by: '2021-01-23'
+  released_note: Date of the CNC Kitchen article, which says the idea came from an earlier one on a Voron by chilicoke.
+  facts:
+  - label: Problem
+    value: Most USB endoscopes focus at 5 to 10 cm, so the lens has to be adjusted
+    sources:
+    - cnck
+  - label: Lights
+    value: Often extra white LEDs wired to the hotend fan supply
+    sources:
+    - cnck
+  - label: Camera
+    value: One used by CNC Kitchen was sold as 1080p but gave 640x480
+    sources:
+    - cnck
+  - label: Common size
+    value: 7 mm camera in a changed fan duct on a Prusa MK3S+
+    sources:
+    - had-mk3duct
+  sources:
+  - cnck
+  - apalrd
+  - had-mk3duct
+  - had-endo
+  - obico-nozzle
+- id: c270-conversion
+  name: Logitech C270 arm conversion (Luc Eeckelaert)
+  group: cameras
+  summary: A printed jointed arm that rehouses a C270 so it can be placed freely by the printer.
+  designer: Luc Eeckelaert
+  known_by: '2018-09-04'
+  based_on:
+  - name: Logitech C270
+    part: logitech/c270
+    sources:
+    - had-c270
+  facts:
+  - label: Hardware
+    value: M3x20 screws and nuts join the arm segments
+    sources:
+    - had-c270
+  note: The files are on a model site that was not opened.
+  sources:
+  - had-c270
+- id: voronusers-camera-mounts
+  name: Camera mounts in VoronUsers
+  group: cameras
+  summary: Owner-made camera mounts for Voron printers, kept with their STL and often CAD files in the VoronUsers
+    repository.
+  known_by: '2026-12-25'
+  facts:
+  - label: Cameras covered
+    value: Raspberry Pi camera, Pi Zero with camera, Logitech C92x, Creality, Wansview, Electreeks and other USB
+      cameras
+    sources:
+    - gh-voronusers
+  open: partial
+  files:
+  - title: 'johanncc: Raspberry Pi camera mount'
+    url: https://github.com/VoronDesign/VoronUsers/tree/8e5067f4f6457da8a552983dd210ec48c40be2ca/printer_mods/johanncc/Raspberry_Pi_Camera_Mount
+  - title: 'PsychoShaft: C92x mount'
+    url: https://github.com/VoronDesign/VoronUsers/tree/8e5067f4f6457da8a552983dd210ec48c40be2ca/printer_mods/PsychoShaft/C92X_PsycHoShafts_Mount
+  - title: 'chri.kai.in: Angry CAM USB'
+    url: https://github.com/VoronDesign/VoronUsers/tree/8e5067f4f6457da8a552983dd210ec48c40be2ca/printer_mods/chri.kai.in/Angry_CAM_USB
+  - title: 'Nomsplease: V0 Pi Zero camera mount'
+    url: https://github.com/VoronDesign/VoronUsers/tree/8e5067f4f6457da8a552983dd210ec48c40be2ca/printer_mods/Nomsplease/V0_pi_zero_camera_mount
+  - title: 'Takuya: USB camera mount'
+    url: https://github.com/VoronDesign/VoronUsers/tree/8e5067f4f6457da8a552983dd210ec48c40be2ca/printer_mods/Takuya/USBCameraMount
+  sources:
+  - gh-voronusers
+- id: prusacam-trigger
+  name: PrusaCAM timelapse trigger
+  group: cameras
+  summary: The printer itself triggers a phone camera over Bluetooth to take timelapse frames.
+  designer: ridercz
+  known_by: '2019-02-28'
+  facts:
+  - label: Printers
+    value: Prusa MK3 family through GPIO pins, MK4 through the I2C expansion port with an extra board
+    sources:
+    - gh-prusacam
+  software:
+  - name: PrusaCAM
+    url: https://github.com/ridercz/PrusaCam
+    by: community
+    state: old
+    note: Last change 2024-09-08.
+  open: full
+  licence: MIT
+  sources:
+  - gh-prusacam
+sources:
+- id: cnck
+  title: 'CNC Kitchen: 3D printer nozzle camera'
+  url: https://www.cnckitchen.com/blog/3d-printer-nozzle-camera
+  kind: community
+  date: '2021-01-23'
+  note: Read 2026-12-25.
+- id: apalrd
+  title: 'apalrd: 3D printer nozzle camera'
+  url: https://www.apalrd.net/projects/2021/3d_printer_nozzlecam/
+  kind: community
+  date: '2021-10-25'
+  note: Read 2026-12-25.
+- id: had-mk3duct
+  title: 'Hackaday: Prusa MK3 fan duct for a camera'
+  url: https://hackaday.com/2022/11/25/custom-prusa-mk3-fan-duct-gives-camera-perfect-view/
+  kind: community
+  date: '2022-11-25'
+  note: Read 2026-12-25.
+- id: had-endo
+  title: 'Hackaday: Prusa Mini nozzle cam on the cheap'
+  url: https://hackaday.com/2025/05/02/prusa-mini-nozzle-cam-on-the-cheap/
+  kind: community
+  date: '2025-05-02'
+  note: Read 2026-12-25.
+- id: obico-nozzle
+  title: 'Obico: how to install a nozzle camera'
+  url: https://www.obico.io/docs/user-guides/first_layer_ai/nozzle-camera-printer-installation/
+  kind: community
+  note: The guide is marked deprecated. Read 2026-12-25.
+- id: had-c270
+  title: 'Hackaday: Printed It, Logitech C270 conversion'
+  url: https://hackaday.com/2018/09/04/printed-it-logitech-c270-conversion/
+  kind: community
+  date: '2018-09-04'
+  note: Read 2026-12-25.
+- id: gh-voronusers
+  title: 'GitHub: VoronDesign/VoronUsers'
+  url: https://github.com/VoronDesign/VoronUsers
+  kind: community
+  note: Read 2026-12-25.
+- id: gh-prusacam
+  title: 'GitHub: ridercz/PrusaCam'
+  url: https://github.com/ridercz/PrusaCam
+  kind: source-code
+  note: Read 2026-12-25.

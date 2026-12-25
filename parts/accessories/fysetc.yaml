@@ -3,8 +3,7 @@ parts:
 - id: mini-12864
   name: FYSETC Mini 12864
   group: displays
-  summary: A small graphic LCD with a knob and SD slot, in several versions with different backlights; common on
-    Klipper printers.
+  summary: A small graphic LCD with a knob and SD slot, in several versions with different backlights; common on Klipper printers.
   known_by: '2019-07-16'
   facts:
   - label: Versions
@@ -25,6 +24,28 @@ parts:
   sources:
   - fysetc-wiki
   - marlin-config
+- id: ad5m-universal-camera
+  name: FYSETC universal camera for Adventurer 5M
+  group: cameras
+  summary: A replacement camera for the Adventurer 5M series with its housing files published.
+  known_by: '2026-02-07'
+  released_note: Date the repository was created.
+  facts:
+  - label: Printers
+    value: Adventurer 5M and 5M Pro
+    sources:
+    - gh-fysetc
+  - label: Published
+    value: STL files of the housing, a firmware image and a flashing tool
+    sources:
+    - gh-fysetc
+  open: partial
+  licence: Apache-2.0
+  files:
+  - title: Repository
+    url: https://github.com/FYSETC/Adventurer_AD5M_AD5M-Pro_Series-Universal-Camera/tree/4d8652d1aad825a3df822d281ec6ee55e63768e7
+  sources:
+  - gh-fysetc
 sources:
 - id: marlin-config
   title: 'Marlin: Configuration.h, branch 2.1.x'
@@ -37,3 +58,8 @@ sources:
   kind: manufacturer
   date: '2019-07-16'
   note: Only the capture date was used. Read 2026-12-25.
+- id: gh-fysetc
+  title: 'GitHub: FYSETC/Adventurer_AD5M_AD5M-Pro_Series-Universal-Camera'
+  url: https://github.com/FYSETC/Adventurer_AD5M_AD5M-Pro_Series-Universal-Camera
+  kind: source-code
+  note: Read 2026-12-25.

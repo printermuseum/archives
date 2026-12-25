@@ -1,0 +1,264 @@
+maker: Raspberry Pi
+parts:
+- id: camera-module-1
+  name: Raspberry Pi Camera Module (v1)
+  group: cameras
+  summary: The first camera made for the Raspberry Pi, on a ribbon cable. It put a camera on many early OctoPrint
+    printers.
+  released: '2013-05-14'
+  released_note: TechCrunch wrote on 2013-05-15 that sale began the day before.
+  facts:
+  - label: Resolution
+    value: 5 megapixels; a NoIR version without the infrared filter too
+    sources:
+    - rpi-cam-legacy
+  - label: Price then
+    value: About $25
+    sources:
+    - tc-cam1
+  - label: Connection
+    value: Ribbon cable to the Pi camera connector (CSI)
+    sources:
+    - tc-cam1
+  note: Raspberry Pi lists it as end of life; no date is given.
+  sources:
+  - tc-cam1
+  - rpi-cam-legacy
+- id: camera-module-2
+  name: Raspberry Pi Camera Module 2
+  group: cameras
+  summary: The 8-megapixel replacement for the first camera, with the same mounting holes.
+  released: 2016-04
+  based_on:
+  - name: Raspberry Pi Camera Module (v1)
+    part: raspberry-pi/camera-module-1
+    sources:
+    - mag-cam2
+  facts:
+  - label: Sensor
+    value: Sony IMX219, 8 megapixels; units made from November 2026 use the Sony IMX355
+    sources:
+    - rpi-cam-specs
+  - label: Size
+    value: About 25 x 24 x 9 mm, 3 g
+    sources:
+    - rpi-cam-specs
+  - label: Price then
+    value: The same as the first camera
+    sources:
+    - mag-cam2
+  - label: Focus
+    value: Adjustable, about 10 cm to infinity
+    sources:
+    - rpi-cam-specs
+  software: &id001
+  - name: picamera2
+    url: https://github.com/raspberrypi/picamera2
+    by: maker
+    state: works
+    note: Python library for the camera. Last change 2026-12-22.
+  - name: camera-streamer
+    url: https://github.com/ayufan/camera-streamer
+    by: community
+    state: works
+    note: Streams Pi CSI cameras with hardware encoding. Last change 2026-12-10.
+  - name: crowsnest
+    url: https://github.com/mainsail-crew/crowsnest
+    by: community
+    state: works
+    note: Webcam service of MainsailOS. Last change 2026-10-04.
+  open: partial
+  files:
+  - title: Schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/1205-design-files/documents/RP-008150-DS-1-camera-module-2-schematics.pdf
+    note: 37 KB
+  - title: Mechanical drawing (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/1205-design-files/documents/RP-008149-DS-1-camera-module-2-mechanical-drawing.pdf
+    note: 40 KB
+  note: Green solder mask (maker pictures).
+  sources:
+  - mag-cam2
+  - rpi-cam-specs
+  - pip-cam2
+- id: camera-module-3
+  name: Raspberry Pi Camera Module 3
+  group: cameras
+  summary: A 12-megapixel camera with powered autofocus, in standard and wide versions, each also as NoIR.
+  released: '2023-01-09'
+  facts:
+  - label: Sensor
+    value: Sony IMX708, 12 megapixels
+    sources:
+    - rpi-cam-specs
+  - label: Field of view
+    value: 66 degrees; wide version 102 degrees
+    sources:
+    - rpi-cam-specs
+  - label: Focus
+    value: Motorised; from about 10 cm, wide version from 5 cm
+    sources:
+    - rpi-cam-specs
+  software: *id001
+  open: partial
+  files:
+  - title: Product brief (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/786-raspberry-pi-camera-module-3/documents/RP-008151-DS-1-camera-module-3-product-brief.pdf
+    note: 1.2 MB
+  note: Board size and mounting holes match the Camera Module 2. Green solder mask (maker pictures).
+  sources:
+  - engadget-cam3
+  - rpi-cam-specs
+  - pip-cam3
+- id: hq-camera
+  name: Raspberry Pi High Quality Camera
+  group: cameras
+  summary: A camera board with a C/CS or M12 lens mount, used for print cameras and nozzle inspection where the
+    lens matters.
+  aliases:
+  - HQ Camera
+  released: '2020-04-30'
+  facts:
+  - label: Sensor
+    value: Sony IMX477, 12.3 megapixels
+    sources:
+    - rpi-cam-specs
+  - label: Lens
+    value: C/CS or M12 mount, sold without a lens
+    sources:
+    - rpi-cam-specs
+  - label: Size
+    value: 38 x 38 x 18.4 mm without lens, 30.4 g
+    sources:
+    - rpi-cam-specs
+  - label: Price then
+    value: $50
+    sources:
+    - petapixel-hq
+  software: *id001
+  open: partial
+  files:
+  - title: Schematic (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/documents/RP-008203-DS-1-hq-camera-schematics.pdf
+    note: 316 KB
+  - title: CS mount drawing (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/documents/RP-008200-DS-1-hq-camera-cs-mechanical-drawing.pdf
+    note: 525 KB
+  - title: M12 mount drawing (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/documents/RP-008201-DS-1-hq-camera-m12-mechanical-drawing.pdf
+    note: 673 KB
+  note: Green solder mask (maker pictures).
+  sources:
+  - petapixel-hq
+  - rpi-cam-specs
+  - pip-hq
+- id: global-shutter-camera
+  name: Raspberry Pi Global Shutter Camera
+  group: cameras
+  summary: A 1.6-megapixel camera that exposes all pixels at once, so moving parts are not skewed.
+  released: '2023-03-09'
+  facts:
+  - label: Sensor
+    value: Sony IMX296, 1.6 megapixels, global shutter
+    sources:
+    - rpi-cam-specs
+  - label: Lens
+    value: C/CS mount
+    sources:
+    - rpi-cam-specs
+  - label: Price then
+    value: $50
+    sources:
+    - engadget-gs
+  open: partial
+  files:
+  - title: Mechanical drawing (PDF)
+    url: https://pip-assets.raspberrypi.com/categories/810-raspberry-pi-global-shutter-camera/documents/RP-008195-DS-1-gs-camera-mechanical-drawing.pdf
+    note: 806 KB
+  note: Green solder mask (maker pictures). No schematic was listed on the portal on 2026-12-25.
+  sources:
+  - engadget-gs
+  - rpi-cam-specs
+  - pip-gs
+- id: ai-camera
+  name: Raspberry Pi AI Camera
+  group: cameras
+  summary: A camera whose sensor runs a neural network itself and hands the results to the Pi.
+  facts:
+  - label: Sensor
+    value: Sony IMX500, 12.3 megapixels
+    sources:
+    - rpi-ai-cam
+  - label: Size
+    value: 25 x 24 x 11.9 mm, 6 g
+    sources:
+    - rpi-cam-specs
+  note: 'No release date is stated here: none was read from an opened source. No print-failure tool using the on-sensor
+    network was found.'
+  sources:
+  - rpi-ai-cam
+  - rpi-cam-specs
+sources:
+- id: tc-cam1
+  title: 'TechCrunch: Raspberry Pi Camera Module now on sale'
+  url: https://techcrunch.com/?p=817197
+  kind: review
+  date: '2013-05-15'
+  note: Read 2026-12-25.
+- id: rpi-cam-legacy
+  title: 'Raspberry Pi documentation: legacy camera modules'
+  url: https://github.com/raspberrypi/documentation/blob/691dd2728542b8fe9942d92e195616a04547ee27/documentation/asciidoc/accessories/camera/legacy-camera-modules.adoc
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mag-cam2
+  title: 'Raspberry Pi Official Magazine: Camera Module v2 released'
+  url: https://magazine.raspberrypi.com/articles/pi-camera-2
+  kind: manufacturer
+  note: The page shows no date; its pictures are filed under April 2016. Read 2026-12-25.
+- id: rpi-cam-specs
+  title: 'Raspberry Pi documentation: camera hardware specifications'
+  url: https://github.com/raspberrypi/documentation/blob/691dd2728542b8fe9942d92e195616a04547ee27/documentation/asciidoc/accessories/camera/hardware-specification.adoc
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pip-cam2
+  title: 'Raspberry Pi product information portal: design files'
+  url: https://pip.raspberrypi.com/categories/1205-design-files
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: engadget-cam3
+  title: 'Engadget: new 12-megapixel camera modules with autofocus'
+  url: https://www.engadget.com/raspberry-pis-latest-camera-modules-provide-powered-autofocus-112911815.html
+  kind: review
+  date: '2023-01-09'
+  note: Read 2026-12-25.
+- id: pip-cam3
+  title: 'Raspberry Pi product information portal: Camera Module 3'
+  url: https://pip.raspberrypi.com/categories/786-raspberry-pi-camera-module-3
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: petapixel-hq
+  title: 'PetaPixel: High Quality Camera released'
+  url: https://petapixel.com/2020/04/30/raspberry-pi-unveils-12-3mp-camera-module-with-interchangeable-lenses/
+  kind: review
+  date: '2020-04-30'
+  note: Read 2026-12-25.
+- id: pip-hq
+  title: 'Raspberry Pi product information portal: High Quality Camera'
+  url: https://pip.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: engadget-gs
+  title: 'Engadget: Global Shutter Camera for $50'
+  url: https://www.engadget.com/raspberry-pi-lets-you-have-your-own-global-shutter-camera-for-50-104547026.html
+  kind: review
+  date: '2023-03-09'
+  note: Read 2026-12-25.
+- id: pip-gs
+  title: 'Raspberry Pi product information portal: Global Shutter Camera'
+  url: https://pip.raspberrypi.com/categories/810-raspberry-pi-global-shutter-camera
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: rpi-ai-cam
+  title: 'Raspberry Pi documentation: AI Camera'
+  url: https://github.com/raspberrypi/documentation/blob/691dd2728542b8fe9942d92e195616a04547ee27/documentation/asciidoc/accessories/camera/ai-camera.adoc
+  kind: manufacturer
+  note: Read 2026-12-25.

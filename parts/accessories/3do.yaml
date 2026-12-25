@@ -1,0 +1,141 @@
+maker: 3DO
+about: A Danish shop and camera designer (3do.dk). Its camera files are on GitHub.
+parts:
+- id: nozzle-camera
+  name: 3DO Nozzle Camera
+  group: cameras
+  summary: 'A very small USB camera made for the toolhead: the sensor on a flat cable, a separate encoder board
+    and white addressable LEDs.'
+  known_by: '2023-01-15'
+  released_note: Date the repository was created.
+  facts:
+  - label: Sensor
+    value: Sony IMX258, 13 megapixels, fixed focus, 80 degree view
+    sources:
+    - gh-3do1
+  - label: Video
+    value: 4K at 30 or 1080p at 60 frames per second
+    sources:
+    - gh-3do1
+  - label: Connection
+    value: USB, standard UVC camera; 5-pin 1.0 mm connector on the board
+    sources:
+    - gh-3do1
+  - label: Lights
+    value: SK6812 LEDs with only white diodes inside
+    sources:
+    - gh-3do1
+  - label: Cable
+    value: 25 cm flat cable between camera and board
+    sources:
+    - gh-3do1
+  - label: Temperature
+    value: -20 to 65 degrees C
+    sources:
+    - gh-3do1
+  software: &id001
+  - name: crowsnest
+    url: https://github.com/mainsail-crew/crowsnest
+    by: community
+    state: works
+    note: The streamer 3DO recommends. Last change 2026-10-04.
+  open: partial
+  files:
+  - title: Camera board STEP
+    url: https://github.com/3DO-EU/nozzle-camera/blob/7d6f2e79bf56baea6ebd5b3a33b6a29d5c24f696/hardware/3NC_pcb.stp
+  - title: LED board STEP
+    url: https://github.com/3DO-EU/nozzle-camera/blob/7d6f2e79bf56baea6ebd5b3a33b6a29d5c24f696/hardware/3NC_LED.stp
+  - title: Board drawing (DWG)
+    url: https://github.com/3DO-EU/nozzle-camera/blob/7d6f2e79bf56baea6ebd5b3a33b6a29d5c24f696/hardware/3NC_PCB_DRAWING.dwg
+  - title: Mounts for EVA, Prusa MK3, Prusa Mini and Stealthburner
+    url: https://github.com/3DO-EU/nozzle-camera/tree/7d6f2e79bf56baea6ebd5b3a33b6a29d5c24f696/printers
+  note: The repository has no licence file. Its README says the project is archived in favour of the V2. Black solder
+    mask (kit picture).
+  sources:
+  - gh-3do1
+  - obico-nozzle
+- id: enclosure-nozzle-camera-v2
+  name: 3DO Enclosure and Nozzle Camera V2 / V2.5
+  group: cameras
+  summary: 'The second 3DO camera: one processor board that takes either a nozzle or a wide enclosure sensor on
+    a flat cable.'
+  known_by: '2024-05-27'
+  released_note: Date the repository was created.
+  based_on:
+  - name: 3DO Nozzle Camera
+    part: 3do/nozzle-camera
+    sources:
+    - gh-3do2
+  facts:
+  - label: Sensor
+    value: Sony IMX258, 13 megapixels
+    sources:
+    - gh-3do2
+  - label: Versions
+    value: Nozzle camera with glued focus (34.5 mm) or adjustable, and a 120 degree enclosure camera
+    sources:
+    - gh-3do2
+  - label: Cables
+    value: 5, 10 or 25 cm, with high-CRI LEDs that can be cut off
+    sources:
+    - gh-3do2
+  - label: V2.5
+    value: New processor board with 3D noise reduction and 90 frames per second at 720p; flat cable half as wide
+    sources:
+    - gh-3do2
+  software: *id001
+  open: partial
+  licence: CC BY-NC-SA 4.0 (design files)
+  files:
+  - title: Nozzle camera assembly V2.5 STEP
+    url: https://github.com/3DO-EU/Enclosure-Nozzle-Camera-V2/blob/cbbfde3d3216ab570aec20b97dbaeaf037022bde/Design%20files/NC_LED-FPC_PCB_V2.5.step
+  - title: Enclosure camera and board STEP
+    url: https://github.com/3DO-EU/Enclosure-Nozzle-Camera-V2/blob/cbbfde3d3216ab570aec20b97dbaeaf037022bde/Design%20files/EC_FPC_PCB.step
+  - title: Tolerances (PDF)
+    url: https://github.com/3DO-EU/Enclosure-Nozzle-Camera-V2/blob/cbbfde3d3216ab570aec20b97dbaeaf037022bde/Design%20files/tolerances.pdf
+  sources:
+  - gh-3do2
+- id: usb-camera
+  name: 3DO 4K USB Camera
+  group: cameras
+  summary: A compact autofocus USB camera for watching the whole print area.
+  known_by: '2023-09-24'
+  released_note: Date the repository was created.
+  facts:
+  - label: Field of view
+    value: 120 degrees, autofocus from 5 cm
+    sources:
+    - gh-3dou
+  - label: Connection
+    value: USB, 5-pin 1.0 mm connector on the board
+    sources:
+    - gh-3dou
+  open: partial
+  files:
+  - title: Voron and RatRig mounts
+    url: https://github.com/3DO-EU/usb-camera/tree/70df59470ff77c6b85851b7d02a21e29030f6f84/printers
+  note: 'Sources disagree on the sensor: the README text says IMX485, its own table says Sony IMX258. No licence
+    file.'
+  sources:
+  - gh-3dou
+sources:
+- id: gh-3do1
+  title: 'GitHub: 3DO-EU/nozzle-camera'
+  url: https://github.com/3DO-EU/nozzle-camera
+  kind: source-code
+  note: Read 2026-12-25.
+- id: obico-nozzle
+  title: 'Obico: how to install a nozzle camera'
+  url: https://www.obico.io/docs/user-guides/first_layer_ai/nozzle-camera-printer-installation/
+  kind: community
+  note: The guide is marked deprecated. Read 2026-12-25.
+- id: gh-3do2
+  title: 'GitHub: 3DO-EU/Enclosure-Nozzle-Camera-V2'
+  url: https://github.com/3DO-EU/Enclosure-Nozzle-Camera-V2
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-3dou
+  title: 'GitHub: 3DO-EU/usb-camera'
+  url: https://github.com/3DO-EU/usb-camera
+  kind: source-code
+  note: Read 2026-12-25.
