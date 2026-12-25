@@ -83,6 +83,16 @@ A plain grey studio background becomes white with `python3 tools/whiten-photo.py
 Both resize the photo, record its licence, author and source, and add it to `photos.yaml`. `add-photo` also strips
 metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lists its credit.
 
+## Board design files
+
+`parts/designs.json` lists the files of the repository `printermuseum/boards` that each board page shows (it is made
+there, not by hand; `tools/lib/designs.mjs` says what it must hold). Give a design `"official": false` when somebody
+other than the maker changed the board. No licence, no copy: link to the source from the part's `files` instead.
+`model` and `picture` stay null while any part of the board is a placeholder box. The viewers are vendored in
+`site/static/vendor/` (see its README).
+
+A printer page can show a web viewer of its CAD: `model.viewers` in `machine.yaml` (title, url, size_mb, credit, note).
+
 ## CAD
 
 The maker's own CAD is **official** and goes in untouched. Anyone else's is **unofficial**: welcome too, and published
