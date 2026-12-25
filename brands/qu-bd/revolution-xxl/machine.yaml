@@ -1,0 +1,256 @@
+id: revolution-xxl
+brand: qu-bd
+name: Revolution XXL
+aliases:
+  - QU-BD Revolution XXL
+  - Q3D Revolution XXL
+  - RevolutionXXL
+  - RXXL
+tagline: Assembled printer with a build area of about 15 inches, 2014
+summary: The Revolution XXL is the largest Revolution, sold assembled from early 2014 for US$2,499. It was listed
+  with a build area of about 15 inches in each direction, on a heated basalt bed that moves in Z.
+released:
+  value: 2014
+  display: 2014 (in the store by March)
+  confidence: sourced
+  sources:
+    - store-revos-2014-03
+    - store-xxl
+  note: The store gave 8 to 10 weeks for delivery in June 2014. No date for the first delivery was found.
+discontinued:
+  value: 2017-12
+  display: December 2017 (last seen in the store)
+  confidence: sourced
+  sources:
+    - store-revos-2017
+    - store-expired
+  note: By 3 March 2018 the store’s web address had expired.
+price:
+  value: 2499
+  display: US$2,499; US$2,999 from 2015
+  confidence: sourced
+  sources:
+    - store-revos-2014-03
+    - store-xxl
+    - store-revos-2014-10
+    - store-home-2015-02
+    - store-revos-2017
+  note: US$2,499 from March to October 2014, and US$2,999 from February 2015 to December 2017.
+kinematics: cartesian-bed-z
+kinematics_note: The quick start guide says the extruder moves in X and Y and the build platform goes up and down.
+  X, Y and Z have two motors each. The guide is for the two smaller sizes; the XXL page links to it.
+frame: Machined aluminium; the 2014 site adds laser-cut stainless steel panels with black acrylic
+key_facts:
+  - value: US$2,499
+    label: assembled, 2014
+flags:
+  open_hardware: unknown
+  open_hardware_note: QU-BD said it would publish the source files when the printers shipped. None were found in the
+    archive.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 380
+          y: 360
+          z: 360
+        display: 380 × 360 × 360 mm (15 × 14.25 × 14.25 in)
+        sources:
+          - site-xxl
+      - value:
+          x: 381
+          y: 381
+          z: 381
+        display: About 15 in cubed (381 × 381 × 381 mm)
+        sources:
+          - store-xxl
+        note: The store title says “almost 15" cubed”.
+  bed:
+    value: 1/2 in basalt plate, heated by a silicone rubber heater
+    confidence: sourced
+    sources:
+      - store-xxl
+      - site-xxl
+    note: The 2014 site calls the plate “Vesuvio”.
+  bed_levelling:
+    confidence: needs-source
+    note: No levelling aid is stated. The quick start guide only has the owner check that the platform is level.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - site-xxl
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-xxl
+      - site-xxl
+  extruder:
+    value: X-Truder, single; a second could be added
+    confidence: sourced
+    sources:
+      - store-xxl
+  hotend:
+    value: PTFE-lined barrel fitted; all-metal barrel in the box
+    confidence: sourced
+    sources:
+      - site-xxl
+    note: As described in 2014.
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 350
+        display: 350 °C
+        sources:
+          - store-xxl
+        note: Given as the highest temperature it can hold.
+      - value: 360
+        display: 360 °C
+        sources:
+          - site-xxl
+        note: With the all-metal barrel. The same page gives 250 °C for the PTFE-lined one.
+  homing:
+    value: Endstops on X, Y and Z
+    confidence: sourced
+    sources:
+      - quick-start
+    note: The guide is for the two smaller sizes; the XXL page links to it.
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+      - value: 500
+        display: 500 mm/s printing, over 1000 mm/s travel
+        sources:
+          - store-xxl
+      - value: 150
+        display: 150 mm/s in normal use; up to 500 mm/s for experts
+        sources:
+          - site-xxl
+        note: The page warns that higher speeds can clog the nozzle for good.
+    note: The maker’s figures, not a test.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.05
+        display: 0.05 mm or lower
+        sources:
+          - store-xxl
+      - value: 0.025
+        display: 0.025 mm
+        sources:
+          - site-xxl
+  weight:
+    confidence: needs-source
+    note: Not stated in the store or on the product page.
+  footprint:
+    value: Under 19.5 × 19.5 × 18.75 in
+    confidence: sourced
+    sources:
+      - store-xxl
+    note: Size of the frame. The motors and cable chains stick out above it.
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources:
+      - site-xxl
+electronics:
+  mainboard:
+    confidence: disputed
+    values:
+      - value: Azteeg X1
+        sources:
+          - store-xxl
+      - value: Azteeg X3
+        sources:
+          - site-xxl
+    note: The store page kept saying X1 while the 2014 site says X3. The board may have changed.
+  drivers:
+    value: Texas Instruments drivers, up to 32 microsteps
+    confidence: sourced
+    sources:
+      - store-xxl
+  motion:
+    value: Belts on X and Y, ACME screws on Z; two NEMA 14 motors on X, two NEMA 17 on Y, two NEMA 17 on Z
+    confidence: sourced
+    sources:
+      - store-xxl
+  psu:
+    value: 24 V, 350 W
+    confidence: sourced
+    sources:
+      - store-xxl
+    note: The 2014 site says 3600 W, which looks like a typing error.
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    confidence: sourced
+    sources:
+      - store-xxl
+workflow:
+  - step: Slice
+    text: The maker recommended Repetier Host with Slic3r and gave its own settings files.
+    alive: true
+  - step: Print
+    text: Over USB from the computer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: store-revos-2014-03
+    title: 'QU-BD store: Revolution 3D Printers (Assembled) (archived 2014-03-21)'
+    url: https://web.archive.org/web/20140321024134/http://store.quintessentialuniversalbuildingdevice.com:80/category.php?id_category=13
+    kind: manufacturer
+    date: '2014-03-21'
+    note: Read 2026-12-24.
+  - id: store-xxl
+    title: 'QU-BD store: Revolution XXL 3D Printer ~15" Cubed (archived 2014-06-29)'
+    url: https://web.archive.org/web/20140629140540/http://store.quintessentialuniversalbuildingdevice.com/product.php?id_product=167
+    kind: manufacturer
+    date: '2014-06-29'
+    note: Read 2026-12-24.
+  - id: store-revos-2017
+    title: 'Q3D store: Revolution 3D Printers (Assembled) (archived 2017-12-17)'
+    url: https://web.archive.org/web/20171217214802/http://store.quintessentialuniversalbuildingdevice.com:80/category.php?id_category=13
+    kind: manufacturer
+    date: '2017-12-17'
+    note: Read 2026-12-24.
+  - id: store-expired
+    title: 'Q3D store: domain expired notice (archived 2018-03-03)'
+    url: https://web.archive.org/web/20180303180918/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: archive
+    date: '2018-03-03'
+    note: Read 2026-12-24.
+  - id: store-revos-2014-10
+    title: 'Q3D store: Revolution 3D Printers (Assembled) (archived 2014-10-02)'
+    url: https://web.archive.org/web/20141002033953/http://store.quintessentialuniversalbuildingdevice.com:80/category.php?id_category=13
+    kind: manufacturer
+    date: '2014-10-02'
+    note: Read 2026-12-24.
+  - id: store-home-2015-02
+    title: 'Q3D store: front page (archived 2015-02-06)'
+    url: https://web.archive.org/web/20150206005618/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: manufacturer
+    date: '2015-02-06'
+    note: Read 2026-12-24.
+  - id: site-xxl
+    title: 'q3dprinter.com: Revolution XXL (archived 2014-10-01)'
+    url: https://web.archive.org/web/20141001140045/http://q3dprinter.com:80/rxxl.htm
+    kind: manufacturer
+    date: '2014-10-01'
+    note: Read 2026-12-24.
+  - id: quick-start
+    title: 'QU-BD: Revolution and Revolution XL Quick Start Guide (archived 2014-07-13)'
+    url: https://web.archive.org/web/20140713080039/http://www.quintessentialuniversalbuildingdevice.com/RevolutionXL/RevoQuickStart.rtf
+    kind: manufacturer
+    date: '2014-07-13'
+    note: Read 2026-12-24.
