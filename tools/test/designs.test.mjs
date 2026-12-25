@@ -29,6 +29,7 @@ test('designs: unknown part, missing fields, no licence, plain http, and a model
   found({ source_url: 'http://example.org/' }, /source_url must be an https/);
   found({ placeholders: 2 }, /model must be null/);
   found({ placeholders: 2 }, /picture must be null/);
+  found({ placeholders: null }, /model must be null/);
   found({ model: 'https://elsewhere.org/a.glb' }, /path below base/);
   found({ files: [{ path: '../a', kind: 'original', label: 'a' }] }, /path below base/);
   assert.ok(designProblems({ ...doc(design()), base: 'http://example.org/' }, keys).length);
@@ -59,5 +60,6 @@ test('badges: the maker, us, or somebody else', () => {
   assert.equal(versionBadge({ official: true }).label, 'Built by us from the official CAD');
   assert.equal(versionBadge({ official: false, kind: 'modelled' }).label, 'Built by us from measurements');
   assert.equal(designBadge({ kind: 'original' }, { official: false }).label, 'Community');
+  assert.equal(designBadge({ kind: 'original' }, { rev: '1.2.1, changed by someone' }).label, 'Community');
   assert.equal(designBadge({ kind: 'converted' }, {}).label, 'Built by us');
 });

@@ -29,8 +29,8 @@ export function designProblems(doc, partKeys) {
     for (const p of Array.isArray(d.parts) ? d.parts : []) if (!partKeys.has(p)) say(`part "${p}" has no entry in parts/`);
     if (d.source_url && !https(d.source_url)) say('source_url must be an https address');
     if (typeof d.native !== 'boolean') say('native must be true or false');
-    if (!Number.isInteger(d.placeholders) || d.placeholders < 0) say('placeholders must be a whole number');
-    else if (d.placeholders > 0) for (const k of ['model', 'picture']) if (d[k]) say(`${k} must be null while ${d.placeholders} placeholders are left`);
+    if (d.placeholders !== null && (!Number.isInteger(d.placeholders) || d.placeholders < 0)) say('placeholders must be a whole number, or null when they were not counted');
+    else if (d.placeholders !== 0) for (const k of ['model', 'picture']) if (d[k]) say(`${k} must be null while ${d.placeholders ?? 'uncounted'} placeholders are left`);
     for (const k of ['picture', 'model', 'board']) if (d[k] && !relative(d[k])) say(`${k} must be a path below base`);
     for (const s of d.schematics || []) if (!relative(s)) say(`schematic "${s}" must be a path below base`);
     for (const f of d.files || []) {
