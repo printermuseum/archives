@@ -1,0 +1,207 @@
+maker: Geeetech
+about: A printer maker in Shenzhen that sold its boards on their own too.
+parts:
+- id: gt2560
+  name: GT2560 (A, A+, B, 3.0)
+  summary: A single board with an ATmega2560 and plug-in drivers, used in most of Geeetech's smaller printers.
+  known_by: '2016-05-08'
+  released_note: Date of the wiki page revision read; the board is older.
+  based_on:
+  - name: Ultimaker electronics
+    note: The wiki calls it an Ultimaker derived board.
+    sources:
+    - wiki-gt2560
+  facts:
+  - label: Processor
+    value: ATmega2560, 16 MHz
+    sources:
+    - wiki-gt2560
+    - marlin-boards
+  - label: Drivers
+    value: Sockets for StepStick type drivers
+    sources:
+    - wiki-gt2560
+  - label: Voltage
+    value: 12 or 24 V, set by a jumper
+    sources:
+    - wiki-gt2560
+  - label: Versions
+    value: Rev A, A+ (with probe), B, 3.0 and 3.1
+    sources:
+    - marlin-boards
+  open: partial
+  files:
+  - title: 'GitHub: Geeetech3D/Diagram'
+    url: https://github.com/Geeetech3D/Diagram
+    note: 'PDF circuit diagrams: GT2560 3.0, GTM32 boards. No licence.'
+  used_in:
+  - geeetech/a10
+  - geeetech/a10m
+  - geeetech/a10t
+  - geeetech/a10-pro
+  - geeetech/a20
+  - geeetech/a20m
+  - geeetech/i3-pro-b
+  - geeetech/i3-a-pro
+  - geeetech/rostock-mini-g2
+  - geeetech/rostock-mini-g2s
+  note: Geeetech also sold Sanguinololu, Ultimaker and RUMBA type boards; no page that dates them was opened.
+  sources:
+  - wiki-gt2560
+  - marlin-boards
+  - gh-diagram
+- id: gt2560-v4
+  name: GT2560 V4.x
+  summary: The fourth version of the GT2560, for the A10 and A20 series.
+  known_by: '2021'
+  released_note: Year in the name of the Klipper configuration.
+  based_on:
+  - name: GT2560
+    part: geeetech/gt2560
+    note: Next version.
+    sources:
+    - marlin-boards
+  facts:
+  - label: Processor
+    value: ATmega2560
+    sources:
+    - kl-printer-geeetech-a10t-a20t-2021
+    - marlin-boards
+  - label: Versions
+    value: 4.0 and 4.1b
+    sources:
+    - kl-printer-geeetech-a10t-a20t-2021
+    - marlin-boards
+  open: unknown
+  sources:
+  - kl-printer-geeetech-a10t-a20t-2021
+  - marlin-boards
+- id: gtm32
+  name: GTM32 (Pro VB, VD, Mini, Rev B)
+  summary: Geeetech's 32-bit boards, used in the Rostock 301, A30 and M201.
+  known_by: '2018-07-07'
+  released_note: Date of the diagram repository; the boards may be older.
+  facts:
+  - label: Processor
+    value: STM32F103VE
+    sources:
+    - marlin-boards
+  - label: Versions
+    value: Pro VB, Pro VD, Mini, Mini A30, Mini S, Rev B
+    sources:
+    - marlin-boards
+    - gh-diagram
+  open: partial
+  files:
+  - title: 'GitHub: Geeetech3D/Diagram'
+    url: https://github.com/Geeetech3D/Diagram
+    note: PDF circuit diagrams for GTM32 Pro VB and Mini S.
+  used_in:
+  - geeetech/rostock-301
+  - geeetech/a30m
+  - geeetech/a30-pro
+  - geeetech/m201
+  sources:
+  - marlin-boards
+  - kl-printer-geeetech-301-2019
+  - gh-diagram
+- id: spark-e3
+  name: Spark E3
+  summary: A replacement board for Ender 3 class machines with driver sockets.
+  released: '2023-05-03'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32F103RC, 72 MHz; the README also names the VE chip
+    sources:
+    - gh-geeetech-spark-e3
+  - label: Drivers
+    value: Four sockets (A4988, TMC2208, TMC2209)
+    sources:
+    - gh-geeetech-spark-e3
+  - label: Fans
+    value: Three switched and one always on
+    sources:
+    - gh-geeetech-spark-e3
+  - label: Firmware
+    value: Marlin
+    sources:
+    - gh-geeetech-spark-e3
+  open: partial
+  licence: GPL-2.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: Geeetech3D/Geeetech-Spark-E3'
+    url: https://github.com/Geeetech3D/Geeetech-Spark-E3
+    note: PDF circuit diagram and firmware.
+  sources:
+  - gh-geeetech-spark-e3
+- id: kirin
+  name: Kirin
+  summary: An eight-driver board with a 60 V motor option.
+  released: '2023-08-09'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32H723ZGT6, up to 550 MHz
+    sources:
+    - gh-geeetech-kirin
+  - label: Drivers
+    value: Eight sockets, motor voltage 24 V or up to 60 V per socket
+    sources:
+    - gh-geeetech-kirin
+  - label: Heaters
+    value: Four hot ends
+    sources:
+    - gh-geeetech-kirin
+  - label: Connectors
+    value: CAN on RJ11, SD card
+    sources:
+    - gh-geeetech-kirin
+  - label: Firmware
+    value: Marlin 2, Klipper, RepRapFirmware
+    sources:
+    - gh-geeetech-kirin
+  open: partial
+  files:
+  - title: 'GitHub: Geeetech3D/Geeetech-Kirin'
+    url: https://github.com/Geeetech3D/Geeetech-Kirin
+    note: PDF circuit diagram and firmware.
+  sources:
+  - gh-geeetech-kirin
+sources:
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.
+- id: wiki-gt2560
+  title: 'RepRap wiki: Geeetech GT2560 (revision of 2016-05-08)'
+  url: https://reprap.org/wiki/Geeetech_GT2560
+  kind: community
+  date: '2016-05-08'
+  note: Read from a copy of the public dump of June 2025.
+- id: gh-diagram
+  title: 'GitHub: Geeetech3D/Diagram, README, file list and dates'
+  url: https://github.com/Geeetech3D/Diagram
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: kl-printer-geeetech-a10t-a20t-2021
+  title: 'Klipper: config/printer-geeetech-A10T-A20T-2021.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-geeetech-A10T-A20T-2021.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-geeetech-301-2019
+  title: 'Klipper: config/printer-geeetech-301-2019.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-geeetech-301-2019.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: gh-geeetech-spark-e3
+  title: 'GitHub: Geeetech3D/Geeetech-Spark-E3, README, file list and dates'
+  url: https://github.com/Geeetech3D/Geeetech-Spark-E3
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-geeetech-kirin
+  title: 'GitHub: Geeetech3D/Geeetech-Kirin, README, file list and dates'
+  url: https://github.com/Geeetech3D/Geeetech-Kirin
+  kind: manufacturer
+  note: Read 2026-12-25.

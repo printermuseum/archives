@@ -1,0 +1,47 @@
+maker: Wanhao
+about: A printer maker; the Duplicator i3 board is a Melzi.
+parts:
+- id: i3-plus
+  name: Duplicator i3 Plus board
+  summary: The ATmega2560 board that replaced the Melzi in the i3 Plus.
+  known_by: '2017'
+  released_note: Year in the name of the Klipper configuration.
+  facts:
+  - label: Processor
+    value: ATmega2560
+    sources:
+    - kl-printer-wanhao-duplicator-i3-plus-2017
+    - marlin-boards
+  open: unknown
+  used_in:
+  - wanhao/duplicator-i3-plus
+  note: The earlier i3 uses a changed Melzi; see reprappro/melzi.
+  sources:
+  - kl-printer-wanhao-duplicator-i3-plus-2017
+  - marlin-boards
+- id: d9
+  name: Duplicator 9 board
+  summary: The board of the Duplicator 9.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Firmware
+    value: Marlin has its own board name for it
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - wanhao/duplicator-9
+  sources:
+  - marlin-boards
+sources:
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-wanhao-duplicator-i3-plus-2017
+  title: 'Klipper: config/printer-wanhao-duplicator-i3-plus-2017.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-wanhao-duplicator-i3-plus-2017.cfg
+  kind: community
+  note: Read 2026-12-25.

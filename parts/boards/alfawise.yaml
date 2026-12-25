@@ -1,0 +1,47 @@
+maker: Longer3D and Alfawise
+about: Longer3D's printers were also sold as Alfawise.
+parts:
+- id: longer-lk
+  name: Longer3D LK board (U20, U30)
+  summary: The STM32F103 board shared by the Longer LK1 and LK2 and the Alfawise U20 and U30.
+  known_by: '2018'
+  released_note: Year in the name of the Klipper configuration.
+  facts:
+  - label: Processor
+    value: STM32F103VE
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - longer/lk1
+  - alfawise/u30-pro
+  sources:
+  - marlin-boards
+  - kl-printer-alfawise-u30-2018
+- id: lgt-kit
+  name: LGT KIT V1.0 (LK Pro)
+  summary: The 8-bit board of the Longer LK1, LK4 and LK5 Pro.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the Marlin firmware read on this day.
+  facts:
+  - label: Processor
+    value: ATmega2560
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - longer/lk4-pro
+  - longer/lk5-pro
+  sources:
+  - marlin-boards
+sources:
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-alfawise-u30-2018
+  title: 'Klipper: config/printer-alfawise-u30-2018.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-alfawise-u30-2018.cfg
+  kind: community
+  note: Read 2026-12-25.
