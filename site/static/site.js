@@ -34,6 +34,15 @@ if (brand && location.hash) {
   show({ kind: want.find((w) => kinds.some((b) => b.dataset.kindFilter === w)) || '', brand: want.find((w) => brands.some((o) => o.value === w)) || '' });
 }
 
+// Parts lists: one maker at a time; sections with nothing left go away.
+const maker = document.querySelector('#maker');
+maker?.addEventListener('change', () => {
+  for (const s of document.querySelectorAll('.partgroup,.partyear')) {
+    for (const e of s.querySelectorAll('[data-maker]')) e.hidden = Boolean(maker.value) && e.dataset.maker !== maker.value;
+    s.hidden = !s.querySelector('[data-maker]:not([hidden])');
+  }
+});
+
 for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('click', () => {
   const th = b.closest('th'); const body = b.closest('table').tBodies[0]; const i = Number(b.dataset.sort);
   const up = th.getAttribute('aria-sort') !== 'ascending';

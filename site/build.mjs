@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
-import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms, GROUPS, SOFTWARE } from './agents.mjs';
+import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms, GROUPS, BOARDGROUPS, SOFTWARE } from './agents.mjs';
 
 const [api, out] = process.argv.slice(2);
 if (!api || !out) throw new Error('usage: build.mjs <api dir> <out dir>');
@@ -471,34 +471,50 @@ function movedPages() {
     pages.pop(); // not for the sitemap
   }
 }
+// Stepper drivers by the chip they carry, because that is what people ask for.
+const CHIPS = [['a49', 'Allegro A4988 family', /\bA(3982|498[2-8]|5984)|StepStick$/], ['drv88', 'Texas Instruments DRV8825 family', /DRV88|Cool Stepper/], ['tmc', 'Trinamic TMC', /TMC|Silent2|\bS2(209|210|240)|5160|5161|2160|SD22|BSD2/], ['other', 'Other chips', /./]];
+const chipOf = (p) => CHIPS.find(([, , re]) => re.test(p.name) || re.test(p.facts.find((f) => f.label === 'Chip')?.value || ''))[0];
+const cardId = (p) => p.key.split('/').slice(1).join('-');
 async function parts() {
   if (!PARTS.length) return;
   const kinds = Object.keys(PARTKIND).filter((k) => PARTS.some((p) => p.kind === k));
+  const thumbs = new Map(await Promise.all(PARTS.map(async (p) => [p.key, await partPicture(p, 440)])));
   const tabs = (now) => `<nav class="jump" aria-label="Parts">${kinds.map((k) => `<a href="${BASE}parts/${k}/"${k === now ? ' aria-current="page"' : ''}>${PARTKIND[k][0]}</a>`).join('')}</nav>`;
-  page('parts/', { title: 'Parts', desc: 'How printer boards, stepper drivers, hotends and extruders developed year by year, and the accessories people add beside a printer.', body: `<section class="intro small"><h1>Parts and accessories</h1><p>Many printers shared the same boards, stepper drivers, hotends and extruders. These timelines show where each came from, what it led to, and which printers used it. Accessories are what people add beside a printer, such as a box for several filaments, a bed probe or a print server.</p></section>${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); const y = l.map((p) => p.year).filter(Boolean); return `<section class="brandrow"><h2><a href="${BASE}parts/${k}/">${PARTKIND[k][1]}</a></h2><p>${plural(l.length, 'entry', 'entries')}${y.length ? `, ${Math.min(...y)} to ${Math.max(...y)}` : ''}</p></section>`; }).join('')}` });
+  const seen = (list) => list.filter((p) => thumbs.get(p.key));
+  const span = (list) => { const y = list.map((p) => p.year).filter(Boolean); return y.length ? `, ${Math.min(...y)} to ${Math.max(...y)}` : ''; };
+  const tile = (href, name, list, words) => { const p = seen(list)[0]; return `<a class="exhibit" href="${href}"><span class="stand">${p ? img({ ...thumbs.get(p.key), alt: '' }, true) : ''}</span><span class="placard"><b>${name}</b><span>${words}</span></span></a>`; };
+  page('parts/', { title: 'Parts', desc: 'How printer boards, stepper drivers, hotends and extruders developed year by year, and the accessories people add beside a printer.', body: `<section class="intro small"><h1>Parts and accessories</h1><p>What printers were built from, where each part came from, and what people add beside a printer.</p></section><div class="wall kinds">${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); return tile(`${BASE}parts/${k}/`, PARTKIND[k][1], l, `${l.length}${span(l)}`); }).join('')}</div>` });
   for (const k of kinds) {
     const list = PARTS.filter((p) => p.kind === k);
-    const years = [...new Set(list.map((p) => p.year))];
-    const thumbs = new Map(await Promise.all(list.map(async (p) => [p.key, await partPicture(p, 440)])));
-    const item = (p) => `<article class="part" id="${esc(p.key.split('/').slice(1).join('-'))}">${thumbs.get(p.key) ? `<a class="partpic" href="${BASE}parts/${p.key}/">${img(thumbs.get(p.key), true)}</a>` : ''}<h3>${partLink({ part: p.key, name: p.name })}</h3><p class="quiet">${esc(partBy(p))}</p><p>${esc(p.summary)}</p><dl class="facts">${partFacts(p)}${row('Files', p.files.map((f) => `<a href="${esc(f.url)}">${esc(f.title)}</a>${badge(f.badge)}`).join(', '))}</dl>${p.note ? `<p>${esc(p.note)}</p>` : ''}${p.designs.length ? `<p><a href="${BASE}parts/${p.key}/">Design files${p.designs.some((d) => d.model) ? ', 3D view' : ''}, layers and schematic</a></p>` : ''}<details><summary>${plural(p.sources.length, 'source')}</summary>${partSources(p)}</details></article>`;
+    const when = (p) => (p.year ? ` <span class="quiet">${p.known_by ? 'by ' : ''}${p.year}</span>` : '');
+    const yr = (p) => (p.year && (k === 'accessories' || k === 'drivers' || p.group) ? ` <span class="yy">${p.year}</span>` : ''); // under a year heading it would say it twice
+    // Pictures first; what has none yet is a short list below them, so there are no empty frames.
+    const card = (p) => `<a class="exhibit" id="${esc(cardId(p))}" href="${BASE}parts/${p.key}/" data-maker="${esc(p.maker)}"><span class="stand">${img(thumbs.get(p.key), true)}</span><span class="placard"><b>${esc(p.name)}</b><span>${esc(p.maker)}${yr(p)}</span></span></a>`;
+    const line = (p) => `<li id="${esc(cardId(p))}" data-maker="${esc(p.maker)}"><a href="${BASE}parts/${p.key}/">${esc(p.name)}</a> <span class="quiet">${esc(p.maker)}${yr(p)}</span></li>`;
+    const shelf = ({ id, name, items, cls = 'partgroup' }) => {
+      const rest = items.filter((p) => !thumbs.get(p.key));
+      return `<section class="${cls}" id="${id}"><h2>${name}</h2><div>${seen(items).length ? `<div class="wall">${seen(items).map(card).join('')}</div>` : ''}${rest.length ? `<ul class="more">${rest.map(line).join('')}</ul>` : ''}</div></section>`;
+    };
+    const byYear = (l) => [...new Set(l.map((p) => p.year))].map((y) => ({ id: `year-${y ?? 'unknown'}`, name: y ?? 'Year not known', items: l.filter((p) => p.year === y), cls: 'partyear' }));
+    const named = (groups, of) => groups.map(([g, name]) => ({ id: `group-${g}`, name, items: list.filter((p) => of(p) === g) })).filter((x) => x.items.length);
+    const side = k === 'boards' ? named(Object.entries(BOARDGROUPS), (p) => p.group) : [];
+    const shelves = k === 'accessories' ? named(Object.entries(GROUPS), (p) => p.group) : k === 'drivers' ? named(CHIPS, chipOf) : byYear(list.filter((p) => !p.group));
     // The family tree: each part under the first one it grew out of.
     const by = new Map(list.map((p) => [p.key, p]));
     const parent = (p) => p.based_on.map((b) => b.part).find((x) => by.has(x) && x !== p.key);
     const under = Map.groupBy(list, parent);
-    const when = (p) => (p.year ? ` <span class="quiet">${p.known_by ? 'by ' : ''}${p.year}</span>` : '');
     const branch = (p) => `<li>${partLink({ part: p.key, name: p.name })}${when(p)}${under.has(p.key) ? `<ul>${under.get(p.key).map(branch).join('')}</ul>` : ''}</li>`;
-    const roots = under.get(undefined) || [];
-    const alone = roots.filter((p) => !under.has(p.key));
-    const tree = alone.length === list.length ? '' : `<section><h2>Family tree</h2><p>Each one sits under what it grew out of. Where it had two parents, the closer one is used.</p><div class="tree">${roots.filter((p) => under.has(p.key)).map((p) => `<ul>${branch(p)}</ul>`).join('')}</div>${alone.length ? `<h3>No parent found</h3><p>${alone.map((p) => partLink({ part: p.key, name: p.name }) + when(p)).join(', ')}</p>` : ''}</section>`;
-    if (k === 'accessories') {
-      const groups = Object.entries(GROUPS).map(([g, name]) => [g, name, list.filter((p) => p.group === g)]).filter((x) => x[2].length);
-      page(`parts/${k}/`, { title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: 'Accessories for desktop 3D printers, by what they do.', body: `<section class="intro small"><h1>Accessories</h1><p>What people add beside a printer, by what it does, oldest first.</p></section>${tabs(k)}<nav class="jump groups" aria-label="Groups">${groups.map(([g, name]) => `<a href="#group-${g}">${name}</a>`).join('')}</nav>${groups.map(([g, name, items]) => `<section class="partgroup" id="group-${g}"><h2>${name}</h2><div>${items.map(item).join('')}</div></section>`).join('')}` });
-      continue;
-    }
+    const roots = (under.get(undefined) || []).filter((p) => under.has(p.key));
+    const tree = k === 'accessories' || !roots.length ? '' : `<section id="tree"><h2>Family tree</h2><p>Each one sits under what it grew out of. Where it had two parents, the closer one is used.</p><div class="tree">${roots.map((p) => `<ul>${branch(p)}</ul>`).join('')}</div></section>`;
+    const makers = [...new Set(list.map((p) => p.maker))].sort((a, b) => a.localeCompare(b));
+    const pick = `<div class="filter"><select id="maker" aria-label="Show one maker"><option value="">All makers</option>${makers.map((m) => `<option>${esc(m)}</option>`).join('')}</select></div>`;
+    const jump = [...(k === 'drivers' ? shelves : side).map((s) => [s.id, s.name]), ...(tree ? [['tree', 'Family tree']] : [])];
+    const menu = k === 'accessories' ? `<nav class="wall groups" aria-label="Groups">${shelves.map((s) => tile(`#${s.id}`, s.name, s.items, String(s.items.length))).join('')}</nav>` : jump.length ? `<nav class="jump" aria-label="On this page">${jump.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</nav>` : '';
     const moved = movedFrom(k);
     const where = [...new Set(moved.map(([, p]) => p.kind))];
     const pointer = moved.length ? `<p class="quiet">${moved.map(([from]) => `<span id="${from.split('/').slice(1).join('-')}"></span>`).join('')}${where.includes('drivers') ? 'Stepper drivers' : "Mosaic's Palette boxes"} are now under ${where.map((w) => `<a href="${BASE}parts/${w}/${w === 'accessories' ? '#group-multi-material' : ''}">${PARTKIND[w][0].toLowerCase()}</a>`).join(' and ')}.</p>` : '';
-    page(`parts/${k}/`, { title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: `${PARTKIND[k][1]} for desktop 3D printers, year by year.`, body: `<section class="intro small"><h1>${PARTKIND[k][1]}, year by year</h1></section>${tabs(k)}${pointer}${tree}${years.map((y) => `<section class="partyear"><h2>${y ?? 'Year not known'}</h2><div>${list.filter((p) => p.year === y).map(item).join('')}</div></section>`).join('')}` });
+    const how = k === 'accessories' ? 'by what they do' : k === 'drivers' ? 'by chip' : 'year by year';
+    page(`parts/${k}/`, { title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: `${PARTKIND[k][1]} for desktop 3D printers, ${how}.`, cls: 'parts', body: `<section class="intro small"><h1>${PARTKIND[k][1]}, ${how}</h1></section>${tabs(k)}${menu}${pick}${[...shelves, ...side].map(shelf).join('')}${tree}${pointer}` });
   }
 }
 // ---- One page for each year: what came out, and what people wrote and filmed at the time.
