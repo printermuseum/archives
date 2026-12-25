@@ -1,5 +1,7 @@
 maker: UltiMachine
-about: A maker of RepRap parts and electronics, linked to Johnny Russell. Its web shop was still online in December 2026.
+about: A maker of RepRap parts and electronics, linked to Johnny Russell. It makes its boards in South Pittsburg, Tennessee,
+  USA. Its first printer board was RAMPS in 2010, soldered by hand by the thousand. By 2024 it also offered to build electronics
+  for other firms. Its web shop was still online in December 2026.
 parts:
   - id: ramps-1.0
     name: RAMPS 1.0
@@ -10,7 +12,8 @@ parts:
       the electronics cheap to buy and easy to repair one part at a time.
     released: '2010'
     released_note: Adrian Bowyer praised the shield on 11 September 2010. A first version, wired by hand on a blank Mega
-      shield, came before the 1.0 board. The exact release day was not found.
+      shield, came before the 1.0 board. UltiMachine's blog described a working shield, running its own Mendel, by 28 May
+      2010. The exact release day was not found.
     based_on:
       - name: Pololu Electronics
         part: reprap/pololu-electronics
@@ -49,12 +52,14 @@ parts:
       - wiki-ramps-2010
       - blog-repraps
       - blog-wiki-0318
+      - um-shield-2010
   - id: ramps-1.2
     name: RAMPS 1.1 and 1.2
     designer: Johnny Russell (johnnyr)
     summary: The first improved versions. They were still simple enough to etch at home.
     released: '2010-09-30'
-    released_note: Date of version 1.1 in the change log. No date was found for 1.2 or 1.25.
+    released_note: Date of version 1.1 in the change log. No date was found for 1.2 or 1.25. The shop sold version 1.2 by
+      8 January 2011.
     based_on:
       - name: RAMPS 1.0
         part: ultimachine/ramps-1.0
@@ -66,6 +71,10 @@ parts:
         value: Two layers, of which one can be replaced by wire links
         sources:
           - wiki-ramps-12
+      - label: Price
+        value: US$200 in January 2011, soldered, with an Arduino Mega 2560, four drivers, three endstops and a USB cable
+        sources:
+          - um-ramps-pre-2011
     open: full
     licence: GPL
     files:
@@ -76,6 +85,7 @@ parts:
       - wiki-ramps-2010
       - wiki-ramps-12
       - wiki-ramps-13
+      - um-ramps-pre-2011
   - id: ramps-1.3
     name: RAMPS 1.3
     designer: Johnny Russell (johnnyr)
@@ -138,6 +148,10 @@ parts:
         value: Three heater or fan outputs
         sources:
           - wiki-comparison
+      - label: Price
+        value: US$55 to US$65 in August 2019 for the kit to solder, without drivers, Arduino or endstops
+        sources:
+          - um-ramps-diy-2019
     open: full
     licence: GPL
     files:
@@ -157,6 +171,74 @@ parts:
       - hackaday-boards
       - hackaday-rearm
       - um-shop
+      - um-ramps-diy-2019
+  - id: ramps-add-ons
+    name: RAMPS add-ons
+    aliases:
+      - SDRAMPS
+      - Hall-O
+      - LCD Smart Controller Adapter Board
+    summary: Small boards that UltiMachine sold to go with RAMPS. They add a card reader, a screen plug or endstops.
+    known_by: '2011-07-19'
+    released_note: Date of the archived shop page for the SD card reader, the oldest one read that names RAMPS.
+    facts:
+      - label: SD card reader
+        value: '"Kliment''s SD RAMPS", US$35 soldered in July 2011, also sold as a kit'
+        sources:
+          - um-sdramps
+      - label: Hall-O
+        value: Magnetic endstop designed by MaukCC, US$13 in January 2012 with a 1 m cable
+        sources:
+          - um-hallo
+      - label: Screen adapter for RAMPS
+        value: Joins the RepRapDiscount smart LCD controller to RAMPS, US$10 in October 2024
+        sources:
+          - um-lcd-ramps
+      - label: Screen adapter for RAMBo
+        value: The same for the RAMBo, US$5 as a kit or US$10 soldered in September 2015
+        sources:
+          - um-lcd-rambo
+    open: unknown
+    note: In June 2010 the shop already sold the bare Opto Endstop v2.1 board for US$2, and the Arduino Mega Proto Shield, a
+      blank shield for your own circuit, for US$7.50.
+    sources:
+      - um-sdramps
+      - um-hallo
+      - um-lcd-ramps
+      - um-lcd-rambo
+      - um-opto
+      - um-proto
+  - id: atx-psu-dev-board
+    name: ATX PSU Dev Board
+    summary: A board that turns a computer's power supply into a source with screw terminals.
+    known_by: '2012-06-18'
+    released_note: Date of the archived shop page. The files were put on GitHub on 31 January 2013.
+    based_on:
+      - name: SparkFun ATX breakout board (product 9558)
+        note: UltiMachine says its board is inspired by it and based on it.
+        sources:
+          - um-atx-2012
+          - atx-repo
+    facts:
+      - label: Size
+        value: 74.5 × 67 mm
+        sources:
+          - um-atx-2012
+      - label: Price
+        value: US$40 soldered, US$30 as a kit, US$8 for the bare board; the same in June 2012 and August 2019
+        sources:
+          - um-atx-2012
+          - um-atx-2019
+    open: full
+    licence: CC BY-SA 3.0 US
+    files:
+      - title: 'GitHub: ultimachine/ATX-PSU-Dev-Board'
+        url: https://github.com/ultimachine/ATX-PSU-Dev-Board
+        note: The last change is dated 23 May 2013.
+    sources:
+      - um-atx-2012
+      - um-atx-2019
+      - atx-repo
   - id: rambo
     name: RAMBo
     aliases:
@@ -166,7 +248,8 @@ parts:
       LulzBot, SeeMeCNC and MakerGear built their printers on it.
     released: 2012-09
     released_note: The design files were published on GitHub on 13 September 2012, with version 1.0d added the next day.
-      The archive lists machines with a RAMBo from 2012.
+      The archive lists machines with a RAMBo from 2012. By 12 October 2012 UltiMachine's blog called it the official
+      board of the new MakerGear M2.
     based_on:
       - name: RAMPS
         part: ultimachine/ramps-1.4
@@ -193,6 +276,11 @@ parts:
         value: 12 to 24 V on three separate inputs; the first boards were limited to 16 V on the bed
         sources:
           - wiki-rambo
+      - label: Version 1.2
+        value: On sale from 11 October 2013; adds an isolated USB port, protected thermistor inputs and power inputs that take
+          up to 35 V
+        sources:
+          - um-rambo12-blog
     open: full
     licence: CC BY-SA 3.0
     files:
@@ -219,20 +307,39 @@ parts:
       - wiki-rambo
       - wiki-rambo-11
       - hackaday-boards
+      - um-rambo-blog
+      - um-rambo12-blog
   - id: rambo-1.3
     name: RAMBo 1.3
     designer: Johnny Russell (johnnyr)
     summary: The long-lived version of the RAMBo, used in the LulzBot TAZ 5 and TAZ 6.
-    released: '2015-06-10'
-    released_note: Date the manual and parts list for version 1.3L were put on GitHub. The TAZ 5 of February 2015 already
-      had a 1.3L, so the board is a little older.
+    known_by: '2014-07-04'
+    released_note: Date of the archived shop page, which already sold version 1.3L. No release day was found. The manual and
+      parts list were put on GitHub on 10 June 2015.
     based_on:
       - name: RAMBo
         part: ultimachine/rambo
         sources:
           - rambo-repo
+    facts:
+      - label: Drivers
+        value: Five, up to 1/16 step, current set by a digital trimpot
+        sources:
+          - um-rambo13-2014
+      - label: Outputs
+        value: Five for heaters and fans, four thermistor inputs
+        sources:
+          - um-rambo13-2014
+      - label: Recommended supply
+        value: 12 to 35 V, 16 A or more
+        sources:
+          - um-rambo13-2014
+      - label: Price
+        value: US$170 in July 2014, soldered, with endstops and wires
+        sources:
+          - um-rambo13-2014
     open: full
-    licence: CC BY-SA 3.0
+    licence: CC BY-SA 3.0 in the repository; the shop page says GPLv3
     files:
       - title: 'GitHub: ultimachine/RAMBo'
         url: https://github.com/ultimachine/RAMBo
@@ -241,6 +348,7 @@ parts:
       - lulzbot/taz-6
     sources:
       - rambo-repo
+      - um-rambo13-2014
       - um-shop
   - id: rambo-1.4
     name: RAMBo 1.4
@@ -305,8 +413,17 @@ parts:
         value: Four
         sources:
           - minirambo-repo
+      - label: Recommended supply
+        value: 12 to 28 V, 16 A or more
+        sources:
+          - um-minirambo13
+      - label: Price
+        value: US$120 for version 1.3a and US$100 for the old 1.0a in September 2015, with endstops and wires
+        sources:
+          - um-minirambo13
+          - um-minirambo10
     open: full
-    licence: CC BY-SA 3.0 (from the wiki; the repository has no licence file)
+    licence: CC BY-SA 3.0 on the wiki; the shop page says GPLv3; the repository has no licence file
     files:
       - title: 'GitHub: ultimachine/Mini-Rambo'
         url: https://github.com/ultimachine/Mini-Rambo
@@ -318,12 +435,15 @@ parts:
       - seemecnc/eris
       - seemecnc/h2
       - seemecnc/droplit-v2
-    note: Versions 1.0 and 1.1 left off the connectors for a screen. Version 1.2 added two that fit the common RepRapDiscount
-      screens.
+      - matterhackers/pulse-xe
+    note: Versions 1.0 and 1.1 left off the connectors for a screen. The shop says the ones first planned were too expensive,
+      and sold off version 1.0a at a lower price. Version 1.2 added two that fit the common RepRapDiscount screens.
     sources:
       - minirambo-repo
       - wiki-minirambo
       - um-shop
+      - um-minirambo10
+      - um-minirambo13
   - id: einsy-rambo
     name: Einsy RAMBo
     summary: A Mini-RAMBo with Trinamic TMC2130 drivers, made with Prusa Research for the MK3. The drivers run quietly and
@@ -346,6 +466,17 @@ parts:
         value: Four Trinamic TMC2130
         sources:
           - einsy-repo
+      - label: Voltage
+        value: 10 to 24 V
+        sources:
+          - um-einsy11
+          - um-einsy12
+      - label: Price
+        value: US$110 for the board and US$120 with endstops and wires; version 1.1 in August 2019, version 1.2 in September
+          2020
+        sources:
+          - um-einsy11
+          - um-einsy12
     open: full
     licence: CC BY-SA 3.0 (from the RepRap wiki; the repository has no licence file)
     files:
@@ -356,11 +487,71 @@ parts:
       - prusa/mk3
       - prusa/mk3s
       - prusa/mk3s-plus
+      - matterhackers/pulse
     sources:
       - prusa-mk3
       - einsy-repo
       - wiki-einsy
       - um-shop
+      - um-einsy11
+      - um-einsy12
+  - id: erbb
+    name: Einsy RAMBo Buffer Board
+    aliases:
+      - ERBB
+    summary: A small add-on that repairs a fault of the Einsy 1.0. It stops the motor drivers from putting 5 V on the data
+      line of the SD card.
+    released: 2017-11
+    released_note: The files are dated 2 to 5 November 2017.
+    based_on:
+      - name: Einsy RAMBo
+        part: ultimachine/einsy-rambo
+        note: Made for version 1.0. The README says version 1.1 does not need it.
+        sources:
+          - erbb-repo
+    open: partial
+    files:
+      - title: 'GitHub: ultimachine/ERBB'
+        url: https://github.com/ultimachine/ERBB
+        note: Board files. No licence file.
+    note: No shop page was found. How the boards reached owners of an Einsy 1.0 is not known.
+    sources:
+      - erbb-repo
+  - id: einsy-breakout
+    name: Einsy Breakout (prototype)
+    summary: A test board for trying other processors with the Einsy. Its own processors are left off and their signals go to
+      connectors.
+    released: 2018-01
+    released_note: The change log says the boards were ordered on 24 January 2018. No sign was found that it was ever sold.
+    based_on:
+      - name: Einsy RAMBo
+        part: ultimachine/einsy-rambo
+        sources:
+          - einsy-breakout-repo
+    facts:
+      - label: Bridge to OctavoRed
+        value: Joins it to the Octavo Red board; ordered on the same day
+        sources:
+          - octavored-repo
+      - label: EinsyB Jumper
+        value: Joins it to a board with an Atmel SAMG55 chip; last changed 30 May 2018
+        sources:
+          - einsyb-jumper-repo
+    open: partial
+    files:
+      - title: 'GitHub: ultimachine/Einsy_Breakout'
+        url: https://github.com/ultimachine/Einsy_Breakout
+        note: No licence file.
+      - title: 'GitHub: ultimachine/Einsy_Breakout_bridge_OctavoRed'
+        url: https://github.com/ultimachine/Einsy_Breakout_bridge_OctavoRed
+        note: No licence file.
+      - title: 'GitHub: ultimachine/EinsyB_Jumper'
+        url: https://github.com/ultimachine/EinsyB_Jumper
+        note: No licence file.
+    sources:
+      - einsy-breakout-repo
+      - octavored-repo
+      - einsyb-jumper-repo
   - id: einsy-retro
     name: Einsy Retro
     summary: UltiMachine's own version of the Einsy, sold to anyone and used in the LulzBot Mini 2.
@@ -399,14 +590,61 @@ parts:
       - um-einsyretro
       - um-shop
       - einsyretro-repo
+  - id: tigershark3d
+    name: Tigershark3D (prototype)
+    summary: A test design with a 32-bit chip, made to run the TinyG motion software. It came before the Archim.
+    released: '2014-08-02'
+    released_note: Date of the first files on GitHub. The last change is dated 19 June 2015. It was not seen on sale.
+    based_on:
+      - name: RAMBo
+        part: ultimachine/rambo
+        note: The second revision was redrawn in the shape of the RAMBo.
+        sources:
+          - tigershark-repo
+      - name: Arduino Due
+        part: arduino/due
+        note: Same chip.
+        sources:
+          - tigershark-repo
+      - name: Synthetos TinyG
+        sources:
+          - tigershark-repo
+    facts:
+      - label: Processor
+        value: Atmel SAM3X8E
+        sources:
+          - tigershark-repo
+      - label: Drivers
+        value: Five TI DRV8825
+        sources:
+          - tigershark-repo
+      - label: Outputs
+        value: Six
+        sources:
+          - tigershark-repo
+      - label: Thermocouples
+        value: Two inputs, with MAX31855 chips
+        sources:
+          - tigershark-repo
+      - label: Revision 1
+        value: Worked as a prototype, but had some pins wrong and was too large
+        sources:
+          - tigershark-repo
+    open: full
+    licence: CERN OHL 1.2
+    files:
+      - title: 'GitHub: ultimachine/Tigershark3D'
+        url: https://github.com/ultimachine/Tigershark3D
+    sources:
+      - tigershark-repo
   - id: archim
     name: Archim
     aliases:
       - Ambit
     summary: The 32-bit follow-up to the RAMBo, with the chip of the Arduino Due.
     released: '2015-08-19'
-    released_note: Date the design was first put on GitHub. By October 2017 version 1.0 had been released but still needed
-      firmware work.
+    released_note: Date the design was first put on GitHub, under the name Ambit. The name changed to Archim on 12 November
+      2015. Version 1.0a was on sale by 4 July 2017. In October 2017 the maker said it still needed firmware work.
     based_on:
       - name: RAMBo
         part: ultimachine/rambo
@@ -431,14 +669,42 @@ parts:
         value: Four high power, two low power
         sources:
           - archim-wiki
+      - label: Voltage
+        value: 10 to 24 V
+        sources:
+          - um-archim1
+      - label: Price
+        value: US$150 for the board and US$170 with endstops and wires in July 2017
+        sources:
+          - um-archim1
+      - label: Firmware as sold
+        value: Marlin4due
+        sources:
+          - um-archim1
+      - label: Early versions
+        value: 0.2a in September 2015, 0.2 in June 2016, 0.3a in August 2016 and 0.3b in September 2016
+        sources:
+          - archim-repo
+      - label: Later versions
+        value: 0.4b in December 2016 and 1.0a in February 2017
+        sources:
+          - archimajor-repo
     open: full
+    licence: CERN OHL 1.2
     files:
       - title: 'GitHub: ultimachine/Archim'
         url: https://github.com/ultimachine/Archim
-        note: Altium files, PDFs and STEP. No licence file. The README still says "ambit", an early name.
+        note: Altium files, PDFs and STEP, up to version 0.3b. The README still says "ambit", an early name.
+      - title: 'GitHub: ultimachine/Archimajor, older commits'
+        url: https://github.com/ultimachine/Archimajor/commits/master
+        note: The files of versions 0.4b and 1.0a are in the history of this repository.
+    note: The archived shop page of 27 September 2021 shows it as sold out.
     sources:
       - archim-repo
       - archim-wiki
+      - archimajor-repo
+      - um-archim1
+      - um-archim1-2021
   - id: archim2
     name: Archim 2
     summary: The Archim with quiet Trinamic drivers, and the board of the LulzBot TAZ Pro.
@@ -466,13 +732,86 @@ parts:
         value: US$150 in August 2019
         sources:
           - um-archim2
-    open: unknown
+      - label: Design history
+        value: Trinamic drivers added in August 2017, trial boards ordered in September 2017, version 2.1a in July 2018
+        sources:
+          - archimajor-repo
+    open: full
+    licence: CERN OHL 1.2
+    files:
+      - title: 'GitHub: ultimachine/Archimajor, older commits'
+        url: https://github.com/ultimachine/Archimajor/commits/master
+        note: The files of versions 2.0a to 2.1a are in the history of this repository. Version 2.2b was not found there.
     used_in:
       - lulzbot/taz-pro
     note: The parts list of the TAZ Pro names version 2.2b.
     sources:
       - um-archim2
       - um-shop
+      - archimajor-repo
+  - id: archimajor
+    name: Archimajor
+    summary: A larger Archim for more powerful motors, with eight drivers. The maker's own description is "High Power".
+    released: 2019-03
+    released_note: The first complete set of files, version 0.1b, is dated 2 March 2019. It was not seen on sale.
+    based_on:
+      - name: Archim 2
+        part: ultimachine/archim2
+        note: The repository carries on from the Archim 2 design.
+        sources:
+          - archimajor-repo
+    facts:
+      - label: Processor
+        value: Atmel SAM3X8E
+        sources:
+          - archimajor-repo
+      - label: Drivers
+        value: Eight Trinamic TMC5160
+        sources:
+          - archimajor-repo
+      - label: Thermocouples
+        value: Five MAX31856 chips
+        sources:
+          - archimajor-repo
+      - label: Extras
+        value: Plugs for motor encoders and for an FPGA board, added in October 2019
+        sources:
+          - archimajor-repo
+      - label: Versions
+        value: 0.1b in March 2019, 0.2b in August 2020, 1.0b in July 2025 and 1.0c in June 2026
+        sources:
+          - archimajor-repo
+    open: full
+    licence: CERN OHL 1.2
+    files:
+      - title: 'GitHub: ultimachine/Archimajor'
+        url: https://github.com/ultimachine/Archimajor
+        note: Altium files, PDFs, parts list, STEP and Gerbers.
+    sources:
+      - archimajor-repo
+  - id: he280-pcb
+    name: HE280 board
+    aliases:
+      - HE280PCB
+    summary: The small board on SeeMeCNC's HE280 hotend. It carries a motion sensor and the fan plugs.
+    released: 2017-03
+    released_note: The files start on 31 March 2017. The last output files, version 6a, are dated 14 July 2017.
+    facts:
+      - label: Sensor
+        value: ST IIS2DH three-axis accelerometer
+        sources:
+          - he280-repo
+      - label: Variants
+        value: One for 5 V and one for 3.3 V
+        sources:
+          - he280-repo
+    open: partial
+    files:
+      - title: 'GitHub: ultimachine/HE280PCB'
+        url: https://github.com/ultimachine/HE280PCB
+        note: No licence file.
+    sources:
+      - he280-repo
 sources:
   - id: wiki-ramps-2010
     title: 'RepRap wiki: RAMPS (archived 2010-12-27)'
@@ -628,4 +967,176 @@ sources:
     url: https://web.archive.org/web/20190825155330/https://ultimachine.com/products/archim2
     kind: manufacturer
     date: '2019-08-25'
+    note: Read 2026-12-24.
+  - id: um-shield-2010
+    title: 'UltiMachine: Arduino MEGA Pololu Shield for RepRap (archived 2010-06-02)'
+    url: https://web.archive.org/web/20100602071359/http://ultimachine.com:80/content/arduino-mega-pololu-shield-reprap
+    kind: manufacturer
+    date: '2010-06-02'
+    note: Read 2026-12-24.
+  - id: um-proto
+    title: 'UltiMachine: Arduino Mega Proto Shield (archived 2010-06-04)'
+    url: https://web.archive.org/web/20100604034829/http://ultimachine.com:80/content/arduino-mega-proto-shield
+    kind: manufacturer
+    date: '2010-06-04'
+    note: Read 2026-12-24.
+  - id: um-opto
+    title: 'UltiMachine: Opto Endstop v2.1 circuit board (archived 2010-06-11)'
+    url: https://web.archive.org/web/20100611070345/http://ultimachine.com:80/content/opto-endstop-v21-circuit-board
+    kind: manufacturer
+    date: '2010-06-11'
+    note: Read 2026-12-24.
+  - id: um-ramps-pre-2011
+    title: 'UltiMachine: RAMPS Pre-Assembled Kit (archived 2011-01-08)'
+    url: https://web.archive.org/web/20110108011226/http://ultimachine.com:80/content/ramps-pre-assembled-kit
+    kind: manufacturer
+    date: '2011-01-08'
+    note: Read 2026-12-24.
+  - id: um-ramps-diy-2019
+    title: 'UltiMachine: RAMPS DIY Assembly Kit (archived 2019-08-25)'
+    url: https://web.archive.org/web/20190825153208/https://ultimachine.com/collections/electronics/products/ramps-diy-assembly-kit
+    kind: manufacturer
+    date: '2019-08-25'
+    note: Read 2026-12-24.
+  - id: um-sdramps
+    title: 'UltiMachine: Kliment''s SD RAMPS (archived 2011-07-19)'
+    url: https://web.archive.org/web/20110719161617/http://ultimachine.com:80/content/kliments-sd-ramps
+    kind: manufacturer
+    date: '2011-07-19'
+    note: Read 2026-12-24.
+  - id: um-hallo
+    title: 'UltiMachine: Hall-O (archived 2012-01-15)'
+    url: https://web.archive.org/web/20120115214606/http://ultimachine.com:80/content/hall-o
+    kind: manufacturer
+    date: '2012-01-15'
+    note: Read 2026-12-24.
+  - id: um-lcd-ramps
+    title: 'UltiMachine: LCD Smart Controller Adapter Board for RAMPS (archived 2024-10-15)'
+    url: https://web.archive.org/web/20241015053836/https://ultimachine.com/collections/electronics/products/lcd-smart-controller-adapter-board-for-ramps
+    kind: manufacturer
+    date: '2024-10-15'
+    note: Read 2026-12-24.
+  - id: um-lcd-rambo
+    title: 'UltiMachine: LCD Smart Controller Adapter Board Kit for RAMBo (archived 2015-09-12)'
+    url: https://web.archive.org/web/20150912030046/https://ultimachine.com/content/lcd-smart-controller-adapter-board-kit-rambo
+    kind: manufacturer
+    date: '2015-09-12'
+    note: Read 2026-12-24.
+  - id: um-atx-2012
+    title: 'UltiMachine: ATX PSU Dev Board (archived 2012-06-18)'
+    url: https://web.archive.org/web/20120618032716/http://ultimachine.com:80/content/atx-psu-dev-board
+    kind: manufacturer
+    date: '2012-06-18'
+    note: Read 2026-12-24.
+  - id: um-atx-2019
+    title: 'UltiMachine: ATX PSU Dev Board (archived 2019-08-25)'
+    url: https://web.archive.org/web/20190825162155/https://ultimachine.com/collections/electronics/products/atx-psu-dev-board
+    kind: manufacturer
+    date: '2019-08-25'
+    note: Read 2026-12-24.
+  - id: um-rambo-blog
+    title: 'UltiMachine: blog, New RAMBo 3D Printer Electronics (archived 2012-10-12)'
+    url: https://web.archive.org/web/20121012124324/http://ultimachine.com/content/new-rambo-3d-printer-electronics-ultimachine
+    kind: manufacturer
+    date: '2012-10-12'
+    note: Read 2026-12-24.
+  - id: um-rambo12-blog
+    title: 'UltiMachine: blog, RAMBo version 1.2 released (archived 2014-07-09)'
+    url: https://web.archive.org/web/20140709135530/https://ultimachine.com/content/rambo-version-12-released
+    kind: manufacturer
+    date: '2014-07-09'
+    note: Read 2026-12-24.
+  - id: um-rambo13-2014
+    title: 'UltiMachine: RAMBo v1.3 (archived 2014-07-04)'
+    url: https://web.archive.org/web/20140704055409/https://ultimachine.com/content/rambo-13
+    kind: manufacturer
+    date: '2014-07-04'
+    note: Read 2026-12-24.
+  - id: um-minirambo10
+    title: 'UltiMachine: Mini-Rambo 1.0 (archived 2015-09-12)'
+    url: https://web.archive.org/web/20150912023839/https://ultimachine.com/content/mini-rambo-10-no-lcd-controller-support
+    kind: manufacturer
+    date: '2015-09-12'
+    note: Read 2026-12-24.
+  - id: um-minirambo13
+    title: 'UltiMachine: Mini-Rambo 1.3 (archived 2015-09-12)'
+    url: https://web.archive.org/web/20150912015110/https://ultimachine.com/content/mini-rambo-13
+    kind: manufacturer
+    date: '2015-09-12'
+    note: Read 2026-12-24.
+  - id: um-einsy11
+    title: 'UltiMachine: Einsy Rambo 1.1 (archived 2019-08-25)'
+    url: https://web.archive.org/web/20190825155156/https://ultimachine.com/collections/electronics/products/einsy-rambo-1-1
+    kind: manufacturer
+    date: '2019-08-25'
+    note: Read 2026-12-24.
+  - id: um-einsy12
+    title: 'UltiMachine: Einsy Rambo 1.2 (archived 2020-09-23)'
+    url: https://web.archive.org/web/20200923233949/https://ultimachine.com/collections/electronics/products/einsy-rambo-1-2
+    kind: manufacturer
+    date: '2020-09-23'
+    note: Read 2026-12-24.
+  - id: um-archim1
+    title: 'UltiMachine: Archim v1.0a (archived 2017-07-04)'
+    url: https://web.archive.org/web/20170704155559/https://ultimachine.com/collections/electronics/products/archim-1-0a
+    kind: manufacturer
+    date: '2017-07-04'
+    note: Read 2026-12-24.
+  - id: um-archim1-2021
+    title: 'UltiMachine: Archim v1.0a (archived 2021-09-27)'
+    url: https://web.archive.org/web/20210927002116/https://ultimachine.com/collections/frontpage/products/archim-1-0a
+    kind: manufacturer
+    date: '2021-09-27'
+    note: Read 2026-12-24.
+  - id: um-about-2016
+    title: 'UltiMachine: About us (archived 2016-07-31)'
+    url: https://web.archive.org/web/20160731102128/https://ultimachine.com/pages/about-us
+    kind: manufacturer
+    date: '2016-07-31'
+    note: Read 2026-12-24.
+  - id: atx-repo
+    title: 'GitHub: ultimachine/ATX-PSU-Dev-Board, README, licence and commit history'
+    url: https://github.com/ultimachine/ATX-PSU-Dev-Board
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: erbb-repo
+    title: 'GitHub: ultimachine/ERBB, README and commit history'
+    url: https://github.com/ultimachine/ERBB
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: einsy-breakout-repo
+    title: 'GitHub: ultimachine/Einsy_Breakout, README and commit history'
+    url: https://github.com/ultimachine/Einsy_Breakout
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: octavored-repo
+    title: 'GitHub: ultimachine/Einsy_Breakout_bridge_OctavoRed, README and commit history'
+    url: https://github.com/ultimachine/Einsy_Breakout_bridge_OctavoRed
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: einsyb-jumper-repo
+    title: 'GitHub: ultimachine/EinsyB_Jumper, README, schematic and commit history'
+    url: https://github.com/ultimachine/EinsyB_Jumper
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: tigershark-repo
+    title: 'GitHub: ultimachine/Tigershark3D, README, licence and commit history'
+    url: https://github.com/ultimachine/Tigershark3D
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: archimajor-repo
+    title: 'GitHub: ultimachine/Archimajor, licence, schematic, parts list and commit history'
+    url: https://github.com/ultimachine/Archimajor
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: he280-repo
+    title: 'GitHub: ultimachine/HE280PCB, schematic, parts list and commit history'
+    url: https://github.com/ultimachine/HE280PCB
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: um-ems
+    title: 'UltiMachine: Electronics Manufacturing Services (archived 2024-11-02)'
+    url: https://web.archive.org/web/20241102142216/https://ultimachine.com/pages/ems
+    kind: manufacturer
+    date: '2024-11-02'
     note: Read 2026-12-24.

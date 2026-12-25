@@ -1,0 +1,306 @@
+id: pulse
+brand: matterhackers
+name: Pulse
+aliases:
+  - Pulse 3D Printer - Custom Assembled
+  - Pulse EDU
+  - Pulse E-Series
+tagline: Prusa i3 design built to order in California
+summary: MatterHackers' own printer, a Prusa i3 design put together to order in Orange County, California. The buyer chose
+  the extruder, hotend, nozzle, bed surface, screen and controller. It was on sale by January 2017 and MatterHackers changed
+  the design several times. The values here are for the E-Series of 2020 and 2021; the versions list has the others.
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: MatterHackers says the Pulse is based on the open source Prusa i3. It does not say which version.
+  sources:
+    - open-source-repo
+    - shop-june-2017
+    - shop-apr-2021
+released:
+  value: 2017-01
+  display: January 2017 or earlier
+  confidence: sourced
+  sources:
+    - shop-feb-2017
+  note: A buyer's question on the shop page is dated 16 January 2017. No announcement was found.
+price:
+  value: 799
+  display: US$799 for the base model (September 2017 to May 2022)
+  confidence: sourced
+  sources:
+    - shop-feb-2017
+    - shop-june-2017
+    - shop-sept-2017
+    - shop-apr-2021
+    - shop-may-2022
+    - shop-jan-2026
+  note: The first version was US$599 in February and June 2017, without a heated bed. In January 2026 the page gave US$1,181
+    for a better equipped model.
+variants:
+  - id: early-2017
+    name: First version (early 2017)
+    differences: US$599. 200 × 190 × 180 mm. A heated bed was an extra (US$99, later US$145). Other extras were a Bondtech
+      extruder with E3D V6 hotend (US$225, later US$245) and a screen (US$149, later US$95).
+    sources:
+      - shop-feb-2017
+      - shop-june-2017
+  - id: late-2017
+    name: Late 2017
+    differences: US$799. 254 × 205 × 185 mm. The heated bed with BuildTak and the Orbit levelling probe became standard.
+      A ruby nozzle was a US$90 extra.
+    sources:
+      - shop-sept-2017
+  - id: c-frame
+    name: C Frame
+    differences: A folder of printed parts with this name was published on 28 February 2018. It has cases for the Mini-RAMBo
+      and for the 32-bit Azteeg X5 GT, and mounts for a Viki 2 screen.
+    sources:
+      - open-source-repo
+  - id: d-series
+    name: D-Series (D Frame)
+    differences: Parts published on 8 November 2018. The wiring diagrams are for the Mini-RAMBo and the Azteeg X5 GT.
+    sources:
+      - open-source-repo
+      - breakdown-2020
+  - id: edu
+    name: Pulse EDU
+    differences: A bundle for schools, US$1,295.80 in May 2019. It had a Bondtech QR extruder, E3D V6 hotend, hardened steel
+      nozzle, magnetic FlexPlate bed, Viki 2 screen and three spools of PLA. Build volume 250 × 230 × 200 mm.
+    sources:
+      - edu-2019
+  - id: e-series
+    name: E-Series (E Frame)
+    differences: The fifth design, presented on 15 October 2020; the parts were published on 31 August 2020. It has a stiffer
+      frame, a 24 V power supply and bed, and an Einsy RAMBo with quiet Trinamic drivers. The 32-bit extra was an Azteeg
+      X5 GT (US$399).
+    sources:
+      - breakdown-2020
+      - open-source-repo
+      - shop-apr-2021
+  - id: snap
+    name: SNAP toolhead (October 2021)
+    differences: The whole hotend comes off without tools and is held by magnets. By May 2022 the base model had an LDO
+      Orbiter extruder, and the 32-bit extra was a BIGTREETECH SKR 1.4 Turbo.
+    sources:
+      - snap-2021
+      - shop-may-2022
+  - id: model-2026
+    name: As listed in January 2026
+    differences: US$1,181. The Bondtech BMG extruder, E3D V6 hotend, hardened steel nozzle, magnetic Garolite bed and a
+      screen are standard. Build volume 250 × 220 × 210 mm.
+    sources:
+      - shop-jan-2026
+kinematics: cartesian-bed-y
+kinematics_note: 'The maker gives the Prusa i3 as the design: the bed moves in Y and the print head in X and Z.'
+frame: Aluminium extrusion with parts printed on other Pulse printers
+key_facts:
+  - value: 250 × 220 × 215
+    label: build volume, mm
+  - value: US$799
+    label: base model, 2017 to 2022
+  - value: Built to order
+    label: in Orange County, California
+flags:
+  open_hardware: partial
+  open_hardware_note: MatterHackers published the printed parts (STL), many STEP files, the heated bed boards and wiring
+    diagrams. The repository has no licence file.
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 220
+      z: 215
+    display: 250 × 220 × 215 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+      - shop-may-2022
+    note: Other versions differ; see the versions list.
+  bed:
+    value: Heated, 24 V, with BuildTak
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  bed_levelling:
+    value: Automatic, BLTouch probe, 25 points
+    confidence: sourced
+    sources:
+      - shop-may-2022
+  nozzle:
+    value: 0.4
+    display: 0.4 mm brass; hardened steel and ruby were extras
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  extruder:
+    value: SeeMeCNC EZR Struder, Bowden; Bondtech BMG as an extra
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  hotend:
+    value: E3D Lite6; E3D V6 as an extra
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  max_hotend_temp:
+    value: 255
+    display: Below 255 °C with the Lite6, below 295 °C with the V6
+    unit: °C
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+    note: The article of March 2018 gives 245 °C for the Lite6 of that time.
+  max_bed_temp:
+    value: 120
+    display: 120 °C, set in the firmware
+    unit: °C
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+    note: The May 2022 page gives 100 °C.
+  max_speed:
+    value: 60
+    display: Prints at up to 60 mm/s, moves at up to 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  layer_height:
+    value: 0.03
+    display: 0.03 to 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  footprint:
+    value: 498 × 555 × 625 mm with wires; about 92 mm longer with a screen
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  connectivity:
+    value: USB; a screen with an SD card slot was an extra
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+electronics:
+  mainboard:
+    value: UltiMachine Einsy RAMBo; Azteeg X5 GT as an extra
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  drivers:
+    value: Trinamic TMC2130, soldered
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  display:
+    value: None on the base model; a screen was an extra
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+  psu:
+    value: 24 V, fixed to the frame
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+electronics_note: Older versions had a Mini-RAMBo, by the published case files and wiring diagrams.
+firmware:
+  mainboard:
+    name: Marlin
+    version: '2.0'
+    confidence: sourced
+    sources:
+      - shop-apr-2021
+      - v1-firmware-repo
+    note: The shop page gives Marlin 2.0 for the Einsy RAMBo. MatterHackers published its Marlin versions as PulseV1Firmware
+      (changes from August 2020 to January 2022) and PulseV2Firmware (February and March 2022). Boards with the Azteeg X5
+      GT ran Smoothieware.
+model:
+  status: wanted
+sources:
+  - id: shop-feb-2017
+    title: 'MatterHackers shop: Pulse 3D Printer, Custom Assembled (archived 2017-02-17)'
+    url: https://web.archive.org/web/20170217011305/http://www.matterhackers.com:80/store/printer-kits/pulse-3d-printer
+    kind: manufacturer
+    date: '2017-02-17'
+    note: Read 2026-12-24.
+  - id: shop-june-2017
+    title: 'MatterHackers shop: Pulse 3D Printer, Custom Assembled (archived 2017-06-14)'
+    url: https://web.archive.org/web/20170614092308/https://www.matterhackers.com/store/printer-kits/pulse-3d-printer?rcode=enable
+    kind: manufacturer
+    date: '2017-06-14'
+    note: Read 2026-12-24.
+  - id: shop-sept-2017
+    title: 'MatterHackers shop: Pulse 3D Printer, Custom Assembled (archived 2017-09-29)'
+    url: https://web.archive.org/web/20170929063943/http://www.matterhackers.com/store/l/pulse-3d-printer/sk/MUY6R1P5
+    kind: manufacturer
+    date: '2017-09-29'
+    note: Read 2026-12-24.
+  - id: shop-apr-2021
+    title: 'MatterHackers shop: Pulse 3D Printer, Custom Pre-Assembled (archived 2021-04-13)'
+    url: https://web.archive.org/web/20210413112114/https://www.matterhackers.com/store/l/pulse-3d-printer/sk/MUY6R1P5?aff=7351
+    kind: manufacturer
+    date: '2021-04-13'
+    note: Read 2026-12-24.
+  - id: shop-may-2022
+    title: 'MatterHackers shop: Pulse 3D Printer (archived 2022-05-23)'
+    url: https://web.archive.org/web/20220523114848/https://www.matterhackers.com/store/l/pulse-3d-printer
+    kind: manufacturer
+    date: '2022-05-23'
+    note: Read 2026-12-24.
+  - id: shop-jan-2026
+    title: 'MatterHackers shop: Pulse 3D Printer (archived 2026-01-08)'
+    url: https://web.archive.org/web/20260108004843/https://www.matterhackers.com/store/l/pulse-3d-printer?aff=7512
+    kind: manufacturer
+    date: '2026-01-08'
+    note: Read 2026-12-24.
+  - id: edu-2019
+    title: 'MatterHackers shop: Pulse EDU, Education Bundle (archived 2019-05-13)'
+    url: https://web.archive.org/web/20190513060834/https://www.matterhackers.com/store/l/pulse-edu-education-bundle/sk/MNCFQLAS
+    kind: manufacturer
+    date: '2019-05-13'
+    note: Read 2026-12-24.
+  - id: breakdown-2020
+    title: 'MatterHackers: Tech Breakdown: Pulse, the customizable 3D printer (15 October 2020, archived 2021-08-04)'
+    url: https://web.archive.org/web/20210804081542/https://www.matterhackers.com/articles/tech-breakdown-pulse-the-customizeable-3d-printer
+    kind: manufacturer
+    date: '2020-10-15'
+    note: Read 2026-12-24.
+  - id: snap-2021
+    title: 'MatterHackers: Tech Breakdown: Pulse SNAP Toolheads (27 October 2021, archived 2021-12-05)'
+    url: https://web.archive.org/web/20211205193136/https://www.matterhackers.com/articles/tech-breakdown-pulse-snap
+    kind: manufacturer
+    date: '2021-10-27'
+    note: Read 2026-12-24.
+  - id: landing-2026
+    title: 'MatterHackers: Pulse landing page (archived 2026-04-13)'
+    url: https://web.archive.org/web/20260413230654/https://www.matterhackers.com/pulse
+    kind: manufacturer
+    date: '2026-04-13'
+    note: Read 2026-12-24.
+  - id: open-source-repo
+    title: 'GitHub: MatterHackers/PulseOpenSource, README, file list and commit history'
+    url: https://github.com/MatterHackers/PulseOpenSource
+    kind: manufacturer
+    note: Read 2026-12-24.
+  - id: v1-firmware-repo
+    title: 'GitHub: MatterHackers/PulseV1Firmware, README, licence and commit history'
+    url: https://github.com/MatterHackers/PulseV1Firmware
+    kind: manufacturer
+    note: Read 2026-12-24.

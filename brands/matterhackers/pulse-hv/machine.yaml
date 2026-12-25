@@ -1,0 +1,156 @@
+id: pulse-hv
+brand: matterhackers
+name: Pulse HV
+aliases:
+  - Pulse HV - High Output 3D Printer Bundle
+tagline: The Pulse for large, strong parts, with a 1.2 mm nozzle
+summary: A Pulse for printing big parts quickly in thick layers. It has a 1.2 mm nozzle on an E3D Volcano hotend and uses
+  the wider 2.85 mm filament. It was sold as a bundle with a 5 lb spool of PLA.
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: MatterHackers says the Pulse is based on the open source Prusa i3. It does not say which version.
+  sources:
+    - hv-2019
+    - open-source-repo
+released:
+  value: 2019-08
+  display: August 2019 or earlier
+  confidence: sourced
+  sources:
+    - hv-2019
+  note: Date of the oldest archived shop page. No announcement was found.
+price:
+  value: 1296.84
+  display: US$1,296.84 as a bundle (August 2019)
+  confidence: sourced
+  sources:
+    - hv-2019
+  note: The list price was US$1,451.
+kinematics: cartesian-bed-y
+kinematics_note: 'The maker gives the Prusa i3 as the design: the bed moves in Y and the print head in X and Z.'
+key_facts:
+  - value: 1.2 mm
+    label: nozzle
+  - value: 1.0 mm
+    label: thickest layer
+  - value: 250 × 230 × 200
+    label: build volume, mm
+flags:
+  open_hardware: partial
+  open_hardware_note: MatterHackers published the printed parts (STL), many STEP files, the heated bed boards and wiring
+    diagrams. The repository has no licence file.
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 230
+      z: 200
+    display: 250 × 230 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hv-2019
+    note: The page also gives 8.3 in for Z, which would be 211 mm.
+  bed:
+    value: Heated, with a BuildTak FlexPlate
+    confidence: sourced
+    sources:
+      - hv-2019
+  bed_levelling:
+    value: Automatic, BLTouch probe, 9 points
+    confidence: sourced
+    sources:
+      - hv-2019
+  nozzle:
+    value: 1.2
+    display: 1.2 mm brass, E3D Volcano
+    unit: mm
+    confidence: sourced
+    sources:
+      - hv-2019
+  filament:
+    value: 2.85
+    display: 2.85 mm, also called 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hv-2019
+  extruder:
+    value: Bondtech QR
+    confidence: sourced
+    sources:
+      - hv-2019
+  hotend:
+    value: E3D Volcano
+    confidence: sourced
+    sources:
+      - hv-2019
+  max_hotend_temp:
+    value: 295
+    display: Above 295 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - hv-2019
+    note: The page writes "E3D V6 >295°C", though the hotend is a Volcano.
+  max_bed_temp:
+    value: 120
+    display: 120 °C, set in the firmware
+    unit: °C
+    confidence: sourced
+    sources:
+      - hv-2019
+  max_speed:
+    value: 60
+    display: Prints at up to 60 mm/s, moves at up to 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - hv-2019
+  layer_height:
+    value: 1.0
+    display: 0.03 to 1.0 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - hv-2019
+  footprint:
+    value: 559 × 464 × 584 mm with wires
+    confidence: sourced
+    sources:
+      - hv-2019
+  connectivity:
+    value: USB; a Viki 2 screen with a microSD slot was an extra
+    confidence: sourced
+    sources:
+      - hv-2019
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The archived shop page of August 2019 does not name the board. The Pulse XE of the same summer had a Mini-RAMBo.
+  display:
+    value: None; Viki 2 as an extra
+    confidence: sourced
+    sources:
+      - hv-2019
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - hv-2019
+model:
+  status: wanted
+sources:
+  - id: hv-2019
+    title: 'MatterHackers shop: Pulse HV, High Output 3D Printer Bundle (archived 2019-08-21)'
+    url: https://web.archive.org/web/20190821054449/https://www.matterhackers.com/store/l/pulse-hv/sk/M542K7KQ
+    kind: manufacturer
+    date: '2019-08-21'
+    note: Read 2026-12-24.
+  - id: open-source-repo
+    title: 'GitHub: MatterHackers/PulseOpenSource, README, file list and commit history'
+    url: https://github.com/MatterHackers/PulseOpenSource
+    kind: manufacturer
+    note: Read 2026-12-24.
