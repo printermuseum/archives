@@ -2,388 +2,420 @@ maker: Duet3D
 about: Tony Lock and David Crocker began Duet3D as a joint venture in 2014 and made it a company in 2019. The first Duets
   were sold by Think3dPrint3d.
 parts:
-  - id: duet-0.6
-    name: Duet 0.6
-    designer: Andy Hingston and Tony Lock (Think3dPrint3d), with RepRapPro
-    summary: A 32-bit board with a web page built in, so a printer could be run from a browser. RepRapPro used it in the
-      Ormerod.
-    released: '2013-12-02'
-    released_note: Date it was announced. The repository goes back to 11 April 2013.
-    based_on:
-      - name: Arduino Due
-        part: arduino/due
-        note: Compatible with it, and uses the same chip.
-        sources:
-          - wiki-duet
-    facts:
-      - label: Processor
-        value: Atmel SAM3X8E
-        sources:
-          - wiki-duet
-      - label: Drivers
-        value: Four Allegro A4982
-        sources:
-          - duet-announce
-      - label: Network
-        value: Ethernet
-        sources:
-          - wiki-duet
-      - label: Firmware
-        value: RepRapFirmware
-        sources:
-          - duet2-repo
-    open: full
-    licence: CERN OHL 1.2
-    files:
-      - title: 'GitHub: Duet3D/Duet-2-Hardware, folder Archive_Files'
-        url: https://github.com/Duet3D/Duet-2-Hardware/tree/master/Archive_Files
-        note: KiCad files for 0.3, 0.4, 0.6 and 0.8.5.
-    used_in:
-      - reprap/ormerod
-      - reprap/ormerod-2
-      - reprap/huxley-duo
-      - reprap/mendel-3
-      - reprap/fisher
-    note: Chris Palmer gave advice on the design. The Duex4 board added four more drivers. The printer pages in this archive
-      say only "Duet"; version 0.6 was the one on sale until August 2015.
+- id: duet-0.6
+  name: Duet 0.6
+  designer: Andy Hingston and Tony Lock (Think3dPrint3d), with RepRapPro
+  summary: A 32-bit board with a web page built in, so a printer could be run from a browser. RepRapPro used it in the Ormerod.
+  released: '2013-12-02'
+  released_note: Date it was announced. The repository goes back to 11 April 2013.
+  based_on:
+  - name: Arduino Due
+    part: arduino/due
+    note: Compatible with it, and uses the same chip.
     sources:
-      - duet-announce
-      - wiki-duet
-      - duet2-repo
-  - id: duet-0.8.5
-    name: Duet 0.8.5
-    designer: Tony Lock (Think3dPrint3d)
-    summary: The last board of the first Duet family, with a second extruder driver.
-    released: '2015-08-07'
-    based_on:
-      - name: Duet 0.6
-        part: duet3d/duet-0.6
-        sources:
-          - duet-085
-    facts:
-      - label: Drivers
-        value: Five; four more with a Duex4
-        sources:
-          - wiki-duet
-    open: full
-    licence: CERN OHL 1.2
-    files:
-      - title: 'GitHub: Duet3D/Duet-2-Hardware, folder Archive_Files'
-        url: https://github.com/Duet3D/Duet-2-Hardware/tree/master/Archive_Files
+    - wiki-duet
+  facts:
+  - label: Processor
+    value: Atmel SAM3X8E
     sources:
-      - duet-085
-      - wiki-duet
-  - id: duet-2-wifi
-    name: Duet 2 WiFi and Duet 2 Ethernet
-    aliases:
-      - DuetWifi
-      - DuetEthernet
-    designer: Tony Lock and David Crocker
-    summary: Quiet Trinamic drivers that the firmware can set up, on a board run from a web page. E3D and SeeMeCNC both
-      built printers around it.
-    released: 2016-08
-    released_note: Pre-orders closed on 17 July 2016, with the first boards due in the first week of August. No date was
-      found for the Ethernet version.
-    based_on:
-      - name: Duet 0.8.5
-        part: duet3d/duet-0.8.5
-        note: Based on it but completely redesigned.
-        sources:
-          - duet-thermal
-    facts:
-      - label: Processor
-        value: Atmel SAM4E8E, 120 MHz ARM Cortex-M4F
-        sources:
-          - duet2-doc
-      - label: Drivers
-        value: Five Trinamic TMC2660, up to 2.4 A peak
-        sources:
-          - duet2-doc
-      - label: Voltage
-        value: 11 to 25 V
-        sources:
-          - duet2-doc
-      - label: Network
-        value: Wi-Fi or Ethernet
-        sources:
-          - duet2-doc
-      - label: Expansion
-        value: DueX2 or DueX5 board for up to five more drivers
-        sources:
-          - duex-doc
-          - duet2-doc
-      - label: Price
-        value: GBP 120 before tax, November 2017
-        sources:
-          - duet2-shop
-    open: full
-    licence: CERN OHL 1.2, plus Duet3D's own terms on naming and logos
-    files:
-      - title: 'GitHub: Duet3D/Duet-2-Hardware'
-        url: https://github.com/Duet3D/Duet-2-Hardware
-        note: KiCad files, from version 0.3 of the first Duet up to the Duet 2 version 1.06.
-    used_in:
-      - e3d/toolchanger
-      - seemecnc/artemis-300
-      - seemecnc/bossdelta-300
-      - seemecnc/rostock-max-v3-2
-      - seemecnc/rostock-max-v4
-    note: Version 1.04 (July 2018) added fuses and stronger inputs. Version 1.06 (November 2023) replaced parts that were
-      hard to buy. Duet3D now says not to use it in new designs. Makerbase sold a copy, with a repository from March 2019.
+    - wiki-duet
+  - label: Drivers
+    value: Four Allegro A4982
     sources:
-      - duet-thermal
-      - duet2-doc
-      - duet2-shop
-      - duet2-repo
-  - id: duet-2-maestro
-    name: Duet 2 Maestro
-    summary: A simpler Duet 2 with silent drivers and no Wi-Fi.
-    released: '2018'
-    released_note: The design files were published on 30 August 2018. No page that dates its first sale was found.
-    ended: 2020-06
-    based_on:
-      - name: Duet 2 Ethernet
-        part: duet3d/duet-2-wifi
-        sources:
-          - duet2-repo
-    facts:
-      - label: Processor
-        value: Atmel SAM4S8C, 120 MHz ARM Cortex-M4
-        sources:
-          - duet-maestro-doc
-      - label: Drivers
-        value: Five Trinamic TMC2224, up to 1.6 A peak
-        sources:
-          - duet-maestro-doc
-      - label: Network
-        value: Ethernet
-        sources:
-          - duet-maestro-doc
-    open: full
-    licence: CERN OHL 1.2, plus Duet3D's own terms on naming and logos
-    files:
-      - title: 'GitHub: Duet3D/Duet-2-Hardware'
-        url: https://github.com/Duet3D/Duet-2-Hardware
-        note: KiCad files, from version 0.3 of the first Duet up to the Duet 2 version 1.06.
-    note: DueX boards do not fit it.
+    - duet-announce
+  - label: Network
+    value: Ethernet
     sources:
-      - duet-maestro-doc
-      - duet2-repo
-  - id: duet-3-6hc
-    name: Duet 3 Mainboard 6HC
-    summary: A bigger board for bigger motors, and the start of a set of boards joined by a CAN-FD cable.
-    known_by: '2020-02-28'
-    released_note: The GitHub repository dates from 28 February 2020 and starts with version 0.5. The first sale was not
-      dated.
-    based_on:
-      - name: Duet 2
-        part: duet3d/duet-2-wifi
-        note: The same makers and firmware.
-        sources:
-          - duet-6hc-doc
-          - duet-about
-    facts:
-      - label: Processor
-        value: Atmel SAME70, 300 MHz ARM Cortex-M7
-        sources:
-          - duet-6hc-doc
-      - label: Drivers
-        value: Six Trinamic TMC2160, up to 6.3 A peak
-        sources:
-          - duet-6hc-doc
-      - label: Voltage
-        value: 11 to 48 V (version 1.02)
-        sources:
-          - duet-6hc-doc
-      - label: Links
-        value: CAN-FD to expansion boards; can be led by a Raspberry Pi
-        sources:
-          - duet-6hc-doc
-    open: full
-    licence: CERN-OHL-W v2, plus Duet3D's own terms
-    files:
-      - title: 'GitHub: Duet3D/Duet3-Mainboard-6HC'
-        url: https://github.com/Duet3D/Duet3-Mainboard-6HC
-        note: KiCad files for 1.01 and 1.02; schematics only for the older versions.
+    - wiki-duet
+  - label: Firmware
+    value: RepRapFirmware
     sources:
-      - duet-6hc-doc
-      - duet-6hc-repo
-  - id: duet-3-mini-5
-    name: Duet 3 Mini 5+
-    summary: The size of a Duet 2 with the CAN-FD port of the Duet 3.
-    released: '2021'
-    released_note: The GitHub repository dates from 4 May 2021. The first sale was not dated.
-    based_on:
-      - name: Duet 3 Mainboard 6HC
-        part: duet3d/duet-3-6hc
-        note: For the CAN-FD link and firmware.
-        sources:
-          - duet-mini5-doc
-      - name: Duet 2
-        part: duet3d/duet-2-wifi
-        note: For the shape and mounting holes.
-        sources:
-          - duet-mini5-doc
-    facts:
-      - label: Processor
-        value: Atmel SAME54, 120 MHz ARM Cortex-M4F
-        sources:
-          - duet-mini5-doc
-      - label: Drivers
-        value: Five Trinamic TMC2209; two more on a Mini 2+ board
-        sources:
-          - duet-mini5-doc
-      - label: Network
-        value: Wi-Fi or Ethernet
-        sources:
-          - duet-mini5-doc
-    open: full
-    files:
-      - title: 'GitHub: Duet3D/Duet3-Mini5plus'
-        url: https://github.com/Duet3D/Duet3-Mini5plus
-        note: KiCad files for 1.01 and later.
+    - duet2-repo
+  open: full
+  licence: CERN OHL 1.2
+  files:
+  - title: 'GitHub: Duet3D/Duet-2-Hardware, folder Archive_Files'
+    url: https://github.com/Duet3D/Duet-2-Hardware/tree/master/Archive_Files
+    note: KiCad files for 0.3, 0.4, 0.6 and 0.8.5.
+  used_in:
+  - reprap/ormerod
+  - reprap/ormerod-2
+  - reprap/huxley-duo
+  - reprap/mendel-3
+  - reprap/fisher
+  note: Chris Palmer gave advice on the design. The Duex4 board added four more drivers. The printer pages in this archive
+    say only "Duet"; version 0.6 was the one on sale until August 2015.
+  sources:
+  - duet-announce
+  - wiki-duet
+  - duet2-repo
+- id: duet-0.8.5
+  name: Duet 0.8.5
+  designer: Tony Lock (Think3dPrint3d)
+  summary: The last board of the first Duet family, with a second extruder driver.
+  released: '2015-08-07'
+  based_on:
+  - name: Duet 0.6
+    part: duet3d/duet-0.6
     sources:
-      - duet-mini5-doc
-      - duet-mini5-repo
-  - id: duet-3-toolboard-1lc
-    group: toolhead-boards
-    name: Duet 3 Toolboard 1LC
-    summary: A small board that sits on the extruder and is joined to the main board by power and a CAN-FD cable.
-    known_by: '2020-02-28'
-    released_note: The GitHub repository dates from 28 February 2020. The first sale was not dated.
-    based_on:
-      - name: Duet 3 Mainboard 6HC
-        part: duet3d/duet-3-6hc
-        note: It works as an expansion of a Duet 3.
-        sources:
-          - duet-1lc-doc
-    facts:
-      - label: Processor
-        value: Atmel SAMC21, 48 MHz ARM Cortex-M0+
-        sources:
-          - duet-1lc-doc
-      - label: Drivers
-        value: One Trinamic TMC2209, up to 1.6 A peak
-        sources:
-          - duet-1lc-doc
-      - label: Fits
-        value: E3D Hemera extruder; version 1.3 fits the Hemera XS
-        sources:
-          - duet-1lc-doc
-    open: full
-    files:
-      - title: 'GitHub: Duet3D/Duet3-Toolboard-1LC'
-        url: https://github.com/Duet3D/Duet3-Toolboard-1LC
-        note: KiCad files up to 1.2; schematic only for 1.3.
-    note: FYSETC published a copy in February 2022.
+    - duet-085
+  facts:
+  - label: Drivers
+    value: Five; four more with a Duex4
     sources:
-      - duet-1lc-doc
-      - duet-1lc-repo
-  - id: duet-3-6xd
-    name: Duet 3 Mainboard 6XD
-    summary: A Duet 3 with no drivers of its own, for machines with large outside drivers.
-    known_by: '2022-07-29'
-    released_note: The GitHub repository dates from 29 July 2022.
-    based_on:
-      - name: Duet 3 Mainboard 6HC
-        part: duet3d/duet-3-6hc
-        sources:
-          - duet-6xd-repo
-    open: full
-    files:
-      - title: 'GitHub: Duet3D/Duet3-Mainboard-6XD'
-        url: https://github.com/Duet3D/Duet3-Mainboard-6XD
-        note: Design files for 1.01; schematics for 1.0 and 1.02.
+    - wiki-duet
+  open: full
+  licence: CERN OHL 1.2
+  files:
+  - title: 'GitHub: Duet3D/Duet-2-Hardware, folder Archive_Files'
+    url: https://github.com/Duet3D/Duet-2-Hardware/tree/master/Archive_Files
+  sources:
+  - duet-085
+  - wiki-duet
+- id: duet-2-wifi
+  name: Duet 2 WiFi and Duet 2 Ethernet
+  aliases:
+  - DuetWifi
+  - DuetEthernet
+  designer: Tony Lock and David Crocker
+  summary: Quiet Trinamic drivers that the firmware can set up, on a board run from a web page. E3D and SeeMeCNC both built
+    printers around it.
+  released: 2016-08
+  released_note: Pre-orders closed on 17 July 2016, with the first boards due in the first week of August. No date was found
+    for the Ethernet version.
+  based_on:
+  - name: Duet 0.8.5
+    part: duet3d/duet-0.8.5
+    note: Based on it but completely redesigned.
     sources:
-      - duet-6xd-repo
-sources:
-  - id: duet-announce
-    title: 'Think3dPrint3d blog: Duet, an Arduino Due compatible 3D printer controller'
-    url: http://blog.think3dprint3d.com/2013/12/Duet-Arduino-Due-compatible-3DPrinter-controller.html
-    kind: manufacturer
-    date: '2013-12-02'
-    note: Read 2026-12-24.
-  - id: wiki-duet
-    title: 'RepRap wiki: Duet (archived 2016-01-04)'
-    url: https://web.archive.org/web/20160104020813/http://reprap.org/wiki/Duet
-    kind: community
-    date: '2016-01-04'
-    note: Read 2026-12-24.
-  - id: duet2-repo
-    title: 'GitHub: Duet3D/Duet-2-Hardware, file list, licence and commit dates'
+    - duet-thermal
+  facts:
+  - label: Processor
+    value: Atmel SAM4E8E, 120 MHz ARM Cortex-M4F
+    sources:
+    - duet2-doc
+  - label: Drivers
+    value: Five Trinamic TMC2660, up to 2.4 A peak
+    sources:
+    - duet2-doc
+  - label: Voltage
+    value: 11 to 25 V
+    sources:
+    - duet2-doc
+  - label: Network
+    value: Wi-Fi or Ethernet
+    sources:
+    - duet2-doc
+  - label: Expansion
+    value: DueX2 or DueX5 board for up to five more drivers
+    sources:
+    - duex-doc
+    - duet2-doc
+  - label: Price
+    value: GBP 120 before tax, November 2017
+    sources:
+    - duet2-shop
+  open: full
+  licence: CERN OHL 1.2, plus Duet3D's own terms on naming and logos
+  files:
+  - title: 'GitHub: Duet3D/Duet-2-Hardware'
     url: https://github.com/Duet3D/Duet-2-Hardware
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-085
-    title: 'Think3dPrint3d blog: New Duet electronics, version 0.8.5'
-    url: http://blog.think3dprint3d.com/2015/08/new-duet-electronics-version-085.html
-    kind: manufacturer
-    date: '2015-08-07'
-    note: Read 2026-12-24.
-  - id: duet-thermal
-    title: 'Think3dPrint3d blog: DuetWifi Thermal Testing'
-    url: http://blog.think3dprint3d.com/2016/07/duetwifi-thermal-testing.html
-    kind: manufacturer
-    date: '2016-07-15'
-    note: Read 2026-12-24.
-  - id: duet2-doc
-    title: 'Duet3D documentation: Duet 2 WiFi and Ethernet hardware overview'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_WiFi_Ethernet_Hardware_Overview
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet2-shop
-    title: 'Duet3D shop: Duet Wifi (archived 2017-11-24)'
-    url: https://web.archive.org/web/20171124194646/https://www.duet3d.com/DuetWifi
-    kind: manufacturer
-    date: '2017-11-24'
-    note: Read 2026-12-24.
-  - id: duex-doc
-    title: 'Duet3D documentation: DueX2 and DueX5'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/DueX2_and_DueX5
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-maestro-doc
-    title: 'Duet3D documentation: Duet 2 Maestro'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_Maestro
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-6hc-doc
-    title: 'Duet3D documentation: Duet 3 Mainboard 6HC'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Mainboard_6HC_Hardware_Overview
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-6hc-repo
-    title: 'GitHub: Duet3D/Duet3-Mainboard-6HC, file list and licence'
+    note: KiCad files, from version 0.3 of the first Duet up to the Duet 2 version 1.06.
+  used_in:
+  - e3d/toolchanger
+  - seemecnc/artemis-300
+  - seemecnc/bossdelta-300
+  - seemecnc/rostock-max-v3-2
+  - seemecnc/rostock-max-v4
+  note: Version 1.04 (July 2018) added fuses and stronger inputs. Version 1.06 (November 2023) replaced parts that were hard
+    to buy. Duet3D now says not to use it in new designs. Makerbase sold a copy, with a repository from March 2019.
+  sources:
+  - duet-thermal
+  - duet2-doc
+  - duet2-shop
+  - duet2-repo
+- id: duet-2-maestro
+  name: Duet 2 Maestro
+  summary: A simpler Duet 2 with silent drivers and no Wi-Fi.
+  released: '2018'
+  released_note: The design files were published on 30 August 2018. No page that dates its first sale was found.
+  ended: 2020-06
+  based_on:
+  - name: Duet 2 Ethernet
+    part: duet3d/duet-2-wifi
+    sources:
+    - duet2-repo
+  facts:
+  - label: Processor
+    value: Atmel SAM4S8C, 120 MHz ARM Cortex-M4
+    sources:
+    - duet-maestro-doc
+  - label: Drivers
+    value: Five Trinamic TMC2224, up to 1.6 A peak
+    sources:
+    - duet-maestro-doc
+  - label: Network
+    value: Ethernet
+    sources:
+    - duet-maestro-doc
+  open: full
+  licence: CERN OHL 1.2, plus Duet3D's own terms on naming and logos
+  files:
+  - title: 'GitHub: Duet3D/Duet-2-Hardware'
+    url: https://github.com/Duet3D/Duet-2-Hardware
+    note: KiCad files, from version 0.3 of the first Duet up to the Duet 2 version 1.06.
+  note: DueX boards do not fit it.
+  sources:
+  - duet-maestro-doc
+  - duet2-repo
+- id: duet-3-6hc
+  name: Duet 3 Mainboard 6HC
+  summary: A bigger board for bigger motors, and the start of a set of boards joined by a CAN-FD cable.
+  known_by: '2020-02-28'
+  released_note: The GitHub repository dates from 28 February 2020 and starts with version 0.5. The first sale was not dated.
+  based_on:
+  - name: Duet 2
+    part: duet3d/duet-2-wifi
+    note: The same makers and firmware.
+    sources:
+    - duet-6hc-doc
+    - duet-about
+  facts:
+  - label: Processor
+    value: Atmel SAME70, 300 MHz ARM Cortex-M7
+    sources:
+    - duet-6hc-doc
+  - label: Drivers
+    value: Six Trinamic TMC2160, up to 6.3 A peak
+    sources:
+    - duet-6hc-doc
+  - label: Voltage
+    value: 11 to 48 V (version 1.02)
+    sources:
+    - duet-6hc-doc
+  - label: Links
+    value: CAN-FD to expansion boards; can be led by a Raspberry Pi
+    sources:
+    - duet-6hc-doc
+  open: full
+  licence: CERN-OHL-W v2, plus Duet3D's own terms
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Mainboard-6HC'
     url: https://github.com/Duet3D/Duet3-Mainboard-6HC
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-about
-    title: 'Duet3D: About us'
-    url: https://www.duet3d.com/page/about-us
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-mini5-doc
-    title: 'Duet3D documentation: Duet 3 Mini 5+'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Mini_5+_Hardware_Overview
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-mini5-repo
-    title: 'GitHub: Duet3D/Duet3-Mini5plus, file list'
+    note: KiCad files for 1.01 and 1.02; schematics only for the older versions.
+  sources:
+  - duet-6hc-doc
+  - duet-6hc-repo
+- id: duet-3-mini-5
+  name: Duet 3 Mini 5+
+  summary: The size of a Duet 2 with the CAN-FD port of the Duet 3.
+  released: '2021'
+  released_note: The GitHub repository dates from 4 May 2021. The first sale was not dated.
+  based_on:
+  - name: Duet 3 Mainboard 6HC
+    part: duet3d/duet-3-6hc
+    note: For the CAN-FD link and firmware.
+    sources:
+    - duet-mini5-doc
+  - name: Duet 2
+    part: duet3d/duet-2-wifi
+    note: For the shape and mounting holes.
+    sources:
+    - duet-mini5-doc
+  facts:
+  - label: Processor
+    value: Atmel SAME54, 120 MHz ARM Cortex-M4F
+    sources:
+    - duet-mini5-doc
+  - label: Drivers
+    value: Five Trinamic TMC2209; two more on a Mini 2+ board
+    sources:
+    - duet-mini5-doc
+  - label: Network
+    value: Wi-Fi or Ethernet
+    sources:
+    - duet-mini5-doc
+  open: full
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Mini5plus'
     url: https://github.com/Duet3D/Duet3-Mini5plus
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-1lc-doc
-    title: 'Duet3D documentation: Duet 3 Toolboard 1LC'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Toolboard_1LC
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-1lc-repo
-    title: 'GitHub: Duet3D/Duet3-Toolboard-1LC, file list'
+    note: KiCad files for 1.01 and later.
+  sources:
+  - duet-mini5-doc
+  - duet-mini5-repo
+- id: duet-3-toolboard-1lc
+  group: toolhead-boards
+  name: Duet 3 Toolboard 1LC
+  summary: A small board that sits on the extruder and is joined to the main board by power and a CAN-FD cable.
+  known_by: '2020-02-28'
+  released_note: The GitHub repository dates from 28 February 2020. The first sale was not dated.
+  based_on:
+  - name: Duet 3 Mainboard 6HC
+    part: duet3d/duet-3-6hc
+    note: It works as an expansion of a Duet 3.
+    sources:
+    - duet-1lc-doc
+  facts:
+  - label: Processor
+    value: Atmel SAMC21, 48 MHz ARM Cortex-M0+
+    sources:
+    - duet-1lc-doc
+  - label: Drivers
+    value: One Trinamic TMC2209, up to 1.6 A peak
+    sources:
+    - duet-1lc-doc
+  - label: Fits
+    value: E3D Hemera extruder; version 1.3 fits the Hemera XS
+    sources:
+    - duet-1lc-doc
+  open: full
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Toolboard-1LC'
     url: https://github.com/Duet3D/Duet3-Toolboard-1LC
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-6xd-repo
-    title: 'GitHub: Duet3D/Duet3-Mainboard-6XD, file list'
+    note: KiCad files up to 1.2; schematic only for 1.3.
+  note: FYSETC published a copy in February 2022.
+  sources:
+  - duet-1lc-doc
+  - duet-1lc-repo
+- id: duet-3-6xd
+  name: Duet 3 Mainboard 6XD
+  summary: A Duet 3 with no drivers of its own, for machines with large outside drivers.
+  known_by: '2022-07-29'
+  released_note: The GitHub repository dates from 29 July 2022.
+  based_on:
+  - name: Duet 3 Mainboard 6HC
+    part: duet3d/duet-3-6hc
+    sources:
+    - duet-6xd-repo
+  open: full
+  files:
+  - title: 'GitHub: Duet3D/Duet3-Mainboard-6XD'
     url: https://github.com/Duet3D/Duet3-Mainboard-6XD
-    kind: manufacturer
-    note: Read 2026-12-24.
+    note: Design files for 1.01; schematics for 1.0 and 1.02.
+  sources:
+  - duet-6xd-repo
+- id: duetpi
+  name: DuetPi
+  summary: A Raspberry Pi OS image with the Duet Software Framework, for Duet 3 boards in SBC mode.
+  group: board-software
+  known_by: '2019-09-03'
+  facts:
+  - label: Runs on
+    value: Raspberry Pi 3B+, 4 or 5
+    sources:
+    - duet-sbc
+  open: full
+  licence: BSD-3-Clause
+  software:
+  - name: DuetPi
+    url: https://github.com/Duet3D/DuetPi
+    by: maker
+    state: works
+    note: Release of 2026-10-14.
+  files:
+  - title: 'GitHub: Duet3D/DuetPi'
+    url: https://github.com/Duet3D/DuetPi
+  sources:
+  - r-duetpi
+  - duet-sbc
+sources:
+- id: duet-announce
+  title: 'Think3dPrint3d blog: Duet, an Arduino Due compatible 3D printer controller'
+  url: http://blog.think3dprint3d.com/2013/12/Duet-Arduino-Due-compatible-3DPrinter-controller.html
+  kind: manufacturer
+  date: '2013-12-02'
+  note: Read 2026-12-24.
+- id: wiki-duet
+  title: 'RepRap wiki: Duet (archived 2016-01-04)'
+  url: https://web.archive.org/web/20160104020813/http://reprap.org/wiki/Duet
+  kind: community
+  date: '2016-01-04'
+  note: Read 2026-12-24.
+- id: duet2-repo
+  title: 'GitHub: Duet3D/Duet-2-Hardware, file list, licence and commit dates'
+  url: https://github.com/Duet3D/Duet-2-Hardware
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-085
+  title: 'Think3dPrint3d blog: New Duet electronics, version 0.8.5'
+  url: http://blog.think3dprint3d.com/2015/08/new-duet-electronics-version-085.html
+  kind: manufacturer
+  date: '2015-08-07'
+  note: Read 2026-12-24.
+- id: duet-thermal
+  title: 'Think3dPrint3d blog: DuetWifi Thermal Testing'
+  url: http://blog.think3dprint3d.com/2016/07/duetwifi-thermal-testing.html
+  kind: manufacturer
+  date: '2016-07-15'
+  note: Read 2026-12-24.
+- id: duet2-doc
+  title: 'Duet3D documentation: Duet 2 WiFi and Ethernet hardware overview'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_WiFi_Ethernet_Hardware_Overview
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet2-shop
+  title: 'Duet3D shop: Duet Wifi (archived 2017-11-24)'
+  url: https://web.archive.org/web/20171124194646/https://www.duet3d.com/DuetWifi
+  kind: manufacturer
+  date: '2017-11-24'
+  note: Read 2026-12-24.
+- id: duex-doc
+  title: 'Duet3D documentation: DueX2 and DueX5'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/DueX2_and_DueX5
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-maestro-doc
+  title: 'Duet3D documentation: Duet 2 Maestro'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_Maestro
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-6hc-doc
+  title: 'Duet3D documentation: Duet 3 Mainboard 6HC'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Mainboard_6HC_Hardware_Overview
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-6hc-repo
+  title: 'GitHub: Duet3D/Duet3-Mainboard-6HC, file list and licence'
+  url: https://github.com/Duet3D/Duet3-Mainboard-6HC
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-about
+  title: 'Duet3D: About us'
+  url: https://www.duet3d.com/page/about-us
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-mini5-doc
+  title: 'Duet3D documentation: Duet 3 Mini 5+'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Mini_5+_Hardware_Overview
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-mini5-repo
+  title: 'GitHub: Duet3D/Duet3-Mini5plus, file list'
+  url: https://github.com/Duet3D/Duet3-Mini5plus
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-1lc-doc
+  title: 'Duet3D documentation: Duet 3 Toolboard 1LC'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Toolboard_1LC
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-1lc-repo
+  title: 'GitHub: Duet3D/Duet3-Toolboard-1LC, file list'
+  url: https://github.com/Duet3D/Duet3-Toolboard-1LC
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-6xd-repo
+  title: 'GitHub: Duet3D/Duet3-Mainboard-6XD, file list'
+  url: https://github.com/Duet3D/Duet3-Mainboard-6XD
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: r-duetpi
+  title: 'GitHub: Duet3D/DuetPi'
+  url: https://github.com/Duet3D/DuetPi
+  kind: source-code
+  note: Read 2026-12-25.
+- id: duet-sbc
+  title: 'Duet3D documentation: SBC setup for Duet 3'
+  url: https://docs.duet3d.com/en/User_manual/Machine_configuration/SBC_setup
+  kind: manufacturer
+  note: Read 2026-12-25.

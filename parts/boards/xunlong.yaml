@@ -1,0 +1,277 @@
+maker: Shenzhen Xunlong (Orange Pi)
+parts:
+- id: orange-pi-zero-2
+  name: Orange Pi Zero 2
+  summary: A small board with Ethernet and Wi-Fi, used as a low-cost Klipper host.
+  group: computers
+  known_by: '2019-08-13'
+  facts:
+  - label: Processor
+    value: Allwinner H616, four Cortex-A53
+    sources:
+    - opi-zero-2
+  - label: Memory
+    value: 512 MB or 1 GB DDR3
+    sources:
+    - opi-zero-2
+  - label: MainsailOS
+    value: Ready-made image
+    sources:
+    - ms-rel
+  note: The 2019 article describes an Orange Pi Zero2 with the Allwinner H6. The maker's page names H616 (and H6 in its
+    running text).
+  software:
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  - name: Obico OctoPrint image
+    url: https://octoprint.org/download/
+    by: community
+    state: works
+    note: Linked from the OctoPrint download page, 2026-12-25.
+  sources:
+  - opi-zero-2
+  - ms-rel
+  - cnx-z2
+  - octo-dl
+  - citrico
+- id: orange-pi-zero-2w
+  name: Orange Pi Zero 2W
+  summary: A board in the Raspberry Pi Zero shape with much more memory.
+  group: computers
+  released: 2023-09
+  released_note: Date of the CNX Software report.
+  facts:
+  - label: Processor
+    value: Allwinner H618, four Cortex-A53 at up to 1.5 GHz
+    sources:
+    - opi-zero-2w
+  - label: Memory
+    value: 1, 1.5, 2 or 4 GB
+    sources:
+    - opi-zero-2w
+  - label: Price
+    value: US$12.90 (1 GB) to US$23.90 (4 GB) at launch
+    sources:
+    - cnx-z2w
+  sources:
+  - opi-zero-2w
+  - cnx-z2w
+- id: orange-pi-zero-3
+  name: Orange Pi Zero 3
+  summary: The successor to the Zero 2, with a MainsailOS image.
+  group: computers
+  known_by: '2025-09-07'
+  facts:
+  - label: Processor
+    value: Allwinner H618, four Cortex-A53
+    sources:
+    - opi-zero-3
+  - label: Memory
+    value: 1, 1.5, 2 or 4 GB
+    sources:
+    - opi-zero-3
+  - label: MainsailOS
+    value: Ready-made image
+    sources:
+    - ms-rel
+  software:
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  sources:
+  - opi-zero-3
+  - ms-rel
+  - ms-rel
+- id: orange-pi-3b
+  name: Orange Pi 3B
+  summary: A Raspberry Pi 3B shaped board with an M.2 socket.
+  group: computers
+  released: 2023-08
+  facts:
+  - label: Processor
+    value: Rockchip RK3566, four Cortex-A55 at up to 1.8 GHz
+    sources:
+    - opi-3b
+  - label: Memory
+    value: 2, 4 or 8 GB
+    sources:
+    - opi-3b
+  - label: Price
+    value: From US$34.99 (2 GB)
+    sources:
+    - cnx-3b
+  sources:
+  - opi-3b
+  - cnx-3b
+- id: orange-pi-3-lts
+  name: Orange Pi 3 LTS
+  summary: A Pi substitute with images from MainsailOS and octocitrico.
+  group: computers
+  released: 2021-12
+  facts:
+  - label: Processor
+    value: Allwinner H6, four Cortex-A53
+    sources:
+    - opi-3-lts
+  - label: Memory
+    value: 2 GB LPDDR3, 8 GB eMMC
+    sources:
+    - opi-3-lts
+  - label: Price
+    value: US$35
+    sources:
+    - lg-3lts
+  - label: MainsailOS
+    value: Ready-made image
+    sources:
+    - ms-rel
+  software:
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  sources:
+  - opi-3-lts
+  - lg-3lts
+  - ms-rel
+  - citrico
+  - ms-rel
+- id: orange-pi-5
+  name: Orange Pi 5
+  summary: A much faster eight-core board.
+  group: computers
+  released: 2022-11
+  facts:
+  - label: Processor
+    value: Rockchip RK3588S, four Cortex-A76 and four Cortex-A55
+    sources:
+    - opi-5
+  - label: Memory
+    value: 4, 8 or 16 GB
+    sources:
+    - opi-5
+  - label: Price
+    value: From US$60 before release
+    sources:
+    - cnx-op5
+  sources:
+  - opi-5
+  - cnx-op5
+- id: orange-pi-4-lts
+  name: Orange Pi 4 LTS
+  summary: A Rockchip board with a MainsailOS image.
+  group: computers
+  known_by: '2025-09-07'
+  facts:
+  - label: MainsailOS
+    value: Ready-made image
+    sources:
+    - ms-rel
+  software:
+  - name: MainsailOS
+    url: https://github.com/mainsail-crew/MainsailOS
+    by: community
+    state: works
+    note: Release 3.0.2 of 2026-11-28. Seen 2026-12-25.
+  sources:
+  - ms-rel
+  - depau
+- id: orange-pi-h3
+  name: Orange Pi Zero, One, Lite, PC and PC Plus
+  summary: Early Allwinner boards that octocitrico built OctoPrint images for.
+  group: computers
+  facts:
+  - label: OctoPrint
+    value: octocitrico images; the 256 MB Zero is not recommended
+    sources:
+    - citrico
+  sources:
+  - citrico
+  known_by: '2023-10-20'
+sources:
+- id: opi-zero-2
+  title: 'Orange Pi: Orange Pi Zero 2 product page'
+  url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-2.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ms-rel
+  title: 'GitHub: mainsail-crew/MainsailOS releases'
+  url: https://github.com/mainsail-crew/MainsailOS/releases
+  kind: source-code
+  note: Read 2026-12-25.
+- id: cnx-z2
+  title: 'CNX Software: Orange Pi Zero2'
+  url: https://www.cnx-software.com/2019/08/13/orange-pi-zero2-tiny-allwinner-h6-sbc-hdmi-2-0-usb-3-0-ethernet-wifi/
+  kind: review
+  note: Read 2026-12-25.
+  date: '2019-08-13'
+- id: octo-dl
+  title: 'OctoPrint: download page'
+  url: https://octoprint.org/download/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: citrico
+  title: 'GitHub: ludiazv/octocitrico, readme and release files'
+  url: https://github.com/ludiazv/octocitrico
+  kind: source-code
+  note: Read 2026-12-25.
+- id: opi-zero-2w
+  title: 'Orange Pi: Orange Pi Zero 2W product page'
+  url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-2W.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-z2w
+  title: 'CNX Software: Orange Pi Zero 2W'
+  url: https://www.cnx-software.com/2023/09/09/orange-pi-zero-2w-raspberry-pi-zero-2w-alternative-4gb-ram/
+  kind: review
+  note: Read 2026-12-25.
+  date: '2023-09-09'
+- id: opi-zero-3
+  title: 'Orange Pi: Orange Pi Zero 3 product page'
+  url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-3.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: opi-3b
+  title: 'Orange Pi: Orange Pi 3B product page'
+  url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-3B.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-3b
+  title: 'CNX Software: Orange Pi 3B'
+  url: https://www.cnx-software.com/2023/08/05/orange-pi-3b-a-rockchip-rk3566-sbc-with-an-m-2-nvme-sata-ssd-socket-up-to-8gb-ram/
+  kind: review
+  note: Read 2026-12-25.
+  date: '2023-08-05'
+- id: opi-3-lts
+  title: 'Orange Pi: Orange Pi 3 LTS product page'
+  url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/orange-pi-3-LTS.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: lg-3lts
+  title: 'LinuxGizmos: Orange Pi 3 LTS'
+  url: https://linuxgizmos.com/orange-pi-3-slims-down-in-new-lts-version/
+  kind: review
+  note: Read 2026-12-25.
+  date: '2021-12-27'
+- id: opi-5
+  title: 'Orange Pi: Orange Pi 5 product page'
+  url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-op5
+  title: 'CNX Software: Orange Pi 5 launched'
+  url: https://www.cnx-software.com/2022/11/11/orange-pi-5-most-affordable-rockchip-rk3588s-sbc/
+  kind: review
+  note: Read 2026-12-25.
+  date: '2022-11-11'
+- id: depau
+  title: '3D printing wiki by depau: devices for OctoPrint'
+  url: https://depau.github.io/3dprint-wiki/wiki/hardware/octoprint-devices
+  kind: community
+  note: Read 2026-12-25.
