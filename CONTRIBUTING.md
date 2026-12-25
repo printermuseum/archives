@@ -6,7 +6,8 @@ CI checks it, and the site is built from it.
 ## The flow
 
 **No git needed:** [open an issue](https://github.com/printermuseum/archives/issues/new/choose) with the form that fits.
-Just want a printer added? The name is enough. A bot replies with what is still missing.
+Just want a printer added? The name is enough. A bot replies with what is still missing. The request stays open until the
+printer is fully covered and everyone in it agrees; anyone can add facts, photos, files or corrections there.
 
 **With a pull request:**
 
