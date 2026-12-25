@@ -1,0 +1,90 @@
+maker: Filastruder
+about: Tim Elmore designed the Filastruder.
+parts:
+- id: filastruder
+  group: filament-making
+  name: Filastruder
+  designer: Tim Elmore
+  summary: A low-cost kit that extrudes filament from plastic pellets.
+  released: 2013-03
+  released_note: Month of its Kickstarter launch, as the maker gives it.
+  facts:
+  - label: Filament
+    value: 1.75 mm or 3 mm, set by the nozzle
+    sources:
+    - fsa-kit
+  - label: Speed
+    value: 6 to 12 hours per kilogram
+    sources:
+    - fsa-kit
+  - label: Price
+    value: US$299.99 (shop page, February 2015)
+    sources:
+    - fsa-kit
+  - label: Needs
+    value: Pellets; assembly of the kit
+    sources:
+    - fsa-kit
+  software:
+  - name: filastruder-controller
+    url: https://github.com/jrmoserbaltimore/filastruder-controller
+    by: community
+    state: old
+    note: Replacement controller with a diameter sensor, for Filastruder and Filawinder. MIT. Last change 2021-03-24.
+  sources:
+  - fsa-kit
+  - fsa-about
+- id: filawinder
+  group: filament-making
+  name: FilaWinder
+  summary: Winds filament onto a spool as it leaves an extruder. A sensor sets the winding speed and an arm lays it side
+    to side.
+  known_by: '2014-01-30'
+  based_on:
+  - name: Filastruder
+    part: filastruder/filastruder
+    note: Sold as its companion.
+    sources:
+    - fsa-winder
+  facts:
+  - label: Connects
+    value: Stands alone beside the extruder; no link to the printer
+    sources:
+    - fsa-winder
+  - label: Control
+    value: A sensor matches the winding speed to the extrusion rate
+    sources:
+    - fsa-winder
+  software:
+  - name: filawinder firmware (JelleB)
+    url: https://github.com/JelleB/filawinder
+    by: community
+    state: old
+    note: Updated version of firmware originally by Ian Johnson. Last change 2017-09-18.
+  sources:
+  - fsa-winder
+  - fsa-fw
+sources:
+- id: fsa-kit
+  title: 'filastruder.com: Filastruder Kit (archived 6 February 2015)'
+  url: https://web.archive.org/web/20150206001753/http://www.filastruder.com/products/filastruder-kit
+  kind: manufacturer
+  date: '2015-02-06'
+  note: Read 2026-12-25.
+- id: fsa-about
+  title: 'filastruder.com: About Filastruder (archived 31 October 2015)'
+  url: https://web.archive.org/web/20151031165636/http://www.filastruder.com/pages/about-filastruder
+  kind: manufacturer
+  date: '2015-10-31'
+  note: Read 2026-12-25.
+- id: fsa-winder
+  title: 'Hackaday: The FilaWinder'
+  url: https://hackaday.com/2014/01/30/the-filawinder/
+  kind: review
+  date: '2014-01-30'
+  note: Read 2026-12-25.
+- id: fsa-fw
+  title: 'GitHub: JelleB/filawinder'
+  url: https://github.com/JelleB/filawinder
+  kind: source-code
+  note: Read 2026-12-25.

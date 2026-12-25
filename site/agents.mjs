@@ -25,6 +25,8 @@ function facts(group, labels) {
   });
 }
 
+const mark = (x) => (x.badge ? ` [${x.badge.label}]` : '');
+
 export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press }) {
   const url = `${site}/${m.key}/`;
   const o = [`# ${m.full_name}`, '', `> ${flat(m.tagline || m.summary)}`, '', `Page: ${url}`, `Data (JSON): ${site}/api/v1/machines/${m.key}.json`, '', 'Everything here describes the machine as it was sold, except under "Changes people made". Codes in [brackets] name the sources at the end.', ''];
@@ -41,15 +43,16 @@ export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press }) {
     ...facts(m.specs, F.specs),
     ...(m.built_on ? [`- ${m.built_on.relation === 'rebrand' ? 'Same machine as' : 'Based on'}: ${names([m.built_on])}`] : []),
     ...(m.sold_as?.length ? [`- Related machines: ${names(m.sold_as)}`] : []),
-    ...(parts.length ? [`- History of its parts: ${parts.map((p) => `[${p.name}](${site}/parts/${p.kind}/index.md)`).join(', ')}`] : []),
+    ...(parts.length ? [`- History of its parts: ${parts.map((p) => `[${p.name}](${site}/parts/${p.key}/index.md)`).join(', ')}`] : []),
   ]);
   const fw = ['mainboard', 'display'].flatMap((k) => (m.firmware?.[k] ? [`- ${k === 'mainboard' ? 'Firmware' : 'Screen firmware'}: ${[m.firmware[k].name, m.firmware[k].version].filter(Boolean).join(' ')}${m.firmware[k].note ? ` (${flat(m.firmware[k].note)})` : ''}`] : []));
   h('Electronics', [...facts(m.electronics, F.electronics), ...fw, ...(m.electronics_note ? ['', flat(m.electronics_note)] : [])]);
   h('Versions', m.variants.map((v) => `- **${v.name}**: ${flat(v.differences)}`));
   const link = (f) => { const u = fileUrl(f); return u ? `[${f.name}](${u.startsWith('http') ? u : abs(u)})` : f.name; };
   const mirror = (f) => (f.storage || []).find((s) => s.type === 'git-mirror' && s.url !== fileUrl(f))?.url;
-  h('Files', m.files.map((f) => `- ${link(f)}: ${flat(f.description)} (${[f.kind, `licence: ${f.licence}`, f.kind === 'cad' && f.cad_origin ? cadWords(f.cad_origin === 'official', f.cad_check) : '', f.status !== 'archived' ? 'link to the original' : mirror(f) ? `our copy: ${mirror(f)}` : 'copy kept here'].filter(Boolean).join('; ')})`));
-  h('3D models', (m.model.versions || []).map((v) => `- [${v.name}](${abs(v.download)}): ${flat(v.summary)} (${cadWords(v.official, v.checked)}; licence: ${v.licence})${v.exports?.step ? ` [STEP](${abs(v.exports.step)})` : ''}`));
+  h('Files', m.files.map((f) => `- ${link(f)}${mark(f)}: ${flat(f.description)} (${[f.kind, `licence: ${f.licence}`, f.kind === 'cad' && f.cad_origin ? cadWords(f.cad_origin === 'official', f.cad_check) : '', f.status !== 'archived' ? 'link to the original' : mirror(f) ? `our copy: ${mirror(f)}` : 'copy kept here'].filter(Boolean).join('; ')})`).concat((m.model.versions || []).flatMap((v) => [`- [${v.name} (.sc)](${abs(v.download)})${mark(v)}: SolidCraft file of this model (licence: ${v.licence})`, ...(v.exports?.step ? [`- [${v.name} (STEP)](${abs(v.exports.step)})${mark(v)}: STEP export of this model (licence: ${v.licence})`] : [])])));
+  h('3D in the browser', (m.model.viewers || []).map((x) => `- [${x.title}](${x.url}) (${x.size_mb} MB): CAD: ${x.credit}.${x.note ? ` ${x.note}` : ''}`));
+  h('3D models', (m.model.versions || []).map((v) => `- [${v.name}](${abs(v.download)})${mark(v)}: ${flat(v.summary)} (${cadWords(v.official, v.checked)}; licence: ${v.licence})${v.exports?.step ? ` [STEP](${abs(v.exports.step)})` : ''}`));
   h('Running it today', [...m.workflow.map((s, i) => `${i + 1}. ${s.step}${s.alive ? '' : ' (offline now)'}: ${flat(s.text)}`), ...(m.workflow_note ? ['', flat(m.workflow_note)] : [])]);
   h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}`));
   if (m.flags.open_hardware_note) h('Design files', [flat(m.flags.open_hardware_note)]);
@@ -77,17 +80,54 @@ export function brandMd(b, { site, repo, byKey }) {
   return o.join('\n');
 }
 
+export const GROUPS = { 'multi-material': 'Several filaments', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', cooling: 'Fans and air', power: 'Lights and power', electronics: 'Adapters and sensors', stands: 'Stands and enclosures', automation: 'Clearing and swapping plates', other: 'Other' };
+export const SOFTWARE = { by: { maker: 'by the maker', community: 'by the community' }, state: { works: 'works', old: 'no longer kept up', gone: 'gone' } };
+
 export function partsMd(title, list, { site, byKey }) {
-  const o = [`# ${title} for desktop 3D printers, oldest first`, '', `Data (JSON): ${site}/api/v1/parts.json`, ''];
-  for (const p of list) {
-    o.push(`## ${p.name}${p.year ? ` (${p.year})` : ''}`, '', `${p.maker}. ${flat(p.summary)}`, '');
+  const grouped = list.some((p) => p.group);
+  const o = [`# ${title} for desktop 3D printers, ${grouped ? 'by group, ' : ''}oldest first`, '', `Data (JSON): ${site}/api/v1/parts.json`, ''];
+  const order = Object.keys(GROUPS);
+  let group;
+  for (const p of grouped ? [...list].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)) : list) {
+    if (p.group && p.group !== group) o.push(`# ${GROUPS[(group = p.group)]}`, '');
+    o.push(`## ${p.name}${p.year ? ` (${p.year})` : ''}`, '', `${p.maker}. ${flat(p.summary)}`, '', `Page: ${site}/parts/${p.key}/index.md`, '');
     for (const f of p.facts || []) o.push(`- ${f.label}: ${flat(f.value)}`);
     if (p.based_on?.length) o.push(`- Based on: ${p.based_on.map((b) => b.name || b.part).join(', ')}`);
     const used = (p.used_in || []).map((u) => { const m = byKey.get(u.machine); return m ? `[${m.full_name}](${site}/${m.key}/index.md)` : u.name || u.machine; }).filter(Boolean);
     if (used.length) o.push(`- Used in: ${used.join(', ')}`);
-    for (const f of p.files || []) o.push(`- File: [${f.title}](${f.url})`);
+    for (const f of p.files || []) o.push(`- File: [${f.title}](${f.url})${mark(f)}`);
     o.push('');
   }
+  return o.join('\n');
+}
+
+export function partMd(p, { site, byKey }) {
+  const o = [`# ${p.name}`, '', `> ${flat(p.summary)}`, '', `Page: ${site}/parts/${p.key}/`, `Data (JSON): ${site}/api/v1/parts.json (key "${p.key}")`, ''];
+  const h = (t, lines) => { if (lines.length) o.push(`## ${t}`, '', ...lines, ''); };
+  const part = (x) => (x.part ? `[${x.name}](${site}/parts/${x.part}/index.md)` : x.name);
+  h('Facts', [
+    `- Maker: ${p.maker}${p.designer ? `, designed by ${p.designer}` : ''}`,
+    ...(p.aliases.length ? [`- Also called: ${p.aliases.join(', ')}`] : []),
+    ...(p.released || p.known_by ? [`- ${p.known_by ? 'Known by' : 'Released'}: ${p.released || p.known_by}${p.released_note ? ` (${flat(p.released_note)})` : ''}`] : []),
+    ...(p.based_on.length ? [`- Grew out of: ${p.based_on.map((b) => `${part(b)}${b.note ? ` (${flat(b.note)})` : ''}`).join(', ')}`] : []),
+    ...(p.led_to.length ? [`- Led to: ${p.led_to.map(part).join(', ')}`] : []),
+    ...p.facts.map((f) => `- ${f.label}: ${flat(f.value)}`),
+    ...(p.used_in.length ? [`- Used in: ${p.used_in.map((u) => { const m = byKey.get(u.machine); return m ? `[${m.full_name}](${site}/${m.key}/index.md)` : u.name; }).join(', ')}`] : []),
+    ...(p.open || p.licence ? [`- Design: ${[p.open, p.licence].filter(Boolean).join(', ')}`] : []),
+    ...(p.note ? ['', flat(p.note)] : []),
+  ]);
+  for (const d of p.designs) {
+    h(`Design files: ${d.title}${d.rev ? ` (${d.rev})` : ''}`, [
+      `- Licence: ${d.licence}, ${d.credit}. [Where they came from](${d.source_url})`,
+      `- ${flat(d.route)}${d.native ? '' : " Compare with the maker's file before you order boards from it."}`,
+      ...(d.colour_known ? [] : ["- The board's colour is not known."]),
+      ...(d.model ? [`- [3D model (GLB)](${d.model})`] : [`- No 3D view yet${d.placeholders ? `: ${d.placeholders} parts have no model` : ''}.`]),
+      ...d.files.map((f) => `- [${f.label}](${f.url})${mark(f)}`),
+    ]);
+  }
+  h('Software', p.software.map((s) => `- [${s.name}](${s.url}): ${SOFTWARE.by[s.by]}, ${SOFTWARE.state[s.state]}${s.note ? `. ${flat(s.note)}` : ''}`));
+  h('Files elsewhere', p.files.map((f) => `- [${f.title}](${f.url})${mark(f)}${f.note ? `: ${flat(f.note)}` : ''}`));
+  h('Sources', p.sources.map((s) => `- ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}`));
   return o.join('\n');
 }
 
@@ -142,6 +182,8 @@ A pull request is even better: read [AGENTS.md](${repo}/blob/main/AGENTS.md) and
 - [Skill and MCP server](${agentRepo}): the same help as an installable tool
 
 ## Parts
+
+Each board, stepper driver, hotend, extruder and accessory also has its own page: \`${site}/parts/<kind>/<maker>/<part>/index.md\`. Boards with published design files list them there.
 
 ${kinds.map(([k, t, n]) => `- [${t}](${site}/parts/${k}/index.md): ${n}, oldest first`).join('\n')}
 

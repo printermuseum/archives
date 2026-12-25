@@ -6,7 +6,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { ROOT, BRANDS_DIR, loadAll, loadParts, readYaml, rel } from './lib/data.mjs';
+import { ROOT, BRANDS_DIR, loadAll, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
+import { loadDesigns, designProblems, DESIGNS_FILE } from './lib/designs.mjs';
 
 export const LIMITS = {
   modelBytes: 50 * 1024 * 1024, // .sc models: GitHub warns above 50 MB
@@ -57,7 +58,7 @@ function factRefs(obj, out = []) {
   return out;
 }
 
-export function validate({ brands = loadAll(), checkFiles = true } = {}) {
+export function validate({ brands = loadAll(), checkFiles = true, designs } = {}) {
   const ajv = makeAjv();
   const errors = [];
   const warnings = [];
@@ -159,7 +160,20 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
   }
   const parts = loadParts();
   for (const { file, data } of parts) check('parts', data, file);
+  for (const kind of PART_KINDS) {
+    const dir = path.join(ROOT, 'parts', kind, 'photos');
+    const names = new Set(parts.filter((f) => f.kind === kind).flatMap((f) => (f.data.parts || []).map((p) => `${f.maker}-${p.id}`)));
+    for (const n of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => !x.startsWith('.')) : []) {
+      const file = path.join(dir, n);
+      if (!/\.(jpg|png|webp)$/.test(n) || !names.has(n.replace(/\.\w+$/, ''))) err(file, 'a part picture is named MAKER-ID.jpg, .png or .webp after an entry of this kind');
+      if (fs.statSync(file).size > LIMITS.imageBytes) err(file, `image is over ${LIMITS.imageBytes / 1048576} MB. Resize it.`);
+    }
+  }
   for (const x of partProblems(parts, machineIndex)) (x.warn ? warn : err)(x.file, x.msg);
+  try {
+    const partKeys = new Set(parts.flatMap((f) => (f.data.parts || []).map((p) => `${f.kind}/${f.maker}/${p.id}`)));
+    for (const msg of designProblems(designs === undefined ? loadDesigns() : designs, partKeys)) err(DESIGNS_FILE, msg);
+  } catch (e) { err(DESIGNS_FILE, e.message); }
   return { errors, warnings };
 }
 
@@ -174,9 +188,11 @@ export function partProblems(parts, machineIndex) {
     for (const p of f.data.parts || []) {
       const say = (msg, warn) => out.push({ file: f.file, msg: `${p.id}: ${msg}`, warn });
       if (seen.has(p.id)) say('listed twice');
+      if (f.kind === 'accessories' && !p.group) say('an accessory needs a group');
+      if (f.kind !== 'accessories' && p.group) say('group is for accessories only');
       seen.add(p.id);
       for (const id of [...(p.sources || []), ...(p.based_on || []).flatMap((b) => b.sources || []), ...(p.facts || []).flatMap((x) => x.sources || [])]) if (!ids.has(id)) say(`unknown source "${id}"`);
-      for (const b of p.based_on || []) if (b.part && !keys.has(`${f.kind}/${b.part}`)) say(`based_on "${b.part}" has no entry yet`, true);
+      for (const b of p.based_on || []) if (b.part && !keys.has(partRef(f.kind, b.part))) say(`based_on "${b.part}" has no entry yet`, true);
       for (const m of p.used_in || []) if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(m) && !machineIndex.has(m)) say(`used_in "${m}" has no page yet`, true);
     }
   }

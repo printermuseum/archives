@@ -1,0 +1,76 @@
+maker: ZNP (Elegoo Neptune boards)
+about: Boards in Elegoo's Neptune printers, marked ZNP and close to Makerbase designs. No maker's repository for them was
+  found.
+parts:
+- id: znp-robin-nano
+  name: ZNP Robin Nano
+  summary: The board of the Neptune 2, a version of the MKS Robin Nano.
+  known_by: '2021'
+  released_note: Year in the name of the Klipper configuration.
+  based_on:
+  - name: MKS Robin Nano
+    part: makerbase/mks-robin-nano
+    note: A version of it, by name and pin layout.
+    sources:
+    - kl-printer-elegoo-neptune2-2021
+  facts:
+  - label: Processor
+    value: STM32F103
+    sources:
+    - kl-printer-elegoo-neptune2-2021
+  - label: Revisions
+    value: 1.2 and 1.3
+    sources:
+    - kl-printer-elegoo-neptune2-2021
+  - label: Firmware
+    value: Stock firmware is Marlin based; Klipper has a configuration
+    sources:
+    - kl-printer-elegoo-neptune2-2021
+  open: unknown
+  used_in:
+  - elegoo/neptune-2
+  sources:
+  - kl-printer-elegoo-neptune2-2021
+- id: znp-robin-nano-dw
+  name: ZNP Robin Nano DW
+  summary: The board of the Neptune 3 Pro. Marlin lists it as the MKS E3D V2 pin map.
+  known_by: '2023'
+  released_note: Year in the name of the Klipper configuration.
+  facts:
+  - label: Processor
+    value: STM32F401RC
+    sources:
+    - kl-printer-elegoo-neptune3-pro-2023
+    - marlin-boards
+  - label: Revision
+    value: V2.2
+    sources:
+    - kl-printer-elegoo-neptune3-pro-2023
+  - label: Printers
+    value: Neptune 3 Pro, Plus and Max
+    sources:
+    - marlin-boards
+  open: unknown
+  used_in:
+  - elegoo/neptune-3-pro
+  - elegoo/neptune-3-plus
+  - elegoo/neptune-3-max
+  sources:
+  - kl-printer-elegoo-neptune3-pro-2023
+  - marlin-boards
+sources:
+- id: kl-printer-elegoo-neptune2-2021
+  title: 'Klipper: config/printer-elegoo-neptune2-2021.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-elegoo-neptune2-2021.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: kl-printer-elegoo-neptune3-pro-2023
+  title: 'Klipper: config/printer-elegoo-neptune3-pro-2023.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-elegoo-neptune3-pro-2023.cfg
+  kind: community
+  note: Read 2026-12-25.
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.

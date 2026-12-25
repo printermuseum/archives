@@ -1,0 +1,161 @@
+maker: Panucatt Devices
+parts:
+- id: viki
+  name: ViKi LCD
+  group: displays
+  summary: An I2C character LCD with a knob, buttons and SD slot, funded on a crowdfunding site in December 2012.
+  released: '2012-12-14'
+  released_note: Start of the crowdfunding campaign.
+  facts:
+  - label: Screen
+    value: 20 x 4 characters
+    sources:
+    - viki-3ders
+  - label: Connection
+    value: I2C plus two encoder pins
+    sources:
+    - viki-3ders
+  - label: Extras
+    value: microSD slot, three addressable LEDs, navigation buttons
+    sources:
+    - viki-3ders
+  - label: Price
+    value: US$75 kit, January 2013
+    sources:
+    - viki-3ders
+  software:
+  - name: LiquidTWI2
+    url: https://github.com/lincomatic/LiquidTWI2
+    by: community
+    state: old
+    note: Arduino library the screen uses. Last change 2020-06-21, 0 open issues (seen 2026-12-25).
+  - name: Marlin LCD_I2C_VIKI
+    url: https://github.com/MarlinFirmware/Marlin
+    by: community
+    state: works
+    note: Listed in Configuration.h (seen 2026-12-25).
+  sources:
+  - viki-3ders
+  - marlin-config
+  - m-airwolf-3d-hdx-mk-hd
+  - m-re3d-gigabot-gb-14
+  - m-re3d-gigabot-gb-viki
+  used_in:
+  - airwolf-3d/hdx
+  - airwolf-3d/hd2x
+  - re3d/gigabot
+- id: viki2
+  name: Viki 2 and mini Viki
+  group: displays
+  summary: Graphic LCD successors of the ViKi.
+  based_on:
+  - name: ViKi LCD
+    sources:
+    - viki2-mh
+    part: panucatt/viki
+  facts:
+  - label: Screen
+    value: 3 inch graphic LCD with a buzzer
+    sources:
+    - viki2-mh
+  - label: Firmware
+    value: Smoothieware and Marlin
+    sources:
+    - viki2-mh
+    - marlin-config
+  note: No release date was found.
+  sources:
+  - viki2-mh
+  - marlin-config
+  - m-re3d-exabot-eb-page
+  - m-re3d-gigabot-3-plus-gb-17
+  - m-re3d-gigabot-3-plus-gb-18
+  - m-re3d-gigabot-x-gx-21
+  - m-re3d-terabot-tb-page
+  - m-ultibots-kossel-250-v-slot-bse-page
+  - m-matterhackers-pulse-edu-2019
+  used_in:
+  - re3d/exabot
+  - re3d/gigabot-3-plus
+  - re3d/gigabot-x
+  - re3d/gigabot-xlt
+  - re3d/terabot
+  - ultibots/kossel-250-v-slot
+  - matterhackers/pulse
+sources:
+- id: viki-3ders
+  title: '3ders.org: Kickstarter ViKi LCD'
+  url: https://www.3ders.org/articles/20130101-kickstarter-viki-lcd-control-panel-interface-for-your-3d-printer.html
+  kind: review
+  date: '2013-01-01'
+  note: Read 2026-12-25.
+- id: marlin-config
+  title: 'Marlin: Configuration.h, branch 2.1.x'
+  url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/2.1.x/Marlin/Configuration.h
+  kind: source-code
+  note: Read 2026-12-25.
+- id: m-airwolf-3d-hdx-mk-hd
+  title: 'Make: Review, Airwolf HD, HDx and HD2x 3D Printer'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-airwolf-hd-hdx-and-hd2x-3d-printer/
+  kind: review
+  date: '2014-11-22'
+  note: Source of the entry brands/airwolf-3d/hdx in this archive; not reopened.
+- id: m-re3d-gigabot-gb-14
+  title: 're3d.org: Gigabot (archived 27 December 2014)'
+  url: https://web.archive.org/web/20141227001554/http://www.re3d.org:80/gigabot/
+  kind: manufacturer
+  date: '2014-12-27'
+  note: Source of the entry brands/re3d/gigabot in this archive; not reopened.
+- id: m-re3d-gigabot-gb-viki
+  title: 're3d.org: Gigabot Viki LCD (archived 2 May 2014)'
+  url: https://web.archive.org/web/20140502064435/http://www.re3d.org:80/2014/01/04/gigabot-viki-lcd/
+  kind: manufacturer
+  date: '2014-01-04'
+  note: Source of the entry brands/re3d/gigabot in this archive; not reopened.
+- id: viki2-mh
+  title: 'MatterHackers: Panucatt Viki 2 graphic LCD'
+  url: https://www.matterhackers.com/store/printer-accessories/panucatt-viki-2-graphic-lcd-screen-for-3d-printers
+  kind: listing
+  note: Read 2026-12-25.
+- id: m-re3d-exabot-eb-page
+  title: 're3d.org: Exabot (archived 28 January 2021)'
+  url: https://web.archive.org/web/20210128075037/https://re3d.org/portfolio/exabot/
+  kind: manufacturer
+  date: '2021-01-28'
+  note: Source of the entry brands/re3d/exabot in this archive; not reopened.
+- id: m-re3d-gigabot-3-plus-gb-17
+  title: 're3d.org: Gigabot 3+ (archived 15 March 2017)'
+  url: https://web.archive.org/web/20170315013027/https://re3d.org/gigabot-2/
+  kind: manufacturer
+  date: '2017-03-15'
+  note: Source of the entry brands/re3d/gigabot-3-plus in this archive; not reopened.
+- id: m-re3d-gigabot-3-plus-gb-18
+  title: 're3d.org: Gigabot 3+ (archived 2 October 2018)'
+  url: https://web.archive.org/web/20181002005717/https://re3d.org/gigabot-3/
+  kind: manufacturer
+  date: '2018-10-02'
+  note: Source of the entry brands/re3d/gigabot-3-plus in this archive; not reopened.
+- id: m-re3d-gigabot-x-gx-21
+  title: 're3d.org: Gigabot X (archived 28 January 2021)'
+  url: https://web.archive.org/web/20210128094506/https://re3d.org/portfolio/gigabot-x/
+  kind: manufacturer
+  date: '2021-01-28'
+  note: Source of the entry brands/re3d/gigabot-x in this archive; not reopened.
+- id: m-re3d-terabot-tb-page
+  title: 're3d.org: Terabot (archived 28 January 2021)'
+  url: https://web.archive.org/web/20210128080237/https://re3d.org/portfolio/terabot/
+  kind: manufacturer
+  date: '2021-01-28'
+  note: Source of the entry brands/re3d/terabot in this archive; not reopened.
+- id: m-ultibots-kossel-250-v-slot-bse-page
+  title: 'ultibots.com: Kossel 250 V-Slot BSE kit (archived 2016-08-19)'
+  url: https://web.archive.org/web/20160819061900/http://www.ultibots.com:80/kossel-250-v-slot-bse-3d-printer-diy-kit/
+  kind: manufacturer
+  date: '2016-08-19'
+  note: Source of the entry brands/ultibots/kossel-250-v-slot in this archive; not reopened.
+- id: m-matterhackers-pulse-edu-2019
+  title: 'MatterHackers shop: Pulse EDU, Education Bundle (archived 2019-05-13)'
+  url: https://web.archive.org/web/20190513060834/https://www.matterhackers.com/store/l/pulse-edu-education-bundle/sk/MNCFQLAS
+  kind: manufacturer
+  date: '2019-05-13'
+  note: Source of the entry brands/matterhackers/pulse in this archive; not reopened.

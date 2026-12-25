@@ -329,6 +329,9 @@
             "string",
             "null"
           ]
+        },
+        "badge": {
+          "$ref": "#/$defs/badge"
         }
       }
     },
@@ -400,6 +403,30 @@
           }
         }
       ]
+    },
+    "badge": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "label"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "official",
+            "ours",
+            "community"
+          ]
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "description": "Who made a file. null: not marked."
     }
   }
 }

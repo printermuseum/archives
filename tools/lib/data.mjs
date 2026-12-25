@@ -112,8 +112,14 @@ export function gitFolderHistory(dir, limit = 50) {
 
 export { rel };
 
-// Boards, hotends and extruders: parts/{kind}/{maker}.yaml, each part keyed maker/id within its kind.
-export const PART_KINDS = ['boards', 'hotends', 'extruders'];
+// Boards, stepper drivers, hotends, extruders and accessories: parts/{kind}/{maker}.yaml, each part keyed maker/id within its kind.
+// A part's picture, if there is one, is parts/{kind}/photos/{maker}-{id}.(jpg|png|webp).
+export const PART_KINDS = ['boards', 'drivers', 'hotends', 'extruders', 'accessories'];
+// `based_on.part` is maker/id in the same kind, or kind/maker/id in another one.
+export const partRef = (kind, ref) => (ref.split('/').length === 3 ? ref : `${kind}/${ref}`);
+export function partPhoto(kind, maker, id) {
+  return ['jpg', 'png', 'webp'].map((e) => path.join(ROOT, 'parts', kind, 'photos', `${maker}-${id}.${e}`)).find((p) => fs.existsSync(p)) || null;
+}
 export function loadParts() {
   return PART_KINDS.flatMap((kind) => {
     const dir = path.join(ROOT, 'parts', kind);

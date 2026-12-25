@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://printermuseum.xyz/schema/api/v1/parts.schema.json",
-  "title": "parts.json: boards, hotends and extruders, oldest first",
+  "title": "parts.json: boards, stepper drivers, hotends, extruders and accessories, oldest first",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -39,8 +39,10 @@
           "kind": {
             "enum": [
               "boards",
+              "drivers",
               "hotends",
-              "extruders"
+              "extruders",
+              "accessories"
             ]
           },
           "key": {
@@ -201,6 +203,9 @@
                 },
                 "note": {
                   "type": "string"
+                },
+                "badge": {
+                  "$ref": "defs.schema.json#/$defs/badge"
                 }
               }
             }
@@ -255,6 +260,261 @@
                 }
               }
             }
+          },
+          "designs": {
+            "type": "array",
+            "description": "Design files of this part, from parts/designs.json. Full addresses.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "rev",
+                "licence",
+                "credit",
+                "source_url",
+                "format",
+                "route",
+                "native",
+                "colour",
+                "colour_known",
+                "components",
+                "placeholders",
+                "picture",
+                "model",
+                "model_size",
+                "board",
+                "schematics",
+                "repo",
+                "files"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "rev": {
+                  "type": "string"
+                },
+                "licence": {
+                  "type": "string"
+                },
+                "credit": {
+                  "type": "string"
+                },
+                "source_url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "route": {
+                  "type": "string"
+                },
+                "native": {
+                  "type": "boolean"
+                },
+                "colour": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "colour_known": {
+                  "type": "boolean"
+                },
+                "components": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "placeholders": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "Parts still drawn as a box. null: not counted."
+                },
+                "picture": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^https://"
+                },
+                "model": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^https://"
+                },
+                "model_size": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "board": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "url",
+                    "name",
+                    "size"
+                  ],
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "pattern": "^https://"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "schematics": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "required": [
+                      "url",
+                      "name",
+                      "size"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "repo": {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                "files": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "path",
+                      "url",
+                      "kind",
+                      "label",
+                      "size",
+                      "badge"
+                    ],
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "kind": {
+                        "enum": [
+                          "original",
+                          "converted",
+                          "view"
+                        ]
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "badge": {
+                        "$ref": "defs.schema.json#/$defs/badge"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Accessories only."
+          },
+          "software": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "url",
+                "by",
+                "state"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "by": {
+                  "enum": [
+                    "maker",
+                    "community"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "works",
+                    "old",
+                    "gone"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "picture": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A photo of the part, relative to the API root."
           }
         }
       }

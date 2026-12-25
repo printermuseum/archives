@@ -1,0 +1,1775 @@
+maker: Mosaic Manufacturing
+about: Its Palette boxes join several filaments into one before they reach the printer, so a printer with one nozzle can print
+  in several colours.
+parts:
+- id: palette
+  name: Palette
+  group: multi-material
+  summary: A box beside the printer that cuts and joins up to four filaments into one. Any printer with one nozzle can then
+    print in colour, with no change to the printer.
+  known_by: '2015-04-21'
+  released_note: On Kickstarter by 21 April 2015. The first two units shipped in April 2016.
+  facts:
+  - label: Filaments
+    value: Up to four
+    sources:
+    - pal-make
+  - label: Price
+    value: US$799, October 2015
+    sources:
+    - pal-shop
+  - label: Filament size
+    value: 1.75 mm
+    sources:
+    - h-spec
+  - label: Connection
+    value: No link to the printer. A separate scroll wheel on the printer frame measures the filament used and sees the pings.
+      Files (.msf) are read from an SD card.
+    sources:
+    - h-ping
+    - h-spec
+    - g-psetup
+  - label: Splicing
+    value: A hot tool at 210 °C, give or take 5 °C
+    sources:
+    - h-spec
+  - label: Power
+    value: 12 V DC, 6.67 A at most
+    sources:
+    - h-spec
+  - label: Size
+    value: 290 x 170 x 140 mm without the scroll wheel
+    sources:
+    - h-spec
+  open: 'no'
+  files:
+  - title: Palette Quick Start Guide
+    url: https://s3.amazonaws.com/mosaic-resources/resources/PaletteQuickStartGuide.pdf
+    note: PDF, 605 kB.
+  software:
+  - name: Chroma 3.2.2
+    url: https://support.mosaicmfg.com/Guide/Chroma+V3.2.2/58
+    by: maker
+    state: old
+    note: Desktop program that turns sliced G-code from Simplify3D, Cura, KISSlicer or Slic3r/PrusaSlicer into Palette files.
+      Not for Palette 3. Last release 2020-02-11; installers for Windows, macOS and Linux answered on 2026-12-25.
+  - name: CANVAS
+    url: https://canvas3d.io/
+    by: maker
+    state: works
+    note: Mosaic's web slicer. Needs an account and the internet. The site answered and the last release note was dated 2025-08-11,
+      seen 2026-12-25.
+  - name: makeitstripey
+    url: https://github.com/ururk/makeitstripey
+    by: community
+    state: old
+    note: Node scripts that make MSF files for striped prints from Simplify3D G-code. Palette and Palette+. Last change 2018-03-28,
+      seen 2026-12-25.
+  note: RepRap builders had joined filament by hand before. RichRap showed his way in June 2011.
+  sources:
+  - pal-tpi
+  - pal-make
+  - pal-shop
+  - pal-ship
+  - pal-had
+  - rich-join
+  - h-ping
+  - h-spec
+  - g-psetup
+- id: palette-plus
+  name: Palette+
+  group: multi-material
+  summary: The second Palette. It could join different materials as well as different colours.
+  released: '2017-06-19'
+  released_note: Date of the announcement. The first batch was due on 31 July 2017.
+  based_on:
+  - name: Palette
+    part: mosaic/palette
+    sources:
+    - pal-plus
+  facts:
+  - label: Price
+    value: US$799
+    sources:
+    - pal-plus
+  - label: Upgrade from Palette
+    value: Owners could send a Palette in to be rebuilt for US$249 plus shipping, or buy a Palette+ with US$100 off
+    sources:
+    - b-upplus
+  - label: Splicing
+    value: Closed splicing, in place of the open splicing of the first Palette
+    sources:
+    - b-upplus
+  - label: Materials
+    value: PLA, with some soluble, semi-flexible (TPU) and PETG filaments
+    sources:
+    - b-upplus
+  - label: Connection
+    value: No link to the printer. Scroll wheel and SD card, as the Palette. Ping and pong values can be logged to the card.
+    sources:
+    - h-ping
+    - g-pprint
+    - h-screen
+  - label: TPU parts
+    value: Early units could take three printed parts (cooling rack, merger guide, drive covers) for flexible filament. Units
+      shipped after January 2018 had the hardware fitted.
+    sources:
+    - h-flex
+    - g-tpu
+    - h-tpukit
+  - label: Power
+    value: 12 V DC, 5 A at most
+    sources:
+    - h-spec
+  open: 'no'
+  files:
+  - title: 'Guide: TPU Conversion Instructions'
+    url: https://support.mosaicmfg.com/Guide/TPU+Conversion+Instructions+(P+)/124
+    note: The STL files are linked to Thingiverse (thing 2488470), which was not opened.
+  software:
+  - name: Chroma 3.2.2
+    url: https://support.mosaicmfg.com/Guide/Chroma+V3.2.2/58
+    by: maker
+    state: old
+    note: Desktop program that turns sliced G-code from Simplify3D, Cura, KISSlicer or Slic3r/PrusaSlicer into Palette files.
+      Not for Palette 3. Last release 2020-02-11; installers for Windows, macOS and Linux answered on 2026-12-25.
+  - name: CANVAS
+    url: https://canvas3d.io/
+    by: maker
+    state: works
+    note: Mosaic's web slicer. Needs an account and the internet. The site answered and the last release note was dated 2025-08-11,
+      seen 2026-12-25.
+  - name: makeitstripey
+    url: https://github.com/ururk/makeitstripey
+    by: community
+    state: old
+    note: Node scripts that make MSF files for striped prints from Simplify3D G-code. Palette and Palette+. Last change 2018-03-28,
+      seen 2026-12-25.
+  - name: Palette materials library
+    url: https://github.com/rcmaniac25/palette-materials-library
+    by: community
+    state: old
+    note: Shared splice settings for materials. Last change 2019-07-09, seen 2026-12-25.
+  sources:
+  - pal-plus
+  - h-ping
+  - h-spec
+  - h-screen
+  - h-tpukit
+  - h-flex
+  - g-tpu
+  - g-pprint
+  - b-upplus
+- id: palette-2
+  name: Palette 2
+  group: multi-material
+  summary: The redesign of 2018. The filament sensor and buffer moved inside, it gained a touchscreen, and it could be connected
+    to the printer.
+  known_by: '2018-08-21'
+  released_note: Announced in August 2018. The shop said delivery would begin in October 2018.
+  based_on:
+  - name: Palette+
+    part: mosaic/palette-plus
+    sources:
+    - pal-2
+  facts:
+  - label: Filaments
+    value: Up to four, 1.75 mm
+    sources:
+    - s-p2
+  - label: Price
+    value: US$599 in September 2018, later cut to US$499
+    sources:
+    - s-p2
+    - b-special
+  - label: Accessory mode
+    value: 'Accessory mode, with no link to the printer: Palette reads a .maf file from its SD card, the printer runs its
+      own G-code, and each ping is a pause of 13 s, 20 mm of extrusion and a pause of 7 s over the transition tower, which
+      the encoder sees.'
+    sources:
+    - h-ping
+    - g-first
+  - label: Connected mode
+    value: 'Connected mode: a CANVAS Hub, an OctoPrint computer or a Klipper host sits between Palette 2 and the printer on
+      USB and passes pings digitally. One .mcf.gcode file.'
+    sources:
+    - h-ping
+    - b-hub
+    - klip-doc
+  - label: Splice settings
+    value: Three numbers per material pair. Each step of heat adds 0.5 s, of compression 0.5 mm, of cooling 2 s. A good splice
+      is 1.75 mm give or take 0.1 mm.
+    sources:
+    - g-tune
+  - label: Calibration
+    value: Calibrates on the first print with a printer and keeps a profile (loading offset and an average of the pings, the
+      historical modifier).
+    sources:
+    - g-first
+  - label: Printers
+    value: Any printer that takes 1.75 mm filament from any maker, accepts files from Slic3r/PrusaSlicer or CANVAS, and lets
+      filament be fed in freely. Mosaic published a table of models.
+    sources:
+    - h-compat2
+  - label: Print modes
+    value: Run-out detection that splices to another spool, multi-spool, gradient, pattern and random
+    sources:
+    - s-p2
+    - h-p2fw
+    - g-grad
+    - g-rand
+    - g-patt
+  - label: Changes from Palette+
+    value: No initial calibration; filament sensor and buffer moved inside; colour touchscreen; new solid-state splice core
+    sources:
+    - m-p2
+  - label: Power and weight
+    value: 12 V DC, 3 A at most; 3.5 kg
+    sources:
+    - s-p2
+  - label: Maintenance
+    value: Splice tubes wear and are replaced in the splice core; drive gears are brushed out; cutter blade, switches, screen,
+      fan and boards have replacement guides. Palette can be recalibrated (SPC, about 2.4 to 2.5; PPM, about 38 to 39).
+    sources:
+    - g-tube
+    - g-spc
+  - label: Without Mosaic's servers
+    value: Accessory mode from the SD card with Chroma or P2PP, and connected mode with OctoPrint or Klipper, run on the owner's
+      own computers.
+    sources:
+    - h-slicers
+    - klip-doc
+    - pl-p2
+  open: 'no'
+  files:
+  - title: Palette 2 firmware 9.2.9 (main, screen, graphics)
+    url: https://s3.amazonaws.com/mosaic-resources/palette2-fw/9-2-9.zip
+    note: 425,887 bytes.
+  - title: Palette 2 Firmware Updater 1.2.0, Windows
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater+Setup+1.2.0.exe
+    note: 81 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, macOS
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater-1.2.0.dmg
+    note: 60 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, Linux AppImage
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater-1.2.0.AppImage
+    note: 63 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, Linux archive
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/p2-firmware-gui-1.2.0.tar.gz
+    note: 59 MB.
+  - title: 'Guide: Palette and Printer Setup'
+    url: https://support.mosaicmfg.com/Guide/Palette+and+Printer+Setup/5
+    note: Manual page.
+  software:
+  - name: Palette 2 firmware 9.2.9
+    url: https://support.mosaicmfg.com/Wiki/Palette_2_Firmware_Release_Notes
+    by: maker
+    state: old
+    note: Dated 2019-12-10, the last listed. Zip and updater answered on 2026-12-25.
+  - name: Chroma 3.2.2
+    url: https://support.mosaicmfg.com/Guide/Chroma+V3.2.2/58
+    by: maker
+    state: old
+    note: Desktop program that turns sliced G-code from Simplify3D, Cura, KISSlicer or Slic3r/PrusaSlicer into Palette files.
+      Not for Palette 3. Last release 2020-02-11; installers for Windows, macOS and Linux answered on 2026-12-25.
+  - name: CANVAS
+    url: https://canvas3d.io/
+    by: maker
+    state: works
+    note: Mosaic's web slicer. Needs an account and the internet. The site answered and the last release note was dated 2025-08-11,
+      seen 2026-12-25.
+  - name: P2PP (vhspace fork)
+    url: https://github.com/vhspace/p2pp
+    by: community
+    state: works
+    note: Post-processor for PrusaSlicer, for Palette 2 and Palette 3, with profiles for PrusaSlicer and OrcaSlicer. Release
+      v10.2.2 of 2026-08-25, seen 2026-12-25. No licence file seen.
+  - name: P2PP (first repository)
+    url: https://github.com/tomvandeneede/p2pp
+    by: community
+    state: old
+    note: Tom Van den Eede's post-processor for PrusaSlicer and Slic3r. Last change 2023-11-12, with a wiki that still answers;
+      seen 2026-12-25.
+  - name: P2PP (StonedModder copy)
+    url: https://github.com/StonedModder/p2pp
+    by: community
+    state: works
+    note: A second copy. Its README says the original was removed at one time. Last change 2026-11-26, seen 2026-12-25.
+  - name: P2PP for Simplify3D
+    url: https://github.com/tomvandeneede/p2pp_s3d
+    by: community
+    state: old
+    note: Makes mcf.gcode from inside Simplify3D. GPL-3.0. Last change 2019-11-04, seen 2026-12-25.
+  - name: Mosaic Palette 2 plugin 3.0.1
+    url: https://gitlab.com/mosaic-mfg/palette-2-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, for connected mode over USB. Mosaic's guide says its plugins work with OctoPrint 1.7.3
+      and earlier; checked 2026-12-25.
+  - name: Mosaic CANVAS plugin 3.0.3
+    url: https://gitlab.com/mosaic-mfg/canvas-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, that links a hub to a CANVAS account. It needs Mosaic's servers. Checked 2026-12-25.
+  - name: Palette 2 and CANVAS on modern OctoPrint
+    url: https://github.com/Pup-Saturn/palette2-octoprint-2026
+    by: community
+    state: works
+    note: Installs and patches Mosaic's two plugins on OctoPrint 1.11.8 with Python 3.11. MIT. Last change 2026-09-04; the
+      author calls it an early release. Seen 2026-12-25.
+  - name: Palette 2 plugin update (MrTCardiffUK)
+    url: https://github.com/MrTCardiffUK/Mosaic-Palette
+    by: community
+    state: works
+    note: Palette 2 plugin changed for newer OctoPrint. AGPL-3.0. Last change 2025-07-18, seen 2026-12-25; not tested.
+  - name: Klipper [palette2] module
+    url: https://www.klipper3d.org/Config_Reference.html#palette2
+    by: community
+    state: works
+    note: Part of Klipper. Connected mode over USB serial for Palette 2, without OctoPrint. Do not run it together with the
+      OctoPrint Palette 2 plugin. In Klipper on 2026-12-25.
+  - name: P2KLPU
+    url: https://github.com/TekuSP/P2KLPU
+    by: community
+    state: works
+    note: PrusaSlicer post-processor for Klipper's palette2 module. GPL-3.0. Called a proof of concept; last change 2026-12-12,
+      seen 2026-12-25.
+  - name: Canvass
+    url: https://github.com/StonedModder/Canvass
+    by: community
+    state: works
+    note: Script that moves CANVAS G-code which its author found offset on the bed, and can upload it through Moonraker. Last
+      change 2026-11-26, seen 2026-12-25.
+  - name: Remove-Temp-Pause (Cura)
+    url: https://github.com/mikecannondeveloper/Remove-Temp-Pause
+    by: community
+    state: old
+    note: Script that removes temperature pauses from Cura 4 G-code before Chroma. Last change 2020-07-11, seen 2026-12-25.
+  - name: Palette materials library
+    url: https://github.com/rcmaniac25/palette-materials-library
+    by: community
+    state: old
+    note: Shared splice settings for materials. Last change 2019-07-09, seen 2026-12-25.
+  - name: Polar Cloud link in CANVAS
+    url: https://support.mosaicmfg.com/Wiki/Polar_Cloud_Integration
+    by: maker
+    state: works
+    note: Sends CANVAS output to a Polar Cloud printer. Listed in the help centre; not tested, seen 2026-12-25.
+  note: Sold with a 90-day warranty. The splice tuning guide gives 2 s for a step of cooling in one place and half a second
+    in another. No support for Palette in Marlin or RepRapFirmware was found on 2026-12-25; both are reached through a hub
+    or in accessory mode.
+  sources:
+  - joelpal
+  - pal-2
+  - h-ping
+  - h-p2fw
+  - h-compat2
+  - h-slicers
+  - g-first
+  - g-setup
+  - g-tune
+  - g-tube
+  - g-spc
+  - g-fwup
+  - g-fwfix
+  - g-grad
+  - g-rand
+  - g-patt
+  - m-p2
+  - b-special
+  - b-hub
+  - s-p2
+  - klip-doc
+  - pl-p2
+- id: palette-2-pro
+  name: Palette 2 Pro
+  group: multi-material
+  summary: Palette 2 with an aluminium splice core for faster splicing and a longer warranty.
+  known_by: '2018-08-21'
+  released_note: Announced with the Palette 2.
+  based_on:
+  - name: Palette 2
+    part: mosaic/palette-2
+    sources:
+    - s-p2
+  facts:
+  - label: Filaments
+    value: Up to four, 1.75 mm
+    sources:
+    - s-p2
+  - label: Price
+    value: US$799 in September 2018, later cut to US$699
+    sources:
+    - s-p2
+    - b-special
+  - label: Difference from Palette 2
+    value: Splice Core Pro, machined from aluminium, 20% faster; 12-month warranty and spare parts
+    sources:
+    - s-p2
+  - label: Connection
+    value: Accessory or connected mode, as the Palette 2
+    sources:
+    - h-ping
+  open: 'no'
+  files:
+  - title: Palette 2 firmware 9.2.9 (main, screen, graphics)
+    url: https://s3.amazonaws.com/mosaic-resources/palette2-fw/9-2-9.zip
+    note: 425,887 bytes.
+  - title: Palette 2 Firmware Updater 1.2.0, Windows
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater+Setup+1.2.0.exe
+    note: 81 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, macOS
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater-1.2.0.dmg
+    note: 60 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, Linux AppImage
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater-1.2.0.AppImage
+    note: 63 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, Linux archive
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/p2-firmware-gui-1.2.0.tar.gz
+    note: 59 MB.
+  - title: 'Guide: Palette and Printer Setup'
+    url: https://support.mosaicmfg.com/Guide/Palette+and+Printer+Setup/5
+    note: Manual page.
+  software:
+  - name: Palette 2 firmware 9.2.9
+    url: https://support.mosaicmfg.com/Wiki/Palette_2_Firmware_Release_Notes
+    by: maker
+    state: old
+    note: Dated 2019-12-10, the last listed. Zip and updater answered on 2026-12-25.
+  - name: Chroma 3.2.2
+    url: https://support.mosaicmfg.com/Guide/Chroma+V3.2.2/58
+    by: maker
+    state: old
+    note: Desktop program that turns sliced G-code from Simplify3D, Cura, KISSlicer or Slic3r/PrusaSlicer into Palette files.
+      Not for Palette 3. Last release 2020-02-11; installers for Windows, macOS and Linux answered on 2026-12-25.
+  - name: CANVAS
+    url: https://canvas3d.io/
+    by: maker
+    state: works
+    note: Mosaic's web slicer. Needs an account and the internet. The site answered and the last release note was dated 2025-08-11,
+      seen 2026-12-25.
+  - name: P2PP (vhspace fork)
+    url: https://github.com/vhspace/p2pp
+    by: community
+    state: works
+    note: Post-processor for PrusaSlicer, for Palette 2 and Palette 3, with profiles for PrusaSlicer and OrcaSlicer. Release
+      v10.2.2 of 2026-08-25, seen 2026-12-25. No licence file seen.
+  - name: P2PP (first repository)
+    url: https://github.com/tomvandeneede/p2pp
+    by: community
+    state: old
+    note: Tom Van den Eede's post-processor for PrusaSlicer and Slic3r. Last change 2023-11-12, with a wiki that still answers;
+      seen 2026-12-25.
+  - name: Mosaic Palette 2 plugin 3.0.1
+    url: https://gitlab.com/mosaic-mfg/palette-2-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, for connected mode over USB. Mosaic's guide says its plugins work with OctoPrint 1.7.3
+      and earlier; checked 2026-12-25.
+  - name: Palette 2 and CANVAS on modern OctoPrint
+    url: https://github.com/Pup-Saturn/palette2-octoprint-2026
+    by: community
+    state: works
+    note: Installs and patches Mosaic's two plugins on OctoPrint 1.11.8 with Python 3.11. MIT. Last change 2026-09-04; the
+      author calls it an early release. Seen 2026-12-25.
+  - name: Klipper [palette2] module
+    url: https://www.klipper3d.org/Config_Reference.html#palette2
+    by: community
+    state: works
+    note: Part of Klipper. Connected mode over USB serial for Palette 2, without OctoPrint. Do not run it together with the
+      OctoPrint Palette 2 plugin. In Klipper on 2026-12-25.
+  - name: P2KLPU
+    url: https://github.com/TekuSP/P2KLPU
+    by: community
+    state: works
+    note: PrusaSlicer post-processor for Klipper's palette2 module. GPL-3.0. Called a proof of concept; last change 2026-12-12,
+      seen 2026-12-25.
+  sources:
+  - h-ping
+  - g-tube
+  - g-fwup
+  - b-special
+  - s-p2
+- id: palette-2s
+  name: Palette 2S
+  group: multi-material
+  summary: 'The revised Palette 2: a faster splice core, new drive arms and a moved homing switch.'
+  known_by: '2019-11-06'
+  released_note: Firmware 9.0.9 of 6 November 2019 added the S splice cores, and the shop page was up by 13 November. Mosaic's
+    article about the S models is dated 13 December 2019.
+  based_on:
+  - name: Palette 2
+    part: mosaic/palette-2
+    sources:
+    - m-2s
+  facts:
+  - label: Filaments
+    value: Up to four, 1.75 mm
+    sources:
+    - s-p2s
+  - label: Price
+    value: US$599, November 2019
+    sources:
+    - s-p2s
+  - label: Changes from Palette 2
+    value: Splices 10% faster with thinner-walled splice tubes; clear drive arms that hold flexible filament better; homing
+      switch moved; white sensor lights; firmware loaded at the factory
+    sources:
+    - m-2s
+    - b-upkit
+  - label: Connection
+    value: Accessory mode from SD card, or connected mode through a hub, OctoPrint or Klipper
+    sources:
+    - h-ping
+    - klip-doc
+  - label: Splice settings
+    value: Three numbers per material pair. Each step of heat adds 0.5 s, of compression 0.5 mm, of cooling 2 s. A good splice
+      is 1.75 mm give or take 0.1 mm.
+    sources:
+    - g-tune
+  - label: Size and weight
+    value: 23 x 20.4 x 8.4 cm; 3.5 kg
+    sources:
+    - s-p2s
+  - label: Warranty
+    value: 12 months or 25,000 splices
+    sources:
+    - s-p2s
+  open: 'no'
+  files:
+  - title: Palette 2 firmware 9.2.9 (main, screen, graphics)
+    url: https://s3.amazonaws.com/mosaic-resources/palette2-fw/9-2-9.zip
+    note: 425,887 bytes.
+  - title: Palette 2 Firmware Updater 1.2.0, Windows
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater+Setup+1.2.0.exe
+    note: 81 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, macOS
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater-1.2.0.dmg
+    note: 60 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, Linux AppImage
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater-1.2.0.AppImage
+    note: 63 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, Linux archive
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/p2-firmware-gui-1.2.0.tar.gz
+    note: 59 MB.
+  - title: 'Guide: Palette and Printer Setup'
+    url: https://support.mosaicmfg.com/Guide/Palette+and+Printer+Setup/5
+    note: Manual page.
+  - title: Replacement filament switch board (community)
+    url: https://github.com/XylenC4/Palette-2S-Filament-Switches
+    note: A replacement for Mosaic's filament switch. No licence seen.
+  software:
+  - name: Palette 2 firmware 9.2.9
+    url: https://support.mosaicmfg.com/Wiki/Palette_2_Firmware_Release_Notes
+    by: maker
+    state: old
+    note: Dated 2019-12-10, the last listed. Zip and updater answered on 2026-12-25.
+  - name: Chroma 3.2.2
+    url: https://support.mosaicmfg.com/Guide/Chroma+V3.2.2/58
+    by: maker
+    state: old
+    note: Desktop program that turns sliced G-code from Simplify3D, Cura, KISSlicer or Slic3r/PrusaSlicer into Palette files.
+      Not for Palette 3. Last release 2020-02-11; installers for Windows, macOS and Linux answered on 2026-12-25.
+  - name: CANVAS
+    url: https://canvas3d.io/
+    by: maker
+    state: works
+    note: Mosaic's web slicer. Needs an account and the internet. The site answered and the last release note was dated 2025-08-11,
+      seen 2026-12-25.
+  - name: P2PP (vhspace fork)
+    url: https://github.com/vhspace/p2pp
+    by: community
+    state: works
+    note: Post-processor for PrusaSlicer, for Palette 2 and Palette 3, with profiles for PrusaSlicer and OrcaSlicer. Release
+      v10.2.2 of 2026-08-25, seen 2026-12-25. No licence file seen.
+  - name: P2PP (first repository)
+    url: https://github.com/tomvandeneede/p2pp
+    by: community
+    state: old
+    note: Tom Van den Eede's post-processor for PrusaSlicer and Slic3r. Last change 2023-11-12, with a wiki that still answers;
+      seen 2026-12-25.
+  - name: P2PP (StonedModder copy)
+    url: https://github.com/StonedModder/p2pp
+    by: community
+    state: works
+    note: A second copy. Its README says the original was removed at one time. Last change 2026-11-26, seen 2026-12-25.
+  - name: Mosaic Palette 2 plugin 3.0.1
+    url: https://gitlab.com/mosaic-mfg/palette-2-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, for connected mode over USB. Mosaic's guide says its plugins work with OctoPrint 1.7.3
+      and earlier; checked 2026-12-25.
+  - name: Mosaic CANVAS plugin 3.0.3
+    url: https://gitlab.com/mosaic-mfg/canvas-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, that links a hub to a CANVAS account. It needs Mosaic's servers. Checked 2026-12-25.
+  - name: Palette 2 and CANVAS on modern OctoPrint
+    url: https://github.com/Pup-Saturn/palette2-octoprint-2026
+    by: community
+    state: works
+    note: Installs and patches Mosaic's two plugins on OctoPrint 1.11.8 with Python 3.11. MIT. Last change 2026-09-04; the
+      author calls it an early release. Seen 2026-12-25.
+  - name: Palette 2 plugin update (MrTCardiffUK)
+    url: https://github.com/MrTCardiffUK/Mosaic-Palette
+    by: community
+    state: works
+    note: Palette 2 plugin changed for newer OctoPrint. AGPL-3.0. Last change 2025-07-18, seen 2026-12-25; not tested.
+  - name: Klipper [palette2] module
+    url: https://www.klipper3d.org/Config_Reference.html#palette2
+    by: community
+    state: works
+    note: Part of Klipper. Connected mode over USB serial for Palette 2, without OctoPrint. Do not run it together with the
+      OctoPrint Palette 2 plugin. In Klipper on 2026-12-25.
+  - name: P2KLPU
+    url: https://github.com/TekuSP/P2KLPU
+    by: community
+    state: works
+    note: PrusaSlicer post-processor for Klipper's palette2 module. GPL-3.0. Called a proof of concept; last change 2026-12-12,
+      seen 2026-12-25.
+  sources:
+  - h-ping
+  - h-p2fw
+  - g-tune
+  - g-fwup
+  - b-upkit
+  - s-p2s
+  - m-2s
+  - klip-doc
+- id: palette-2s-pro
+  name: Palette 2S Pro
+  group: multi-material
+  summary: The revised Palette 2 Pro, with the S splice core in aluminium.
+  known_by: '2019-11-06'
+  released_note: Firmware 9.0.9 of 6 November 2019 added the S splice cores, and the shop page was up by 13 November. Mosaic's
+    article about the S models is dated 13 December 2019.
+  based_on:
+  - name: Palette 2 Pro
+    part: mosaic/palette-2-pro
+    sources:
+    - b-upkit
+  facts:
+  - label: Filaments
+    value: Up to four, 1.75 mm
+    sources:
+    - s-p2s
+  - label: Price
+    value: US$799, November 2019
+    sources:
+    - s-p2s
+  - label: Difference from Palette 2S
+    value: Splice Core S Pro, machined from aluminium; 2-year warranty and spare parts
+    sources:
+    - s-p2s
+  - label: Changes from Palette 2 Pro
+    value: Splices up to 10% faster than the first Splice Core Pro, with the other S changes
+    sources:
+    - b-upkit
+  - label: Connection
+    value: Accessory or connected mode, as the Palette 2S
+    sources:
+    - h-ping
+  open: 'no'
+  files:
+  - title: Palette 2 firmware 9.2.9 (main, screen, graphics)
+    url: https://s3.amazonaws.com/mosaic-resources/palette2-fw/9-2-9.zip
+    note: 425,887 bytes.
+  - title: Palette 2 Firmware Updater 1.2.0, Windows
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater+Setup+1.2.0.exe
+    note: 81 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, macOS
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater-1.2.0.dmg
+    note: 60 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, Linux AppImage
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/Palette+2+Firmware+Updater-1.2.0.AppImage
+    note: 63 MB.
+  - title: Palette 2 Firmware Updater 1.2.0, Linux archive
+    url: https://mosaic-resources.s3.amazonaws.com/p2fwup/1-2-0/p2-firmware-gui-1.2.0.tar.gz
+    note: 59 MB.
+  - title: 'Guide: Palette and Printer Setup'
+    url: https://support.mosaicmfg.com/Guide/Palette+and+Printer+Setup/5
+    note: Manual page.
+  software:
+  - name: Palette 2 firmware 9.2.9
+    url: https://support.mosaicmfg.com/Wiki/Palette_2_Firmware_Release_Notes
+    by: maker
+    state: old
+    note: Dated 2019-12-10, the last listed. Zip and updater answered on 2026-12-25.
+  - name: Chroma 3.2.2
+    url: https://support.mosaicmfg.com/Guide/Chroma+V3.2.2/58
+    by: maker
+    state: old
+    note: Desktop program that turns sliced G-code from Simplify3D, Cura, KISSlicer or Slic3r/PrusaSlicer into Palette files.
+      Not for Palette 3. Last release 2020-02-11; installers for Windows, macOS and Linux answered on 2026-12-25.
+  - name: CANVAS
+    url: https://canvas3d.io/
+    by: maker
+    state: works
+    note: Mosaic's web slicer. Needs an account and the internet. The site answered and the last release note was dated 2025-08-11,
+      seen 2026-12-25.
+  - name: P2PP (vhspace fork)
+    url: https://github.com/vhspace/p2pp
+    by: community
+    state: works
+    note: Post-processor for PrusaSlicer, for Palette 2 and Palette 3, with profiles for PrusaSlicer and OrcaSlicer. Release
+      v10.2.2 of 2026-08-25, seen 2026-12-25. No licence file seen.
+  - name: P2PP (first repository)
+    url: https://github.com/tomvandeneede/p2pp
+    by: community
+    state: old
+    note: Tom Van den Eede's post-processor for PrusaSlicer and Slic3r. Last change 2023-11-12, with a wiki that still answers;
+      seen 2026-12-25.
+  - name: Mosaic Palette 2 plugin 3.0.1
+    url: https://gitlab.com/mosaic-mfg/palette-2-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, for connected mode over USB. Mosaic's guide says its plugins work with OctoPrint 1.7.3
+      and earlier; checked 2026-12-25.
+  - name: Palette 2 and CANVAS on modern OctoPrint
+    url: https://github.com/Pup-Saturn/palette2-octoprint-2026
+    by: community
+    state: works
+    note: Installs and patches Mosaic's two plugins on OctoPrint 1.11.8 with Python 3.11. MIT. Last change 2026-09-04; the
+      author calls it an early release. Seen 2026-12-25.
+  - name: Klipper [palette2] module
+    url: https://www.klipper3d.org/Config_Reference.html#palette2
+    by: community
+    state: works
+    note: Part of Klipper. Connected mode over USB serial for Palette 2, without OctoPrint. Do not run it together with the
+      OctoPrint Palette 2 plugin. In Klipper on 2026-12-25.
+  - name: P2KLPU
+    url: https://github.com/TekuSP/P2KLPU
+    by: community
+    state: works
+    note: PrusaSlicer post-processor for Klipper's palette2 module. GPL-3.0. Called a proof of concept; last change 2026-12-12,
+      seen 2026-12-25.
+  sources:
+  - h-ping
+  - h-p2fw
+  - g-fwup
+  - b-upkit
+  - s-p2s
+- id: palette-3
+  name: Palette 3
+  group: multi-material
+  summary: The third design, with Wi-Fi and the hub built in and no separate computer needed to connect it to a printer.
+  known_by: '2021-03-30'
+  released_note: Date of Joel Telling's first look; the shop page for the Pro was up the same day. Units bought in the sale
+    were expected to start shipping in December 2021.
+  based_on:
+  - name: Palette 2S
+    part: mosaic/palette-2s
+    sources:
+    - m-p3
+  facts:
+  - label: Filaments
+    value: Up to four. The eight-input model is the Palette 3 Pro.
+    sources:
+    - s-p3
+    - m-p3
+  - label: Price
+    value: US$499 in a sale from March to August 2021; US$599 after
+    sources:
+    - s-p3
+    - h-p3ship
+  - label: Connected mode
+    value: 'Connected mode: a USB cable from Palette 3 to the printer; Palette streams one .mcfx file to it. Not for printers
+      running Klipper.'
+    sources:
+    - g-p3con
+    - h-compat3
+  - label: Accessory mode
+    value: 'Accessory mode: Palette reads a .mafx file from a USB drive and the printer runs its own G-code. The internet
+      is not needed.'
+    sources:
+    - g-p3acc
+  - label: Splice settings
+    value: Heat, compression and cooling per material pair; 0, 0, 0 by default. Heat -5 to 8, compression -6 to 6, cooling
+      -6 to 20
+    sources:
+    - g-p3tune
+    - h-p3limits
+  - label: Changes from Palette 2
+    value: Built-in hub; a turning cam that selects the input with two motors; optical filament sensors; buffer inside a PTFE
+      tube with two limit switches; splice tubes rated by Mosaic at 10,000 to 25,000 splices against 5,000 to 10,000 before
+    sources:
+    - m-p3
+    - h-ping
+  - label: Network
+    value: 2.4 GHz Wi-Fi only. A USB webcam can be plugged in.
+    sources:
+    - h-p3fw
+  - label: Printers
+    value: 1.75 mm filament from any maker, sliced in CANVAS or in PrusaSlicer with P2PP. Klipper printers in accessory mode
+      only.
+    sources:
+    - h-compat3
+  - label: Inside
+    value: A Raspberry Pi compute module, whose system can be written again from a computer
+    sources:
+    - g-p3os
+  - label: Without Mosaic's servers
+    value: Printing from a USB drive in accessory or connected mode, firmware update from a USB drive, and file transfer and
+      control over the local network (port 5000). Slicing needs CANVAS online or PrusaSlicer with P2PP.
+    sources:
+    - g-p3acc
+    - g-p3upd
+    - h-p3fw
+  open: 'no'
+  files:
+  - title: Palette 3 firmware 22.08.11.0
+    url: https://p3-stable.s3.amazonaws.com/versions/p3_22.08.11.0.zip
+    note: 518 MB.
+  - title: Palette 3 compute module image
+    url: https://drive.google.com/file/d/1UGvndiYk98VhDNBgnC7QyJpiWZck6a4V/view
+    note: p3_1.0.0_new.img.gz, on Google Drive.
+  - title: 'Guide: Installing the OS on the Compute Module'
+    url: https://support.mosaicmfg.com/Guide/Installing+the+OS+on+the+Compute+Module/191
+    note: Recovery procedure.
+  software:
+  - name: Palette 3 firmware 22.08.11.0
+    url: https://support.mosaicmfg.com/Wiki/P3_Release_Notes
+    by: maker
+    state: old
+    note: The last version the release notes list. Over Wi-Fi or from a USB drive. The zip answered on 2026-12-25 (518 MB).
+  - name: CANVAS
+    url: https://canvas3d.io/
+    by: maker
+    state: works
+    note: Mosaic's web slicer. Needs an account and the internet. The site answered and the last release note was dated 2025-08-11,
+      seen 2026-12-25.
+  - name: P2PP (vhspace fork)
+    url: https://github.com/vhspace/p2pp
+    by: community
+    state: works
+    note: Post-processor for PrusaSlicer, for Palette 2 and Palette 3, with profiles for PrusaSlicer and OrcaSlicer. Release
+      v10.2.2 of 2026-08-25, seen 2026-12-25. No licence file seen.
+  - name: P2PP (first repository)
+    url: https://github.com/tomvandeneede/p2pp
+    by: community
+    state: old
+    note: Tom Van den Eede's post-processor for PrusaSlicer and Slic3r. Last change 2023-11-12, with a wiki that still answers;
+      seen 2026-12-25.
+  note: Chroma does not work with Palette 3, and OctoPrint did not either. The shop listed spare parts but no Palette unit
+    on 2026-12-25.
+  sources:
+  - joelpal3
+  - h-ping
+  - h-compat3
+  - h-faq
+  - h-p3fw
+  - h-p3limits
+  - h-p3ship
+  - g-p3acc
+  - g-p3con
+  - g-p3tune
+  - g-p3upd
+  - g-p3os
+  - s-p3
+  - m-p3
+- id: palette-3-pro
+  name: Palette 3 Pro
+  group: multi-material
+  summary: The Palette 3 with eight inputs.
+  known_by: '2021-03-30'
+  based_on:
+  - name: Palette 3
+    part: mosaic/palette-3
+    sources:
+    - s-p3p
+  facts:
+  - label: Filaments
+    value: Up to eight, 1.75 mm
+    sources:
+    - s-p3p
+    - m-p3
+  - label: Price
+    value: US$699 in the 2021 sale; US$799 after
+    sources:
+    - s-p3p
+    - s-p3p2
+    - h-p3ship
+  - label: Difference from Palette 3
+    value: Eight inputs, Splice Core Pro (10% faster splicing and cooling), Ethernet port, 2-year warranty and spare parts
+    sources:
+    - s-p3p
+  - label: Connected mode
+    value: 'Connected mode: a USB cable from Palette 3 to the printer; Palette streams one .mcfx file to it. Not for printers
+      running Klipper.'
+    sources:
+    - g-p3con
+    - h-compat3
+  - label: Accessory mode
+    value: 'Accessory mode: Palette reads a .mafx file from a USB drive and the printer runs its own G-code. The internet
+      is not needed.'
+    sources:
+    - g-p3acc
+  - label: Splice settings
+    value: Heat, compression and cooling per material pair; 0, 0, 0 by default. Heat -5 to 8, compression -6 to 6, cooling
+      -3 to 23
+    sources:
+    - g-p3tune
+    - h-p3limits
+  - label: Without Mosaic's servers
+    value: Printing from a USB drive in accessory or connected mode, firmware update from a USB drive, and file transfer and
+      control over the local network (port 5000). Slicing needs CANVAS online or PrusaSlicer with P2PP.
+    sources:
+    - g-p3acc
+    - g-p3upd
+    - h-p3fw
+  open: 'no'
+  files:
+  - title: Palette 3 firmware 22.08.11.0
+    url: https://p3-stable.s3.amazonaws.com/versions/p3_22.08.11.0.zip
+    note: 518 MB.
+  - title: Palette 3 compute module image
+    url: https://drive.google.com/file/d/1UGvndiYk98VhDNBgnC7QyJpiWZck6a4V/view
+    note: p3_1.0.0_new.img.gz, on Google Drive.
+  - title: 'Guide: Installing the OS on the Compute Module'
+    url: https://support.mosaicmfg.com/Guide/Installing+the+OS+on+the+Compute+Module/191
+    note: Recovery procedure.
+  software:
+  - name: Palette 3 firmware 22.08.11.0
+    url: https://support.mosaicmfg.com/Wiki/P3_Release_Notes
+    by: maker
+    state: old
+    note: The last version the release notes list. Over Wi-Fi or from a USB drive. The zip answered on 2026-12-25 (518 MB).
+  - name: CANVAS
+    url: https://canvas3d.io/
+    by: maker
+    state: works
+    note: Mosaic's web slicer. Needs an account and the internet. The site answered and the last release note was dated 2025-08-11,
+      seen 2026-12-25.
+  - name: P2PP (vhspace fork)
+    url: https://github.com/vhspace/p2pp
+    by: community
+    state: works
+    note: Post-processor for PrusaSlicer, for Palette 2 and Palette 3, with profiles for PrusaSlicer and OrcaSlicer. Release
+      v10.2.2 of 2026-08-25, seen 2026-12-25. No licence file seen.
+  - name: P2PP (first repository)
+    url: https://github.com/tomvandeneede/p2pp
+    by: community
+    state: old
+    note: Tom Van den Eede's post-processor for PrusaSlicer and Slic3r. Last change 2023-11-12, with a wiki that still answers;
+      seen 2026-12-25.
+  sources:
+  - joelpal3
+  - h-compat3
+  - h-p3fw
+  - h-p3limits
+  - h-p3ship
+  - g-p3acc
+  - g-p3con
+  - g-p3tune
+  - g-p3upd
+  - s-p3p
+  - s-p3p2
+  - m-p3
+- id: p2s-upgrade-kit
+  name: Palette 2S upgrade kit
+  group: multi-material
+  summary: A kit that turned a Palette 2 or 2 Pro into a 2S or 2S Pro.
+  aliases:
+  - P2S Upgrade Package
+  known_by: '2019-11-13'
+  based_on:
+  - name: Palette 2
+    part: mosaic/palette-2
+    sources:
+    - b-upkit
+  facts:
+  - label: Contents
+    value: S splice core, new drive arms, filament switches, homing switch and thumbscrews
+    sources:
+    - g-upg
+    - b-upkit
+  - label: Price
+    value: US$99 (Palette 2) and US$125 (Pro) until 4 December 2019; US$125 and US$149 after
+    sources:
+    - s-kit
+    - b-upkit
+  - label: Time to fit
+    value: Under an hour, with one tool
+    sources:
+    - b-upkit
+  open: 'no'
+  files:
+  - title: 'Guide: Install Palette 2 (S) (Pro) Upgrade Kit'
+    url: https://support.mosaicmfg.com/Guide/Install+Palette+2+(S)+(Pro)+Upgrade+Kit/34
+    note: Fitting instructions.
+  sources:
+  - g-upg
+  - b-upkit
+  - s-kit
+- id: splice-core-2
+  name: Splice cores for Palette 2
+  group: multi-material
+  summary: 'The removable block where Palette 2 heats and presses the joint. There are four: standard, Pro, S and S Pro.'
+  known_by: '2018-08-21'
+  released_note: Date of the Palette 2, which is built around it.
+  based_on:
+  - name: Palette 2
+    part: mosaic/palette-2
+    sources:
+    - g-tube
+  facts:
+  - label: Fit
+    value: Held by one thumbscrew. Standard cores fit only the non-Pro models and Pro cores only the Pro ones.
+    sources:
+    - g-tube
+    - s-core2
+    - s-core2p
+    - s-coresp
+  - label: Price
+    value: Standard US$69.99 (2024); Pro US$139.99 (2019); S US$79.99; S Pro US$139.99. The shop asked US$119.99 for the Pro
+      core on 2026-12-25.
+    sources:
+    - s-core2
+    - s-core2p
+    - s-cores
+    - s-coresp
+    - shop-now
+  - label: Splice tubes
+    value: PTFE, replaceable; 5-packs at US$29.99 for each of the four. The S Pro tube has two ridges, the S tube one.
+    sources:
+    - shop-now
+    - g-upg
+  - label: Tube life
+    value: About 5,000 splices on average. Endurance mode, from firmware 9.0.9, presses less to make tubes last longer.
+    sources:
+    - h-endur
+    - h-p2fw
+  - label: Other spares on sale 2026-12-25
+    value: Cutter blades (2-pack, US$9.99), homing switch (US$9.99), screen (US$34.99), outgoing tubes of 500, 800 and 1,100
+      mm (US$6.99 to 14.99)
+    sources:
+    - shop-now
+  open: 'no'
+  sources:
+  - h-p2fw
+  - h-endur
+  - g-tube
+  - g-upg
+  - s-core2
+  - s-core2p
+  - s-cores
+  - s-coresp
+  - shop-now
+- id: splice-core-3
+  name: Splice cores for Palette 3
+  group: multi-material
+  summary: The third-generation splice core, in a standard and a Pro form.
+  known_by: '2021-03-30'
+  released_note: Date of the Palette 3, which is built around it.
+  based_on:
+  - name: Palette 3
+    part: mosaic/palette-3
+    sources:
+    - s-p3
+  facts:
+  - label: Price
+    value: US$79.99, Pro US$139.99, on 2026-12-25
+    sources:
+    - shop-now
+  - label: Splice tubes
+    value: 5-pack at US$29.99
+    sources:
+    - shop-now
+  - label: Tube life
+    value: 10,000 to 25,000 splices, by Mosaic's account
+    sources:
+    - m-p3
+  - label: Other spares on sale 2026-12-25
+    value: Thumbscrews, cutter wheel assembly, belts, homing switch cover, extruder clip set, outgoing and buffer tubes
+    sources:
+    - shop-now
+  open: 'no'
+  sources:
+  - s-p3
+  - m-p3
+  - shop-now
+- id: canvas-hub
+  name: CANVAS Hub
+  group: remote-control
+  summary: A small OctoPrint computer that links a Palette 2 to the printer and to CANVAS over Wi-Fi.
+  known_by: '2018-08-21'
+  released_note: Offered with the Palette 2 at its launch.
+  facts:
+  - label: Board
+    value: Raspberry Pi Zero running Mosaic's OctoPrint
+    sources:
+    - b-hub
+  - label: Connection
+    value: USB to the printer and to Palette 2; Wi-Fi (its own access point for setup). Passes pings digitally.
+    sources:
+    - b-hub
+    - g-hub
+  - label: Price
+    value: US$79 at launch, later US$59
+    sources:
+    - s-p2
+    - b-special
+    - s-hub
+  - label: Needs
+    value: A printer with a USB-B port that works with OctoPrint
+    sources:
+    - h-compat2
+  - label: Without Mosaic's servers
+    value: It is OctoPrint, so the printer and Palette 2 can be run from its own page on the local network. Sending from CANVAS
+      and remote control need Mosaic's servers.
+    sources:
+    - g-diy
+    - h-faq
+  - label: Recovery
+    value: The microSD card can be written again with Mosaic's image. The image was rebuilt for Python 3 in November 2021.
+    sources:
+    - g-hub
+  open: 'no'
+  files:
+  - title: CANVAS Hub SD card image
+    url: https://drive.google.com/file/d/1DHdSTzRAOjGjESFUJ78VaCkIUiAjrKAg/view
+    note: abcd-canvas-hub.img, on Google Drive.
+  software:
+  - name: Mosaic Palette 2 plugin 3.0.1
+    url: https://gitlab.com/mosaic-mfg/palette-2-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, for connected mode over USB. Mosaic's guide says its plugins work with OctoPrint 1.7.3
+      and earlier; checked 2026-12-25.
+  - name: Mosaic CANVAS plugin 3.0.3
+    url: https://gitlab.com/mosaic-mfg/canvas-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, that links a hub to a CANVAS account. It needs Mosaic's servers. Checked 2026-12-25.
+  - name: Palette 2 and CANVAS on modern OctoPrint
+    url: https://github.com/Pup-Saturn/palette2-octoprint-2026
+    by: community
+    state: works
+    note: Installs and patches Mosaic's two plugins on OctoPrint 1.11.8 with Python 3.11. MIT. Last change 2026-09-04; the
+      author calls it an early release. Seen 2026-12-25.
+  - name: Do-it-yourself hub
+    url: https://support.mosaicmfg.com/Guide/Setup+Guide:+DIY+Canvas+Hub+(OctoPi+++CANVAS+and+P2+Plugins)/42
+    by: maker
+    state: old
+    note: Mosaic's guide to adding its two plugins to any OctoPi. Plugins for OctoPrint 1.7.3 and earlier; read 2026-12-25.
+  note: Palette 3 has this built in.
+  sources:
+  - h-compat2
+  - h-faq
+  - g-hub
+  - g-diy
+  - b-special
+  - b-hub
+  - s-p2
+  - s-hub
+- id: canvas-hub-s
+  name: CANVAS Hub S
+  group: remote-control
+  summary: The faster hub, with webcam support.
+  known_by: '2019-11-13'
+  based_on:
+  - name: CANVAS Hub
+    part: mosaic/canvas-hub
+    sources:
+    - b-hubs
+  facts:
+  - label: Board
+    value: Raspberry Pi Compute Module 3+
+    sources:
+    - b-hubs
+  - label: Price
+    value: US$139
+    sources:
+    - s-hubs
+    - s-p2s
+  - label: Added over the first hub
+    value: Live webcam video and Octolapse, faster start, and slowing the printer only while a splice is made
+    sources:
+    - b-hubs
+  - label: Network
+    value: 2.4 GHz Wi-Fi
+    sources:
+    - g-hubs
+  - label: Palettes
+    value: Palette 2 family only; needs the USB link and OctoPrint
+    sources:
+    - h-slicers
+    - b-hubs
+  open: 'no'
+  files:
+  - title: CANVAS Hub S SD card image
+    url: https://drive.google.com/file/d/1l6owXaSJJzPAHlmfN1quYMIcNh-ZzaJP/view
+    note: abcd-canvas-hub-s.img, on Google Drive.
+  software:
+  - name: Mosaic Palette 2 plugin 3.0.1
+    url: https://gitlab.com/mosaic-mfg/palette-2-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, for connected mode over USB. Mosaic's guide says its plugins work with OctoPrint 1.7.3
+      and earlier; checked 2026-12-25.
+  - name: Mosaic CANVAS plugin 3.0.3
+    url: https://gitlab.com/mosaic-mfg/canvas-plugin
+    by: maker
+    state: old
+    note: OctoPrint plugin, AGPLv3, that links a hub to a CANVAS account. It needs Mosaic's servers. Checked 2026-12-25.
+  - name: Palette 2 and CANVAS on modern OctoPrint
+    url: https://github.com/Pup-Saturn/palette2-octoprint-2026
+    by: community
+    state: works
+    note: Installs and patches Mosaic's two plugins on OctoPrint 1.11.8 with Python 3.11. MIT. Last change 2026-09-04; the
+      author calls it an early release. Seen 2026-12-25.
+  - name: Mosaic webcam package
+    url: https://gitlab.com/mosaic-mfg/webcam-package
+    by: maker
+    state: old
+    note: OctoPrint plugin for the webcam on a Hub S. Checked 2026-12-25.
+  sources:
+  - h-slicers
+  - g-hubs
+  - b-hubs
+  - s-p2s
+  - s-hubs
+- id: ultimaker-adaptor
+  name: 1.75 mm Ultimaker Adaptor (A, B, C)
+  group: other
+  summary: Parts that let an Ultimaker made for 2.85 mm filament print 1.75 mm, so that Palette can feed it.
+  known_by: '2019-07-18'
+  facts:
+  - label: Versions
+    value: A for Ultimaker 2, 2+, 2+ Extended, 3 and 3 Extended; B for the 2 Go; C for the S3 and S5
+    sources:
+    - s-uma
+    - s-umb
+    - s-umc
+  - label: Price
+    value: A and B US$79; C US$99
+    sources:
+    - s-uma
+    - s-umb
+    - s-umc
+  - label: Contents
+    value: PTFE Bowden tube and hot end sleeve, fitted to the extruder input; C also changes the feeder drive arm
+    sources:
+    - g-um2
+    - g-ums
+  - label: Reversible
+    value: Yes, without permanent changes
+    sources:
+    - s-uma
+  open: 'no'
+  files:
+  - title: 'Help category: Ultimaker Adaptor Kit'
+    url: https://support.mosaicmfg.com/c/Ultimaker_Adaptor_Kit
+    note: Fitting and calibration guides.
+  note: The guide for the Ultimaker 2 and 2 Go says Adaptor B; the shop page gives the Ultimaker 2 to A and only the 2 Go
+    to B.
+  sources:
+  - g-um2
+  - g-ums
+  - s-uma
+  - s-umb
+  - s-umc
+- id: lulzbot-adaptor
+  name: 1.75 mm LulzBot Adaptor
+  group: other
+  summary: Parts that let a LulzBot made for 2.85 mm filament print 1.75 mm, so that Palette can feed it.
+  aliases:
+  - 1.75mm Adaptor L
+  - LulzBot Conversion Kit
+  known_by: '2019-08-20'
+  facts:
+  - label: Printers
+    value: Mini, TAZ 4, 5 and 6, and by later guides the Mini 2, TAZ Workhorse and TAZ Pro
+    sources:
+    - h-lulz
+    - m-lulz
+  - label: Price
+    value: US$29 in August 2019; given free for a time to buyers of a Palette+
+    sources:
+    - s-lulz
+    - m-lulz
+  - label: Parts
+    value: Precision PTFE hot end sleeve, PTFE Bowden tube, printed nylon clip and guides; up to 240 °C
+    sources:
+    - h-lulz
+  open: 'no'
+  files:
+  - title: 'Help page: Lulzbot 1.75 Adaptors'
+    url: https://support.mosaicmfg.com/Wiki/Lulzbot_1.75_Adaptors
+    note: Links the guide for each printer.
+  note: The 2019 shop page said it did not fit LulzBot tool heads built on the E3D Titan Aero; a later guide covers the TAZ
+    Pro.
+  sources:
+  - h-lulz
+  - g-taz
+  - s-lulz
+  - m-lulz
+sources:
+- id: joelpal
+  title: 'Joel Telling (3D Printing Nerd): Hands On The Mosaic Palette 2 - Multi-Material Printing for Your 3D Printer'
+  url: https://www.youtube.com/watch?v=gd3FGrIDYn8
+  kind: review
+  date: '2018-08-21'
+  note: Only the title and date were used.
+- id: joelpal3
+  title: 'Joel Telling (3D Printing Nerd): 8 Colors At Once! // First Look at the Mosaic Palette 3!'
+  url: https://www.youtube.com/watch?v=A4wQiy47opI
+  kind: review
+  date: '2021-03-30'
+  note: Only the title and date were used.
+- id: pal-tpi
+  title: '3D Printing Industry: Turn 3D prints into multicolor Miro masterpieces with the Palette'
+  url: https://3dprintingindustry.com/news/turn-3d-prints-multicolor-miro-masterpieces-palette-47276/
+  kind: review
+  date: '2015-04-21'
+  note: Read 2026-12-24.
+- id: pal-make
+  title: 'Make: First look at the Mosaic Palette at Maker Faire'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/first-look-mosaic-palette-maker-faire/
+  kind: review
+  date: '2015-05-28'
+  note: Read 2026-12-24.
+- id: pal-shop
+  title: 'Mosaic shop: The Palette, 1.75 mm (archived 2015-10-25)'
+  url: https://web.archive.org/web/20151025171449/http://www.mosaicmanufacturing.com:80/products/the-palette-1-75mm
+  kind: manufacturer
+  date: '2015-10-25'
+  note: Read 2026-12-24.
+- id: pal-ship
+  title: 'Mosaic news: The first Palettes have shipped (archived 2016-04-10)'
+  url: https://web.archive.org/web/20160410203330/http://www.mosaicmanufacturing.com:80/blogs/news/118308547-the-first-palettes-have-shipped
+  kind: manufacturer
+  date: '2016-04-07'
+  note: Read 2026-12-24.
+- id: pal-had
+  title: 'Hackaday: Mosaic Palette, single extruder multi-color and multi-material 3D printing'
+  url: https://hackaday.com/2016/06/20/mosaic-palette-single-extruder-multi-color-and-multi-material-3d-printing/
+  kind: review
+  date: '2016-06-20'
+  note: Read 2026-12-24.
+- id: rich-join
+  title: 'Richard Horne (RichRap): Multicolour 3D prints and 3mm filament joining'
+  url: https://richrap.blogspot.com/2011/06/multicolour-3d-prints-and-3mm-filament.html
+  kind: community
+  date: '2011-06-30'
+  note: Read 2026-12-24.
+- id: pal-plus
+  title: 'Mosaic news: Multi-material printing with Palette+ (archived 2017-11-02)'
+  url: https://web.archive.org/web/20171102123922/https://www.mosaicmanufacturing.com/blogs/news/multi-material-printing-with-palette-plus
+  kind: manufacturer
+  date: '2017-06-19'
+  note: Read 2026-12-24.
+- id: pal-2
+  title: '3D Printing Industry: Mosaic Manufacturing and the Palette 2'
+  url: https://3dprintingindustry.com/news/mosaic-manufacturing-improve-multimaterial-3d-printing-in-the-palette-2-138739/
+  kind: review
+  date: '2018-08-23'
+  note: Read 2026-12-24.
+- id: h-ping
+  title: 'Mosaic help: Pinging and ponging (page named 1r1r)'
+  url: https://support.mosaicmfg.com/Wiki/1r1r
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-spec
+  title: 'Mosaic help: Technical Specifications'
+  url: https://support.mosaicmfg.com/Wiki/Technical_Specifications
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-screen
+  title: 'Mosaic help: Palette Screen and Navigation'
+  url: https://support.mosaicmfg.com/Wiki/Palette_Screen_and_Navigation
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-p2fw
+  title: 'Mosaic help: Palette 2 Firmware Release Notes'
+  url: https://support.mosaicmfg.com/Wiki/Palette_2_Firmware_Release_Notes
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-compat2
+  title: 'Mosaic help: Printer Compatibility with Palette'
+  url: https://support.mosaicmfg.com/Wiki/Printer_Compatibility_with_Palette
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-compat3
+  title: 'Mosaic help: Palette 3 (Pro) and Printer Compatibility'
+  url: https://support.mosaicmfg.com/Wiki/Palette_3_%28Pro%29_and_Printer_Compatibility
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-slicers
+  title: 'Mosaic help: Slicer Compatibility with Palette'
+  url: https://support.mosaicmfg.com/Wiki/Slicer_Compatibility_with_Palette
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-faq
+  title: 'Mosaic help: Devices and Setups FAQ'
+  url: https://support.mosaicmfg.com/Wiki/Devices_and_Setups_FAQ
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-p3fw
+  title: 'Mosaic help: P3 Release Notes'
+  url: https://support.mosaicmfg.com/Wiki/P3_Release_Notes
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-p3limits
+  title: 'Mosaic help: Palette 3 Baseline Splicing Numbers'
+  url: https://support.mosaicmfg.com/Wiki/Palette_3_Baseline_Splicing_Numbers
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-p3ship
+  title: 'Mosaic help: Palette 3 Shipping Timelines'
+  url: https://support.mosaicmfg.com/Wiki/Palette_3_Shipping_Timelines
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-endur
+  title: 'Mosaic help: Endurance Mode'
+  url: https://support.mosaicmfg.com/Wiki/Endurance_Mode
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-tpukit
+  title: 'Mosaic help: TPU Conversion Kit Parts'
+  url: https://support.mosaicmfg.com/Wiki/TPU_Conversion_Kit_Parts_%28P_%29
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-flex
+  title: 'Mosaic help: Printing with Flexibles'
+  url: https://support.mosaicmfg.com/Wiki/Printing_with_Flexibles
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: h-lulz
+  title: 'Mosaic help: Lulzbot 1.75 Adaptors'
+  url: https://support.mosaicmfg.com/Wiki/Lulzbot_1.75_Adaptors
+  kind: manufacturer
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: g-first
+  title: 'Mosaic help: First Print Instructions (Palette 2)'
+  url: https://support.mosaicmfg.com/Guide/First+Print+Instructions/2
+  kind: manufacturer
+  date: '2020-05-11'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-setup
+  title: 'Mosaic help: Palette and Printer Setup'
+  url: https://support.mosaicmfg.com/Guide/Palette+and+Printer+Setup/5
+  kind: manufacturer
+  date: '2020-05-11'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-tune
+  title: 'Mosaic help: Palette 2 Full Splice Tuning Guide'
+  url: https://support.mosaicmfg.com/Guide/Palette+2+Full+Splice+Tuning+Guide/134
+  kind: manufacturer
+  date: '2020-06-16'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-tube
+  title: 'Mosaic help: Replacing the Splicer Tube'
+  url: https://support.mosaicmfg.com/Guide/Replacing+the+Splicer+Tube/17
+  kind: manufacturer
+  date: '2020-05-01'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-spc
+  title: 'Mosaic help: Calibrate SPC and PPM'
+  url: https://support.mosaicmfg.com/Guide/Calibrate+SPC+and+PPM/46
+  kind: manufacturer
+  date: '2020-06-16'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-fwup
+  title: 'Mosaic help: Firmware Update (Palette 2)'
+  url: https://support.mosaicmfg.com/Guide/Firmware+Update/6
+  kind: manufacturer
+  date: '2020-06-08'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-fwfix
+  title: 'Mosaic help: Screen Not Powering On (original P2, P2 Pro)'
+  url: https://support.mosaicmfg.com/Guide/Screen+Not+Powering+On+-+Firmware+Troubleshooting+(original+P2+P2P)/28
+  kind: manufacturer
+  date: '2020-06-09'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-upg
+  title: 'Mosaic help: Install Palette 2 (S) (Pro) Upgrade Kit'
+  url: https://support.mosaicmfg.com/Guide/Install+Palette+2+(S)+(Pro)+Upgrade+Kit/34
+  kind: manufacturer
+  date: '2020-05-14'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-tpu
+  title: 'Mosaic help: TPU Conversion Instructions (P+)'
+  url: https://support.mosaicmfg.com/Guide/TPU+Conversion+Instructions+(P+)/124
+  kind: manufacturer
+  date: '2020-06-05'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-psetup
+  title: 'Mosaic help: Palette(+) Setup Guide'
+  url: https://support.mosaicmfg.com/Guide/Palette(+)+Setup+Guide/75
+  kind: manufacturer
+  date: '2020-05-25'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-pprint
+  title: 'Mosaic help: Printing with Palette+'
+  url: https://support.mosaicmfg.com/Guide/Printing+with+Palette+/114
+  kind: manufacturer
+  date: '2020-06-02'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-p3acc
+  title: 'Mosaic help: Accessory Mode with Palette 3'
+  url: https://support.mosaicmfg.com/Guide/Accessory+Mode+with+Palette+3/172
+  kind: manufacturer
+  date: '2021-10-14'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-p3con
+  title: 'Mosaic help: Connected Mode with Palette 3'
+  url: https://support.mosaicmfg.com/Guide/Connected+Mode+with+Palette+3/169
+  kind: manufacturer
+  date: '2021-10-14'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-p3tune
+  title: 'Mosaic help: Splice Tuning for Palette 3'
+  url: https://support.mosaicmfg.com/Guide/Splice+Tuning+for+Palette+3/183
+  kind: manufacturer
+  date: '2021-10-31'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-p3upd
+  title: 'Mosaic help: Update Palette 3 Firmware'
+  url: https://support.mosaicmfg.com/Guide/Update+Palette+3+Firmware/174
+  kind: manufacturer
+  date: '2021-10-21'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-p3os
+  title: 'Mosaic help: Installing the OS on the Compute Module'
+  url: https://support.mosaicmfg.com/Guide/Installing+the+OS+on+the+Compute+Module/191
+  kind: manufacturer
+  date: '2021-12-14'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-hub
+  title: 'Mosaic help: Setup Guide for the CANVAS Hub'
+  url: https://support.mosaicmfg.com/Guide/Setup+Guide+for+the+CANVAS+Hub/37
+  kind: manufacturer
+  date: '2020-05-08'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-hubs
+  title: 'Mosaic help: Canvas Hub S Setup'
+  url: https://support.mosaicmfg.com/Guide/Canvas+Hub+S+Setup/47
+  kind: manufacturer
+  date: '2020-05-14'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-diy
+  title: 'Mosaic help: Setup Guide: DIY Canvas Hub'
+  url: https://support.mosaicmfg.com/Guide/Setup+Guide:+DIY+Canvas+Hub+(OctoPi+++CANVAS+and+P2+Plugins)/42
+  kind: manufacturer
+  date: '2020-05-11'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-um2
+  title: 'Mosaic help: Ultimaker 2, 2Go - Adaptor Setup'
+  url: https://support.mosaicmfg.com/Guide/Ultimaker+2+2Go+-+Adaptor+Setup/125
+  kind: manufacturer
+  date: '2020-07-23'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-ums
+  title: 'Mosaic help: Ultimaker S3, S5 - Adaptor C Setup'
+  url: https://support.mosaicmfg.com/Guide/Ultimaker+S3+S5+-+Adaptor+C+Setup/131
+  kind: manufacturer
+  date: '2020-07-23'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-taz
+  title: 'Mosaic help: LulzBot 1.75mm Adaptor (TAZ Pro)'
+  url: https://support.mosaicmfg.com/Guide/LulzBot+1.75mm+Adaptor+(TAZ+Pro)/45
+  kind: manufacturer
+  date: '2020-05-13'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-grad
+  title: 'Mosaic help: Gradient Mode (Palette 2)'
+  url: https://support.mosaicmfg.com/Guide/Gradient+Mode/30
+  kind: manufacturer
+  date: '2020-05-14'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-rand
+  title: 'Mosaic help: Random Mode (Palette 2)'
+  url: https://support.mosaicmfg.com/Guide/Random+Mode/32
+  kind: manufacturer
+  date: '2020-05-14'
+  note: Date the guide was published. Read 2026-12-25.
+- id: g-patt
+  title: 'Mosaic help: Pattern Mode (Palette 2)'
+  url: https://support.mosaicmfg.com/Guide/Pattern+Mode/31
+  kind: manufacturer
+  date: '2020-05-14'
+  note: Date the guide was published. Read 2026-12-25.
+- id: m-p2
+  title: 'Mosaic article: Introducing Palette 2'
+  url: https://mosaicmfg.com/introducing-palette-2/
+  kind: manufacturer
+  date: '2020-01-31'
+  note: The date is the first publication date the page gives. Read 2026-12-25.
+- id: b-upplus
+  title: 'Mosaic news: Upgrading your Palette to Palette+ (archived 2023-09-29)'
+  url: https://web.archive.org/web/20230929141606id_/https://www.mosaicmfg.com/blogs/news/upgrading-your-palette-to-palette-plus
+  kind: manufacturer
+  date: '2023-09-29'
+  note: Read 2026-12-25.
+- id: b-special
+  title: 'Mosaic news: Special pricing on Palette 2 and Palette 2 Pro (archived 2020-03-29)'
+  url: https://web.archive.org/web/20200329025101id_/https://www.mosaicmfg.com/blogs/news/special-pricing-palette-2
+  kind: manufacturer
+  date: '2020-03-29'
+  note: Read 2026-12-25.
+- id: b-hub
+  title: 'Mosaic news: Introducing CANVAS Hub (archived 2019-07-17)'
+  url: https://web.archive.org/web/20190717101850id_/https://www.mosaicmfg.com/blogs/news/introducing-canvas-hub
+  kind: manufacturer
+  date: '2019-07-17'
+  note: Read 2026-12-25.
+- id: b-hubs
+  title: 'Mosaic news: CANVAS Hub S (archived 2019-11-13)'
+  url: https://web.archive.org/web/20191113221424id_/https://www.mosaicmfg.com/blogs/news/canvas-hub-s-powering-your-connected-experience
+  kind: manufacturer
+  date: '2019-11-13'
+  note: Read 2026-12-25.
+- id: b-upkit
+  title: 'Mosaic news: P2S and P2S Pro Upgrade Packages (archived 2019-11-13)'
+  url: https://web.archive.org/web/20191113221601id_/https://www.mosaicmfg.com/blogs/news/bring-the-latest-mosaic-technology-to-your-palette-2-p2s-and-p2s-pro-upgrade-packages
+  kind: manufacturer
+  date: '2019-11-13'
+  note: Read 2026-12-25.
+- id: s-p2
+  title: 'Mosaic shop: Palette 2 (archived 2018-09-25)'
+  url: https://web.archive.org/web/20180925080748id_/https://www.mosaicmfg.com/products/palette-2
+  kind: manufacturer
+  date: '2018-09-25'
+  note: Read 2026-12-25.
+- id: s-p2s
+  title: 'Mosaic shop: Palette 2S (archived 2019-11-13)'
+  url: https://web.archive.org/web/20191113221556id_/https://www.mosaicmfg.com/products/palette-2s
+  kind: manufacturer
+  date: '2019-11-13'
+  note: Read 2026-12-25.
+- id: s-p3
+  title: 'Mosaic shop: Palette 3 (archived 2021-06-02)'
+  url: https://web.archive.org/web/20210602232843id_/https://www.mosaicmfg.com/products/palette-3
+  kind: manufacturer
+  date: '2021-06-02'
+  note: Read 2026-12-25.
+- id: s-p3p
+  title: 'Mosaic shop: Palette 3 Pro (archived 2021-03-30)'
+  url: https://web.archive.org/web/20210330135459id_/https://www.mosaicmfg.com/products/palette-3-pro
+  kind: manufacturer
+  date: '2021-03-30'
+  note: Read 2026-12-25.
+- id: s-p3p2
+  title: 'Mosaic shop: Palette 3 Pro (archived 2021-07-27)'
+  url: https://web.archive.org/web/20210727195441id_/https://www.mosaicmfg.com/products/palette-3-pro-1
+  kind: manufacturer
+  date: '2021-07-27'
+  note: Read 2026-12-25.
+- id: s-hub
+  title: 'Mosaic shop: CANVAS Hub (archived 2019-07-18)'
+  url: https://web.archive.org/web/20190718213740id_/https://www.mosaicmfg.com/products/canvas-hub
+  kind: manufacturer
+  date: '2019-07-18'
+  note: Read 2026-12-25.
+- id: s-hubs
+  title: 'Mosaic shop: CANVAS Hub S (archived 2019-12-07)'
+  url: https://web.archive.org/web/20191207212652id_/https://www.mosaicmfg.com/products/canvas-hub-s
+  kind: manufacturer
+  date: '2019-12-07'
+  note: Read 2026-12-25.
+- id: s-kit
+  title: 'Mosaic shop: P2S Upgrade Kit (archived 2019-11-14)'
+  url: https://web.archive.org/web/20191114001201id_/https://www.mosaicmfg.com/products/p2s-upgrade-kit
+  kind: manufacturer
+  date: '2019-11-14'
+  note: Read 2026-12-25.
+- id: s-core2
+  title: 'Mosaic shop: Splice Core (archived 2024-05-30)'
+  url: https://web.archive.org/web/20240530062838id_/https://www.mosaicmfg.com/products/splice-core
+  kind: manufacturer
+  date: '2024-05-30'
+  note: Read 2026-12-25.
+- id: s-core2p
+  title: 'Mosaic shop: Splice Core Pro (archived 2019-08-20)'
+  url: https://web.archive.org/web/20190820190118id_/https://www.mosaicmfg.com/products/splice-core-pro
+  kind: manufacturer
+  date: '2019-08-20'
+  note: Read 2026-12-25.
+- id: s-cores
+  title: 'Mosaic shop: Splice Core S (archived 2019-11-13)'
+  url: https://web.archive.org/web/20191113233250id_/https://www.mosaicmfg.com/products/splice-core-s-p2s-only
+  kind: manufacturer
+  date: '2019-11-13'
+  note: Read 2026-12-25.
+- id: s-coresp
+  title: 'Mosaic shop: Splice Core S Pro (archived 2019-11-13)'
+  url: https://web.archive.org/web/20191113225816id_/https://www.mosaicmfg.com/products/splice-core-pro-s-p2-pro-s-only
+  kind: manufacturer
+  date: '2019-11-13'
+  note: Read 2026-12-25.
+- id: s-uma
+  title: 'Mosaic shop: 1.75mm Ultimaker Adaptor A (archived 2019-07-18)'
+  url: https://web.archive.org/web/20190718214724id_/https://www.mosaicmfg.com/products/1-75mm-ultimaker-adaptor-a
+  kind: manufacturer
+  date: '2019-07-18'
+  note: Read 2026-12-25.
+- id: s-umb
+  title: 'Mosaic shop: 1.75mm Ultimaker Adaptor B (archived 2019-08-18)'
+  url: https://web.archive.org/web/20190818170700id_/https://www.mosaicmfg.com/products/1-75mm-ultimaker-adaptor-b
+  kind: manufacturer
+  date: '2019-08-18'
+  note: Read 2026-12-25.
+- id: s-umc
+  title: 'Mosaic shop: 1.75mm Ultimaker Adaptor C (archived 2020-08-03)'
+  url: https://web.archive.org/web/20200803195727id_/https://www.mosaicmfg.com/products/1-75mm-ultimaker-adaptor-c
+  kind: manufacturer
+  date: '2020-08-03'
+  note: Read 2026-12-25.
+- id: s-lulz
+  title: 'Mosaic shop: 1.75 mm LulzBot Adaptor (archived 2019-08-20)'
+  url: https://web.archive.org/web/20190820192347id_/https://www.mosaicmfg.com/products/1-75-mm-lulzbot-conversion-kit
+  kind: manufacturer
+  date: '2019-08-20'
+  note: Read 2026-12-25.
+- id: m-2s
+  title: 'Mosaic article: Palette 2S and Palette 2S Pro'
+  url: https://mosaicmfg.com/palette-2-and-palette-2-pro-the-most-reliable-palette-yet/
+  kind: manufacturer
+  date: '2019-12-13'
+  note: The date is the first publication date the page gives. Read 2026-12-25.
+- id: m-p3
+  title: 'Mosaic article: Palette 3 and Palette 3 Pro'
+  url: https://mosaicmfg.com/palette-3-and-palette-3-pro-multi-material-3d-printing-at-its-best/
+  kind: manufacturer
+  date: '2021-06-23'
+  note: The date is the first publication date the page gives. Read 2026-12-25.
+- id: m-lulz
+  title: 'Mosaic article: Palette is now compatible with LulzBot machines'
+  url: https://mosaicmfg.com/palette-is-now-compatible-with-lulzbot-machines/
+  kind: manufacturer
+  date: '2020-03-29'
+  note: The date is the first publication date the page gives. Read 2026-12-25.
+- id: shop-now
+  title: 'Mosaic shop: product sitemap and spare part pages'
+  url: https://shop.mosaicmfg.com/sitemap.xml
+  kind: listing
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: klip-doc
+  title: 'Klipper configuration reference: palette2'
+  url: https://www.klipper3d.org/Config_Reference.html#palette2
+  kind: community
+  date: '2026-12-25'
+  note: Read 2026-12-25.
+- id: pl-p2
+  title: Mosaic Palette 2 plugin for OctoPrint
+  url: https://gitlab.com/mosaic-mfg/palette-2-plugin
+  kind: source-code
+  date: '2026-12-25'
+  note: Read in the copy at github.com/printermuseum/Mosaic-palette-2-plugin.

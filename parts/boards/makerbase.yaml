@@ -1,384 +1,934 @@
 maker: Makerbase (MKS)
 about: A maker of printer boards. Its GitHub repositories have dates; its older boards mostly do not.
 parts:
-  - id: mks-base
-    name: MKS BASE
-    summary: A RAMPS, an Arduino Mega and five soldered drivers in one board.
-    released: '2015'
-    released_note: The wiki page for version 1.0 was archived on 2 April 2015, so the board may be older. The GitHub repository
-      dates only from 18 July 2019.
-    based_on:
-      - name: RAMPS 1.4
-        part: ultimachine/ramps-1.4
-        note: The maker calls it a remix of the two.
-        sources:
-          - wiki-mks-base1
-      - name: Arduino Mega 2560
-        part: arduino/mega
-        sources:
-          - wiki-mks-base1
-    facts:
-      - label: Processor
-        value: ATmega2560
-        sources:
-          - wiki-mks-base1
-      - label: Drivers
-        value: Five, soldered on; A4982 in version 1.6
-        sources:
-          - mks-base-repo
-      - label: Voltage
-        value: 12 or 24 V
-        sources:
-          - wiki-mks-base1
-    open: partial
-    licence: GPL claimed on the RepRap wiki
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-BASE'
-        url: https://github.com/makerbase-mks/MKS-BASE
-        note: 'Version 1.6: circuit diagram, parts list and board pictures as PDF.'
-      - title: RepRap wiki page for version 1.0 (archived)
-        url: https://web.archive.org/web/20150402061059/http://reprap.org/wiki/MKS_BASE_1.0
-        note: It lists a "MKS Base V1.0 source.zip". That file was not opened.
-    note: Version 1.0 was offered with a source file. The wiki later flagged MKS BASE as not open source, because the circuit
-      and board files were missing.
+- id: mks-base
+  name: MKS BASE
+  summary: A RAMPS, an Arduino Mega and five soldered drivers in one board.
+  released: '2015'
+  released_note: The wiki page for version 1.0 was archived on 2 April 2015, so the board may be older. The GitHub repository
+    dates only from 18 July 2019.
+  based_on:
+  - name: RAMPS 1.4
+    part: ultimachine/ramps-1.4
+    note: The maker calls it a remix of the two.
     sources:
-      - wiki-mks-base1
-      - wiki-mks-base
-      - mks-base-repo
-  - id: mks-gen
-    name: MKS GEN
-    summary: The BASE with sockets, so a burnt driver can be swapped.
-    known_by: '2017-01-22'
-    released_note: No release date was found. The wiki page was archived on 22 January 2017 and the GitHub repository dates
-      from 21 June 2019.
-    based_on:
-      - name: RAMPS 1.4
-        part: ultimachine/ramps-1.4
-        note: Called a remix of RAMPS and the Arduino Mega.
-        sources:
-          - wiki-mks-gen
-      - name: Arduino Mega 2560
-        part: arduino/mega
-        sources:
-          - wiki-mks-gen
-    facts:
-      - label: Processor
-        value: ATmega2560
-        sources:
-          - wiki-mks-gen
-      - label: Drivers
-        value: Five sockets
-        sources:
-          - wiki-mks-gen
-      - label: Voltage
-        value: 12 to 24 V
-        sources:
-          - wiki-mks-gen
-    open: partial
-    licence: GPL claimed on the RepRap wiki
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-GEN'
-        url: https://github.com/makerbase-mks/MKS-GEN
-        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
-    note: The RepRap wiki flagged it as not open source.
+    - wiki-mks-base1
+  - name: Arduino Mega 2560
+    part: arduino/mega
     sources:
-      - wiki-mks-gen
-      - mks-gen-repo
-  - id: mks-gen-l
-    name: MKS GEN L
-    summary: A later GEN. Version 2 has the wiring for Trinamic drivers on the board, so no extra wires are needed.
-    known_by: '2019-07-18'
-    released_note: The GitHub repository dates from 18 July 2019. The board is older; no page that dates it was opened.
-    based_on:
-      - name: MKS GEN
-        part: makerbase/mks-gen
-        note: By name and layout.
-        sources:
-          - mks-genl-repo
-    facts:
-      - label: Processor
-        value: ATmega2560
-        sources:
-          - mks-genl-repo
-      - label: Drivers
-        value: Sockets; UART and SPI links from version 2
-        sources:
-          - mks-genl-repo
-    open: partial
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-GEN_L'
-        url: https://github.com/makerbase-mks/MKS-GEN_L
-        note: Circuit diagram and board pictures as PDF. No editable board files and no licence. Versions 1.0, 2.0 and 2.1.
+    - wiki-mks-base1
+  facts:
+  - label: Processor
+    value: ATmega2560
     sources:
-      - mks-genl-repo
-  - id: mks-sbase
-    name: MKS SBASE
-    summary: An early 32-bit MKS board that runs Smoothieware.
-    released: '2015-07-02'
-    released_note: Date the GitHub repository was made.
-    facts:
-      - label: Processor
-        value: NXP LPC1768
-        sources:
-          - mks-sbase-repo
-      - label: Drivers
-        value: Five TI DRV8825, soldered on
-        sources:
-          - mks-sbase-repo
-      - label: Network
-        value: Ethernet
-        sources:
-          - mks-sbase-repo
-      - label: Firmware
-        value: Smoothieware, later also Marlin 2
-        sources:
-          - mks-sbase-repo
-    open: partial
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-SBASE'
-        url: https://github.com/makerbase-mks/MKS-SBASE
-        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
-    note: It runs the same firmware as the Smoothieboard and has a near relation of its chip. No page by Makerbase that
-      says it was derived from the Smoothieboard was found.
+    - wiki-mks-base1
+  - label: Drivers
+    value: Five, soldered on; A4982 in version 1.6
     sources:
-      - mks-sbase-repo
-  - id: mks-sgen
-    name: MKS SGEN and SGEN L
-    summary: SBASE with sockets for drivers.
-    released: '2018-12-17'
-    released_note: Date the GitHub repository was made. The SGEN L version 2 repository dates from 27 July 2020.
-    based_on:
-      - name: MKS SBASE
-        part: makerbase/mks-sbase
-        note: By chip family, network port and name.
-        sources:
-          - mks-sgen
-          - mks-sbase-repo
-    facts:
-      - label: Processor
-        value: NXP LPC1769
-        sources:
-          - mks-sgen
-    open: partial
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-SGen'
-        url: https://github.com/makerbase-mks/MKS-SGen
-        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+    - mks-base-repo
+  - label: Voltage
+    value: 12 or 24 V
     sources:
-      - mks-sgen
-      - mks-sgenl2
-  - id: mks-robin
-    name: MKS Robin
-    summary: A 32-bit board sold with its own touch screen and firmware.
-    released: '2016-10-19'
-    released_note: Date the GitHub repository was made.
-    facts:
-      - label: Processor
-        value: STM32F103
-        sources:
-          - mks-robin-repo
-    open: partial
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-Robin'
-        url: https://github.com/makerbase-mks/MKS-Robin
-        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
-    used_in:
-      - flsun/qq-s-pro
-    note: The FLSUN QQ-S Pro has the Robin Mini, a smaller form with four soldered A4988 drivers (repository made 3 December
-      2019).
+    - wiki-mks-base1
+  - label: Firmware
+    value: Marlin, which has separate settings for BASE 1.0, 1.4, 1.5 and 1.6
     sources:
-      - mks-robin-repo
-      - mks-mini
-  - id: mks-robin-nano
-    name: MKS Robin Nano
-    summary: The Robin made smaller, with driver sockets. FLSUN and Wanhao built it into printers.
-    released: '2019-11-25'
-    released_note: Date the GitHub repository for version 1 was made. Version 2 followed on 27 July 2020 and version 3 on
-      9 December 2020.
-    based_on:
-      - name: MKS Robin
-        part: makerbase/mks-robin
-        sources:
-          - mks-robin-repo
-    facts:
-      - label: Processor
-        value: STM32F103 on versions 1 and 2, STM32F407 on version 3
-        sources:
-          - mks-nano3
-      - label: Drivers
-        value: Five sockets; UART and SPI links from version 2
-        sources:
-          - mks-nano2
-    open: partial
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V1.X'
-        url: https://github.com/makerbase-mks/MKS-Robin-Nano-V1.X
-        note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
-      - title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V3.X'
-        url: https://github.com/makerbase-mks/MKS-Robin-Nano-V3.X
-        note: PDF circuit diagrams for versions 3.0 and 3.1.
-    used_in:
-      - wanhao/duplicator-12
-      - flsun/v400
-    note: 'The archive has two different names for the FLSUN V400 board: Robin Nano 2.0 and Nano 2.1.'
-    sources:
-      - mks-nano1
-      - mks-nano2
-      - mks-nano3
-  - id: mks-monster8
-    name: MKS Monster8
-    summary: Eight driver sockets on one board, with ready settings for Voron printers.
-    released: '2021-07-29'
-    released_note: Date the GitHub repository was made.
-    facts:
-      - label: Processor
-        value: STM32F407
-        sources:
-          - mks-monster
-      - label: Drivers
-        value: Eight sockets
-        sources:
-          - mks-monster
-      - label: Firmware
-        value: Marlin or Klipper
-        sources:
-          - mks-monster
-    open: partial
-    licence: GPL-3.0 on the repository, but the board files are PDFs only
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-Monster8'
-        url: https://github.com/makerbase-mks/MKS-Monster8
-        note: PDF circuit diagrams for versions 1 and 2.
-    sources:
-      - mks-monster
-  - id: mks-skipr
-    name: MKS SKIPR
-    summary: A printer board with the Linux computer for Klipper built in.
-    released: '2022-07-09'
-    released_note: Date the GitHub repository was made.
-    facts:
-      - label: Processor
-        value: Rockchip RK3328 with an STM32F407
-        sources:
-          - mks-skipr
-    open: unknown
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-SKIPR'
-        url: https://github.com/makerbase-mks/MKS-SKIPR
-    sources:
-      - mks-skipr
-  - id: mks-thr
-    name: MKS THR36 and THR42
-    summary: Toolhead boards for a small (NEMA 14) or a normal (NEMA 17) extruder motor. They cut the wiring back to the
-      printer.
-    released: '2022-11-15'
-    released_note: Date the GitHub repository was made.
-    facts:
-      - label: Drivers
-        value: One TMC2209
-        sources:
-          - mks-thr
-      - label: Link
-        value: CAN or USB
-        sources:
-          - mks-thr
-      - label: Extras
-        value: Motion sensor (ADXL345)
-        sources:
-          - mks-thr
-    open: unknown
-    files:
-      - title: 'GitHub: makerbase-mks/MKS-THR36-THR42-UTC'
-        url: https://github.com/makerbase-mks/MKS-THR36-THR42-UTC
-        note: Holds a hardware folder; the kind of files in it was not checked.
-    sources:
-      - mks-thr
-sources:
-  - id: wiki-mks-base1
-    title: 'RepRap wiki: MKS BASE 1.0 (archived 2015-04-02)'
-    url: https://web.archive.org/web/20150402061059/http://reprap.org/wiki/MKS_BASE_1.0
-    kind: community
-    date: '2015-04-02'
-    note: Read 2026-12-24.
-  - id: wiki-mks-base
-    title: 'RepRap wiki: MKS BASE (archived 2015-11-27)'
-    url: https://web.archive.org/web/20151127143014/http://reprap.org/wiki/MKS_BASE
-    kind: community
-    date: '2015-11-27'
-    note: Read 2026-12-24.
-  - id: mks-base-repo
-    title: 'GitHub: makerbase-mks/MKS-BASE, README, file list and dates'
+    - marlin-boards
+  open: partial
+  licence: GPL claimed on the RepRap wiki
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-BASE'
     url: https://github.com/makerbase-mks/MKS-BASE
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: wiki-mks-gen
-    title: 'RepRap wiki: MKS GEN (archived 2017-01-22)'
-    url: https://web.archive.org/web/20170122122342/http://reprap.org/wiki/MKS_GEN
-    kind: community
-    date: '2017-01-22'
-    note: Read 2026-12-24.
-  - id: mks-gen-repo
-    title: 'GitHub: makerbase-mks/MKS-GEN, README, file list and dates'
+    note: 'Version 1.6: circuit diagram, parts list and board pictures as PDF.'
+  - title: RepRap wiki page for version 1.0 (archived)
+    url: https://web.archive.org/web/20150402061059/http://reprap.org/wiki/MKS_BASE_1.0
+    note: It lists a "MKS Base V1.0 source.zip". That file was not opened.
+  note: Version 1.0 was offered with a source file. The wiki later flagged MKS BASE as not open source, because the circuit
+    and board files were missing.
+  sources:
+  - wiki-mks-base1
+  - wiki-mks-base
+  - mks-base-repo
+  - marlin-boards
+- id: mks-gen
+  name: MKS GEN
+  summary: The BASE with sockets, so a burnt driver can be swapped.
+  known_by: '2017-01-22'
+  released_note: No release date was found. The wiki page was archived on 22 January 2017 and the GitHub repository dates
+    from 21 June 2019.
+  based_on:
+  - name: RAMPS 1.4
+    part: ultimachine/ramps-1.4
+    note: Called a remix of RAMPS and the Arduino Mega.
+    sources:
+    - wiki-mks-gen
+  - name: Arduino Mega 2560
+    part: arduino/mega
+    sources:
+    - wiki-mks-gen
+  facts:
+  - label: Processor
+    value: ATmega2560
+    sources:
+    - wiki-mks-gen
+  - label: Drivers
+    value: Five sockets
+    sources:
+    - wiki-mks-gen
+  - label: Voltage
+    value: 12 to 24 V
+    sources:
+    - wiki-mks-gen
+  open: partial
+  licence: GPL claimed on the RepRap wiki
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-GEN'
     url: https://github.com/makerbase-mks/MKS-GEN
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-genl-repo
-    title: 'GitHub: makerbase-mks/MKS-GEN_L, README, file list and dates'
+    note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+  note: 'The RepRap wiki flagged it as not open source. Revisions seen: 1.0 to 1.4.'
+  sources:
+  - wiki-mks-gen
+  - mks-gen-repo
+- id: mks-gen-l
+  name: MKS GEN L
+  summary: A later GEN. Version 2 has the wiring for Trinamic drivers on the board, so no extra wires are needed.
+  known_by: '2019-07-18'
+  released_note: The GitHub repository dates from 18 July 2019. The board is older; no page that dates it was opened.
+  based_on:
+  - name: MKS GEN
+    part: makerbase/mks-gen
+    note: By name and layout.
+    sources:
+    - mks-genl-repo
+  facts:
+  - label: Processor
+    value: ATmega2560, 16 MHz
+    sources:
+    - mks-genl-repo
+  - label: Drivers
+    value: Sockets; UART and SPI links from version 2
+    sources:
+    - mks-genl-repo
+  - label: Firmware
+    value: Marlin
+    sources:
+    - mks-genl-repo
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-GEN_L'
     url: https://github.com/makerbase-mks/MKS-GEN_L
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-sbase-repo
-    title: 'GitHub: makerbase-mks/MKS-SBASE, README, file list and dates'
+    note: Circuit diagram and board pictures as PDF. No editable board files and no licence. Versions 1.0, 2.0 and 2.1.
+  used_in:
+  - jgaurora/a5
+  - jgaurora/a3s
+  - artillery/sidewinder-x1
+  note: 'Revisions: V1.0, V2.0 and V2.1.'
+  sources:
+  - mks-genl-repo
+- id: mks-sbase
+  name: MKS SBASE
+  summary: An early 32-bit MKS board that runs Smoothieware.
+  released: '2015-07-02'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: NXP LPC1768
+    sources:
+    - mks-sbase-repo
+  - label: Drivers
+    value: Five TI DRV8825, soldered on
+    sources:
+    - mks-sbase-repo
+  - label: Network
+    value: Ethernet
+    sources:
+    - mks-sbase-repo
+  - label: Firmware
+    value: Smoothieware, later also Marlin 2
+    sources:
+    - mks-sbase-repo
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-SBASE'
     url: https://github.com/makerbase-mks/MKS-SBASE
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-sgen
-    title: 'GitHub: makerbase-mks/MKS-SGen, README, file list and dates'
+    note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+  note: It runs the same firmware as the Smoothieboard and has a near relation of its chip. No page by Makerbase that says
+    it was derived from the Smoothieboard was found.
+  sources:
+  - mks-sbase-repo
+- id: mks-sgen
+  name: MKS SGEN and SGEN L
+  summary: SBASE with sockets for drivers.
+  released: '2018-12-17'
+  released_note: Date the GitHub repository was made. The SGEN L version 2 repository dates from 27 July 2020.
+  based_on:
+  - name: MKS SBASE
+    part: makerbase/mks-sbase
+    note: By chip family, network port and name.
+    sources:
+    - mks-sgen
+    - mks-sbase-repo
+  facts:
+  - label: Processor
+    value: NXP LPC1769, 120 MHz (SGEN L V2)
+    sources:
+    - mks-sgen
+    - gh-mks-sgen-l-v2
+  - label: Firmware
+    value: Marlin 2 or Smoothieware (SGEN L V2)
+    sources:
+    - gh-mks-sgen-l-v2
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-SGen'
     url: https://github.com/makerbase-mks/MKS-SGen
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-sgenl2
-    title: 'GitHub: makerbase-mks/MKS-SGEN_L-V2, README, file list and dates'
-    url: https://github.com/makerbase-mks/MKS-SGEN_L-V2
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-robin-repo
-    title: 'GitHub: makerbase-mks/MKS-Robin, README, file list and dates'
+    note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+  note: 'Revisions: SGEN 1.0, SGEN L 1.0 and SGEN L V2.0.'
+  sources:
+  - mks-sgen
+  - mks-sgenl2
+  - gh-mks-sgen-l-v2
+  - mks-sbase-repo
+- id: mks-robin
+  name: MKS Robin
+  summary: A 32-bit board sold with its own touch screen and firmware.
+  released: '2016-10-19'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32F103
+    sources:
+    - mks-robin-repo
+  - label: Revisions
+    value: V2.0 to V2.4 circuit diagrams
+    sources:
+    - gh-mks-robin
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Robin'
     url: https://github.com/makerbase-mks/MKS-Robin
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-mini
-    title: 'GitHub: makerbase-mks/MKS-Robin-mini, README, file list and dates'
-    url: https://github.com/makerbase-mks/MKS-Robin-mini
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-nano1
-    title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V1.X, README, file list and dates'
+    note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+  used_in:
+  - flsun/qq-s-pro
+  note: The FLSUN QQ-S Pro has the Robin Mini, a smaller form with four soldered A4988 drivers (repository made 3 December
+    2019).
+  sources:
+  - mks-robin-repo
+  - mks-mini
+  - gh-mks-robin
+- id: mks-robin-nano
+  name: MKS Robin Nano
+  summary: The Robin made smaller, with driver sockets. FLSUN and Wanhao built it into printers.
+  released: '2019-11-25'
+  released_note: Date the GitHub repository for version 1 was made. Version 2 followed on 27 July 2020 and version 3 on 9
+    December 2020.
+  based_on:
+  - name: MKS Robin
+    part: makerbase/mks-robin
+    sources:
+    - mks-robin-repo
+  facts:
+  - label: Processor
+    value: STM32F103 on versions 1 and 2, STM32F407 on version 3
+    sources:
+    - mks-nano3
+  - label: Drivers
+    value: Five sockets; UART and SPI links from version 2
+    sources:
+    - mks-nano2
+  - label: Revisions
+    value: Nano 1.1, 1.2, 1.3, Nano-S 1.3, 2.0, 3.0 and 3.1
+    sources:
+    - mks-nano1
+    - mks-nano2
+    - mks-nano3
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V1.X'
     url: https://github.com/makerbase-mks/MKS-Robin-Nano-V1.X
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-nano2
-    title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V2.X, README, file list and dates'
-    url: https://github.com/makerbase-mks/MKS-Robin-Nano-V2.X
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-nano3
-    title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V3.X, README, file list and dates'
+    note: Circuit diagram and board pictures as PDF. No editable board files and no licence.
+  - title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V3.X'
     url: https://github.com/makerbase-mks/MKS-Robin-Nano-V3.X
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-monster
-    title: 'GitHub: makerbase-mks/MKS-Monster8, README, file list and dates'
+    note: PDF circuit diagrams for versions 3.0 and 3.1.
+  used_in:
+  - wanhao/duplicator-12
+  - flsun/v400
+  - two-trees/sapphire-plus
+  - two-trees/sapphire-pro
+  - hellbot/magna-2
+  note: 'The archive has two different names for the FLSUN V400 board: Robin Nano 2.0 and Nano 2.1.'
+  sources:
+  - mks-nano1
+  - mks-nano2
+  - mks-nano3
+  - mks-robin-repo
+- id: mks-monster8
+  name: MKS Monster8
+  summary: Eight driver sockets on one board, with ready settings for Voron printers.
+  released: '2021-07-29'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32F407
+    sources:
+    - mks-monster
+  - label: Drivers
+    value: Eight sockets
+    sources:
+    - mks-monster
+  - label: Firmware
+    value: Marlin or Klipper
+    sources:
+    - mks-monster
+  - label: Voltage
+    value: 12 to 24 V
+    sources:
+    - mks-monster
+  - label: Heaters and fans
+    value: Bed and three hot ends; three PWM fans and three switched outputs
+    sources:
+    - mks-monster
+  - label: Connectors
+    value: CAN transceiver, USB, SD card
+    sources:
+    - mks-monster
+  open: partial
+  licence: GPL-3.0 on the repository, but the board files are PDFs only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Monster8'
     url: https://github.com/makerbase-mks/MKS-Monster8
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-skipr
-    title: 'GitHub: makerbase-mks/MKS-SKIPR, README, file list and dates'
+    note: PDF circuit diagrams for versions 1 and 2.
+  used_in: []
+  sources:
+  - mks-monster
+- id: mks-skipr
+  name: MKS SKIPR
+  summary: A printer board with the Linux computer for Klipper built in.
+  released: '2022-07-09'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: Rockchip RK3328 with an STM32F407
+    sources:
+    - mks-skipr
+  - label: Drivers
+    value: Seven axes of drivers
+    sources:
+    - gh-mks-skipr
+  - label: Fans
+    value: Three switched and three always-on outputs, at supply voltage, 12 V or 5 V
+    sources:
+    - gh-mks-skipr
+  open: partial
+  licence: GPL-3.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-SKIPR'
     url: https://github.com/makerbase-mks/MKS-SKIPR
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: mks-thr
-    title: 'GitHub: makerbase-mks/MKS-THR36-THR42-UTC, README, file list and dates'
+  sources:
+  - mks-skipr
+  - gh-mks-skipr
+- id: mks-thr
+  name: MKS THR36, THR42 and UTC
+  summary: Toolhead boards for a small (NEMA 14) or a normal (NEMA 17) extruder motor. They cut the wiring back to the printer.
+  released: '2022-11-15'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Drivers
+    value: One TMC2209
+    sources:
+    - mks-thr
+  - label: Link
+    value: CAN or USB
+    sources:
+    - mks-thr
+  - label: Extras
+    value: Motion sensor (ADXL345)
+    sources:
+    - mks-thr
+  - label: Processor
+    value: RP2040 with 8 MB flash
+    sources:
+    - mks-thr
+  - label: Voltage
+    value: 12 to 24 V
+    sources:
+    - mks-thr
+  open: partial
+  licence: GPL-3.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-THR36-THR42-UTC'
     url: https://github.com/makerbase-mks/MKS-THR36-THR42-UTC
-    kind: manufacturer
-    note: Read 2026-12-24.
+    note: Holds a hardware folder; the kind of files in it was not checked.
+  note: UTC is the USB to CAN adapter sold with them.
+  sources:
+  - mks-thr
+- id: mks-rumba32
+  name: MKS RUMBA32
+  summary: Makerbase's RUMBA32, with changes to the Aus3D design.
+  released: '2019-12-10'
+  released_note: Date the GitHub repository was made.
+  based_on:
+  - name: Aus3D RUMBA32
+    part: aus3d/rumba32
+    note: The README says the hardware was changed on the base of the Aus3D board.
+    sources:
+    - gh-mks-rumba32
+  facts:
+  - label: Processor
+    value: STM32F446VET6, 180 MHz
+    sources:
+    - gh-mks-rumba32
+  - label: Drivers
+    value: Sockets; TMC UART and SPI links
+    sources:
+    - gh-mks-rumba32
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-RUMBA32'
+    url: https://github.com/makerbase-mks/MKS-RUMBA32
+    note: Circuit diagram as PDF. No editable board files.
+  sources:
+  - gh-mks-rumba32
+- id: mks-rumba-plus
+  name: MKS RUMBA+
+  summary: Makerbase's build of the RUMBA+.
+  released: '2019-12-12'
+  released_note: Date the GitHub repository was made.
+  based_on:
+  - name: Aus3D RUMBA+
+    part: aus3d/rumba-plus
+    note: Same name.
+    sources:
+    - gh-mks-rumba-plus
+  facts:
+  - label: Revision
+    value: V1.0
+    sources:
+    - gh-mks-rumba-plus
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-RUMBA-Plus'
+    url: https://github.com/makerbase-mks/MKS-RUMBA-Plus
+    note: Circuit diagram as PDF. No editable board files.
+  sources:
+  - gh-mks-rumba-plus
+- id: mks-dlc
+  name: MKS DLC and DLC32
+  summary: Three-axis controllers for desktop laser engravers and small CNC machines, first on an AVR and then on an ESP32.
+  released: '2019-01-19'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: 'DLC: ATmega328P; DLC32: ESP32-WROOM-32U, 240 MHz'
+    sources:
+    - gh-mks-dlc32
+  - label: Voltage
+    value: 12 or 24 V
+    sources:
+    - gh-mks-dlc32
+  - label: Firmware
+    value: GRBL (DLC); DLC32 has its own firmware repository and Marlin lists V2.1
+    sources:
+    - gh-mks-dlc32
+    - marlin-boards
+  - label: Price from Two Trees, DLC32 V2.0 with three A4988, 2026-12-25
+    value: 39.00 on the maker's shop, in the shop's currency
+    sources:
+    - tt-shop
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-DLC'
+    url: https://github.com/makerbase-mks/MKS-DLC
+    note: Circuit diagram as PDF. No editable board files.
+  - title: 'GitHub: makerbase-mks/MKS-DLC32'
+    url: https://github.com/makerbase-mks/MKS-DLC32
+    note: Circuit diagrams as PDF for 1.1, 2.0 and 2.1.
+  note: 'Revisions: DLC 2.0 and 2.1; DLC32 1.1, 2.0 and 2.1. A DLC32 MAX also exists.'
+  sources:
+  - gh-mks-dlc
+  - gh-mks-dlc32
+  - marlin-boards
+  - tt-shop
+- id: mks-tinybee
+  name: MKS TinyBee
+  summary: A small ESP32 printer board with Wi-Fi web control.
+  released: '2021-12-01'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: ESP32-WROOM-32U, 240 MHz, 8 MB flash
+    sources:
+    - gh-mks-tinybee
+  - label: Voltage
+    value: 12 to 24 V
+    sources:
+    - gh-mks-tinybee
+  - label: Heaters
+    value: Bed and two hot ends
+    sources:
+    - gh-mks-tinybee
+  - label: Firmware
+    value: Marlin 2
+    sources:
+    - gh-mks-tinybee
+  - label: Connectors
+    value: Wi-Fi, USB
+    sources:
+    - gh-mks-tinybee
+  open: partial
+  licence: GPL-3.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-TinyBee'
+    url: https://github.com/makerbase-mks/MKS-TinyBee
+    note: Circuit diagram as PDF. No editable board files.
+  note: Revision 1.0, builds 001 to 003.
+  sources:
+  - gh-mks-tinybee
+- id: mks-eagle
+  name: MKS Eagle
+  summary: The Robin Nano V3 with its drivers soldered on.
+  released: '2021-09-28'
+  released_note: Date the GitHub repository was made.
+  based_on:
+  - name: MKS Robin Nano V3
+    part: makerbase/mks-robin-nano
+    note: The README calls it an integrated version of the Nano V3.0.
+    sources:
+    - gh-mks-eagle
+  facts:
+  - label: Processor
+    value: STM32F407VET6, 168 MHz
+    sources:
+    - gh-mks-eagle
+  - label: Drivers
+    value: Five TMC2209 in UART mode, soldered on
+    sources:
+    - gh-mks-eagle
+  open: partial
+  licence: GPL-3.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-EAGLE'
+    url: https://github.com/makerbase-mks/MKS-EAGLE
+    note: Circuit diagram as PDF. No editable board files.
+  sources:
+  - gh-mks-eagle
+- id: mks-robin-e3
+  name: MKS Robin E3 and E3D
+  summary: Boards in the Ender 3 size; E3 has soldered drivers, E3D has sockets.
+  released: '2020-03-11'
+  released_note: Date the GitHub repository was made.
+  based_on:
+  - name: Creality Ender 3 board
+    part: creality/melzi-1.1
+    note: Made to fit Ender 3 and CR-10 machines.
+    sources:
+    - gh-mks-robin-e3-e3d
+  facts:
+  - label: Processor
+    value: STM32F103RC
+    sources:
+    - marlin-boards
+  - label: Drivers
+    value: 'E3: four TMC2209 soldered on; E3D: sockets'
+    sources:
+    - gh-mks-robin-e3-e3d
+  - label: Firmware
+    value: Marlin 2
+    sources:
+    - gh-mks-robin-e3-e3d
+  open: partial
+  licence: GPL-3.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Robin-E3-E3D'
+    url: https://github.com/makerbase-mks/MKS-Robin-E3-E3D
+    note: Circuit diagram as PDF. No editable board files.
+  note: Revisions 1.0 and 1.1; 1.1 moved the Z step and direction pins and added settings memory.
+  sources:
+  - gh-mks-robin-e3-e3d
+  - marlin-boards
+- id: mks-robin-e3p
+  name: MKS Robin E3P
+  summary: A Robin for Ender 3 and CR-10 machines, made to be used with the MKS TS35-E3 screen.
+  released: '2020-09-19'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32F103VE
+    sources:
+    - marlin-boards
+  - label: Firmware
+    value: Marlin 2
+    sources:
+    - gh-mks-robin-e3p
+  open: partial
+  licence: AGPL-3.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Robin-E3P'
+    url: https://github.com/makerbase-mks/MKS-Robin-E3P
+    note: Circuit diagram as PDF. No editable board files.
+  note: Revision 2.0.
+  sources:
+  - gh-mks-robin-e3p
+  - marlin-boards
+- id: mks-robin-mini
+  name: MKS Robin Mini
+  summary: A smaller Robin with soldered drivers. FLSUN shipped it.
+  released: '2019-12-03'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32F103VE
+    sources:
+    - marlin-boards
+  - label: Drivers
+    value: Four A4988, soldered on
+    sources:
+    - mks-mini
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Robin-mini'
+    url: https://github.com/makerbase-mks/MKS-Robin-mini
+    note: Circuit diagram as PDF. No editable board files.
+  used_in:
+  - flsun/qq-s-pro
+  sources:
+  - gh-mks-robin-mini
+  - marlin-boards
+  - mks-mini
+- id: mks-robin-lite
+  name: MKS Robin Lite
+  summary: The smallest of the STM32F103 Robin boards.
+  released: '2019-10-11'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32F103RC (Lite, Lite2, Lite3)
+    sources:
+    - marlin-boards
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Robin-lite3'
+    url: https://github.com/makerbase-mks/MKS-Robin-lite3
+    note: Circuit diagram as PDF. No editable board files.
+  sources:
+  - gh-mks-robin-lite3
+  - marlin-boards
+- id: mks-robin-pro
+  name: MKS Robin Pro
+  summary: A larger Robin on the 144-pin chip.
+  released: '2019-12-05'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: STM32F103ZE
+    sources:
+    - marlin-boards
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Robin-Pro'
+    url: https://github.com/makerbase-mks/MKS-Robin-Pro
+    note: Circuit diagram as PDF. No editable board files.
+  note: Revision 1.0.
+  sources:
+  - gh-mks-robin-pro
+  - marlin-boards
+- id: mks-robin2
+  name: MKS Robin2
+  summary: A later board of the Robin line with its own screen software and Wi-Fi module.
+  released: '2019-12-12'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: See the circuit diagram; Marlin has pins for it
+    sources:
+    - marlin-boards
+  - label: Revision
+    value: '1.0'
+    sources:
+    - gh-mks-robin2
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Robin2'
+    url: https://github.com/makerbase-mks/MKS-Robin2
+    note: Circuit diagram as PDF. No editable board files.
+  sources:
+  - gh-mks-robin2
+  - marlin-boards
+- id: mks-pi
+  name: MKS Pi
+  summary: A Raspberry Pi shaped computer for Klipper with a 12 or 24 V input.
+  released: '2022-06-15'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: Rockchip RK3328, four 64-bit cores
+    sources:
+    - gh-mks-skipr
+  - label: Memory
+    value: 1 GB DDR3
+    sources:
+    - gh-mks-pi
+  - label: Voltage
+    value: 12 or 24 V
+    sources:
+    - gh-mks-pi
+  - label: Connectors
+    value: HDMI, network, three USB
+    sources:
+    - gh-mks-pi
+  open: partial
+  licence: GPL-3.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-PI'
+    url: https://github.com/makerbase-mks/MKS-PI
+    note: Circuit diagram as PDF. No editable board files.
+  note: Revisions 1.0 and 1.1.
+  sources:
+  - gh-mks-pi
+  - gh-mks-skipr
+- id: mks-extension-modules
+  name: MKS extension modules (3MOS, EXP-MOT3, MOS25)
+  summary: Add-on boards that give a printer board more heater outputs or motors.
+  released: '2020-02-27'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Modules
+    value: 3MOS V1.0, EXP-MOT3 V1.0, MOS25 V2.0
+    sources:
+    - gh-mks-extension-module
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-extension-module'
+    url: https://github.com/makerbase-mks/MKS-extension-module
+    note: Circuit diagram as PDF. No editable board files.
+  sources:
+  - gh-mks-extension-module
+- id: mks-power-control
+  name: MKS PWC
+  summary: A module that switches the mains off after a print and watches for power cuts.
+  released: '2020-03-02'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Revisions
+    value: V2.0 and V3.0
+    sources:
+    - gh-mks-power-control
+  open: partial
+  licence: GPL-3.0 on the repository; circuit published as PDF only
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Power-Control'
+    url: https://github.com/makerbase-mks/MKS-Power-Control
+    note: Circuit diagram as PDF. No editable board files.
+  sources:
+  - gh-mks-power-control
+- id: mks-canable
+  name: MKS CANable
+  summary: Makerbase's builds of the CANable USB to CAN adapter.
+  released: '2021-06-17'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Revisions
+    value: CANable 1.0, 2.0 and CANable Pro 1.0
+    sources:
+    - gh-canable-mks
+  open: partial
+  files:
+  - title: 'GitHub: makerbase-mks/CANable-MKS'
+    url: https://github.com/makerbase-mks/CANable-MKS
+    note: Circuit diagram as PDF. No editable board files.
+  sources:
+  - gh-canable-mks
+sources:
+- id: wiki-mks-base1
+  title: 'RepRap wiki: MKS BASE 1.0 (archived 2015-04-02)'
+  url: https://web.archive.org/web/20150402061059/http://reprap.org/wiki/MKS_BASE_1.0
+  kind: community
+  date: '2015-04-02'
+  note: Read 2026-12-24.
+- id: wiki-mks-base
+  title: 'RepRap wiki: MKS BASE (archived 2015-11-27)'
+  url: https://web.archive.org/web/20151127143014/http://reprap.org/wiki/MKS_BASE
+  kind: community
+  date: '2015-11-27'
+  note: Read 2026-12-24.
+- id: mks-base-repo
+  title: 'GitHub: makerbase-mks/MKS-BASE, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-BASE
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: wiki-mks-gen
+  title: 'RepRap wiki: MKS GEN (archived 2017-01-22)'
+  url: https://web.archive.org/web/20170122122342/http://reprap.org/wiki/MKS_GEN
+  kind: community
+  date: '2017-01-22'
+  note: Read 2026-12-24.
+- id: mks-gen-repo
+  title: 'GitHub: makerbase-mks/MKS-GEN, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-GEN
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-genl-repo
+  title: 'GitHub: makerbase-mks/MKS-GEN_L, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-GEN_L
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-sbase-repo
+  title: 'GitHub: makerbase-mks/MKS-SBASE, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-SBASE
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-sgen
+  title: 'GitHub: makerbase-mks/MKS-SGen, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-SGen
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-sgenl2
+  title: 'GitHub: makerbase-mks/MKS-SGEN_L-V2, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-SGEN_L-V2
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-robin-repo
+  title: 'GitHub: makerbase-mks/MKS-Robin, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-mini
+  title: 'GitHub: makerbase-mks/MKS-Robin-mini, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-mini
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-nano1
+  title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V1.X, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-Nano-V1.X
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-nano2
+  title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V2.X, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-Nano-V2.X
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-nano3
+  title: 'GitHub: makerbase-mks/MKS-Robin-Nano-V3.X, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-Nano-V3.X
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-monster
+  title: 'GitHub: makerbase-mks/MKS-Monster8, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Monster8
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-skipr
+  title: 'GitHub: makerbase-mks/MKS-SKIPR, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-SKIPR
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mks-thr
+  title: 'GitHub: makerbase-mks/MKS-THR36-THR42-UTC, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-THR36-THR42-UTC
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.
+- id: gh-mks-sgen-l-v2
+  title: 'GitHub: makerbase-mks/MKS-SGEN_L-V2, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-SGEN_L-V2
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-robin
+  title: 'GitHub: makerbase-mks/MKS-Robin, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-skipr
+  title: 'GitHub: makerbase-mks/MKS-SKIPR, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-SKIPR
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-rumba32
+  title: 'GitHub: makerbase-mks/MKS-RUMBA32, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-RUMBA32
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-rumba-plus
+  title: 'GitHub: makerbase-mks/MKS-RUMBA-Plus, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-RUMBA-Plus
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-dlc32
+  title: 'GitHub: makerbase-mks/MKS-DLC32, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-DLC32
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: tt-shop
+  title: 'Two Trees: public product list of the web shop'
+  url: https://www.twotrees3d.com/products.json?limit=250
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-dlc
+  title: 'GitHub: makerbase-mks/MKS-DLC, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-DLC
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-tinybee
+  title: 'GitHub: makerbase-mks/MKS-TinyBee, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-TinyBee
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-eagle
+  title: 'GitHub: makerbase-mks/MKS-EAGLE, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-EAGLE
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-robin-e3-e3d
+  title: 'GitHub: makerbase-mks/MKS-Robin-E3-E3D, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-E3-E3D
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-robin-e3p
+  title: 'GitHub: makerbase-mks/MKS-Robin-E3P, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-E3P
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-robin-mini
+  title: 'GitHub: makerbase-mks/MKS-Robin-mini, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-mini
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-robin-lite3
+  title: 'GitHub: makerbase-mks/MKS-Robin-lite3, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-lite3
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-robin-pro
+  title: 'GitHub: makerbase-mks/MKS-Robin-Pro, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin-Pro
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-robin2
+  title: 'GitHub: makerbase-mks/MKS-Robin2, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Robin2
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-pi
+  title: 'GitHub: makerbase-mks/MKS-PI, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-PI
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-extension-module
+  title: 'GitHub: makerbase-mks/MKS-extension-module, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-extension-module
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-mks-power-control
+  title: 'GitHub: makerbase-mks/MKS-Power-Control, README, file list and dates'
+  url: https://github.com/makerbase-mks/MKS-Power-Control
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-canable-mks
+  title: 'GitHub: makerbase-mks/CANable-MKS, README, file list and dates'
+  url: https://github.com/makerbase-mks/CANable-MKS
+  kind: manufacturer
+  note: Read 2026-12-25.

@@ -1,0 +1,248 @@
+maker: BigTreeTech (BIQU)
+parts:
+- id: h2
+  name: BIQU H2
+  summary: A small direct-drive extruder with its hot end built in, fitted to the BIQU BX.
+  known_by: '2021-01-05'
+  released_note: Date of the review.
+  facts:
+  - label: Drive
+    value: Dual gears
+    sources:
+    - 3dpb-h2
+  - label: Weight
+    value: 219 g
+    sources:
+    - 3dpb-h2
+  - label: Temperature
+    value: Rated to 260 C, upgradeable to 500 C
+    sources:
+    - 3dpb-h2
+  used_in:
+  - biqu/bx
+  sources:
+  - 3dpb-h2
+- id: h2-v2s
+  name: BIQU H2 V2S, V2S Lite and V2S Revo
+  summary: Later H2 extruders, with a lighter Lite version and one taking E3D Revo nozzles.
+  known_by: '2022-03-08'
+  released_note: Date the repository was created.
+  based_on:
+  - name: BIQU H2
+    part: bigtreetech/h2
+    sources:
+    - h2-series-repo
+  facts:
+  - label: Versions
+    value: H2 V2S, V2S Lite, V2S Revo
+    sources:
+    - h2-series-repo
+  - label: Files
+    value: STEP and STL mounts and fan ducts
+    sources:
+    - h2-series-repo
+  open: partial
+  files:
+  - title: Models and mounting notes
+    url: https://github.com/bigtreetech/H2-Series
+  sources:
+  - h2-series-repo
+- id: h2-v2x
+  name: BIQU H2 V2X
+  summary: A light all-metal direct-drive extruder for fast CoreXY printers.
+  known_by: '2024-07-10'
+  released_note: Date the repository was created.
+  based_on:
+  - name: BIQU H2
+    part: bigtreetech/h2
+    sources:
+    - h2-v2x-repo
+  facts:
+  - label: Drive
+    value: Two hardened gears
+    sources:
+    - h2-v2x-h2-v2x-user-manual
+  - label: Gearing
+    value: '7:1'
+    sources:
+    - h2-v2x-h2-v2x-user-manual
+  - label: Weight
+    value: 145 g
+    sources:
+    - h2-v2x-h2-v2x-user-manual
+  - label: Force
+    value: 7.5 kg maximum
+    sources:
+    - h2-v2x-h2-v2x-user-manual
+  - label: Filament
+    value: 1.75 mm
+    sources:
+    - h2-v2x-h2-v2x-user-manual
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/H2-V2X/bf5d7ca01549e2c7a5ec0098a29b378834fb9e1c/Manual/H2%20V2X%20User%20Manual.pdf
+  sources:
+  - h2-v2x-h2-v2x-user-manual
+  - h2-v2x-repo
+- id: nebula
+  name: BIQU Nebula
+  summary: A light direct-drive extruder with a built-in filament sensor, a button and lights.
+  known_by: '2025-05-23'
+  released_note: Date the repository was created.
+  facts:
+  - label: Drive
+    value: Two gears
+    sources:
+    - nebula-nebula-user-manual-20250603
+  - label: Gearing
+    value: 11.25:1 planetary
+    sources:
+    - nebula-nebula-user-manual-20250603
+  - label: Weight
+    value: 143 g
+    sources:
+    - nebula-nebula-user-manual-20250603
+  - label: Force
+    value: 6 kg maximum
+    sources:
+    - nebula-nebula-user-manual-20250603
+  - label: Filament
+    value: 1.75 mm
+    sources:
+    - nebula-nebula-user-manual-20250603
+  - label: Sensor
+    value: Loads when filament is inserted
+    sources:
+    - nebula-nebula-user-manual-20250603
+  open: partial
+  licence: CC-BY-NC-ND-4.0
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/Nebula/ac57815bfd4fed86fd56244b998b06d4b17a503d/Manual/Nebula%20User%20Manual%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C20250603.pdf
+  sources:
+  - nebula-nebula-user-manual-20250603
+  - nebula-repo
+- id: terminator
+  name: BIQU Terminator
+  summary: 'A complete print head: geared extruder, hot end, two part-cooling fans, probe and LED matrix in one
+    unit.'
+  known_by: '2022-04-22'
+  released_note: Date the repository was created.
+  facts:
+  - label: Drive
+    value: Two gears, 7:1
+    sources:
+    - terminator-terminator-user-manual20230331
+  - label: Weight
+    value: 245 g with heater block and fans
+    sources:
+    - terminator-terminator-user-manual20230331
+  - label: Temperature
+    value: 350 C maximum
+    sources:
+    - terminator-terminator-user-manual20230331
+  - label: Force
+    value: 7.5 kg maximum
+    sources:
+    - terminator-terminator-user-manual20230331
+  - label: Filament
+    value: 1.75 mm
+    sources:
+    - terminator-terminator-user-manual20230331
+  open: partial
+  files:
+  - title: User manual
+    url: https://raw.githubusercontent.com/bigtreetech/Terminator/5772b005ebea99bb6b3f8bb55ed0d7debdafb282/Manual/Terminator%20User%20Manual20230331.pdf
+  sources:
+  - terminator-terminator-user-manual20230331
+  - terminator-repo
+- id: panda-extruder
+  name: BIQU Panda Extruder
+  summary: An anodised aluminium extruder body to replace the stock one on Bambu Lab P1 and X1 printers.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Printers
+    value: P1P, P1S, X1C, X1E
+    sources:
+    - wiki-panda-extruder
+  - label: Gears
+    value: Takes the stock gears or Panda Claw
+    sources:
+    - wiki-panda-extruder
+  sources:
+  - wiki-panda-extruder
+- id: panda-claw
+  name: BIQU Panda Claw
+  summary: A hardened extruder gear set for Bambu Lab X1, P1 and A1 printers.
+  known_by: '2026-07-18'
+  released_note: Date of the wiki source copy read.
+  facts:
+  - label: Gears
+    value: Nano-coated hardened steel with an aluminium idler arm
+    sources:
+    - wiki-panda-claw-px
+  - label: Printers
+    value: X1, P1 and A1
+    sources:
+    - wiki-panda-claw-px
+  sources:
+  - wiki-panda-claw-px
+sources:
+- id: 3dpb-h2
+  title: '3D Print Beginner: BIQU H2 extruder review'
+  url: https://3dprintbeginner.com/biqu-h2-extruder-review/
+  kind: review
+  date: '2021-01-05'
+  note: Read 2026-12-25.
+- id: h2-series-repo
+  title: 'GitHub: bigtreetech/H2-Series, README and file list'
+  url: https://github.com/bigtreetech/H2-Series
+  kind: source-code
+  date: '2022-03-08'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: h2-v2x-repo
+  title: 'GitHub: bigtreetech/H2-V2X, README and file list'
+  url: https://github.com/bigtreetech/H2-V2X
+  kind: source-code
+  date: '2024-07-10'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: h2-v2x-h2-v2x-user-manual
+  title: H2 V2X user manual
+  url: https://raw.githubusercontent.com/bigtreetech/H2-V2X/bf5d7ca01549e2c7a5ec0098a29b378834fb9e1c/Manual/H2%20V2X%20User%20Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: nebula-nebula-user-manual-20250603
+  title: Nebula user manual
+  url: https://raw.githubusercontent.com/bigtreetech/Nebula/ac57815bfd4fed86fd56244b998b06d4b17a503d/Manual/Nebula%20User%20Manual%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C20250603.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: nebula-repo
+  title: 'GitHub: bigtreetech/Nebula, README and file list'
+  url: https://github.com/bigtreetech/Nebula
+  kind: source-code
+  date: '2025-05-23'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: terminator-terminator-user-manual20230331
+  title: Terminator user manual
+  url: https://raw.githubusercontent.com/bigtreetech/Terminator/5772b005ebea99bb6b3f8bb55ed0d7debdafb282/Manual/Terminator%20User%20Manual20230331.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: terminator-repo
+  title: 'GitHub: bigtreetech/Terminator, README and file list'
+  url: https://github.com/bigtreetech/Terminator
+  kind: source-code
+  date: '2022-04-22'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: wiki-panda-extruder
+  title: 'BIGTREETECH wiki source: Panda Extruder'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/extruder/panda-extruder/panda-extruder.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: wiki-panda-claw-px
+  title: 'BIGTREETECH wiki source: Panda Claw P1/X1'
+  url: https://github.com/bigtreetech/bigtreetech-wiki-neo-pr/blob/10da50dd0ad4fe465197b595dc4a9125b357d1af/i18n/en/docusaurus-plugin-content-docs/current/panda-series/extruder/panda-claw-px/panda-claw-px.md
+  kind: manufacturer
+  note: Read 2026-12-25.

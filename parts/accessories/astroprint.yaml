@@ -1,0 +1,93 @@
+maker: AstroPrint (3DaGoGo)
+parts:
+- id: astrobox
+  name: AstroBox
+  group: remote-control
+  summary: A small Linux box on the printer's USB port that makes it wireless and links it to the AstroPrint cloud.
+  released: '2014-05-20'
+  released_note: Start of the crowdfunding campaign.
+  based_on:
+  - name: OctoPrint
+    sources:
+    - 3dp-astro
+  facts:
+  - label: Connection
+    value: USB to the printer; makes its own Wi-Fi network
+    sources:
+    - 3dp-astro
+    - 3dp-astrotouch
+  - label: Hardware
+    value: Announced as a Raspberry Pi B; the campaign listed pcDuino boards
+    sources:
+    - 3dp-astro
+    - 3dpi-astro
+  - label: Price
+    value: From US$75 in the campaign; US$149 planned retail
+    sources:
+    - 3dpi-astro
+  open: partial
+  licence: AGPL-3.0 (software)
+  software:
+  - name: AstroBox
+    url: https://github.com/AstroPrint/AstroBox
+    by: maker
+    state: old
+    note: Fork of OctoPrint. Last change 2022-01-12, 62 open issues (seen 2026-12-25).
+  - name: OctoPrint-AstroPrint
+    url: https://github.com/AstroPrint/OctoPrint-AstroPrint
+    by: maker
+    state: works
+    note: Connects OctoPrint to the AstroPrint cloud. Last change 2026-03-05, 16 open issues (seen 2026-12-25).
+  note: Sources differ on the board inside.
+  sources:
+  - 3dp-astro
+  - 3dpi-astro
+  - 3dp-astrotouch
+- id: astrobox-touch
+  name: AstroBox Touch
+  group: remote-control
+  summary: An AstroBox with a touch screen.
+  released: '2017-05-09'
+  released_note: Start of the second campaign.
+  based_on:
+  - name: AstroBox
+    sources:
+    - 3dp-astrotouch
+    part: astroprint/astrobox
+  facts:
+  - label: Price
+    value: US$100 early backers, US$199 planned; DIY kit US$150 with a Raspberry Pi 3
+    sources:
+    - 3dp-astrotouch
+  software:
+  - name: AstroBox
+    url: https://github.com/AstroPrint/AstroBox
+    by: maker
+    state: old
+    note: Fork of OctoPrint. Last change 2022-01-12, 62 open issues (seen 2026-12-25).
+  - name: OctoPrint-AstroPrint
+    url: https://github.com/AstroPrint/OctoPrint-AstroPrint
+    by: maker
+    state: works
+    note: Connects OctoPrint to the AstroPrint cloud. Last change 2026-03-05, 16 open issues (seen 2026-12-25).
+  sources:
+  - 3dp-astrotouch
+sources:
+- id: 3dp-astro
+  title: '3DPrint.com: AstroPrint launches on Kickstarter in mid May'
+  url: https://3dprint.com/3078/astroprint-kickstarter/
+  kind: review
+  date: '2014-05-02'
+  note: Read 2026-12-25.
+- id: 3dp-astrotouch
+  title: '3DPrint.com: AstroBox Touch'
+  url: https://3dprint.com/173756/astrobox-touch-kickstarter/
+  kind: review
+  date: '2017-05-09'
+  note: Read 2026-12-25.
+- id: 3dpi-astro
+  title: '3D Printing Industry: AstroPrint offers more cloud-based 3D printing'
+  url: https://3dprintingindustry.com/news/astroprint-offers-cloud-based-3d-printing-27505/
+  kind: review
+  date: '2014-05-20'
+  note: Read 2026-12-25.

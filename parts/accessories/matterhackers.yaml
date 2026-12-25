@@ -1,0 +1,109 @@
+maker: MatterHackers
+parts:
+- id: mattercontrol-touch
+  name: MatterControl Touch (T7)
+  group: displays
+  summary: An Android tablet running MatterControl that drives a printer over USB, so no computer is needed.
+  known_by: 2015-01
+  released_note: A January 2016 article says it was launched just under a year before.
+  facts:
+  - label: Screen
+    value: 7 inch
+    sources:
+    - 3dp-t10
+  - label: Connection
+    value: USB to the printer; Wi-Fi and a camera
+    sources:
+    - mh-touch
+  - label: Price
+    value: US$299; US$249 for the first 100
+    sources:
+    - mh-touch
+  software:
+  - name: MatterControl
+    url: https://github.com/MatterHackers/MatterControl
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 410 open issues (seen 2026-12-25).
+  sources:
+  - mh-touch
+  - 3dp-t10
+- id: mattercontrol-t10
+  name: MatterControl T10
+  group: displays
+  summary: The larger touch controller, with a faster processor and a camera.
+  released: '2016-03-31'
+  released_note: Date given by the maker. An article from January 2016 expected mid-February.
+  based_on:
+  - name: MatterControl Touch
+    sources:
+    - 3dp-t10
+    part: matterhackers/mattercontrol-touch
+  facts:
+  - label: Screen
+    value: 10.6 inch, 1366 x 720
+    sources:
+    - 3dp-t10
+  - label: Extras
+    value: Wi-Fi, camera, cloud library
+    sources:
+    - 3dp-t10
+  software:
+  - name: MatterControl
+    url: https://github.com/MatterHackers/MatterControl
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 410 open issues (seen 2026-12-25).
+  sources:
+  - 3dp-t10
+  - mh-t10-date
+- id: mattercontrol-t7x
+  name: MatterControl T7X
+  group: displays
+  summary: A cheaper 7-inch controller in a moulded frame, with a camera.
+  known_by: '2017-09-27'
+  based_on:
+  - name: MatterControl Touch
+    sources:
+    - 3dp-t7x
+    part: matterhackers/mattercontrol-touch
+  facts:
+  - label: Screen
+    value: 7 inch Android touch screen
+    sources:
+    - 3dp-t7x
+  - label: Features
+    value: Print recovery, software bed levelling, remote monitoring
+    sources:
+    - 3dp-t7x
+  software:
+  - name: MatterControl
+    url: https://github.com/MatterHackers/MatterControl
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 410 open issues (seen 2026-12-25).
+  sources:
+  - 3dp-t7x
+sources:
+- id: 3dp-t10
+  title: '3DPrint.com: MatterControl T10 at CES'
+  url: https://3dprint.com/114284/mattercontrol-t10-at-ces/
+  kind: review
+  date: '2016-01-08'
+  note: Read 2026-12-25.
+- id: mh-touch
+  title: 'MatterHackers: MatterControl Touch connects 3D printers to the Internet of Things'
+  url: https://www.matterhackers.com/news/mattercontrol-touch-connects-3d-printers-to-the-internet-of-things
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mh-t10-date
+  title: 'MatterHackers press: MatterControl T10 will arrive on Thursday, March 31st'
+  url: https://matterhackers.com/press/mattercontrol-t10-will-arrive-on-thursday,-march-31st
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: 3dp-t7x
+  title: '3DPrint.com: MatterHackers unveils MatterControl T7X'
+  url: https://3dprint.com/189141/mattercontrol-t7x-controller/
+  kind: review
+  date: '2017-09-27'
+  note: Read 2026-12-25.

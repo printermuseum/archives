@@ -1,0 +1,37 @@
+maker: JobOx
+parts:
+- id: jobox
+  group: automation
+  name: JobOx
+  summary: A passive add-on that swaps the print plate when a job ends, so the printer can start the next.
+  known_by: '2023-08-01'
+  facts:
+  - label: Fits
+    value: Prusa MK3S+, MK3, Mini, MK4; Bambu Lab A1
+    sources:
+    - jb-sp
+  - label: Price
+    value: Refurbished JobOx 1.0 at €50 on the maker shop (2026)
+    sources:
+    - jb-site
+  software:
+  - name: SimplyPrint AutoPrint
+    url: https://simplyprint.io/integrations/jobox
+    by: community
+    state: works
+    note: Print-queue support for JobOx; page read 2026-12-25.
+  sources:
+  - jb-site
+  - jb-sp
+sources:
+- id: jb-site
+  title: jobox.tech
+  url: https://jobox.tech/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: jb-sp
+  title: 'SimplyPrint: JobOx integration'
+  url: https://simplyprint.io/integrations/jobox
+  kind: listing
+  date: '2023-08-01'
+  note: Read 2026-12-25.

@@ -1,0 +1,142 @@
+maker: MakerBot
+parts:
+- id: frostruder-mk2
+  group: toolheads
+  name: MakerBot Frostruder MK2
+  summary: An air-driven syringe head for frosting and other pastes.
+  known_by: '2009-11-04'
+  released_note: Date Make showed the second prototype.
+  based_on:
+  - name: Frostruder MK1
+    note: A stepper-driven plunger design that was never sold.
+    sources:
+    - mbf-had
+  facts:
+  - label: Drive
+    value: Compressed air with one valve to push and one to relieve
+    sources:
+    - mbf-had
+  - label: Price
+    value: US$150 kit (November 2010)
+    sources:
+    - mbf-store
+  - label: Needs
+    value: An air compressor and dispensing needles
+    sources:
+    - mbf-had
+    - mbf-store
+  sources:
+  - mbf-store
+  - mbf-make
+  - mbf-had
+- id: unicorn
+  group: toolheads
+  name: MakerBot Unicorn Pen Plotter
+  designer: Will Langford
+  summary: A toolhead that lifts a pen or swivel blade with a hobby servo, turning a Cupcake into a plotter.
+  known_by: '2011-01-30'
+  released_note: Date the community Inkscape extension repository was made. The store page was archived later.
+  facts:
+  - label: Lift
+    value: Hobby servo
+    sources:
+    - mbu-store
+  - label: Needs
+    value: A Gen3 or Gen4 extruder controller board
+    sources:
+    - mbu-store
+  - label: Price
+    value: US$85
+    sources:
+    - mbu-store
+  - label: Tools
+    value: Pens, markers, swivel blade
+    sources:
+    - mbu-store
+  software:
+  - name: inkscape-unicorn
+    url: https://github.com/martymcguire/inkscape-unicorn
+    by: community
+    state: old
+    note: G-code export from Inkscape. Archived by its owner on 2018-02-20.
+  - name: ReplicatorG
+    url: https://github.com/makerbot/ReplicatorG
+    by: maker
+    state: old
+    note: Used to run the G-code. GPL-2.0. Last change 2021-02-16.
+  sources:
+  - mbu-store
+  - mbu-ink
+  - mbu-rg
+- id: automated-build-platform
+  group: automation
+  name: MakerBot Automated Build Platform
+  designer: Charles Pax
+  summary: A heated conveyor-belt bed that pushed a finished print off so the next could start.
+  released: '2010-09-13'
+  released_note: Date Make reported the announcement.
+  facts:
+  - label: Price
+    value: US$160 with relay board (December 2010)
+    sources:
+    - mba-store
+  - label: Fits
+    value: Cupcake CNC; made for the MK5 extruder
+    sources:
+    - mba-store
+  - label: In the box
+    value: Three PET belts and two heat spreaders
+    sources:
+    - mba-store
+  used_in:
+  - makerbot/thing-o-matic
+  sources:
+  - mba-make
+  - mba-store
+sources:
+- id: mbf-store
+  title: 'MakerBot store: Frostruder MK2 Kit (archived 19 November 2010)'
+  url: https://web.archive.org/web/20101119090209/http://store.makerbot.com/toolheads/makerbot-frostruder.html
+  kind: manufacturer
+  date: '2010-11-19'
+  note: Read 2026-12-25.
+- id: mbf-make
+  title: 'Make: Frostruder MK2'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/frostruder-mk2
+  kind: review
+  date: '2009-11-04'
+  note: Read 2026-12-25.
+- id: mbf-had
+  title: 'Hackaday: 3D Printering, pastestruders'
+  url: https://hackaday.com/2013/10/16/3d-printering-pastestruders/
+  kind: review
+  date: '2013-10-16'
+  note: Read 2026-12-25.
+- id: mbu-store
+  title: 'MakerBot store: Unicorn Pen Plotter Kit (archived 30 December 2011)'
+  url: https://web.archive.org/web/20111230020645/http://store.makerbot.com/makerbot-unicorn-pen-plotter-kit.html
+  kind: manufacturer
+  date: '2011-12-30'
+  note: Read 2026-12-25.
+- id: mbu-ink
+  title: 'GitHub: martymcguire/inkscape-unicorn'
+  url: https://github.com/martymcguire/inkscape-unicorn
+  kind: source-code
+  note: Read 2026-12-25.
+- id: mbu-rg
+  title: 'GitHub: makerbot/ReplicatorG'
+  url: https://github.com/makerbot/ReplicatorG
+  kind: source-code
+  note: Read 2026-12-25.
+- id: mba-make
+  title: 'Make: Announcing the Automated Build Platform'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/announcing-the-automated-built-plat/
+  kind: review
+  date: '2010-09-13'
+  note: Read 2026-12-25.
+- id: mba-store
+  title: 'MakerBot store: Automated Build Platform (archived 6 December 2010)'
+  url: https://web.archive.org/web/20101206103459/http://store.makerbot.com/automated-build-platform.html
+  kind: manufacturer
+  date: '2010-12-06'
+  note: Read 2026-12-25.

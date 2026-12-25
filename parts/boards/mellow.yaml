@@ -1,0 +1,842 @@
+maker: Mellow (FLY)
+about: The FLY boards of Guangzhou Mellow (also named Flymaker in English), made for Klipper, RepRapFirmware and Marlin builders.
+  Many circuit diagrams are on GitHub as PDF.
+parts:
+- id: fly-f407zg
+  name: FLY-F407ZG
+  summary: A large early FLY board with nine driver places.
+  released: '2019-12-04'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-F407ZG: STM32F407'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-F407ZG: 9 drivers, 6 heaters plus bed, 7 temperature inputs, 6 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-F407ZG: USB'
+    sources:
+    - mellow-index
+  - label: Firmware
+    value: RepRapFirmware, Marlin 2, Klipper
+    sources:
+    - gh-flyf407zg
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/FLYF407ZG'
+    url: https://github.com/Mellow-3D/FLYF407ZG
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-flyf407zg
+  - mellow-index
+- id: fly-mini
+  name: FLY-MINI
+  summary: A small FLY board on an STM32F103.
+  released: '2020-08-30'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: STM32F103RC
+    sources:
+    - marlin-boards
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/FLY-MINI'
+    url: https://github.com/Mellow-3D/FLY-MINI
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-mini
+  - marlin-boards
+- id: fly-cdy
+  name: FLY-CDY
+  summary: Six-driver boards, in three generations; each README points to the next.
+  released: '2020-09-14'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-CDY-V3: STM32F407'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-CDY-V3: 6 drivers, 3 heaters plus bed, 3 temperature inputs, 3 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-CDY-V3: USB, SD card'
+    sources:
+    - mellow-index
+  - label: Versions
+    value: CDY, CDY V2, CDY V3; each replaced the one before
+    sources:
+    - gh-fly-cdy
+    - gh-fly-cdyv2
+  - label: Firmware
+    value: RepRapFirmware, Klipper, Marlin
+    sources:
+    - gh-fly-cdyv3
+    - marlin-boards
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/FLY-CDY'
+    url: https://github.com/Mellow-3D/FLY-CDY
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-CDYv2'
+    url: https://github.com/Mellow-3D/Fly-CDYv2
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-CDYv3'
+    url: https://github.com/Mellow-3D/Fly-CDYv3
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-cdy
+  - gh-fly-cdyv2
+  - gh-fly-cdyv3
+  - mellow-index
+  - marlin-boards
+- id: fly-rrf-e3
+  name: FLY-RRF-E3, E3 Pro and E3 V2
+  summary: Boards in the Ender 3 size, first made for RepRapFirmware.
+  released: '2021-01-04'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-E3-PRO: STM32F407; FLY-E3 V2: STM32F407'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-E3-PRO: 5 drivers, 2 heaters plus bed, 3 temperature inputs, 4 fans; FLY-E3 V2: 5 drivers, 2 heaters plus
+      bed, 2 temperature inputs, 4 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-E3-PRO: USB; FLY-E3 V2: USB, USB to CAN'
+    sources:
+    - mellow-index
+  - label: Versions
+    value: RRF-E3 (replaced by E3 V2); E3 Pro; E3 Pro V2; E3 Pro V3 (replaced the E3 Pro)
+    sources:
+    - gh-fly-rrf-e3
+    - gh-fly-e3-pro
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/FLY-RRF-E3'
+    url: https://github.com/Mellow-3D/FLY-RRF-E3
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-E3-Pro'
+    url: https://github.com/Mellow-3D/Fly-E3-Pro
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-E3-Pro-v2'
+    url: https://github.com/Mellow-3D/Fly-E3-Pro-v2
+    note: Manuals, firmware and pictures.
+  - title: 'GitHub: Mellow-3D/Fly-E3-Pro-v3'
+    url: https://github.com/Mellow-3D/Fly-E3-Pro-v3
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/fly-e3-v2'
+    url: https://github.com/Mellow-3D/fly-e3-v2
+    note: Circuit diagram as PDF.
+  note: E3 Pro V2 was withdrawn. The maker's notice says bed outputs failed in the on state on some boards, that a repair
+    did not work, that fan and heater outputs could turn on without a command, and that owners should ask the seller for a
+    refund. The V3 adds a buffer on those outputs.
+  sources:
+  - gh-fly-rrf-e3
+  - gh-fly-e3-pro
+  - gh-fly-e3-pro-v2
+  - gh-fly-e3-pro-v3
+  - gh-fly-e3-v2
+  - mellow-index
+- id: fly-e3-ultra
+  name: FLY-E3 Ultra
+  summary: The STM32H723 board of the FLY-E3 line.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the maker's list read on this day.
+  facts:
+  - label: Processor
+    value: 'FLY-E3 Ultra: STM32H723'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-E3 Ultra: 5 drivers, 2 heaters plus bed, 3 temperature inputs, 4 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-E3 Ultra: USB, USB to CAN'
+    sources:
+    - mellow-index
+  open: unknown
+  sources:
+  - mellow-index
+- id: fly-gemini
+  name: FLY-Gemini
+  summary: Printer boards with a Linux computer built in, so Klipper or RepRapFirmware run on one board.
+  released: '2021-12-10'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-Gemini V3: STM32F405'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-Gemini V3: 4 drivers, 1 heaters plus bed, 1 temperature inputs, 2 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-Gemini V3: USB, USB to CAN'
+    sources:
+    - mellow-index
+  - label: Versions
+    value: V1, V1.1, V2, V3; each replaced the one before
+    sources:
+    - gh-fly-gemini-v1
+    - gh-fly-gemini-v1-1
+    - gh-fly-gemini-v2
+  - label: Firmware
+    value: Klipper, RepRapFirmware
+    sources:
+    - gh-fly-gemini-v2
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-Gemini-V1'
+    url: https://github.com/Mellow-3D/Fly-Gemini-V1
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-Gemini-V1.1'
+    url: https://github.com/Mellow-3D/Fly-Gemini-V1.1
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-Gemini-V2'
+    url: https://github.com/Mellow-3D/Fly-Gemini-V2
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-Gemini-V3'
+    url: https://github.com/Mellow-3D/Fly-Gemini-V3
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-gemini-v1
+  - gh-fly-gemini-v1-1
+  - gh-fly-gemini-v2
+  - gh-fly-gemini-v3
+  - mellow-index
+- id: fly-super8
+  name: FLY-Super8 and Super8 Pro
+  summary: Large eight-driver boards with many fan outputs.
+  released: '2021-11-04'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-Super8: STM32F407; FLY-Super8 Pro: STM32H723'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-Super8: 8 drivers, 5 heaters plus bed, 6 temperature inputs, 10 fans; FLY-Super8 Pro: 8 drivers, 5 heaters
+      plus bed, 6 temperature inputs, 10 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-Super8: USB, USB to CAN; FLY-Super8 Pro: USB, USB to CAN'
+    sources:
+    - mellow-index
+  - label: Firmware
+    value: Klipper, RepRapFirmware, Marlin
+    sources:
+    - gh-fly-super8
+    - marlin-boards
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-Super8'
+    url: https://github.com/Mellow-3D/Fly-Super8
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-Super8Pro'
+    url: https://github.com/Mellow-3D/Fly-Super8Pro
+    note: Circuit diagram as PDF.
+  used_in:
+  - vzbot/vz330
+  sources:
+  - gh-fly-super8
+  - gh-fly-super8pro
+  - mellow-index
+  - marlin-boards
+- id: fly-super5
+  name: FLY-Super5 and Super5 Pro
+  summary: Five-driver boards of the Super line.
+  released: '2023-04-29'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-Super5: STM32H723'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-Super5: 5 drivers, 2 heaters plus bed, 3 temperature inputs, 4 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-Super5: USB, USB to CAN'
+    sources:
+    - mellow-index
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-Super5Pro'
+    url: https://github.com/Mellow-3D/Fly-Super5Pro
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-super5pro
+  - mellow-index
+- id: fly-c-series
+  name: FLY-C5, C8 and C8P
+  summary: Boards with the host computer on the board. They are sold without storage.
+  released: '2023-09-25'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-C5: STM32H723; FLY-C8: STM32F407; FLY-C8P: STM32H723'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-C5: 5 drivers, 2 heaters plus bed, 3 temperature inputs, 4 fans; FLY-C8: 8 drivers, 3 heaters plus bed, 4
+      temperature inputs, 6 fans; FLY-C8P: 8 drivers, 3 heaters plus bed, 4 temperature inputs, 6 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-C5: USB, USB to CAN; FLY-C8: USB, USB to CAN; FLY-C8P: USB, USB to CAN'
+    sources:
+    - mellow-index
+  - label: Computer
+    value: Allwinner H5, 1 GB (C8)
+    sources:
+    - mellow-c8
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-C8'
+    url: https://github.com/Mellow-3D/Fly-C8
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-c8
+  - mellow-index
+  - mellow-c8
+- id: fly-d-series
+  name: FLY-D5, DP5, D7, D8 and D8 Pro
+  summary: Plainer boards without soldered drivers, from five to eight driver places.
+  released: '2024-01-30'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-D5: STM32F072; FLY-DP5: STM32F072; FLY-D7: STM32F072; FLY-D8 (F407): STM32F407; FLY-D8 (H723): STM32H723'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-D5: 5 drivers, 2 heaters plus bed (none), 2 temperature inputs, 2 fans; FLY-DP5: 5 drivers, 2 heaters plus
+      bed (none), 2 temperature inputs, 2 fans; FLY-D7: 7 drivers, 3 heaters plus bed (none), 3 temperature inputs, 2 fans;
+      FLY-D8 (F407): 8 drivers, 3 heaters plus bed, 4 temperature inputs, 6 fans; FLY-D8 (H723): 8 drivers, 3 heaters plus
+      bed, 4 temperature inputs, 6 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-D5: USB, USB to CAN; FLY-DP5: USB, USB to CAN; FLY-D7: USB, USB to CAN; FLY-D8 (F407): USB, USB to CAN; FLY-D8
+      (H723): USB, USB to CAN'
+    sources:
+    - mellow-index
+  - label: Firmware
+    value: Klipper and Marlin
+    sources:
+    - mellow-d5
+    - marlin-boards
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-D5'
+    url: https://github.com/Mellow-3D/Fly-D5
+    note: Circuit diagram as PDF.
+  - title: 'GitHub: Mellow-3D/Fly-D5P'
+    url: https://github.com/Mellow-3D/Fly-D5P
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-d5
+  - gh-fly-d5p
+  - mellow-index
+  - mellow-d5
+  - marlin-boards
+- id: fly-micro4
+  name: FLY-Micro4
+  summary: A small RP2040 board with four soldered drivers.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the maker's list read on this day.
+  facts:
+  - label: Processor
+    value: 'FLY-Micro4: RP2040'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-Micro4: 4 drivers, 1 heaters plus bed, 2 temperature inputs, 2 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-Micro4: USB, USB to CAN'
+    sources:
+    - mellow-index
+  - label: Drivers
+    value: Four TMC2209, fixed
+    sources:
+    - mellow-index
+  open: unknown
+  sources:
+  - mellow-index
+- id: fly-pro-x10
+  name: FLY-Pro X10
+  summary: A ten-driver board on an STM32H723.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the maker's list read on this day.
+  facts:
+  - label: Processor
+    value: 'FLY-Pro X10: STM32H723'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-Pro X10: 10 drivers, 5 heaters plus bed, 6 temperature inputs, 10 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-Pro X10: USB, USB to CAN'
+    sources:
+    - mellow-index
+  open: unknown
+  sources:
+  - mellow-index
+- id: fly-rpfmex
+  name: FLY-RPFMEX
+  summary: An RP2040 board with no heater outputs, for extra motors over CAN or USB.
+  released: '2022-09-21'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-RPFMEX: RP2040'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-RPFMEX: 4 drivers, 0 heaters plus bed (none), 3 temperature inputs, 2 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-RPFMEX: CANBUS, USB'
+    sources:
+    - mellow-index
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-RFPMEX'
+    url: https://github.com/Mellow-3D/Fly-RFPMEX
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-rfpmex
+  - mellow-index
+- id: fly-sb2040
+  name: FLY-SB2040
+  summary: RP2040 tool head boards shaped for the Voron Stealthburner.
+  released: '2022-09-06'
+  released_note: Date the first GitHub repository of this line was made.
+  based_on:
+  - name: hartk Stealthburner toolhead board
+    part: hartk/stealthburner-toolhead
+    note: The README says the board was inspired by that design.
+    sources:
+    - gh-fly-sb2040
+  facts:
+  - label: Processor
+    value: 'FLY-SB2040 V2: RP2040; FLY-SB2040 V3: RP2040; FLY-SB2040 Pro: RP2040; FLY-SB2040 Pro V3: RP2040'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-SB2040 V2: 1 drivers, 1 heaters plus bed (none), 1 temperature inputs, 2 fans; FLY-SB2040 V3: 1 drivers, 1
+      heaters plus bed (none), 1 temperature inputs, 3 fans; FLY-SB2040 Pro: 1 drivers, 1 heaters plus bed (none), 2 temperature
+      inputs, 2 fans; FLY-SB2040 Pro V3: 1 drivers, 1 heaters plus bed (none), 1 temperature inputs, 3 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-SB2040 V2: CANBUS, RS232; FLY-SB2040 V3: CANBUS, RS232; FLY-SB2040 Pro: CANBUS, RS232; FLY-SB2040 Pro V3:
+      CANBUS, RS232'
+    sources:
+    - mellow-index
+  - label: Drivers
+    value: TMC2209 (V2, V3); TMC2240 (Pro, Pro V3)
+    sources:
+    - mellow-index
+  - label: Versions
+    value: V1, V2, V3, Pro, Pro V3
+    sources:
+    - gh-fly-sb2040
+    - mellow-index
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-SB2040'
+    url: https://github.com/Mellow-3D/Fly-SB2040
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-sb2040
+  - mellow-index
+- id: fly-sht
+  name: FLY-SHT36 and SHT42
+  summary: Small CAN tool head boards for the back of a NEMA 14 or NEMA 17 extruder motor.
+  released: '2022-03-28'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Processor
+    value: 'FLY-SHT36: STM32F072; FLY-SHT36 V2: STM32F072; FLY-SHT36 V3: RP2040; FLY-SHT36 LIS3DH: RP2040; FLY-SHT36 PRO:
+      RP2040; FLY-SHT42: STM32F072'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-SHT36: 1 drivers, 1 heaters plus bed (none), 2 temperature inputs, 2 fans; FLY-SHT36 V2: 1 drivers, 1 heaters
+      plus bed (none), 1 temperature inputs, 2 fans; FLY-SHT36 V3: 1 drivers, 2 heaters plus bed (none), 1 temperature inputs,
+      2 fans; FLY-SHT36 LIS3DH: 1 drivers, 1 heaters plus bed (none), 1 temperature inputs, 2 fans; FLY-SHT36 PRO: 1 drivers,
+      1 heaters plus bed (none), 1 temperature inputs, 2 fans; FLY-SHT42: 1 drivers, 1 heaters plus bed (none), 1 temperature
+      inputs, 2 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-SHT36: CANBUS, USB; FLY-SHT36 V2: CANBUS, USB; FLY-SHT36 V3: CANBUS, RS232; FLY-SHT36 LIS3DH: CANBUS, USB;
+      FLY-SHT36 PRO: CANBUS, USB; FLY-SHT42: CANBUS, USB'
+    sources:
+    - mellow-index
+  - label: Drivers
+    value: TMC2209; TMC5160 on the SHT36 Pro
+    sources:
+    - mellow-index
+  - label: Versions
+    value: SHT36 (replaced by SHT36 V2), V2, V3, LIS3DH, Pro; SHT42
+    sources:
+    - gh-klipper-can-toolboards
+    - mellow-index
+  open: full
+  files:
+  - title: 'GitHub: Mellow-3D/Klipper-CAN-Toolboards'
+    url: https://github.com/Mellow-3D/Klipper-CAN-Toolboards
+    note: Altium board and schematic files, and PDF.
+  note: The repository has Altium files for the SHT42; SHT36 boards are PDF only.
+  sources:
+  - gh-klipper-can-toolboards
+  - mellow-index
+- id: fly-tool-lite
+  name: FLY-Tool-Lite
+  summary: A lower-cost RP2040 tool head board.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the maker's list read on this day.
+  facts:
+  - label: Processor
+    value: 'FLY-Tool-Lite: RP2040'
+    sources:
+    - mellow-index
+  - label: Outputs
+    value: 'FLY-Tool-Lite: 1 drivers, 1 heaters plus bed (none), 1 temperature inputs, 2 fans'
+    sources:
+    - mellow-index
+  - label: Connectors
+    value: 'FLY-Tool-Lite: CANBUS, RS232, USB'
+    sources:
+    - mellow-index
+  open: unknown
+  sources:
+  - mellow-index
+- id: fly-rrf-36
+  name: FLY-RRF-36
+  summary: A tool head board for RepRapFirmware over CAN.
+  released: '2023-06-14'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Firmware
+    value: RepRapFirmware
+    sources:
+    - gh-fly-rrf-36
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-RRF-36'
+    url: https://github.com/Mellow-3D/Fly-RRF-36
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-rrf-36
+- id: fly-puppet
+  name: FLY-Puppet
+  summary: A small Klipper add-on board.
+  released: '2023-02-14'
+  released_note: Date the first GitHub repository of this line was made.
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/Fly-Puppet'
+    url: https://github.com/Mellow-3D/Fly-Puppet
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-fly-puppet
+- id: fly-erb
+  name: Fly-EasyERCFbrd
+  summary: A control board for the Enraged Rabbit multi-material unit.
+  released: '2023-01-25'
+  released_note: Date the first GitHub repository of this line was made.
+  open: partial
+  files:
+  - title: 'GitHub: Mellow-3D/EasyERCFbrd'
+    url: https://github.com/Mellow-3D/EasyERCFbrd
+    note: Circuit diagram as PDF.
+  sources:
+  - gh-easyercfbrd
+- id: fly-minab
+  name: MiniAB hub board
+  summary: A hub board that mounts on a NEMA 14 extruder motor, under a Creative Commons licence.
+  released: '2022-02-17'
+  released_note: Date the first GitHub repository of this line was made.
+  facts:
+  - label: Source of the circuit
+    value: The README names Christoph Müller's Voron 0 pancake board
+    sources:
+    - gh-miniab-board
+  open: full
+  licence: CC-BY-SA-4.0
+  files:
+  - title: 'GitHub: Mellow-3D/MiniAB-Board'
+    url: https://github.com/Mellow-3D/MiniAB-Board
+    note: Altium board and schematic files, and PDF.
+  sources:
+  - gh-miniab-board
+- id: fly-adxl345
+  name: FLY ADXL345 board
+  summary: An accelerometer board that fits behind a NEMA 14 motor, for Klipper.
+  released: '2022-05-18'
+  released_note: Date the first GitHub repository of this line was made.
+  open: full
+  licence: Apache-2.0
+  files:
+  - title: 'GitHub: Mellow-3D/FLY-ADXL345-board'
+    url: https://github.com/Mellow-3D/FLY-ADXL345-board
+    note: Altium board and schematic files, and PDF.
+  sources:
+  - gh-fly-adxl345-board
+- id: fly-pi
+  name: FLY-Pi, Pi V2 and Pi V3
+  summary: Raspberry Pi style host computers with a 12 to 24 V input.
+  released: '2022-09-06'
+  released_note: Date the GitHub repository was made.
+  facts:
+  - label: Processor
+    value: 'Pi and V2: Allwinner H5, 1 GB; V3: Allwinner H618, 1 GB'
+    sources:
+    - mellow-hosts
+  - label: Power
+    value: 12 to 24 V; V3 also USB-C 5 V
+    sources:
+    - mellow-hosts
+  - label: System
+    value: FlyOS-FAST
+    sources:
+    - mellow-hosts
+  open: unknown
+  files:
+  - title: 'GitHub: Mellow-3D/FLY--'
+    url: https://github.com/Mellow-3D/FLY--
+    note: README with links.
+  sources:
+  - mellow-hosts
+  - gh-fly
+- id: fly-pi-lite
+  name: FLY-Pi-lite 2 and 2.1
+  summary: Smaller host computers with Wi-Fi.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the maker's list read on this day.
+  facts:
+  - label: Processor
+    value: Allwinner H3, 512 MB
+    sources:
+    - mellow-hosts
+  open: unknown
+  sources:
+  - mellow-hosts
+- id: fly-cm4
+  name: FLY-CM4
+  summary: A carrier board for a Raspberry Pi CM4.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the maker's list read on this day.
+  facts:
+  - label: Power
+    value: 12 to 24 V
+    sources:
+    - mellow-hosts
+  open: unknown
+  sources:
+  - mellow-hosts
+- id: fly-mini-pad
+  name: FLY-MINI-Pad
+  summary: A host computer with a 3.5 inch screen.
+  known_by: '2026-12-25'
+  released_note: No dated source was found. It is in the maker's list read on this day.
+  facts:
+  - label: Processor
+    value: Allwinner H3, 512 MB
+    sources:
+    - mellow-hosts
+  open: unknown
+  sources:
+  - mellow-hosts
+sources:
+- id: marlin-boards
+  title: 'Marlin firmware: board list (boards.h) and pin files'
+  url: https://github.com/MarlinFirmware/Marlin/blob/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: community
+  note: Read 2026-12-25.
+- id: mellow-index
+  title: 'Mellow: data list of current FLY boards (boards_index.json)'
+  url: https://mellow.klipper.cn/klipper-config-generator/boards_index.json
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mellow-hosts
+  title: 'Mellow: host computer data page'
+  url: https://mellow.klipper.cn/ai/hosts.md
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-flyf407zg
+  title: 'GitHub: Mellow-3D/FLYF407ZG, README, file list and dates'
+  url: https://github.com/Mellow-3D/FLYF407ZG
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-mini
+  title: 'GitHub: Mellow-3D/FLY-MINI, README, file list and dates'
+  url: https://github.com/Mellow-3D/FLY-MINI
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-cdy
+  title: 'GitHub: Mellow-3D/FLY-CDY, README, file list and dates'
+  url: https://github.com/Mellow-3D/FLY-CDY
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-cdyv2
+  title: 'GitHub: Mellow-3D/Fly-CDYv2, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-CDYv2
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-cdyv3
+  title: 'GitHub: Mellow-3D/Fly-CDYv3, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-CDYv3
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-rrf-e3
+  title: 'GitHub: Mellow-3D/FLY-RRF-E3, README, file list and dates'
+  url: https://github.com/Mellow-3D/FLY-RRF-E3
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-e3-pro
+  title: 'GitHub: Mellow-3D/Fly-E3-Pro, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-E3-Pro
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-e3-pro-v2
+  title: 'GitHub: Mellow-3D/Fly-E3-Pro-v2, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-E3-Pro-v2
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-e3-pro-v3
+  title: 'GitHub: Mellow-3D/Fly-E3-Pro-v3, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-E3-Pro-v3
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-e3-v2
+  title: 'GitHub: Mellow-3D/fly-e3-v2, README, file list and dates'
+  url: https://github.com/Mellow-3D/fly-e3-v2
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-gemini-v1
+  title: 'GitHub: Mellow-3D/Fly-Gemini-V1, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-Gemini-V1
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-gemini-v1-1
+  title: 'GitHub: Mellow-3D/Fly-Gemini-V1.1, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-Gemini-V1.1
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-gemini-v2
+  title: 'GitHub: Mellow-3D/Fly-Gemini-V2, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-Gemini-V2
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-gemini-v3
+  title: 'GitHub: Mellow-3D/Fly-Gemini-V3, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-Gemini-V3
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-super8
+  title: 'GitHub: Mellow-3D/Fly-Super8, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-Super8
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-super8pro
+  title: 'GitHub: Mellow-3D/Fly-Super8Pro, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-Super8Pro
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-super5pro
+  title: 'GitHub: Mellow-3D/Fly-Super5Pro, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-Super5Pro
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mellow-c8
+  title: 'Mellow: FLY-C8 product page'
+  url: https://mellow.klipper.cn/docs/ProductDoc/MainBoard/fly-c/fly-c8/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-c8
+  title: 'GitHub: Mellow-3D/Fly-C8, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-C8
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: mellow-d5
+  title: 'Mellow: FLY-D5 product page'
+  url: https://mellow.klipper.cn/docs/ProductDoc/MainBoard/fly-d/fly-d5/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-d5
+  title: 'GitHub: Mellow-3D/Fly-D5, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-D5
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-d5p
+  title: 'GitHub: Mellow-3D/Fly-D5P, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-D5P
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-rfpmex
+  title: 'GitHub: Mellow-3D/Fly-RFPMEX, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-RFPMEX
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-sb2040
+  title: 'GitHub: Mellow-3D/Fly-SB2040, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-SB2040
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-klipper-can-toolboards
+  title: 'GitHub: Mellow-3D/Klipper-CAN-Toolboards, README, file list and dates'
+  url: https://github.com/Mellow-3D/Klipper-CAN-Toolboards
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-rrf-36
+  title: 'GitHub: Mellow-3D/Fly-RRF-36, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-RRF-36
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-puppet
+  title: 'GitHub: Mellow-3D/Fly-Puppet, README, file list and dates'
+  url: https://github.com/Mellow-3D/Fly-Puppet
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-easyercfbrd
+  title: 'GitHub: Mellow-3D/EasyERCFbrd, README, file list and dates'
+  url: https://github.com/Mellow-3D/EasyERCFbrd
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-miniab-board
+  title: 'GitHub: Mellow-3D/MiniAB-Board, README, file list and dates'
+  url: https://github.com/Mellow-3D/MiniAB-Board
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly-adxl345-board
+  title: 'GitHub: Mellow-3D/FLY-ADXL345-board, README, file list and dates'
+  url: https://github.com/Mellow-3D/FLY-ADXL345-board
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: gh-fly
+  title: 'GitHub: Mellow-3D/FLY--, README, file list and dates'
+  url: https://github.com/Mellow-3D/FLY--
+  kind: manufacturer
+  note: Read 2026-12-25.

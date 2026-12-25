@@ -15,15 +15,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { ROOT, loadAll, loadParts, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
+import { ROOT, loadAll, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
 import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
+import { loadDesigns } from './lib/designs.mjs';
+import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL } from './lib/badges.mjs';
 
 export const API_VERSION = 1;
 const SOLIDCRAFT_APP = 'https://docs.solidcraft.io/app/';
 
 const env = (k, d = '') => (process.env[k] || d).replace(/\/+$/, '');
 
-export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true } = {}) {
+export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true, designs = loadDesigns() } = {}) {
   const allKeys = new Set(brands.flatMap((b) => b.machines.map((m) => `${b.id}/${m.id}`)));
   const fields = readYaml(path.join(ROOT, 'schema', 'fields.yaml'));
   const generated = new Date().toISOString();
@@ -79,6 +81,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
           machine: key,
           download,
           download_url: download ? absolute(download) : (f.storage || []).find((s) => s.type === 'release' || s.type === 'ia' || (s.type === 'git-mirror' && s.url?.includes('/raw/')))?.url || null,
+          badge: fileBadge(f, bd),
         };
         allFiles.push(file);
         return file;
@@ -95,11 +98,15 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
           const abs = path.join(m.dir, file);
           const download = addAsset(abs);
           const url = absolute(download);
-          const out = { ...v, official: isOfficial(v, files), checked: v.checked || null, download, open_url: url ? `${SOLIDCRAFT_APP}?open=${encodeURIComponent(url)}` : null, embed_url: url ? `${SOLIDCRAFT_APP}?embed&open=${encodeURIComponent(url)}` : null };
+          const out = { ...v, official: isOfficial(v, files), checked: v.checked || null, download, size: fs.statSync(abs).size, open_url: url ? `${SOLIDCRAFT_APP}?open=${encodeURIComponent(url)}` : null, embed_url: url ? `${SOLIDCRAFT_APP}?embed&open=${encodeURIComponent(url)}` : null };
           // Rendered next to the .sc by tools/render-cad.mjs.
           const made = (ext) => abs.replace(/\.sc$/, `.${ext}`);
           if (fs.existsSync(made('png'))) out.preview = addAsset(made('png'));
-          if (fs.existsSync(made('step'))) out.exports = { step: addAsset(made('step')) };
+          if (fs.existsSync(made('step'))) {
+            out.exports = { step: addAsset(made('step')) };
+            out.step_size = fs.statSync(made('step')).size;
+          }
+          out.badge = versionBadge(out);
           return out;
         });
         // The first version is the main one; its links are also on the model itself.
@@ -267,12 +274,17 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   put('software.json', { api_version: API_VERSION, generated, groups: software.groups, projects: software.projects });
   const names = new Map(machineSummaries.map((m) => [m.key, m.full_name]));
   const partKeys = new Set(partFiles.flatMap((f) => f.data.parts.map((p) => `${f.kind}/${f.maker}/${p.id}`)));
+  const brandOf = new Map(brands.map((b) => [b.id, b.data]));
+  const designsOf = (key) => (designs?.designs || []).filter((d) => d.parts.includes(key)).map((d) => designDoc(d, designs));
   const parts = partFiles.flatMap((f) => f.data.parts.map((p) => ({
     kind: f.kind, key: `${f.kind}/${f.maker}/${p.id}`, name: p.name, maker: f.data.maker, aliases: p.aliases || [], designer: p.designer || null, summary: p.summary,
     released: p.released || null, known_by: p.released ? null : p.known_by || null, released_note: p.released_note || null, ended: p.ended || null, year: Number((p.released || p.known_by || '').slice(0, 4)) || null,
-    based_on: (p.based_on || []).map((b) => ({ name: b.name, part: partKeys.has(`${f.kind}/${b.part}`) ? `${f.kind}/${b.part}` : null, note: b.note || null })),
-    led_to: partFiles.filter((x) => x.kind === f.kind).flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part === `${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
-    facts: (p.facts || []).map(({ label, value }) => ({ label, value })), open: p.open || null, licence: p.licence || null, files: p.files || [],
+    based_on: (p.based_on || []).map((b) => ({ name: b.name, part: b.part && partKeys.has(partRef(f.kind, b.part)) ? partRef(f.kind, b.part) : null, note: b.note || null })),
+    led_to: partFiles.flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part && partRef(x.kind, b.part) === `${f.kind}/${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
+    facts: (p.facts || []).map(({ label, value }) => ({ label, value })), open: p.open || null, licence: p.licence || null, files: (p.files || []).map((x) => ({ ...x, badge: fromMaker(x.url, brandOf.get(f.maker)) ? OFFICIAL : null })),
+    designs: designsOf(`${f.kind}/${f.maker}/${p.id}`),
+    group: p.group || null, software: p.software || [],
+    picture: partPhoto(f.kind, f.maker, p.id) ? addAsset(partPhoto(f.kind, f.maker, p.id)) : null,
     used_in: (p.used_in || []).map((m) => (names.has(m) ? { name: names.get(m), machine: m } : { name: m, machine: null })),
     note: p.note || null, edit_url: editUrl(f.file),
     sources: [...new Set(p.sources)].map((id) => f.data.sources.find((s) => s.id === id)).filter(Boolean).map((s) => ({ title: s.title, ...(s.url ? { url: s.url } : {}) })),
@@ -346,6 +358,20 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     ],
   });
   return { files: out.files, assets };
+}
+
+// One design of a board, with every path made into a full address.
+function designDoc(d, { base, repo }) {
+  const url = (p) => (p ? base + p.split('/').map(encodeURIComponent).join('/') : null);
+  const sizes = new Map(d.files.map((f) => [f.path, f.size ?? null]));
+  const at = (p) => (p ? { url: url(p), name: p.split('/').at(-1), size: sizes.get(p) ?? null } : null);
+  return {
+    id: d.id, title: d.title, rev: d.rev || '', licence: d.licence, credit: d.credit, source_url: d.source_url, format: d.format, route: d.route, native: d.native,
+    colour: d.colour || null, colour_known: Boolean(d.colour_known), components: d.components ?? null, placeholders: d.placeholders,
+    picture: d.placeholders === 0 ? url(d.picture) : null, model: d.placeholders === 0 ? url(d.model) : null, model_size: d.placeholders === 0 ? d.model_size ?? null : null,
+    board: at(d.board), schematics: (d.schematics || []).map(at), repo,
+    files: d.files.map((f) => ({ path: f.path, url: url(f.path), kind: f.kind, label: f.label, size: f.size ?? null, badge: designBadge(f, d) })),
+  };
 }
 
 function yearOf(fact) {

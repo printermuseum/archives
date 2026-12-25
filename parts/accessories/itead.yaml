@@ -1,0 +1,43 @@
+maker: ITEAD Studio
+parts:
+- id: nextion
+  name: Nextion display
+  group: displays
+  summary: A touch screen with its own controller, driven over one serial port. Printer projects and some makers
+    use it or its TJC sibling.
+  known_by: '2015-07-26'
+  facts:
+  - label: Sizes
+    value: 2.4 to 7 inch, resistive touch
+    sources:
+    - nextion-2015
+  - label: Connection
+    value: One serial port
+    sources:
+    - nextion-2015
+  - label: Printer use
+    value: TJC panel in the Neptune 3 and 4, driven from Klipper
+    sources:
+    - neptune-connector
+  software:
+  - name: display_connector
+    url: https://github.com/OpenNeptune3D/display_connector
+    by: community
+    state: works
+    note: Klipper and Moonraker to TJC or Nextion screens. Last change 2026-11-19, 4 open issues (seen 2026-12-25).
+  note: A general-purpose display, not made for printers.
+  sources:
+  - nextion-2015
+  - neptune-connector
+sources:
+- id: nextion-2015
+  title: nextion.itead.cc (archived 2015-07-26)
+  url: https://web.archive.org/web/20150726000207/http://nextion.itead.cc:80/
+  kind: manufacturer
+  date: '2015-07-26'
+  note: Read 2026-12-25.
+- id: neptune-connector
+  title: OpenNeptune3D/display_connector README
+  url: https://raw.githubusercontent.com/OpenNeptune3D/display_connector/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.

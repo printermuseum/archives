@@ -1,0 +1,74 @@
+maker: Cartographer3D
+parts:
+- id: cartographer
+  name: Cartographer probe
+  group: probes
+  summary: An eddy current bed probe for Klipper, with an open version called OpenBedScanner.
+  known_by: '2023-10-21'
+  released_note: Date the Klipper repository was created.
+  facts:
+  - label: Sensing
+    value: Eddy current induction
+    sources:
+    - carto-home
+  - label: Price
+    value: US$34.99 sale, US$49.99 regular, October 2023
+    sources:
+    - carto-home
+  - label: Open version
+    value: Gerbers, schematics, firmware and EasyEDA files
+    sources:
+    - obs-readme
+  open: partial
+  licence: GPL-3.0 (plugins and OpenBedScanner)
+  files:
+  - title: Cartographer documentation
+    url: https://docs.cartographer3d.com/
+  software:
+  - name: cartographer3d-plugin
+    url: https://github.com/Cartographer3D/cartographer3d-plugin
+    by: maker
+    state: works
+    note: Last change 2026-12-10, 24 open issues (seen 2026-12-25).
+  - name: cartographer-klipper
+    url: https://github.com/Cartographer3D/cartographer-klipper
+    by: maker
+    state: works
+    note: Last change 2026-03-19, 27 open issues (seen 2026-12-25).
+  - name: cartographer_firmware
+    url: https://github.com/Cartographer3D/cartographer_firmware
+    by: maker
+    state: works
+    note: Last change 2026-12-10, 4 open issues (seen 2026-12-25).
+  - name: OpenBedScanner
+    url: https://github.com/Cartographer3D/OpenBedScanner
+    by: maker
+    state: old
+    note: Last change 2024-07-16, 1 open issues (seen 2026-12-25).
+  - name: Cartographer3DMacro
+    url: https://github.com/ZeroDotCMD/Cartographer3DMacro
+    by: community
+    state: old
+    note: Calibration macros. Last change 2024-11-26, 0 open issues (seen 2026-12-25).
+  sources:
+  - carto-home
+  - carto-repo
+  - obs-readme
+sources:
+- id: carto-home
+  title: cartographer3d.com (archived 2023-10-22)
+  url: https://web.archive.org/web/20231022121129/https://cartographer3d.com/
+  kind: manufacturer
+  date: '2023-10-22'
+  note: Read 2026-12-25.
+- id: obs-readme
+  title: OpenBedScanner README
+  url: https://raw.githubusercontent.com/Cartographer3D/OpenBedScanner/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: carto-repo
+  title: 'GitHub: Cartographer3D/cartographer-klipper'
+  url: https://github.com/Cartographer3D/cartographer-klipper
+  kind: source-code
+  date: '2023-10-21'
+  note: The date is the day the repository was created. Read 2026-12-25.
