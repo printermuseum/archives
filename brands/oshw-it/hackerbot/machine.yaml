@@ -1,0 +1,188 @@
+id: hackerbot
+brand: oshw-it
+name: HackerBot
+tagline: A 25 kg Italian printer in aluminium, 2013
+summary: A heavy printer in aluminium profile from Italy, open source and sold in the makers' own shop. The head runs on
+  crossed rods, like on the Ultimaker. The printer has closed walls of polycarbonate and acrylic. Version 2 has a Raspberry
+  Pi for use over the network. Large motor drivers were an option.
+variants:
+- id: v1-0
+  name: v1.0
+  differences: First release, 1 October 2013.
+  sources:
+  - github
+- id: v1-3
+  name: v1.3
+  differences: 2 January 2014. Larger than before.
+  sources:
+  - github
+- id: v2-0
+  name: v2.0
+  differences: Spring 2015. New profiles, head and extruder came just before it, in v1.5.
+  sources:
+  - github
+- id: v2-1
+  name: v2.1
+  differences: 20 December 2015. Aluminium in place of many printed parts.
+  sources:
+  - github
+- id: v2-2
+  name: v2.2
+  differences: 26 January 2016. New aluminium extruder.
+  sources:
+  - github
+released:
+  value: 2013-10
+  display: 1 October 2013, v1.0
+  confidence: sourced
+  sources:
+  - github
+price:
+  value: 2155.2
+  display: €2,155.20 with tax, April 2015
+  confidence: sourced
+  sources:
+  - shop
+  note: Version 2 with the options that the page shows first.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on X and Y on crossed rods, after the Ultimaker. The bed moves on one screw.
+frame: 30 × 30 mm aluminium profile with machined plates
+key_facts:
+- value: 300 × 200 × 200
+  label: build volume, mm
+- value: 25 kg
+  label: weight, about
+- value: v2.2
+  label: last version
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-SA. Files: github.com/OSHW/HackerBot.'
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 200
+      z: 200
+    display: 300 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - github
+    - wiki
+    note: With the heated bed.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - github
+  nozzle:
+    value: 0.25 to 0.8 mm
+    confidence: sourced
+    sources:
+    - shop
+    note: The buyer chose.
+  filament:
+    value: 1.75 or 3 mm
+    confidence: sourced
+    sources:
+    - shop
+    note: The buyer chose.
+  extruder:
+    value: Bowden; a second one can be added
+    confidence: sourced
+    sources:
+    - wiki-extruder
+    - github
+  hotend:
+    value: E3D
+    confidence: sourced
+    sources:
+    - github
+  connectivity:
+    value: OctoPrint over WiFi, or display with SD card
+    confidence: sourced
+    sources:
+    - github
+  weight:
+    confidence: disputed
+    values:
+    - value: About 25 kg
+      sources:
+      - wiki
+    - value: About 26 kg
+      sources:
+      - github
+  footprint:
+    value: 510 × 510 × 650 mm
+    confidence: sourced
+    sources:
+    - github
+electronics:
+  mainboard:
+    value: RUMBA or Megatronics V3
+    confidence: sourced
+    sources:
+    - wiki-electronics
+  drivers:
+    value: DRV8825; DQ542 as an option
+    confidence: sourced
+    sources:
+    - wiki-electronics
+    - shop
+  motion:
+    value: NEMA 17 motors, GT2 belts, one 12 mm trapezoid screw on Z
+    confidence: sourced
+    sources:
+    - wiki-bom
+model:
+  status: wanted
+  note: The makers' SolidWorks assembly is in the repository.
+sources:
+- id: github
+  title: 'GitHub: OSHW/HackerBot'
+  url: https://github.com/OSHW/HackerBot/tree/36870c0daf4b8dd987325485dc842418ab759400
+  kind: source-code
+  date: '2016-05-20'
+  note: Commit 36870c0. README and file list. Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: HackerBot'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/HackerBot.md
+  kind: community
+  date: '2016-02-04'
+  note: Our copy, revision 171462. Written by the makers. Read 25 December 2026.
+- id: shop
+  title: 'OpenSourceHardware.it: HackerBot v2 (archived 26 April 2015)'
+  url: https://web.archive.org/web/20150426213543/http://opensourcehardware.it:80/en/61-hackerbot.html
+  kind: manufacturer
+  date: '2015-04-26'
+  note: Read 25 December 2026.
+- id: about
+  title: 'HackerBot.org: about (archived 6 April 2014)'
+  url: https://web.archive.org/web/20140406185620/http://hackerbot.org/about.html
+  kind: manufacturer
+  date: '2014-04-06'
+  note: Read 25 December 2026.
+- id: wiki-bom
+  title: 'RepRap wiki: HackerBot BOM'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/HackerBot_BOM.md
+  kind: community
+  date: '2015-10-23'
+  note: Our copy, revision 156052. Read 25 December 2026.
+- id: wiki-electronics
+  title: 'RepRap wiki: HackerBot electronics'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/HackerBot_electronics.md
+  kind: community
+  date: '2016-06-20'
+  note: Our copy, revision 175721. Read 25 December 2026.
+- id: wiki-z
+  title: 'RepRap wiki: HackerBot Z system'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/HackerBot_Z_system.md
+  kind: community
+  date: '2016-05-22'
+  note: Our copy, revision 175201. Read 25 December 2026.
+- id: wiki-extruder
+  title: 'RepRap wiki: HackerBot extruder'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/HackerBot_extruder.md
+  kind: community
+  date: '2016-05-22'
+  note: Our copy, revision 175208. Read 25 December 2026.

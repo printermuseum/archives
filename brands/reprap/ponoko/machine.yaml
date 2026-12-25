@@ -1,0 +1,103 @@
+id: ponoko
+brand: reprap
+name: Ponoko
+aliases:
+- Ponoko RepRap
+- Acrylic RepRap
+tagline: A Darwin in laser-cut acrylic, 2008
+summary: A RepRap Darwin whose printed parts were redrawn as laser-cut acrylic. Vik Olliver put the design on Ponoko, a
+  service that cuts sheets to order, in September 2008. Version 1.0 followed in October. It uses the motors and electronics
+  of the Darwin. Ball chain takes the place of belts, and two extruders can be swapped by hand.
+variants:
+- id: v1-0
+  name: V1.0
+  differences: Listed on 19 October 2008.
+  sources:
+  - ponoko-v1
+- id: v1-1
+  name: V1.1
+  differences: Listed on 1 November 2008. The bed is MDF, which made it US$15 cheaper.
+  sources:
+  - ponoko-v1-1
+released:
+  value: '2008-10-19'
+  display: 19 October 2008
+  confidence: sourced
+  sources:
+  - ponoko-v1
+  note: Version 1.0. A prototype was listed on 9 September 2008.
+price:
+  confidence: needs-source
+  note: Looked at three Ponoko pages. Their text says that V1.1 is US$15 cheaper than V1.0 and gives no full sum.
+kinematics: cartesian-bed-z
+frame: Laser-cut acrylic of 3, 4.5 and 8 mm on M8 or 5/16 inch rods
+key_facts:
+- value: 8 mm
+  label: thickest acrylic sheet
+- value: '2'
+  label: extruders, swapped by hand
+- value: ball chain
+  label: in place of belts
+flags:
+  open_hardware: full
+  open_hardware_note: CC BY-SA on Ponoko; GPL on the wiki.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at the wiki page and the three Ponoko pages.
+  bed:
+    value: Acrylic; MDF from V1.1
+    confidence: sourced
+    sources:
+    - ponoko-v1
+    - ponoko-v1-1
+  extruder:
+    value: Two, swapped by hand
+    confidence: sourced
+    sources:
+    - ponoko-v1
+electronics:
+  mainboard:
+    value: RepRap Generation 2 electronics, as on the Darwin
+    confidence: sourced
+    sources:
+    - wiki
+  motion:
+    value: NEMA 17 or NEMA 23 motors, ball chain, laser-cut bearing races
+    confidence: sourced
+    sources:
+    - ponoko-v1
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: RepRap Darwin
+  machine: reprap/darwin
+  note: The wiki also says that it is close to the laser-cut design of Bits from Bytes.
+  sources:
+  - wiki
+sources:
+- id: ponoko-v1
+  title: 'Ponoko: free acrylic RepRap kit V1.0 (archived 27 February 2009)'
+  url: https://web.archive.org/web/20090227075705/http://www.ponoko.com:80/showroom/reprap/free-acrylic-reprap-kit-v1-0--2042
+  kind: listing
+  date: '2009-02-27'
+  note: Read 25 December 2026.
+- id: ponoko-v1-1
+  title: 'Ponoko: free acrylic RepRap V1.1 (archived 26 February 2009)'
+  url: https://web.archive.org/web/20090226030642/http://www.ponoko.com:80/showroom/reprap/free-acrylic-reprap-v1-1--2083
+  kind: listing
+  date: '2009-02-26'
+  note: Read 25 December 2026.
+- id: ponoko-design
+  title: 'Ponoko: acrylic RepRap design (archived 24 September 2008)'
+  url: https://web.archive.org/web/20080924123319/http://www.ponoko.com:80/showroom/reprap/acrylic-reprap-design-1853
+  kind: listing
+  date: '2008-09-24'
+  note: Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: PonokoRepRap'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/PonokoRepRap.md
+  kind: community
+  date: '2013-09-13'
+  note: Our copy, revision 106191. Read 25 December 2026.

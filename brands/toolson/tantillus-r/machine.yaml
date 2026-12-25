@@ -1,0 +1,194 @@
+id: tantillus-r
+brand: toolson
+name: Tantillus R
+aliases:
+- Tantillus Reborn
+tagline: The Tantillus redrawn with modern parts, 2018
+summary: A new version of Sublime's Tantillus by two German makers, Toolson and Protoprinter, begun in November 2017 and
+  released on 13 May 2018. It keeps the small box and the fishing line on X and Y. New are a belt on Z in place of a threaded
+  rod, a heated bed, quiet stepper drivers and fans that stay still while the head moves.
+released:
+  value: '2018-05-13'
+  display: 13 May 2018, files and guide released
+  confidence: sourced
+  sources:
+  - wiki
+price:
+  value: 490
+  display: About €490 in parts
+  confidence: sourced
+  sources:
+  - faq
+  note: With every option. About €440 without the Raspberry Pi, and €70 to €80 less for people who cut and print the parts
+    themselves. No kit price was found.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on crossed rods at the top. The bed moves up and down.
+frame: Box of 5 mm laser-cut acrylic
+key_facts:
+- value: 100 × 100 × 100
+  label: build volume, mm
+- value: 220 × 220 × 300
+  label: outside, mm
+- value: €490
+  label: parts, with every option
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3. Files: github.com/toolson/Tantillus_R.'
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 100
+    display: 100 × 100 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+  bed:
+    value: Heated, 100 × 100 × 2 mm, 106 W
+    confidence: sourced
+    sources:
+    - bom
+  bed_levelling:
+    value: By hand; the firmware has the probe switched off
+    confidence: sourced
+    sources:
+    - github
+  nozzle:
+    value: 0.2, 0.3 or 0.5 mm airbrush nozzles
+    confidence: sourced
+    sources:
+    - hotend
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - extruder
+  extruder:
+    value: Printed, inside the case, with a Bowden tube and an MK7 drive gear; no gearing
+    confidence: sourced
+    sources:
+    - extruder
+    - wiki
+  hotend:
+    value: Merlin
+    confidence: sourced
+    sources:
+    - wiki
+    - hotend
+    note: Cooled by the fixed fans.
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - hotend
+  homing:
+    value: Magnets and Hall sensors on all three axes
+    confidence: sourced
+    sources:
+    - bom
+  footprint:
+    value: 220 × 220 × 300 mm
+    confidence: sourced
+    sources:
+    - wiki
+electronics:
+  mainboard:
+    value: MKS Gen V1.4
+    confidence: sourced
+    sources:
+    - bom
+    - electronics
+  drivers:
+    value: stepstick
+    display: TMC2208 StepSticks
+    confidence: sourced
+    sources:
+    - bom
+    - electronics
+    note: TMC2100 and TMC2130 are also described.
+  motion:
+    value: Fishing line on X and Y, belt on Z
+    confidence: sourced
+    sources:
+    - wiki
+  display:
+    value: 2004 character LCD with SD slot
+    confidence: sourced
+    sources:
+    - bom
+  psu:
+    value: 24 V, 150 W laptop supply
+    confidence: sourced
+    sources:
+    - bom
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    version: 1.0.1
+    confidence: sourced
+    sources:
+    - github
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Tantillus by Sublime
+  machine: sublime/tantillus
+  sources:
+  - wiki
+  - intro
+sources:
+- id: wiki
+  title: 'RepRap wiki: Tantillus R'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Tantillus_R.md
+  kind: community
+  date: '2018-05-21'
+  note: Our copy, revision 182461. Written by the designer. Read 25 December 2026.
+- id: intro
+  title: 'Toolson''s blog: Tantillus R, introduction'
+  url: https://web.archive.org/web/20191016110021/https://scheuten.me/?page_id=1988
+  kind: manufacturer
+  date: '2019-10-16'
+  note: Read 25 December 2026.
+- id: faq
+  title: 'Toolson''s blog: Tantillus R, FAQ'
+  url: https://web.archive.org/web/20191016105822/https://scheuten.me/?page_id=2064
+  kind: manufacturer
+  date: '2019-10-16'
+  note: Read 25 December 2026.
+- id: bom
+  title: 'Toolson''s blog: Tantillus R, parts list'
+  url: https://web.archive.org/web/20201025111516/https://scheuten.me/?page_id=2067
+  kind: manufacturer
+  date: '2020-10-25'
+  note: Read 25 December 2026.
+- id: electronics
+  title: 'Toolson''s blog: Tantillus R, electronics'
+  url: https://web.archive.org/web/20201025102554/https://scheuten.me/?page_id=2023
+  kind: manufacturer
+  date: '2020-10-25'
+  note: Read 25 December 2026.
+- id: hotend
+  title: 'Toolson''s blog: Tantillus R, hot end'
+  url: https://web.archive.org/web/20201025101312/https://scheuten.me/?page_id=2013
+  kind: manufacturer
+  date: '2020-10-25'
+  note: Read 25 December 2026.
+- id: extruder
+  title: 'Toolson''s blog: Tantillus R, extruder'
+  url: https://web.archive.org/web/20201025104346/https://scheuten.me/?page_id=2051
+  kind: manufacturer
+  date: '2020-10-25'
+  note: Read 25 December 2026.
+- id: github
+  title: 'GitHub: toolson/Tantillus_R'
+  url: https://github.com/toolson/Tantillus_R/tree/16c7ac090b3fbad9d1010fbed9bf2cf3362a0956
+  kind: source-code
+  date: '2019-10-12'
+  note: Commit 16c7ac0. Repetier settings in firmware/Repetier 1.0.1/Configuration.h. Read 25 December 2026.

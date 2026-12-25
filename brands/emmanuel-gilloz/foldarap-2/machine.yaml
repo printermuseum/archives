@@ -1,0 +1,312 @@
+id: foldarap-2
+brand: emmanuel-gilloz
+name: FoldaRap 2
+aliases:
+- FoldaRap 2.0
+- FoldaRap 2.1
+- FoldaRap 2.2
+- FoldaRap 2.5
+- FoldaRap 2.6
+tagline: Open Edge's folding kit, 2014 to 2017
+summary: The second FoldaRap. The head now slides on the aluminium frame itself, on a printed PLA carriage, which saves
+  two smooth rods and three bearings. Emmanuel Gilloz's company Open Edge sold it as a kit and ready built, first as 2.1
+  and from July 2015 as 2.5. Version 2.6 was the last of the line.
+variants:
+- id: built-21
+  name: 2.1, built
+  differences: Sold ready built by Open Edge for €1,000 before tax in December 2014. The page gives 4.3 kg and 29 printed
+    parts.
+  sources:
+  - shop-21
+- id: kit-21
+  name: 2.1 kit
+  differences: €465 without printed parts and €554 with them, before tax, in March 2015.
+  sources:
+  - kit-21
+- id: v2-5
+  name: '2.5'
+  differences: From July 2015. A NEMA 17 motor on the extruder in place of a NEMA 14, a small blower on the print, the same
+    feet front and rear, and a new manual. Same price as the 2.1 kit at first; €495 to €575 by June 2016.
+  sources:
+  - new-25
+  - wiki
+  - shop-25
+  - shop-2016
+- id: v2-6
+  name: '2.6'
+  differences: The repository calls it the latest stable release. Its settings limit all three axes to 140 mm. The manual
+    says about 12 hours to build.
+  sources:
+  - firmware-26
+  - wiki-build26
+released:
+  value: '2014'
+  display: On sale by December 2014
+  confidence: sourced
+  sources:
+  - shop-21
+  note: The wiki has a build manual for version 2 from November 2013. No source was found for the day the first 2.0 or 2.1
+    was sold.
+discontinued:
+  confidence: needs-source
+  note: Open Edge still showed the model in May 2017. The designer then released 3.0 as a design without kits. No end date
+    was found.
+price:
+  value: 554
+  display: €554 for the full kit, before tax (2.1, 2015)
+  confidence: sourced
+  sources:
+  - kit-21
+  note: €465 without the printed parts.
+predecessor: foldarap
+successor: foldarap-3
+kinematics: cartesian-bed-y
+kinematics_note: The bed moves front to back. The head moves left and right on a bar that climbs. The two uprights fold
+  down flat over the base.
+frame: Folding frame of 20 × 20 mm aluminium extrusion with printed corners
+key_facts:
+- value: 140 × 140 × 140
+  label: build volume, mm
+- value: 98 mm
+  label: thick when folded
+- value: 4.3 kg
+  label: weight, built 2.1
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/EmmanuelG/Foldarap, branches FoldaRap-2.0, 2.5 and 2.6.'
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 140
+    display: 140 × 140 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - shop-21
+    - model-2017
+    note: The shop's page for the 2.5 kit says 200 × 200 × 200 mm. Its whole size table is the Mondrian's, so this looks
+      like a copying slip.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - shop-21
+    note: The parts list of 2.6 names a 100 × 100 mm, 90 W heating film.
+  bed_levelling:
+    value: By hand, on three springs
+    confidence: sourced
+    sources:
+    - wiki-build21
+  nozzle:
+    value: 0.5
+    display: 0.5 mm (0.3 mm also offered for 2.1)
+    unit: mm
+    confidence: sourced
+    sources:
+    - model-2017
+    - shop-21
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - shop-21
+  extruder:
+    value: Bowden; the motor drives the filament with no gears
+    confidence: sourced
+    sources:
+    - wiki
+    note: NEMA 14 up to 2.2, NEMA 17 from 2.5.
+  hotend:
+    value: Open Edge's own hot end
+    confidence: sourced
+    sources:
+    - new-25
+    note: From 2.5 the 4 mm tube runs through the fitting and inside the barrel.
+  max_hotend_temp:
+    confidence: disputed
+    values:
+    - value: 300
+      display: 300 °C
+      sources:
+      - shop-21
+      - kit-21
+    - value: 260
+      display: 260 °C
+      sources:
+      - model-2017
+    note: The shop gave a lower limit in 2017 than in 2014 and 2015.
+  max_bed_temp:
+    confidence: disputed
+    values:
+    - value: 110
+      display: 110 °C
+      sources:
+      - shop-21
+    - value: 85
+      display: 85 °C
+      sources:
+      - model-2017
+    note: The shop gave a lower limit in 2017 than in 2014.
+  max_speed:
+    confidence: disputed
+    values:
+    - value: 150
+      display: 150 mm/s as the high setting
+      sources:
+      - shop-21
+    - value: 60
+      display: 10 to 60 mm/s
+      sources:
+      - model-2017
+  layer_height:
+    value: 0.1 to 0.25 mm
+    confidence: sourced
+    sources:
+    - shop-21
+    note: The 2017 page says 0.10 to 0.30 mm.
+  weight:
+    value: 4.3 kg
+    confidence: sourced
+    sources:
+    - shop-21
+    note: 3.5 kg for the 2.1 kit; 4.1 kg on the 2017 page.
+  footprint:
+    value: 335 × 340 × 350 mm open, 335 × 98 × 390 mm folded
+    confidence: sourced
+    sources:
+    - shop-21
+    - model-2017
+    note: Without the spool.
+  connectivity:
+    value: USB; SD card with an add-on
+    confidence: sourced
+    sources:
+    - shop-21
+electronics:
+  mainboard:
+    value: RepRapWorld Minitronics 1.1
+    confidence: sourced
+    sources:
+    - kit-21
+    - model-2017
+    note: The first 2.1 pages say Minitronics with no version.
+  motion:
+    value: NEMA 14 motors, with a NEMA 17 on the extruder from 2.5
+    confidence: sourced
+    sources:
+    - new-25
+    note: Two threaded M5 rods drive Z on 2.1.
+  psu:
+    value: Mains, 110 to 220 V; the printer uses 40 to 110 W
+    confidence: sourced
+    sources:
+    - shop-21
+    note: The parts list of 2.6 names a 12 V, 150 W supply.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - firmware-2
+    - firmware-25
+    - firmware-26
+    note: Settings for the Minitronics. The folder for 2.1 also has settings for a Smoothieboard with two print heads.
+model:
+  status: wanted
+  note: SketchUp files on branches FoldaRap-2.0, 2.5 (Foldarap_2-5.skp) and 2.6 (F26.skp). No STEP file was found.
+sources:
+- id: wiki
+  title: 'RepRap wiki: FoldaRap'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap.md
+  kind: community
+  date: '2020-07-09'
+  note: Our copy, revision 188097. The designer's own page. Read 25 December 2026.
+- id: wiki-dev
+  title: 'RepRap wiki: FoldaRap Development'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap_Development.md
+  kind: community
+  date: '2017-09-04'
+  note: Our copy, revision 180134. The designer's list of versions. Read 25 December 2026.
+- id: wiki-build21
+  title: 'RepRap wiki: FoldaRap2.1 Build Manual'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap2.1_Build_Manual.md
+  kind: community
+  date: '2015-07-20'
+  note: Our copy, revision 151709. Read 25 December 2026.
+- id: wiki-build26
+  title: 'RepRap wiki: FoldaRap2.6 Build Manual'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/FoldaRap2.6_Build_Manual.md
+  kind: community
+  date: '2017-10-16'
+  note: Our copy, revision 180619. Read 25 December 2026.
+- id: shop-21
+  title: 'Open Edge shop: FoldaRap 2.1 (archived 17 December 2014)'
+  url: https://web.archive.org/web/20141217075503/http://openedge.cc:80/product/foldarap-2-1/
+  kind: manufacturer
+  date: '2014-12-17'
+  note: The built printer. Read 25 December 2026.
+- id: kit-21
+  title: 'Open Edge shop: FoldaRap 2.1 kit (archived 20 March 2015)'
+  url: https://web.archive.org/web/20150320065841/http://openedge.cc:80/product/foldarap-2-1-kit/
+  kind: manufacturer
+  date: '2015-03-20'
+  note: Read 25 December 2026.
+- id: new-25
+  title: 'Open Edge: New release, FoldaRap 2.5 (archived 31 July 2015)'
+  url: https://web.archive.org/web/20150731013120/http://openedge.cc:80/new-release-foldarap-2-5/
+  kind: manufacturer
+  date: '2015-07-31'
+  note: Read 25 December 2026.
+- id: shop-25
+  title: 'Open Edge shop: printers (archived 31 January 2016)'
+  url: https://web.archive.org/web/20160131224610/http://openedge.cc:80/categorie-produit/3d-printer/
+  kind: manufacturer
+  date: '2016-01-31'
+  note: Read 25 December 2026.
+- id: shop-2016
+  title: 'Open Edge shop: printers (archived 4 June 2016)'
+  url: https://web.archive.org/web/20160604193607/http://openedge.cc:80/categorie-produit/3d-printer-en/?lang=en
+  kind: manufacturer
+  date: '2016-06-04'
+  note: Read 25 December 2026.
+- id: kit-25
+  title: 'Open Edge shop: FoldaRap 2.5 kit (archived 20 November 2015)'
+  url: https://web.archive.org/web/20151120020334/http://openedge.cc:80/product/foldarap-2-5-kit-2/?lang=en
+  kind: manufacturer
+  date: '2015-11-20'
+  note: Its size, weight and build volume are those of the Mondrian, another printer of the shop, so they are not used here.
+    Read 25 December 2026.
+- id: model-2017
+  title: 'Open Edge: FoldaRap model (archived 18 May 2017)'
+  url: https://web.archive.org/web/20170518000838/http://openedge.cc:80/foldarap-model/?lang=en
+  kind: manufacturer
+  date: '2017-05-18'
+  note: Specifications of the last model Open Edge sold. Read 25 December 2026.
+- id: readme
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/6cde82f393a76f949fa6395d9ab9ed698a571288
+  kind: source-code
+  date: '2020-11-07'
+  note: Commit 6cde82f. The README gives the season each version came out. Read 25 December 2026.
+- id: firmware-2
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/c25e2d333c150e40676db4e80a666fccf14c06a1
+  kind: source-code
+  date: '2017-09-01'
+  note: Commit c25e2d3. Branch FoldaRap-2.0, with 2.0a, 2.1 and 2.2. Read 25 December 2026.
+- id: firmware-25
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/4aaa36087a8958932317d6883cb8af3311c5d760
+  kind: source-code
+  date: '2017-09-01'
+  note: Commit 4aaa360. Branch FoldaRap-2.5. Read 25 December 2026.
+- id: firmware-26
+  title: 'GitHub: EmmanuelG/Foldarap'
+  url: https://github.com/EmmanuelG/Foldarap/tree/6d1f67e13c7cab33f703d9666ed712e8d3478e7c
+  kind: source-code
+  date: '2017-09-08'
+  note: Commit 6d1f67e. Branch FoldaRap-2.6. The parts list is source/F26 NOMENCLATURE.xls. Read 25 December 2026.

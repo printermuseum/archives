@@ -1,0 +1,82 @@
+id: 1x2
+brand: mr-kim-robotics
+name: 1X2
+aliases:
+- 1X2 Compact
+- 1X2 Drill-press Mendel
+tagline: A printer of 1×2 inch wood, made with a drill press, 2011
+summary: A family of wooden printers by Mr. Kim. The parts are cut from 1×2 inch wood with a hand saw and a drill press.
+  The Y axis is a conveyor belt, and the drive belts can be made from tape. The head carries two extruders and can take
+  a pen to plot with. The first one, the Drill-press Mendel, uses the metal parts of a Mendel.
+variants:
+- id: drill-press-mendel
+  name: 1X2 Drill-press Mendel
+  differences: Version 1.0. It takes the hardware of the Sells Mendel. It was used in a project on printed transistors.
+  sources:
+  - wiki-drill
+released:
+  value: 2011-04
+  display: April 2011
+  confidence: sourced
+  sources:
+  - wiki
+  note: The wiki page was begun on 1 April 2011. A beam printed on 20 February 2011 is shown.
+price:
+  confidence: needs-source
+  note: Looked at the wiki pages.
+kinematics: cartesian-bed-y
+kinematics_note: The bed is a conveyor belt that moves on Y.
+frame: Threaded rods of 5/16 inch, with joints of 1×2 inch wood
+key_facts:
+- value: '2'
+  label: extruders on the head
+- value: 313 mm
+  label: length of a printed beam
+- value: 306 mm
+  label: longest part of the printer
+flags:
+  open_hardware: full
+  open_hardware_note: GPL on the wiki page. The wiki says that the files were gone from the web by November 2011.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at the wiki pages. The design has no fixed size. A beam of 313 mm was printed.
+  bed:
+    value: Conveyor belt
+    confidence: sourced
+    sources:
+    - wiki
+  extruder:
+    value: Two, of the "Scoop" type, with a planetary gear motor
+    confidence: sourced
+    sources:
+    - wiki
+  hotend:
+    value: MakerBot Mk5 nozzle
+    confidence: sourced
+    sources:
+    - wiki
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the wiki pages.
+  motion:
+    value: NEMA 17 motors, 608 bearings, home-made tape belts
+    confidence: sourced
+    sources:
+    - wiki
+model:
+  status: wanted
+sources:
+- id: wiki
+  title: 'RepRap wiki: 1X2'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/1X2.md
+  kind: community
+  date: '2024-02-14'
+  note: Our copy, revision 190494. The designer's page. Read 25 December 2026.
+- id: wiki-drill
+  title: 'RepRap wiki: 1X2 Drill-press Mendel'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/1X2_Drill-press_Mendel.md
+  kind: community
+  date: '2013-09-11'
+  note: Our copy, revision 106045. The designer's page. Read 25 December 2026.

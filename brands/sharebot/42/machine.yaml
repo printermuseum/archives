@@ -1,0 +1,128 @@
+id: '42'
+brand: sharebot
+name: '42'
+aliases:
+- Sharebot 42
+tagline: Fourth generation with a camera and web control, 2016
+summary: The fourth generation of Sharebot printers with filament. It calibrates its own axes, and the print plate is held
+  by magnets and comes off. A web page shows the picture of the built-in camera and lets the user start and queue prints.
+  A sensor stops the print when the filament ends.
+released:
+  value: 2016
+  display: '2016'
+  confidence: sourced
+  sources:
+  - s42
+  note: Oldest page that was read, from April 2016.
+price:
+  confidence: needs-source
+  note: Looked at the product page and the leaflet. Neither gives a price.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on X, on a bridge that two separate motors move on Y. The bed moves up and down on a screw.
+frame: Galvanised and painted steel
+key_facts:
+- value: 250 × 220 × 200
+  label: build volume, mm
+- value: 3.2 in
+  label: touch screen
+- value: 38 kg
+  label: weight
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 220
+      z: 200
+    display: 250 × 220 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - s42
+    - s42-leaflet
+  bed:
+    value: Heated; magnetic plate that comes off
+    confidence: sourced
+    sources:
+    - s42
+    - s42-leaflet
+  bed_levelling:
+    value: Automatic; the two Y motors also square the bridge at each start
+    confidence: sourced
+    sources:
+    - s42
+    - s42-manual
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - s42-leaflet
+    note: Can be changed for 0.6 or 0.8 mm.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - s42-leaflet
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - s42-leaflet
+  layer_height:
+    value: 0.05 mm at the least
+    confidence: sourced
+    sources:
+    - s42
+  max_speed:
+    value: 24 mm³/s
+    confidence: sourced
+    sources:
+    - s42
+    note: The maker gives the flow of plastic, not the speed of the head.
+  connectivity:
+    value: Web page and USB
+    confidence: sourced
+    sources:
+    - s42-leaflet
+  weight:
+    value: 38 kg
+    confidence: sourced
+    sources:
+    - s42-leaflet
+  footprint:
+    value: 450 × 420 × 470 mm
+    confidence: sourced
+    sources:
+    - s42-leaflet
+electronics:
+  display:
+    value: 3.2 in colour touch screen
+    confidence: sourced
+    sources:
+    - s42
+model:
+  status: wanted
+sources:
+- id: s42
+  title: Sharebot 42 page (archived 1 April 2016)
+  url: https://web.archive.org/web/20160401045817/http://www.sharebot.it/index.php/sharebot-42/?lang=en
+  kind: manufacturer
+  date: '2016-04-01'
+  note: Read 25 December 2026.
+- id: s42-leaflet
+  title: Sharebot 42 leaflet (archived 27 June 2017)
+  url: https://web.archive.org/web/20170627041003/https://www.sharebot.it/downloads/brochure/42_IT.pdf
+  kind: manufacturer
+  date: '2017-06-27'
+  note: Read 25 December 2026.
+- id: s42-manual
+  title: Sharebot 42 manual, October 2016 (archived 27 June 2017)
+  url: https://web.archive.org/web/20170627041100/https://www.sharebot.it/downloads/42/Ott.16_Manuale_42.pdf
+  kind: manufacturer
+  date: '2017-06-27'
+  note: Searched for the specifications and the axes, not read whole. Read 25 December 2026.

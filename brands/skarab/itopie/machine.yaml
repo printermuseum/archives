@@ -1,0 +1,95 @@
+id: itopie
+brand: skarab
+name: iTopie
+aliases:
+- RepRap iTopie
+tagline: A Prusa i3 with a frame of 16 mm MDF, 2014
+summary: A version of the Prusa i3 with a whole frame of MDF board, by Skarab. It was made for workshops where a group builds
+  printers together, so it goes together fast. The boards are 16 mm thick, which keeps the frame stiff without threaded
+  rods. The plastic parts of X and Z fit a normal Prusa i3.
+released:
+  value: 2014-12
+  display: December 2014, wiki page begun
+  confidence: sourced
+  sources:
+  - wiki
+  note: No source was found for the day the first one was built.
+price:
+  value: 312.73
+  display: About €313 to €331 in parts
+  confidence: sourced
+  sources:
+  - buyers-guide
+  note: Parts lists of three builders. The third cost CHF 406.50. No kit was found.
+kinematics: cartesian-bed-y
+kinematics_note: 'Same plan as the Prusa i3: the bed runs on Y, the head on X and Z.'
+frame: 16 mm MDF, cut on a CNC router or a laser cutter
+key_facts:
+- value: 200 × 200 × 230
+  label: build volume, mm
+- value: 16 mm
+  label: MDF frame
+- value: '14'
+  label: printed parts without the extruder
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/lautr3k/RepRap-iTopie.'
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 230
+    display: 200 × 200 × 230 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+  footprint:
+    value: 390 × 440 × 440 mm
+    confidence: sourced
+    sources:
+    - wiki
+electronics:
+  motion:
+    value: NEMA 17 motors, two of them on Z
+    confidence: sourced
+    sources:
+    - build-manual
+  mainboard:
+    confidence: needs-source
+    note: Looked at the wiki page and the build manual. The builder chooses it.
+model:
+  status: wanted
+  note: The frame is OpenSCAD source with DXF files. The wiki also links a copy that another builder made in Onshape.
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  sources:
+  - wiki
+sources:
+- id: wiki
+  title: 'RepRap wiki: ITopie'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/ITopie.md
+  kind: community
+  date: '2016-11-16'
+  note: Our copy, revision 177443. The designer's page. Read 25 December 2026.
+- id: buyers-guide
+  title: 'RepRap wiki: ITopie Buyers Guide'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/ITopie_Buyers_Guide.md
+  kind: community
+  date: '2015-11-06'
+  note: Our copy, revision 156555. Read 25 December 2026.
+- id: build-manual
+  title: 'RepRap wiki: ITopie Build Manual'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/ITopie_Build_Manual.md
+  kind: community
+  date: '2015-11-18'
+  note: Our copy, revision 157153. Read 25 December 2026.
+- id: github
+  title: 'GitHub: lautr3k/RepRap-iTopie'
+  url: https://github.com/lautr3k/RepRap-iTopie/tree/cafd2e9f0a0e8649587fa77eba56c08734868e5c
+  kind: source-code
+  date: '2021-08-03'
+  note: Commit cafd2e9. README and file list. Read 25 December 2026.

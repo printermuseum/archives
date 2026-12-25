@@ -1,0 +1,165 @@
+id: smartrapcore
+brand: smartfriendz
+name: SmartrapCore
+aliases:
+- Smartcore
+tagline: A CoreXY kit inside a simple box, 2015
+summary: The second printer of Smartfriendz, a CoreXY with printed parts screwed inside a plain wooden box. The buyer could
+  take the kit with the box ready made, or without it and find a box locally. From the summer of 2015 there was also a version
+  with an aluminium frame.
+variants:
+- id: no-box
+  name: Kit without the box
+  differences: For people who make the wooden box themselves.
+  sources:
+  - nobox
+- id: alu
+  name: SmartrapCore Alu
+  differences: A frame of aluminium profiles in place of the box, and an inductive sensor that measures the bed. €450 in
+    September 2015. Built in one to two hours, says the shop.
+  sources:
+  - alu
+- id: alu-upgrade
+  name: Wood to aluminium set
+  differences: Twelve profiles and corners to turn the wooden version into the Alu, €69.
+  sources:
+  - upgrade
+released:
+  value: '2015'
+  display: On sale by April 2015
+  confidence: sourced
+  sources:
+  - nobox
+  note: The Thingiverse page is number 651117. Its date was not checked.
+price:
+  value: 420
+  display: €420 for the full kit with the box (July 2015)
+  confidence: sourced
+  sources:
+  - kit
+  note: On sale for €378 on the day of the copy.
+predecessor: smartrap
+kinematics: corexy
+frame: Wooden box, or aluminium profiles, with printed brackets
+key_facts:
+- value: 200 × 200 × 200
+  label: printed volume, Alu, mm
+- value: €420
+  label: kit with box, 2015
+- value: CoreXY
+  label: motion
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL. Files: github.com/smartfriendz/smartcore and smartrapcore-alu.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 200
+        y: 200
+        z: 200
+      display: 200 × 200 × 200 mm
+      sources:
+      - alu
+      note: The shop page of the Alu.
+    - value:
+        x: 190
+        y: 180
+        z: 160
+      display: 190 × 180 × 160 mm
+      sources:
+      - github
+      - github-alu
+      note: The limits set in the firmware.
+    note: The wiki says the design can be made from 150 to 300 mm.
+  bed:
+    value: Glass, 220 × 220 mm, not heated
+    confidence: sourced
+    sources:
+    - kit
+    - alu
+    note: The shop says the electronics are ready for a heated bed.
+  bed_levelling:
+    value: Inductive sensor on the Alu
+    confidence: sourced
+    sources:
+    - alu
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - alu
+    note: PLA.
+  footprint:
+    value: 400 × 320 × 300 mm (Alu)
+    confidence: sourced
+    sources:
+    - alu
+electronics:
+  mainboard:
+    value: RAMPS
+    confidence: sourced
+    sources:
+    - github
+    note: Set as board 33 in the firmware, which means RAMPS 1.3 or 1.4.
+  psu:
+    value: 75 W
+    confidence: sourced
+    sources:
+    - alu
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - github
+    - github-alu
+model:
+  status: wanted
+  note: The source is OpenJSCAD script, with STL. No STEP file was found.
+sources:
+- id: kit
+  title: 'Smartfriendz shop: SmartrapCore kit, complete (archived 21 July 2015)'
+  url: https://web.archive.org/web/20150721001757/http://smartfriendz.com:80/en/3d-printers/43-3d-printer-smartrap-kit-5346228850474.html
+  kind: manufacturer
+  date: '2015-07-21'
+  note: Read 25 December 2026.
+- id: nobox
+  title: 'Smartfriendz shop: SmartrapCore kit, no box (archived 29 April 2015)'
+  url: https://web.archive.org/web/20150429112659/http://smartfriendz.com:80/en/3d-printers/42-3d-printer-smartrap-kit.html
+  kind: manufacturer
+  date: '2015-04-29'
+  note: Read 25 December 2026.
+- id: alu
+  title: 'Smartfriendz shop: SmartrapCore Alu (archived 13 September 2015)'
+  url: https://web.archive.org/web/20150913003455/http://smartfriendz.com:80/en/home/54-smartrapcore-alu-2597462281828.html
+  kind: manufacturer
+  date: '2015-09-13'
+  note: Read 25 December 2026.
+- id: upgrade
+  title: 'Smartfriendz shop: SmartrapCore wood to aluminium (archived 20 October 2015)'
+  url: https://web.archive.org/web/20151020145801/http://smartfriendz.com:80/en/3d-printers/55-smartrapcore-bois-vers-core-alu-upgrade.html
+  kind: manufacturer
+  date: '2015-10-20'
+  note: Read 25 December 2026.
+- id: github
+  title: 'GitHub: smartfriendz/smartcore'
+  url: https://github.com/smartfriendz/smartcore/tree/ef0b31a2175dac1c2c6a6840d0b80b7388a94f13
+  kind: source-code
+  date: '2016-05-06'
+  note: Commit ef0b31a. Marlin settings in the firmware folder. Read 25 December 2026.
+- id: github-alu
+  title: 'GitHub: smartfriendz/smartrapcore-alu'
+  url: https://github.com/smartfriendz/smartrapcore-alu/tree/e2b24130f0965a4718b8add9660351ed03f23c5d
+  kind: source-code
+  date: '2016-01-22'
+  note: Commit e2b2413. Printed parts and firmware for the aluminium version. Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: SmartrapCore'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/SmartrapCore.md
+  kind: community
+  date: '2015-08-11'
+  note: Our copy, revision 152828. Written by the makers. Read 25 December 2026.

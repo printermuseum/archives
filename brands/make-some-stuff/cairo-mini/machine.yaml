@@ -1,0 +1,95 @@
+id: cairo-mini
+brand: make-some-stuff
+name: Cairo Mini
+aliases:
+- Cairo Mini 3d-printer
+tagline: An open Egyptian printer for makerspaces, 2022
+summary: An open printer by Ahmed Ibrahim of Egypt. The aim was a printer for less than US$220, made of parts that can be
+  bought in Egypt. The frame is aluminium profile. The plates are 6 mm acrylic from a laser cutter, and the rest is printed.
+  The site has a build guide with pictures for each step, and it also sold the printer.
+released:
+  value: 2022-03
+  display: March 2022
+  confidence: sourced
+  sources:
+  - mini-electronics
+  - wiki
+  note: The build guide and the wiki page are both of 8 March 2022.
+price:
+  confidence: disputed
+  values:
+  - value: 12000
+    display: EGP 12,000
+    sources:
+    - mini
+    note: July 2023.
+  - value: 11000
+    display: EGP 11,000
+    sources:
+    - thirty
+    note: January 2023, on sale from EGP 11,500.
+  note: Shop price at two dates. The goal for the parts was US$220.
+kinematics: cartesian-bed-y
+kinematics_note: The head moves on X and Z, by the category on the RepRap wiki. The bed carrier runs on Y.
+frame: Aluminium profile with 6 mm acrylic plates and printed parts
+key_facts:
+- value: 200 × 200
+  label: bed, mm
+- value: 6 mm
+  label: acrylic plates
+- value: March 2022
+  label: build guide
+flags:
+  open_hardware: full
+  open_hardware_note: GPL, by the wiki page.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The site gives a bed of 200 × 200 mm. Neither the site nor the wiki page that were read gives the height.
+electronics:
+  mainboard:
+    value: Arduino Mega with RAMPS 1.4
+    confidence: sourced
+    sources:
+    - wiki
+  display:
+    value: 12864 LCD
+    confidence: sourced
+    sources:
+    - mini
+firmware:
+  mainboard:
+    name: Marlin
+    version: 2.0.x
+    confidence: sourced
+    sources:
+    - mini
+    config: Version of the designer
+model:
+  status: wanted
+  note: The designer's STEP file is on GrabCAD.
+sources:
+- id: wiki
+  title: 'RepRap wiki: Cairo Mini 3d Printer'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Cairo_Mini_3d_Printer.md
+  kind: community
+  date: '2022-06-15'
+  note: Our copy, revision 189686. Written by the designer. Read 25 December 2026.
+- id: mini
+  title: 'Make Some Stuff: Cairo Mini 3d-printer (archived 2 July 2023)'
+  url: https://web.archive.org/web/20230702092857/https://makesomestuff.org/cairo-3d-printer/
+  kind: manufacturer
+  date: '2023-07-02'
+  note: Read 25 December 2026.
+- id: thirty
+  title: 'Make Some Stuff: Cairo30 3d-printer (archived 19 January 2023)'
+  url: https://web.archive.org/web/20230119033425/https://makesomestuff.org/cairo30-3d-printer/
+  kind: manufacturer
+  date: '2023-01-19'
+  note: Read 25 December 2026.
+- id: mini-electronics
+  title: 'Make Some Stuff: Cairo Mini electronics, 8 March 2022 (archived 2 July 2023)'
+  url: https://web.archive.org/web/20230702185026/https://makesomestuff.org/cairo-mini-3d-printer-electronics/
+  kind: manufacturer
+  date: '2023-07-02'
+  note: Read 25 December 2026.

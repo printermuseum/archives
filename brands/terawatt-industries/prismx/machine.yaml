@@ -1,0 +1,95 @@
+id: prismx
+brand: terawatt-industries
+name: PrismX
+tagline: The Prism made over in OpenSCAD, January 2013
+summary: A new version of Buback's Prism by Terawatt Industries. The outside is the same size, and nearly all parts are
+  new. They were drawn to be moulded or machined as well as printed. The changes were first tried on a prototype named AliceBlue,
+  which ran from December 2012. A full OpenSCAD model followed in January 2013.
+released:
+  value: 2013-01
+  display: January 2013, full model
+  confidence: sourced
+  sources:
+  - wiki
+  note: The prototype AliceBlue ran from December 2012. No source was found for a day of sale.
+price:
+  confidence: needs-source
+  note: The wiki page has question marks for the cost. The repository has parts lists, which were not opened.
+kinematics: cartesian-bed-y
+kinematics_note: 'The Mendel plan: the bed runs on Y, the head on X, and X rises on two screws.'
+frame: 20 mm aluminium extrusion, as on the Prism
+key_facts:
+- value: 215 × 210 × 200
+  label: build volume, mm, at most
+- value: '4'
+  label: motors
+- value: January 2013
+  label: full model in OpenSCAD
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPLv3. Files: github.com/Terawatt-Industries/prismx-scad.'
+specs:
+  build_volume:
+    value:
+      x: 215
+      y: 210
+      z: 200
+    display: Up to 215 × 210 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki
+  extruder:
+    value: 00str00der, driven by a belt
+    confidence: sourced
+    sources:
+    - wiki
+  weight:
+    value: About 8 kg
+    confidence: sourced
+    sources:
+    - wiki
+    note: Without motors, power supply and wires.
+  footprint:
+    value: 440 × 440 × 410 mm
+    confidence: sourced
+    sources:
+    - wiki
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the wiki page and the two repositories.
+  motion:
+    value: Four motors; GT2 belts on every axis; one Z motor drives both screws 1:1 through 36-tooth pulleys; 8 mm rods
+    confidence: sourced
+    sources:
+    - wiki
+model:
+  status: wanted
+  note: The designer's OpenSCAD source of the whole printer is in the repository.
+built_on:
+  relation: derived
+  name: Prism
+  machine: buback/prism
+  note: Through the OpenSCAD copy by egenoup.
+  sources:
+  - wiki
+sources:
+- id: wiki
+  title: 'RepRap wiki: Prismx'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Prismx.md
+  kind: community
+  date: '2013-11-10'
+  note: Our copy, revision 109981. Written by the designer, user name Free. Read 25 December 2026.
+- id: github
+  title: 'GitHub: Terawatt-Industries/prismx-scad'
+  url: https://github.com/Terawatt-Industries/prismx-scad/tree/c82edc073f25b867e1d736a6690e09ae2e91f726
+  kind: source-code
+  date: '2015-04-18'
+  note: Commit c82edc0. README and file list. Read 25 December 2026.
+- id: github-main
+  title: 'GitHub: Terawatt-Industries/PrismX'
+  url: https://github.com/Terawatt-Industries/PrismX/tree/056240ecec0d6f56c8c38520f599c1c4ededdeda
+  kind: source-code
+  date: '2013-10-20'
+  note: Commit 056240e. README. Read 25 December 2026.

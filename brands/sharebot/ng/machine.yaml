@@ -1,0 +1,197 @@
+id: ng
+brand: sharebot
+name: NG
+aliases:
+- Sharebot NG
+- Sharebot Next Generation
+tagline: Steel case and one or two heads, autumn 2013
+summary: The third generation of Sharebot, after the KIWI and the Pro. NG stands for Next Generation. The case is stainless
+  steel with acrylic panels in place of plywood, and the maker made the software simpler. It came with one extruder. A second
+  one was an option at first and a model of its own later. Orders opened in October 2013.
+variants:
+- id: single
+  name: One extruder
+  differences: 250 × 200 × 200 mm by the later sheets. €1,500 before tax in June 2015.
+  sources:
+  - ng-leaflet
+  - compare-desktop
+- id: dual
+  name: Two extruders
+  differences: €1,650 before tax in June 2015. The build width is 200 mm by the table of 2015 and 180 mm by the later leaflet.
+  sources:
+  - compare-desktop
+  - ng-leaflet
+released:
+  value: 2013-10
+  display: October 2013
+  confidence: sourced
+  sources:
+  - ng-2013
+  note: Delivery from the end of October 2013.
+price:
+  value: 1400
+  display: €1,400 before tax, October 2013
+  confidence: sourced
+  sources:
+  - ng-2013
+  note: From €1,500 in March 2014.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on X and Y. The bed goes down after each layer.
+frame: Stainless steel with acrylic panels
+key_facts:
+- value: 250 × 200 × 200
+  label: build volume, mm, one head
+- value: 1 or 2
+  label: extruders
+- value: October 2013
+  label: first deliveries
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 200
+        y: 200
+        z: 200
+      display: 200 × 200 × 200 mm
+      sources:
+      - ng-2013
+      note: First page, October 2013.
+    - value:
+        x: 250
+        y: 200
+        z: 200
+      display: 250 × 200 × 200 mm
+      sources:
+      - ng-2014
+      - ng-leaflet
+      - compare-desktop
+      - ng-manual
+      note: With one extruder, from 2014.
+  bed:
+    value: Heated bed as an option at first, built in later
+    confidence: sourced
+    sources:
+    - ng-2013
+    - ng-leaflet
+  nozzle:
+    confidence: disputed
+    values:
+    - value: 0.35
+      display: 0.35 mm
+      sources:
+      - ng-2013
+    - value: 0.4
+      display: 0.4 mm
+      sources:
+      - ng-leaflet
+      - compare-desktop
+      note: From 2015.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - ng-2013
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - ng-2013
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - ng-manual
+    note: Heated bed as an option.
+  layer_height:
+    value: 0.05 mm at the least
+    confidence: sourced
+    sources:
+    - ng-2014
+  connectivity:
+    value: SD card; Micro USB for new firmware
+    confidence: sourced
+    sources:
+    - ng-2013
+    - ng-leaflet
+  weight:
+    confidence: disputed
+    values:
+    - value: 14
+      display: 14 kg
+      sources:
+      - ng-leaflet
+      - ng-manual
+    - value: 25
+      display: 25 kg
+      sources:
+      - compare-desktop
+      note: 'Table of June 2015. It may include the box: the table does not say.'
+  footprint:
+    confidence: disputed
+    values:
+    - value: 450 × 450 × 410 mm
+      sources:
+      - ng-leaflet
+    - value: 450 × 400 × 450 mm
+      sources:
+      - compare-desktop
+electronics:
+  mainboard:
+    value: Board compatible with the Arduino Mega 2560
+    confidence: sourced
+    sources:
+    - ng-manual
+  psu:
+    value: 250 W
+    confidence: sourced
+    sources:
+    - ng-manual
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - ng-manual
+    - compare-desktop
+    config: Version of Sharebot
+    note: The first page of October 2013 names ReplicatorG as the software instead.
+model:
+  status: wanted
+sources:
+- id: ng-2013
+  title: Sharebot NG product page (archived 9 October 2013)
+  url: https://web.archive.org/web/20131009155339/http://www.sharebot.it:80/en-gb/prodotti/524b0b71d19970dc0d000cf4/stampante-3d-sharebot-ng
+  kind: manufacturer
+  date: '2013-10-09'
+  note: Read 25 December 2026.
+- id: ng-2014
+  title: Sharebot Next Generation product page (archived 28 March 2014)
+  url: https://web.archive.org/web/20140328111243/http://www.sharebot.it:80/index.php/stampanti-3d/sharebot-next-generation/
+  kind: manufacturer
+  date: '2014-03-28'
+  note: Read 25 December 2026.
+- id: ng-leaflet
+  title: Sharebot Next Generation leaflet (archived 27 June 2017)
+  url: https://web.archive.org/web/20170627033856/https://www.sharebot.it/downloads/brochure/IT_Next-generation.pdf
+  kind: manufacturer
+  date: '2017-06-27'
+  note: Read 25 December 2026.
+- id: compare-desktop
+  title: Sharebot table of desktop models, 20 June 2015 (archived 26 July 2015)
+  url: https://web.archive.org/web/20150726040249/http://www.sharebot.it:80/downloads/confronti/confronto_desktop_v1.1.pdf
+  kind: manufacturer
+  date: '2015-07-26'
+  note: Read 25 December 2026.
+- id: ng-manual
+  title: Sharebot NG manual, English (archived 7 July 2014)
+  url: https://web.archive.org/web/20140707215734/http://www.sharebot.it/downloads/NG/Manual_EN.pdf
+  kind: manufacturer
+  date: '2014-07-07'
+  note: Searched for the specifications and the axes, not read whole. Read 25 December 2026.

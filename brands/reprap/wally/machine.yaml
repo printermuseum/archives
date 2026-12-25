@@ -1,0 +1,106 @@
+id: wally
+brand: reprap
+name: Wally
+aliases:
+- RepRap Wally
+tagline: A SCARA with fishing line and no rails, 2013
+summary: A SCARA printer by Nicholas Seward, shown in September 2013. Everything is mounted on a back board. Printed arms
+  move the head, pulled by fishing line, and a four-bar linkage keeps the bed level while it rises. There are no rails,
+  rods or toothed belts. The bed also swings a little in Y as it rises, and software makes up for that.
+released:
+  value: 2013-09
+  display: September 2013
+  confidence: sourced
+  sources:
+  - 3ders
+  - wiki
+  note: First moves were shown on 13 September 2013, and the parts were due on 22 September.
+price:
+  confidence: disputed
+  values:
+  - value: 450
+    display: About US$450 as DIY
+    sources:
+    - 3ders
+    note: The designer's estimate.
+  - value: 600
+    display: About US$600 as a finished product
+    sources:
+    - 3ders
+    note: The designer's estimate. No proof was found that it was sold that way.
+kinematics: scara
+kinematics_note: The bed moves up and down on a four-bar linkage.
+frame: Boards of 1/2 inch with printed arms
+key_facts:
+- value: '0'
+  label: rails and toothed belts
+- value: '4'
+  label: motors
+- value: '2013'
+  label: first print
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL-3.0 licence file in the repository. Source: github.com/NicholasSeward/ConceptFORGE, folder Wally.'
+specs:
+  build_volume:
+    value: 150 × 150 mm, or a circle of 200 mm
+    confidence: sourced
+    sources:
+    - wiki
+    note: The wiki leaves the height open.
+  bed:
+    value: Board with a basalt plate and a silicone heater
+    confidence: sourced
+    sources:
+    - wiki
+    - github-cf
+  extruder:
+    value: Printed drive with a tube to the head
+    confidence: sourced
+    sources:
+    - github-cf
+  hotend:
+    value: Ubis
+    confidence: sourced
+    sources:
+    - github-cf
+    note: A printed arm for it is in the parts list.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the wiki page and the parts list. The builder chooses it.
+  motion:
+    value: Four NEMA 17 motors, printed pulleys and line
+    confidence: sourced
+    sources:
+    - wiki
+    - github-cf
+electronics_note: The G-code must go through a small program of the designer first, or the firmware must know the arms.
+model:
+  status: wanted
+  note: The designer's STEP and Inventor files are in the repository.
+sources:
+- id: github-cf
+  title: 'GitHub: NicholasSeward/ConceptFORGE, Wally'
+  url: https://github.com/NicholasSeward/ConceptFORGE/tree/cc9d8b2ba5983f390387ecadc83c4d553883cfae/Wally
+  kind: source-code
+  date: '2015-02-05'
+  note: 'Commit cc9d8b2. Folder Wally: file list, parts list and print notes. Read 25 December 2026.'
+- id: wiki
+  title: 'RepRap wiki: Wally'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Wally.md
+  kind: community
+  date: '2015-04-17'
+  note: Our copy, revision 147684. Read 25 December 2026.
+- id: hackaday
+  title: 'Hackaday: RepRap Wally can print larger versions of itself, 12 October 2013 (archived 14 October 2013)'
+  url: https://web.archive.org/web/20131014054008/http://hackaday.com/2013/10/12/reprap-wally-can-print-larger-versions-of-itself/
+  kind: review
+  date: '2013-10-14'
+  note: Read 25 December 2026.
+- id: 3ders
+  title: '3ders: RepRap Wally beta kit makes first moves, 13 September 2013 (archived 16 September 2013)'
+  url: https://web.archive.org/web/20130916053659/http://www.3ders.org/articles/20130913-reprap-wally-beta-kit-makes-first-moves.html
+  kind: review
+  date: '2013-09-16'
+  note: Read 25 December 2026.

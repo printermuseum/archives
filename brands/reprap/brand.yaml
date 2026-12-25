@@ -78,7 +78,7 @@ community_repos:
   - { title: "Mendel90 files", url: "https://github.com/nophead/Mendel90", kind: repo }
   - { title: "RepRapPro files", url: "https://github.com/reprappro", kind: repo }
   - { title: "Morgan files", url: "https://github.com/qharley/Morgan", kind: repo }
-  - { title: "ConceptFORGE: GUS and LISA Simpson files", url: "https://github.com/NicholasSeward/ConceptFORGE", kind: repo }
+  - { title: "ConceptFORGE: GUS Simpson, LISA Simpson and Wally files", url: "https://github.com/NicholasSeward/ConceptFORGE", kind: repo }
   - { title: "Snappy files", url: "https://github.com/revarbat/snappy-reprap", kind: repo }
   - { title: "RepRapMicron files", url: "https://github.com/VikOlliver/RepRapMicron", kind: repo }
 series:
@@ -106,6 +106,11 @@ series:
   - id: seward
     name: Nicholas Seward designs
     summary: Printers with jointed arms, drawn in Hot Springs, Arkansas. ConceptFORGE is the project's name.
+  - id: repstraps
+    name: RepStraps
+    summary: >-
+      Machines made without a printer, from pipe, wood, cut sheets, cast parts or toy bricks. Most were meant to print the
+      parts of a first RepRap.
   - id: community
     name: Other RepRap designs
     summary: Free designs by other people who worked in the open and called their machines RepRaps.
@@ -139,16 +144,30 @@ family:
   - { name: MendelMax 3, machine: mendelmax-3, years: "2014", note: Sheet metal kit, series: mendelmax }
   - { name: 3DR, machine: 3dr, years: "2013", note: Delta, series: richrap }
   - { name: Sli3DR, machine: sli3dr, years: "2014", series: richrap }
+  - { name: THOR Simpson, machine: thor-simpson, years: "2013", note: The first Simpson, series: seward }
   - { name: GUS Simpson, machine: gus-simpson, years: "2013", note: Delta with arms on the ground, series: seward }
   - { name: LISA Simpson, machine: lisa-simpson, years: "2013", note: Arms driven by three screws, series: seward }
+  - { name: Wally, machine: wally, years: "2013", note: "SCARA; pulled by fishing line", series: seward }
   - { name: Helios, machine: helios, years: "2017", note: "SCARA; prototype files only", series: seward }
+  - { name: McWire Cartesian Bot, machine: mcwire, years: "2007", note: Steel water pipe, series: repstraps }
+  - { name: Ponoko, machine: ponoko, years: "2008", note: A Darwin in laser-cut acrylic, series: repstraps }
+  - { name: FTIStrap, machine: ftistrap, years: "2008", note: fischertechnik, series: repstraps }
+  - { name: WolfStrap, machine: wolfstrap, years: "2010", note: Wood and drawer slides, series: repstraps }
+  - { name: Clonedel, machine: clonedel, years: "2011", note: Prusa Mendel with cast parts, series: repstraps }
+  - { name: Vlad Tepes, note: "A stiffer Mendel. The wiki has notes and parts, and no proof of a finished printer, so no page", series: repstraps }
+  - { name: BoomBOx, note: "One prototype at a university. It was never calibrated and became a mill, so no page", series: repstraps }
+  - { name: MegaMendel, machine: megamendel, years: "2010", note: "MDF, 766 mm wide", series: repstraps, larger: true }
+  - { name: Huxley Seedling, note: "Two frames in February 2010 and no print on record, so no page", series: community }
+  - { name: SAE Prusa Mendel, note: "A Prusa Mendel with inch fasteners, so no page of its own", series: community }
+  - { name: Metal Mendel, note: "Only drawings were found, so no page", series: community }
+  - { name: Columbus, note: "An early design that was not built, so no page", series: community }
+  - { name: Alubot, note: "The wiki page is a stub with a picture of the drawing, so no page", series: community }
   - { name: Wallace, machine: wallace, years: "2011", note: Loosely based on the Printrbot, series: community }
   - { name: Morgan, machine: morgan, years: "2013", note: "SCARA; won the interim Gada prize", series: community }
   - { name: Prusa i3 Rework, machine: prusa-i3-rework, years: "2013", note: By eMotion Tech, series: community }
   - { name: Theta Printer, machine: theta, years: "2014", note: Turntable and four print heads, series: community }
   - { name: Snappy, machine: snappy, years: "2015", note: Snaps together, series: community }
   - { name: Snappy 3, machine: snappy-3, years: "2018", series: community }
-  - { name: Quantum Delta, note: "No source found yet, so no page", series: community }
   - { name: 2020 i3, machine: folger-tech-2020-i3, years: "2015", series: folger-tech }
   - { name: FT-5, machine: folger-tech-ft-5, series: folger-tech }
   - { name: FT-6, machine: folger-tech-ft-6, note: 720 mm wide, series: folger-tech, larger: true }
@@ -214,3 +233,45 @@ sources:
     kind: community
     date: "2012-06-13"
     note: Read 24 December 2026.
+  - id: wiki-vlad
+    title: "RepRap wiki: Vlad Tepes"
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Vlad_Tepes.md
+    kind: community
+    date: "2014-05-13"
+    note: "Our copy, revision 125597. Read 25 December 2026."
+  - id: wiki-boombox
+    title: "RepRap wiki: BoomBOx"
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/BoomBOx.md
+    kind: community
+    date: "2018-01-19"
+    note: "Our copy, revision 181343. Read 25 December 2026."
+  - id: wiki-seedling
+    title: "RepRap wiki: Huxley Seedling"
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Huxley_Seedling.md
+    kind: community
+    date: "2015-09-18"
+    note: "Our copy, revision 154507. Read 25 December 2026."
+  - id: wiki-metal
+    title: "RepRap wiki: Metal Mendel"
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Metal_Mendel.md
+    kind: community
+    date: "2015-09-21"
+    note: "Our copy, revision 154570. Read 25 December 2026."
+  - id: wiki-columbus
+    title: "RepRap wiki: Columbus"
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Columbus.md
+    kind: community
+    date: "2015-10-24"
+    note: "Our copy, revision 156091. Read 25 December 2026."
+  - id: wiki-alubot
+    title: "RepRap wiki: Alubot"
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Alubot.md
+    kind: community
+    date: "2013-09-11"
+    note: "Our copy, revision 106043. Read 25 December 2026."
+  - id: wiki-sae
+    title: "RepRap wiki: SAE Prusa Mendel"
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/SAE_Prusa_Mendel.md
+    kind: community
+    date: "2014-11-09"
+    note: "Our copy, revision 135376. Read 25 December 2026."

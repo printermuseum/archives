@@ -1,0 +1,149 @@
+id: mm1
+brand: makermex
+name: MM1
+aliases:
+- MakerMex MM1
+tagline: A Mexican printer with heads that swap, 2014
+summary: A printer by MakerMex of Mexico with print heads that can be swapped. The shop sold modules for two filaments,
+  for soft filament, for high heat, for pastes such as chocolate and clay, for light milling and for drawing with a pen.
+  The standard one has a single nozzle for 3 mm filament. The bed levels itself with a sensor.
+released:
+  value: 2014
+  display: 2014, on pre-order
+  confidence: sourced
+  sources:
+  - shop
+  - wiki
+  note: The wiki page was begun on 15 October 2014. In December 2014 the shop took orders, with shipping planned for May
+    2015.
+price:
+  value: 1299
+  display: US$1,299 on pre-order, December 2014
+  confidence: sourced
+  sources:
+  - shop
+  note: The regular price was to be US$1,399.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on X and Y, by the category on the RepRap wiki. The Z motors turn screws, by the names of
+  the firmware folders.
+key_facts:
+- value: 200 × 200 × 200
+  label: build volume, mm
+- value: US$1,299
+  label: on pre-order
+- value: 11 kg
+  label: weight
+flags:
+  open_hardware: partial
+  open_hardware_note: 'CC BY-NC-SA 4.0, which does not allow sale. Files: github.com/MakerMex/MM1.'
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - shop
+    - github
+  bed:
+    value: Heated bed as an option; metal bed
+    confidence: sourced
+    sources:
+    - shop
+    - blog
+  bed_levelling:
+    value: Automatic, with an inductive sensor
+    confidence: sourced
+    sources:
+    - blog
+    - shop
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - shop
+  hotend:
+    value: J-head; Hexagon for high heat
+    confidence: sourced
+    sources:
+    - wiki
+    - blog
+  max_speed:
+    value: 300
+    display: 300 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - shop
+  layer_height:
+    value: 0.02 mm
+    confidence: sourced
+    sources:
+    - shop
+    note: The shop calls it resolution.
+  weight:
+    value: 11 kg
+    confidence: sourced
+    sources:
+    - shop
+  footprint:
+    value: 490 × 375 × 490 mm
+    confidence: sourced
+    sources:
+    - shop
+electronics:
+  mainboard:
+    value: RUMBA
+    confidence: sourced
+    sources:
+    - github
+  display:
+    value: Smart Controller with a knob
+    confidence: sourced
+    sources:
+    - github
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - github
+model:
+  status: wanted
+  note: The repository has the printed parts of each version.
+sources:
+- id: shop
+  title: 'MakerMex shop: MM1 (archived 3 December 2014)'
+  url: https://web.archive.org/web/20141203040850/http://www.makermex.com:80/collections/frontpage/products/makermex-mm1-modular-3d-printing-system
+  kind: manufacturer
+  date: '2014-12-03'
+  note: Read 25 December 2026.
+- id: wiki
+  title: 'RepRap wiki: MM1'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/MM1.md
+  kind: community
+  date: '2016-01-07'
+  note: Our copy, revision 158733. Written by the maker. Read 25 December 2026.
+- id: github
+  title: 'GitHub: MakerMex/MM1'
+  url: https://github.com/MakerMex/MM1/tree/da014073def3cb56a286a985e1ec7180aed879ae
+  kind: source-code
+  date: '2016-02-04'
+  note: Commit da01407. README, file list and the settings file of the firmware for version 1.5. Read 25 December 2026.
+- id: blog
+  title: 'MakerMex blog: the MM1 and its modules, in Spanish (archived 16 July 2019)'
+  url: https://web.archive.org/web/20190716181154/http://www.makermex.com/blog/manufactura-digital-1/post/impresora-estrella-y-sus-modulos-281
+  kind: manufacturer
+  date: '2019-07-16'
+  note: Read 25 December 2026.
+- id: modules-2018
+  title: 'MakerMex shop: MM1 modules (archived 11 December 2018)'
+  url: https://web.archive.org/web/20181211071223/http://makermex.com:80/shop/category/manufactura-digital-impresoras-3d-modulos-mm1-2
+  kind: manufacturer
+  date: '2018-12-11'
+  note: Read 25 December 2026.

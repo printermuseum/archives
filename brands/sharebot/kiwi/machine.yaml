@@ -1,0 +1,141 @@
+id: kiwi
+brand: sharebot
+name: KIWI
+aliases:
+- ShareBot KIWI
+- ShareBot LC
+- ShareBot Laser Cut
+- ShareBot K
+- Kiwi LC
+tagline: The first Sharebot kit, folded from sheet, 2012
+summary: The first printer that Sharebot of Italy offered, as a kit. The idea came from the MakerBot Thing-O-Matic. The
+  early KIWI has a body of aluminium and plastic sheet that is cut, scored and folded like a cardboard box. The later LC
+  (laser cut) has a body of plywood. In both the bed moves only up and down, and the head moves on X and Y.
+variants:
+- id: sheet
+  name: KIWI, folded sheet
+  differences: Body of aluminium and PET sheet, folded.
+  sources:
+  - wiki
+  - about
+- id: lc
+  name: LC, laser cut
+  differences: Body of laser-cut plywood held with cable ties. The wiki page was begun on 3 October 2012.
+  sources:
+  - wiki-lc
+  - about
+released:
+  value: 2012
+  display: 2012, kit
+  confidence: sourced
+  sources:
+  - wiki-lc
+  - about-2012
+  note: The wiki page of the first prototype was begun on 6 December 2011. In December 2012 the maker wrote that it had
+    begun with a DIY printer.
+price:
+  confidence: needs-source
+  note: Looked at the wiki pages and the Sharebot site of 2012 and 2013. The shop pages of 2012 that are archived show parts
+    only.
+kinematics: cartesian-bed-z
+kinematics_note: The head moves on X and Y on a bridge. The bed moves only up and down.
+frame: Folded aluminium and PET sheet, later laser-cut plywood
+key_facts:
+- value: '2012'
+  label: first kits
+- value: '5'
+  label: stepper motors in the LC kit
+- value: 12 V, 7 A
+  label: power supply of the LC kit
+flags:
+  open_hardware: full
+  open_hardware_note: GPL. Cutting and printing files on Thingiverse.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 250
+        y: 250
+        z: 250
+      display: About 250 × 250 × 250 mm
+      sources:
+      - wiki
+      note: Folded sheet KIWI.
+    - value:
+        x: 200
+        y: 200
+        z: 200
+      display: 200 × 200 × 200 mm
+      sources:
+      - about
+      note: The founder gives this for both, in 2013.
+  bed:
+    value: Heated circuit board
+    confidence: sourced
+    sources:
+    - wiki-lc
+  nozzle:
+    value: 0.48
+    display: 0.48 mm and 0.24 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wiki-lc
+    note: Both came with the kit.
+  hotend:
+    value: Brass nozzle on a PEEK tube
+    confidence: sourced
+    sources:
+    - wiki-lc
+electronics:
+  drivers:
+    value: Pololu or StepStick
+    confidence: sourced
+    sources:
+    - wiki-lc
+    note: Four of them.
+  motion:
+    value: 'NEMA 17 motors: one each for X, Z and the extruder, two for Y; T2.5 belts; screw on Z'
+    confidence: sourced
+    sources:
+    - wiki-lc
+  psu:
+    value: 12 V, 7 A
+    confidence: sourced
+    sources:
+    - wiki-lc
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: MakerBot Thing-O-Matic
+  machine: makerbot/thing-o-matic
+  note: The maker says the first design came from it and was then changed a lot.
+  sources:
+  - wiki
+sources:
+- id: wiki
+  title: 'RepRap wiki: Sharebot'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Sharebot.md
+  kind: community
+  date: '2015-10-24'
+  note: Our copy, revision 156092. Written by the maker, in Italian and English. Read 25 December 2026.
+- id: wiki-lc
+  title: 'RepRap wiki: SharebotLC/en'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/SharebotLC/en.md
+  kind: community
+  date: '2012-10-15'
+  note: Our copy, revision 68278. Written by the maker. Build guide of the laser-cut kit. Read 25 December 2026.
+- id: about
+  title: 'Sharebot: about us, with the story of the founder (archived 27 July 2013)'
+  url: https://web.archive.org/web/20130727071523/http://www.sharebot.it:80/en-gb/chi-siamo
+  kind: manufacturer
+  date: '2013-07-27'
+  note: Read 25 December 2026.
+- id: about-2012
+  title: 'Sharebot: about us (archived 10 December 2012)'
+  url: https://web.archive.org/web/20121210122013/http://www.sharebot.it:80/chi-siamo_2570859.html
+  kind: manufacturer
+  date: '2012-12-10'
+  note: Read 25 December 2026.
