@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { titleFor, parseForm, report, draftMachine, pageKey } from '../issue-check.mjs';
+import { titleFor, progress, findMachine, parseForm, report, draftMachine, pageKey } from '../issue-check.mjs';
 
 const body = `### Brand
 
@@ -115,7 +115,7 @@ test('an issue without labels is recognised by its headings', () => {
   assert.equal(report({ body, labels: [] }).kind, 'new-machine');
   const ask = report({ body: '### Brand\n\nPrintrbot\n\n### Model\n\nSimple Pro', labels: [] });
   assert.equal(ask.kind, 'request');
-  assert.match(ask.text, /Already here/);
+  assert.match(ask.text, /The page:/);
   assert.equal(report({ body: 'hello', labels: [] }).kind, undefined);
 });
 
@@ -140,4 +140,15 @@ test('an untouched form title is made from the answers, a written one is kept', 
   assert.equal(titleFor(f, 'request', '[request] My old printer'), '');
   assert.equal(titleFor({ Page: 'https://printermuseum.xyz/printrbot/play/', 'What is wrong': 'Build volume' }, 'fix-fact', '[fix] <Printer>: <what is wrong>'), '[fix] printrbot/play: Build volume');
   assert.equal(titleFor({ Brand: '', Model: '' }, 'request', '[request] <Brand> <Model>'), '');
+});
+
+test('a request for a printer we have shows what its page has and what is wanted, and says it stays open', () => {
+  const r = report({ body: '### Brand\n\nPrintrbot\n\n### Model\n\nSimple metal\n', labels: ['request'], title: '[request]' });
+  assert.match(r.text, /printermuseum\.xyz\/printrbot\/simple-metal\//);
+  assert.match(r.text, /- \[x\] A page with its history/);
+  assert.match(r.text, /stays open until/);
+  assert.equal(findMachine({ machines: [{ id: 'printbox-max', data: { name: 'PrintBox Max' } }] }, 'Print Box MAX').id, 'printbox-max');
+  const p = progress({ data: { specs: {}, released: { value: 2015, confidence: 'needs-source' } } });
+  assert.equal(p.filter(([, done]) => done).length, 1);
+  assert.ok(p.some(([what]) => /to check released/.test(what)));
 });

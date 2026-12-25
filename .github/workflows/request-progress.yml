@@ -1,0 +1,32 @@
+# After the data changes: brings the bot's comment on every open printer request up to date (what the page has, what is wanted).
+name: Request progress
+on:
+  push: { branches: [main], paths: ['brands/**', 'tools/issue-check.mjs'] }
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: request-progress, cancel-in-progress: true }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const marker = '<!-- printer-archives-issue-bot -->';
+            const open = (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: 'request' })).filter((i) => !i.pull_request && (i.body || '').includes('### '));
+            fs.writeFileSync('issues.json', JSON.stringify(open.map(({ number, body, title }) => ({ number, body, title }))));
+            const { stdout } = await exec.getExecOutput('node', ['tools/issue-check.mjs', '--requests', 'issues.json'], { silent: true });
+            for (const { number, body } of JSON.parse(stdout)) {
+              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number });
+              const mine = comments.find((c) => c.user.type === 'Bot' && c.body.includes(marker));
+              if (!mine) await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
+              else if (mine.body.trim() !== body.trim()) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            }
