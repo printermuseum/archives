@@ -20,6 +20,7 @@ const F = idx.fields;
 const REPO = idx.repo_url || 'https://github.com/printermuseum/archives';
 const SITE = (idx.site_url || `http://127.0.0.1${BASE}`).replace(/\/$/, '');
 const AGENT = 'https://github.com/printermuseum/agent';
+const FEEDBACK = (process.env.FEEDBACK_URL || '').replace(/\/+$/, ''); // the vote and note box, docs/feedback.md; empty: links to GitHub only
 const ask = (template, fields) => esc(form(REPO, template, fields));
 const write = (p, s) => { const f = path.join(out, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -184,17 +185,26 @@ function page(url, { title, desc, body, image, md, cls = '' }) {
 <title>${esc(title ? `${title} | Printer Museum Archives` : 'Printer Museum Archives')}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title || 'Printer Museum Archives')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Printer Museum Archives"><meta property="og:type" content="website">${idx.site_url ? `${url.endsWith('.html') ? '' : `<meta property="og:url" content="${esc(new URL(BASE + url, idx.site_url).href)}">`}<meta property="og:image" content="${esc(new URL(image || `${BASE}share.jpg`, idx.site_url).href)}"><meta property="og:image:width" content="${SHARE.w}"><meta property="og:image:height" content="${SHARE.h}"><meta property="og:image:alt" content="${esc(image ? title : 'A row of desktop 3D printers, 2010 to 2020')}"><meta name="twitter:card" content="summary_large_image">` : ''}
 <meta name="color-scheme" content="light">${md ? `<link rel="alternate" type="text/markdown" href="${BASE}${url}index.md" title="This page as Markdown">` : ''}<link rel="describedby" type="text/plain" href="${BASE}llms.txt" title="For AI assistants"><link rel="icon" href="${BASE}icon.svg"><link rel="preload" href="${BASE}archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css"><script src="${BASE}site.js" defer></script></head>
-<body class="${cls}" data-base="${BASE}"><a class="skip" href="#main">Skip to content</a>
+<body class="${cls}" data-base="${BASE}"${FEEDBACK ? ` data-feedback="${esc(FEEDBACK)}"` : ''}><a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="name" href="${BASE}">Printer Museum <span>Archives</span></a>
 <nav aria-label="Main">${NAV.map(([u, l]) => `<a href="${BASE}${u}"${at === u ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
 <form action="${BASE}search/" role="search"><input type="search" name="q" placeholder="Search" aria-label="Find a printer, brand or file"></form></header>
-<main id="main">${body}</main>
+<main id="main">${body}${feedback(url)}</main>
 <footer><p>Printer Museum Archives. Data under <a href="${REPO}/blob/main/LICENSE-DATA.md">CC BY-SA 4.0</a>; archived files keep their makers' licences.</p><p><a href="${REPO}">Source on GitHub</a> <a href="${REPO}/issues/new/choose">Add or correct something</a> <a href="${BASE}llms.txt">For AI</a> <a href="${BASE}api/v1/index.json">JSON API</a></p></footer></body></html>`;
   if (md) write(`${url}index.md`, md);
   const dir = path.join(out, url);
   if (url.endsWith('.html')) fs.writeFileSync(dir, html);
   else { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), html); }
   pages.push(url);
+}
+
+// The box under a page. Without JavaScript, or when the box is down, the GitHub form does the same job.
+const noteForm = (kind, label, hint, button) => `<form class="note" data-note="${kind}" hidden><label>${label}<textarea name="text" rows="3" maxlength="1000" required placeholder="${hint}"></textarea></label><label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><p><button type="submit">${button}</button> <span class="quiet">No account needed. Leave out names and email addresses.</span></p></form>`;
+function feedback(url) {
+  const missing = ['', 'search/', '404.html'].includes(url);
+  const vote = FEEDBACK && url !== '404.html' && url !== 'search/' ? `<div class="votes" hidden><span>Is this page useful?</span> <button type="button" data-vote="1" aria-pressed="false" aria-label="Yes, useful">\u{1F44D}</button> <button type="button" data-vote="-1" aria-pressed="false" aria-label="No, not useful">\u{1F44E}</button></div>${noteForm('wrong', "What is wrong or missing? You don't have to say.", '', 'Send')}` : '';
+  const ask4 = missing ? `<div class="missing"><p>Missing a printer? <a href="${ask('2-request-machine.yml')}" data-request>Tell us which one</a></p>${FEEDBACK ? noteForm('request', 'Which printer is missing?', 'Maker and model, and a link if you have one', 'Send') : ''}</div>` : '';
+  return vote || ask4 ? `<section class="feedback" aria-label="Your feedback">${ask4}${vote}<p class="said" role="status"></p></section>` : '';
 }
 
 // ---- The wall: printers on a floor line, a placard under each.
