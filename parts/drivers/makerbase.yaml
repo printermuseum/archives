@@ -1,0 +1,414 @@
+maker: Makerbase (MKS)
+parts:
+- id: mks-a4988
+  name: MKS A4988 (V2.0)
+  summary: Makerbase's A4988 module.
+  released: 2021-09
+  released_note: V2.0_002 schematic dated 14 September 2021; V2.0_001 is older.
+  facts:
+  - label: Chip
+    value: Allegro A4988 (A4988SETTR-T)
+    sources:
+    - gh-mks
+  - label: Sense resistor
+    value: 0.1 ohm (V2.0_002 bill of materials)
+    sources:
+    - gh-mks
+  - label: Control
+    value: Step and direction
+    sources:
+    - gh-mks
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS A4988'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20A4988
+  sources:
+  - gh-mks
+- id: mks-tb67s109
+  name: MKS TB67S109
+  summary: A Toshiba TB67S109 module in the plug-in size.
+  released: 2020-01
+  released_note: Schematic dated 2 January 2020.
+  facts:
+  - label: Chip
+    value: Toshiba TB67S109AFTG
+    sources:
+    - gh-mks
+  - label: Sense resistor
+    value: 0.1 ohm
+    sources:
+    - gh-mks
+  - label: Control
+    value: Step and direction; DMODE pins on M0 to M2
+    sources:
+    - gh-mks
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS TB67S109'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20TB67S109
+  sources:
+  - gh-mks
+- id: mks-tmc2130
+  name: MKS TMC2130
+  summary: Makerbase's SPI silent module.
+  released: 2020-01
+  released_note: Schematic dated 2 January 2020.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2130-LA
+    sources:
+    - gh-mks
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-mks
+  - label: Control
+    value: SPI or step and direction
+    sources:
+    - gh-mks
+    - w-tmc2130
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS TMC2130'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20TMC2130
+  sources:
+  - gh-mks
+  - w-tmc2130
+- id: mks-tmc2208
+  name: MKS TMC2208 (V1.1, V2.0)
+  summary: Makerbase's TMC2208 module.
+  known_by: '2019-05-31'
+  released_note: Date on the V2.0 schematic.
+  based_on:
+  - name: Watterott SilentStepStick TMC2208
+    part: watterott/silentstepstick-tmc2208
+    note: The MKS V2.0 schematic sheet carries Watterott's name and CC BY-SA notice.
+    sources:
+    - gh-mks
+  facts:
+  - label: Chip
+    value: Trinamic TMC2208-LA
+    sources:
+    - gh-mks
+  - label: Current
+    value: Up to 1.77 A RMS by setting (schematic note)
+    sources:
+    - gh-mks
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-mks
+  - label: Current setting
+    value: VREF 0 to 2.5 V; 1.25 V gives 0.88 A RMS
+    sources:
+    - gh-mks
+  - label: Steps
+    value: 2, 4, 8 or 16 by MS1 and MS2, interpolated to 256
+    sources:
+    - gh-mks
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - gh-mks
+  open: partial
+  licence: CC BY-SA (notice on the V2.0 schematic)
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS TMC2208'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20TMC2208
+  sources:
+  - gh-mks
+- id: mks-tmc2209
+  name: MKS TMC2209 (V1.0, V2.0)
+  summary: Makerbase's TMC2209 module.
+  released: 2020-03
+  released_note: V2.0 schematic dated 12 March 2020; V1.0 is older.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2209-LA
+    sources:
+    - gh-mks
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-mks
+  - label: Voltage
+    value: 4.75 to 29 V
+    sources:
+    - gh-mks
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - gh-mks
+  - label: In the socket
+    value: V2.0 changes the DIAG pin so sensorless homing works on MKS boards without a flying lead; the driver
+      must be fed 3.3 V logic for it
+    sources:
+    - gh-mks
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS TMC2209'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20TMC2209
+  sources:
+  - gh-mks
+- id: mks-tmc2225
+  name: MKS TMC2225
+  summary: Makerbase's TMC2225 module.
+  known_by: '2020-01-02'
+  released_note: First commit of the repository.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2225-SA
+    sources:
+    - gh-mks
+  - label: Current
+    value: 2 A peak
+    sources:
+    - gh-mks
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-mks
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - gh-mks
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS TMC2225'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20TMC2225
+  sources:
+  - gh-mks
+- id: mks-tmc2226
+  name: MKS TMC2226
+  summary: Makerbase's TMC2226 module.
+  released: '2020-05-18'
+  released_note: Schematic date.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2226-SA
+    sources:
+    - gh-mks
+  - label: Control
+    value: Step/direction or UART
+    sources:
+    - gh-mks
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS TMC2226'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20TMC2226
+  sources:
+  - gh-mks
+- id: mks-tmc2240
+  name: MKS TMC2240
+  summary: Makerbase's TMC2240 module.
+  known_by: '2023-05-19'
+  released_note: In the repository by its latest commit.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2240
+    sources:
+    - gh-mks
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS TMC2240'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20TMC2240
+  software:
+  - name: TMC2240-LIB
+    url: https://github.com/makerbase-mks/TMC2240-LIB
+    by: maker
+    state: old
+    note: Library for the chip, GPL-3.0; last commit 2023-07-20 (looked 2026-12-25).
+  sources:
+  - gh-mks
+- id: mks-gc6609
+  name: MKS GC6609
+  summary: A module with the Chinese GC6609 chip.
+  known_by: '2022-04-08'
+  released_note: Schematic date.
+  facts:
+  - label: Chip
+    value: GC6609
+    sources:
+    - gh-mks
+  - label: Sense resistor
+    value: 0.11 ohm
+    sources:
+    - gh-mks
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-StepStick-Driver, MKS GC6609'
+    url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e/MKS%20GC6609
+  sources:
+  - gh-mks
+- id: mks-drv8825
+  name: MKS DRV8825
+  summary: Makerbase's DRV8825 module, sold with the trimmer set lower than most.
+  known_by: '2015-07-29'
+  released_note: Wiki page written then.
+  facts:
+  - label: Chip
+    value: Texas Instruments DRV8825
+    sources:
+    - w-mks8825
+  - label: Current
+    value: Up to 2.2 A per coil; VREF about 0.65 V (1.3 A) from the factory
+    sources:
+    - w-mks8825
+  - label: Current setting
+    value: I = VREF x 2; clockwise raises it
+    sources:
+    - w-mks8825
+  - label: Voltage
+    value: To 45 V
+    sources:
+    - w-mks8825
+  - label: Steps
+    value: Full to 1/32
+    sources:
+    - w-mks8825
+  - label: Control
+    value: Step and direction
+    sources:
+    - w-mks8825
+  open: unknown
+  licence: GPL (as the wiki states)
+  sources:
+  - w-mks8825
+- id: mks-tb6600
+  name: MKS TB6600
+  summary: An outboard-style TB6600 board for RAMPS-class electronics.
+  known_by: '2014-11-26'
+  released_note: Wiki page began then.
+  facts:
+  - label: Chip
+    value: Toshiba TB6600HG
+    sources:
+    - w-mks6600
+  - label: Current
+    value: Up to 4.5 A; heat sink 50 x 50 x 23 mm
+    sources:
+    - w-mks6600
+  - label: Voltage
+    value: To 45 V
+    sources:
+    - w-mks6600
+  - label: Steps
+    value: 1/1, 1/2, 1/4, 1/8, 1/16
+    sources:
+    - w-mks6600
+  - label: Control
+    value: Opto-isolated step and direction; needs an MKS CD adapter on RAMPS
+    sources:
+    - w-mks6600
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Big-Current-Driver, MKS TB6600-Black'
+    url: https://github.com/makerbase-mks/MKS-Big-Current-Driver/tree/6884e84b09c41d5a8d4669d3908861600f1015f8/MKS%20TB6600-Black
+  sources:
+  - gh-mksb
+  - w-mks6600
+- id: mks-tb67s109-oc
+  name: MKS TB67S109-OC
+  summary: An outboard TB67S109 driver with isolated inputs.
+  known_by: '2020-01-02'
+  released_note: First commit of the repository.
+  facts:
+  - label: Chip
+    value: Toshiba TB67S109
+    sources:
+    - gh-mksb
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Big-Current-Driver, MKS TB67S109 OC'
+    url: https://github.com/makerbase-mks/MKS-Big-Current-Driver/tree/6884e84b09c41d5a8d4669d3908861600f1015f8/MKS%20TB67S109%20OC
+  sources:
+  - gh-mksb
+- id: mks-tmc2160-oc
+  name: MKS TMC2160-OC
+  summary: An outboard silent driver with switches and isolated inputs.
+  known_by: '2023-01-12'
+  released_note: In the repository by its latest commit.
+  facts:
+  - label: Chip
+    value: Trinamic TMC2160
+    sources:
+    - gh-mksb
+  - label: Current
+    value: Up to 4.33 A by switch
+    sources:
+    - gh-mksb
+  - label: Voltage
+    value: 8 to 40 V; under 35 V advised
+    sources:
+    - gh-mksb
+  - label: Steps
+    value: Up to 64 by DIP switch
+    sources:
+    - gh-mksb
+  - label: Control
+    value: Opto-isolated step and direction
+    sources:
+    - gh-mksb
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Big-Current-Driver, MKS TMC2160-OC'
+    url: https://github.com/makerbase-mks/MKS-Big-Current-Driver/tree/6884e84b09c41d5a8d4669d3908861600f1015f8/MKS%20TMC2160-OC
+  sources:
+  - gh-mksb
+- id: mks-tmc5160-pro
+  name: MKS TMC5160-PRO
+  summary: Makerbase's high-current plug-in module.
+  known_by: '2023-01-12'
+  released_note: In the repository by its latest commit.
+  facts:
+  - label: Chip
+    value: Trinamic TMC5160
+    sources:
+    - gh-mksb
+  open: partial
+  licence: not stated
+  files:
+  - title: 'GitHub: makerbase-mks/MKS-Big-Current-Driver, MKS TMC5160-PRO'
+    url: https://github.com/makerbase-mks/MKS-Big-Current-Driver/tree/6884e84b09c41d5a8d4669d3908861600f1015f8/MKS%20TMC5160-PRO
+  sources:
+  - gh-mksb
+sources:
+- id: gh-mks
+  title: 'GitHub: makerbase-mks/MKS-StepStick-Driver at 867e580931 (README, files, photos and commit dates)'
+  url: https://github.com/makerbase-mks/MKS-StepStick-Driver/tree/867e580931c32ae4cc6084ee3a7a7dfd61a10d7e
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: w-tmc2130
+  title: 'RepRap wiki: TMC2130 (public dump, revision of 2022-12-08)'
+  url: https://reprap.org/wiki/TMC2130
+  kind: community
+  date: '2022-12-08'
+  note: Read from a local copy of the public dump of June 2025, revision 189849. Read 2026-12-25.
+- id: w-mks8825
+  title: 'RepRap wiki: MKS DRV8825 (public dump, revision of 2015-07-29)'
+  url: https://reprap.org/wiki/MKS_DRV8825
+  kind: community
+  date: '2015-07-29'
+  note: Read from a local copy of the public dump of June 2025, revision 152256. Read 2026-12-25.
+- id: gh-mksb
+  title: 'GitHub: makerbase-mks/MKS-Big-Current-Driver at 6884e84b09 (README, files, photos and commit dates)'
+  url: https://github.com/makerbase-mks/MKS-Big-Current-Driver/tree/6884e84b09c41d5a8d4669d3908861600f1015f8
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: w-mks6600
+  title: 'RepRap wiki: MKS TB6600 (public dump, revision of 2024-05-01)'
+  url: https://reprap.org/wiki/MKS_TB6600
+  kind: community
+  date: '2024-05-01'
+  note: Read from a local copy of the public dump of June 2025, revision 190716. Read 2026-12-25.

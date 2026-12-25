@@ -1,165 +1,718 @@
-maker: "Pololu"
+maker: Pololu
 parts:
-  - id: a4983
-    name: Pololu A4983 stepper driver carrier
-    designer: Pololu; chip by Allegro MicroSystems
-    summary: A small plug-in board that gave fine steps for US$13. RepRap builders put four of them on RAMPS and other boards,
-      and its shape became the standard for plug-in drivers.
-    released: '2009'
-    released_note: On sale by 4 November 2009 at US$12.95. The chip's datasheet is copyright 2007.
-    based_on:
-      - name: Allegro A3982
-        part: allegro/a3982
-        note: The next chip in Allegro's line, with finer steps. Order taken from the datasheet years.
-        sources:
-          - ds-a4983
-          - ds-a3982
-    facts:
-      - label: Steps
-        value: Down to 1/16 step
-        sources:
-          - ds-a4983
-      - label: Voltage
-        value: 8 to 35 V
-        sources:
-          - pololu-1201-now
-      - label: Current
-        value: Up to 2 A for each coil with cooling
-        sources:
-          - pololu-1201-now
-    open: unknown
-    note: Pololu ran short of them in early 2011, and the StepStick was made to fill the gap. Pololu replaced it with the
-      A4988 carrier.
+- id: a4983
+  name: Pololu A4983 stepper driver carrier
+  designer: Pololu; chip by Allegro MicroSystems
+  summary: A small plug-in board that gave fine steps for US$13. RepRap builders put four of them on RAMPS and other
+    boards, and its shape became the standard for plug-in drivers.
+  released: '2009'
+  released_note: On sale by 4 November 2009 at US$12.95. The chip's datasheet is copyright 2007.
+  based_on:
+  - name: Allegro A3982
+    part: allegro/a3982
+    note: The next chip in Allegro's line, with finer steps. Order taken from the datasheet years.
     sources:
-      - pololu-1201
-      - pololu-1201-now
-      - ds-a4983
-      - wiki-ramps-2010
-  - id: a4988
-    name: A4988 (Pololu carrier and copies)
-    designer: Allegro MicroSystems; carrier by Pololu
-    summary: The same plug-in board with a chip that guards itself against short circuits and heat. It was the ordinary
-      driver of low-cost printers for years.
-    released: '2009'
-    released_note: First year in the chip's datasheet copyright line. The day Pololu changed over was not found.
-    based_on:
-      - name: A4983 carrier
-        part: pololu/a4983
-        note: A drop-in replacement with more protection.
-        sources:
-          - pololu-1201-now
-    facts:
-      - label: Steps
-        value: Down to 1/16 step
-        sources:
-          - pololu-1182
-      - label: Voltage
-        value: 8 to 35 V
-        sources:
-          - pololu-1182
-      - label: Current
-        value: About 1 A for each coil without cooling, 2 A at most
-        sources:
-          - pololu-1182
-    open: 'no'
-    note: Chris Palmer showed in 2012 that the way it was wired made small steps uneven at low current. Creality soldered
-      it straight onto the CR-10 board.
+    - ds-a4983
+    - ds-a3982
+  facts:
+  - label: Chip
+    value: Allegro A4983
     sources:
-      - ds-a4988
-      - pololu-1182
-      - pololu-1201-now
-      - stepstuck
-      - hackaday-tmc2100
-  - id: drv8825
-    name: Texas Instruments DRV8825 (Pololu carrier and copies)
-    designer: Texas Instruments; carrier by Pololu
-    summary: The rival to the A4988, with finer steps and room for higher voltage. It fits the same socket.
-    released: 2010-04
-    released_note: First issue of the datasheet. The first Pololu carrier (md20a) had already been replaced by February
-      2014; its first sale was not dated.
-    based_on:
-      - name: A4988 carrier
-        part: pololu/a4988
-        note: Pololu made its board to fit the same socket.
-        sources:
-          - pololu-2132
-    facts:
-      - label: Steps
-        value: Down to 1/32 step
-        sources:
-          - ds-drv8825
-      - label: Voltage
-        value: 8.2 to 45 V
-        sources:
-          - ds-drv8825
-      - label: Current
-        value: Up to 2.5 A with cooling
-        sources:
-          - ds-drv8825
-    open: 'no'
-    note: The Azteeg X5 mini, Archim and MKS SBASE have it soldered on.
+    - pololu-1201-p
+  - label: Board colour
+    value: Green
     sources:
-      - ds-drv8825
-      - pololu-2132
+    - pololu-1201-p
+  - label: Current
+    value: About 1 A per coil without cooling, 2 A at most
+    sources:
+    - pololu-1201-p
+  - label: Sense resistor
+    value: 0.05 ohm
+    sources:
+    - pololu-1201-p
+  - label: Voltage
+    value: 8 to 35 V
+    sources:
+    - pololu-1201-now
+  - label: Steps
+    value: Down to 1/16 step
+    sources:
+    - ds-a4983
+  - label: Price
+    value: US$12.95 (November 2009)
+    sources:
+    - pololu-1201
+  open: unknown
+  note: Pololu ran short of them in early 2011, and the StepStick was made to fill the gap. Pololu discontinued
+    it in favour of the A4988 carrier.
+  sources:
+  - pololu-1201
+  - pololu-1201-now
+  - ds-a4983
+  - wiki-ramps-2010
+  - pololu-1201-p
+  - ds-a3982
+- id: a4988
+  name: Pololu A4988 stepper motor driver carrier
+  designer: Allegro MicroSystems; carrier by Pololu
+  summary: The same plug-in board with a chip that guards itself against short circuits and heat. It was the ordinary
+    driver of low-cost printers for years.
+  released: '2009'
+  released_note: First year in the chip's datasheet copyright line. The day Pololu changed over was not found.
+  based_on:
+  - name: A4983 carrier
+    part: pololu/a4983
+    note: A drop-in replacement with more protection.
+    sources:
+    - pololu-1201-now
+  facts:
+  - label: Chip
+    value: Allegro A4988
+    sources:
+    - pololu-1182-p
+  - label: Board colour
+    value: Green (Pololu, two layers). Copies from China were green or red
+    sources:
+    - pololu-1182-p
+    - w-a4988-drv
+  - label: Current
+    value: About 1 A per phase without a heat sink or moving air; rated 2 A per coil with enough cooling
+    sources:
+    - pololu-1182-p
+  - label: Sense resistor
+    value: 0.068 ohm on units made since 2017, 0.050 ohm before. Copies use 0.05, 0.1 or 0.2 ohm, depending on the
+      seller
+    sources:
+    - pololu-1182-p
+    - w-a4988-drv
+  - label: Current setting
+    value: Current limit = VREF / (8 x Rcs). With 0.068 ohm, 540 mV gives 1 A. In full step the coils get about
+      70% of the limit
+    sources:
+    - pololu-1182-p
+  - label: Voltage
+    value: Motor 8 to 35 V, logic 3 to 5.5 V
+    sources:
+    - pololu-1182-p
+  - label: Steps
+    value: Full to 1/16, set by MS1, MS2 and MS3; all left open gives full step
+    sources:
+    - pololu-1182-p
+  - label: Control
+    value: Step and direction
+    sources:
+    - pololu-1182-p
+  - label: In the socket
+    value: 'Find the DIR, GND or ENABLE labels before plugging in: a module put in backwards is destroyed. The trimmer
+      is at the opposite end from that of many DRV8825 boards. Do not unplug a motor while powered'
+    sources:
+    - w-a4988-drv
+    - pololu-1182-p
+  - label: Price
+    value: US$12.95 (April 2011); US$8.95 (December 2026)
+    sources:
+    - pololu-1182-a
+    - pololu-1182-p
+  open: partial
+  licence: not stated (schematic published)
+  note: Chris Palmer (HydraRaptor, "StepStuck", April 2012) showed that the constant off-time wiring of these carriers
+    made microsteps uneven at low current; shorting R4 puts the A4988 in its low-current mode. Creality soldered
+    the chip straight onto the CR-10 board.
+  sources:
+  - ds-a4988
+  - pololu-1182
+  - pololu-1201-now
+  - stepstuck
+  - hackaday-tmc2100
+  - pololu-1182-a
+  - w-a4988
+  - pololu-1182-p
+  - w-a4988-drv
+- id: a4988-black
+  name: Pololu A4988 carrier, Black Edition
+  summary: The A4988 carrier on a four-layer board, which carries heat away better.
+  known_by: '2012-08-29'
+  released_note: First archived copy of the product page.
+  based_on:
+  - name: Pololu A4988 carrier
+    part: pololu/a4988
+    note: Drop-in replacement with a better board.
+    sources:
+    - pololu-2128-p
+  facts:
+  - label: Chip
+    value: Allegro A4988
+    sources:
+    - pololu-2128-p
+  - label: Board colour
+    value: Black (four layers, 2 oz copper)
+    sources:
+    - pololu-2128-p
+  - label: Current
+    value: About 20% more than the green board; more than about 1.2 A per coil needs a heat sink or moving air;
+      2 A per coil is the chip rating
+    sources:
+    - pololu-2128-p
+  - label: Sense resistor
+    value: 0.068 ohm on units made since 2017, 0.050 ohm before
+    sources:
+    - pololu-2128-p
+  - label: Current setting
+    value: Current limit = VREF / (8 x Rcs)
+    sources:
+    - pololu-2128-p
+  - label: Voltage
+    value: Motor 8 to 35 V, logic 3 to 5.5 V
+    sources:
+    - pololu-2128-p
+  - label: Steps
+    value: Full to 1/16 by MS1, MS2, MS3
+    sources:
+    - pololu-2128-p
+  - label: Control
+    value: Step and direction
+    sources:
+    - pololu-2128-p
+  - label: In the socket
+    value: Same layout and pins as the green A4988 carrier
+    sources:
+    - pololu-2128-p
+  - label: Price
+    value: US$16.95 (August 2012); US$9.95 (December 2026)
+    sources:
+    - pololu-2128-a
+    - pololu-2128-p
+  open: partial
+  licence: not stated (schematic published)
+  sources:
+  - pololu-2128-p
+  - pololu-2128-a
+- id: drv8825
+  name: Pololu DRV8825 stepper motor driver carrier (md20a, md20b)
+  designer: Texas Instruments; carrier by Pololu
+  summary: The rival to the A4988, with finer steps and room for higher voltage. It fits the same socket.
+  known_by: '2012-11-29'
+  released_note: First archived copy of the md20a page. The chip datasheet was first issued in April 2010.
+  based_on:
+  - name: A4988 carrier
+    part: pololu/a4988
+    note: Pololu made its board to fit the same socket.
+    sources:
+    - pololu-2132
+  facts:
+  - label: Chip
+    value: Texas Instruments DRV8825
+    sources:
+    - pololu-2133-p
+  - label: Board colour
+    value: Purple (four layers, 2 oz copper). The wiki gives purple for the Chinese copies too
+    sources:
+    - pololu-2133-p
+    - w-a4988-drv
+  - label: Current
+    value: About 1.5 A per phase without a heat sink; up to 2.2 A per coil with cooling (the chip is rated 2.5 A)
+    sources:
+    - pololu-2133-p
+  - label: Sense resistor
+    value: 0.100 ohm
+    sources:
+    - pololu-2133-p
+  - label: Current setting
+    value: Current limit = VREF x 2
+    sources:
+    - pololu-2133-p
+  - label: Voltage
+    value: 8.2 to 45 V on the motor; no logic supply needed
+    sources:
+    - pololu-2133-p
+  - label: Steps
+    value: Full to 1/32 by MODE0, MODE1, MODE2; open gives full step
+    sources:
+    - pololu-2133-p
+  - label: Control
+    value: 'Step and direction. STEP pulses at least 1.9 us high and low (A4988: 1 us)'
+    sources:
+    - pololu-2133-p
+  - label: In the socket
+    value: 'The A4988 logic-supply pin is FAULT here. SLEEP is not pulled up: tie it high. The md20b joins FAULT
+      to SLEEP through 10k for A4988 sockets. Many copies have the trimmer at the other edge from A4988 boards,
+      so read the labels, not the trimmer'
+    sources:
+    - pololu-2133-p
+    - pololu-2132-p
+    - w-a4988-drv
+  - label: Price
+    value: md20a US$19.95 (November 2012); md20b US$13.95 (January 2013), US$15.95 (December 2026)
+    sources:
+    - pololu-2132-a
+    - pololu-2133-a
+    - pololu-2133-p
+  open: partial
+  licence: not stated (schematic published)
+  note: Copies from China often came with VREF near 1.6 V, far too high, and on many the via by the trimmer is not
+    VREF. The Azteeg X5 mini, Archim and MKS SBASE have the chip soldered on.
+  sources:
+  - ds-drv8825
+  - pololu-2132
+  - pololu-2132-p
+  - pololu-2133-p
+  - w-a4988-drv
+  - pololu-2132-a
+  - pololu-2133-a
+- id: drv8824
+  name: Pololu DRV8824 carrier, low current
+  summary: The DRV8825 board with larger sense resistors, for small motors.
+  known_by: '2013-01-17'
+  based_on:
+  - name: DRV8825 carrier
+    part: pololu/drv8825
+    note: Same board with another chip and resistors.
+    sources:
+    - pololu-2131-p
+  facts:
+  - label: Chip
+    value: Texas Instruments DRV8824
+    sources:
+    - pololu-2131-p
+  - label: Board colour
+    value: Purple
+    sources:
+    - pololu-2131-p
+  - label: Current
+    value: 0.75 A per coil without a heat sink, 1.2 A with cooling
+    sources:
+    - pololu-2131-p
+  - label: Sense resistor
+    value: 0.330 ohm
+    sources:
+    - pololu-2131-p
+  - label: Current setting
+    value: Current limit = VREF x 0.61
+    sources:
+    - pololu-2131-p
+  - label: Steps
+    value: Full to 1/32
+    sources:
+    - pololu-2131-p
+  - label: Control
+    value: Step and direction
+    sources:
+    - pololu-2131-p
+  - label: In the socket
+    value: 'Looks the same as the DRV8825 carrier: only the chip marking tells them apart'
+    sources:
+    - pololu-2131-p
+  - label: Price
+    value: US$10.95 (January 2013)
+    sources:
+    - pololu-2131-a
+  open: partial
+  licence: not stated (schematic published)
+  note: Pololu has discontinued it.
+  sources:
+  - pololu-2131-p
+  - pololu-2131-a
+- id: drv8834
+  name: Pololu DRV8834 low-voltage carrier
+  summary: A plug-in driver for low motor voltages, such as battery machines.
+  known_by: '2013-03-18'
+  facts:
+  - label: Chip
+    value: Texas Instruments DRV8834
+    sources:
+    - pololu-2134-p
+  - label: Board colour
+    value: White
+    sources:
+    - pololu-2134-p
+  - label: Current
+    value: About 1.5 A per phase without cooling, 2 A at most
+    sources:
+    - pololu-2134-p
+  - label: Sense resistor
+    value: 0.100 ohm
+    sources:
+    - pololu-2134-p
+  - label: Current setting
+    value: Current limit = VREF x 2
+    sources:
+    - pololu-2134-p
+  - label: Voltage
+    value: 2.5 to 10.8 V
+    sources:
+    - pololu-2134-p
+  - label: Steps
+    value: Down to 1/32 by M0 and M1; open gives 1/4
+    sources:
+    - pololu-2134-p
+  - label: Control
+    value: Step and direction
+    sources:
+    - pololu-2134-p
+  - label: In the socket
+    value: Takes the place of an A4988 carrier; FAULT is tied to SLEEP through 10k
+    sources:
+    - pololu-2134-p
+  - label: Price
+    value: US$9.95 (March 2013 and December 2026)
+    sources:
+    - pololu-2134-a
+    - pololu-2134-p
+  open: partial
+  licence: not stated (schematic published)
+  sources:
+  - pololu-2134-p
+  - pololu-2134-a
+- id: drv8880
+  name: Pololu DRV8880 carrier
+  summary: A plug-in driver with automatic decay tuning.
+  known_by: '2017-03-01'
+  facts:
+  - label: Chip
+    value: Texas Instruments DRV8880
+    sources:
+    - pololu-2971-p
+  - label: Board colour
+    value: Dark blue
+    sources:
+    - pololu-2971-p
+  - label: Current
+    value: Up to 1.6 A per coil with cooling
+    sources:
+    - pololu-2971-p
+  - label: Steps
+    value: Down to 1/16 by M0 and M1; open gives 1/8
+    sources:
+    - pololu-2971-p
+  - label: Control
+    value: Step and direction, with two pins that scale the current to 25, 50, 75 or 100%
+    sources:
+    - pololu-2971-p
+  - label: Price
+    value: US$6.95 (March 2017)
+    sources:
+    - pololu-2971-a
+  open: unknown
+  note: Pololu has discontinued it.
+  sources:
+  - pololu-2971-p
+  - pololu-2971-a
+- id: mp6500
+  name: Pololu MP6500 carriers (potentiometer and digital current control)
+  summary: A quieter, simple plug-in driver with a choice of trimmer or pins for the current.
+  known_by: '2026'
+  released_note: The release date was not found.
+  facts:
+  - label: Chip
+    value: Monolithic Power Systems MP6500
+    sources:
+    - pololu-2966-p
+  - label: Board colour
+    value: Red
+    sources:
+    - pololu-2966-p
+  - label: Current
+    value: About 1.5 A per phase without cooling, 2.5 A peak
+    sources:
+    - pololu-2966-p
+  - label: Current setting
+    value: 'Potentiometer version: current limit = VREF x 3.17. Digital version: set by the I1 and I2 pins; both
+      open gives 0.5 A'
+    sources:
+    - pololu-2966-p
+    - pololu-2968-p
+  - label: Voltage
+    value: 4.5 to 35 V
+    sources:
+    - pololu-2966-p
+  - label: Steps
+    value: Full to 1/8 by MS1 and MS2
+    sources:
+    - pololu-2966-p
+  - label: Control
+    value: Step and direction
+    sources:
+    - pololu-2966-p
+  - label: In the socket
+    value: 'FAULT is joined to SLEEP: pull SLEEP up with 4.7k or less, or wire it to VCC'
+    sources:
+    - pololu-2966-p
+  - label: Price
+    value: US$9.95 (December 2026)
+    sources:
+    - pololu-2966-p
+  open: unknown
+  sources:
+  - pololu-2966-p
+  - pololu-2968-p
+- id: stspin220
+  name: Pololu STSPIN220 low-voltage carrier
+  summary: A 1/256-step plug-in driver for low motor voltages.
+  known_by: '2019-08-17'
+  facts:
+  - label: Chip
+    value: STMicroelectronics STSPIN220
+    sources:
+    - pololu-2876-p
+  - label: Board colour
+    value: White
+    sources:
+    - pololu-2876-p
+  - label: Current
+    value: About 1.1 A per phase without cooling, 1.3 A peak
+    sources:
+    - pololu-2876-p
+  - label: Current setting
+    value: Current limit = VREF x 5
+    sources:
+    - pololu-2876-p
+  - label: Voltage
+    value: 1.8 to 10 V
+    sources:
+    - pololu-2876-p
+  - label: Steps
+    value: Down to 1/256
+    sources:
+    - pololu-2876-p
+  - label: Control
+    value: Step and direction
+    sources:
+    - pololu-2876-p
+  - label: In the socket
+    value: The carrier inverts EN so it works like the other carriers
+    sources:
+    - pololu-2876-p
+  - label: Price
+    value: US$5.95 (August 2019); US$10.95 (December 2026)
+    sources:
+    - pololu-2876-a
+    - pololu-2876-p
+  open: unknown
+  sources:
+  - pololu-2876-p
+  - pololu-2876-a
+- id: tb67s249
+  name: Pololu TB67S249FTG and TB67S279FTG carriers
+  summary: Toshiba driver boards that can lower the current when the motor is lightly loaded.
+  known_by: '2026'
+  released_note: The release date was not found.
+  facts:
+  - label: Chip
+    value: Toshiba TB67S249FTG or TB67S279FTG
+    sources:
+    - pololu-3096-p
+  - label: Current
+    value: 'Compact carrier: S249 about 1.6 A per phase without cooling (4.5 A peak), S279 about 1.1 A. Full board:
+      1.7 A and 1.2 A'
+    sources:
+    - pololu-3096-p
+    - pololu-2973-p
+  - label: Steps
+    value: Full to 1/32 by DMODE0 to DMODE2; all open leaves it in standby
+    sources:
+    - pololu-3096-p
+  - label: Control
+    value: Step and direction
+    sources:
+    - pololu-3096-p
+  - label: In the socket
+    value: The compact board inverts ENABLE and RESET to match the A4988 pins. At least one DMODE pin must be high
+    sources:
+    - pololu-3096-p
+  - label: Price
+    value: Compact US$15.95, full US$16.95 (December 2026)
+    sources:
+    - pololu-3096-p
+    - pololu-2973-p
+  open: unknown
+  sources:
+  - pololu-2973-p
+  - pololu-3096-p
 sources:
-  - id: ds-a3982
-    title: 'Allegro: A3982 datasheet (archived 2014-09-16)'
-    url: https://web.archive.org/web/20140916072942/http://www.allegromicro.com/~/Media/Files/Datasheets/A3982-Datasheet.ashx
-    kind: manufacturer
-    note: Copyright line 2005-2013. Read 2026-12-24.
-  - id: pololu-1201
-    title: 'Pololu: A4983 stepper motor driver carrier (archived 2009-11-04)'
-    url: https://web.archive.org/web/20091104082848/http://www.pololu.com/catalog/product/1201
-    kind: manufacturer
-    date: '2009-11-04'
-    note: Read 2026-12-24.
-  - id: pololu-1201-now
-    title: 'Pololu: A4983 stepper motor driver carrier'
-    url: https://www.pololu.com/product/1201
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: ds-a4983
-    title: 'Allegro: A4983 datasheet, revision 1 (copy at Pololu)'
-    url: https://www.pololu.com/file/0J199/A4983_DMOS_microstepping_driver_with_translator.pdf
-    kind: manufacturer
-    note: Copyright line 2007-2008. Read 2026-12-24.
-  - id: wiki-ramps-2010
-    title: 'RepRap wiki: RAMPS (archived 2010-12-27)'
-    url: https://web.archive.org/web/20101227004631/http://reprap.org/wiki/RAMPS
-    kind: community
-    date: '2010-12-27'
-    note: Read 2026-12-24.
-  - id: ds-a4988
-    title: 'Allegro: A4988 datasheet, revision 5 (copy at Pololu)'
-    url: https://www.pololu.com/file/0J450/a4988_DMOS_microstepping_driver_with_translator.pdf
-    kind: manufacturer
-    date: '2014-05-07'
-    note: Copyright line 2009-2014. Read 2026-12-24.
-  - id: pololu-1182
-    title: 'Pololu: A4988 stepper motor driver carrier'
-    url: https://www.pololu.com/product/1182
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: stepstuck
-    title: 'HydraRaptor: StepStuck (Chris Palmer)'
-    url: https://hydraraptor.blogspot.com/2012/04/stepstuck.html
-    kind: community
-    date: '2012-04-06'
-    note: Read 2026-12-24.
-  - id: hackaday-tmc2100
-    title: 'Hackaday: New Part Day: Silent Stepper Motors'
-    url: https://hackaday.com/2015/01/24/new-part-day-silent-stepper-motors/
-    kind: review
-    date: '2015-01-24'
-    note: Read 2026-12-24.
-  - id: ds-drv8825
-    title: 'Texas Instruments: DRV8825 datasheet'
-    url: https://www.ti.com/lit/ds/symlink/drv8825.pdf
-    kind: manufacturer
-    date: 2014-07
-    note: First issued April 2010. Read 2026-12-24.
-  - id: pololu-2132
-    title: 'Pololu: DRV8825 stepper motor driver carrier, high current (md20a)'
-    url: https://www.pololu.com/product/2132
-    kind: manufacturer
-    note: Read 2026-12-24.
+- id: pololu-1201
+  title: 'Pololu: A4983 stepper motor driver carrier (archived 2009-11-04)'
+  url: https://web.archive.org/web/20091104082848/http://www.pololu.com/catalog/product/1201
+  kind: manufacturer
+  date: '2009-11-04'
+  note: Read 2026-12-24.
+- id: pololu-1201-now
+  title: 'Pololu: A4983 stepper motor driver carrier'
+  url: https://www.pololu.com/product/1201
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: ds-a4983
+  title: 'Allegro: A4983 datasheet, revision 1 (copy at Pololu)'
+  url: https://www.pololu.com/file/0J199/A4983_DMOS_microstepping_driver_with_translator.pdf
+  kind: manufacturer
+  note: Copyright line 2007-2008. Read 2026-12-24.
+- id: wiki-ramps-2010
+  title: 'RepRap wiki: RAMPS (archived 2010-12-27)'
+  url: https://web.archive.org/web/20101227004631/http://reprap.org/wiki/RAMPS
+  kind: community
+  date: '2010-12-27'
+  note: Read 2026-12-24.
+- id: pololu-1201-p
+  title: 'Pololu: A4983 carrier'
+  url: https://www.pololu.com/product/1201
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ds-a3982
+  title: 'Allegro: A3982 datasheet (archived 2014-09-16)'
+  url: https://web.archive.org/web/20140916072942/http://www.allegromicro.com/~/Media/Files/Datasheets/A3982-Datasheet.ashx
+  kind: manufacturer
+  note: Copyright line 2005-2013. Read 2026-12-24.
+- id: ds-a4988
+  title: 'Allegro: A4988 datasheet, revision 5 (copy at Pololu)'
+  url: https://www.pololu.com/file/0J450/a4988_DMOS_microstepping_driver_with_translator.pdf
+  kind: manufacturer
+  date: '2014-05-07'
+  note: Copyright line 2009-2014. Read 2026-12-24.
+- id: pololu-1182
+  title: 'Pololu: A4988 stepper motor driver carrier'
+  url: https://www.pololu.com/product/1182
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: stepstuck
+  title: 'HydraRaptor: StepStuck (Chris Palmer)'
+  url: https://hydraraptor.blogspot.com/2012/04/stepstuck.html
+  kind: community
+  date: '2012-04-06'
+  note: Read 2026-12-24.
+- id: hackaday-tmc2100
+  title: 'Hackaday: New Part Day: Silent Stepper Motors'
+  url: https://hackaday.com/2015/01/24/new-part-day-silent-stepper-motors/
+  kind: review
+  date: '2015-01-24'
+  note: Read 2026-12-24.
+- id: pololu-1182-a
+  title: 'Pololu: product 1182 (archived 2011-04-17)'
+  url: https://web.archive.org/web/20110417014921/http://www.pololu.com:80/catalog/product/1182
+  kind: manufacturer
+  date: '2011-04-17'
+  note: Read 2026-12-25.
+- id: w-a4988
+  title: 'RepRap wiki: A4988 (public dump, revision of 2017-12-11)'
+  url: https://reprap.org/wiki/A4988
+  kind: community
+  date: '2017-12-11'
+  note: Read from a local copy of the public dump of June 2025, revision 181051. Read 2026-12-25.
+- id: pololu-1182-p
+  title: 'Pololu: A4988 stepper motor driver carrier'
+  url: https://www.pololu.com/product/1182
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: w-a4988-drv
+  title: 'RepRap wiki: A4988 vs DRV8825 Chinese Stepper Driver Boards (public dump, revision of 2016-07-19)'
+  url: https://reprap.org/wiki/A4988_vs_DRV8825_Chinese_Stepper_Driver_Boards
+  kind: community
+  date: '2016-07-19'
+  note: Read from a local copy of the public dump of June 2025, revision 176145. Read 2026-12-25.
+- id: pololu-2128-p
+  title: 'Pololu: A4988 carrier, Black Edition'
+  url: https://www.pololu.com/product/2128
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2128-a
+  title: 'Pololu: product 2128 (archived 2012-08-29)'
+  url: https://web.archive.org/web/20120829032339/http://www.pololu.com:80/catalog/product/2128
+  kind: manufacturer
+  date: '2012-08-29'
+  note: Read 2026-12-25.
+- id: ds-drv8825
+  title: 'Texas Instruments: DRV8825 datasheet'
+  url: https://www.ti.com/lit/ds/symlink/drv8825.pdf
+  kind: manufacturer
+  date: 2014-07
+  note: First issued April 2010. Read 2026-12-24.
+- id: pololu-2132
+  title: 'Pololu: DRV8825 stepper motor driver carrier, high current (md20a)'
+  url: https://www.pololu.com/product/2132
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: pololu-2132-p
+  title: 'Pololu: DRV8825 carrier (md20a)'
+  url: https://www.pololu.com/product/2132
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2133-p
+  title: 'Pololu: DRV8825 carrier, high current'
+  url: https://www.pololu.com/product/2133
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2132-a
+  title: 'Pololu: product 2132 (archived 2012-11-29)'
+  url: https://web.archive.org/web/20121129030737/http://www.pololu.com:80/catalog/product/2132
+  kind: manufacturer
+  date: '2012-11-29'
+  note: Read 2026-12-25.
+- id: pololu-2133-a
+  title: 'Pololu: product 2133 (archived 2013-01-17)'
+  url: https://web.archive.org/web/20130117132805/http://www.pololu.com/catalog/product/2133
+  kind: manufacturer
+  date: '2013-01-17'
+  note: Read 2026-12-25.
+- id: pololu-2131-p
+  title: 'Pololu: DRV8824 carrier, low current'
+  url: https://www.pololu.com/product/2131
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2131-a
+  title: 'Pololu: product 2131 (archived 2013-01-17)'
+  url: https://web.archive.org/web/20130117132831/http://www.pololu.com/catalog/product/2131
+  kind: manufacturer
+  date: '2013-01-17'
+  note: Read 2026-12-25.
+- id: pololu-2134-p
+  title: 'Pololu: DRV8834 low-voltage carrier'
+  url: https://www.pololu.com/product/2134
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2134-a
+  title: 'Pololu: product 2134 (archived 2013-03-18)'
+  url: https://web.archive.org/web/20130318014334/http://www.pololu.com:80/catalog/product/2134
+  kind: manufacturer
+  date: '2013-03-18'
+  note: Read 2026-12-25.
+- id: pololu-2971-p
+  title: 'Pololu: DRV8880 carrier'
+  url: https://www.pololu.com/product/2971
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2971-a
+  title: 'Pololu: product 2971 (archived 2017-03-01)'
+  url: https://web.archive.org/web/20170301143451/https://www.pololu.com/product/2971
+  kind: manufacturer
+  date: '2017-03-01'
+  note: Read 2026-12-25.
+- id: pololu-2966-p
+  title: 'Pololu: MP6500 carrier, potentiometer current control'
+  url: https://www.pololu.com/product/2966
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2968-p
+  title: 'Pololu: MP6500 carrier, digital current control'
+  url: https://www.pololu.com/product/2968
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2876-p
+  title: 'Pololu: STSPIN220 low-voltage carrier'
+  url: https://www.pololu.com/product/2876
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-2876-a
+  title: 'Pololu: product 2876 (archived 2019-08-17)'
+  url: https://web.archive.org/web/20190817114501/https://www.pololu.com/product/2876
+  kind: manufacturer
+  date: '2019-08-17'
+  note: Read 2026-12-25.
+- id: pololu-2973-p
+  title: 'Pololu: TB67S249FTG carrier, full breakout'
+  url: https://www.pololu.com/product/2973
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pololu-3096-p
+  title: 'Pololu: TB67S249FTG compact carrier'
+  url: https://www.pololu.com/product/3096
+  kind: manufacturer
+  note: Read 2026-12-25.

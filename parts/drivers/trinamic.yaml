@@ -1,305 +1,410 @@
-maker: "Trinamic"
+maker: Trinamic
 parts:
-  - id: tmc2100
-    name: Trinamic TMC2100 (SilentStepStick)
-    designer: Trinamic; SilentStepStick carrier by Watterott
-    summary: A silent driver that fits the common plug-in socket. At low and medium speed the motor makes no sound.
-    released: '2014-10-30'
-    released_note: First complete version of the datasheet. Watterott's repository for the carrier dates from 4 January
-      2015, and Hackaday wrote about it on 24 January 2015.
-    based_on:
-      - name: StepStick
-        part: joem/stepstick
-        note: The carrier has its size and pins.
-        sources:
-          - sss-repo
-    facts:
-      - label: Steps
-        value: 1/16 step, filled in to 256 by the chip
-        sources:
-          - wiki-tmc2100
-      - label: Voltage
-        value: 5 to 45 V
-        sources:
-          - wiki-tmc2100
-      - label: Modes
-        value: stealthChop (silent) and spreadCycle (stronger)
-        sources:
-          - hackaday-tmc2100
-    open: full
-    licence: CC BY-SA for the carrier; the chip is closed
-    files:
-      - title: 'GitHub: watterott/SilentStepStick'
-        url: https://github.com/watterott/SilentStepStick
-        note: Eagle files for the TMC2100, 2130, 2208, 2209 and 5160 carriers.
-    note: Hackaday warned that the silent mode gives less turning force.
+- id: tmc2100
+  name: Trinamic TMC2100 (SilentStepStick)
+  designer: Trinamic; SilentStepStick carrier by Watterott
+  summary: A silent driver that fits the common plug-in socket. At low and medium speed the motor makes no sound.
+  released: '2014-10-30'
+  released_note: First complete version of the datasheet. Watterott's repository for the carrier dates from 4 January
+    2015, and Hackaday wrote about it on 24 January 2015.
+  based_on:
+  - name: StepStick
+    part: joem/stepstick
+    note: The carrier has its size and pins.
     sources:
-      - ds-tmc2100
-      - hackaday-tmc2100
-      - wiki-tmc2100
-      - sss-repo
-  - id: tmc2130
-    name: Trinamic TMC2130
-    designer: Trinamic; SilentStepStick carrier by Watterott
-    summary: The silent driver that talks to the firmware. It can feel a blocked motor, which let the Prusa MK3 home X and
-      Y without switches.
-    released: '2016'
-    released_note: Hackaday described the plug-in board as already on sale on 30 September 2016. No earlier date was found.
-    based_on:
-      - name: TMC2100
-        part: trinamic/tmc2100
-        note: The same family, with an SPI link added.
-        sources:
-          - hackaday-tmc2130
-    facts:
-      - label: Link
-        value: SPI
-        sources:
-          - hackaday-tmc2130
-    open: full
-    licence: CC BY-SA for the carrier; the chip is closed
-    files:
-      - title: 'GitHub: watterott/SilentStepStick'
-        url: https://github.com/watterott/SilentStepStick
-        note: Eagle files.
+    - sss-repo
+  facts:
+  - label: Voltage
+    value: 5 to 45 V
     sources:
-      - hackaday-tmc2130
-      - sss-repo
-      - prusa-mk3
-  - id: tmc2660
-    name: Trinamic TMC2660
-    designer: Trinamic
-    summary: The driver soldered to the Duet 2 WiFi and Ethernet.
-    released_note: No date was found. The address of its old datasheet no longer works.
-    facts:
-      - label: Current
-        value: Up to 2.4 A peak on the Duet 2; rated 2.8 A
-        sources:
-          - duet2-doc
-          - duet-thermal
-      - label: Voltage
-        value: 30 V at most
-        sources:
-          - duet2-doc
-    open: 'no'
+    - wiki-tmc2100
+  - label: Steps
+    value: 1/16 step, filled in to 256 by the chip
     sources:
-      - duet2-doc
-      - duet-thermal
-  - id: tmc2208
-    name: Trinamic TMC2208, TMC2224 and TMC2225
-    designer: Trinamic; carriers by Watterott, BIGTREETECH and others
-    summary: A family of silent drivers that replaced the A4988 inside printers. Creality used it for its first silent boards.
-    released: '2017'
-    released_note: The carrier files were in Watterott's repository by 19 February 2017. The chip's own first datasheet
-      could not be opened.
-    based_on:
-      - name: TMC2100
-        part: trinamic/tmc2100
-        note: A later silent chip from the same maker.
-        sources:
-          - sss-repo
-    facts:
-      - label: Link
-        value: UART, one wire
-        sources:
-          - btt-tmc2208
-      - label: Current
-        value: 1.2 A RMS, 2 A peak
-        sources:
-          - btt-tmc2208
-      - label: Voltage
-        value: 5.5 to 36 V
-        sources:
-          - btt-tmc2208
-    open: full
-    licence: CC BY-SA for the carriers; the chip is closed
-    files:
-      - title: 'GitHub: watterott/SilentStepStick'
-        url: https://github.com/watterott/SilentStepStick
-        note: Eagle files.
-    note: The Duet 2 Maestro has the TMC2224 and Creality's V4.2.7 board has the TMC2225, two forms of the same chip.
+    - wiki-tmc2100
+  - label: Modes
+    value: stealthChop (silent) and spreadCycle (stronger)
     sources:
-      - sss-repo
-      - btt-tmc2208
-      - hackaday-ender-tmc
-      - cr-e5blog
-      - cr-427
-      - duet-maestro-doc
-  - id: tmc2209
-    name: Trinamic TMC2209
-    designer: Trinamic; carriers by Watterott, BIGTREETECH and others
-    summary: The TMC2208 with more current and the ability to feel a blocked motor. Boards by nearly every maker listed
-      here have used it since 2019.
-    released: '2019-02-28'
-    released_note: Datasheet version 1.00. Preliminary versions go back to 4 December 2018. BIGTREETECH and Watterott both
-      made plug-in boards in June 2019.
-    based_on:
-      - name: TMC2208
-        part: trinamic/tmc2208
-        note: It has the same pins.
-        sources:
-          - hackaday-skr-burn
-          - btt-tmc2209
-    facts:
-      - label: Link
-        value: UART
-        sources:
-          - ds-tmc2209
-      - label: Current
-        value: 2 A continuous, 2.8 A peak
-        sources:
-          - btt-tmc2209
-    open: full
-    licence: CC BY-SA for the Watterott carrier; the chip is closed
-    files:
-      - title: 'GitHub: watterott/SilentStepStick'
-        url: https://github.com/watterott/SilentStepStick
-        note: Eagle files.
-    note: The Prusa MINI, Duet 3 Mini 5+, SKR mini E3 and most toolhead boards have it soldered on.
-    sources:
-      - ds-tmc2209
-      - btt-tmc2209
-      - sss-repo
-      - biqu-shop
-      - hackaday-skr-burn
-  - id: tmc5160
-    name: Trinamic TMC5160 and TMC2160
-    designer: Trinamic; carriers by Watterott, BIGTREETECH and others
-    summary: Drivers for big motors and high voltage. The power switches sit outside the chip, so the board decides how
-      much current it can carry.
-    released: '2019-02-24'
-    released_note: Date Watterott published its carrier. The chip itself may be older; its first datasheet could not be
-      opened. BIGTREETECH published its own on 19 March 2019.
-    facts:
-      - label: Link
-        value: SPI
-        sources:
-          - btt-tmc5160
-      - label: Voltage
-        value: Up to 60 V on later carriers
-        sources:
-          - biqu-shop
-    open: full
-    licence: CC BY-SA for the Watterott carrier; the chip is closed
-    files:
-      - title: 'GitHub: watterott/SilentStepStick'
-        url: https://github.com/watterott/SilentStepStick
-        note: Eagle files.
-    note: The Duet 3 6HC has the TMC2160. The Voron Leviathan has two TMC5160 for its fast axes.
-    sources:
-      - btt-tmc5160
-      - sss-repo
-      - biqu-shop
-      - duet-6hc-doc
-      - ldo-lev
-sources:
-  - id: hackaday-tmc2100
-    title: 'Hackaday: New Part Day: Silent Stepper Motors'
-    url: https://hackaday.com/2015/01/24/new-part-day-silent-stepper-motors/
-    kind: review
-    date: '2015-01-24'
-    note: Read 2026-12-24.
-  - id: ds-tmc2100
-    title: 'Trinamic: TMC2100 datasheet, revision 1.07 (archived 2019-06-20)'
-    url: https://web.archive.org/web/20190620040346/https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2100_datasheet.pdf
-    kind: manufacturer
-    date: '2017-05-15'
-    note: Read 2026-12-24.
-  - id: wiki-tmc2100
-    title: 'RepRap wiki: TMC2100 (archived 2016-11-21)'
-    url: https://web.archive.org/web/20161121012418/http://reprap.org/wiki/TMC2100
-    kind: community
-    date: '2016-11-21'
-    note: Read 2026-12-24.
-  - id: sss-repo
-    title: 'GitHub: watterott/SilentStepStick, README, file list and dates'
+    - hackaday-tmc2100
+  open: full
+  licence: CC BY-SA for the carrier; the chip is closed
+  files:
+  - title: 'GitHub: watterott/SilentStepStick'
     url: https://github.com/watterott/SilentStepStick
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: hackaday-tmc2130
-    title: 'Hackaday: 3D Printering: Trinamic TMC2130 Stepper Motor Drivers'
-    url: https://hackaday.com/2016/09/30/3d-printering-trinamic-tmc2130-stepper-motor-drivers-shifting-the-gears/
-    kind: review
-    date: '2016-09-30'
-    note: Read 2026-12-24.
-  - id: prusa-mk3
-    title: 'Prusa blog: Original Prusa i3 MK3 announcement'
-    url: https://blog.prusa3d.com/original-prusa-i3-mk3-bloody-smart_7201/
-    kind: manufacturer
-    date: '2017-09-22'
-    note: Read 2026-12-24.
-  - id: duet2-doc
-    title: 'Duet3D documentation: Duet 2 WiFi and Ethernet hardware overview'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_WiFi_Ethernet_Hardware_Overview
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-thermal
-    title: 'Think3dPrint3d blog: DuetWifi Thermal Testing'
-    url: http://blog.think3dprint3d.com/2016/07/duetwifi-thermal-testing.html
-    kind: manufacturer
-    date: '2016-07-15'
-    note: Read 2026-12-24.
-  - id: btt-tmc2208
-    title: 'GitHub: bigtreetech/BIGTREETECH-TMC2208-V1.0, README, file list and dates'
-    url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V1.0
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: hackaday-ender-tmc
-    title: 'Hackaday: A Little Rewiring Teaches A Creality Ender 3 New Tricks'
-    url: https://hackaday.com/2020/02/14/a-little-rewiring-teaches-a-creality-ender-3-new-tricks/
-    kind: review
-    date: '2020-02-14'
-    note: Read 2026-12-24.
-  - id: cr-e5blog
-    title: 'Creality blog: The difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
-    url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
-    kind: manufacturer
-    date: '2020-06-23'
-    note: Read 2026-12-24.
-  - id: cr-427
-    title: 'Creality: V4.2.7 silent board'
-    url: https://www.creality3dofficial.com/products/creality-silent-mainboard-v4-2-7
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-maestro-doc
-    title: 'Duet3D documentation: Duet 2 Maestro'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_Maestro
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: ds-tmc2209
-    title: 'Trinamic: TMC2209 datasheet, revision 1.03 (archived 2020-11-12)'
-    url: https://web.archive.org/web/20201112030418/https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_Datasheet_V103.pdf
-    kind: manufacturer
-    date: '2019-06-26'
-    note: Read 2026-12-24.
-  - id: btt-tmc2209
-    title: 'GitHub: bigtreetech/BIGTREETECH-TMC2209-V1.2, README, file list and dates'
-    url: https://github.com/bigtreetech/BIGTREETECH-TMC2209-V1.2
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: biqu-shop
-    title: 'BIQU / BIGTREETECH: public product list of the web shop, with the date each page was made'
-    url: https://biqu.equipment/products.json?limit=250
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: hackaday-skr-burn
-    title: 'Hackaday: Burned Out SKR E3 Mini Gets New Stepper Driver'
-    url: https://hackaday.com/2021/01/05/burned-out-skr-e3-mini-gets-new-stepper-driver/
-    kind: review
-    date: '2021-01-05'
-    note: Read 2026-12-24.
-  - id: btt-tmc5160
-    title: 'GitHub: bigtreetech/BIGTREETECH-TMC5160-V1.0, README, file list and dates'
-    url: https://github.com/bigtreetech/BIGTREETECH-TMC5160-V1.0
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: duet-6hc-doc
-    title: 'Duet3D documentation: Duet 3 Mainboard 6HC'
-    url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Mainboard_6HC_Hardware_Overview
-    kind: manufacturer
-    note: Read 2026-12-24.
-  - id: ldo-lev
-    title: 'GitHub: MotorDynamicsLab/Leviathan, README, file list and dates'
-    url: https://github.com/MotorDynamicsLab/Leviathan
-    kind: manufacturer
-    note: Read 2026-12-24.
+    note: Eagle files for the TMC2100, 2130, 2208, 2209 and 5160 carriers.
+  note: Hackaday warned that the silent mode gives less turning force.
+  sources:
+  - ds-tmc2100
+  - hackaday-tmc2100
+  - wiki-tmc2100
+  - sss-repo
+- id: tmc2130
+  name: Trinamic TMC2130
+  designer: Trinamic; SilentStepStick carrier by Watterott
+  summary: The silent driver that talks to the firmware. It can feel a blocked motor, which let the Prusa MK3 home
+    X and Y without switches.
+  released: '2016'
+  released_note: Hackaday described the plug-in board as already on sale on 30 September 2016. No earlier date was
+    found.
+  based_on:
+  - name: TMC2100
+    part: trinamic/tmc2100
+    note: The same family, with an SPI link added.
+    sources:
+    - hackaday-tmc2130
+  facts:
+  - label: Link
+    value: SPI
+    sources:
+    - hackaday-tmc2130
+  open: full
+  licence: CC BY-SA for the carrier; the chip is closed
+  files:
+  - title: 'GitHub: watterott/SilentStepStick'
+    url: https://github.com/watterott/SilentStepStick
+    note: Eagle files.
+  software:
+  - &id001
+    name: TMCStepper
+    url: https://github.com/teemuatlut/TMCStepper
+    by: community
+    state: works
+    note: Arduino library for TMC2130, 2208, 2209, 2660 and 5160 used by firmware; MIT; last commit 2021-10-17 (looked
+      2026-12-25).
+  - &id002
+    name: TMC-API
+    url: https://github.com/trinamic/TMC-API
+    by: maker
+    state: works
+    note: Trinamic's C library for its chips; MIT; last commit 2026-11-25 (looked 2026-12-25).
+  - &id003
+    name: klipper_tmc_autotune
+    url: https://github.com/andrewmcgr/klipper_tmc_autotune
+    by: community
+    state: works
+    note: Klipper add-on that tunes TMC drivers to the motor; GPL-3.0; last commit 2026-12-09 (looked 2026-12-25).
+  - name: TMC2130Stepper
+    url: https://github.com/teemuatlut/TMC2130Stepper
+    by: community
+    state: old
+    note: Earlier TMC2130-only Arduino library, replaced by TMCStepper; MIT (looked 2026-12-25).
+  sources:
+  - hackaday-tmc2130
+  - sss-repo
+  - prusa-mk3
+- id: tmc2660
+  name: Trinamic TMC2660
+  designer: Trinamic
+  summary: The driver soldered to the Duet 2 WiFi and Ethernet.
+  released_note: No date was found. The address of its old datasheet no longer works.
+  facts:
+  - label: Current
+    value: Up to 2.4 A peak on the Duet 2; rated 2.8 A
+    sources:
+    - duet2-doc
+    - duet-thermal
+  - label: Voltage
+    value: 30 V at most
+    sources:
+    - duet2-doc
+  - label: Control
+    value: SPI for settings; used on the Panucatt Bigfoot BSD2660 module
+    sources:
+    - panucatt-bsd2660
+  open: 'no'
+  software:
+  - *id001
+  - *id002
+  sources:
+  - duet2-doc
+  - duet-thermal
+  - panucatt-bsd2660
+- id: tmc2208
+  name: Trinamic TMC2208, TMC2224 and TMC2225
+  designer: Trinamic; carriers by Watterott, BIGTREETECH and others
+  summary: A family of silent drivers that replaced the A4988 inside printers. Creality used it for its first silent
+    boards.
+  released: '2017'
+  released_note: The carrier files were in Watterott's repository by 19 February 2017. The chip's own first datasheet
+    could not be opened.
+  based_on:
+  - name: TMC2100
+    part: trinamic/tmc2100
+    note: A later silent chip from the same maker.
+    sources:
+    - sss-repo
+  facts:
+  - label: Current
+    value: 1.2 A RMS, 2 A peak
+    sources:
+    - btt-tmc2208
+  - label: Voltage
+    value: 5.5 to 36 V
+    sources:
+    - btt-tmc2208
+  - label: Link
+    value: UART, one wire
+    sources:
+    - btt-tmc2208
+  open: full
+  licence: CC BY-SA for the carriers; the chip is closed
+  files:
+  - title: 'GitHub: watterott/SilentStepStick'
+    url: https://github.com/watterott/SilentStepStick
+    note: Eagle files.
+  software:
+  - *id001
+  - *id002
+  - *id003
+  note: The Duet 2 Maestro has the TMC2224 and Creality's V4.2.7 board has the TMC2225, two forms of the same chip.
+  sources:
+  - sss-repo
+  - btt-tmc2208
+  - hackaday-ender-tmc
+  - cr-e5blog
+  - cr-427
+  - duet-maestro-doc
+- id: tmc2209
+  name: Trinamic TMC2209
+  designer: Trinamic; carriers by Watterott, BIGTREETECH and others
+  summary: The TMC2208 with more current and the ability to feel a blocked motor. Boards by nearly every maker listed
+    here have used it since 2019.
+  released: '2019-02-28'
+  released_note: Datasheet version 1.00. Preliminary versions go back to 4 December 2018. BIGTREETECH and Watterott
+    both made plug-in boards in June 2019.
+  based_on:
+  - name: TMC2208
+    part: trinamic/tmc2208
+    note: It has the same pins.
+    sources:
+    - hackaday-skr-burn
+    - btt-tmc2209
+  facts:
+  - label: Current
+    value: 2 A continuous, 2.8 A peak
+    sources:
+    - btt-tmc2209
+  - label: Link
+    value: UART
+    sources:
+    - ds-tmc2209
+  open: full
+  licence: CC BY-SA for the Watterott carrier; the chip is closed
+  files:
+  - title: 'GitHub: watterott/SilentStepStick'
+    url: https://github.com/watterott/SilentStepStick
+    note: Eagle files.
+  software:
+  - *id001
+  - *id002
+  - *id003
+  note: The Prusa MINI, Duet 3 Mini 5+, SKR mini E3 and most toolhead boards have it soldered on.
+  sources:
+  - ds-tmc2209
+  - btt-tmc2209
+  - sss-repo
+  - biqu-shop
+  - hackaday-skr-burn
+- id: tmc5160
+  name: Trinamic TMC5160 and TMC2160
+  designer: Trinamic; carriers by Watterott, BIGTREETECH and others
+  summary: Drivers for big motors and high voltage. The power switches sit outside the chip, so the board decides
+    how much current it can carry.
+  released: '2019-02-24'
+  released_note: Date Watterott published its carrier. The chip itself may be older; its first datasheet could not
+    be opened. BIGTREETECH published its own on 19 March 2019.
+  facts:
+  - label: Voltage
+    value: Up to 60 V on later carriers
+    sources:
+    - biqu-shop
+  - label: Link
+    value: SPI
+    sources:
+    - btt-tmc5160
+  open: full
+  licence: CC BY-SA for the Watterott carrier; the chip is closed
+  files:
+  - title: 'GitHub: watterott/SilentStepStick'
+    url: https://github.com/watterott/SilentStepStick
+    note: Eagle files.
+  software:
+  - *id001
+  - *id002
+  - *id003
+  note: The Duet 3 6HC has the TMC2160. The Voron Leviathan has two TMC5160 for its fast axes.
+  sources:
+  - btt-tmc5160
+  - sss-repo
+  - biqu-shop
+  - duet-6hc-doc
+  - ldo-lev
+- id: tmc-bob
+  name: Trinamic breakout boards (TMC2209-BOB, TMC5160-BOB, TMC2240-BOB and others)
+  summary: Trinamic's own small boards for trying a chip. Trinamic also listed Watterott's SilentStepStick as an
+    evaluation board.
+  known_by: '2017-10-20'
+  released_note: Date of the TMC5160-BOB manual on the archived page.
+  facts:
+  - label: Chip
+    value: 'One chip per board: TMC2209-LA, TMC5160, TMC2240AUU+ and others'
+    sources:
+    - tri-tmc2209-bob
+    - tri-tmc5160-bob
+    - tri-tmc2240-bob
+  - label: Dates
+    value: Listed with design files dated 2017-10-20 (TMC5160-BOB manual), 2019-08-23 (TMC2209-BOB) and 2022-09-22
+      (TMC2240-BOB datasheet)
+    sources:
+    - tri-tmc5160-bob
+    - tri-tmc2209-bob
+    - tri-tmc2240-bob
+  open: unknown
+  note: The pages offered design files and layout data; they were not downloaded or checked, and no licence was
+    found.
+  sources:
+  - tri-silentstepstick
+  - tri-tmc2209-bob
+  - tri-tmc5160-bob
+  - tri-tmc2240-bob
+sources:
+- id: ds-tmc2100
+  title: 'Trinamic: TMC2100 datasheet, revision 1.07 (archived 2019-06-20)'
+  url: https://web.archive.org/web/20190620040346/https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2100_datasheet.pdf
+  kind: manufacturer
+  date: '2017-05-15'
+  note: Read 2026-12-24.
+- id: hackaday-tmc2100
+  title: 'Hackaday: New Part Day: Silent Stepper Motors'
+  url: https://hackaday.com/2015/01/24/new-part-day-silent-stepper-motors/
+  kind: review
+  date: '2015-01-24'
+  note: Read 2026-12-24.
+- id: wiki-tmc2100
+  title: 'RepRap wiki: TMC2100 (archived 2016-11-21)'
+  url: https://web.archive.org/web/20161121012418/http://reprap.org/wiki/TMC2100
+  kind: community
+  date: '2016-11-21'
+  note: Read 2026-12-24.
+- id: sss-repo
+  title: 'GitHub: watterott/SilentStepStick at 098b7518b0 (README, files, photos and commit dates)'
+  url: https://github.com/watterott/SilentStepStick/tree/098b7518b0de31e6a12fda78c68ae2666b81fbb6
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: hackaday-tmc2130
+  title: 'Hackaday: 3D Printering: Trinamic TMC2130 Stepper Motor Drivers'
+  url: https://hackaday.com/2016/09/30/3d-printering-trinamic-tmc2130-stepper-motor-drivers-shifting-the-gears/
+  kind: review
+  date: '2016-09-30'
+  note: Read 2026-12-24.
+- id: prusa-mk3
+  title: 'Prusa blog: Original Prusa i3 MK3 announcement'
+  url: https://blog.prusa3d.com/original-prusa-i3-mk3-bloody-smart_7201/
+  kind: manufacturer
+  date: '2017-09-22'
+  note: Read 2026-12-24.
+- id: duet2-doc
+  title: 'Duet3D documentation: Duet 2 WiFi and Ethernet hardware overview'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_WiFi_Ethernet_Hardware_Overview
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-thermal
+  title: 'Think3dPrint3d blog: DuetWifi Thermal Testing'
+  url: http://blog.think3dprint3d.com/2016/07/duetwifi-thermal-testing.html
+  kind: manufacturer
+  date: '2016-07-15'
+  note: Read 2026-12-24.
+- id: panucatt-bsd2660
+  title: 'Panucatt Devices: Bigfoot BSD2660 (archived 2019-02-14)'
+  url: https://web.archive.org/web/20190214040715/http://www.panucatt.com:80/product_p/bsd2260.htm
+  kind: manufacturer
+  date: '2019-02-14'
+  note: Read 2026-12-24.
+- id: btt-tmc2208
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2208-V1.0, README, file list and dates'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2208-V1.0
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: hackaday-ender-tmc
+  title: 'Hackaday: A Little Rewiring Teaches A Creality Ender 3 New Tricks'
+  url: https://hackaday.com/2020/02/14/a-little-rewiring-teaches-a-creality-ender-3-new-tricks/
+  kind: review
+  date: '2020-02-14'
+  note: Read 2026-12-24.
+- id: cr-e5blog
+  title: 'Creality blog: The difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+  url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+  kind: manufacturer
+  date: '2020-06-23'
+  note: Read 2026-12-24.
+- id: cr-427
+  title: 'Creality: V4.2.7 silent board'
+  url: https://www.creality3dofficial.com/products/creality-silent-mainboard-v4-2-7
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-maestro-doc
+  title: 'Duet3D documentation: Duet 2 Maestro'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_2_family/Duet_2_Maestro
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: ds-tmc2209
+  title: 'Trinamic: TMC2209 datasheet, revision 1.03 (archived 2020-11-12)'
+  url: https://web.archive.org/web/20201112030418/https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_Datasheet_V103.pdf
+  kind: manufacturer
+  date: '2019-06-26'
+  note: Read 2026-12-24.
+- id: btt-tmc2209
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC2209-V1.2, README, file list and dates'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC2209-V1.2
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: biqu-shop
+  title: 'BIQU / BIGTREETECH: public product list of the web shop, with the date each page was made'
+  url: https://biqu.equipment/products.json?limit=250
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: hackaday-skr-burn
+  title: 'Hackaday: Burned Out SKR E3 Mini Gets New Stepper Driver'
+  url: https://hackaday.com/2021/01/05/burned-out-skr-e3-mini-gets-new-stepper-driver/
+  kind: review
+  date: '2021-01-05'
+  note: Read 2026-12-24.
+- id: btt-tmc5160
+  title: 'GitHub: bigtreetech/BIGTREETECH-TMC5160-V1.0, README, file list and dates'
+  url: https://github.com/bigtreetech/BIGTREETECH-TMC5160-V1.0
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: duet-6hc-doc
+  title: 'Duet3D documentation: Duet 3 Mainboard 6HC'
+  url: https://docs.duet3d.com/Duet3D_hardware/Duet_3_family/Duet_3_Mainboard_6HC_Hardware_Overview
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: ldo-lev
+  title: 'GitHub: MotorDynamicsLab/Leviathan, README, file list and dates'
+  url: https://github.com/MotorDynamicsLab/Leviathan
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: tri-silentstepstick
+  title: 'Trinamic: SilentStepStick (archived 2019-07-18)'
+  url: https://web.archive.org/web/20190718134154/https://www.trinamic.com/support/eval-kits/details/silentstepstick/
+  kind: manufacturer
+  date: '2019-07-18'
+  note: Read 2026-12-25.
+- id: tri-tmc2209-bob
+  title: 'Trinamic: TMC2209-BOB (archived 2019-09-22)'
+  url: https://web.archive.org/web/20190922033330/https://www.trinamic.com/support/eval-kits/details/tmc2209-bob/
+  kind: manufacturer
+  date: '2019-09-22'
+  note: Read 2026-12-25.
+- id: tri-tmc5160-bob
+  title: 'Trinamic: TMC5160-BOB (archived 2019-07-19)'
+  url: https://web.archive.org/web/20190719035336/https://www.trinamic.com/support/eval-kits/details/tmc5160-bob/
+  kind: manufacturer
+  date: '2019-07-19'
+  note: Read 2026-12-25.
+- id: tri-tmc2240-bob
+  title: 'Trinamic: TMC2240-BOB (archived 2023-06-17)'
+  url: https://web.archive.org/web/20230617045138/https://www.trinamic.com/support/eval-kits/details/tmc2240-bob/
+  kind: manufacturer
+  date: '2023-06-17'
+  note: Read 2026-12-25.
