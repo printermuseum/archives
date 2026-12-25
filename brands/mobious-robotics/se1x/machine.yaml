@@ -1,0 +1,112 @@
+id: se1x
+brand: mobious-robotics
+name: sE1X
+aliases:
+  - Super E1X
+  - SE1x
+tagline: A 300 mm printer made from the E1x, sold as a kit
+summary: A larger E1x with room for prints of 300 × 300 × 250 mm. It keeps the bolted aluminium frame and uses the heated
+  bed of the LulzBot TAZ. Bearings set at 45 degrees roll on 10 mm rods. The designer sold it as a kit from May 2015 and put
+  the files online.
+variants:
+  - id: first
+    name: First version, May 2015
+    differences: Smaller than the later ones; the pages do not give its size.
+    sources:
+      - wiki
+  - id: aug-2015
+    name: August 2015
+    differences: New gantry with the Z motors at the top. Earlier buyers were offered an upgrade kit.
+    sources:
+      - wiki
+  - id: dual
+    name: Two extruders
+    differences: Listed in the read me file in March 2016.
+    sources:
+      - repo
+released:
+  value: '2015-05-15'
+  display: 15 May 2015
+  confidence: sourced
+  sources:
+    - wiki
+price:
+  value: 850
+  display: US$850 for the kit of v1.5
+  confidence: sourced
+  sources:
+    - shop
+  note: December 2015. US$949 with two extruders. The designer puts the parts at about US$600 on the wiki.
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion, 20 × 20 mm, with printed brackets
+key_facts:
+  - value: 300 × 300 × 250
+    label: print volume, mm
+  - value: 10 mm
+    label: smooth rods
+  - value: US$600
+    label: about, in parts
+flags:
+  open_hardware: full
+  open_hardware_note: GPL on the wiki page of June 2016.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 250
+    display: 300 × 300 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+  bed:
+    value: Heated bed and plate of the LulzBot TAZ, 300 × 300 mm
+    confidence: sourced
+    sources:
+      - wiki
+      - repo
+  extruder:
+    value: AirTripper BSP extruder
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The read me says the shop sold the MKS SBASE 1.2. It does not say that the kit had it.
+  motion:
+    value: 10 mm smooth rods with 605ZZ bearings at 45 degrees on X and Y; threaded rods hang from Z motors at the top
+    confidence: sourced
+    sources:
+      - wiki
+      - repo
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: tjb1 E1x
+  machine: tjb1/e1x
+  note: The designer says it was derived from the E1x and thanks LoH for the bed changes.
+  sources:
+    - wiki
+    - repo
+sources:
+  - id: wiki
+    title: 'RepRap wiki: SE1X'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/SE1X.md
+    kind: community
+    date: '2016-07-30'
+    note: Our copy, revision 176221. Written by the designer. Read 25 December 2026.
+  - id: repo
+    title: 'GitHub: papabur/sE1X-10mm'
+    url: https://github.com/papabur/sE1X-10mm/tree/ec1c88e85dca6163db5f4ef3762c6e02666e1091
+    kind: source-code
+    date: '2016-03-18'
+    note: Read me file by the designer. First files on 10 May 2015. Read 25 December 2026.
+  - id: shop
+    title: 'Mobious Robotics: home page'
+    url: https://web.archive.org/web/20151225122911/http://mobious.org/
+    kind: manufacturer
+    date: '2015-12-25'
+    note: Archived copy. Read 25 December 2026.

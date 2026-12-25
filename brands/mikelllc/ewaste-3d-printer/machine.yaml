@@ -1,0 +1,105 @@
+id: ewaste-3d-printer
+brand: mikelllc
+name: eWaste 3D Printer
+aliases:
+  - EWaste 60$ 3DPrinter
+tagline: Two DVD drives and a floppy drive as a printer, 2014
+summary: A very small printer made for the most part from old computers. Two DVD drives and one floppy drive give the three
+  axes with their motors and screws. A frame of laser-cut acrylic holds them without glue. Only the motor that pushes the
+  filament, its drive gear, the hot end and the controller have to be bought. The designer puts the recycled share at about
+  80 per cent.
+released:
+  value: '2014-11-04'
+  display: 4 November 2014
+  confidence: sourced
+  sources:
+    - maker
+price:
+  confidence: disputed
+  values:
+    - value: 60
+      display: US$60
+      sources:
+        - maker
+      note: In the title.
+    - value: 100
+      display: Less than US$100
+      sources:
+        - maker
+      note: In the text.
+  note: Cost of the parts. It was a design to build, not a product.
+kinematics: cartesian-bed-y
+frame: Laser-cut acrylic, 5 mm
+key_facts:
+  - value: 80 %
+    label: recycled parts
+  - value: '3'
+    label: old drives
+flags:
+  open_hardware: full
+  open_hardware_note: The guide names the GPL. The drawings were on links that may be gone.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Looked at the guide, Hackaday and 3ders.org. Hackaday says only that it prints "really, really small".
+  bed:
+    value: On the drive that moves the Y axis, set level with screws
+    confidence: sourced
+    sources:
+      - hackaday
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3ders
+  extruder:
+    value: Printed parts with an MK7 or MK8 drive gear, on the frame; a Teflon tube leads to the hot end
+    confidence: sourced
+    sources:
+      - maker
+      - hackaday
+electronics:
+  mainboard:
+    value: RepRap Gen6, or RAMPS
+    confidence: sourced
+    sources:
+      - maker
+  motion:
+    value: Stepper motors of the drives; a NEMA 17 for the filament
+    confidence: sourced
+    sources:
+      - maker
+  psu:
+    value: Power supply of an old computer
+    confidence: sourced
+    sources:
+      - maker
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - maker
+model:
+  status: wanted
+sources:
+  - id: maker
+    title: 'Instructables: EWaste 60$ 3DPrinter'
+    url: https://www.instructables.com/eWaste-60-3DPrinter/
+    kind: manufacturer
+    date: '2014-11-04'
+    note: Build guide by the designer. Read 25 December 2026.
+  - id: hackaday
+    title: 'Hackaday: E-Waste Printer Looks Nice, Prints Really, Really Small'
+    url: https://hackaday.com/2014/12/05/e-waste-printer-looks-nice-prints-really-really-small/
+    kind: review
+    date: '2014-12-05'
+    note: Read 25 December 2026.
+  - id: 3ders
+    title: '3ders.org: Construct a mini 3D printer for less than $60 using recycled electronic components'
+    url: http://www.3ders.org/articles/20141107-construct-a-basic-and-efficient-mini-3d-printer-for-less-than-using-e-waste.html
+    kind: review
+    date: '2014-11-07'
+    note: Read 25 December 2026.

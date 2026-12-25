@@ -1,0 +1,192 @@
+id: engine
+brand: hyrel-3d
+name: Engine
+aliases:
+  - HYREL Engine
+  - Tinkerer (E1)
+  - Hobbyist (E2)
+  - Apprentice (E3)
+  - Journeyman (E4)
+  - Professional (E5)
+tagline: An all-metal printer with heads that swap in a minute, 2012
+summary: An open-sided printer of steel and aluminium, sold ready built and tested. A head can be taken out and another put
+  in within a minute, even while hot. All axes run on linear rails, and Z has a ball screw. In 2013 there were five packages,
+  from one head for PLA to four heads with a heated bed and a built-in computer.
+variants:
+  - id: engine-2012
+    name: Engine, 2012 (PE668)
+    differences: 150 × 150 × 200 mm, one or two heads.
+    sources:
+      - p12
+  - id: big-2012
+    name: Big Engine, 2012 (PE888)
+    differences: 200 × 200 × 200 mm, one or two heads.
+    sources:
+      - p12
+  - id: e1
+    name: E1, Tinkerer
+    differences: One head, PLA only, no heated bed. US$2,045.
+    sources:
+      - comp
+      - e1
+  - id: e2
+    name: E2, Hobbyist
+    differences: One head, heated bed. US$2,245.
+    sources:
+      - comp
+  - id: e3
+    name: E3, Apprentice
+    differences: As E2 with a built-in computer and a 10-inch screen. US$2,745.
+    sources:
+      - comp
+      - e3
+  - id: e4
+    name: E4, Journeyman
+    differences: Two heads and the computer. US$2,995.
+    sources:
+      - comp
+  - id: e5
+    name: E5, Professional
+    differences: Four heads and the computer. US$3,495.
+    sources:
+      - comp
+released:
+  value: '2012-09-06'
+  display: 6 September 2012 (Kickstarter)
+  confidence: sourced
+  sources:
+    - wp
+price:
+  value: 2045
+  display: US$2,045 to 3,495
+  confidence: sourced
+  sources:
+    - comp
+    - ks
+  note: List prices of July 2013, E1 to E5. On Kickstarter in September 2012 it cost US$1,395.
+kinematics: other
+kinematics_note: The pages read give the drives of each axis and do not say which parts move.
+frame: Steel and aluminium, powder-coated and anodised
+key_facts:
+  - value: 200 × 200 × 200
+    label: print volume, mm
+  - value: 1 minute
+    label: or less to swap a head
+  - value: US$2,045
+    label: the cheapest, 2013
+flags:
+  open_hardware: unknown
+  open_hardware_note: The pages read say nothing about open files.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - comp
+      - e1
+    note: The Engine of 2012 had 150 × 150 × 200 mm. With four heads one print can be at most 127 mm wide.
+  bed:
+    value: Heated bed on E2 to E5, to 70 °C
+    confidence: sourced
+    sources:
+      - comp
+  nozzle:
+    value: 0.35, 0.4 or 0.5 mm
+    confidence: sourced
+    sources:
+      - e1
+  filament:
+    value: 3 mm; ABS and PLA. Clay and Play-Doh with another head
+    confidence: sourced
+    sources:
+      - e1
+  extruder:
+    value: Heads that swap while hot, up to four
+    confidence: sourced
+    sources:
+      - comp
+      - feat
+  max_bed_temp:
+    value: 70
+    display: 70 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - comp
+  connectivity:
+    value: USB and RS-232
+    confidence: sourced
+    sources:
+      - e1
+electronics:
+  mainboard:
+    value: 150 MHz or faster 32-bit ARM board with two CAN buses
+    confidence: sourced
+    sources:
+      - comp
+      - e1
+  display:
+    value: 10-inch screen on the packages with a computer
+    confidence: sourced
+    sources:
+      - e3
+  motion:
+    value: Linear slide rails on all axes; ball screw on Z
+    confidence: sourced
+    sources:
+      - feat
+      - e1
+  psu:
+    value: 650 W, 115 or 230 V
+    confidence: sourced
+    sources:
+      - e1
+model:
+  status: wanted
+sources:
+  - id: p12
+    title: 'Hyrel 3D: Products'
+    url: https://web.archive.org/web/20120927033225/http://www.hyrel3d.com:80/products/
+    kind: manufacturer
+    date: '2012-09-27'
+    note: Archived copy. Read 25 December 2026.
+  - id: comp
+    title: 'Hyrel 3D: Comparison of Hyrel 3D printers'
+    url: https://web.archive.org/web/20130703035558/http://www.hyrel3d.com:80/comparison-of-hyrel-3d-printers/
+    kind: manufacturer
+    date: '2013-07-03'
+    note: Archived copy. Read 25 December 2026.
+  - id: e1
+    title: 'Hyrel 3D: Tinkerer (E1)'
+    url: https://web.archive.org/web/20130613041818/http://www.hyrel3d.com:80/e1/
+    kind: manufacturer
+    date: '2013-06-13'
+    note: Archived copy. Read 25 December 2026.
+  - id: e3
+    title: 'Hyrel 3D: Apprentice (E3)'
+    url: https://web.archive.org/web/20130622161511/http://www.hyrel3d.com:80/e3/
+    kind: manufacturer
+    date: '2013-06-22'
+    note: Archived copy. Read 25 December 2026.
+  - id: wp
+    title: 'Wikipedia: Hyrel 3D'
+    url: https://en.wikipedia.org/wiki/Hyrel_3D
+    kind: community
+    note: Read 25 December 2026.
+  - id: ks
+    title: '3ders.org: Pre-assembled all-Metal HYREL 3D printer'
+    url: http://www.3ders.org/articles/20120909-pre-assembled-all-metal-hyrel-3d-printer.html
+    kind: review
+    date: '2012-09-09'
+    note: Read 25 December 2026.
+  - id: feat
+    title: 'Hyrel 3D: Main features of the Hyrel 3D printer'
+    url: https://web.archive.org/web/20121201051215/http://www.hyrel3d.com:80/blog/2012/11/20/main-features-of-the-hyrel-3d-printer/
+    kind: manufacturer
+    date: '2012-11-20'
+    note: Archived copy. Read 25 December 2026.

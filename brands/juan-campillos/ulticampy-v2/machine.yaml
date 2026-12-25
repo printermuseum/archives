@@ -1,0 +1,86 @@
+id: ulticampy-v2
+brand: juan-campillos
+name: Ulticampy V2
+aliases:
+  - Ulticampy Version 2
+tagline: The larger second Ulticampy, 2015
+summary: The second Ulticampy. The wiki calls it larger, faster and more reliable than the first. The rods that carry the
+  head are 8 mm thick along the sides and 6 mm across the middle, and the bed slides on 12 mm rods. The files include photos
+  and a film of the assembly.
+released:
+  value: '2015-07-07'
+  display: 7 July 2015 (files on GitHub)
+  confidence: sourced
+  sources:
+    - repo2
+price:
+  confidence: needs-source
+  note: Looked at the wiki page and the repository.
+predecessor: ulticampy
+successor: ulticampy-v3
+kinematics: cartesian-bed-z
+frame: Laser-cut panels, held by 35 screws
+key_facts:
+  - value: 205 × 205 × 180
+    label: print volume, mm
+  - value: 12 mm
+    label: Z rods
+flags:
+  open_hardware: partial
+  open_hardware_note: CC BY-NC-SA on the wiki page, which does not allow selling.
+specs:
+  build_volume:
+    value:
+      x: 205
+      y: 205
+      z: 180
+    display: 205 × 205 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - repo2
+    note: Travel set in the firmware. No size in the text.
+electronics:
+  mainboard:
+    value: RAMPS 1.3 with outputs for extruder, fan and bed
+    confidence: sourced
+    sources:
+      - repo2
+  display:
+    value: LCD
+    confidence: sourced
+    sources:
+      - repo2
+  motion:
+    value: 8 mm rods of 367 and 378 mm, four 6 mm rods of 330 mm, two 12 mm Z rods of 345 mm
+    confidence: sourced
+    sources:
+      - repo2
+firmware:
+  mainboard:
+    name: Marlin
+    version: 1.0.2
+    confidence: sourced
+    sources:
+      - repo2
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Ultimaker
+  machine: ultimaker/original
+  sources:
+    - wiki
+sources:
+  - id: repo2
+    title: 'GitHub: campy/Ulticampy-V2'
+    url: https://github.com/campy/Ulticampy-V2/tree/de874a28e8fc9b2db7b420a3b9618478ee70fe5f
+    kind: source-code
+    date: '2015-07-07'
+    note: Technical notes and list of files. First files on 7 July 2015. Read 25 December 2026.
+  - id: wiki
+    title: 'RepRap wiki: Ulticampy'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Ulticampy.md
+    kind: community
+    date: '2016-06-17'
+    note: Our copy, revision 175671. Written by the designer. Read 25 December 2026.

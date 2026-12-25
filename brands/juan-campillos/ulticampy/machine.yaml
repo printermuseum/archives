@@ -1,0 +1,73 @@
+id: ulticampy
+brand: juan-campillos
+name: Ulticampy
+tagline: A closed box printer in the style of the Ultimaker, 2014
+summary: A self-build printer in a box of laser-cut panels. The print head moves on crossed 6 mm rods with bronze bushings,
+  and the filament is pushed through a Bowden tube to keep the head light. It takes one or two hot ends. The box can be closed
+  to keep heat in and noise down.
+released:
+  value: '2014-11-16'
+  display: 16 November 2014 (wiki page)
+  confidence: sourced
+  sources:
+    - wiki
+price:
+  confidence: needs-source
+  note: The wiki page calls it inexpensive and gives no price.
+successor: ulticampy-v2
+kinematics: cartesian-bed-z
+frame: Laser-cut panels with the nuts set inside them
+key_facts:
+  - value: 225 × 235 × 200
+    label: print volume, mm
+  - value: 1 or 2
+    label: hot ends
+flags:
+  open_hardware: partial
+  open_hardware_note: CC BY-NC-SA, which does not allow selling.
+specs:
+  build_volume:
+    value:
+      x: 225
+      y: 235
+      z: 200
+    display: About 225 × 235 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+    note: With one hot end and the small carriage. With two hot ends about 200 × 220 × 200 mm.
+  bed_levelling:
+    value: Automatic, through the Marlin firmware
+    confidence: sourced
+    sources:
+      - wiki
+  extruder:
+    value: Bowden, one or two
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the wiki page.
+  motion:
+    value: Crossed 6 mm rods with bronze bushings on X and Y
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Ultimaker
+  machine: ultimaker/original
+  sources:
+    - wiki
+sources:
+  - id: wiki
+    title: 'RepRap wiki: Ulticampy'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Ulticampy.md
+    kind: community
+    date: '2016-06-17'
+    note: Our copy, revision 175671. Written by the designer. Read 25 December 2026.

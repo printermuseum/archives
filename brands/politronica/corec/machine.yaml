@@ -1,0 +1,101 @@
+id: corec
+brand: politronica
+name: CoreC
+tagline: A printer in a server rack that serves up to nine plates, 2020
+summary: A printer for making parts in quantity. It stands in a 19-inch server rack. A print unit of printed plastic and aluminium
+  extrusion rides up and down 1.8 m and prints on one to nine plates, one after another. The plates are 400 × 400 mm. When
+  a plate is full, the unit goes on to the next while a person changes the first.
+released:
+  value: 2020-03
+  display: March 2020 (wiki page)
+  confidence: sourced
+  sources:
+    - wiki
+price:
+  confidence: needs-source
+  note: Looked at the wiki page.
+kinematics: corexy
+kinematics_note: The CoreXY unit also moves up and down the rack. The plates stand still.
+frame: 19-inch server rack; print unit of printed parts and 20 × 20 mm aluminium extrusion
+key_facts:
+  - value: 400 × 400
+    label: plates, mm
+  - value: 1–9
+    label: plates
+  - value: 1800 mm
+    label: Z travel
+flags:
+  open_hardware: partial
+  open_hardware_note: CC BY-NC-ND 4.0, which allows neither changes nor selling.
+specs:
+  build_volume:
+    value:
+      x: 400
+      y: 400
+      z: 1800
+    display: 400 × 400 mm plates; 100 to 1800 mm high
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+    note: The height depends on how many plates are in the rack.
+  bed_levelling:
+    value: Automatic, with an infrared sensor
+    confidence: sourced
+    sources:
+      - wiki
+  filament:
+    value: 1.75 mm
+    confidence: sourced
+    sources:
+      - wiki
+  extruder:
+    value: E3D Titan with a Bowden tube
+    confidence: sourced
+    sources:
+      - wiki
+  hotend:
+    value: E3D V6, 24 V
+    confidence: sourced
+    sources:
+      - wiki
+  connectivity:
+    value: Network, run by the maker's own software
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: Duet WiFi
+    confidence: sourced
+    sources:
+      - wiki
+  drivers:
+    value: TMC2660, which also notice lost steps
+    confidence: sourced
+    sources:
+      - wiki
+  probe:
+    value: Infrared
+    confidence: sourced
+    sources:
+      - wiki
+  motion:
+    value: 'Four NEMA 17 motors: two for CoreXY, one with a 5:1 gear for the Z worm, one for the extruder'
+    confidence: sourced
+    sources:
+      - wiki
+  psu:
+    value: A backup supply in the rack bridges power cuts
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+sources:
+  - id: wiki
+    title: 'RepRap wiki: CoreC'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/CoreC.md
+    kind: community
+    date: '2020-03-30'
+    note: Our copy, revision 187613. Read 25 December 2026.

@@ -1,0 +1,69 @@
+id: adapto
+brand: rotorit
+name: Adapto
+tagline: One set of printed parts for a frame of any stiff material, 2012
+summary: A self-build printer whose printed parts hold a frame of 20 × 20 mm aluminium extrusion, or strips of wood, aluminium
+  or acrylic up to 20 mm thick. In extrusion it needs half as much as a MendelMax. The standard parts list gives a print area
+  of 200 × 240 mm and up to about 270 mm of Z travel.
+released:
+  value: '2012-08-26'
+  display: 26 August 2012 (first files)
+  confidence: sourced
+  sources:
+    - repo
+price:
+  confidence: needs-source
+  note: Looked at the wiki page and the repository.
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion, 20 × 20 mm, or strips of wood, acrylic or metal
+key_facts:
+  - value: 200 × 240 × 270
+    label: print volume, mm, about
+  - value: Any
+    label: stiff frame material
+flags:
+  open_hardware: full
+  open_hardware_note: GPL.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 240
+      z: 270
+    display: 200 × 240 mm, up to about 270 mm high
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+    note: For the frame of 20 × 20 mm extrusion in the parts list.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The wiki page leaves the electronics to the builder.
+  motion:
+    value: 8 mm smooth rods with LM8UU bearings; two M5 threaded rods on Z
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: MendelMax
+  machine: reprap/mendelmax
+  note: The designer took a MendelMax apart and drew the Adapto to use half of its extrusion.
+  sources:
+    - wiki
+sources:
+  - id: repo
+    title: 'GitHub: rotorit/Adapto'
+    url: https://github.com/rotorit/Adapto/tree/155932c03611b261ddd3c40cc83f8c678b1f8ca6
+    kind: source-code
+    date: '2018-02-04'
+    note: List of files and licence. First files on 26 August 2012. Read 25 December 2026.
+  - id: wiki
+    title: 'RepRap wiki: Adapto'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Adapto.md
+    kind: community
+    date: '2018-03-08'
+    note: Our copy, revision 181806. Written by the designer. Read 25 December 2026.

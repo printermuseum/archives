@@ -1,0 +1,93 @@
+id: athena
+brand: michigan-tech-most
+name: Athena
+tagline: The MOST Delta made easier to build and run from a web page, 2015
+summary: A delta printer made from the MOST Delta, with the same print size. Metal pulleys and GT2 belts make it about twice
+  as exact. The electronics sit below the bed and the cables run in channels. It is run from a web page by the group's own
+  Franklin firmware. Other tools can take the place of the print head.
+released:
+  value: '2015-05-02'
+  display: 2 May 2015 (building guide)
+  confidence: sourced
+  sources:
+    - athena
+price:
+  confidence: needs-source
+  note: Looked at the building guide. The parts list in the repository was not added up.
+predecessor: most-delta
+kinematics: delta
+frame: Printed corners joined by boards, open at the top
+key_facts:
+  - value: Ø250 × 240
+    label: print volume, mm
+  - value: GT2
+    label: belts
+  - value: Web page
+    label: controls
+flags:
+  open_hardware: full
+  open_hardware_note: AGPL 3.0 for the files; the guide is CC BY-SA 3.0.
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 250
+      z: 240
+    display: Cylinder, 250 mm across, 240 mm high
+    unit: mm
+    confidence: sourced
+    sources:
+      - athena
+  bed:
+    value: Not heated; can be added
+    confidence: sourced
+    sources:
+      - athena
+  nozzle:
+    value: 0.5 mm
+    confidence: sourced
+    sources:
+      - athena
+  filament:
+    value: 1.75 mm; PLA, or ABS on a base of PLA
+    confidence: sourced
+    sources:
+      - athena
+  connectivity:
+    value: Network, through a web page
+    confidence: sourced
+    sources:
+      - athena
+electronics:
+  mainboard:
+    value: Melzi with a BeagleBone Green
+    confidence: sourced
+    sources:
+      - athena
+    note: The guide says other boards can be used.
+  motion:
+    value: GT2 belts with metal pulleys
+    confidence: sourced
+    sources:
+      - athena
+firmware:
+  mainboard:
+    name: Franklin
+    confidence: sourced
+    sources:
+      - athena
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: MOST Delta
+  machine: michigan-tech-most/most-delta
+  sources:
+    - athena
+sources:
+  - id: athena
+    title: 'Appropedia: Athena 3D printer'
+    url: https://www.appropedia.org/Athena_Build_Overview
+    kind: manufacturer
+    date: '2015-05-02'
+    note: Building guide by the group. Read 25 December 2026.

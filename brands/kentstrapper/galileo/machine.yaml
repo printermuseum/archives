@@ -1,0 +1,70 @@
+id: galileo
+brand: kentstrapper
+name: Galileo
+aliases:
+  - RepRap Galileo
+  - Galileo 1.0
+tagline: A larger Prusa Mendel with fewer parts, from Florence, 2012
+summary: An Italian version of the Prusa Mendel. The makers wanted more room for prints, a frame with fewer rods and screws,
+  and an open side for the hands. The X carriage takes any common extruder. It was sold in their shop, and the printed parts
+  could be downloaded.
+released:
+  value: '2012-01-07'
+  display: 7 January 2012 (wiki page)
+  confidence: sourced
+  sources:
+    - wiki
+price:
+  confidence: needs-source
+  note: Looked at the wiki page. The shop page is gone.
+successor: galileo-next
+kinematics: cartesian-bed-y
+frame: M8 threaded rods and printed corners
+key_facts:
+  - value: T5
+    label: belts
+  - value: Any
+    label: RepRap electronics
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 2.0.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The wiki page says that it is larger than the Prusa Mendel and gives no size.
+  bed:
+    value: Wooden lower plate, 225 × 140 mm
+    confidence: sourced
+    sources:
+      - wiki
+  extruder:
+    value: Any common RepRap extruder
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: Any RepRap electronics; the wiring is shown for the Sanguinololu
+    confidence: sourced
+    sources:
+      - wiki
+  motion:
+    value: T5 belts, 5 mm wide; 8 mm smooth rods; printed bushings
+    confidence: sourced
+    sources:
+      - wiki
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa Mendel
+  machine: reprap/prusa-mendel
+  sources:
+    - wiki
+sources:
+  - id: wiki
+    title: 'RepRap wiki: Galileo'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Galileo.md
+    kind: community
+    date: '2013-10-22'
+    note: Our copy, revision 108712. Written by the makers. Read 25 December 2026.

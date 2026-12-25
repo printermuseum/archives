@@ -1,0 +1,121 @@
+id: poor-mans-3d-printer
+brand: gelstronic
+name: Poor Man's 3D Printer
+tagline: Four DVD drives and a 40 mm cube of space, 2014
+summary: A small printer from four DVD or Blu-ray drives and parts of old printers, for less than 100 euros. It prints 40
+  mm each way. The small motors could not lift the X drive and the hot end, so weights on cords balance them. The bed is warmed
+  by two resistors and reaches 110 °C. The end switches also come from the drives.
+released:
+  value: '2014-05-30'
+  display: 30 May 2014
+  confidence: sourced
+  sources:
+    - maker
+price:
+  value: 100
+  display: Less than €100 in parts
+  confidence: sourced
+  sources:
+    - maker
+  note: The guide says "100 Dollar/Euro". It was a design to build, not a product.
+kinematics: other
+kinematics_note: The X drive carries the hot end, and the Z axis lifts both. The guide shows the rest in photos only.
+frame: Aluminium sheet and profiles; wood also works
+key_facts:
+  - value: 40 × 40 × 40
+    label: print volume, mm
+  - value: '4'
+    label: DVD drives
+  - value: 110 °C
+    label: bed, with two resistors
+flags:
+  open_hardware: partial
+  open_hardware_note: The licence bars commercial use.
+specs:
+  build_volume:
+    value:
+      x: 40
+      y: 40
+      z: 40
+    display: 40 × 40 × 40 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - maker
+  bed:
+    value: Heated by two 22 ohm resistors
+    confidence: sourced
+    sources:
+      - maker
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - maker
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - maker
+  extruder:
+    value: Bowden, with a gear from an old HP printer
+    confidence: sourced
+    sources:
+      - maker
+  hotend:
+    value: MK7/MK8 type
+    confidence: sourced
+    sources:
+      - maker
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - maker
+  layer_height:
+    value: 0.08
+    display: 0.08 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - maker
+    note: Given as "resolution".
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with two L293D motor shields
+    confidence: sourced
+    sources:
+      - maker
+    note: The first update changed to RAMPS 1.4 with A4988 drivers.
+  motion:
+    value: Stepper motors of the drives; a larger one from an old printer for the filament
+    confidence: sourced
+    sources:
+      - maker
+  psu:
+    value: Computer power supply, 12 V 5 A and 5 V 2 A
+    confidence: sourced
+    sources:
+      - maker
+firmware:
+  mainboard:
+    name: Tonokip, changed by the designer
+    confidence: sourced
+    sources:
+      - maker
+    note: 'After the first update: Marlin.'
+model:
+  status: wanted
+sources:
+  - id: maker
+    title: 'Instructables: Poor Man''s 3D Printer'
+    url: https://www.instructables.com/Poor-Mans-3D-Printer/
+    kind: manufacturer
+    date: '2014-05-30'
+    note: Build guide by the designer. Read 25 December 2026.

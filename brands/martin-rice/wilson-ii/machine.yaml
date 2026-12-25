@@ -1,0 +1,121 @@
+id: wilson-ii
+brand: martin-rice
+name: Wilson II
+aliases:
+  - Reprap Wilson II
+  - Wilson2
+tagline: The Wilson with a 200 × 300 mm bed and lead screws, 2015
+summary: The second Wilson, based on the Wilson TS. The rods are 10 mm thick, Z runs on lead screws, and the upright frame
+  has seven pieces of extrusion where the first had four, which keeps it square. The standard bed is 200 × 300 mm, and the
+  design can still be resized.
+released:
+  value: '2015-09-06'
+  display: September 2015 (first files)
+  confidence: sourced
+  sources:
+    - repo2
+price:
+  confidence: needs-source
+  note: The parts lists were not added up.
+predecessor: wilson
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion, 20 × 20 mm; nine pieces of 330, 400 and 500 mm
+key_facts:
+  - value: 200 × 300 × 200
+    label: print volume, mm
+  - value: 10 mm
+    label: smooth rods
+  - value: 8 mm
+    label: lead screws
+flags:
+  open_hardware: full
+  open_hardware_note: Creative Commons Attribution-ShareAlike on the wiki page.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 300
+      z: 200
+    display: 200 × 300 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki
+      - wiki-ii
+    note: The second page writes it as 300 × 200 × 200 mm.
+  bed:
+    value: Heated bed, 200 × 300 mm MK1, on an MDF plate, with 3 mm glass
+    confidence: sourced
+    sources:
+      - wiki-ii-bom
+  extruder:
+    value: Direct drive with an MK7 drive gear
+    confidence: sourced
+    sources:
+      - wiki-ii-bom
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS, or RAMBo
+    confidence: sourced
+    sources:
+      - wiki-ii-bom
+  drivers:
+    value: stepstick
+    display: A4988 boards, with RAMPS
+    confidence: sourced
+    sources:
+      - wiki-ii-bom
+  display:
+    value: Smart LCD controller with an SD card reader
+    confidence: sourced
+    sources:
+      - wiki-ii-bom
+  probe:
+    value: Limit switch in a printed holder on a 9 g servo
+    confidence: sourced
+    sources:
+      - wiki-ii-bom
+  motion:
+    value: Five NEMA 17 motors; GT2 belts on X and Y; two 8 mm lead screws on Z; 10 mm smooth rods
+    confidence: sourced
+    sources:
+      - wiki-ii-bom
+  psu:
+    value: 12 V
+    confidence: sourced
+    sources:
+      - wiki-ii-bom
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: The designer says it is based on the Wilson TS and takes ideas from the Prusa i3 and the LulzBot TAZ.
+  sources:
+    - repo2
+sources:
+  - id: repo2
+    title: 'GitHub: mjrice/Wilson2'
+    url: https://github.com/mjrice/Wilson2/tree/af612d971308e36c423d698af64d20a767a66a73
+    kind: source-code
+    date: '2020-04-25'
+    note: Read me file and documents. First files on 6 September 2015. Read 25 December 2026.
+  - id: wiki
+    title: 'RepRap wiki: Category:Wilson'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/categories/Wilson.md
+    kind: community
+    date: '2016-06-17'
+    note: Our copy, revision 175672. Written by the designer. Read 25 December 2026.
+  - id: wiki-ii
+    title: 'RepRap wiki: Category:Wilson II'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/categories/Wilson_II.md
+    kind: community
+    date: '2019-06-29'
+    note: Our copy, revision 185703. Read 25 December 2026.
+  - id: wiki-ii-bom
+    title: 'RepRap wiki: Wilson II BOM'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Wilson_II_BOM.md
+    kind: community
+    date: '2016-03-17'
+    note: Our copy, revision 173456. Read 25 December 2026.

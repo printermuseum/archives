@@ -1,0 +1,123 @@
+id: wilson
+brand: martin-rice
+name: Wilson
+aliases:
+  - Reprap Wilson
+  - Wilson RS
+  - Wilson TS
+tagline: A Prusa i3 on aluminium extrusion that is easy to resize, 2014
+summary: A self-build printer made from the Prusa i3, with 20 × 20 mm aluminium extrusion in place of the metal or wooden
+  frame. The standard size prints 200 × 200 × 200 mm. The parts lists are spreadsheets, so that a builder can choose another
+  size.
+variants:
+  - id: rs
+    name: Wilson RS
+    differences: The first model. M10 threaded rods carry the Y axis, so it needs less extrusion and is not as tall.
+    sources:
+      - wiki
+  - id: ts
+    name: Wilson TS
+    differences: Extrusion on the Y axis too. The bed is higher, with room below it for the power supply and the board.
+    sources:
+      - wiki
+released:
+  value: '2014-01-31'
+  display: 31 January 2014 (first files)
+  confidence: sourced
+  sources:
+    - repo
+price:
+  confidence: needs-source
+  note: The parts lists in the repository were not added up.
+successor: wilson-ii
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion, 20 × 20 mm; six pieces of 330 and 400 mm in the TS
+key_facts:
+  - value: 200 × 200 × 200
+    label: print volume, mm
+  - value: 20 × 20
+    label: extrusion, mm
+flags:
+  open_hardware: full
+  open_hardware_note: GPL 3.0.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wiki-ts
+      - wiki
+      - repo
+  bed:
+    value: MK2 heated bed with 3 mm glass
+    confidence: sourced
+    sources:
+      - wiki-ts
+  extruder:
+    value: Direct drive or geared, both in the files
+    confidence: sourced
+    sources:
+      - wiki-ts
+  hotend:
+    value: J-Head
+    confidence: sourced
+    sources:
+      - wiki-ts
+    note: The designer's own choice. The Z rods are cut to suit it.
+electronics:
+  mainboard:
+    value: Arduino Mega with RAMPS, RAMBo or similar
+    confidence: sourced
+    sources:
+      - wiki-ts
+  motion:
+    value: GT2 belts on X and Y; two M5 threaded rods on Z; 8 mm smooth rods
+    confidence: sourced
+    sources:
+      - wiki-ts
+  psu:
+    value: 12 V, 20 A or more; 30 A advised
+    confidence: sourced
+    sources:
+      - wiki-ts
+firmware:
+  mainboard:
+    name: Marlin
+    version: 1.0.3 dev
+    confidence: sourced
+    sources:
+      - repo
+    note: Settings for RAMPS with 80 steps/mm on X and Y and 4000 on Z.
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  sources:
+    - wiki
+    - repo
+sources:
+  - id: wiki
+    title: 'RepRap wiki: Category:Wilson'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/categories/Wilson.md
+    kind: community
+    date: '2016-06-17'
+    note: Our copy, revision 175672. Written by the designer. Read 25 December 2026.
+  - id: repo
+    title: 'GitHub: mjrice/Wilson'
+    url: https://github.com/mjrice/Wilson/tree/bb2a86ed1fbaec87842afde4c481c721703f5135
+    kind: source-code
+    date: '2015-05-18'
+    note: Read me file, assembly guide and firmware settings. First files on 31 January 2014. Read 25 December 2026.
+  - id: wiki-ts
+    title: 'RepRap wiki: Wilson TS Bill of Materials'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Wilson_TS_Bill_of_Materials.md
+    kind: community
+    date: '2015-01-21'
+    note: Our copy, revision 142598. Read 25 December 2026.

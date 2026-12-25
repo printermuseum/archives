@@ -1,0 +1,140 @@
+id: model-1
+brand: fab-at-home
+name: Model 1
+aliases:
+  - Fab@Home Model 1
+tagline: The first Fab@Home, which prints pastes from a syringe, 2006
+summary: 'One of the first open 3D printers. A motor presses a syringe, so it prints any paste that flows: silicone, epoxy,
+  cement or cake frosting. The frame snaps together from laser-cut acrylic. The head moves in X and Y on 12.7 mm rails, and
+  the table moves down in Z. It was sold as a kit and ready built by the NextFab Store.'
+variants:
+  - id: two-syringe
+    name: Two syringes
+    differences: A tool with two syringes that prints two materials, each with its own motor.
+    sources:
+      - m1
+      - choose
+released:
+  value: '2006'
+  confidence: sourced
+  sources:
+    - wp
+    - history
+  note: The history page says that the Model 1 was shown officially in August 2007. A beta of its software and a parts list
+    were out in December 2006.
+price:
+  value: 2400
+  display: About US$2,400 in parts
+  confidence: sourced
+  sources:
+    - faq
+  note: From the FAQ, in a copy of 2012.
+successor: model-2
+kinematics: cartesian-bed-z
+process: other
+frame: Laser-cut acrylic that snaps together, with screws in slots
+key_facts:
+  - value: 200 × 200 × 200
+    label: print volume, mm
+  - value: Syringe
+    label: prints pastes
+  - value: US$2,400
+    label: in parts
+flags:
+  open_hardware: full
+  open_hardware_note: BSD licence, by the project's FAQ.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - wp
+    note: Wikipedia gives this size for the Fab@Home without naming the model.
+  filament:
+    value: Pastes and liquids in throwaway syringes
+    confidence: sourced
+    sources:
+      - m1
+      - choose
+  extruder:
+    value: Syringe pressed by a NEMA 8 linear stepper motor
+    confidence: sourced
+    sources:
+      - m1
+  max_speed:
+    value: 10
+    display: 10 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - wp
+    note: For the Fab@Home; the model is not named.
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - m1
+electronics:
+  mainboard:
+    value: Olimex LPC-H2148 and a Xylotex four-axis motor board
+    confidence: sourced
+    sources:
+      - m1
+      - choose
+  mcu:
+    value: Philips LPC2148, ARM7, 60 MHz
+    confidence: sourced
+    sources:
+      - m1
+  motion:
+    value: Linear stepper motors by HSI on lead screws; ball bearing blocks on rails half an inch thick
+    confidence: sourced
+    sources:
+      - m1
+  psu:
+    value: 24 V, 30 W, laptop type
+    confidence: sourced
+    sources:
+      - m1
+  usb:
+    value: USB 2.0, on the microcontroller
+    confidence: sourced
+    sources:
+      - m1
+model:
+  status: wanted
+sources:
+  - id: m1
+    title: 'Fab@Home: Model 1 Overview'
+    url: https://web.archive.org/web/20100421015523/http://www.fabathome.org/wiki/index.php/Fab%40Home:Model_1_Overview
+    kind: manufacturer
+    date: '2010-04-21'
+    note: Archived copy. Read 25 December 2026.
+  - id: choose
+    title: 'Fab@Home: Choose Your Fabber'
+    url: https://web.archive.org/web/20100418202526/http://www.fabathome.org/wiki/index.php/Fab@Home:Choose_Your_Fabber
+    kind: manufacturer
+    date: '2010-04-06'
+    note: Archived copy. Read 25 December 2026.
+  - id: wp
+    title: 'Wikipedia: Fab@Home'
+    url: https://en.wikipedia.org/wiki/Fab@Home
+    kind: community
+    note: Read 25 December 2026.
+  - id: history
+    title: 'Fab@Home: History'
+    url: https://web.archive.org/web/20100413111239/http://fabathome.org/wiki/index.php/Fab_@_Home:History
+    kind: manufacturer
+    date: '2010-04-06'
+    note: Archived copy. Read 25 December 2026.
+  - id: faq
+    title: 'Fab@Home: Frequently Asked Questions'
+    url: https://web.archive.org/web/20120503225252/http://fabathome.org/?q=faq
+    kind: manufacturer
+    date: '2012-05-03'
+    note: Archived copy. Read 25 December 2026.

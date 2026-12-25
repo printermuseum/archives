@@ -1,0 +1,95 @@
+id: ecksbot
+brand: eckertech
+name: ecksbot
+aliases:
+  - Ecksbot
+tagline: A stiffer Prusa Mendel, sold as a kit or ready built, 2012
+summary: A version of the second Prusa Mendel with some of the older Mendel put back in, for a stiffer frame. It has eleven
+  linear bearings and its own geared extruder, called the eckstruder. EckerTech sold it ready built, as a kit and in sets
+  of parts. The makers published a STEP model of the whole printer.
+released:
+  value: '2012-08-02'
+  display: 2 August 2012 (version 1.0)
+  confidence: sourced
+  sources:
+    - repo
+price:
+  value: 749.95
+  display: CA$749.95 for the kit
+  confidence: sourced
+  sources:
+    - shop
+  note: December 2012. CA$649.95 without the printed parts, CA$999.95 ready built.
+kinematics: cartesian-bed-y
+frame: M8 threaded rods and printed corners
+key_facts:
+  - value: 205 × 205 × 140
+    label: print volume, mm
+  - value: '11'
+    label: linear bearings
+flags:
+  open_hardware: full
+  open_hardware_note: GPL.
+specs:
+  build_volume:
+    value:
+      x: 205
+      y: 205
+      z: 140
+    display: 205 × 205 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - repo
+    note: Travel set in the firmware. No size in the text.
+  extruder:
+    value: 'eckstruder: printed gears and a hobbed bolt'
+    confidence: sourced
+    sources:
+      - wiki
+electronics:
+  mainboard:
+    value: RAMPS
+    confidence: sourced
+    sources:
+      - repo
+    note: The board set in the firmware.
+  motion:
+    value: T5 belts, 5 mm wide; 8 mm smooth rods with LM8UU bearings; M8 threaded rods on Z; five NEMA 17 motors
+    confidence: sourced
+    sources:
+      - wiki
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - repo
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa Mendel (iteration 2)
+  machine: reprap/prusa-mendel-iteration-2
+  sources:
+    - wiki
+    - repo
+sources:
+  - id: repo
+    title: 'GitHub: eckertech/ecksbot'
+    url: https://github.com/eckertech/ecksbot/tree/3aa1234577d6150ddb9be365742b67c07ddf60de
+    kind: source-code
+    date: '2015-05-08'
+    note: Read me file and list of files. First files on 2 August 2012, version 1.0. Read 25 December 2026.
+  - id: shop
+    title: 'Eckertech store: ecksbot 3D printer'
+    url: https://web.archive.org/web/20121229060810/http://www.eckertech.com/ecksbot/
+    kind: manufacturer
+    date: '2012-12-29'
+    note: Archived copy. Read 25 December 2026.
+  - id: wiki
+    title: 'RepRap wiki: Ecksbot'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Ecksbot.md
+    kind: community
+    date: '2012-11-01'
+    note: Our copy, revision 69974. Written by the maker. Read 25 December 2026.

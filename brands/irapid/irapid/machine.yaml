@@ -1,0 +1,142 @@
+id: irapid
+brand: irapid
+name: iRapid
+tagline: A ready-built printer with toothed racks in place of belts, 2012
+summary: A small printer that came ready built. Gears run along toothed racks, so it has no belts and no threaded rods; the
+  maker sought a patent for this. The frame is aluminium. The machine shown in 2012 printed 140 mm each way with 3 mm filament.
+  The one offered on Indiegogo in 2013 was smaller and used 1.75 mm.
+variants:
+  - id: '2012'
+    name: Version shown in 2012
+    differences: 140 mm each way, 3 mm filament, heated bed, 0.4 mm nozzle.
+    sources:
+      - apr12
+  - id: '2013'
+    name: Version of 2013
+    differences: 100 mm each way, 1.75 mm PLA, 0.35 mm nozzle.
+    sources:
+      - apr13
+released:
+  value: '2012-04-19'
+  display: April 2012 (shown)
+  confidence: sourced
+  sources:
+    - apr12
+price:
+  value: 999
+  display: €999
+  confidence: sourced
+  sources:
+    - apr12
+    - apr13
+  note: Without tax, says the article of 2012. €749 on Indiegogo in April 2013.
+successor: black
+kinematics: other
+kinematics_note: How the axes move is not described in the pages read.
+frame: Aluminium
+key_facts:
+  - value: Racks
+    label: in place of belts
+  - value: Ready built
+    label: from the maker
+  - value: 7 kg
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: The drive was under patent.
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 100
+    display: 100 × 100 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - apr13
+    note: The version of April 2013. The one shown in April 2012 had 140 × 140 × 140 mm.
+  bed:
+    value: Heated in the version of 2012
+    confidence: sourced
+    sources:
+      - apr12
+  nozzle:
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - apr13
+    note: 0.4 mm in 2012.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - apr13
+    note: 3 mm in 2012.
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - apr12
+    note: Version of 2012.
+  max_speed:
+    value: 80
+    display: 80 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - apr12
+    note: Version of 2012.
+  layer_height:
+    value: 0.25
+    display: From 0.25 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - apr12
+      - apr13
+  weight:
+    value: 7
+    display: 7 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - apr13
+  footprint:
+    value: 230 × 230 × 420 mm
+    confidence: sourced
+    sources:
+      - apr13
+    note: 350 × 370 × 525 mm in 2012.
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with Arduino Mega 2560
+    confidence: sourced
+    sources:
+      - apr13
+  motion:
+    value: Rack and pinion, stepper motors at 1/16 steps
+    confidence: sourced
+    sources:
+      - apr13
+model:
+  status: wanted
+sources:
+  - id: apr12
+    title: '3ders.org: iRapid, a new 3D printer built with rack and pinion concept'
+    url: http://www.3ders.org/articles/20120419-irapid-a-new-3d-printer-built-with-rack-and-pinion-concept.html
+    kind: review
+    date: '2012-04-19'
+    note: Read 25 December 2026.
+  - id: apr13
+    title: '3ders.org: Special offer for iRapid 3D printer on indiegogo'
+    url: http://www.3ders.org/articles/20130411-irapid-3d-printer-special-offers-on-indiegogo.html
+    kind: review
+    date: '2013-04-11'
+    note: Read 25 December 2026.

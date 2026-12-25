@@ -1,0 +1,82 @@
+id: e1x-v
+brand: loh
+name: E1x-V
+aliases:
+  - E1x 300x300 VSlot
+  - E1x V-Slot Lulzbot special
+tagline: E1x with wheels and a 300 × 300 mm bed
+summary: A larger version of the E1x. Wheels run in V-slot extrusion in place of smooth rods, the Z motors are at the top,
+  and the bed plate and glass are those of the LulzBot TAZ, 300 × 300 mm. The designer calls the arrangement experimental
+  in the read me file.
+released:
+  value: '2015-08-30'
+  display: August 2015
+  confidence: sourced
+  sources:
+    - wiki
+  note: The date of the wiki page.
+price:
+  confidence: needs-source
+  note: The wiki links a parts list on Google Docs. It was not opened.
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion, 20 × 20 mm, and V-slot
+key_facts:
+  - value: 300 × 300
+    label: bed, mm
+  - value: V-slot
+    label: with wheels
+flags:
+  open_hardware: partial
+  open_hardware_note: CC BY-NC 3.0 on the wiki page, which does not allow selling.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Only the bed size is given on the wiki page and in the repository.
+  bed:
+    value: 300 × 300 mm borosilicate glass on the bed plate of the LulzBot TAZ
+    confidence: sourced
+    sources:
+      - wiki
+      - repo
+  extruder:
+    value: Greg's Wade extruder fits, maybe with a spacer
+    confidence: sourced
+    sources:
+      - wiki
+  layer_height:
+    confidence: needs-source
+    note: The read me gives layer heights for printing the parts and none for the printer.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: The wiki page and the read me leave it to the builder.
+  motion:
+    value: Wheels in V-slot on X and Y, later on all three axes; NEMA 17 motors; Z motors at the top
+    confidence: sourced
+    sources:
+      - wiki
+      - repo
+    note: The read me advises a T5 or T8 lead screw on Z and a NEMA 23 motor for the bed. The parts list on the wiki has M5
+      threaded rod.
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: tjb1 E1x
+  machine: tjb1/e1x
+  note: The wiki calls it an extension of the E1x by tjb1.
+  sources:
+    - wiki
+sources:
+  - id: wiki
+    title: 'RepRap wiki: E1x-V'
+    url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/E1x-V.md
+    kind: community
+    date: '2015-12-10'
+    note: Our copy, revision 157773. Read 25 December 2026.
+  - id: repo
+    title: 'GitHub: lordofhyphens/E1x'
+    url: https://github.com/lordofhyphens/E1x/tree/b4f6117ce35ea81851eaea2b0c51523e8ed0fc08
+    kind: source-code
+    date: '2021-10-25'
+    note: Read me file of the V-slot version, kept up after the wiki page. Read 25 December 2026.

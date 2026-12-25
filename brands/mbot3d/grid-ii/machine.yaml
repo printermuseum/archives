@@ -1,0 +1,113 @@
+id: grid-ii
+brand: mbot3d
+name: Grid II
+aliases:
+  - MBot Grid II
+  - mbot3D GRID II
+tagline: A metal-cased MBot that measures its own bed, 2013
+summary: A ready-built printer in a metal case, with one or two heads. A probe in the head goes through small holes in the
+  bed and measures three points before each print. A lamp on the head lights up when a knob has been turned far enough. The
+  bed is glass with a plastic top and needs no heat; three magnets hold it. It was the first design made with the office in
+  Sweden.
+variants:
+  - id: dual
+    name: Two heads
+    differences: US$1,599 in December 2013.
+    sources:
+      - grid13
+released:
+  value: 2013-11
+  display: November 2013
+  confidence: sourced
+  sources:
+    - story
+price:
+  value: 1399
+  display: US$1,399 with one head
+  confidence: sourced
+  sources:
+    - grid13
+  note: US$1,599 with two. In Europe €1,245 and €1,395 plus tax.
+successor: grid-ii-plus
+kinematics: cartesian-bed-z
+kinematics_note: 3ders.org says the bed rises in small steps. How the head moves is not described.
+frame: Metal case
+key_facts:
+  - value: 3 points
+    label: measured before each print
+  - value: '2'
+    label: heads as an option
+  - value: No heat
+    label: needed for the bed
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker said it would share the new parts, such as the bed probe, under CC BY-SA 3.0. No files were
+    found.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value:
+          x: 260
+          y: 230
+          z: 200
+        display: 260 × 230 × 200 mm
+        sources:
+          - 3ders
+      - value:
+          x: 250
+          y: 220
+          z: 190
+        display: 250 × 220 × 190 mm
+        sources:
+          - list
+  bed:
+    value: Glass with a plastic top, not heated, held by three magnets
+    confidence: sourced
+    sources:
+      - 3ders
+  bed_levelling:
+    value: Probe in the head, three points
+    confidence: sourced
+    sources:
+      - 3ders
+  extruder:
+    value: One or two, with two fans to cool the print
+    confidence: sourced
+    sources:
+      - 3ders
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker's store of 2013 and its present site.
+  probe:
+    value: In the print head
+    confidence: sourced
+    sources:
+      - 3ders
+model:
+  status: wanted
+sources:
+  - id: grid13
+    title: 'MBot 3D Printer Store: Grid II'
+    url: https://web.archive.org/web/20131230003918/http://www.mbot3d.com/products/mbot-grid-ii
+    kind: manufacturer
+    date: '2013-12-30'
+    note: Archived copy. Read 25 December 2026.
+  - id: story
+    title: 'MBot 3D: history'
+    url: https://www.mbot3d.com/story
+    kind: manufacturer
+    note: In Chinese. The site says that its figures were collected from public papers of 2012 to 2017, after the old site
+      was lost. Read 25 December 2026.
+  - id: 3ders
+    title: '3ders.org: Magicfirm Europe launches open source mbot3D GRID II 3D printer'
+    url: http://www.3ders.org/articles/20140109-magicfirm-europe-launches-open-source-mbot3d-grid-ii-3d-printer.html
+    kind: review
+    date: '2014-01-09'
+    note: Read 25 December 2026.
+  - id: list
+    title: '3ders.org: 3D printer price list'
+    url: http://www.3ders.org/pricecompare/3dprinters/
+    kind: listing
+    note: Page without a date. Read 25 December 2026.

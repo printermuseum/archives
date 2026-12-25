@@ -1,0 +1,115 @@
+id: lego-3d-printer
+brand: gosse-adema
+name: LEGO 3D Printer
+aliases:
+  - Prusa L3
+tagline: A Prusa i3 with a frame of LEGO bricks, 2015
+summary: A printer with the layout of a Prusa i3 and a frame of LEGO bricks 42 cm high. The smooth rods sit in holes the size
+  of one brick, and rubber loom bands hold them. The motors, rods, bearings, heated bed and extruder are normal printer parts.
+  The guide explains each axis but says it is not a plan for an exact copy.
+released:
+  value: '2015-06-02'
+  display: 2 June 2015
+  confidence: sourced
+  sources:
+    - maker
+price:
+  confidence: needs-source
+  note: Looked at the guide and 3ders.org. It was a design to build, not a product.
+kinematics: cartesian-bed-y
+frame: LEGO bricks and LEGO Technic
+key_facts:
+  - value: LEGO
+    label: frame
+  - value: 195 × 215 × 200
+    label: print volume, mm
+  - value: 25 min
+    label: to print one brick
+flags:
+  open_hardware: partial
+  open_hardware_note: The licence bars commercial use.
+specs:
+  build_volume:
+    value:
+      x: 195
+      y: 215
+      z: 200
+    display: 195 × 215 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - maker
+    note: The limits set in the firmware.
+  bed:
+    value: Heated, with a glass plate
+    confidence: sourced
+    sources:
+      - 3ders
+  nozzle:
+    value: 0.3
+    display: 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - maker
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - maker
+  extruder:
+    value: Geeetech MK8, bought complete
+    confidence: sourced
+    sources:
+      - maker
+  layer_height:
+    value: 0.1 and 0.2 mm used in the guide
+    confidence: sourced
+    sources:
+      - maker
+electronics:
+  mainboard:
+    value: Arduino Mega 2560 with RAMPS
+    confidence: sourced
+    sources:
+      - maker
+      - 3ders
+  drivers:
+    value: Stepsticks, A4988 or DRV8825
+    confidence: sourced
+    sources:
+      - maker
+  motion:
+    value: NEMA 17 motors, belts on X and Y, M5 threaded rod on Z
+    confidence: sourced
+    sources:
+      - maker
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - maker
+model:
+  status: wanted
+built_on:
+  relation: derived
+  name: Prusa i3 Rework
+  machine: reprap/prusa-i3-rework
+  sources:
+    - maker
+sources:
+  - id: maker
+    title: 'Instructables: LEGO 3d Printer'
+    url: https://www.instructables.com/LEGO-3d-Printer/
+    kind: manufacturer
+    date: '2015-06-02'
+    note: Build guide by the designer, changed until 2017. Read 25 December 2026.
+  - id: 3ders
+    title: '3ders.org: Build your very own Prusa L3 3D printer using almost nothing but LEGO bricks'
+    url: http://www.3ders.org/articles/20150603-build-your-very-own-prusa-l3-3d-printer-using-almost-nothing-but-lego-bricks.html
+    kind: review
+    date: '2015-06-03'
+    note: Read 25 December 2026.
