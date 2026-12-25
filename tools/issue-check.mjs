@@ -81,6 +81,28 @@ const inert = (s) => s.replace(/@/g, '@\u200b').replace(/</g, '&lt;').replace(/\
 /** brand/printer from a page address or a plain key. */
 export const pageKey = (s) => (s || '').trim().replace(/^https?:\/\/[^/]+\//, '').replace(/^archives\//, '').replace(/(index\.md|#.*|\?.*)$/, '').replace(/\/$/, '').toLowerCase();
 
+// What each form starts its title with, and the answers that make the rest of it.
+const TITLES = {
+  request: ['request', (f) => [f.Brand, f.Model]],
+  'new-machine': ['machine', (f) => [f.Brand, f.Model]],
+  'new-brand': ['brand', (f) => [f.Name]],
+  'fix-fact': ['fix', (f) => [pageKey(f.Page), f['What is wrong']], ': '],
+  'add-files': ['files', (f) => [pageKey(f.Machine)]],
+  'add-cad': ['cad', (f) => [pageKey(f.Machine), f['What it covers']], ': '],
+  'add-photo': ['photo', (f) => [pageKey(f.Machine)]],
+  'add-mod': ['mod', (f) => [pageKey(f.Machine), f['Mod name']], ': '],
+};
+
+/** A title made from the answers, or '' when the person wrote their own (or there is nothing to make one from). */
+export function titleFor(form, kind, now = '') {
+  const left = now.replace(/^\s*\[\w+\]/, '').replace(/<(brand|model|printer|machine|what|what is wrong|what it is about|mod)>/gi, '').replace(/[\s:]+/g, '');
+  if (left || !TITLES[kind]) return '';
+  const [tag, parts, sep = ' '] = TITLES[kind];
+  const line = (s) => (s || '').split('\n')[0].replace(/[<>@`\p{Cc}]/gu, '').replace(/\s+/g, ' ').trim();
+  const text = parts(form).map(line).filter(Boolean).join(sep).slice(0, 100).trim();
+  return text && `[${tag}] ${text}` !== now ? `[${tag}] ${text}` : '';
+}
+
 export function draftMachine(f) {
   const brand = slug(f.Brand);
   const id = slug(f.Model);
@@ -106,7 +128,47 @@ export function draftMachine(f) {
   return { path: `brands/${brand}/${id}/machine.yaml`, data: m };
 }
 
-export function report({ body, labels }) {
+const squash = (s) => slug(s).replace(/-/g, '');
+
+/** The printer an issue is about, by its name, its page name or another name it is known by. */
+export function findMachine(brand, model) {
+  const want = squash(model);
+  return brand?.machines.find((m) => [m.id, m.data.name, ...(m.data.aliases || [])].some((n) => squash(n) === want));
+}
+
+/** What a printer's page has and what it still wants. The request stays open until all of it is good. */
+export function progress(m) {
+  const d = m.data;
+  const files = m.files?.data.files || [];
+  const held = files.filter((f) => f.status === 'archived');
+  const s = d.specs || {};
+  const wantSpecs = { build_volume: 'build volume', bed: 'bed', nozzle: 'nozzle', filament: 'filament size', extruder: 'extruder', hotend: 'hot end', max_hotend_temp: 'top hot end temperature', weight: 'weight', footprint: 'outside size' };
+  if (d.kinematics === 'resin-vat') for (const k of ['nozzle', 'filament', 'extruder', 'hotend', 'max_hotend_temp', 'bed']) delete wantSpecs[k];
+  const noSpec = Object.entries(wantSpecs).filter(([k]) => !s[k]).map(([, v]) => v);
+  const weak = [];
+  const look = (x, at) => {
+    if (!x || typeof x !== 'object') return;
+    if (['needs-source', 'disputed'].includes(x.confidence)) weak.push(at.replace(/_/g, ' '));
+    else for (const [k, v] of Object.entries(x)) if (k !== 'sources') look(v, Array.isArray(x) ? at : k);
+  };
+  look(d, '');
+  const kind = (...k) => held.some((f) => k.includes(f.kind));
+  return [
+    ['A page with its history and sources', true],
+    ['A clean picture of a stock one', Boolean(m.photos?.data.photos?.length)],
+    [`Stock specifications${noSpec.length ? `: still wanted ${noSpec.join(', ')}` : ''}`, !noSpec.length],
+    [`Every fact confirmed${weak.length ? `: to check ${[...new Set(weak)].slice(0, 8).join(', ')}` : ''}`, !weak.length],
+    ['Which control board and electronics it uses', Boolean(d.electronics && Object.keys(d.electronics).length)],
+    ['Firmware, saved in the archive', kind('firmware', 'source')],
+    ['Manual or assembly guide, saved', kind('manual', 'docs')],
+    ["The maker's design files, saved", files.some((f) => f.status === 'archived' && ['cad', 'hardware'].includes(f.kind))],
+    ['A complete 3D model', d.model?.status === 'done'],
+  ];
+}
+
+const OPEN_UNTIL = 'This issue stays open until the printer is fully covered and everyone here agrees it is, you included. Anyone can add facts, measurements, photos, files or corrections in a comment, at any time. We post here as the page grows.';
+
+export function report({ body, labels, title }) {
   const form = parseForm(body);
   const kind = kindOf(form, labels);
   const lines = [MARKER];
@@ -148,10 +210,12 @@ export function report({ body, labels }) {
     lines.push('', `<details><summary>Draft <code>${draft.path}</code> (${ok ? 'passes the schema' : 'schema problems: ' + v.errors.length})</summary>`, '', '```yaml', YAML.stringify(draft.data).trim(), '```', '', '</details>');
   }
   if (kind === 'request' && form.Brand && form.Model) {
-    const id = slug(form.Model);
-    const brand = brands.find((b) => b.id === slug(form.Brand));
-    if (brand?.machines.some((m) => m.id === id)) lines.push('', `**Already here:** https://printermuseum.xyz/${brand.id}/${id}/. Is something missing on that page?`);
-    else lines.push('', brand ? `We have [other printers from this brand](https://printermuseum.xyz/${brand.id}/), but not this one yet.` : 'This brand is new to the archive.');
+    const brand = brands.find((b) => b.id === slug(form.Brand) || squash(b.data?.name) === squash(form.Brand));
+    const m = findMachine(brand, form.Model);
+    if (m) {
+      lines.push('', `**The page:** https://printermuseum.xyz/${brand.id}/${m.id}/`, '', '**How far it is:**', '');
+      for (const [what, done] of progress(m)) lines.push(`- [${done ? 'x' : ' '}] ${what}`);
+    } else lines.push('', brand ? `We have [other printers from this brand](https://printermuseum.xyz/${brand.id}/), but not this one yet.` : 'This brand is new to the archive.');
   }
   const about = form.Page || form.Machine;
   if (['fix-fact', 'add-cad', 'add-files', 'add-photo', 'add-mod'].includes(kind) && about) {
@@ -163,24 +227,30 @@ export function report({ body, labels }) {
   }
   if (unofficial) lines.push('', 'This is unofficial CAD, so someone compares it with a real stock machine or the maker\'s drawings before we publish it. [What we check](https://github.com/printermuseum/archives/blob/main/docs/cad.md).');
   const ready = missing.length === 0;
-  const go = { request: '✅ Thanks, it is on the list.', 'fix-fact': '✅ Enough to check. A maintainer will compare it with the source.', 'add-cad': unofficial ? '✅ Enough to start the check.' : '✅ Everything required is here.' };
+  const go = { request: `✅ Thanks, it is on the list. ${OPEN_UNTIL}`, 'fix-fact': '✅ Enough to check. A maintainer will compare it with the source.', 'add-cad': unofficial ? '✅ Enough to start the check.' : '✅ Everything required is here.' };
   lines.push('', ready ? go[kind] || '✅ Everything required is here. A maintainer (or you) can open the pull request.' : 'Edit the issue to fill these in; this comment updates itself.');
-  return { text: lines.join('\n'), ready, kind, missing, unofficial };
+  return { text: lines.join('\n'), ready, kind, missing, unofficial, title: titleFor(form, kind, title) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === `file://${process.argv[1]}` && process.argv[2] === '--requests') {
+  // --requests ISSUES.json: the replies for all open requests, after the data changed. [{ number, body }] in and out.
+  const all = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+  process.stdout.write(JSON.stringify(all.map((i) => ({ number: i.number, body: report({ body: i.body, labels: ['request'], title: i.title }).text }))));
+} else if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
   let body;
   let labels = [];
+  let title;
   if (args[0] === '--body') {
     body = fs.readFileSync(args[1], 'utf8');
     labels = args.includes('--label') ? [args[args.indexOf('--label') + 1]] : [];
   } else {
     const ev = JSON.parse(fs.readFileSync(args[0] || process.env.GITHUB_EVENT_PATH, 'utf8'));
     body = ev.issue.body;
+    title = ev.issue.title;
     labels = ev.issue.labels.map((l) => (typeof l === 'string' ? l : l.name));
   }
-  const r = report({ body, labels });
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `kind=${r.kind || ''}\nready=${Boolean(r.ready)}\nunofficial=${Boolean(r.unofficial)}\n`);
+  const r = report({ body, labels, title });
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `kind=${r.kind || ''}\nready=${Boolean(r.ready)}\nunofficial=${Boolean(r.unofficial)}\ntitle=${r.title || ''}\n`);
   process.stdout.write(r.text + '\n');
 }

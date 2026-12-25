@@ -25,6 +25,7 @@ jobs:
           KIND: ${{ steps.check.outputs.kind }}
           READY: ${{ steps.check.outputs.ready }}
           UNOFFICIAL: ${{ steps.check.outputs.unofficial }}
+          TITLE: ${{ steps.check.outputs.title }}
         with:
           script: |
             const body = require('fs').readFileSync('reply.md', 'utf8');
@@ -35,7 +36,9 @@ jobs:
             const mine = comments.find((c) => c.user.type === 'Bot' && c.body.includes(marker));
             if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
             else await github.rest.issues.createComment({ owner, repo, issue_number, body });
-            const { KIND, READY, UNOFFICIAL } = process.env;
+            const { KIND, READY, UNOFFICIAL, TITLE } = process.env;
+            // The form's title was left as it was: name the issue after the answers.
+            if (TITLE) await github.rest.issues.update({ owner, repo, issue_number, title: TITLE });
             const ready = READY === 'true';
             const labels = (await github.rest.issues.listLabelsOnIssue({ owner, repo, issue_number })).data.map((l) => l.name);
             const want = [KIND, ...(UNOFFICIAL === 'true' ? ['needs-check'] : [])];
