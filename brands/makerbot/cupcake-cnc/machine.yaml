@@ -4,12 +4,28 @@ name: Cupcake CNC
 tagline: MakerBot's first kit, from 2009
 summary: 'MakerBot''s first product: a plywood kit printer sold to hobbyists, with open design files published on
   Thingiverse. It put desktop 3D printing in front of a mass audience, and the Thing-O-Matic replaced it in 2010.'
+variants:
+- id: basic
+  name: Basic Kit
+  differences: Sold at US$750 in January 2010, on Generation 3 electronics.
+  sources: [store-2010]
+- id: deluxe
+  name: Deluxe Kit
+  differences: Sold at US$950 in January 2010, on Generation 3 electronics.
+  sources: [store-2010]
+- id: ultimate
+  name: Ultimate Kit
+  differences: US$899 in September 2010. MK5 Plastruder with relay board, Automated Build Platform, three stepper drivers
+    v2.3, RepRap Motherboard v1.2, Extruder Controller v2.2, 3 mm ABS.
+  sources: [store-ultimate]
 released:
   value: 2009-04
   display: April 2009
   confidence: sourced
   sources:
   - wp-models
+  - make-origins
+  note: The first batch of 20 kits shipped in mid-April 2009.
 discontinued:
   value: 2010-09
   display: c. September 2010
@@ -71,6 +87,21 @@ specs:
     sources:
     - build-guide
     - store-ultimate
+  footprint:
+    value: 350 × 240 × 450 mm
+    confidence: sourced
+    sources:
+    - wp-makerbot
+firmware:
+  mainboard:
+    name: 'MakerBot Generation 3 firmware'
+    confidence: sourced
+    sources: [mb-fw-list]
+    note: 'MakerBot''s firmware list of May 2012 has motherboard versions 2.1r1 to 3.0 and extruder controller versions 2.x.'
+workflow:
+- step: Slicing and files
+  text: 'GPX turns G-code into x3g for this printer.'
+  alive: true
 model:
   status: wanted
 sources:
@@ -143,3 +174,20 @@ sources:
   kind: manufacturer
   date: '2009-04-23'
   note: Read 2026-12-24.
+- id: wp-makerbot
+  title: 'Wikipedia: MakerBot'
+  url: 'https://en.wikipedia.org/wiki/MakerBot'
+  kind: community
+- id: make-origins
+  title: 'Make: MakerBot origins, the revolution will be squirted'
+  url: 'https://makezine.com/article/digital-fabrication/3d-printing-workshop/makerbot-origins-the-revolution-will-be-squirted/'
+  kind: review
+- id: mb-fw-list
+  title: 'firmware.makerbot.com firmware list (archived 2 May 2012)'
+  url: 'https://web.archive.org/web/20120502175416/http://firmware.makerbot.com/firmware.xml'
+  kind: manufacturer
+  date: '2012-05-02'
+- id: gpx
+  title: 'GitHub: markwal/GPX'
+  url: 'https://github.com/markwal/GPX/tree/d0058393315904fd4526f23b540bb2de5680515a'
+  kind: source-code

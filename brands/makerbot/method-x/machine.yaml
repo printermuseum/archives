@@ -1,6 +1,7 @@
 id: method-x
 brand: makerbot
 name: Method X
+aliases: [UltiMaker Method X]
 tagline: Method with a 100 °C chamber for real ABS
 summary: The August 2019 Method variant with a heated chamber up to 100 °C and SR-30 soluble support, for ABS and
   engineering plastics.
@@ -20,15 +21,18 @@ price:
   - tpi-review
   note: The earliest list price found. The August 2019 launch press release gives none.
 predecessor: method
+successor: method-xl
+successor_note: The Method XL of May 2023 is a larger version.
 kinematics: other
 kinematics_note: 3D Printing Industry's 2022 review calls it a cartesian machine and not CoreXY. No source read says what moves in Z,
   so the type is left open.
 key_facts:
-- value: 100 °C
-  label: heated chamber
+- value: 100 to 110 °C
+  label: heated chamber, as the maker's releases differ (100 °C in 2019, 110 °C on the build plane in 2020)
 flags:
+  cloud_note: 'MakerBot Print support ended in March 2022. Its login servers were shut down in December 2025, and MakerBot says a workaround is needed to get past sign-in.'
   open_hardware: unknown
-  open_hardware_note: No source read states this model's status.
+  open_hardware_note: We found no published design files.
 specs:
   build_volume:
     value:
@@ -91,6 +95,13 @@ specs:
     confidence: sourced
     sources:
     - tpi-review
+workflow:
+- step: Software
+  text: 'UltiMaker added the Method X to the Cura 5.7 beta.'
+  alive: true
+- step: MakerBot Print sign-in
+  text: 'MakerBot Print support ended in March 2022. Its login servers were shut down in December 2025, and MakerBot says a workaround is needed to get past sign-in.'
+  alive: false
 model:
   status: wanted
 sources:
@@ -128,3 +139,16 @@ sources:
   kind: manufacturer
   date: '2019-10-21'
   note: An excerpt of a Fabbaloo article, on the maker site. Read 2026-12-23.
+- id: mb-cf
+  title: 'Stratasys: new Method Carbon Fiber Editions'
+  url: 'https://investors.stratasys.com/news-events/press-releases/detail/694/x'
+  kind: manufacturer
+  date: '2020-05-19'
+- id: um-xl-news
+  title: 'UltiMaker: Method XL, new materials and enhancements'
+  url: 'https://ultimaker.com/learn/method-xl-new-materials-and-enhancements-updates/'
+  kind: manufacturer
+- id: mb-print-retired
+  title: 'MakerBot: MakerBot Print service retired'
+  url: 'https://www.makerbot.com/makerbot-print-service-retired/'
+  kind: manufacturer

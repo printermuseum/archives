@@ -214,6 +214,97 @@ parts:
   sources:
   - tpi-smartplus
   - mb-smartplus
+- id: tough-smart-extruder
+  name: Tough PLA Smart Extruder+
+  summary: A Smart Extruder+ made for MakerBot Tough PLA, sold with three spools as a bundle from September 2016.
+  known_by: '2016-09-20'
+  released_note: Announced 20 September 2016; the bundle had a list price of US$379.
+  open: 'no'
+  sources:
+  - launch2
+  facts:
+  - label: Bundle price
+    value: US$379 with three spools
+    sources:
+    - launch2
+- id: experimental
+  name: MakerBot LABS Experimental Extruder
+  summary: A swappable extruder with a modifiable design and four nozzles, for fifth generation and Plus printers, including
+    a stainless steel one for abrasive materials.
+  released: '2017-10-19'
+  based_on:
+  - name: Smart Extruder+
+    part: makerbot/smart-plus
+    sources:
+    - qs
+  facts:
+  - label: Nozzles
+    value: Four, interchangeable
+    sources:
+    - labs
+  - label: Fits
+    value: Replicator, Mini, Z18, Replicator+, Mini+
+    sources:
+    - qs
+  - label: Warranty
+    value: Not covered
+    sources:
+    - qs
+  open: partial
+  sources:
+  - labs
+  - qs
+- id: method-1a
+  name: Method performance extruders 1A and 2A
+  summary: The model extruder (1A) and support extruder (2A) sold with the first Method.
+  aliases:
+  - 1A
+  - 2A
+  known_by: '2019'
+  open: 'no'
+  used_in:
+  - makerbot/method
+  sources:
+  - store
+  - um
+- id: method-1xa
+  name: Method performance extruders 1XA and 2XA
+  summary: Higher temperature model (1XA) and support (2XA) extruders of the Method X.
+  aliases:
+  - 1XA
+  - 2XA
+  known_by: 2019-08
+  open: 'no'
+  used_in:
+  - makerbot/method-x
+  sources:
+  - storex
+  - um
+- id: method-1c
+  name: Method 1C composite extruder
+  summary: An extruder for carbon fiber nylon with hardened drive gears, a metal filament switch and a hardened steel nozzle.
+    Sold in the Carbon Fiber Editions and as an upgrade.
+  released: '2020-05-19'
+  released_note: Announced; shipping expected June 2020.
+  open: 'no'
+  used_in:
+  - makerbot/method
+  - makerbot/method-x
+  - makerbot/method-carbon-fiber
+  - makerbot/method-x-carbon-fiber
+  sources:
+  - cf
+- id: method-labs
+  name: Method LABS Experimental Extruder
+  summary: An open-material extruder for the Method. A second generation was listed in February 2021 and can print BASF
+    316L stainless steel composite.
+  known_by: '2020-05-19'
+  open: 'no'
+  used_in:
+  - makerbot/method
+  sources:
+  - basf
+  - cf
 sources:
 - id: mbpre
   title: 'MakerBot store: Plastruder Kit Presale (archived 2009-03-21)'
@@ -316,3 +407,47 @@ sources:
   kind: manufacturer
   date: '2016-02-29'
   note: Read 2026-12-24.
+- id: labs
+  title: 'Stratasys: MakerBot Labs (archived)'
+  url: https://web.archive.org/web/20171112075007/http://investors.stratasys.com:80/news-releases/news-release-details/makerbot-launches-new-experimental-platform-makerbot-labs
+  kind: manufacturer
+  date: '2017-10-19'
+  note: Read 2026-12-25.
+- id: qs
+  title: 'MakerBot: Experimental Extruder quick start guide'
+  url: https://web.archive.org/web/20210512053512/https://downloads.makerbot.com/labs/Experimental_Extruder_Quick_Start_Guide.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: store
+  title: 'MakerBot store: Method (archived 2020-08-06)'
+  url: https://web.archive.org/web/20200806222945/https://store.makerbot.com/method
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: storex
+  title: 'MakerBot store: Method X (archived 2020-08-06)'
+  url: https://web.archive.org/web/20200806220153/https://store.makerbot.com/method-x
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: um
+  title: 'UltiMaker: Method X Carbon Fiber (compatible extruders)'
+  url: https://ultimaker.com/3d-printers/method-series/ultimaker-method-x-carbon-fiber/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cf
+  title: 'Stratasys: Method Carbon Fiber Editions'
+  url: https://investors.stratasys.com/news-events/press-releases/detail/694/x
+  kind: manufacturer
+  date: '2020-05-19'
+  note: Read 2026-12-25.
+- id: basf
+  title: 'MakerBot: Method now prints metal parts with BASF Ultrafuse 316L'
+  url: https://www.makerbot.com/stories/method-now-prints-metal-parts-with-basf-ultrafuse-316l/
+  kind: manufacturer
+  date: '2021-02-16'
+  note: Read 2026-12-25.
+- id: launch2
+  title: 'Stratasys: MakerBot launches new 3D printing solutions for professionals and educators'
+  url: https://investors.stratasys.com/news-events/press-releases/detail/554/makerbot-launches-new-3d-printing-solutions-for
+  kind: manufacturer
+  date: '2016-09-20'
+  note: Read 2026-12-25.

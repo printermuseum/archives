@@ -8,8 +8,9 @@ parts:
   released_note: Announced with the Original Prusa MINI. The design files were published on 11 December 2019.
   facts:
   - label: Processor
-    value: STM32
+    value: STM32F407VGT6
     sources:
+    - prusa-buddy-kicad
     - prusa-mini
   - label: Drivers
     value: TMC2209, soldered on
@@ -19,18 +20,30 @@ parts:
     value: Ethernet, Wi-Fi as an extra
     sources:
     - prusa-mini
+  - label: Ethernet chip
+    value: 'LAN8742A'
+    sources:
+    - prusa-buddy-kicad
+  - label: Size
+    value: '105 x 70 mm'
+    sources:
+    - prusa-buddy-kicad
   open: full
   licence: CC BY-SA
   files:
   - title: 'GitHub: prusa3d/Buddy-board-MINI-PCB'
     url: https://github.com/prusa3d/Buddy-board-MINI-PCB
     note: KiCad files for version 1.0.0.
+  - title: '3D model 1.0.0 (STEP)'
+    url: 'https://github.com/prusa3d/Buddy-board-MINI-PCB/blob/0741ba414d7af81b82e5c0e2b55aa19f3000efef/rev.1.0.0/BUDDY_v1.0.0.step'
+    note: 'CC BY-SA 4.0'
   used_in:
   - prusa/mini
   - prusa/mini-plus
   sources:
   - prusa-mini
   - prusa-buddy
+  - prusa-buddy-kicad
 - id: xbuddy
   name: xBuddy
   summary: The 32-bit board of the MK4 and Core One. Prusa publishes its circuit, but no board files were found.
@@ -47,17 +60,29 @@ parts:
     value: STM32F427
     sources:
     - prusa-xbuddy
+  - label: Accessory connectors
+    value: 'J29 accelerometer, J23 I2C, J15 thermistor, J6 MMU'
+    sources:
+    - prusa-conn
   open: partial
   licence: CC BY-SA 4.0
   files:
   - title: 'Prusa: xBuddy circuit diagram (PDF)'
     url: https://www.prusa3d.com/downloads/Electronics_drawings/FDM-xBUDDY-44.pdf
+  - title: 'MK4 electronics drawings (ZIP)'
+    url: 'https://www.prusa3d.com/downloads/Electronics_drawings/MK4_electronics_schematics.zip'
+    note: 'Link only.'
   used_in:
   - prusa/mk4
   - prusa/mk4s
   - prusa/core-one
+  - prusa/mk3-5
+  - prusa/mk3-5s
+  - prusa/mk3-9
+  - prusa/mk3-9s
   sources:
   - prusa-xbuddy
+  - prusa-conn
 - id: xlbuddy
   name: XLBuddy, Sandwich and Dwarf
   summary: A set of boards for a printer with up to five heads. Each head has its own Dwarf board with a processor and driver,
@@ -75,10 +100,18 @@ parts:
     value: XLBuddy main board, Sandwich hub, Splitter for three to five heads, one Dwarf on each head
     sources:
     - prusa-xl
+  - label: Sandwich hub
+    value: 'Two PCIe-style slots, USB, Ethernet and Wi-Fi (ESP32-WROOM-32 on the XLBuddy, with an antenna connector)'
+    sources:
+    - prusa-xl
   open: unknown
   used_in:
   - prusa/xl
   note: No circuit diagram was found.
+  files:
+  - title: 'XL electronics drawings (ZIP)'
+    url: 'https://www.prusa3d.com/downloads/Electronics_drawings/XL_electronics_schematics.zip'
+    note: 'Link only.'
   sources:
   - prusa-xl
 - id: mini-heatbed
@@ -715,5 +748,15 @@ sources:
 - id: shop-gpio
   title: 'Prusa shop: GPIO Hackerboard set'
   url: https://www.prusa3d.com/product/gpio-hackerboard-set/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: prusa-buddy-kicad
+  title: 'GitHub: Buddy board KiCad file, revision 1.0.0'
+  url: 'https://github.com/prusa3d/Buddy-board-MINI-PCB/blob/0741ba414d7af81b82e5c0e2b55aa19f3000efef/rev.1.0.0/BUDDY_v1.0.0.kicad_pcb'
+  kind: source-code
+  note: Read 2026-12-25.
+- id: prusa-conn
+  title: 'Prusa: accessory connectors on the MK4'
+  url: 'https://help.prusa3d.com/article/accessory-connectors-mk4_622345'
   kind: manufacturer
   note: Read 2026-12-25.
