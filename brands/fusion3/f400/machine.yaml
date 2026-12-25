@@ -1,0 +1,157 @@
+id: f400
+brand: fusion3
+name: F400
+aliases:
+  - F400-S
+  - F400-HFR
+tagline: Closed CoreXY that measures its bed by infrared
+summary: The closed follower of the F306, announced on 11 April 2016. It keeps the CoreXY drive and adds an aluminium
+  enclosure, a bed with several heating zones, an infrared bed sensor, a 32-bit controller and a touchscreen. It was
+  sold as the F400-S with a 0.4 mm nozzle and the F400-HFR with an E3D Volcano and 0.8 mm.
+released:
+  value: '2016-04-11'
+  display: 11 April 2016 (announced)
+  confidence: sourced
+  sources:
+    - 3dpi-f400
+    - 3dp-f400
+price:
+  value: 4499
+  display: US$4,499 (F400-S); US$4,699 (F400-HFR)
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dpi-f400
+variants:
+  - id: s
+    name: F400-S
+    differences: E3D v6 hot end, 0.4 mm nozzle, US$4,499.
+    sources:
+      - 3dpi-f400
+  - id: hfr
+    name: F400-HFR
+    differences: E3D Volcano hot end, 0.8 mm nozzle, US$4,699.
+    sources:
+      - 3dpi-f400
+predecessor: f306
+successor: f410
+kinematics: corexy
+frame: Aluminium, closed
+key_facts:
+  - value: 14.2 × 14.4 × 12.6 in
+    label: build volume
+  - value: 250 mm/s
+    label: highest speed given
+  - value: US$4,499
+    label: price at launch
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 361
+      y: 366
+      z: 320
+    display: 14.2 × 14.4 × 12.6 in (about 361 × 366 × 320 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+    note: The source gives inches. The millimetres are worked out from them.
+  bed:
+    value: Heated in several zones, mirrored glass
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+      - 3dp-f400
+  bed_levelling:
+    value: Automatic, with an infrared sensor
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (S), 0.8 mm (HFR)
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+  filament:
+    confidence: needs-source
+    note: Looked at the reviews and reports listed below. The maker’s product pages were not read. The F306 takes
+      1.75 mm.
+  hotend:
+    value: E3D v6 (S) or E3D Volcano (HFR)
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+    note: The report says it takes most plastics that melt below 300 °C.
+  max_speed:
+    value: 250
+    display: 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+  layer_height:
+    value: 0.05
+    display: down to 0.05 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+  connectivity:
+    value: Ethernet and 2 GB of storage; Wi-Fi optional
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+      - 3dp-f400
+electronics:
+  mainboard:
+    value: 32-bit controller
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+      - 3dp-f400
+    note: The board is not named.
+  display:
+    value: 4.7-inch colour touchscreen
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+      - 3dp-f400
+  probe:
+    value: Infrared sensor
+    confidence: sourced
+    sources:
+      - 3dpi-f400
+workflow:
+  - step: Slicer
+    text: Simplify3D, sold with the printer. It is a paid program of another company; the open filament policy and
+      G-code leave room for other slicers.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, or in a browser over the network.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-f400
+    title: '3D Printing Industry: Fusion3 Unveils F400 Pro-Grade 3D Printer'
+    url: https://3dprintingindustry.com/news/fusion3-unveils-f400-pro-grade-3d-printer-76112/
+    kind: review
+    date: '2016-04-11'
+    note: Read 2026-12-24.
+  - id: 3dp-f400
+    title: '3DPrint.com: Fusion3 Consolidates Professional Market Presence with New F400 Enclosed 3D Printer'
+    url: https://3dprint.com/128921/fusion3-f400-3d-printer/
+    kind: review
+    date: '2016-04-11'
+    note: Read 2026-12-24.

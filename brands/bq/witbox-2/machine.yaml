@@ -1,0 +1,187 @@
+id: witbox-2
+brand: bq
+name: Witbox 2
+tagline: Witbox with a bed sensor and a new board and extruder
+summary: The second Witbox, announced in December 2015 at €1,690. An inductive sensor measures the slope of the bed
+  and the printer corrects for it. bq designed the new extruder with two driven gears, so that it can feed soft filament,
+  and also the board and the display. The volume is unchanged and the glass bed is not heated.
+built_on:
+  relation: derived
+  name: bq Witbox
+  machine: bq/witbox
+  note: 3D Printing Industry reports it as an upgrade of the Witbox.
+  sources:
+    - 3dpi-w2
+released:
+  value: 2015-12
+  display: December 2015
+  confidence: sourced
+  sources:
+    - 3dpi-w2
+price:
+  unit: EUR
+  confidence: disputed
+  values:
+    - value: 1690
+      display: €1,690
+      sources:
+        - 3dpi-w2
+      note: December 2015.
+    - value: 1770
+      display: €1,770
+      sources:
+        - witbox-2-page
+      note: March 2017.
+predecessor: witbox
+kinematics: other
+kinematics_note: How the axes move is not stated. Looked at the maker’s page, its GitHub README and the launch report.
+frame: Powder-coated steel, closed
+key_facts:
+  - value: 297 × 210 × 200
+    label: build volume, mm
+  - value: 200 mm/s
+    label: highest speed the maker gives
+  - value: €1,690
+    label: price at launch
+flags:
+  open_hardware: full
+  open_hardware_note: Design files are on GitHub under CC BY-SA 4.0.
+  maker_closed: bq ceased operations in 2021
+specs:
+  build_volume:
+    value:
+      x: 297
+      y: 210
+      z: 200
+    display: 297 × 210 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - witbox-2-page
+      - 3dpi-w2
+  bed:
+    value: Glass, not heated, 305 × 220 mm, held by magnets
+    confidence: sourced
+    sources:
+      - witbox-2-page
+      - 3dpi-w2
+  bed_levelling:
+    value: Inductive sensor with automatic correction; three adjustable points
+    confidence: sourced
+    sources:
+      - witbox-2-page
+      - 3dpi-w2
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - witbox-2-page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - witbox-2-page
+  extruder:
+    value: Double Drive Gear, designed by bq
+    confidence: sourced
+    sources:
+      - witbox-2-page
+      - 3dpi-w2
+  max_speed:
+    value: 200
+    display: 200 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - witbox-2-page
+      - 3dpi-w2
+    note: The maker says it depends on the material.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.02
+        display: down to 0.02 mm
+        sources:
+          - witbox-2-page
+        note: The page calls it resolution.
+      - value: 0.05
+        display: 0.05 mm
+        sources:
+          - 3dpi-w2
+  weight:
+    confidence: needs-source
+    note: The page gives 34 kg with the box and no weight for the printer alone.
+  footprint:
+    value: 508 × 393 × 461 mm; 485 mm deep with a spool
+    confidence: sourced
+    sources:
+      - witbox-2-page
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+      - witbox-2-page
+electronics:
+  mainboard:
+    confidence: disputed
+    values:
+      - value: BQ Zum CNC
+        sources:
+          - witbox-2-page
+      - value: BQ CNC
+        sources:
+          - 3dpi-w2
+    note: Two spellings of what seems to be the same board.
+  display:
+    value: BQ Zum LCD Smart Controller, graphic
+    confidence: sourced
+    sources:
+      - witbox-2-page
+  probe:
+    value: BQ Zum inductive sensor
+    confidence: sourced
+    sources:
+      - witbox-2-page
+  psu:
+    value: 12 V, 150 W
+    confidence: sourced
+    sources:
+      - witbox-2-page
+firmware:
+  mainboard:
+    name: Based on Marlin, by bq
+    confidence: sourced
+    sources:
+      - witbox-2-page
+workflow:
+  - step: Slicer
+    text: Cura or Slic3r, both named by the maker. Any slicer that makes G-code for Marlin can be set up.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-w2
+    title: '3D Printing Industry: bq Releases Open Source Witbox 2 3D Printer'
+    url: https://3dprintingindustry.com/news/bq-releases-open-source-witbox-2-3d-printer-63040/
+    kind: review
+    date: '2015-12-09'
+    note: Read 2026-12-24.
+  - id: witbox-2-page
+    title: 'bq.com: Witbox 2 (archived 26 March 2017)'
+    url: https://web.archive.org/web/20170326153835/https://www.bq.com/en/witbox-2
+    kind: manufacturer
+    date: '2017-03-26'
+    note: Read 2026-12-24.
+  - id: gh-witbox-2
+    title: 'GitHub: bq/witbox-2'
+    url: https://github.com/bq/witbox-2
+    kind: manufacturer
+    note: Read 2026-12-24.

@@ -1,0 +1,160 @@
+id: 3-1
+brand: felix
+name: '3.1'
+aliases:
+  - FELIX 3.1
+  - Felix 3.0
+  - FELIX 3 Series
+tagline: Open Dutch printer that grew by upgrade from the 1.0
+summary: The last of the open-frame Felix printers, sold as a kit or built, with one or two heads. The 3.0 of 2014
+  brought moulded plastic parts and the dual option; the 3.1 followed. Make says a Felix 1.0 can be upgraded to a
+  3.0. It has a heated bed covered with Kapton, linear rails, a direct-drive extruder and printing from a card.
+released:
+  confidence: needs-source
+  note: Looked at Make’s five Felix reviews, the maker’s page for the 3.1 and three news reports. The 3.0 was tested
+    by Make in November 2014. The 3.1 was on sale before the Pro 1 of November 2015.
+price:
+  confidence: disputed
+  values:
+    - value: 1499
+      display: €1,499 (single head, assembled)
+      sources:
+        - page-31
+      note: March 2017. With two heads €1,648.50.
+    - value: 2150
+      display: US$2,150
+      sources:
+        - mk-31
+      note: Price as tested by Make.
+  note: The two prices are in different currencies.
+variants:
+  - id: 3-0
+    name: Felix 3.0
+    differences: '2014: 255 × 205 × 235 mm, moulded parts, one or two heads. Make’s prints shifted sideways; users
+      traced it to stepper drivers that ran hot.'
+    sources:
+      - mk-30
+  - id: dual
+    name: Felix 3.1 with two heads
+    differences: 240 × 205 × 225 mm.
+    sources:
+      - mk-31
+      - page-31
+successor: pro-2
+successor_note: The Pro 1 of November 2015 came between them. It has no page here.
+kinematics: cartesian-bed-y
+kinematics_note: 3D Printing Industry says the 3.1 is based on the Prusa i3 design, in which the bed moves in Y. No
+  page by the maker was found that says how the axes move.
+key_facts:
+  - value: 255 × 205 × 225
+    label: build volume, mm
+  - value: 275 °C
+    label: highest nozzle temperature
+  - value: €1,499
+    label: price in 2017
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the 1.0, 2.0, 3.0 and 3.1 as not open.
+specs:
+  build_volume:
+    value:
+      x: 255
+      y: 205
+      z: 225
+    display: 255 × 205 × 225 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-31
+      - mk-31
+    note: With two heads 240 × 205 × 225 mm.
+  bed:
+    value: Heated, with Kapton tape
+    confidence: sourced
+    sources:
+      - mk-31
+  bed_levelling:
+    confidence: needs-source
+    note: Make describes levelling nuts in two parts on the 3.0 that are hard to reach. The way it is done on the
+      3.1 was not found.
+  nozzle:
+    confidence: needs-source
+    note: Looked at Make’s five Felix reviews, the maker’s page for the 3.1 and three news reports. The Felix 2.0
+      has a 0.35 mm nozzle.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-31
+  extruder:
+    value: Direct drive, one or two
+    confidence: sourced
+    sources:
+      - mk-31
+      - page-31
+  max_hotend_temp:
+    value: 275
+    display: 275 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-31
+  max_bed_temp:
+    value: 95
+    display: 95 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-31
+  layer_height:
+    value: 0.05–0.25 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-31
+  connectivity:
+    value: USB and micro SD card; Wi-Fi with an extra controller
+    confidence: sourced
+    sources:
+      - mk-31
+      - page-31
+    note: The Wi-Fi controller was The Element, from the printR ecosystem.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at Make’s five Felix reviews, the maker’s page for the 3.1 and three news reports.
+  display:
+    value: Display with one knob
+    confidence: sourced
+    sources:
+      - mk-31
+workflow:
+  - step: Slicer
+    text: Simplify3D (the maker supplied a profile), Felixbuilder or Repetier-Host. Felixbuilder needed a yearly subscription.
+    alive: true
+  - step: Printing
+    text: From an SD card. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: page-31
+    title: 'felixprinters.com: Felix 3.1, assembled (archived 24 March 2017)'
+    url: https://web.archive.org/web/20170324043505/http://felixprinters.com:80/index.php/products/3d-printers/felix-3/3d-printer-felix-3-1-assembled
+    kind: manufacturer
+    date: '2017-03-24'
+    note: Read 2026-12-24.
+  - id: mk-31
+    title: 'Make: Felix 3.1'
+    url: https://makezine.com/products/3dprinters/felix-3-1/
+    kind: review
+    date: '2018-11-06'
+    note: Read 2026-12-24.
+  - id: mk-30
+    title: 'Make: Review, Felix 3.0 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/felix-3-0-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.

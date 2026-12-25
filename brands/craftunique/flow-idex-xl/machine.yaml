@@ -1,0 +1,154 @@
+id: flow-idex-xl
+brand: craftunique
+name: CraftBot Flow IDEX XL
+tagline: Half a metre tall, with two heads that move on their own
+summary: The largest CraftBot, one of four Flow models announced in November 2019. Two heads share the Y movement
+  and move alone in X, so it can print two copies, a mirrored pair or two materials. It prints 500 mm high, has a
+  camera and a filament monitor, and cost US$3,999 in 2020. The maker gave five years of warranty, up to 5,000 hours.
+released:
+  value: 2019-11
+  display: November 2019 (announced)
+  confidence: sourced
+  sources:
+    - 3dpi-flow
+price:
+  value: 3999
+  display: US$3,999
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dpi-idexxl
+kinematics: cartesian-bed-z
+kinematics_note: The review says the heads move in X and share a gantry that moves in Y. That leaves Z to the bed;
+  the article does not say so directly.
+frame: Powder-coated steel with acrylic side panels
+key_facts:
+  - value: 500 mm
+    label: print height
+  - value: '2'
+    label: independent heads
+  - value: 38 kg
+    label: weight
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 425
+          y: 250
+          z: 500
+        display: 425 × 250 × 500 mm
+        sources:
+          - 3dpi-idexxl
+        note: The same review gives 56 litres, which fits 450 mm.
+      - value:
+          x: 450
+          y: 250
+          z: 500
+        display: 450 × 250 × 500 mm
+        sources:
+          - 3dpi-flow
+        note: Announcement.
+  bed:
+    value: Heated, with a magnetic flexible sheet
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+  bed_levelling:
+    value: 'Half automatic: turn the wheels under the bed as the screen says'
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+    note: The announcement says the Flow line measures a mesh with a BLTouch.
+  nozzle:
+    confidence: needs-source
+    note: Looked at the maker’s home page of 2015 and four articles.
+  filament:
+    confidence: needs-source
+    note: Looked at the maker’s home page of 2015 and four articles.
+  extruder:
+    value: Two, on independent heads (IDEX)
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+      - 3dpi-flow
+  hotend:
+    value: All metal
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+      - 3dpi-flow
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+  weight:
+    value: 38
+    display: 38 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+  footprint:
+    value: 635 × 450 × 790 mm
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+  connectivity:
+    value: USB, Wi-Fi and a cloud service
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+electronics:
+  mainboard:
+    value: 32-bit board with a Raspberry Pi
+    confidence: sourced
+    sources:
+      - 3dpi-flow
+    note: The board is not named.
+  display:
+    value: 5-inch colour touchscreen
+    confidence: sourced
+    sources:
+      - 3dpi-idexxl
+      - 3dpi-flow
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - 3dpi-flow
+workflow:
+  - step: Slicer
+    text: CraftWare, the maker’s own program.
+    alive: true
+  - step: Printing
+    text: From USB or over Wi-Fi, started at the touchscreen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-flow
+    title: '3D Printing Industry: CraftUnique introduces four CraftBot 3D printers for new Flow generation'
+    url: https://3dprintingindustry.com/news/craftunique-introduces-four-craftbot-3d-printers-for-new-flow-generation-164440/
+    kind: review
+    date: '2019-11-11'
+    note: Read 2026-12-24.
+  - id: 3dpi-idexxl
+    title: '3D Printing Industry: Review, the CraftBot Flow IDEX XL'
+    url: https://3dprintingindustry.com/news/review-the-craftbot-flow-idex-xl-a-workshop-suitable-tall-format-idex-fff-3d-printer-171302/
+    kind: review
+    date: '2020-05-04'
+    note: Read 2026-12-24.

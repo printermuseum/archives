@@ -1,0 +1,179 @@
+id: hdx
+brand: airwolf-3d
+name: AW3D HDx
+tagline: HD with a hot end for nylon and polycarbonate
+summary: The HD with a new hot end, the JRx, that reaches about 320 °C for nylon and polycarbonate. It was announced
+  on 14 May 2014 and cost US$3,495. The volume, frame and controls are those of the HD. In Make’s 2014 test it printed
+  better than the HD and HD2x, but still below the middle of the field.
+built_on:
+  relation: derived
+  name: Airwolf AW3D HD
+  machine: airwolf-3d/hd
+  note: Make describes HD, HDx and HD2x as one line and names the JRx hot end as the difference.
+  sources:
+    - mk-hd
+released:
+  value: '2014-05-14'
+  display: 14 May 2014
+  confidence: sourced
+  sources:
+    - news-hdx
+price:
+  value: 3495
+  display: US$3,495
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-hd
+    - page-hdx
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s archived pages and the reviews listed below.
+frame: 6 mm acrylic, partly closed
+key_facts:
+  - value: 300 × 200 × 300
+    label: build volume, mm
+  - value: 320 °C
+    label: highest hot end temperature
+  - value: US$3,495
+    label: price
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists it as not open.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 300
+          y: 200
+          z: 300
+        display: 300 × 200 × 300 mm
+        sources:
+          - mk-hd
+      - value:
+          x: 305
+          y: 203
+          z: 305
+        display: 12 × 8 × 12 in (about 305 × 203 × 305 mm)
+        sources:
+          - page-hdx
+        note: The maker rounds this to 300 × 200 × 300 mm.
+  bed:
+    value: Heated glass, held with clips
+    confidence: sourced
+    sources:
+      - mk-hd
+  bed_levelling:
+    value: By hand
+    confidence: sourced
+    sources:
+      - mk-hd
+  nozzle:
+    value: 0.5
+    display: 0.5 mm, 0.35 mm optional
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-hdx
+      - mk-hd
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-hdx
+    note: The size of the spool in the box.
+  hotend:
+    value: Airwolf JRx
+    confidence: sourced
+    sources:
+      - mk-hd
+  max_hotend_temp:
+    value: 320
+    display: 320 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-hd
+  max_speed:
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-hdx
+  layer_height:
+    value: 0.06
+    display: down to 0.06 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-hdx
+  weight:
+    value: 18
+    display: 40 lb (about 18 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - mk-hd
+  footprint:
+    value: 610 × 445 × 460 mm
+    confidence: sourced
+    sources:
+      - mk-hd
+  connectivity:
+    value: MicroSD card and USB
+    confidence: sourced
+    sources:
+      - mk-hd
+      - page-hdx
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s archived pages and the reviews listed below.
+  display:
+    value: VIKI panel with a microSD slot
+    confidence: sourced
+    sources:
+      - mk-hd
+  psu:
+    value: 13.5 V, 320 W
+    confidence: sourced
+    sources:
+      - page-hdx
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - page-hdx
+workflow:
+  - step: Slicer
+    text: MatterControl, Slic3r or Cura. Make got much faster prints with Cura’s engine at the same quality.
+    alive: true
+  - step: Printing
+    text: From a microSD card with the VIKI panel. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-hd
+    title: 'Make: Review, Airwolf HD, HDx and HD2x 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-airwolf-hd-hdx-and-hd2x-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.
+  - id: news-hdx
+    title: 'airwolf3d.com: The New HDx (archived 21 July 2014)'
+    url: https://web.archive.org/web/20140721053726/http://airwolf3d.com/2014/05/14/hdx-now-available/
+    kind: manufacturer
+    date: '2014-05-14'
+    note: Read 2026-12-24.
+  - id: page-hdx
+    title: 'airwolf3d.com: AW3D HDx (archived 3 December 2014)'
+    url: https://web.archive.org/web/20141203161315/http://airwolf3d.com:80/shop/large-3d-printer-model-aw3d-hd-2
+    kind: manufacturer
+    date: '2014-12-03'
+    note: Read 2026-12-24.

@@ -1,0 +1,143 @@
+id: cube-2
+brand: 3d-systems
+name: Cube 2
+aliases:
+  - Cube (2nd generation)
+tagline: Quieter second Cube, with PLA and a glass plate
+summary: The second Cube, announced in January 2013 and sold from US$1,299. It printed PLA as well as ABS, was quieter,
+  and had a silicone guard around the hot nozzle and a glass plate held by magnets. Make liked the easy set-up and
+  safety for schools, and found the prints worse than those of other printers at the price.
+released:
+  value: 2013-01
+  display: January 2013 (announced before CES)
+  confidence: sourced
+  sources:
+    - 3dpi-2013
+price:
+  value: 1299
+  display: US$1,299
+  unit: USD
+  confidence: sourced
+  sources:
+    - cube2-page
+    - mk-cube-2
+predecessor: cube
+successor: cube-3
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at 3D Systems’ specification pages and the reviews listed
+  below.
+key_facts:
+  - value: 140 × 140 × 140
+    label: build volume, mm
+  - value: US$1,299
+    label: price
+  - value: 0.20 mm
+    label: layer height
+flags:
+  open_hardware: none
+  open_hardware_note: Make describes the Cube printers as closed source.
+  cloud_dead: true
+  cloud_note: Cubify.com closed on 31 January 2016. It held activation, print libraries and downloads for the Cubes.
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 140
+    display: 140 × 140 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cube2-specs
+      - cube2-page
+  bed:
+    value: Glass held by magnets, not heated; prints are held with glue that washes off
+    confidence: sourced
+    sources:
+      - mk-cube-2
+  bed_levelling:
+    value: By hand, with steps on the touchscreen
+    confidence: sourced
+    sources:
+      - mk-cube-2
+  nozzle:
+    confidence: needs-source
+    note: Looked at 3D Systems’ specification pages and the reviews listed below.
+  filament:
+    confidence: needs-source
+    note: The filament comes in the maker’s own cartridges with a chip. The diameter was not on the pages read.
+  layer_height:
+    value: 0.2
+    display: 0.2 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cube2-specs
+  weight:
+    value: 4.3
+    display: 4.3 kg without cartridge
+    unit: kg
+    confidence: sourced
+    sources:
+      - cube2-specs
+  footprint:
+    value: 26 × 26 × 34 cm
+    confidence: sourced
+    sources:
+      - cube2-specs
+  connectivity:
+    value: Wi-Fi and USB stick
+    confidence: sourced
+    sources:
+      - mk-cube-2
+      - cube2-page
+electronics:
+  display:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - mk-cube-2
+workflow:
+  - step: Activation
+    text: The first and later Cubes were activated on cubify.com, which closed in January 2016.
+    alive: false
+  - step: Slicer
+    text: The Cube software, downloaded from cubify.com, made .cube print files. That site closed in January 2016.
+      3D Systems said it would move machine support to its own site; we did not check what is still there.
+    alive: false
+  - step: Printing
+    text: Over Wi-Fi or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-2013
+    title: '3D Printing Industry: 3D Systems’ Cube 3D Printer Updates, Plural!'
+    url: https://3dprintingindustry.com/news/3d-systems-cube-3d-printer-updates-plural-4361/
+    kind: review
+    date: '2013-01-08'
+    note: Read 2026-12-24.
+  - id: cube2-page
+    title: 'cubify.com: Cube, second generation (archived 21 June 2013)'
+    url: https://web.archive.org/web/20130621035516/http://cubify.com/cube/index.aspx?hp_bn_cube
+    kind: manufacturer
+    date: '2013-06-21'
+    note: Read 2026-12-24.
+  - id: mk-cube-2
+    title: 'Make: Cube 2'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/cube-2/
+    kind: review
+    date: '2013-11-17'
+    note: Read 2026-12-24.
+  - id: cube2-specs
+    title: 'cubify.com: Cube specs (archived 16 January 2013)'
+    url: https://web.archive.org/web/20130116004150/http://cubify.com/cube/specs.aspx
+    kind: manufacturer
+    date: '2013-01-16'
+    note: Read 2026-12-24.
+  - id: mk-bye
+    title: 'Make: Bye Bye Cubify, 3D Systems Discontinues Consumer Division'
+    url: https://makezine.com/article/maker-news/bye-bye-cubify-3d-systems-discontinues-consumer-devision/
+    kind: review
+    date: '2015-12-29'
+    note: Read 2026-12-24.

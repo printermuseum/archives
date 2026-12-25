@@ -1,0 +1,212 @@
+id: pro
+brand: m3d
+name: Pro
+aliases:
+  - M3D Pro
+tagline: Larger M3D with a low-power heated bed and many sensors
+summary: The larger M3D, paid for on Kickstarter in August 2016 and ready in May 2017 for US$749. It has a heated
+  glass bed that the maker says needs a third of the usual power; the whole printer runs from a 45 W supply. It weighs
+  4.7 lb. More than 20 sensors watch the print, and it can print from its own memory.
+released:
+  value: '2017-05-23'
+  display: May 2017 (Kickstarter campaign in August 2016)
+  confidence: sourced
+  sources:
+    - 3dp-pro
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 749
+      display: US$749
+      sources:
+        - 3dp-pro
+        - page-pro
+      note: '2017.'
+    - value: 499
+      display: US$499
+      sources:
+        - 3dpi-pro
+        - had-pro
+      note: Kickstarter price, 2016. The first 250 cost US$399.
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s pages and manual and the reviews listed
+  below.
+key_facts:
+  - value: 178 × 178
+    label: bed area, mm
+  - value: 45 W
+    label: power supply, with a heated bed
+  - value: 4.7 lb
+    label: weight
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 178
+          y: 178
+          z: 185
+        display: 178 × 178 × 152 mm below, 152 × 137 × 33 mm above
+        sources:
+          - manual-pro
+        note: The manual of May 2017. The height here is the two parts added.
+      - value:
+          x: 177
+          y: 177
+          z: 190.5
+        display: 177 × 177 × 190.5 mm
+        sources:
+          - page-pro
+        note: June 2017.
+      - value:
+          x: 178
+          y: 178
+          z: 198
+        display: 7 × 7 × 7.8 in (about 178 × 178 × 198 mm)
+        sources:
+          - 3dp-pro
+        note: May 2017.
+  bed:
+    value: Heated tempered glass
+    confidence: sourced
+    sources:
+      - page-pro
+      - 3dpi-pro
+      - 3dp-pro
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+      - had-pro
+  nozzle:
+    value: 0.4
+    display: 0.4 mm; 0.35, 0.5 and 0.75 mm also sold
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-pro
+      - 3dp-pro
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual-pro
+      - page-pro
+  extruder:
+    value: Geared direct drive
+    confidence: sourced
+    sources:
+      - page-pro
+      - 3dp-pro
+  max_hotend_temp:
+    value: 270
+    display: 270 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-pro
+      - 3dp-pro
+      - had-pro
+  max_bed_temp:
+    confidence: needs-source
+    note: Looked at the maker’s pages and manual and the reviews listed below.
+  max_speed:
+    value: 60
+    display: 60 mm/s, 120 mm/s without printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - manual-pro
+      - page-pro
+      - 3dp-pro
+    note: The Kickstarter page promised 80 and 150 mm/s, say 3D Printing Industry and Hackaday.
+  layer_height:
+    confidence: disputed
+    values:
+      - value: 0.025–0.35 mm
+        sources:
+          - manual-pro
+          - page-pro
+      - value: 0.025–0.5 mm
+        sources:
+          - 3dp-pro
+  weight:
+    value: 2.1
+    display: 4.7 lb (about 2.1 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - manual-pro
+      - 3dp-pro
+  footprint:
+    value: 10.5 × 10.5 × 10.5 in (about 267 mm each way)
+    confidence: sourced
+    sources:
+      - page-pro
+      - 3dp-pro
+  connectivity:
+    value: USB, with its own memory for printing alone
+    confidence: sourced
+    sources:
+      - manual-pro
+      - had-pro
+electronics:
+  mainboard:
+    value: Two ARM processors
+    confidence: sourced
+    sources:
+      - page-pro
+      - 3dp-pro
+    note: The board is not named.
+  psu:
+    value: 45 W
+    confidence: sourced
+    sources:
+      - manual-pro
+workflow:
+  - step: Slicer and control
+    text: M3D’s own software. We did not check if it can still be had.
+    alive: false
+  - step: Printing
+    text: From the printer’s own memory, once a file is loaded over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-pro
+    title: '3DPrint.com: M3D Announces the Availability of the M3D Pro and M3D Micro+ 3D Printers'
+    url: https://3dprint.com/175302/m3d-micro-plus-m3d-pro/
+    kind: review
+    date: '2017-05-23'
+    note: Read 2026-12-24.
+  - id: page-pro
+    title: 'printm3d.com: M3D Pro (archived 25 June 2017)'
+    url: https://web.archive.org/web/20170625082706/http://printm3d.com:80/pro/?utm_source=facebook&utm_medium=cpc&utm_campaign=pro&utm_content=drake594
+    kind: manufacturer
+    date: '2017-06-25'
+    note: Read 2026-12-24.
+  - id: 3dpi-pro
+    title: '3D Printing Industry: M3D Pro soars past $100K Kickstarter goal'
+    url: https://3dprintingindustry.com/news/m3d-pro-raises-100k-in-only-two-hours-94192/
+    kind: review
+    date: '2016-08-19'
+    note: Read 2026-12-24.
+  - id: had-pro
+    title: 'Hackaday: New 3D Printer M3D Pro Hits Kickstarter'
+    url: https://hackaday.com/2016/08/18/new-3d-printer-m3d-pro-hits-kickstarter/
+    kind: review
+    date: '2016-08-18'
+    note: Read 2026-12-24.
+  - id: manual-pro
+    title: 'M3D: Pro manual, May 2017 (PDF, archived 15 December 2017)'
+    url: https://web.archive.org/web/20171215091154/http://printm3d.com:80/files/software/Instructions/M3D%20Pro%20Manual%20May_2017.pdf
+    kind: manufacturer
+    date: 2017-05
+    note: Read 2026-12-24.

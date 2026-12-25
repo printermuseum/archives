@@ -1,0 +1,169 @@
+id: bukobot-8-v2
+brand: deezmaker
+name: Bukobot 8 v2
+aliases:
+  - Bukobot 8v2
+  - Bukobot 8 v2 Duo
+tagline: Second Bukobot, with a heated bed and an all-metal nozzle
+summary: The Bukobot of 2013. It has fewer printed parts, with laser-cut acrylic in their place, a heated bed and
+  Deezmaker’s all-metal Spitfire nozzle. The electronics and wiring are open to view. It came with a travel case.
+  The Duo version adds a second extruder. Make praised the mechanics in 2013 and placed the Duo in the middle of its
+  2014 test.
+built_on:
+  relation: derived
+  name: Deezmaker Bukobot 8
+  machine: deezmaker/bukobot-8
+  note: Make calls it an updated version of the 2012 Bukobot.
+  sources:
+    - mk-8v2
+released:
+  value: 2013
+  display: '2013'
+  confidence: sourced
+  sources:
+    - mk-8v2
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 1299
+      display: US$1,299 as a kit, US$1,549 assembled
+      sources:
+        - mk-8v2
+      note: December 2013.
+    - value: 1499
+      display: US$1,499 as a kit
+      sources:
+        - mk-duo
+      note: The Duo, November 2014.
+variants:
+  - id: duo
+    name: Bukobot 8 v2 Duo
+    differences: A second Spitfire extruder.
+    sources:
+      - mk-duo
+predecessor: bukobot-8
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s pages and Make’s reviews.
+frame: Aluminium extrusions, with some acrylic and printed parts
+key_facts:
+  - value: 200 × 200 × 200
+    label: build volume, mm
+  - value: US$1,299
+    label: as a kit, 2013
+  - value: 7 kg
+    label: weight
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker calls it open source. Make lists the design files of the Duo under CC BY-NC-SA 3.0,
+    which does not allow commercial use.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-bukobot
+      - mk-duo
+  bed:
+    value: Heated, 200 mm Helios
+    confidence: sourced
+    sources:
+      - page-bukobot
+      - mk-8v2
+  bed_levelling:
+    confidence: needs-source
+    note: Looked at the maker’s pages and Make’s reviews.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-bukobot
+  filament:
+    value: 3
+    display: 2.7–3.0 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-bukobot
+  extruder:
+    value: Spitfire, all metal; two on the Duo
+    confidence: sourced
+    sources:
+      - page-bukobot
+      - mk-duo
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the maker’s pages and Make’s reviews.
+  max_speed:
+    value: 150
+    display: about 150 mm/s, about 300 mm/s without printing
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-bukobot
+  weight:
+    value: 7
+    display: about 7 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-bukobot
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources:
+      - page-bukobot
+      - mk-8v2
+    note: Make wrote in 2013 that a print from the card is started from a computer.
+electronics:
+  mainboard:
+    value: Panucatt Azteeg X3
+    confidence: sourced
+    sources:
+      - page-bukobot
+  psu:
+    value: 12 V, 250 W
+    confidence: sourced
+    sources:
+      - page-bukobot
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - page-bukobot
+workflow:
+  - step: Slicer
+    text: Slic3r or Cura. Make had better results with Slic3r and Repetier-Host.
+    alive: true
+  - step: Printing
+    text: From a computer over USB, or from an SD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-8v2
+    title: 'Make: Review, Bukobot 8v2'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-bukobot-8v2/
+    kind: review
+    date: '2013-12-01'
+    note: Read 2026-12-24.
+  - id: mk-duo
+    title: 'Make: Review, Bukobot 8 V2 Duo 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-bukobot-8-v2-duo-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.
+  - id: page-bukobot
+    title: 'deezmaker.com: Bukobot 3D Printer (archived 12 April 2016)'
+    url: https://web.archive.org/web/20160412123248/http://deezmaker.com:80/products/bukobot-3d-printer/
+    kind: manufacturer
+    date: '2016-04-12'
+    note: Read 2026-12-24.

@@ -1,0 +1,141 @@
+id: axiom
+brand: airwolf-3d
+name: Axiom
+aliases:
+  - AW3D AXIOM
+  - AXIOMe
+  - AXIOM 2
+  - AXIOM Dual
+tagline: Closed CoreXY with a drive unit that lifts out
+summary: A closed printer launched on 8 June 2015 at US$3,995, with a new design in place of the acrylic HD line.
+  It is a CoreXY with a frame of aluminium and polycarbonate, a heated bed and automatic levelling at four points.
+  The extruder and drive sit in a cassette that the user can swap. The two-extruder version of 2016 cost US$4,995.
+released:
+  value: '2015-06-08'
+  display: 8 June 2015
+  confidence: sourced
+  sources:
+    - 3dp-axiom
+    - 3dpi-axiom
+price:
+  value: 3995
+  display: US$3,995
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dp-axiom
+    - page-axiom
+variants:
+  - id: axiome
+    name: AXIOMe
+    differences: A version for schools, announced with the first one.
+    sources:
+      - 3dpi-axiom
+      - 3dp-axiom
+  - id: dual
+    name: AXIOM Dual (AXIOM 2)
+    differences: 'February 2016: two hot ends, 12 × 8 × 9.5 in, 315 °C, US$4,995.'
+    sources:
+      - news-axiom2
+kinematics: corexy
+frame: Extruded aluminium and moulded polycarbonate, closed
+key_facts:
+  - value: 12.5 × 8 × 10 in
+    label: build volume
+  - value: US$3,995
+    label: price at launch
+  - value: CoreXY
+    label: drive
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 318
+      y: 203
+      z: 254
+    display: 12.5 × 8 × 10 in (about 318 × 203 × 254 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-axiom
+      - 3dp-axiom
+      - 3dpi-axiom
+    note: The source gives inches. The millimetres are worked out from them.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+      - 3dp-axiom
+      - 3dpi-axiom
+  bed_levelling:
+    value: Automatic, four points before each print
+    confidence: sourced
+    sources:
+      - page-axiom
+      - news-axiom2
+  nozzle:
+    confidence: needs-source
+    note: Looked at the maker’s archived pages and the reviews listed below.
+  filament:
+    confidence: needs-source
+    note: Looked at the maker’s archived pages and the reviews listed below.
+  max_hotend_temp:
+    value: 315
+    display: 315 °C (dual version)
+    unit: °C
+    confidence: sourced
+    sources:
+      - news-axiom2
+  layer_height:
+    value: 0.04
+    display: down to 0.04 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dp-axiom
+      - 3dpi-axiom
+  connectivity:
+    value: Wireless, Ethernet, USB and microSD card
+    confidence: sourced
+    sources:
+      - 3dp-axiom
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s archived pages and the reviews listed below.
+workflow:
+  - step: Slicer
+    text: AstroPrint was named by the maker at the launch. It is a web service; we did not check if it still takes
+      this printer.
+    alive: true
+  - step: Printing
+    text: From a microSD card or over USB, which need no service.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-axiom
+    title: '3DPrint.com: Airwolf 3D Releases AXIOM & AXIOMe 3D Printers'
+    url: https://3dprint.com/71604/airwolf-3d-axiom-axiome/
+    kind: review
+    date: '2015-06-08'
+    note: Read 2026-12-24.
+  - id: 3dpi-axiom
+    title: '3D Printing Industry: Airwolf 3D Reinvents its Wheels with New AXIOM 3D Printer Line'
+    url: https://3dprintingindustry.com/news/airwolf-3d-reinvents-its-wheels-with-new-axiom-3d-printer-line-50627/
+    kind: review
+    date: '2015-06-08'
+    note: Read 2026-12-24.
+  - id: page-axiom
+    title: 'airwolf3d.com: AW3D AXIOM (archived 12 June 2015)'
+    url: https://web.archive.org/web/20150612231135/http://airwolf3d.com:80/shop/aw3daxiom
+    kind: manufacturer
+    date: '2015-06-12'
+    note: Read 2026-12-24.
+  - id: news-axiom2
+    title: 'airwolf3d.com: New AXIOM Dual Extruder 3D Printer (archived 22 March 2016)'
+    url: https://web.archive.org/web/20160322225752/http://airwolf3d.com/2016/01/28/press-release-new-axiom-dual-extruder-3d-printer/
+    kind: manufacturer
+    date: '2016-01-28'
+    note: Read 2026-12-24.

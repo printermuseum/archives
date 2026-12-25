@@ -1,0 +1,185 @@
+id: bukito
+brand: deezmaker
+name: Bukito
+tagline: Small enough to carry, rigid enough to print upside down
+summary: A small portable printer shown at the Bay Area Maker Faire in May 2013. Its V-slot aluminium frame doubles
+  as the rails, it weighs about six pounds and the maker showed it printing upside down. It has no heated bed. Version
+  2 of 2014 added an all-metal hot end and a Garolite plate for nylon.
+released:
+  value: 2013-05
+  display: May 2013 (shown)
+  confidence: sourced
+  sources:
+    - 3dpi-bukito
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 699
+      display: US$699
+      sources:
+        - 3dpi-bukito
+      note: At the first showing, May 2013.
+    - value: 799
+      display: US$799, assembled
+      sources:
+        - mk-bukito
+      note: November 2013.
+    - value: 899
+      display: US$899, kit
+      sources:
+        - mk-bukito-v2
+      note: Version 2, November 2014.
+    - value: 849
+      display: US$849
+      sources:
+        - mk-bukito-2015
+      note: November 2015. A limited edition cost US$999.
+variants:
+  - id: v1
+    name: Bukito (2013)
+    differences: 5 × 6 × 5 in.
+    sources:
+      - mk-bukito
+      - 3dpi-bukito
+  - id: v2
+    name: Bukito v2 (2014)
+    differences: All-metal hot end, Garolite platform, large levelling knobs, microSD.
+    sources:
+      - mk-bukito-v2
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s pages and Make’s reviews.
+frame: V-slot aluminium extrusions, which are also the rails
+key_facts:
+  - value: 125 × 150 × 125
+    label: build volume, mm
+  - value: About 6 lb
+    label: weight
+  - value: 12 V, 5 A
+    label: all the power it needs
+flags:
+  open_hardware: partial
+  open_hardware_note: Make calls the first one open source. In 2014 it wrote that the version 2 files, under CC BY-NC-SA,
+    were still to come.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 125
+          y: 150
+          z: 125
+        display: 125 × 150 × 125 mm
+        sources:
+          - mk-bukito-2015
+        note: '2015.'
+      - value:
+          x: 140
+          y: 150
+          z: 125
+        display: 140 × 150 × 125 mm
+        sources:
+          - mk-bukito-v2
+        note: Version 2, 2014.
+      - value:
+          x: 127
+          y: 152
+          z: 127
+        display: 5 × 6 × 5 in (about 127 × 152 × 127 mm)
+        sources:
+          - mk-bukito
+          - 3dpi-bukito
+        note: '2013.'
+  bed:
+    value: Not heated; Garolite on version 2
+    confidence: sourced
+    sources:
+      - mk-bukito
+      - mk-bukito-v2
+  bed_levelling:
+    value: By hand, with large knobs (version 2)
+    confidence: sourced
+    sources:
+      - mk-bukito-v2
+  nozzle:
+    confidence: needs-source
+    note: Looked at the maker’s pages and Make’s reviews.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-bukito
+      - mk-bukito-2015
+  hotend:
+    value: All-metal (version 2)
+    confidence: sourced
+    sources:
+      - mk-bukito-v2
+  max_hotend_temp:
+    value: 295
+    display: 295 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-bukito-2015
+  weight:
+    value: 2.7
+    display: 6 lb (about 2.7 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - 3dpi-bukito
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources:
+      - mk-bukito
+      - mk-bukito-v2
+      - mk-bukito-2015
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s pages and Make’s reviews.
+  psu:
+    value: 12 V, 5 A
+    confidence: sourced
+    sources:
+      - mk-bukito-2015
+workflow:
+  - step: Slicer
+    text: Slic3r, with Repetier-Host.
+    alive: true
+  - step: Printing
+    text: From a computer, or from an SD card. Make says Marlin’s auto-start can begin a print from the card without
+      a screen.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-bukito
+    title: '3D Printing Industry: Deezmaker’s New Bukito Portable 3D Printer'
+    url: https://3dprintingindustry.com/news/deezmakers-new-bukito-portable-3d-printer-12011/
+    kind: review
+    date: '2013-05-29'
+    note: Read 2026-12-24.
+  - id: mk-bukito
+    title: 'Make: Review, Bukito'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-bukito/
+    kind: review
+    date: '2013-11-26'
+    note: Read 2026-12-24.
+  - id: mk-bukito-v2
+    title: 'Make: Review, Bukito v2 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-bukito-v2-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.
+  - id: mk-bukito-2015
+    title: 'Make: Reviewed, Deezmaker Bukito'
+    url: https://makezine.com/products/3dprinters/deezmaker-bukito/
+    kind: review
+    date: '2015-11-14'
+    note: Read 2026-12-24.

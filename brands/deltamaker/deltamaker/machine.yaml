@@ -1,0 +1,122 @@
+id: deltamaker
+brand: deltamaker
+name: Original (2014)
+aliases:
+  - DeltaMaker
+tagline: Silver delta with OctoPrint and slicing built in
+summary: A delta printer with a plain silver frame, funded on Kickstarter in January 2013 by a team of four engineers.
+  It came built, with a Raspberry Pi in the base that runs OctoPrint and slices too, so it is used from a browser
+  over Wi-Fi. Make tied its print quality for fourth place in 2014, but saw vibration in X and Y and no manuals.
+released:
+  confidence: needs-source
+  note: Looked at Make’s review of 2014 and a report on the Kickstarter campaign of 2013. The campaign started on
+    24 January 2013. Make tested the printer in November 2014.
+price:
+  value: 2399
+  display: US$2,399
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk
+  note: Price as tested by Make.
+kinematics: delta
+frame: Silver frame, open on all sides
+key_facts:
+  - value: 240 × 260 mm
+    label: platform width × height
+  - value: US$2,399
+    label: price in 2014
+  - value: OctoPrint
+    label: built in
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the hardware as not open. The programs it uses are open.
+specs:
+  build_volume:
+    value:
+      x: 240
+      y: 240
+      z: 260
+    display: 240 mm wide hexagon × 260 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk
+    note: Hexagonal platform, 240 mm wide. At the campaign the maker spoke of about 9 inches across and 11 inches
+      high.
+  bed:
+    value: Acrylic held by magnets, not heated
+    confidence: sourced
+    sources:
+      - mk
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - mk
+  nozzle:
+    confidence: needs-source
+    note: Looked at Make’s review of 2014 and a report on the Kickstarter campaign of 2013.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-elegance
+    note: Make lists PLA as the material.
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at Make’s review of 2014 and a report on the Kickstarter campaign of 2013.
+  layer_height:
+    value: 0.1
+    display: 0.1 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-elegance
+    note: From the campaign.
+  connectivity:
+    value: Wi-Fi, in a browser
+    confidence: sourced
+    sources:
+      - mk
+electronics:
+  mainboard:
+    value: Azteeg X3 with a Raspberry Pi
+    confidence: sourced
+    sources:
+      - mk
+  display:
+    value: None
+    confidence: sourced
+    sources:
+      - mk
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - mk
+workflow:
+  - step: Slicer
+    text: CuraEngine inside OctoPrint. Cura on a computer works too, and Make found it better for complex parts.
+    alive: true
+  - step: Printing
+    text: From a browser, with OctoPrint in the printer. It needs no service from the maker.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk
+    title: 'Make: Review, DeltaMaker 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-deltamaker-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.
+  - id: 3dpi-elegance
+    title: '3D Printing Industry: DeltaMaker, a 3D printer with elegance'
+    url: https://3dprintingindustry.com/news/deltamaker-a-3d-printer-with-elegance-4935/
+    kind: review
+    date: '2013-01-28'
+    note: Read 2026-12-24.

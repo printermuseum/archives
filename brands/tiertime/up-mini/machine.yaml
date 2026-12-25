@@ -1,0 +1,166 @@
+id: up-mini
+brand: tiertime
+name: UP Mini
+aliases:
+  - UP! mini
+  - PP3DP UP! Mini
+tagline: Closed steel case, 120 mm cube, under US$1,000
+summary: A small closed printer shown in May 2012 at under US$1,000. It has a steel case, a heated platform that slides
+  in and a print head that clips on with magnets. The build size is a 120 mm cube. Make’s testers liked the quiet,
+  simple use but had at least three filament jams in a weekend.
+released:
+  value: '2012-05-22'
+  display: 22 May 2012 (pre-orders from 1 June)
+  confidence: sourced
+  sources:
+    - mini-launch
+  note: Tiertime dates the launch in China to October 2013.
+price:
+  value: 899
+  display: US$899, November 2013
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-mini
+  note: The launch notice says only “under $1000”.
+successor: up-mini-2
+kinematics: other
+kinematics_note: How the axes move is not confirmed. The launch notice says only that every axis has double linear
+  bearings.
+frame: Steel case, closed
+key_facts:
+  - value: 120 × 120 × 120
+    label: build volume, mm
+  - value: US$899
+    label: price in 2013
+  - value: 6 kg
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists hardware, software and firmware as closed.
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mini-launch
+      - page-mini
+      - compare
+  bed:
+    value: Heated circuit board with a removable perforated board
+    confidence: sourced
+    sources:
+      - mk-mini
+      - page-mini
+  bed_levelling:
+    confidence: needs-source
+    note: The 2016 comparison table is hard to read here. Make says software helps to line up the nozzle and the platform.
+  nozzle:
+    confidence: needs-source
+    note: Looked at Tiertime’s product pages, manuals and the reviews listed below.
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS or PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - mini-launch
+      - compare
+    note: The launch notice says any maker’s ABS can be used.
+  hotend:
+    value: Print head held by magnets, removable
+    confidence: sourced
+    sources:
+      - mk-mini
+      - page-mini
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at Tiertime’s product pages, manuals and the reviews listed below.
+  max_bed_temp:
+    confidence: needs-source
+    note: Looked at Tiertime’s product pages, manuals and the reviews listed below.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.25
+        display: 0.25 mm
+        sources:
+          - mini-launch
+      - value: 0.2
+        display: 0.20 to 0.35 mm
+        sources:
+          - page-mini
+          - compare
+    note: The first number is from the 2012 launch notice. The second is from the 2016 page.
+  weight:
+    value: 6
+    display: 6 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-mini
+  footprint:
+    value: 240 × 355 × 340 mm (W × H × D)
+    confidence: sourced
+    sources:
+      - page-mini
+      - compare
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - mini-launch
+      - compare
+electronics:
+  psu:
+    value: 220 W adapter, 110–240 V
+    confidence: sourced
+    sources:
+      - page-mini
+workflow:
+  - step: Slicer
+    text: The printer came with Tiertime’s own UP Software. Tiertime now offers UP Studio in its place; we did not
+      check that it still runs this printer.
+    alive: true
+  - step: Printing
+    text: The computer sends the whole job over USB. After that the cable can be unplugged.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mini-launch
+    title: 'pp3dp.com: Launch of UP! mini 3d printer (archived 27 May 2012)'
+    url: https://web.archive.org/web/20120527115154/http://pp3dp.com:80/index.php?option=com_content&view=article&id=237:launch-of-up-mini-3d-printer&catid=43:blog&Itemid=55
+    kind: manufacturer
+    date: '2012-05-22'
+    note: Read 2026-12-24.
+  - id: mk-mini
+    title: 'Make: Up Mini'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/up-mini/
+    kind: review
+    date: '2013-11-21'
+    note: Read 2026-12-24.
+  - id: page-mini
+    title: 'tiertime.com: UP mini (archived 4 April 2016)'
+    url: https://web.archive.org/web/20160404001537/http://www.tiertime.com:80/product/desktop-3d-printer/up-mini-0
+    kind: manufacturer
+    date: '2016-04-04'
+    note: Read 2026-12-24.
+  - id: compare
+    title: 'tiertime.com: Comparison of the UP printers (archived 9 January 2016)'
+    url: https://web.archive.org/web/20160109075231/http://www.tiertime.com:80/products/comparison
+    kind: manufacturer
+    date: '2016-01-09'
+    note: Read 2026-12-24.
+  - id: milestones
+    title: 'up3d.com: MileStones (archived 30 July 2016)'
+    url: https://web.archive.org/web/20160730232353/https://www.up3d.com/?r=about/milestones
+    kind: manufacturer
+    date: '2016-07-30'
+    note: Read 2026-12-24.

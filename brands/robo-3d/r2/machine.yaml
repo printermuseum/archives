@@ -1,0 +1,174 @@
+id: r2
+brand: robo-3d
+name: R2
+aliases:
+  - Robo R2
+tagline: Large, half-closed and heated, with a camera and Wi-Fi
+summary: The larger of the two printers Robo 3D put on Kickstarter in September 2016. It has a heated removable bed,
+  a 5-inch touchscreen, a camera and a sensor for the end of the filament. Like the C2 it slices models itself and
+  prints over Wi-Fi. A second extruder was planned as an upgrade.
+released:
+  value: 2017-01
+  display: January 2017 (planned delivery to backers)
+  confidence: sourced
+  sources:
+    - 3dp-c2
+price:
+  value: 1499.99
+  display: US$1,499.99
+  unit: USD
+  confidence: sourced
+  sources:
+    - page-r2
+  note: The maker’s shop, August 2019.
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s archived product pages and the reports
+  listed below. 3DPrint.com mentions a “nylon unibody XY gantry”.
+key_facts:
+  - value: 197 × 197 × 250
+    label: build volume, mm
+  - value: US$1,499.99
+    label: price in 2019
+  - value: 290 °C
+    label: highest nozzle temperature
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 197
+          y: 197
+          z: 250
+        display: 197 × 197 × 250 mm
+        sources:
+          - page-r2
+        note: The maker’s shop, 2019.
+      - value:
+          x: 203
+          y: 203
+          z: 254
+        display: 203 × 203 × 254 mm
+        sources:
+          - fab-2016
+        note: At the Kickstarter launch, 2016.
+  bed:
+    value: Heated and removable
+    confidence: sourced
+    sources:
+      - page-r2
+      - 3dp-c2
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - page-r2
+      - fab-2016
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, quick change
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-r2
+  filament:
+    confidence: needs-source
+    note: Looked at the maker’s archived product pages and the reports listed below.
+  extruder:
+    value: One, with a filament sensor
+    confidence: sourced
+    sources:
+      - page-r2
+  max_hotend_temp:
+    value: 290
+    display: 290 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-r2
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-r2
+  max_speed:
+    value: 250
+    display: up to 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-r2
+  layer_height:
+    value: 0.02–0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-r2
+  weight:
+    unit: kg
+    confidence: disputed
+    values:
+      - value: 13.7
+        display: 30.2 lb (about 13.7 kg)
+        sources:
+          - page-r2
+      - value: 11.6
+        display: 25.5 lb (about 11.6 kg)
+        sources:
+          - 3dp-c2
+        note: At the launch, 2016.
+  footprint:
+    value: 426 × 603 × 422 mm
+    confidence: sourced
+    sources:
+      - page-r2
+  connectivity:
+    value: Wi-Fi, Ethernet and USB stick
+    confidence: sourced
+    sources:
+      - page-r2
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s archived product pages and the reports listed below.
+  display:
+    value: 5-inch colour touchscreen
+    confidence: sourced
+    sources:
+      - page-r2
+      - 3dp-c2
+workflow:
+  - step: Slicer
+    text: The printer slices models itself.
+    alive: true
+  - step: App
+    text: The Robo app for iPhone and Android sent and followed prints. We did not check if it still works.
+    alive: false
+  - step: Printing
+    text: From the touchscreen. It can also make its own Wi-Fi network.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-c2
+    title: '3DPrint.com: Robo C2 and R2 3D Printers Launch on Kickstarter'
+    url: https://3dprint.com/150216/robo-c2-and-r2-3d-printers/
+    kind: review
+    date: '2016-09-22'
+    note: Read 2026-12-24.
+  - id: page-r2
+    title: 'robo3d.com: Robo R2 (archived 18 August 2019)'
+    url: https://web.archive.org/web/20190818023049/https://robo3d.com/collections/3d-printers/products/robo-r2
+    kind: manufacturer
+    date: '2019-08-18'
+    note: Read 2026-12-24.
+  - id: fab-2016
+    title: 'Fabbaloo: Robo 3D Updates Their Desktop 3D Printer Line With TWO New Machines (archived 11 September 2017)'
+    url: https://web.archive.org/web/20170911001138/http://www.fabbaloo.com/blog/2016/9/24/robo3d-updates-their-desktop-3d-printer-line-with-two-new-machines
+    kind: review
+    date: '2016-09-24'
+    note: Read 2026-12-24.

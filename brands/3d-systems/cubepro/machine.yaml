@@ -1,0 +1,165 @@
+id: cubepro
+brand: 3d-systems
+name: CubePro
+aliases:
+  - CubePro Duo
+  - CubePro Trio
+tagline: Large closed H-bot for up to three colours
+summary: A large closed printer for engineers, shown in January 2014 and shipped from June 2014. It took one to three
+  cartridges, measured 285 × 270 × 230 mm inside with one, and kept its chamber at an even temperature. It stayed
+  on sale when 3D Systems ended the Cube in December 2015.
+released:
+  value: 2014-06
+  display: June 2014 (shown in January 2014)
+  confidence: sourced
+  sources:
+    - 3dp-2014
+  note: This is the shipping date the maker planned.
+price:
+  value: 2799
+  display: US$2,799 to US$4,399, by number of heads
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dp-2014
+  note: A reviewer in Italy gave €2,399 for the one-head version in October 2014.
+variants:
+  - id: one
+    name: CubePro
+    differences: 285.4 × 270.4 × 230 mm, 41 kg
+    sources:
+      - cubepro-specs
+  - id: duo
+    name: CubePro Duo
+    differences: 242.9 × 270.4 × 230 mm, 43 kg
+    sources:
+      - cubepro-specs
+  - id: trio
+    name: CubePro Trio
+    differences: 200.4 × 270.4 × 230 mm, 44 kg
+    sources:
+      - cubepro-specs
+predecessor: cubex
+kinematics: hbot
+kinematics_note: The 3D Printing Industry review speaks of its “mechanical H-bot structure”.
+frame: Closed case
+key_facts:
+  - value: 285 × 270 × 230
+    label: build volume with one head, mm
+  - value: 0.07 mm
+    label: finest layer
+  - value: 41 kg
+    label: weight
+flags:
+  open_hardware: none
+  cloud_note: Cubify.com, where it was activated and supplies were sold, closed on 31 January 2016. 3D Systems moved
+    support to its own site.
+specs:
+  build_volume:
+    value:
+      x: 285.4
+      y: 270.4
+      z: 230
+    display: 285.4 × 270.4 × 230 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cubepro-specs
+      - 3dpi-pro
+    note: With one head. See the variants for two and three.
+  bed:
+    value: Glass plate, prints held with glue
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+    note: We did not find if the plate itself is heated.
+  bed_levelling:
+    value: The printer levels the plate itself
+    confidence: sourced
+    sources:
+      - 3dpi-pro
+  nozzle:
+    confidence: needs-source
+    note: Looked at 3D Systems’ specification pages and the reviews listed below.
+  filament:
+    confidence: needs-source
+    note: Chipped cartridges only. The diameter was not on the pages read.
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - cubepro-specs
+  layer_height:
+    value: 0.07
+    display: 0.07, 0.20 or 0.30 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cubepro-specs
+  max_speed:
+    confidence: needs-source
+    note: The page gives a figure in both mm and inches per second that does not agree with itself.
+  weight:
+    value: 41
+    display: 41 kg with one head
+    unit: kg
+    confidence: sourced
+    sources:
+      - cubepro-specs
+  footprint:
+    value: 57.8 × 57.8 × 59.1 cm (W × D × H)
+    confidence: sourced
+    sources:
+      - cubepro-specs
+  connectivity:
+    value: Wi-Fi
+    confidence: sourced
+    sources:
+      - cubepro-specs
+electronics:
+  display:
+    value: Colour touchscreen
+    confidence: sourced
+    sources:
+      - cubepro-specs
+      - 3dpi-pro
+workflow:
+  - step: Slicer
+    text: The CubePro software was a free download from cubify.com, which closed in January 2016. We did not check
+      what 3D Systems’ own site still holds.
+    alive: false
+model:
+  status: wanted
+sources:
+  - id: 3dp-2014
+    title: '3DPrint.com: Cube 3 and CubePro 3D Printers Open for Pre-Order'
+    url: https://3dprint.com/4086/cube-3-cubepro-pre-order/
+    kind: review
+    date: '2014-05-20'
+    note: Read 2026-12-24.
+  - id: cubepro-specs
+    title: 'cubify.com: CubePro 3D printer technical specs (archived 6 September 2015)'
+    url: https://web.archive.org/web/20150906001658/http://cubify.com/cubepro/techspecs
+    kind: manufacturer
+    date: '2015-09-06'
+    note: Read 2026-12-24.
+  - id: 3dpi-pro
+    title: '3D Printing Industry: A Review of 3D Systems’ New Cube Pro'
+    url: https://3dprintingindustry.com/news/3d-systems-cube-pro-review-34821/
+    kind: review
+    date: '2014-10-17'
+    note: Read 2026-12-24.
+  - id: mk-bye
+    title: 'Make: Bye Bye Cubify, 3D Systems Discontinues Consumer Division'
+    url: https://makezine.com/article/maker-news/bye-bye-cubify-3d-systems-discontinues-consumer-devision/
+    kind: review
+    date: '2015-12-29'
+    note: Read 2026-12-24.
+  - id: mk-cubes
+    title: 'Make: Here Come the Cubes!'
+    url: https://makezine.com/article/maker-news/here-come-the-cubes-3d-systems-reveals-a-sub-1000-dual-extrusion-printer/
+    kind: review
+    date: '2014-01-06'
+    note: Read 2026-12-24.

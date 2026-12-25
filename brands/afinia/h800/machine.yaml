@@ -1,0 +1,107 @@
+id: h800
+brand: afinia
+name: H800
+tagline: The UP Box in Afinia colours, 10 × 8 × 8 inch
+summary: Afinia’s large closed printer, a rebranded Tiertime UP Box. Make says the two are the same apart from the
+  colours and small software differences, and that Afinia adds free phone support for life. It levels itself, filters
+  the air and prints layers down to 0.1 mm.
+built_on:
+  relation: rebrand
+  name: Tiertime UP Box
+  machine: tiertime/up-box
+  note: 'Make: “This 3D printer is the same as the Up.”'
+  sources:
+    - mk-box
+released:
+  confidence: needs-source
+  note: Afinia announced it on 2 January 2015 and said it would be available in “Fall 2015”. Its page of February
+    2016 says it is on sale.
+price:
+  confidence: needs-source
+  note: Looked at Afinia’s pages, sell sheets and manuals. Make gives US$1,899 for the UP Box, not for this one.
+successor: h800-plus
+kinematics: other
+kinematics_note: How the axes move is not confirmed.
+frame: Closed case
+key_facts:
+  - value: 10 × 8 × 8 in
+    label: build volume
+  - value: 0.10 mm
+    label: finest layer
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the UP Box, the same printer, as closed.
+specs:
+  build_volume:
+    value:
+      x: 255
+      y: 205
+      z: 205
+    display: 10 × 8 × 8 in (255 × 205 × 205 mm on the H800+ sheet)
+    unit: mm
+    confidence: sourced
+    sources:
+      - news-h800
+      - mk-box
+    note: Afinia gives inches for this model. The millimetres are from its H800+ sheet, which has the same inch sizes.
+  bed:
+    confidence: needs-source
+    note: Afinia’s pages do not describe the plate. Make lists the UP Box plate as heated.
+  bed_levelling:
+    value: Fully automatic levelling and nozzle height check
+    confidence: sourced
+    sources:
+      - page-h800
+      - page-h800-2015
+  nozzle:
+    confidence: needs-source
+    note: Looked at Afinia’s pages, sell sheets and manuals.
+  filament:
+    confidence: needs-source
+    note: Looked at Afinia’s pages, sell sheets and manuals. The pages name PLA and ABS but no diameter.
+  layer_height:
+    value: 0.1
+    display: 0.10 mm at best
+    unit: mm
+    confidence: sourced
+    sources:
+      - news-h800
+      - page-h800
+workflow:
+  - step: Slicer
+    text: The printer came with Afinia’s own software, which slices and sends the job. We could not open Afinia’s
+      live site to check that it is still offered.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-box
+    title: 'Make: Reviewed: Tiertime Up Box'
+    url: https://makezine.com/products/3dprinters/3d-printing-systems-up-box/
+    kind: review
+    date: '2015-11-14'
+    note: Read 2026-12-24.
+  - id: news-h800
+    title: 'Afinia: Introducing the New Afinia H800 3D Printer (archived 3 December 2016)'
+    url: https://web.archive.org/web/20161203064555/http://afinia.com:80/afinia-h800-3d-printer/
+    kind: manufacturer
+    date: '2015-01-02'
+    note: Read 2026-12-24.
+  - id: page-h800
+    title: 'Afinia: H800 3D Printer (archived 23 February 2016)'
+    url: https://web.archive.org/web/20160223211415/http://afinia.com/3d-printers/h800/
+    kind: manufacturer
+    date: '2016-02-23'
+    note: Read 2026-12-24.
+  - id: page-h800-2015
+    title: 'Afinia: H800 3D Printer (archived 1 January 2015)'
+    url: https://web.archive.org/web/20150101170941/http://www.afinia.com:80/3d-printers/h800
+    kind: manufacturer
+    date: '2015-01-01'
+    note: Read 2026-12-24.
+  - id: sheet-h800p
+    title: Afinia H800+ sell sheet (PDF, archived 22 September 2017)
+    url: https://web.archive.org/web/20170922234738/http://afinia.com/wp-content/uploads/Afinia-H800plus-web.pdf
+    kind: manufacturer
+    date: '2017-09-22'
+    note: Read 2026-12-24.

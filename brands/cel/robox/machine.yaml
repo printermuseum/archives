@@ -1,0 +1,200 @@
+id: robox
+brand: cel
+name: Robox
+aliases:
+  - RBX1
+  - RBX01
+  - RBX02
+  - Robox Dual
+tagline: Closed box with valves in its nozzles and chips in its reels
+summary: A small closed printer from a British maker of power tools, launched on Kickstarter in November 2013. Its
+  head has two nozzles, 0.3 and 0.8 mm, each shut by a needle valve instead of by pulling back the filament. Reels
+  carry a chip with their settings, but other filament works too. The Robox Dual of 2017 has a head for two materials.
+released:
+  value: 2013-11
+  display: November 2013 (Kickstarter)
+  confidence: sourced
+  sources:
+    - 3dpi-kick
+  note: The date of first shipping was not found.
+price:
+  value: 1326
+  display: US$1,326
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-robox
+  note: Price as tested by Make in 2016.
+variants:
+  - id: dual
+    name: Robox Dual (RBX02)
+    differences: 'Early 2017: a head for two materials, with valves that switch in 0.4 seconds. The maker’s page gives
+      £1,119.90 with tax in 2019.'
+    sources:
+      - 3dpi-pro
+      - page-compare
+successor: robox-pro
+kinematics: cartesian-bed-y
+kinematics_note: Tom’s 3D describes the bed moving forward to push the lever of the door lock.
+frame: Closed, with a door that locks
+key_facts:
+  - value: 210 × 150 × 100
+    label: build volume, mm
+  - value: 0.3 + 0.8 mm
+    label: nozzles in one head
+  - value: US$1,326
+    label: price tested in 2016
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the hardware and software as not open.
+specs:
+  build_volume:
+    value:
+      x: 210
+      y: 150
+      z: 100
+    display: 210 × 150 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-robox
+      - page-compare
+  bed:
+    value: Heated, PEI surface
+    confidence: sourced
+    sources:
+      - mk-robox
+  bed_levelling:
+    value: Automatic; the nozzle presses on the bed
+    confidence: sourced
+    sources:
+      - toms-robox
+      - 3dpi-kick
+    note: The upper guide lifts off its rail and opens an electrical circuit.
+  nozzle:
+    value: 0.3 and 0.8 mm, in one head
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-robox
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-robox
+  extruder:
+    value: Short Bowden, with sensors for the end of the filament and for a stall
+    confidence: sourced
+    sources:
+      - toms-robox
+  hotend:
+    value: Heads swap without tools; a needle valve in each nozzle
+    confidence: sourced
+    sources:
+      - mk-robox
+      - toms-robox
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 300
+        display: 300 °C
+        sources:
+          - mk-robox
+      - value: 260
+        display: 260 °C
+        sources:
+          - toms-robox
+        note: Tom’s 3D writes that the nozzle only does 260 °C, so polycarbonate printing as advertised does not work.
+  max_bed_temp:
+    value: 150
+    display: 150 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-robox
+  layer_height:
+    value: 0.02
+    display: down to 0.02 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dpi-kick
+    note: The maker’s figure from the Kickstarter page.
+  weight:
+    value: 10.8
+    display: 10.8 kg (Robox Dual)
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-compare
+  footprint:
+    value: 410 × 340 × 240 mm (Robox Dual)
+    confidence: sourced
+    sources:
+      - page-compare
+  connectivity:
+    value: USB; the cable can come out once a print has started
+    confidence: sourced
+    sources:
+      - mk-robox
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s comparison page, reviews by Make and Tom’s 3D and two news reports.
+  display:
+    value: None; only a power switch
+    confidence: sourced
+    sources:
+      - mk-robox
+firmware:
+  mainboard:
+    name: CEL’s own, closed
+    confidence: sourced
+    sources:
+      - mk-robox
+workflow:
+  - step: Slicer
+    text: AutoMaker, the maker’s own closed program for Windows, macOS and Linux.
+    alive: true
+  - step: Reels
+    text: The chip on a SmartReel stores the settings and what is left. It can be rewritten for other filament.
+    alive: true
+  - step: Printing
+    text: Sent over USB; it then prints alone.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dpi-kick
+    title: '3D Printing Industry: Robox 3D printer kicks off on Kickstarter'
+    url: https://3dprintingindustry.com/news/robox-3d-printer-kicks-kickstarter-ahead-ces-january-20566/
+    kind: review
+    date: '2013-11-21'
+    note: Read 2026-12-24.
+  - id: mk-robox
+    title: 'Make: CEL Robox'
+    url: https://makezine.com/products/3dprinters/cel-robox/
+    kind: review
+    date: '2016-11-07'
+    note: Read 2026-12-24.
+  - id: 3dpi-pro
+    title: '3D Printing Industry: CEL RoboxPRO technical specifications and pricing'
+    url: https://3dprintingindustry.com/news/cel-roboxpro-3d-printer-specifications-pricing-127992/
+    kind: review
+    date: '2018-01-25'
+    note: Read 2026-12-24.
+  - id: page-compare
+    title: 'cel-robox.com: Dual Material 3D Printer Comparison (archived 23 December 2019)'
+    url: https://web.archive.org/web/20191223080427/http://cel-robox.com:80/dual-material-3d-printer-comparison
+    kind: manufacturer
+    date: '2019-12-23'
+    note: Read 2026-12-24.
+  - id: toms-robox
+    title: 'Tom’s 3D: Feature breakdown, the CEL Robox'
+    url: https://toms3d.org/2015/11/13/feature-breakdown-the-cel-robox/
+    kind: review
+    date: '2015-11-13'
+    note: Read 2026-12-24.

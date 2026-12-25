@@ -1,0 +1,119 @@
+id: bukobot-8
+brand: deezmaker
+name: Bukobot 8
+tagline: RepRap on aluminium rails, moved by cables
+summary: The first Deezmaker printer, funded on Kickstarter in 2012. It is a RepRap type built on aluminium extrusions,
+  made so that any axis can be extended. It uses synchromesh cables where others use belts. Make tested it assembled
+  at US$1,385 in 2012.
+built_on:
+  relation: derived
+  name: RepRap Prusa Mendel, Printrbot and Wallace
+  note: Make lists these three as its pedigree. The frame and the drive are Deezmaker’s own.
+  sources:
+    - mk-8
+released:
+  value: 2012
+  display: '2012'
+  confidence: sourced
+  sources:
+    - mk-8
+price:
+  value: 1385
+  display: US$1,385, assembled
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-8
+successor: bukobot-8-v2
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s pages and Make’s reviews.
+frame: Aluminium extrusions
+key_facts:
+  - value: 8 × 8 × 8 in
+    label: build volume
+  - value: US$1,385
+    label: assembled, 2012
+  - value: Cables
+    label: in place of belts
+flags:
+  open_hardware: full
+  open_hardware_note: The maker and Make both call it open source. The maker’s wiki is under CC BY-SA 3.0.
+specs:
+  build_volume:
+    value:
+      x: 203
+      y: 203
+      z: 203
+    display: 8 × 8 × 8 in (about 203 × 203 × 203 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-8
+    note: The source gives inches. The millimetres are worked out from them.
+  bed:
+    confidence: needs-source
+    note: Looked at the maker’s pages and Make’s reviews. Make’s 2012 page does not say if it was heated.
+  nozzle:
+    confidence: needs-source
+    note: Looked at the maker’s pages and Make’s reviews.
+  filament:
+    confidence: needs-source
+    note: Looked at the maker’s pages and Make’s reviews. The size is given for version 2 only.
+  extruder:
+    value: One, a second one optional
+    confidence: sourced
+    sources:
+      - mk-8
+  max_speed:
+    value: 120
+    display: 120 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - mk-8
+  layer_height:
+    value: 0.1–0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-8
+  connectivity:
+    value: USB; SD card optional
+    confidence: sourced
+    sources:
+      - mk-8
+electronics:
+  mainboard:
+    value: Azteeg
+    confidence: sourced
+    sources:
+      - mk-8
+    note: Make does not name the model.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - about-bukobot
+workflow:
+  - step: Slicer
+    text: Slic3r. Any slicer that makes G-code for Marlin can be set up.
+    alive: true
+  - step: Printing
+    text: From a computer with Repetier-Host, or from an SD card where fitted.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-8
+    title: 'Make: Bukobot 8'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/bukobot-8/
+    kind: review
+    date: '2012-11-08'
+    note: Read 2026-12-24.
+  - id: about-bukobot
+    title: 'bukobot.com: about Bukobot (archived 24 July 2013)'
+    url: https://web.archive.org/web/20130724172536/http://bukobot.com/about-bukobot
+    kind: manufacturer
+    date: '2013-07-24'
+    note: Read 2026-12-24.

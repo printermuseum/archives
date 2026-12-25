@@ -1,0 +1,123 @@
+id: h400
+brand: afinia
+name: H400
+tagline: Small closed printer, 120 mm cube, US$599
+summary: A closed 120 mm cube printer sold from 2016 at US$599. It has a HEPA filter, a nozzle height sensor and a
+  print head that comes off quickly. Its size, weight and build volume match those Tiertime gives for the UP Mini
+  2, but no source that says it is that printer was found.
+released:
+  confidence: needs-source
+  note: Afinia’s page was captured on 18 October 2016 and marks it as new. No dated launch notice was opened.
+price:
+  value: 599
+  display: US$599, October 2016
+  unit: USD
+  confidence: sourced
+  sources:
+    - page-h400
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Afinia’s page and sell sheet do not say.
+frame: Metal frame with a plastic case, closed
+key_facts:
+  - value: 120 × 120 × 120
+    label: build volume, mm
+  - value: US$599
+    label: price in 2016
+  - value: 0.15 mm
+    label: finest layer
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-h400
+      - sheet-h400
+  bed:
+    value: Heated, with a perforated board or an Afinia Flex board
+    confidence: sourced
+    sources:
+      - page-h400
+  bed_levelling:
+    value: Automatic nozzle height check; levelling with help from the software
+    confidence: sourced
+    sources:
+      - page-h400
+  nozzle:
+    confidence: needs-source
+    note: Looked at Afinia’s pages, sell sheets and manuals.
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS or PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-h400
+      - sheet-h400
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at Afinia’s pages, sell sheets and manuals.
+  max_bed_temp:
+    confidence: needs-source
+    note: Looked at Afinia’s pages, sell sheets and manuals.
+  layer_height:
+    value: 0.15
+    display: 0.15 to 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - sheet-h400
+  weight:
+    value: 8
+    display: 8 kg (17.36 lb)
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-h400
+      - sheet-h400
+  footprint:
+    value: 255 × 385 × 365 mm (W × D × H)
+    confidence: sourced
+    sources:
+      - sheet-h400
+    note: The 2016 page gives the same numbers in millimetres and different ones in inches.
+  connectivity:
+    value: USB and Wi-Fi
+    confidence: sourced
+    sources:
+      - sheet-h400
+electronics:
+  psu:
+    value: 90 W, 100–240 V
+    confidence: sourced
+    sources:
+      - sheet-h400
+workflow:
+  - step: Slicer
+    text: The printer came with Afinia’s own software, which slices and sends the job. We could not open Afinia’s
+      live site to check that it is still offered.
+    alive: true
+  - step: Printing
+    text: The computer sends the job over USB or Wi-Fi. The printer then works on its own.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: page-h400
+    title: 'Afinia: H400 3D Printer (archived 18 October 2016)'
+    url: https://web.archive.org/web/20161018134813/http://afinia.com:80/3d-printers/h400/
+    kind: manufacturer
+    date: '2016-10-18'
+    note: Read 2026-12-24.
+  - id: sheet-h400
+    title: Afinia H400 sell sheet (PDF, archived 21 May 2022)
+    url: https://web.archive.org/web/20220521091522/https://afinia.com/wp-content/uploads/Afinia-H400-SellSheet.pdf
+    kind: manufacturer
+    date: '2022-05-21'
+    note: Read 2026-12-24.

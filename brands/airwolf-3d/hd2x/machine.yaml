@@ -1,0 +1,178 @@
+id: hd2x
+brand: airwolf-3d
+name: AW3D HD2x
+tagline: HDx with a second extruder
+summary: The two-extruder version of the HD line, announced on 24 June 2014 at US$3,995. It prints two colours or
+  two plastics, and gives up about 20 mm of width for the second hot end. Both hot ends are the JRx type for up to
+  about 320 °C.
+built_on:
+  relation: derived
+  name: Airwolf AW3D HD
+  machine: airwolf-3d/hd
+  note: Make describes HD, HDx and HD2x as one line.
+  sources:
+    - mk-hd
+released:
+  value: '2014-06-24'
+  display: 24 June 2014
+  confidence: sourced
+  sources:
+    - news-hd2x
+price:
+  value: 3995
+  display: US$3,995
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-hd
+    - page-hd2x
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s archived pages and the reviews listed below.
+frame: 6 mm acrylic, partly closed
+key_facts:
+  - value: 280 × 200 × 300
+    label: build volume, mm
+  - value: '2'
+    label: extruders
+  - value: US$3,995
+    label: price
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists it as not open.
+specs:
+  build_volume:
+    value:
+      x: 280
+      y: 200
+      z: 300
+    display: 280 × 200 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-hd
+      - news-hd2x
+    note: The maker gives 11 × 8 × 12 in.
+  bed:
+    value: Heated glass, held with clips
+    confidence: sourced
+    sources:
+      - mk-hd
+  bed_levelling:
+    value: By hand
+    confidence: sourced
+    sources:
+      - mk-hd
+  nozzle:
+    value: 0.5
+    display: 0.5 mm, 0.35 mm optional
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-hd2x
+      - mk-hd
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-hd2x
+    note: The size of the spool in the box.
+  hotend:
+    value: Airwolf JRx, two
+    confidence: sourced
+    sources:
+      - mk-hd
+  max_hotend_temp:
+    value: 320
+    display: 320 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-hd
+  max_speed:
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-hd2x
+  layer_height:
+    value: 0.06
+    display: down to 0.06 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-hd2x
+  weight:
+    value: 18
+    display: 40 lb (about 18 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - mk-hd
+  footprint:
+    value: 610 × 445 × 460 mm
+    confidence: sourced
+    sources:
+      - mk-hd
+  connectivity:
+    value: MicroSD card and USB
+    confidence: sourced
+    sources:
+      - mk-hd
+      - page-hd2x
+  extruder:
+    value: Two
+    confidence: sourced
+    sources:
+      - news-hd2x
+      - mk-hd
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s archived pages and the reviews listed below.
+  display:
+    value: VIKI panel with a microSD slot
+    confidence: sourced
+    sources:
+      - mk-hd
+  psu:
+    value: 13.5 V, 320 W
+    confidence: sourced
+    sources:
+      - page-hd2x
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - page-hd2x
+workflow:
+  - step: Slicer
+    text: MatterControl, Slic3r or Cura. Make got much faster prints with Cura’s engine at the same quality.
+    alive: true
+  - step: Printing
+    text: From a microSD card with the VIKI panel. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-hd
+    title: 'Make: Review, Airwolf HD, HDx and HD2x 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-airwolf-hd-hdx-and-hd2x-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.
+  - id: news-hd2x
+    title: 'airwolf3d.com: The All-New HD2x Dual Extruder 3D Printer (archived 27 June 2014)'
+    url: https://web.archive.org/web/20140627121846/http://airwolf3d.com:80/2014/06/24/airwolf-3d-announces-new-hd2x-dual-extruder-3d-printer/
+    kind: manufacturer
+    date: '2014-06-24'
+    note: Read 2026-12-24.
+  - id: page-hd2x
+    title: 'airwolf3d.com: AW3D HD2x (archived 30 November 2014)'
+    url: https://web.archive.org/web/20141130190948/http://airwolf3d.com:80/shop/large-3d-printer-for-sale-now-aw3d-hd2x
+    kind: manufacturer
+    date: '2014-11-30'
+    note: Read 2026-12-24.

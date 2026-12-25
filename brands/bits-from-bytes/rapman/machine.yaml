@@ -1,0 +1,190 @@
+id: rapman
+brand: bits-from-bytes
+name: RapMan
+aliases:
+  - RapMan 3.0
+  - RapMan 3.1
+  - RapMan 3.2
+  - A1 Technologies RapMan
+tagline: A RepRap sold as a complete kit, before most others
+summary: A kit version of the RepRap printer from Clevedon, England, with an acrylic frame that took two to three
+  days to build. A RepRap blog post of August 2009 named it as one of two complete RepRap kits on sale, with the MakerBot.
+  It printed from an SD card without a computer. Version 3.1 cost from £795.
+built_on:
+  relation: derived
+  name: RepRap
+  note: The maker says its printers “evolved quickly from the Reprap project at Bath University”, starting with the
+    RapMan.
+  sources:
+    - touch-page
+    - reprap-buying
+released:
+  confidence: needs-source
+  note: On sale by August 2009, says the RepRap blog. The launch date of version 3.0 was not found.
+price:
+  value: 795
+  display: from £795 (versions 3.1 and 3.2)
+  unit: GBP
+  confidence: sourced
+  sources:
+    - page-31
+    - page-32
+variants:
+  - id: v3-0
+    name: RapMan 3.0
+    differences: On sale in 2009. Its manuals were on the maker’s site beside those of 3.1.
+    sources:
+      - reprap-gears
+  - id: v3-1
+    name: RapMan 3.1
+    differences: Listed at 275 × 205 × 210 mm. Prints from an SD card.
+    sources:
+      - page-31
+  - id: v3-2
+    name: RapMan 3.2
+    differences: 'December 2011: touchscreen, USB stick in place of the SD card, and no soldering.'
+    sources:
+      - fab-rapman-32
+kinematics: cartesian-bed-z
+kinematics_note: The tool head moves in X and Y and the platform goes down, says the 3.1 operation manual.
+frame: Acrylic parts, built by the buyer
+key_facts:
+  - value: 275 × 205 × 210
+    label: build volume of 3.1, mm
+  - value: £795
+    label: price of the kit
+  - value: 2 to 3 days
+    label: build time
+flags:
+  open_hardware: unknown
+  open_hardware_note: The maker called its kits and printers open source. The licence of the drawings was not checked.
+  maker_closed: Bought by 3D Systems in October 2010
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 275
+          y: 205
+          z: 210
+        display: 275 × 205 × 210 mm
+        sources:
+          - page-31
+        note: Version 3.1.
+      - value:
+          x: 270
+          y: 205
+          z: 210
+        display: 270 × 205 × 210 mm
+        sources:
+          - page-32
+        note: Version 3.2.
+  bed:
+    confidence: needs-source
+    note: The 3.1 operation manual describes a sprung bed. We did not find if it was heated.
+  bed_levelling:
+    value: By hand, with three springs and nuts
+    confidence: sourced
+    sources:
+      - op-31
+  nozzle:
+    confidence: needs-source
+    note: Looked at Bits from Bytes’ product pages, leaflet and manuals. Several manuals are pictures and could not
+      be read as text.
+  filament:
+    confidence: needs-source
+    note: Looked at Bits from Bytes’ product pages, leaflet and manuals. ABS and PLA are named, but no diameter.
+  layer_height:
+    value: 0.4
+    display: typically 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - op-31
+  connectivity:
+    confidence: disputed
+    values:
+      - value: SD card
+        sources:
+          - page-31
+          - page-32
+      - value: USB stick
+        sources:
+          - fab-rapman-32
+        note: For version 3.2.
+    note: The maker’s page for 3.2 still speaks of the SD card.
+electronics:
+  mainboard:
+    value: Board built around a PIC microcontroller
+    confidence: sourced
+    sources:
+      - reprap-buying
+electronics_note: The manual warns not to unplug the extruder or a motor while the board has power, because that damages
+  the stepper driver chips.
+workflow:
+  - step: Slicer
+    text: Skeinforge makes the G-code, says the 3.1 manual. Skeinforge is old but was never tied to a service. For
+      3.2 the maker named its own Axon 2.
+    alive: true
+  - step: Printing
+    text: Copy the file to an SD card (3.0, 3.1) or a USB stick (3.2) and start it on the printer. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: touch-page
+    title: 'bitsfrombytes.com: 3DTouch 3D Printer (archived 13 November 2011)'
+    url: https://web.archive.org/web/20111113103722/http://www.bitsfrombytes.com:80/content/3dtouch-3d-printer
+    kind: manufacturer
+    date: '2011-11-13'
+    note: Read 2026-12-24.
+  - id: reprap-buying
+    title: 'RepRap blog: Buying a Rapman'
+    url: http://blog.reprap.org/2009/08/buying-rapman.html
+    kind: community
+    date: '2009-08-21'
+    note: Read 2026-12-24.
+  - id: page-31
+    title: 'bitsfrombytes.com: RapMan 3.1 3D Printer Kit (archived 13 February 2011)'
+    url: https://web.archive.org/web/20110213011854/http://www.bitsfrombytes.com:80/content/rapman-31-3d-printer-kit
+    kind: manufacturer
+    date: '2011-02-13'
+    note: Read 2026-12-24.
+  - id: page-32
+    title: 'bitsfrombytes.com: RapMan 3.2 3D Printer Kit (archived 30 December 2011)'
+    url: https://web.archive.org/web/20111230232645/http://www.bitsfrombytes.com/content/rapman-32-3d-printer-kit
+    kind: manufacturer
+    date: '2011-12-30'
+    note: Read 2026-12-24.
+  - id: reprap-gears
+    title: 'RepRap blog: Printing the Rapman'
+    url: http://blog.reprap.org/2009/11/printing-rapman.html
+    kind: community
+    date: '2009-11-16'
+    note: Read 2026-12-24.
+  - id: fab-rapman-32
+    title: 'Fabbaloo: BFB Updates the Rapman (archived 4 February 2012)'
+    url: https://web.archive.org/web/20120204052151/http://fabbaloo.com:80/blog/2011/12/2/bfb-updates-the-rapman.html
+    kind: review
+    date: '2011-12-02'
+    note: Read 2026-12-24.
+  - id: op-31
+    title: 'Bits from Bytes: RapMan Operation Manual 3.1 (PDF, archived 22 September 2010)'
+    url: https://web.archive.org/web/20100922153948/http://bitsfrombytes.com/pdfs/V3.1.0/D100238%20Operation%20Manual%203.1.pdf
+    kind: manufacturer
+    date: '2010-09-22'
+    note: Read 2026-12-24.
+  - id: fab-who
+    title: 'Fabbaloo: Who Is The RapMan? (archived 28 February 2010)'
+    url: https://web.archive.org/web/20100228165814/http://fabbaloo.com:80/blog/2010/2/25/who-is-the-rapman.html
+    kind: review
+    date: '2010-02-25'
+    note: Read 2026-12-24.
+  - id: diff
+    title: 'bitsfrombytes.com: What is the difference between the RapMan and the 3DTouch / BFB-3000 Plus? (archived
+      19 September 2013)'
+    url: https://web.archive.org/web/20130919004002/http://www.bitsfrombytes.com:80/content/what-difference-between-rapman-and-3dtouch-bfb-3000-plus
+    kind: manufacturer
+    date: '2011-07-27'
+    note: Read 2026-12-24.

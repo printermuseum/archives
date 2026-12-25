@@ -1,0 +1,178 @@
+id: m300
+brand: zortrax
+name: M300
+tagline: The M200 design with a 300 mm cube of space
+summary: A larger printer based on the M200, shown in Amsterdam in June 2016. It prints up to 300 × 300 × 300 mm from
+  an SD card with one extruder. Make tested it in January 2018 at US$3,990 and noted that Zortrax had opened its software
+  to other makers’ filament in April 2017.
+built_on:
+  relation: derived
+  name: Zortrax M200
+  machine: zortrax/m200
+  note: The maker says it is based on the M200.
+  sources:
+    - page-m300
+released:
+  value: '2016-06-29'
+  display: June 2016 (shown in Amsterdam)
+  confidence: sourced
+  sources:
+    - 3dpi-m300
+price:
+  value: 3990
+  display: US$3,990
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-m300
+  note: January 2018.
+kinematics: other
+kinematics_note: How the axes move is not stated for this model. Looked at the maker’s product page of November 2018
+  and the reviews listed below.
+key_facts:
+  - value: 300 × 300 × 300
+    label: build volume, mm
+  - value: US$3,990
+    label: price in 2018
+  - value: 27 kg
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the hardware and the software of the M200 and M300 as closed.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 300
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m300
+      - 3dpi-m300
+      - mk-m300
+  bed:
+    value: Heated perforated plate
+    confidence: sourced
+    sources:
+      - page-m300
+      - mk-m300
+  bed_levelling:
+    value: The printer measures the height of the platform points
+    confidence: sourced
+    sources:
+      - page-m300
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m300
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m300
+      - mk-m300
+  extruder:
+    value: Single
+    confidence: sourced
+    sources:
+      - page-m300
+      - mk-m300
+  max_hotend_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 290
+        display: 290 °C
+        sources:
+          - page-m300
+      - value: 380
+        display: 380 °C
+        sources:
+          - mk-m300
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+      - value: 105
+        display: 105 °C
+        sources:
+          - page-m300
+      - value: 110
+        display: 110 °C
+        sources:
+          - mk-m300
+  layer_height:
+    value: 0.09–0.29 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m300
+  weight:
+    value: 27
+    display: 27 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-m300
+    note: With platform, power cable and spool holder.
+  footprint:
+    confidence: disputed
+    values:
+      - value: 473 × 488 × 665 mm (W × D × H)
+        sources:
+          - page-m300
+      - value: 490 × 490 × 560 mm
+        sources:
+          - 3dpi-m300
+        note: At the first showing, June 2016.
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+      - page-m300
+      - mk-m300
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s product page of November 2018 and the reviews listed below.
+  display:
+    value: LCD with a control wheel
+    confidence: sourced
+    sources:
+      - mk-m300
+workflow:
+  - step: Slicer
+    text: Z-SUITE, the maker’s own program for Mac and Windows. Make wrote in 2015 that downloading and installing
+      it needs the printer’s serial number. We did not check if it can still be had.
+    alive: true
+  - step: Printing
+    text: From an SD card. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: page-m300
+    title: 'zortrax.com: M300 (archived 4 November 2018)'
+    url: https://web.archive.org/web/20181104114221/https://zortrax.com/3d-printers/m300/
+    kind: manufacturer
+    date: '2018-11-04'
+    note: Read 2026-12-24.
+  - id: 3dpi-m300
+    title: '3D Printing Industry: Zortrax Reveals M300 3D printer in Amsterdam'
+    url: https://3dprintingindustry.com/news/zortrax-reveals-m300-3d-printer-amsterdam-83798/
+    kind: review
+    date: '2016-06-29'
+    note: Read 2026-12-24.
+  - id: mk-m300
+    title: 'Make: Zortrax M300'
+    url: https://makezine.com/products/3dprinters/zortrax-m300/
+    kind: review
+    date: '2018-01-19'
+    note: Read 2026-12-24.

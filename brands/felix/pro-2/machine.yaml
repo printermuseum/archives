@@ -1,0 +1,140 @@
+id: pro-2
+brand: felix
+name: Pro 2
+tagline: Two heads, one of which lifts out of the way
+summary: A closed-source desktop printer for professional users, shown in September 2016. It has two hot ends that
+  lift apart, automatic levelling, a filament flow sensor and a heated bed that comes off. It followed the Pro 1 of
+  November 2015 and added a 4.3-inch touchscreen and Wi-Fi. Make tested one at US$2,840.
+released:
+  value: 2016-09
+  display: September 2016 (shown at the TCT Show)
+  confidence: sourced
+  sources:
+    - 3dp-pro2
+price:
+  value: 2840
+  display: US$2,840
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-pro2
+  note: Price as tested by Make.
+predecessor: 3-1
+successor_note: A folder on the maker’s download page is named Pro 3.
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at Make’s five Felix reviews, the maker’s page for the
+  3.1 and three news reports.
+key_facts:
+  - value: 237 × 244 × 235
+    label: build volume, mm
+  - value: '2'
+    label: hot ends
+  - value: US$2,840
+    label: price tested
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists it as not open.
+specs:
+  build_volume:
+    value:
+      x: 237
+      y: 244
+      z: 235
+    display: 237 × 244 × 235 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-pro2
+    note: The same with one or two materials.
+  bed:
+    value: Heated, removable, with Kapton tape
+    confidence: sourced
+    sources:
+      - mk-pro2
+  bed_levelling:
+    value: Automatic, at four points
+    confidence: sourced
+    sources:
+      - mk-pro2
+  nozzle:
+    confidence: needs-source
+    note: Looked at Make’s five Felix reviews, the maker’s page for the 3.1 and three news reports.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-pro2
+  extruder:
+    value: Two; the second moves away when not in use
+    confidence: sourced
+    sources:
+      - mk-pro2
+  hotend:
+    value: Full metal, easy to swap
+    confidence: sourced
+    sources:
+      - 3dp-pro2
+  max_hotend_temp:
+    value: 275
+    display: 275 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-pro2
+      - 3dp-pro2
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-pro2
+  connectivity:
+    value: SD card and Wi-Fi
+    confidence: sourced
+    sources:
+      - mk-pro2
+      - 3dp-pro2
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at Make’s five Felix reviews, the maker’s page for the 3.1 and three news reports.
+  display:
+    value: 4.3-inch touchscreen
+    confidence: sourced
+    sources:
+      - 3dp-pro2
+    note: Make lists it as an LCD.
+firmware:
+  mainboard:
+    name: Repetier-Firmware
+    confidence: sourced
+    sources:
+      - mk-pro2
+workflow:
+  - step: Slicer
+    text: Simplify3D, Felixbuilder or Repetier-Host.
+    alive: true
+  - step: Printing
+    text: From an SD card. No computer needed.
+    alive: true
+  - step: Remote control
+    text: Through the online platform Formide by Printr, in 2016. Whether it still works was not checked.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-pro2
+    title: '3DPrint.com: FELIXprinters unveils new Felix Pro 2 at TCT Show'
+    url: https://3dprint.com/150762/felix-pro-2-felixprinters-tct-show/
+    kind: review
+    date: '2016-09-29'
+    note: Read 2026-12-24.
+  - id: mk-pro2
+    title: 'Make: Felix Pro 2'
+    url: https://makezine.com/products/3dprinters/felix-pro-2/
+    kind: review
+    date: '2018-11-06'
+    note: Read 2026-12-24.

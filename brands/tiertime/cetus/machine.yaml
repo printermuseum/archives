@@ -1,0 +1,113 @@
+id: cetus
+brand: tiertime
+name: Cetus
+aliases:
+  - Cetus3D
+  - Cetus 3D
+tagline: A 180 mm cube on linear rails, from US$199 on Kickstarter
+summary: A very small open printer on linear rails, funded on Kickstarter in September 2016 from US$199. Three axis
+  modules, a control box, a plate and an extruder make up the whole machine. The build size is a 180 mm cube and the
+  plate is not heated. Cetus 3D was a subsidiary of Tiertime.
+released:
+  value: '2016-09-06'
+  display: 6 September 2016 (Kickstarter)
+  confidence: sourced
+  sources:
+    - 3dp-cetus-ks
+    - 3dpi-cetus
+  note: The first printers were planned for November 2016.
+price:
+  value: 199
+  display: US$199, first Kickstarter backers
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dp-cetus-ks
+    - 3dpi-cetus
+  note: 3D Printing Industry says backers could get 33% off the suggested price.
+variants:
+  - id: extended
+    name: Extended
+    differences: 'A longer upright: 180 × 300 × 180 mm as printed in the article, against 180 × 180 × 180 mm. Sold
+      as an add-on.'
+    sources:
+      - 3dp-cetus-ks
+successor: cetus-mk2
+kinematics: cartesian-bed-y
+kinematics_note: 'The review on Cetus’s site says so for the MK3: extruder on X, plate on Y, X rail on Z. For the
+  first version it is assumed.'
+key_facts:
+  - value: 180 × 180 × 180
+    label: build volume, mm
+  - value: US$199
+    label: first backers’ price
+  - value: 3.2 kg
+    label: weight
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 180
+      y: 180
+      z: 180
+    display: 180 × 180 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dp-cetus-ks
+  bed:
+    value: Not heated
+    confidence: sourced
+    sources:
+      - 3dpi-cetus
+  nozzle:
+    confidence: needs-source
+    note: The maker’s interview mentions a 0.2 mm nozzle. The list of nozzles supplied with this version was not found.
+  filament:
+    confidence: needs-source
+    note: Not in the two launch articles or the interview.
+  weight:
+    value: 3.2
+    display: 3.2 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - 3dpi-cetus
+  footprint:
+    value: 265 × 275 × 265 mm
+    confidence: sourced
+    sources:
+      - 3dp-cetus
+workflow:
+  - step: Slicer
+    text: Tiertime names UP Studio. Its software page still offers UP Studio 2 and 3; we did not check which printers
+      each one runs.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-cetus-ks
+    title: '3DPrint.com: Kickstarter: The Compact Cetus 3D Printer'
+    url: https://3dprint.com/148327/kickstarter-cetus-3d-printer/
+    kind: review
+    date: '2016-09-06'
+    note: Read 2026-12-24. A sponsored article.
+  - id: 3dpi-cetus
+    title: '3D Printing Industry: Interview: The Cetus 3D Kickstarter is here'
+    url: https://3dprintingindustry.com/news/interview-cetus-3d-kickstarter-95245/
+    kind: review
+    date: '2016-09-06'
+    note: Read 2026-12-24.
+  - id: 3dp-cetus
+    title: '3DPrint.com: Minimalist Cetus 3D Printer Soon to Hit Kickstarter'
+    url: https://3dprint.com/145733/cetus-3d-printer-kickstarter/
+    kind: review
+    date: '2016-08-12'
+    note: Read 2026-12-24.
+  - id: cetus-mk3-review
+    title: 'cetus3d.com: Cetus 3D Printer Review, about the MKIII (archived 17 July 2019)'
+    url: https://web.archive.org/web/20190717043029/https://www.cetus3d.com/cetus-3d-printer-review/
+    kind: review
+    date: '2019-04-19'
+    note: Read 2026-12-24. A review that the maker put on its own site.

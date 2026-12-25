@@ -1,0 +1,157 @@
+id: bfb-3000
+brand: bits-from-bytes
+name: BFB 3000
+aliases:
+  - BfB 3000
+  - BFB-3000 Plus
+  - RapMan Pro
+tagline: Ready-built, up to three heads, under £2,000
+summary: A ready-built printer with a metal frame, sold as the first assembled 3D printer under £2,000. It took one,
+  two or three print heads, with less width for each head added. It printed from an SD card without a computer. The
+  3DTouch replaced it in September 2011.
+released:
+  confidence: needs-source
+  note: The leaflet was on the maker’s site by 22 September 2010. No launch notice was read.
+price:
+  confidence: needs-source
+  note: The maker’s page says “less than £2,000” for the assembled printer. No price list was read.
+variants:
+  - id: one-head
+    name: One head
+    differences: 320 × 300 × 200 mm
+    sources:
+      - bfb-sheet
+  - id: two-heads
+    name: Two heads
+    differences: 285 × 300 × 200 mm
+    sources:
+      - bfb-sheet
+  - id: three-heads
+    name: Three heads
+    differences: 198 × 300 × 200 mm
+    sources:
+      - bfb-sheet
+successor: 3dtouch
+kinematics: cartesian-bed-z
+kinematics_note: Assumed to be the same as the RapMan, which the maker says uses the same technology. Not stated for
+  this model.
+frame: Metal, factory assembled
+key_facts:
+  - value: 320 × 300 × 200
+    label: build volume with one head, mm
+  - value: 1 to 3
+    label: print heads
+  - value: 31 kg
+    label: weight
+flags:
+  open_hardware: unknown
+  maker_closed: Bought by 3D Systems in October 2010
+specs:
+  build_volume:
+    value:
+      x: 320
+      y: 300
+      z: 200
+    display: 320 × 300 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - bfb-sheet
+    note: With one head. See the variants for two and three.
+  bed:
+    confidence: needs-source
+    note: Looked at Bits from Bytes’ product pages, leaflet and manuals.
+  nozzle:
+    confidence: needs-source
+    note: Looked at Bits from Bytes’ product pages, leaflet and manuals.
+  filament:
+    confidence: needs-source
+    note: Looked at Bits from Bytes’ product pages, leaflet and manuals.
+  extruder:
+    value: One, two or three heads. The board is ready for three
+    confidence: sourced
+    sources:
+      - bfb-sheet
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - bfb-sheet
+  max_speed:
+    confidence: needs-source
+    note: The leaflet gives 15 mm³ of plastic per second at most, not a speed.
+  layer_height:
+    value: 0.1
+    display: down to 0.1 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - bfb-sheet
+  weight:
+    value: 31
+    display: 31 kg, without material
+    unit: kg
+    confidence: sourced
+    sources:
+      - bfb-sheet
+  footprint:
+    value: 520 × 520 × 580 mm (W × D × H)
+    confidence: sourced
+    sources:
+      - bfb-sheet
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+      - bfb-sheet
+      - fab-3dtouch
+electronics:
+  psu:
+    value: 90 W (7.5 A at 12 V)
+    confidence: sourced
+    sources:
+      - bfb-sheet
+workflow:
+  - step: Slicer
+    text: The leaflet names a Netfabb BFB engine for repairing and preparing models. We did not check that it can
+      still be had.
+    alive: false
+  - step: Printing
+    text: From an SD card in the control box. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: bfb-sheet
+    title: 'Bits from Bytes: BfB 3000 leaflet (PDF, archived 22 September 2010)'
+    url: https://web.archive.org/web/20100922113311/http://bitsfrombytes.com/pdfs/bfb3000/BfB_3000_2.pdf
+    kind: manufacturer
+    date: '2010-09-22'
+    note: Read 2026-12-24.
+  - id: fab-3dtouch
+    title: 'Fabbaloo: BFB Announces 3DTouch 3D Printer (archived 30 April 2012)'
+    url: https://web.archive.org/web/20120430004403/http://fabbaloo.com:80/blog/2011/9/27/bfb-announces-3dtouch-3d-printer.html
+    kind: review
+    date: '2011-09-27'
+    note: Read 2026-12-24.
+  - id: bfb-page
+    title: 'bitsfrombytes.com: BFB 3000 (archived 10 December 2010)'
+    url: https://web.archive.org/web/20101210162821/http://www.bitsfrombytes.com:80/content/bfb-3000-0
+    kind: manufacturer
+    date: '2010-12-10'
+    note: Read 2026-12-24.
+  - id: diff
+    title: 'bitsfrombytes.com: What is the difference between the RapMan and the 3DTouch / BFB-3000 Plus? (archived
+      19 September 2013)'
+    url: https://web.archive.org/web/20130919004002/http://www.bitsfrombytes.com:80/content/what-difference-between-rapman-and-3dtouch-bfb-3000-plus
+    kind: manufacturer
+    date: '2011-07-27'
+    note: Read 2026-12-24.
+  - id: fab-who
+    title: 'Fabbaloo: Who Is The RapMan? (archived 28 February 2010)'
+    url: https://web.archive.org/web/20100228165814/http://fabbaloo.com:80/blog/2010/2/25/who-is-the-rapman.html
+    kind: review
+    date: '2010-02-25'
+    note: Read 2026-12-24.

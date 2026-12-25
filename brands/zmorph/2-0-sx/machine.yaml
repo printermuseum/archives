@@ -1,0 +1,152 @@
+id: 2-0-sx
+brand: zmorph
+name: 2.0 SX
+aliases:
+  - ZMorph 2 SX
+  - ZMorph 2.0 SX
+tagline: Printer, mill and laser that swap heads and tables
+summary: A desktop machine from Poland that prints, mills and engraves by changing its head and its table. The 2.0
+  SX of 2016 follows the 2.0 S and adds tables that click in with magnets, aluminium parts and new covers. Encoders
+  check the position of the axes, a system the maker calls Closed Loop. It has its own Sunbeam 2.0 board and prints
+  alone.
+released:
+  value: '2016'
+  display: '2016'
+  confidence: sourced
+  sources:
+    - 3dp-vx
+    - 3dpi-sx
+price:
+  confidence: needs-source
+  note: Looked at the maker’s page for the 2.0 SX and four articles.
+successor: vx
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s page for the 2.0 SX and four articles.
+frame: Aluminium 6 and 3 mm, stainless steel, PET and ABS
+key_facts:
+  - value: 250 × 235 × 165
+    label: work area, mm
+  - value: 3 in 1
+    label: print, mill, laser
+  - value: 0.2–0.4 mm
+    label: nozzles
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 235
+      z: 165
+    display: 250 × 235 × 165 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-sx
+    note: It depends on the head that is fitted.
+  bed:
+    value: Hardened glass 5 mm, heated with 140 W
+    confidence: sourced
+    sources:
+      - page-sx
+  bed_levelling:
+    confidence: needs-source
+    note: Looked at the maker’s page for the 2.0 SX and four articles.
+  nozzle:
+    value: 0.2, 0.3 or 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-sx
+  filament:
+    confidence: needs-source
+    note: Looked at the maker’s page for the 2.0 SX and four articles.
+  extruder:
+    value: Heads that swap; one for two materials exists
+    confidence: sourced
+    sources:
+      - page-sx
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the maker’s page for the 2.0 SX and four articles. The VX that followed prints at up to 250 °C.
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-sx
+  layer_height:
+    value: 0.05–0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-sx
+  weight:
+    value: 20
+    display: 20 kg, with packaging
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-sx
+  footprint:
+    value: 530 × 555 × 480 mm
+    confidence: sourced
+    sources:
+      - page-sx
+  connectivity:
+    value: USB, LAN and an internal SD card
+    confidence: sourced
+    sources:
+      - page-sx
+    note: Wi-Fi only through a router.
+electronics:
+  mainboard:
+    value: Sunbeam 2.0
+    confidence: sourced
+    sources:
+      - page-sx
+  mcu:
+    value: LPC1769 (ARM)
+    confidence: sourced
+    sources:
+      - page-sx
+  drivers:
+    value: 'Five: three for X, Y and Z, two for extruders'
+    confidence: sourced
+    sources:
+      - page-sx
+workflow:
+  - step: Slicer
+    text: Voxelizer, the maker’s own program for printing, milling and laser work.
+    alive: true
+  - step: Printing
+    text: From the panel with the internal SD card, or from a computer over USB or LAN.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-vx
+    title: '3DPrint.com: ZMorph introduces new VX multitool 3D printer'
+    url: https://3dprint.com/189414/zmorph-vx-multitool-3d-printer/
+    kind: review
+    date: '2017-09-29'
+    note: Read 2026-12-24.
+  - id: 3dpi-sx
+    title: '3D Printing Industry: ZMorph 2.0 SX available at Additive Manufacturing Europe 2016 Expo'
+    url: https://3dprintingindustry.com/news/zmorph-2-0-sx-available-additive-manufacturing-europe-2016-expo-84065/
+    kind: review
+    date: '2016-07-01'
+    note: Read 2026-12-24.
+  - id: page-sx
+    title: 'zmorph3d.com: ZMorph 2.0 SX (archived 9 February 2017)'
+    url: https://web.archive.org/web/20170209192322/https://www.zmorph3d.com/products/zmorph-2-0-sx
+    kind: manufacturer
+    date: '2017-02-09'
+    note: Read 2026-12-24.
+  - id: ad-sx
+    title: 'Angus Deveson: Zmorph 2.0 SX Personal Fabricator (video)'
+    url: https://www.youtube.com/watch?v=az1lhk0b2pw
+    kind: review
+    note: Read 2026-12-24. Known from coverage/angus-deveson.yaml. The video was not watched and no fact rests on
+      it.

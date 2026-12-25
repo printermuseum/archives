@@ -1,0 +1,120 @@
+id: xl
+brand: airwolf-3d
+name: AW3D XL
+aliases:
+  - Airwolf XL
+tagline: Wide acrylic printer on RepRap lines
+summary: A wide printer with an acrylic frame, inspired by the RepRap Air and the Prusa, says Make. It has a heated
+  glass bed of about 12 × 8 inches and most of its wiring is out of sight. It prints only from a computer. Make liked
+  the prints and the support in 2013, and found a jam hard to reach.
+released:
+  confidence: needs-source
+  note: On sale by November 2013. The launch date was not found.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 2399
+      display: US$2,399, assembled
+      sources:
+        - mk-xl
+      note: November 2013.
+    - value: 2295
+      display: US$2,295
+      sources:
+        - page-xl
+      note: Regular price of the Standard version, December 2014.
+variants:
+  - id: deluxe
+    name: XL Deluxe
+    differences: Comes with 0.35 mm and 0.5 mm nozzles that can be swapped.
+    sources:
+      - mk-xl
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s archived pages and the reviews listed below.
+frame: Acrylic
+key_facts:
+  - value: 12 × 7.9 × 7 in
+    label: build volume
+  - value: US$2,399
+    label: price in 2013
+  - value: Heated glass
+    label: bed
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists it as not open.
+specs:
+  build_volume:
+    value:
+      x: 305
+      y: 201
+      z: 178
+    display: 12 × 7.9 × 7 in (about 305 × 201 × 178 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-xl
+    note: The source gives inches. The millimetres are worked out from them.
+  bed:
+    value: Heated glass
+    confidence: sourced
+    sources:
+      - mk-xl
+  nozzle:
+    value: 0.5
+    display: 0.5 mm, 0.35 mm optional
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-xl
+      - mk-xl
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-xl
+    note: The size of the spool in the box.
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the maker’s archived pages and the reviews listed below.
+  max_speed:
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page-xl
+  connectivity:
+    value: USB to a computer
+    confidence: sourced
+    sources:
+      - mk-xl
+      - page-xl
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s archived pages and the reviews listed below.
+workflow:
+  - step: Slicer
+    text: Slic3r, inside MatterControl. MatterControl was Windows-only in 2013.
+    alive: true
+  - step: Printing
+    text: From a computer over USB. It does not print alone.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-xl
+    title: 'Make: Review, Airwolf AW3D XL'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-airwolf-aw3d-xl/
+    kind: review
+    date: '2013-11-26'
+    note: Read 2026-12-24.
+  - id: page-xl
+    title: 'airwolf3d.com: Demo AW3D XL Standard (archived 26 December 2014)'
+    url: https://web.archive.org/web/20141226230048/http://airwolf3d.com:80/shop/demo-aw3d-xl
+    kind: manufacturer
+    date: '2014-12-26'
+    note: Read 2026-12-24.

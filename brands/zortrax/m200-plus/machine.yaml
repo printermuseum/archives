@@ -1,0 +1,155 @@
+id: m200-plus
+brand: zortrax
+name: M200 Plus
+tagline: M200 with Wi-Fi, a touchscreen, a camera and a new hot end
+summary: An upgraded M200, announced on 14 March 2018 with groups of printers in mind. It has Wi-Fi, Ethernet and
+  USB in place of the SD card, a touchscreen, a camera and a sensor for the end of the filament. The hot end, drive
+  and cooling are new, so it can also print the flexible Z-SEMIFLEX. The volume stayed the same.
+built_on:
+  relation: derived
+  name: Zortrax M200
+  machine: zortrax/m200
+  note: Both reports describe it as an upgrade of the M200.
+  sources:
+    - 3dp-plus
+    - 3dpi-plus
+released:
+  value: '2018-03-14'
+  display: 14 March 2018 (announced)
+  confidence: sourced
+  sources:
+    - 3dp-plus
+    - 3dpi-plus
+price:
+  confidence: needs-source
+  note: Looked at the maker’s product page of November 2018 and the reviews listed below. No price is given.
+kinematics: other
+kinematics_note: How the axes move is not stated for this model. Looked at the maker’s product page of November 2018
+  and the reviews listed below.
+key_facts:
+  - value: 200 × 200 × 180
+    label: build volume, mm
+  - value: Wi-Fi + Ethernet
+    label: network
+  - value: 290 °C
+    label: highest printing temperature
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 180
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m200-plus
+      - 3dpi-plus
+  bed:
+    value: Heated perforated plate with spring contacts in place of the small connector
+    confidence: sourced
+    sources:
+      - page-m200-plus
+      - 3dp-plus
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - page-m200-plus
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m200-plus
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m200-plus
+  extruder:
+    value: Single, with a filament end switch
+    confidence: sourced
+    sources:
+      - page-m200-plus
+      - 3dp-plus
+  hotend:
+    value: Hotend V3
+    confidence: sourced
+    sources:
+      - page-m200-plus
+      - 3dp-plus
+  max_hotend_temp:
+    value: 290
+    display: 290 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-m200-plus
+  max_bed_temp:
+    value: 105
+    display: 105 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-m200-plus
+  layer_height:
+    value: 0.09–0.39 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m200-plus
+  connectivity:
+    value: Wi-Fi, Ethernet and USB stick
+    confidence: sourced
+    sources:
+      - page-m200-plus
+      - 3dp-plus
+electronics:
+  mainboard:
+    value: Quad-core processor running Android
+    confidence: sourced
+    sources:
+      - page-m200-plus
+    note: The board itself is not named.
+  display:
+    value: 4-inch IPS touchscreen, 800 × 480
+    confidence: sourced
+    sources:
+      - page-m200-plus
+  psu:
+    confidence: needs-source
+    note: The page gives 320 W as the highest power use, and no power supply.
+workflow:
+  - step: Slicer
+    text: Z-SUITE 2, the maker’s own program for Mac and Windows. We did not check if it can still be had.
+    alive: true
+  - step: Printing
+    text: Over the network from Z-SUITE, or from a USB stick.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-plus
+    title: '3DPrint.com: Zortrax Upgrades Its Popular 3D Printer, Introducing the New M200 Plus'
+    url: https://3dprint.com/206819/zortrax-m200-plus/
+    kind: review
+    date: '2018-03-14'
+    note: Read 2026-12-24.
+  - id: 3dpi-plus
+    title: '3D Printing Industry: Interview, Zortrax reveals further details about M200 Plus 3D printer launch'
+    url: https://3dprintingindustry.com/news/interview-zortrax-reveals-details-m200-plus-3d-printer-launch-130405/
+    kind: review
+    date: '2018-03-14'
+    note: Read 2026-12-24.
+  - id: page-m200-plus
+    title: 'zortrax.com: M200 Plus (archived 4 November 2018)'
+    url: https://web.archive.org/web/20181104114206/https://zortrax.com/3d-printers/m200-plus/
+    kind: manufacturer
+    date: '2018-11-04'
+    note: Read 2026-12-24.

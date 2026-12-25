@@ -1,0 +1,197 @@
+id: m200
+brand: zortrax
+name: M200
+tagline: Closed Polish printer for ABS, run from an SD card
+summary: The first Zortrax, launched on Kickstarter in May 2013. It has an aluminium body, a perforated heated bed
+  and its own Z-SUITE slicer. It took only the maker’s filament at first; since then the software has been opened
+  to other 1.75 mm filaments. In 2014 Make tested it with ABS only and no control over the temperatures.
+released:
+  value: 2013-05
+  display: May 2013 (Kickstarter launch)
+  confidence: sourced
+  sources:
+    - fab-m200
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 1990
+      display: US$1,990
+      sources:
+        - mk-2014
+      note: November 2014.
+    - value: 2000
+      display: US$2,000
+      sources:
+        - mk-2015
+      note: November 2015.
+kinematics: cartesian-bed-z
+kinematics_note: Make describes a print head on a gantry with four X rods and four Y rods. That the bed does the Z
+  movement is our reading of it, not a statement by the maker.
+frame: Aluminium body
+key_facts:
+  - value: 200 × 200 × 180
+    label: build volume, mm
+  - value: 290 °C
+    label: highest printing temperature
+  - value: 14.5 kg
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the hardware and the software of the M200 and M300 as closed.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 200
+          y: 200
+          z: 180
+        display: 200 × 200 × 180 mm
+        sources:
+          - page-m200
+          - mk-2015
+      - value:
+          x: 200
+          y: 200
+          z: 185
+        display: 200 × 200 × 185 mm
+        sources:
+          - mk-2014
+        note: November 2014.
+      - value:
+          x: 205
+          y: 205
+          z: 190
+        display: 205 × 205 × 190 mm
+        sources:
+          - fab-m200
+        note: At the Kickstarter launch in 2013.
+  bed:
+    value: Heated perforated plate
+    confidence: sourced
+    sources:
+      - page-m200
+      - mk-2014
+      - mk-2015
+  bed_levelling:
+    value: The printer measures five points on the bed, then tells the user how to turn the knobs
+    confidence: sourced
+    sources:
+      - mk-2014
+      - page-m200
+    note: The maker calls it automatic measurement of the platform points’ height. Make noted in 2014 that the levelling
+      itself is not automatic.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m200
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m200
+      - mk-2015
+  extruder:
+    value: Single
+    confidence: sourced
+    sources:
+      - page-m200
+  max_hotend_temp:
+    value: 290
+    display: 290 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-m200
+  max_bed_temp:
+    value: 105
+    display: 105 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-m200
+  layer_height:
+    value: 0.09–0.39 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-m200
+  weight:
+    value: 14.5
+    display: 14.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-m200
+    note: With platform, power cable and spool holder.
+  footprint:
+    value: 350 × 360 × 505 mm (W × D × H); 440 mm deep with a spool
+    confidence: sourced
+    sources:
+      - page-m200
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+      - page-m200
+      - mk-2014
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s product page of November 2018 and the reviews listed below. No board is named.
+  psu:
+    value: 24 V DC, 320 W
+    confidence: sourced
+    sources:
+      - page-m200
+    note: The page also gives 8 A, which at 24 V is less than 320 W. Printed here as the maker has it.
+electronics_note: Make wrote in 2015 that the platform must be unplugged, with the power off, to take it out and remove
+  each print. The M200 Plus dropped that connector.
+workflow:
+  - step: Slicer
+    text: Z-SUITE, the maker’s own program for Mac and Windows. Make wrote in 2015 that downloading and installing
+      it needs the printer’s serial number. We did not check if it can still be had.
+    alive: true
+  - step: Printing
+    text: Copy the file to an SD card and start it on the printer. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: fab-m200
+    title: 'Fabbaloo: The Zortrax M200 3D Printer (archived 25 June 2013)'
+    url: https://web.archive.org/web/20130625082751/http://fabbaloo.com:80/blog/2013/5/23/the-zortrax-m200-3d-printer.html?
+    kind: review
+    date: '2013-05-23'
+    note: Read 2026-12-24.
+  - id: mk-2014
+    title: 'Make: Review, Zortrax M200 3D Printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-zortrax-m200-3d-printer/
+    kind: review
+    date: '2014-11-22'
+    note: Read 2026-12-24.
+  - id: mk-2015
+    title: 'Make: Zortrax M200'
+    url: https://makezine.com/products/3dprinters/zortrax-m200/
+    kind: review
+    date: '2015-11-12'
+    note: Read 2026-12-24.
+  - id: page-m200
+    title: 'zortrax.com: M200 (archived 4 November 2018)'
+    url: https://web.archive.org/web/20181104114153/https://zortrax.com/3d-printers/m200/
+    kind: manufacturer
+    date: '2018-11-04'
+    note: Read 2026-12-24.
+  - id: 3dp-inventure
+    title: '3DPrint.com: Zortrax Announces the Inventure'
+    url: https://3dprint.com/68815/zortrax-inventure-3d-printer/
+    kind: review
+    date: '2015-05-27'
+    note: Read 2026-12-24.

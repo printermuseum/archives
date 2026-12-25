@@ -1,0 +1,139 @@
+id: 3dtouch
+brand: bits-from-bytes
+name: 3DTouch
+tagline: BFB 3000 with a touchscreen and USB stick
+summary: The last Bits from Bytes printer, announced on 27 September 2011 to replace the BFB 3000. It added a touchscreen,
+  USB storage and new extruders, and took up to three heads. Make tested the three-head version in 2012 and called
+  it the best built of the machines in that test. 3D Systems’ CubeX followed it.
+built_on:
+  relation: derived
+  name: RepRap Darwin
+  machine: reprap/darwin
+  note: Make lists its pedigree as RepRap Darwin. The maker says it evolved from the RepRap project by way of the
+    RapMan and the BFB 3000.
+  sources:
+    - mk-3dtouch
+    - touch-page
+released:
+  value: '2011-09-27'
+  display: 27 September 2011
+  confidence: sourced
+  sources:
+    - fab-3dtouch
+price:
+  confidence: disputed
+  values:
+    - value: 1995
+      display: £1,995 to £2,495, by number of heads
+      sources:
+        - fab-3dtouch
+      note: September 2011.
+    - value: 3490
+      display: US$3,490 to US$4,370
+      sources:
+        - mk-3dtouch
+      note: November 2012.
+  note: Two currencies, a year apart.
+predecessor: bfb-3000
+successor_note: 3D Systems sold the CubeX from 2013. 3D Printing Industry called it “effectively a rebranded BfB 3DTouch”.
+kinematics: cartesian-bed-z
+kinematics_note: Assumed to be the same as the RapMan, which the maker says uses the same technology. Not stated for
+  this model.
+frame: Metal, factory assembled
+key_facts:
+  - value: 185 × 273 × 201
+    label: build volume with three heads, mm
+  - value: US$4,370
+    label: with three heads, 2012
+  - value: '3'
+    label: heads at most
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists it as not open source.
+  maker_closed: Bought by 3D Systems in October 2010
+specs:
+  build_volume:
+    value:
+      x: 185
+      y: 273
+      z: 201
+    display: 7.3 × 10.75 × 7.9 in (about 185 × 273 × 201 mm), three heads
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-3dtouch
+    note: Make gives inches. The millimetres are worked out from them.
+  bed:
+    confidence: needs-source
+    note: Looked at Bits from Bytes’ product pages, leaflet and manuals.
+  nozzle:
+    confidence: needs-source
+    note: Looked at Bits from Bytes’ product pages, leaflet and manuals. Make’s review does not give it.
+  filament:
+    confidence: needs-source
+    note: Looked at Bits from Bytes’ product pages, leaflet and manuals. Make’s review does not give the diameter.
+  extruder:
+    value: One, two or three heads
+    confidence: sourced
+    sources:
+      - touch-page
+      - mk-3dtouch
+  max_speed:
+    confidence: needs-source
+    note: Make gives 15 mm³ per second, an amount of plastic and not a speed.
+  layer_height:
+    value: 0.125
+    display: 0.125 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-3dtouch
+  connectivity:
+    value: USB stick
+    confidence: sourced
+    sources:
+      - mk-3dtouch
+      - fab-3dtouch
+electronics:
+  display:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - touch-page
+      - mk-3dtouch
+workflow:
+  - step: Slicer
+    text: Axon 2 from Bits from Bytes, free for Windows. The maker’s site is gone and no copy of the program was found
+      here.
+    alive: false
+  - step: Printing
+    text: From a USB stick, started on the touchscreen. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-3dtouch
+    title: 'Make: 3DTouch'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/3d-touch/
+    kind: review
+    date: '2012-11-08'
+    note: Read 2026-12-24.
+  - id: touch-page
+    title: 'bitsfrombytes.com: 3DTouch 3D Printer (archived 13 November 2011)'
+    url: https://web.archive.org/web/20111113103722/http://www.bitsfrombytes.com:80/content/3dtouch-3d-printer
+    kind: manufacturer
+    date: '2011-11-13'
+    note: Read 2026-12-24.
+  - id: fab-3dtouch
+    title: 'Fabbaloo: BFB Announces 3DTouch 3D Printer (archived 30 April 2012)'
+    url: https://web.archive.org/web/20120430004403/http://fabbaloo.com:80/blog/2011/9/27/bfb-announces-3dtouch-3d-printer.html
+    kind: review
+    date: '2011-09-27'
+    note: Read 2026-12-24.
+  - id: diff
+    title: 'bitsfrombytes.com: What is the difference between the RapMan and the 3DTouch / BFB-3000 Plus? (archived
+      19 September 2013)'
+    url: https://web.archive.org/web/20130919004002/http://www.bitsfrombytes.com:80/content/what-difference-between-rapman-and-3dtouch-bfb-3000-plus
+    kind: manufacturer
+    date: '2011-07-27'
+    note: Read 2026-12-24.

@@ -1,0 +1,114 @@
+id: f410
+brand: fusion3
+name: F410
+tagline: F400 with swappable print heads and a filament monitor
+summary: The renewed F400, announced in April 2018. It has three print heads to swap, for 0.4, 0.6 and 0.8 mm, all
+  based on the E3D Volcano with hardened steel nozzles. It senses the bed by electrical contact, watches the filament
+  for a jam or its end, and is quieter. A web page inside the printer controls it over the network.
+built_on:
+  relation: derived
+  name: Fusion3 F400
+  machine: fusion3/f400
+  note: 3DPrint.com says it uses the same F-Series platform.
+  sources:
+    - 3dp-f410
+released:
+  value: 2018-04
+  display: April 2018 (announced)
+  confidence: sourced
+  sources:
+    - 3dp-f410
+price:
+  confidence: needs-source
+  note: Looked at the reviews and reports listed below. The maker’s product pages were not read.
+predecessor: f400
+kinematics: corexy
+kinematics_note: The report on the F400 says the F series is CoreXY; the F410 uses the same platform.
+frame: Closed
+key_facts:
+  - value: 14 × 14 × 12.4 in
+    label: build volume
+  - value: '3'
+    label: print heads to swap
+  - value: 2 years
+    label: warranty
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 356
+      y: 356
+      z: 315
+    display: 14 × 14 × 12.4 in (about 356 × 356 × 315 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dp-f410
+    note: The source gives inches. The millimetres are worked out from them.
+  bed:
+    confidence: needs-source
+    note: Looked at the reviews and reports listed below. The maker’s product pages were not read.
+  bed_levelling:
+    value: Automatic, by electrical contact
+    confidence: sourced
+    sources:
+      - 3dp-f410
+  nozzle:
+    value: 0.4
+    display: 0.4, 0.6 or 0.8 mm, hardened steel
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dp-f410
+  filament:
+    confidence: needs-source
+    note: Looked at the reviews and reports listed below. The maker’s product pages were not read. The F306 takes
+      1.75 mm.
+  extruder:
+    value: One, with a filament monitor and cleaner
+    confidence: sourced
+    sources:
+      - 3dp-f410
+  hotend:
+    value: Based on the E3D Volcano
+    confidence: sourced
+    sources:
+      - 3dp-f410
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the reviews and reports listed below. The maker’s product pages were not read.
+  connectivity:
+    value: Network, with a web page in the printer
+    confidence: sourced
+    sources:
+      - 3dp-f410
+electronics:
+  mainboard:
+    value: 32-bit controller
+    confidence: sourced
+    sources:
+      - 3dp-f410
+    note: The board is not named.
+  display:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - 3dp-f410
+workflow:
+  - step: Slicer
+    text: Simplify3D, sold with the printer. It is a paid program of another company; the open filament policy and
+      G-code leave room for other slicers.
+    alive: true
+  - step: Printing
+    text: From the touchscreen, or in a browser over the network.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-f410
+    title: '3DPrint.com: Fusion3 Introduces New F410 3D Printer'
+    url: https://3dprint.com/210651/fusion3-f410-robo-earth-day/
+    kind: review
+    date: '2018-04-18'
+    note: Read 2026-12-24.

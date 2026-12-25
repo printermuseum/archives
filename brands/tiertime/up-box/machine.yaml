@@ -1,0 +1,152 @@
+id: up-box
+brand: tiertime
+name: UP Box
+aliases:
+  - UP BOX
+tagline: The larger closed UP, 255 × 205 × 205 mm
+summary: A closed printer with the largest build area of the UP range at the time, 255 × 205 × 205 mm. A probe on
+  a motor levels the platform without help. It has a HEPA filter and a light bar that shows its state. Afinia sold
+  it as the H800; Make says the two differ in colour and slightly in software.
+released:
+  value: 2014-11
+  display: November 2014 (announced 18 September 2014)
+  confidence: sourced
+  sources:
+    - 3dp-box
+  note: The date the maker planned. No page that confirms it was found.
+price:
+  value: 1899
+  display: US$1,899
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dp-box
+    - mk-box
+successor: up-box-plus
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Tiertime’s pages do not say.
+frame: Metal frame inside a closed case
+key_facts:
+  - value: 255 × 205 × 205
+    label: build volume, mm
+  - value: US$1,899
+    label: launch price
+  - value: 0.10 mm
+    label: finest layer
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists hardware, software and firmware as closed.
+specs:
+  build_volume:
+    value:
+      x: 255
+      y: 205
+      z: 205
+    display: 255 × 205 × 205 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-box
+      - compare
+      - 3dp-box
+    note: Make prints 255 × 255 × 205 mm. Tiertime’s three sources agree on 205.
+  bed:
+    value: Heated, with a perforated board
+    confidence: sourced
+    sources:
+      - mk-box
+  bed_levelling:
+    confidence: disputed
+    values:
+      - value: Fully automatic, with a built-in probe
+        sources:
+          - page-box
+          - 3dp-box
+      - value: By hand once with thumbscrews, then a 9-point probe
+        sources:
+          - mk-box
+    note: The first is the maker’s claim. The second is what Make’s testers did.
+  nozzle:
+    confidence: needs-source
+    note: Looked at Tiertime’s product pages, manuals and the reviews listed below.
+  filament:
+    value: 1.75
+    display: 1.75 mm ABS or PLA
+    unit: mm
+    confidence: sourced
+    sources:
+      - compare
+      - mk-box
+      - 3dp-box
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-box
+  max_bed_temp:
+    confidence: needs-source
+    note: Looked at Tiertime’s product pages, manuals and the reviews listed below.
+  layer_height:
+    value: 0.1
+    display: 0.10 to 0.40 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-box
+  weight:
+    value: 20
+    display: 20 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - compare
+      - 3dp-box
+  footprint:
+    value: 485 × 520 × 495 mm
+    confidence: sourced
+    sources:
+      - 3dp-box
+    note: The comparison page gives 485 × 495 × 520 mm as W × D × H.
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - compare
+      - 3dp-box
+workflow:
+  - step: Slicer
+    text: The printer came with Tiertime’s own UP Software. Tiertime now offers UP Studio in its place; we did not
+      check that it still runs this printer.
+    alive: true
+  - step: Printing
+    text: The computer sends the whole job over USB. After that the cable can be unplugged.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-box
+    title: '3DPrint.com: UP BOX 3D Printer Unveiled by Tiertime'
+    url: https://3dprint.com/15806/up-box-3d-printer-tiertime/
+    kind: review
+    date: '2014-09-18'
+    note: Read 2026-12-24.
+  - id: mk-box
+    title: 'Make: Reviewed: Tiertime Up Box'
+    url: https://makezine.com/products/3dprinters/3d-printing-systems-up-box/
+    kind: review
+    date: '2015-11-14'
+    note: Read 2026-12-24.
+  - id: page-box
+    title: 'tiertime.com: UP BOX (archived 30 January 2016)'
+    url: https://web.archive.org/web/20160130130915/http://www.tiertime.com:80/product/desktop-3d-printer/up-box
+    kind: manufacturer
+    date: '2016-01-30'
+    note: Read 2026-12-24.
+  - id: compare
+    title: 'tiertime.com: Comparison of the UP printers (archived 9 January 2016)'
+    url: https://web.archive.org/web/20160109075231/http://www.tiertime.com:80/products/comparison
+    kind: manufacturer
+    date: '2016-01-09'
+    note: Read 2026-12-24.

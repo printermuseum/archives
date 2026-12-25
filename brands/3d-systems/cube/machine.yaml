@@ -1,0 +1,149 @@
+id: cube
+brand: 3d-systems
+name: Cube
+aliases:
+  - Cube 1
+  - Cube (1st generation)
+  - Cubify Cube
+tagline: 3D Systems’ first printer for the home
+summary: The first consumer printer from 3D Systems, shown at CES in January 2012. It was a small one-cartridge printer
+  with a touchscreen, and Make calls it one of the first with built-in Wi-Fi printing. It printed a single plastic
+  at 0.25 mm layers inside a 140 mm cube, and used the maker’s own chipped cartridges.
+released:
+  value: 2012-01
+  display: January 2012 (announced at CES)
+  confidence: sourced
+  sources:
+    - mk-bye
+    - 3dpi-2013
+discontinued:
+  confidence: needs-source
+  note: Replaced by the second generation, announced on 8 January 2013. The last day of sale was not found.
+price:
+  confidence: needs-source
+  note: The price at launch was not on the pages read.
+successor: cube-2
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at 3D Systems’ specification pages and the reviews listed
+  below.
+key_facts:
+  - value: 140 × 140 × 140
+    label: build volume, mm
+  - value: 0.25 mm
+    label: layer height
+  - value: 4.3 kg
+    label: weight
+flags:
+  open_hardware: none
+  open_hardware_note: Make describes the Cube printers as closed source.
+  cloud_dead: true
+  cloud_note: Cubify.com closed on 31 January 2016. It held activation, print libraries and downloads for the Cubes.
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 140
+    display: 140 × 140 × 140 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cube1-specs
+      - cube1-guide
+  bed:
+    confidence: disputed
+    values:
+      - value: Print pad at 66–77 °C
+        sources:
+          - cube1-guide
+        note: From the operating data in the user guide.
+      - value: Not heated
+        sources:
+          - mk-cubes
+        note: Make wrote in 2014 that the Cube 3, like the Cubes before it, has no heated bed.
+  nozzle:
+    confidence: needs-source
+    note: Looked at 3D Systems’ specification pages and the reviews listed below.
+  filament:
+    confidence: needs-source
+    note: The filament comes in the maker’s own cartridges with a chip. The diameter was not on the pages read.
+  max_hotend_temp:
+    confidence: needs-source
+    note: The user guide gives a nozzle temperature of 260 °C in use, not a maximum.
+  layer_height:
+    value: 0.25
+    display: 0.25 mm only
+    unit: mm
+    confidence: sourced
+    sources:
+      - cube1-specs
+      - cube1-guide
+  weight:
+    value: 4.3
+    display: 4.3 kg without cartridge
+    unit: kg
+    confidence: sourced
+    sources:
+      - cube1-specs
+      - cube1-guide
+  footprint:
+    value: 26 × 26 × 34 cm
+    confidence: sourced
+    sources:
+      - cube1-specs
+  connectivity:
+    value: Wi-Fi (802.11b/g) and USB stick
+    confidence: sourced
+    sources:
+      - cube1-specs
+      - cube1-guide
+electronics:
+  display:
+    value: Touchscreen
+    confidence: sourced
+    sources:
+      - cube1-guide
+workflow:
+  - step: Activation
+    text: The first and later Cubes were activated on cubify.com, which closed in January 2016.
+    alive: false
+  - step: Slicer
+    text: The Cube software, downloaded from cubify.com, made .cube print files. That site closed in January 2016.
+      3D Systems said it would move machine support to its own site; we did not check what is still there.
+    alive: false
+  - step: Printing
+    text: Over Wi-Fi or from a USB stick. A ready-made .cube file still needs no service.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk-bye
+    title: 'Make: Bye Bye Cubify, 3D Systems Discontinues Consumer Division'
+    url: https://makezine.com/article/maker-news/bye-bye-cubify-3d-systems-discontinues-consumer-devision/
+    kind: review
+    date: '2015-12-29'
+    note: Read 2026-12-24.
+  - id: 3dpi-2013
+    title: '3D Printing Industry: 3D Systems’ Cube 3D Printer Updates, Plural!'
+    url: https://3dprintingindustry.com/news/3d-systems-cube-3d-printer-updates-plural-4361/
+    kind: review
+    date: '2013-01-08'
+    note: Read 2026-12-24.
+  - id: cube1-specs
+    title: 'cubify.com: Cube 3D Printer Specs (archived 1 May 2012)'
+    url: https://web.archive.org/web/20120501112537/http://cubify.com/cube/specs.aspx
+    kind: manufacturer
+    date: '2012-05-01'
+    note: Read 2026-12-24.
+  - id: cube1-guide
+    title: '3D Systems: Cube user guide (PDF, archived 5 October 2012)'
+    url: https://web.archive.org/web/20121005185144/http://cubify.com/data/cube/cube_user_guide.pdf
+    kind: manufacturer
+    date: '2012-10-05'
+    note: Read 2026-12-24.
+  - id: mk-cubes
+    title: 'Make: Here Come the Cubes!'
+    url: https://makezine.com/article/maker-news/here-come-the-cubes-3d-systems-reveals-a-sub-1000-dual-extrusion-printer/
+    kind: review
+    date: '2014-01-06'
+    note: Read 2026-12-24.

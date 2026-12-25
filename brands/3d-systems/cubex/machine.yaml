@@ -1,0 +1,154 @@
+id: cubex
+brand: 3d-systems
+name: CubeX
+aliases:
+  - CubeX Duo
+  - CubeX Trio
+tagline: The 3DTouch in a Cube case, up to three colours
+summary: A large printer for one, two or three colours, announced in January 2013 from US$2,499. 3D Printing Industry
+  called it effectively a rebranded Bits from Bytes 3DTouch; 3D Systems had bought that company in 2010. It used cartridges
+  and the same Axon 2 software. The CubePro replaced it in 2014.
+built_on:
+  relation: rebrand
+  name: Bits from Bytes 3DTouch
+  machine: bits-from-bytes/3dtouch
+  note: '3D Printing Industry: “effectively it is a rebranded BfB 3DTouch”.'
+  sources:
+    - 3dpi-2013
+released:
+  value: 2013-01
+  display: January 2013 (announced before CES)
+  confidence: sourced
+  sources:
+    - 3dpi-2013
+price:
+  value: 2499
+  display: US$2,499 to US$3,999, by number of colours
+  unit: USD
+  confidence: sourced
+  sources:
+    - cubex-store-1
+    - cubex-store-2
+variants:
+  - id: one
+    name: CubeX, one colour
+    differences: 275 × 275 × 240 mm, 36 kg, US$2,499
+    sources:
+      - cubex-specs
+      - cubex-store-2
+  - id: duo
+    name: CubeX Duo, two colours
+    differences: 230 × 275 × 240 mm, 37 kg. US$3,249 in January 2013, US$2,999 in February.
+    sources:
+      - cubex-specs
+      - cubex-store-1
+      - cubex-store-2
+  - id: trio
+    name: CubeX Trio, three colours
+    differences: 185 × 275 × 240 mm, 38 kg, US$3,999
+    sources:
+      - cubex-specs
+      - cubex-store-2
+successor: cubepro
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at 3D Systems’ specification pages and the reviews listed
+  below.
+key_facts:
+  - value: 275 × 275 × 240
+    label: build volume with one head, mm
+  - value: US$2,499
+    label: launch price
+  - value: 280 °C
+    label: hottest nozzle
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 275
+      y: 275
+      z: 240
+    display: 275 × 275 × 240 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - cubex-specs
+    note: With one head. See the variants for two and three.
+  bed:
+    confidence: needs-source
+    note: Looked at 3D Systems’ specification pages and the reviews listed below.
+  nozzle:
+    confidence: needs-source
+    note: Looked at 3D Systems’ specification pages and the reviews listed below.
+  filament:
+    confidence: needs-source
+    note: CubeX cartridges only, which do not fit the Cube. The diameter was not on the pages read.
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - cubex-specs
+  max_speed:
+    confidence: needs-source
+    note: The page gives 15 mm³ of plastic per second, not a speed.
+  layer_height:
+    value: 0.125
+    display: 0.125 mm at best
+    unit: mm
+    confidence: sourced
+    sources:
+      - cubex-specs
+  weight:
+    value: 36
+    display: 36 kg with one head
+    unit: kg
+    confidence: sourced
+    sources:
+      - cubex-specs
+  footprint:
+    value: 515 × 515 × 598 mm
+    confidence: sourced
+    sources:
+      - cubex-specs
+  connectivity:
+    confidence: needs-source
+    note: A USB stick was sold as a spare part. The connection table was not read.
+workflow:
+  - step: Slicer
+    text: Axon 2, free with the printer. We did not find where it can still be had.
+    alive: false
+model:
+  status: wanted
+sources:
+  - id: 3dpi-2013
+    title: '3D Printing Industry: 3D Systems’ Cube 3D Printer Updates, Plural!'
+    url: https://3dprintingindustry.com/news/3d-systems-cube-3d-printer-updates-plural-4361/
+    kind: review
+    date: '2013-01-08'
+    note: Read 2026-12-24.
+  - id: cubex-store-1
+    title: 'cubify.com: CubeX store (archived 13 January 2013)'
+    url: https://web.archive.org/web/20130113205843/http://cubify.com/cubex/store.aspx?hp_sl_cubex
+    kind: manufacturer
+    date: '2013-01-13'
+    note: Read 2026-12-24.
+  - id: cubex-store-2
+    title: 'cubify.com: CubeX store (archived 3 February 2013)'
+    url: https://web.archive.org/web/20130203174749/http://cubify.com/cubex/store.aspx
+    kind: manufacturer
+    date: '2013-02-03'
+    note: Read 2026-12-24.
+  - id: cubex-specs
+    title: 'cubify.com: CubeX tech specs (archived 19 January 2013)'
+    url: https://web.archive.org/web/20130119100406/http://cubify.com/cubex/specs.aspx
+    kind: manufacturer
+    date: '2013-01-19'
+    note: Read 2026-12-24.
+  - id: mk-3dtouch
+    title: 'Make: 3DTouch'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/3d-touch/
+    kind: review
+    date: '2012-11-08'
+    note: Read 2026-12-24.

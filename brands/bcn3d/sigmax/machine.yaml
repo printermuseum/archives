@@ -1,0 +1,196 @@
+id: sigmax
+brand: bcn3d
+name: Sigmax
+aliases:
+  - Sigmax R19
+tagline: A Sigma twice as wide that prints two parts at once
+summary: A Sigma with a bed 420 mm wide, shown on 26 September 2017. With Bondtech drive gears and room for both heads
+  to work side by side, it was the first BCN3D that could print two copies, or a part and its mirror image, at the
+  same time. The Sigmax R19 of September 2018 added new E3D hot ends and a filament switch.
+built_on:
+  relation: derived
+  name: BCN3D Sigma R17
+  machine: bcn3d/sigma-r17
+  note: Tom’s 3D describes it as the R17 with the print area twice as wide.
+  sources:
+    - toms-sigmax
+    - 3dpi-sigmax
+released:
+  value: '2017-11-02'
+  display: 2 November 2017 (planned first shipping)
+  confidence: sourced
+  sources:
+    - page-sigmax
+    - 3dpi-sigmax
+price:
+  value: 4470.95
+  display: €4,470.95 (the R19 cost €4,470)
+  unit: EUR
+  confidence: sourced
+  sources:
+    - page-sigmax
+    - 3dpi-r19
+variants:
+  - id: '2017'
+    name: Sigmax (2017)
+    differences: Hot ends of the maker’s own family, 0.6 mm fitted.
+    sources:
+      - page-sigmax
+  - id: r19
+    name: Sigmax R19
+    differences: 'September 2018: E3D hot ends, Bondtech extruders in an aluminium body, a filament switch. Two 0.6
+      mm hot ends fitted, two of 0.4 mm in the box.'
+    sources:
+      - 3dpi-r19
+kinematics: cartesian-bed-z
+kinematics_note: 'Read from a review of the R17, on which it is based. The Y rails and the bed’s Z rods are described
+  in Tom’s 3D’s review of the R17: the long bed rides on two rods on the Z axis.'
+key_facts:
+  - value: 420 × 297 × 210
+    label: build volume, mm
+  - value: 2 at once
+    label: copies or mirror images
+  - value: 18 kg
+    label: weight
+flags:
+  open_hardware: full
+  open_hardware_note: CAD and electronics are on the maker’s GitHub. The R19 version is under the CERN Open Hardware
+    Licence v1.2.
+specs:
+  build_volume:
+    value:
+      x: 420
+      y: 297
+      z: 210
+    display: 420 × 297 × 210 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-sigmax
+      - 3dpi-sigmax
+      - 3dpi-r19
+  bed:
+    value: Heated, up to 100 °C
+    confidence: sourced
+    sources:
+      - page-sigmax
+      - 3dpi-r19
+  bed_levelling:
+    confidence: needs-source
+    note: Not on the pages read. The R19 Sigma has a guided manual routine.
+  nozzle:
+    value: 0.6
+    display: 0.6 mm standard; 0.3, 0.4, 0.5, 0.8 and 1.0 mm also sold
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-sigmax
+      - 3dpi-r19
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-sigmax
+  extruder:
+    value: Two print heads on separate X carriages (IDEX); the idle one parks at the side. Bondtech drive gears
+    confidence: sourced
+    sources:
+      - page-sigmax
+      - 3dpi-sigmax
+  max_hotend_temp:
+    value: 290
+    display: 290 °C (280 °C for printing)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-sigmax
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-sigmax
+      - 3dpi-r19
+  layer_height:
+    value: 0.05–0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-sigmax
+  weight:
+    value: 18
+    display: 18 kg, without spools
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-sigmax
+      - 3dpi-r19
+  footprint:
+    value: 675 × 440 × 680 mm, with cables
+    confidence: sourced
+    sources:
+      - page-sigmax
+  connectivity:
+    confidence: needs-source
+    note: Not in the text of the pages read for this model.
+electronics:
+  mainboard:
+    value: BCN3D Electronics v1.0
+    confidence: sourced
+    sources:
+      - page-sigmax
+  psu:
+    value: 24 V DC, 26 A
+    confidence: sourced
+    sources:
+      - page-sigmax
+    note: The page also gives 480 W, which is less than 24 V × 26 A.
+firmware:
+  mainboard:
+    name: BCN3D Sigmax, a Marlin version
+    confidence: sourced
+    sources:
+      - page-sigmax
+workflow:
+  - step: Slicer
+    text: BCN3D Cura, the maker’s version of Cura, or Simplify3D. The G-code runs on Marlin, so other slicers can
+      be set up for it too.
+    alive: true
+  - step: Printing
+    text: The Sigma prints from an SD card or over USB. This was not confirmed for the Sigmax.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: toms-sigmax
+    title: 'Tom’s 3D: Twice the Sigma R17, the BCN3D Sigmax!'
+    url: https://toms3d.org/2017/10/05/sigma-r17-bcn3d-sigmax/
+    kind: review
+    date: '2017-10-05'
+    note: Read 2026-12-24.
+  - id: 3dpi-sigmax
+    title: '3D Printing Industry: BCN3D releases the bigger, better, BCN3D Sigmax 3D printer'
+    url: https://3dprintingindustry.com/news/bcn3d-releases-bigger-better-bcn3d-sigmax-3d-printer-121798/
+    kind: review
+    date: '2017-09-26'
+    note: Read 2026-12-24.
+  - id: page-sigmax
+    title: 'bcn3dtechnologies.com: BCN3D Sigmax (archived 26 September 2017)'
+    url: https://web.archive.org/web/20170926225322/https://www.bcn3dtechnologies.com/en/3d-printer/bcn3d-sigmax/
+    kind: manufacturer
+    date: '2017-09-26'
+    note: Read 2026-12-24.
+  - id: 3dpi-r19
+    title: '3D Printing Industry: BCN3D Technologies launches Sigma R19 and the Sigmax R19 3D printers'
+    url: https://3dprintingindustry.com/news/bcn3d-technologies-launches-sigma-r19-and-the-sigmax-r19-3d-printers-technical-specifications-and-pricing-139361/
+    kind: review
+    date: '2018-09-06'
+    note: Read 2026-12-24.
+  - id: gh-sigmaxr19
+    title: 'GitHub: BCN3D/BCN3DSigmaxR19'
+    url: https://github.com/BCN3D/BCN3DSigmaxR19
+    kind: manufacturer
+    note: Read 2026-12-24.

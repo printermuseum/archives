@@ -1,0 +1,146 @@
+id: go
+brand: portabee
+name: GO
+aliases:
+  - Portabee GO
+  - Portabee Go
+tagline: Folds flat into its own metal case in seconds
+summary: A printer that folds into a flat metal case 79 mm thick, and opens in about 10 seconds. It comes assembled,
+  levels itself and prints PLA. Orders opened in November 2013 at US$395; it was released in July 2014 at US$595.
+  The sources do not agree on its build volume or its nozzle.
+released:
+  value: '2014-07-20'
+  display: July 2014
+  confidence: sourced
+  sources:
+    - 3dp-go
+  note: Pre-orders ran from November 2013.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+    - value: 395
+      display: US$395
+      sources:
+        - 3dpi-go
+      note: Pre-order, November 2013.
+    - value: 595
+      display: US$595
+      sources:
+        - 3dp-go
+        - fab-go
+      note: From July 2014.
+predecessor: portabee
+kinematics: other
+kinematics_note: 'How the axes move is not confirmed. Looked at the maker’s home page of 2013 and five articles. 3DPrint.com
+  quotes the maker: the gantry is “free hovering”.'
+frame: Aluminium, folds into a case
+key_facts:
+  - value: 79 mm
+    label: thick when folded
+  - value: US$595
+    label: price in 2014
+  - value: 10 seconds
+    label: to unfold
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 120
+          y: 178
+          z: 131
+        display: 120 × 178 × 131 mm
+        sources:
+          - 3dpi-go
+        note: November 2013.
+      - value:
+          x: 120
+          y: 160
+          z: 120
+        display: 120 × 160 × 120 mm
+        sources:
+          - fab-go
+        note: October 2014.
+  bed:
+    confidence: needs-source
+    note: Looked at the maker’s home page of 2013 and five articles.
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+      - 3dp-go
+      - fab-go
+  nozzle:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.4
+        display: 0.4 mm
+        sources:
+          - 3dpi-go
+        note: November 2013.
+      - value: 0.35
+        display: 0.35 mm
+        sources:
+          - fab-go
+        note: October 2014.
+  filament:
+    value: 1.75
+    display: 1.75 mm, PLA only
+    unit: mm
+    confidence: sourced
+    sources:
+      - fab-go
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the maker’s home page of 2013 and five articles.
+  layer_height:
+    unit: mm
+    confidence: disputed
+    values:
+      - value: 0.1
+        display: 0.1 mm
+        sources:
+          - 3dpi-go
+      - value: 0.05
+        display: 0.05 mm
+        sources:
+          - fab-go
+  footprint:
+    value: 208 × 225 × 79 mm folded; 208 × 225 × 277 mm open
+    confidence: sourced
+    sources:
+      - 3dpi-go
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s home page of 2013 and five articles.
+workflow:
+  - step: Printing
+    text: Unfold, plug in and load G-code, says the report of 2014.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-go
+    title: '3DPrint.com: Portabee GO 3D printer is officially released'
+    url: https://3dprint.com/9708/portabee-go-3d-printer/
+    kind: review
+    date: '2014-07-20'
+    note: Read 2026-12-24.
+  - id: 3dpi-go
+    title: '3D Printing Industry: Portabee GO portable 3D printer is go'
+    url: https://3dprintingindustry.com/news/portabee-go-portable-3d-printer-go-20564/
+    kind: review
+    date: '2013-11-21'
+    note: Read 2026-12-24.
+  - id: fab-go
+    title: 'Fabbaloo: The Portabee Go 3D Printer (archived 5 November 2014)'
+    url: https://web.archive.org/web/20141105075522/http://www.fabbaloo.com:80/blog/2014/10/26/the-portabee-go-3d-printer
+    kind: review
+    date: '2014-10-26'
+    note: Read 2026-12-24.

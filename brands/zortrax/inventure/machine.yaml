@@ -1,0 +1,171 @@
+id: inventure
+brand: zortrax
+name: Inventure
+tagline: Small, enclosed and heated, with supports that dissolve in water
+summary: A small closed printer announced in May 2015. One extruder feeds two nozzles, one of them for support that
+  dissolves in water. The chamber is heated to 90 °C at most and a HEPA filter cleans the air. The filament comes
+  in the maker’s own cartridges with a chip.
+released:
+  value: 2015-05
+  display: May 2015 (announced); pre-orders in November 2015
+  confidence: sourced
+  sources:
+    - 3dp-inventure
+    - 3dpi-inv-1
+  note: When the first ones shipped was not found.
+price:
+  value: 3000
+  display: US$3,000 (retail, November 2015)
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dpi-inv-2
+  note: Pre-orders cost less.
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at the maker’s product page of November 2018 and the reviews
+  listed below.
+frame: Closed cabinet with a heated chamber
+key_facts:
+  - value: 135 × 135 × 130
+    label: build volume, mm
+  - value: 90 °C
+    label: highest chamber temperature
+  - value: 21 kg
+    label: weight
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 135
+          y: 135
+          z: 130
+        display: 135 × 135 × 130 mm
+        sources:
+          - page-inventure
+        note: The product page, November 2018.
+      - value:
+          x: 130
+          y: 130
+          z: 130
+        display: 130 × 130 × 130 mm
+        sources:
+          - 3dpi-inv-1
+        note: At the announcement, May 2015.
+      - value:
+          x: 140
+          y: 140
+          z: 140
+        display: 140 × 140 × 140 mm
+        sources:
+          - 3dpi-inv-2
+        note: At the pre-order, November 2015.
+  bed:
+    value: Build trays, supplied as a set
+    confidence: sourced
+    sources:
+      - page-inventure
+  bed_levelling:
+    confidence: needs-source
+    note: Looked at the maker’s product page of November 2018 and the reviews listed below.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, two nozzles
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-inventure
+  filament:
+    value: 1.75
+    display: 1.75 mm, in chipped cartridges
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-inventure
+  extruder:
+    value: One extruder that feeds two nozzles, one for the model and one for support
+    confidence: sourced
+    sources:
+      - page-inventure
+  max_hotend_temp:
+    value: 310
+    display: 310 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-inventure
+  max_bed_temp:
+    confidence: needs-source
+    note: The page gives 90 °C for the chamber and no figure for the bed.
+  layer_height:
+    value: 0.09–0.29 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-inventure
+  weight:
+    value: 21
+    display: 21 kg, without cartridges
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-inventure
+  footprint:
+    value: 350 × 345 × 405 mm (W × D × H)
+    confidence: sourced
+    sources:
+      - page-inventure
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+      - page-inventure
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s product page of November 2018 and the reviews listed below.
+  psu:
+    value: 24 V DC, 14 A, 320 W
+    confidence: sourced
+    sources:
+      - page-inventure
+workflow:
+  - step: Slicer
+    text: Z-SUITE, the maker’s own program for Mac and Windows. We did not check if it can still be had.
+    alive: true
+  - step: Filament
+    text: Only cartridges made for the Inventure are listed. We did not check if they are still made.
+    alive: false
+  - step: Printing
+    text: From an SD card. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-inventure
+    title: '3DPrint.com: Zortrax Announces the Inventure'
+    url: https://3dprint.com/68815/zortrax-inventure-3d-printer/
+    kind: review
+    date: '2015-05-27'
+    note: Read 2026-12-24.
+  - id: 3dpi-inv-1
+    title: '3D Printing Industry: Zortrax Releases Inventure, a Compact 3D Printer for Professionals'
+    url: https://3dprintingindustry.com/news/zortrax-releases-inventure-a-compact-3d-printer-for-professionals-50010/
+    kind: review
+    date: '2015-05-28'
+    note: Read 2026-12-24.
+  - id: 3dpi-inv-2
+    title: '3D Printing Industry: Pre-Orders Begin for Zortrax’s Inventure 3D Printer'
+    url: https://3dprintingindustry.com/news/pre-orders-begin-for-zortraxs-bigger-better-inventure-3d-printer-62236/
+    kind: review
+    date: '2015-11-18'
+    note: Read 2026-12-24.
+  - id: page-inventure
+    title: 'zortrax.com: Inventure (archived 4 November 2018)'
+    url: https://web.archive.org/web/20181104114249/https://zortrax.com/3d-printers/inventure/
+    kind: manufacturer
+    date: '2018-11-04'
+    note: Read 2026-12-24.

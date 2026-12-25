@@ -1,0 +1,154 @@
+id: polar-printer
+brand: polar-3d
+name: Polar Printer
+aliases:
+  - Polar 3D
+  - Polar Classic
+tagline: Round mirror that spins and slides under a rising head
+summary: 'A small printer that works in polar coordinates: a round mirrored glass bed turns and slides 4 inches, while
+  the head only goes up and down. It weighs about 10 lb and prints a disc 8 inches across. Shown at CES in January
+  2015 and sold to schools, it runs from a browser through the Polar Cloud. Make found its prints slow and poor in
+  2015.'
+released:
+  value: 2015-01
+  display: January 2015 (shown at CES)
+  confidence: sourced
+  sources:
+    - 3dp-ces
+price:
+  value: 799
+  display: US$799; US$599 for students and schools
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk
+kinematics: polar
+key_facts:
+  - value: 203 × 152 mm
+    label: round build volume
+  - value: 10.3 lb
+    label: weight
+  - value: US$799
+    label: price in 2015
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the hardware and software as not open.
+  cloud_note: The maker’s way to print is the Polar Cloud, in a browser. Whether the service still runs was not checked.
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 203
+          y: 203
+          z: 152
+        display: 203 mm diameter × 152 mm (8 × 6 in)
+        sources:
+          - mk
+          - 3dp-ces
+      - value:
+          x: 203
+          y: 203
+          z: 159
+        display: 8 in diameter × 6.25 in (about 203 × 159 mm)
+        sources:
+          - page-2017
+        note: The maker’s page of 2017.
+  bed:
+    value: Round mirrored glass, not heated
+    confidence: sourced
+    sources:
+      - mk
+      - 3dp-ces
+      - page-2017
+  bed_levelling:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2017, Make’s review and a report from CES 2015.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dp-ces
+      - page-2017
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk
+      - 3dp-ces
+      - page-2017
+  max_hotend_temp:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2017, Make’s review and a report from CES 2015.
+  layer_height:
+    value: 0.05–0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - 3dp-ces
+      - page-2017
+  weight:
+    value: 4.7
+    display: 10.3 lb (about 4.7 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - 3dp-ces
+  footprint:
+    value: 8 × 12.5 × 14 in (about 203 × 318 × 356 mm)
+    confidence: sourced
+    sources:
+      - 3dp-ces
+  connectivity:
+    value: Wi-Fi, Ethernet and USB
+    confidence: sourced
+    sources:
+      - page-2017
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at the maker’s page of 2017, Make’s review and a report from CES 2015.
+  display:
+    value: None
+    confidence: sourced
+    sources:
+      - mk
+firmware:
+  mainboard:
+    name: Polar 3D’s own, closed
+    confidence: sourced
+    sources:
+      - mk
+workflow:
+  - step: Slicer
+    text: In the Polar Cloud, with Cura settings. At launch there was a program named Polar 3D Desktop 1.0.
+    alive: true
+  - step: Printing
+    text: From a browser through the Polar Cloud, with a camera on the print. Not checked if this still works.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-ces
+    title: '3DPrint.com: Polar 3D launches unique polar coordinate-based 3D printer at CES 2015'
+    url: https://3dprint.com/35656/polar-3d-printer-ces-2015/
+    kind: review
+    date: '2015-01-07'
+    note: Read 2026-12-24.
+  - id: mk
+    title: 'Make: Polar 3D'
+    url: https://makezine.com/products/3dprinters/polar-3d/
+    kind: review
+    date: '2015-11-14'
+    note: Read 2026-12-24.
+  - id: page-2017
+    title: 'polar3d.com: Polar Printer (archived 22 April 2017)'
+    url: https://web.archive.org/web/20170422183314/http://about.polar3d.com:80/printer/
+    kind: manufacturer
+    date: '2017-04-22'
+    note: Read 2026-12-24.

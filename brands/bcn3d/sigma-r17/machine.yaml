@@ -1,0 +1,218 @@
+id: sigma-r17
+brand: bcn3d
+name: Sigma R17
+aliases:
+  - Sigma Release 2017
+  - BCN3D Sigma 2017
+tagline: The Sigma with reworked parts for 2017
+summary: The 2017 release of the Sigma, shown on 7 February 2017 at SOLIDWORKS World. The volume and the two moving
+  heads stayed. It ran at about 50 dB and took hot ends from 0.3 to 1.0 mm. Tom’s 3D liked its clean two-material
+  prints, and noted that the long bed shakes on its Z rods and that it has no network.
+built_on:
+  relation: derived
+  name: BCN3D Sigma
+  machine: bcn3d/sigma
+  note: 3DPrint.com calls it essentially the same machine, improved.
+  sources:
+    - 3dp-r17
+released:
+  value: 2017-02
+  display: February 2017
+  confidence: sourced
+  sources:
+    - 3dp-r17
+    - 3dpi-r17
+price:
+  confidence: disputed
+  values:
+    - value: 2655.95
+      display: €2,655.95
+      sources:
+        - page-r17
+      note: The maker’s shop, April 2017.
+    - value: 2695
+      display: US$2,695
+      sources:
+        - mk-sigma-2017
+      note: July 2017.
+  note: Two currencies.
+predecessor: sigma
+successor: sigma-r19
+kinematics: cartesian-bed-z
+kinematics_note: 'The Y rails and the bed’s Z rods are described in Tom’s 3D’s review of the R17: the long bed rides
+  on two rods on the Z axis.'
+frame: Aluminium
+key_facts:
+  - value: 210 × 297 × 210
+    label: build volume, mm
+  - value: 290 °C
+    label: highest hot end temperature
+  - value: 50 dBA
+    label: noise
+flags:
+  open_hardware: full
+  open_hardware_note: Drawings and electronics are on the maker’s GitHub. Make gives the licence as CERN OHL v1.2.
+specs:
+  build_volume:
+    value:
+      x: 210
+      y: 297
+      z: 210
+    display: 210 × 297 × 210 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-r17
+      - 3dpi-r17
+      - mk-sigma-2017
+  bed:
+    value: Heated glass
+    confidence: sourced
+    sources:
+      - page-r17
+      - toms-r17
+  bed_levelling:
+    value: By hand, guided by the printer
+    confidence: sourced
+    sources:
+      - toms-r17
+  nozzle:
+    value: 0.4
+    display: 0.4 mm standard; 0.3, 0.5, 0.6, 0.8 and 1.0 mm hot ends also sold
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-r17
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk-sigma-2017
+    note: The maker gives 2.85 mm for the R19.
+  extruder:
+    value: Two print heads on separate X carriages (IDEX); the idle one parks at the side. Bowden
+    confidence: sourced
+    sources:
+      - toms-r17
+      - page-r17
+  max_hotend_temp:
+    value: 290
+    display: 290 °C (280 °C for printing)
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-r17
+      - 3dpi-r17
+      - mk-sigma-2017
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page-r17
+      - 3dpi-r17
+  layer_height:
+    value: 0.05–0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page-r17
+  weight:
+    value: 15
+    display: 15 kg, without spools
+    unit: kg
+    confidence: sourced
+    sources:
+      - page-r17
+      - 3dpi-r17
+  footprint:
+    value: 465 × 440 × 680 mm, with cables
+    confidence: sourced
+    sources:
+      - page-r17
+      - 3dpi-r17
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+      - page-r17
+      - toms-r17
+electronics:
+  mainboard:
+    value: BCN3D Electronics v1.0
+    confidence: sourced
+    sources:
+      - page-r17
+      - gh-electronics
+  drivers:
+    value: DRV8825, on small boards beside each motor
+    confidence: sourced
+    sources:
+      - gh-electronics
+  psu:
+    value: 24 V DC
+    confidence: sourced
+    sources:
+      - gh-electronics
+  display:
+    value: Colour touchscreen
+    confidence: sourced
+    sources:
+      - 3dpi-r17
+      - toms-r17
+firmware:
+  mainboard:
+    name: A Marlin version by BCN3D
+    confidence: sourced
+    sources:
+      - 3dpi-r17
+      - toms-r17
+workflow:
+  - step: Slicer
+    text: BCN3D Cura, the maker’s version of Cura, or Simplify3D. The G-code runs on Marlin, so other slicers can
+      be set up for it too.
+    alive: true
+  - step: Printing
+    text: From an SD card, or from a computer over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dp-r17
+    title: '3DPrint.com: BCN3D and MatterHackers Proudly Unveil the New and Improved Sigma R17 3D Printer'
+    url: https://3dprint.com/164304/bcn3d-matterhackers-sigma-r17/
+    kind: review
+    date: '2017-02-08'
+    note: Read 2026-12-24.
+  - id: 3dpi-r17
+    title: '3D Printing Industry: BCN3D Sigma R17 3D printer technical specifications and pricing'
+    url: https://3dprintingindustry.com/news/bcn3d-sigma-r17-3d-printer-technical-specifications-pricing-105726/
+    kind: review
+    date: '2017-02-15'
+    note: Read 2026-12-24.
+  - id: page-r17
+    title: 'bcn3dtechnologies.com: BCN3D Sigma Release 2017 (archived 6 April 2017)'
+    url: https://web.archive.org/web/20170406001513/https://www.bcn3dtechnologies.com/en/3d-printer/bcn3d-sigma/
+    kind: manufacturer
+    date: '2017-04-06'
+    note: Read 2026-12-24.
+  - id: mk-sigma-2017
+    title: 'Make: BCN3D Sigma 2017'
+    url: https://makezine.com/products/3dprinters/bcn3d-sigma-2017/
+    kind: review
+    date: '2017-07-05'
+    note: Read 2026-12-24.
+  - id: toms-r17
+    title: 'Tom’s 3D: The BCN3D Sigma R17 Review?'
+    url: https://toms3d.org/2017/04/12/the-bcn3d-sigma-r17-review/
+    kind: review
+    date: '2017-04-12'
+    note: Read 2026-12-24.
+  - id: gh-electronics
+    title: 'GitHub: BCN3D/BCN3DSigma-Electronics'
+    url: https://github.com/BCN3D/BCN3DSigma-Electronics
+    kind: manufacturer
+    note: Read 2026-12-24.

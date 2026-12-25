@@ -1,0 +1,125 @@
+id: zyyx
+brand: magicfirm
+name: ZYYX
+tagline: Closed Swedish printer with a carbon filter for the fumes
+summary: A closed printer designed in Sweden and made in China, on sale from August 2014. A fan pulls the air through
+  a carbon filter, and the printer checks its bed, its filament and its print by itself. The bed is not heated, which
+  Make found odd for a printer meant to handle ABS. Make calls it a Replicator clone and measured only 51.2 dB.
+built_on:
+  relation: derived
+  name: MakerBot Replicator
+  note: Make calls the ZYYX a “Swedish Replicator clone”. It does not say which Replicator, or what was changed.
+  sources:
+    - mk
+released:
+  value: 2014-08
+  display: August 2014
+  confidence: sourced
+  sources:
+    - 3dpi-2014
+price:
+  value: 2077
+  display: US$2,077
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk
+  note: Price as tested by Make.
+successor: zyyx-plus
+kinematics: other
+kinematics_note: How the axes move is not confirmed. Looked at Make’s review and three news reports.
+frame: Closed
+key_facts:
+  - value: 270 × 230 × 195
+    label: build volume, mm
+  - value: Carbon filter
+    label: for the air
+  - value: 51.2 dB
+    label: loudest level measured
+flags:
+  open_hardware: none
+  open_hardware_note: Make lists the hardware as not open and the firmware as open.
+specs:
+  build_volume:
+    value:
+      x: 270
+      y: 230
+      z: 195
+    display: 270 × 230 × 195 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk
+  bed:
+    value: Glass with a plastic coating, not heated
+    confidence: sourced
+    sources:
+      - mk
+  bed_levelling:
+    value: Automatic, with a probe on the head
+    confidence: sourced
+    sources:
+      - 3dpi-2014
+      - mk
+    note: Make describes a button that goes through notches in the bed.
+  nozzle:
+    confidence: needs-source
+    note: Looked at Make’s review and three news reports.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - mk
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+      - mk
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Looked at Make’s review and three news reports.
+  display:
+    value: LCD with buttons
+    confidence: sourced
+    sources:
+      - mk
+electronics_note: A sensor watches the filament for a jam. It can also notice when a print comes loose or curls too
+  much.
+firmware:
+  mainboard:
+    name: Sailfish
+    confidence: sourced
+    sources:
+      - mk
+workflow:
+  - step: Slicer
+    text: Simplify3D, a paid program of another company.
+    alive: true
+  - step: Printing
+    text: From an SD card. No computer needed.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: mk
+    title: 'Make: Magicfirm ZYYX'
+    url: https://makezine.com/products/3dprinters/magicfirm-zyyx/
+    kind: review
+    date: '2016-03-31'
+    note: Read 2026-12-24.
+  - id: 3dpi-2014
+    title: '3D Printing Industry: ZYYX “fume free” 3D printer now available for purchase'
+    url: https://3dprintingindustry.com/news/zyyx-fume-free-3d-printer-now-available-purchase-32075/
+    kind: review
+    date: '2014-08-27'
+    note: Read 2026-12-24.
