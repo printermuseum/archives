@@ -1,0 +1,80 @@
+id: designjet-3d
+brand: stratasys
+name: HP Designjet 3D and Designjet Color 3D
+summary: HP’s name on the Stratasys uPrint, made by Stratasys under an agreement of January 2010 and sold in five
+  European countries from May 2010. The agreement ended after about 16 months by one account.
+built_on:
+  relation: rebrand
+  name: Stratasys uPrint
+  machine: stratasys/uprint
+  note: Stratasys made the printers for HP. HP firmware pages name files IS1.upg (Designjet 3D) and IS2.upg (Color
+    3D), seen only in a search summary. That the base is the uPrint rests on the price range and one seller listing.
+  sources:
+  - pr-hp
+  - benster
+released:
+  value: 2010-04
+  display: April 2010 (first shipments), on sale May 2010
+  confidence: sourced
+  sources:
+  - pr-hp
+discontinued:
+  confidence: disputed
+  values:
+  - value: 2012-08
+    display: August 2012
+    sources:
+    - wp-stratasys
+  - value: 2011
+    display: about 16 months after it began
+    sources:
+    - benster
+price:
+  value: 13000
+  display: about €13,000
+  unit: EUR
+  confidence: sourced
+  sources:
+  - pr-hp
+  - benster
+variants:
+- id: color
+  name: Designjet Color 3D
+  differences: Prints in more than one colour of ABS
+  sources:
+  - pr-hp
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The head moves over a platen that steps down (the manual speaks of a Z stage platen).
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    confidence: needs-source
+    note: HP pages could not be read. See the uPrint.
+  layer_height:
+    confidence: needs-source
+    note: See the uPrint.
+workflow:
+- step: Slicer
+  text: HP Designjet 3D Software Solution.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: pr-hp
+  title: Stratasys release of 19 April 2010, quoted by Engadget
+  url: https://www.engadget.com/2010-04-21-hps-designjet-3d-series-start-shipping-to-wealthy-european-prot.html
+  kind: review
+  date: '2010-04-21'
+  note: Read 2026-12-25.
+- id: benster
+  title: 'Tyler Benster: HP’s 3D printer, the untold story'
+  url: https://www.tylerbenster.com/posts/hp-3d-printer-untold-story
+  kind: community
+  note: Read 2026-12-25.
+- id: wp-stratasys
+  title: 'Wikipedia: Stratasys'
+  url: https://en.wikipedia.org/wiki/Stratasys
+  kind: community
+  note: Read 2026-12-25.

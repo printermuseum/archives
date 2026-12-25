@@ -1,0 +1,2434 @@
+# Slicers and printing software: what each is, what it came from and when. Dates and claims name a source.
+# A missing first or last release means we found no source for it.
+programs:
+- id: skeinforge
+  name: Skeinforge
+  maker: Enrique Perez
+  kind: slicer
+  last_release:
+    value: '2012-03-15'
+    version: '50'
+    source: museum-sw
+  state: ended
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A set of Python scripts that turns a 3D model into G-code. It was one of the first slicers for RepRap printers.
+    ReplicatorG included it, and Printrun and Repetier-Host could use it.
+  milestones:
+  - date: '2008-05-30'
+    what: Earliest RepRap wiki text that names Skeinforge.
+    source: wiki-hist
+  - date: '2012-03-15'
+    version: '50'
+    what: Release 50, the last one found.
+    source: museum-sw
+  repo: https://github.com/bmander/skeinforge
+  our_copy: skeinforge
+  used_by:
+  - makerbot
+  downloads:
+  - https://web.archive.org/web/20150105043445/http://fabmetheus.crsndoo.com/
+  sources:
+  - id: wiki-skein
+    title: 'RepRap wiki: Skeinforge (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2008-11-08'
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+  - id: wiki-hist
+    title: 'RepRap wiki full history, dump of 2025-06-12 (museum copy): earliest revision naming the program'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki history
+    date: '2025-06-12'
+- id: sfact
+  name: SFACT
+  maker: Ahmet Cem Turan
+  kind: slicer
+  based_on: skeinforge
+  based_on_note: A changed Skeinforge. The repository calls it "the New Skeinforge".
+  state: dormant
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: Skeinforge with fewer settings, new defaults and built-in calibration maths. It was made for stepper extruders
+    and used with Pronterface.
+  milestones:
+  - date: '2011-07-16'
+    what: RepRap wiki page for SFACT is created.
+    source: wiki-sfact
+  - date: 2012-11
+    version: skFrontend 1.3
+    what: Readme describes a small front end for it.
+    source: r-sfact
+  repo: https://github.com/ahmetcemturan/SFACT
+  our_copy: SFACT
+  downloads:
+  - https://github.com/ahmetcemturan/SFACT
+  sources:
+  - id: wiki-sfact
+    title: 'RepRap wiki: Sfact (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2011-07-16'
+  - id: r-sfact
+    title: ahmetcemturan/SFACT on GitHub
+    url: https://github.com/ahmetcemturan/SFACT
+    kind: readme
+- id: superskein
+  name: SuperSkein
+  maker: Allan C. Ecker and others
+  kind: slicer
+  based_on_note: The wiki calls Skeinforge its model to replace; no shared code is stated.
+  first_release:
+    value: '2010-08-19'
+    source: wiki-ss
+  state: dormant
+  licence: GPL (version not stated)
+  open: 'yes'
+  summary: A small early slicer for STL files. It had no infill when the wiki described it.
+  repo: https://github.com/MaskedRetriever/SuperSkein
+  sources:
+  - id: wiki-ss
+    title: 'RepRap wiki: SuperSkein (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2010-08-19'
+- id: slic3r
+  name: Slic3r
+  maker: Alessandro Ranellucci and contributors
+  kind: slicer
+  based_on_note: Written from scratch (RepRap wiki).
+  first_release:
+    value: '2011-11-13'
+    source: s3-050
+  last_release:
+    value: '2018-05-10'
+    version: 1.3.0
+    source: s3-130
+  state: dormant
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A free slicer started in 2011. It brought per-part settings, brim and automatic bridge detection. Prusa, Bambu
+    and Orca slicers descend from it. Pronterface, Repetier-Host and MatterControl shipped it.
+  milestones:
+  - date: '2011-09-01'
+    what: First public commit.
+    source: p-10y
+  - date: '2012-02-25'
+    version: 0.7.0
+    what: New slicing method, support material, AMF, multi-threading.
+    source: s3-070
+  - date: '2012-08-07'
+    version: 0.9.0
+    what: Several extruders and a new interface.
+    source: s3-090
+  - date: '2014-03-26'
+    version: 1.0.0
+    what: Automatic STL repair, 3D preview, per-object settings.
+    source: s3-100
+  - date: '2014-03-26'
+    version: 1.1.0
+    what: 'Experimental line: modifier meshes and an object editor.'
+    source: s3-110
+  - date: '2014-11-07'
+    version: 1.2.1
+    what: '1.2 line: fixes to 3D preview and 3D honeycomb.'
+    source: s3-121
+  - date: '2015-06-16'
+    version: 1.2.9
+    what: Last stable release before 1.3.
+    source: s3-129
+  - date: '2018-05-10'
+    version: 1.3.0
+    what: Gyroid and cubic infill, 3MF, adaptive layers, USB control.
+    source: s3-130
+  repo: https://github.com/slic3r/Slic3r
+  our_copy: Slic3r
+  versions: 1
+  used_by:
+  - lulzbot
+  - prusa
+  downloads:
+  - https://dl.slic3r.org/
+  - https://github.com/slic3r/Slic3r/releases
+  - https://github.com/printermuseum/lulzbot
+  sources:
+  - id: r-slic3r
+    title: slic3r/Slic3r readme
+    url: https://raw.githubusercontent.com/slic3r/Slic3r/master/README.md
+    kind: readme
+  - id: wiki-cam
+    title: 'RepRap wiki: CAM Toolchains (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+  - id: lulz
+    title: Printer Museum LulzBot mirror, file lists with dates
+    url: https://github.com/printermuseum/lulzbot/tree/main/manifests
+    kind: file list
+    date: '2026-12-23'
+  - id: s3-blog
+    title: 'Slic3r blog: 1.5 years of Slic3r development'
+    url: https://slic3r.org/blog/1.5-years-of-slic3r-development/
+    kind: maker blog
+    date: '2013-06-30'
+  - id: s3-050
+    title: Slic3r 0.5.0 release notes
+    url: https://slic3r.org/releases/0.5.0/
+    kind: release notes
+    date: '2011-11-13'
+  - id: s3-130
+    title: Slic3r 1.3.0 release notes
+    url: https://slic3r.org/releases/1.3.0/
+    kind: release notes
+    date: '2018-05-10'
+  - id: p-10y
+    title: 'Prusa blog: Celebrating Slic3r''s 10th anniversary'
+    url: https://blog.prusa3d.com/celebrating-slic3rs-10th-anniversary_54724/
+    kind: maker blog
+    date: '2021-09-03'
+  - id: s3-070
+    title: Slic3r 0.7.0 release notes
+    url: https://slic3r.org/releases/0.7.0/
+    kind: release notes
+    date: '2012-02-25'
+  - id: s3-090
+    title: Slic3r 0.9.0 release notes
+    url: https://slic3r.org/releases/0.9.0/
+    kind: release notes
+    date: '2012-08-07'
+  - id: s3-100
+    title: Slic3r 1.0.0 release notes
+    url: https://slic3r.org/releases/1.0.0/
+    kind: release notes
+    date: '2014-03-26'
+  - id: s3-110
+    title: Slic3r 1.1.0 release notes
+    url: https://slic3r.org/releases/1.1.0/
+    kind: release notes
+    date: '2014-03-26'
+  - id: s3-121
+    title: Slic3r 1.2.1 release notes
+    url: https://slic3r.org/releases/1.2.1/
+    kind: release notes
+    date: '2014-11-07'
+  - id: s3-129
+    title: Slic3r 1.2.9 release notes
+    url: https://slic3r.org/releases/1.2.9/
+    kind: release notes
+    date: '2015-06-16'
+- id: slic3r-prusa-edition
+  name: Slic3r Prusa Edition
+  maker: Prusa Research
+  kind: slicer
+  based_on: slic3r
+  based_on_note: Prusa's fork of Slic3r.
+  first_release:
+    value: '2016-11-01'
+    source: p-10y
+  last_release:
+    value: '2018-09-01'
+    version: 1.41.0
+    source: t-prusa
+  state: ended
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: Prusa's own version of Slic3r, made for its printers. It added multi-core slicing and new supports. It was renamed
+    PrusaSlicer in 2019.
+  milestones:
+  - date: '2016-11-28'
+    what: Announced with cubic infill, better supports and a preview slider.
+    source: p-pe
+  - date: '2017-03-30'
+    version: 1.34.0
+    what: Release on GitHub.
+    source: t-prusa
+  - date: '2017-07-17'
+    version: 1.36.0
+    what: Release on GitHub.
+    source: t-prusa
+  - date: '2018-06-12'
+    version: 1.40.0
+    what: Release on GitHub.
+    source: t-prusa
+  repo: https://github.com/prusa3d/PrusaSlicer
+  our_copy: PrusaSlicer
+  versions: 190
+  used_by:
+  - prusa
+  downloads:
+  - https://github.com/prusa3d/PrusaSlicer/releases
+  sources:
+  - id: p-10y
+    title: 'Prusa blog: Celebrating Slic3r''s 10th anniversary'
+    url: https://blog.prusa3d.com/celebrating-slic3rs-10th-anniversary_54724/
+    kind: maker blog
+    date: '2021-09-03'
+  - id: p-pe
+    title: 'Prusa blog: Introducing Slic3r Prusa Edition'
+    url: https://blog.prusa3d.com/introducing-slic3r-prusa-edition_4650/
+    kind: maker blog
+    date: '2016-11-28'
+  - id: t-prusa
+    title: prusa3d/PrusaSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/prusa3d/PrusaSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+- id: prusaslicer
+  name: PrusaSlicer
+  maker: Prusa Research
+  kind: slicer
+  based_on: slic3r-prusa-edition
+  based_on_note: Renamed and rebuilt from Slic3r Prusa Edition.
+  first_release:
+    value: '2019-05-20'
+    source: p-2
+  last_release:
+    value: '2026-12-10'
+    version: 2.9.8
+    source: t-prusa
+  state: active
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: Prusa's slicer for filament and resin printers. It moved the program to C++ with a new interface. Many later
+    slicers are built on it.
+  milestones:
+  - date: '2019-05-20'
+    version: 2.0.0
+    what: New name and interface, resin slicing for the SL1, painted support blockers, 3MF projects.
+    source: p-2
+  - date: '2020-03-21'
+    version: 2.2.0
+    what: Release on GitHub.
+    source: t-prusa
+  - date: '2022-09-07'
+    version: 2.5.0
+    what: Release on GitHub.
+    source: t-prusa
+  - date: '2023-06-20'
+    version: 2.6.0
+    what: Release on GitHub.
+    source: t-prusa
+  - date: '2024-12-20'
+    version: 2.9.0
+    what: Release on GitHub.
+    source: t-prusa
+  - date: '2026-09-01'
+    version: 3.0.0 preview
+    what: New projects, profiles in .yaml, rewritten interface, Lua plugins.
+    source: p-3
+  - date: '2026-12-16'
+    version: 3.0.0-beta1
+    what: Beta on GitHub.
+    source: t-prusa
+  repo: https://github.com/prusa3d/PrusaSlicer
+  our_copy: PrusaSlicer
+  versions: 190
+  used_by:
+  - prusa
+  downloads:
+  - https://github.com/prusa3d/PrusaSlicer/releases
+  sources:
+  - id: r-prusa
+    title: prusa3d/PrusaSlicer readme
+    url: https://raw.githubusercontent.com/prusa3d/PrusaSlicer/master/README.md
+    kind: readme
+  - id: wp-ps
+    title: 'Wikipedia: PrusaSlicer'
+    url: https://en.wikipedia.org/wiki/PrusaSlicer
+    kind: encyclopedia
+  - id: p-2
+    title: 'Prusa blog: PrusaSlicer 2.0'
+    url: https://blog.prusa3d.com/prusaslicer-2-release_30008/
+    kind: maker blog
+    date: '2019-05-20'
+  - id: t-prusa
+    title: prusa3d/PrusaSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/prusa3d/PrusaSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+  - id: p-3
+    title: 'Prusa blog: PrusaSlicer 3.0 preview'
+    url: https://blog.prusa3d.com/prusaslicer-3-0-preview-built-for-the-future-of-3d-printing_137672/
+    kind: maker blog
+    date: '2026-09-01'
+- id: prusacontrol
+  name: PrusaControl
+  maker: Prusa Research
+  kind: slicer
+  based_on: slic3r-prusa-edition
+  based_on_note: A second interface on the Slic3r Prusa Edition engine.
+  first_release:
+    value: '2017-06-06'
+    source: p-ctl
+  last_release:
+    value: '2017-11-13'
+    version: 0.9.4 (pre-release)
+    source: t-pctl
+  state: ended
+  licence: GPL-3.0
+  open: 'yes'
+  summary: A simple front end for beginners. It hid most settings. Its colour-change tool moved into PrusaSlicer.
+  milestones:
+  - date: '2017-06-06'
+    what: Announced by Prusa.
+    source: p-ctl
+  - date: '2019-05-20'
+    what: Discontinued with PrusaSlicer 2.0.
+    source: p-2
+  repo: https://github.com/prusa3d/PrusaControl
+  our_copy: PrusaControl
+  versions: 1
+  used_by:
+  - prusa
+  downloads:
+  - https://github.com/prusa3d/PrusaControl/releases
+  sources:
+  - id: r-pctl
+    title: prusa3d/PrusaControl on GitHub
+    url: https://github.com/prusa3d/PrusaControl
+    kind: readme
+  - id: p-ctl
+    title: 'Prusa blog: PrusaControl release'
+    url: https://blog.prusa3d.com/prusacontrol-release_6908/
+    kind: maker blog
+    date: '2017-06-06'
+  - id: t-pctl
+    title: prusa3d/PrusaControl releases (list fetched 2026-12-25)
+    url: https://github.com/prusa3d/PrusaControl/releases
+    kind: release list
+    date: '2026-12-25'
+  - id: p-2
+    title: 'Prusa blog: PrusaSlicer 2.0'
+    url: https://blog.prusa3d.com/prusaslicer-2-release_30008/
+    kind: maker blog
+    date: '2019-05-20'
+- id: slic3r-plus-plus
+  name: Slic3r++
+  maker: supermerill
+  kind: slicer
+  based_on: slic3r-prusa-edition
+  based_on_note: Fork of the Prusa branch; the old name of SuperSlicer.
+  first_release:
+    value: '2018-07-26'
+    source: t-super
+  last_release:
+    value: '2024-07-01'
+    version: 2.5.59.13
+    source: gh-releases
+  state: ended
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: The first name of SuperSlicer. It added calibration and surface settings to the Prusa code.
+  milestones:
+  - date: '2018-07-26'
+    version: 1.41a2
+    what: First release on GitHub, built on Prusa's 1.41.0 alpha.
+    source: r-super141
+  repo: https://github.com/supermerill/SuperSlicer
+  our_copy: SuperSlicer
+  versions: 100
+  downloads:
+  - https://github.com/supermerill/SuperSlicer/releases
+  sources:
+  - id: r-super
+    title: supermerill/SuperSlicer readme
+    url: https://raw.githubusercontent.com/supermerill/SuperSlicer/master/README.md
+    kind: readme
+  - id: t-super
+    title: supermerill/SuperSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/supermerill/SuperSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+  - id: r-super141
+    title: SuperSlicer release supermerill_v1.41a2
+    url: https://github.com/supermerill/SuperSlicer/releases/tag/supermerill_v1.41a2
+    kind: release notes
+  - id: gh-releases
+    title: 'GitHub: supermerill/SuperSlicer releases'
+    url: https://github.com/supermerill/SuperSlicer/releases
+    kind: source-code
+    date: '2026-12-25'
+- id: superslicer
+  name: SuperSlicer
+  maker: supermerill and contributors
+  kind: slicer
+  based_on: slic3r-plus-plus
+  based_on_note: 'The readme: a PrusaSlicer fork, previously Slic3r++.'
+  first_release:
+    value: '2018-07-26'
+    version: supermerill_v1.41a2
+    source: gh-releases
+  last_release:
+    value: '2024-07-01'
+    version: 2.5.59.13
+    source: t-super
+  state: dormant
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A PrusaSlicer fork with many extra settings. It added built-in calibration tests and finer control of walls and
+    top surfaces.
+  milestones:
+  - date: '2024-07-01'
+    version: 2.5.59.13
+    what: Latest release not marked as a pre-release.
+    source: t-super
+  - date: '2025-11-19'
+    version: 2.7.62.0-beta2
+    what: Latest pre-release.
+    source: t-super
+  repo: https://github.com/supermerill/SuperSlicer
+  our_copy: SuperSlicer
+  versions: 100
+  downloads:
+  - https://github.com/supermerill/SuperSlicer/releases
+  sources:
+  - id: r-super
+    title: supermerill/SuperSlicer readme
+    url: https://raw.githubusercontent.com/supermerill/SuperSlicer/master/README.md
+    kind: readme
+  - id: t-super
+    title: supermerill/SuperSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/supermerill/SuperSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+  - id: gh-releases
+    title: 'GitHub: supermerill/SuperSlicer releases'
+    url: https://github.com/supermerill/SuperSlicer/releases
+    kind: source-code
+    date: '2026-12-25'
+- id: bambu-studio
+  name: Bambu Studio
+  maker: Bambu Lab
+  kind: slicer
+  based_on: prusaslicer
+  based_on_note: 'Readme: based on PrusaSlicer.'
+  first_release:
+    value: '2022-07-17'
+    source: t-bambu
+  last_release:
+    value: '2026-12-08'
+    version: 02.09.02.65
+    source: t-bambu
+  state: active
+  licence: AGPL-3.0
+  open: partial
+  summary: Bambu Lab's slicer. It added several build plates, colour painting and remote monitoring. Its network plug-in
+    is closed.
+  milestones:
+  - date: '2022-07-17'
+    version: 1.0.10
+    what: Earliest release in the GitHub list.
+    source: t-bambu
+  repo: https://github.com/bambulab/BambuStudio
+  our_copy: BambuStudio
+  versions: 82
+  used_by:
+  - bambu-lab
+  downloads:
+  - https://github.com/bambulab/BambuStudio/releases
+  sources:
+  - id: r-bambu
+    title: bambulab/BambuStudio readme
+    url: https://raw.githubusercontent.com/bambulab/BambuStudio/master/README.md
+    kind: readme
+  - id: t-bambu
+    title: bambulab/BambuStudio releases (list fetched 2026-12-25)
+    url: https://github.com/bambulab/BambuStudio/releases
+    kind: release list
+    date: '2026-12-25'
+- id: softfever
+  name: BambuStudio-SoftFever
+  maker: SoftFever
+  kind: slicer
+  based_on: bambu-studio
+  based_on_note: The former name of OrcaSlicer.
+  first_release:
+    value: '2022-07-16'
+    source: t-orca
+  last_release:
+    value: '2026-12-14'
+    version: v2.5.4
+    source: gh-releases
+  state: ended
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A community version of Bambu Studio. It was later renamed OrcaSlicer.
+  milestones:
+  - date: '2022-07-17'
+    version: 1.0.10-sf
+    what: Early pre-release on GitHub.
+    source: t-orca
+  repo: https://github.com/OrcaSlicer/OrcaSlicer
+  our_copy: OrcaSlicer
+  versions: 87
+  downloads:
+  - https://github.com/OrcaSlicer/OrcaSlicer/releases
+  sources:
+  - id: r-anext
+    title: ANYCUBIC-3D/AnycubicSlicerNext on GitHub
+    url: https://github.com/ANYCUBIC-3D/AnycubicSlicerNext
+    kind: readme
+  - id: t-orca
+    title: OrcaSlicer/OrcaSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/OrcaSlicer/OrcaSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+  - id: gh-releases
+    title: 'GitHub: OrcaSlicer/OrcaSlicer releases'
+    url: https://github.com/OrcaSlicer/OrcaSlicer/releases
+    kind: source-code
+    date: '2026-12-25'
+- id: orcaslicer
+  name: OrcaSlicer
+  maker: SoftFever and community
+  kind: slicer
+  based_on: softfever
+  based_on_note: Renamed from BambuStudio-SoftFever. The readme names Bambu Studio and PrusaSlicer as sources, with ideas
+    from Cura and SuperSlicer.
+  first_release:
+    value: '2022-07-16'
+    source: t-orca
+  last_release:
+    value: '2026-12-14'
+    version: 2.5.4
+    source: t-orca
+  state: active
+  licence: AGPL-3.0
+  open: partial
+  summary: A community slicer for many makes of printer. It added built-in calibration and seam and wall control. Many makers
+    now ship their own version.
+  milestones:
+  - date: '2022-12-20'
+    version: 1.4.0
+    what: Release on GitHub.
+    source: t-orca
+  - date: '2023-09-14'
+    version: 1.7.0
+    what: Release on GitHub.
+    source: t-orca
+  - date: '2024-03-30'
+    version: 2.0.0
+    what: Release on GitHub.
+    source: t-orca
+  - date: '2025-03-20'
+    version: 2.3.0
+    what: Release on GitHub.
+    source: t-orca
+  - date: '2026-11-07'
+    version: 2.5.0
+    what: Release on GitHub.
+    source: t-orca
+  repo: https://github.com/OrcaSlicer/OrcaSlicer
+  our_copy: OrcaSlicer
+  versions: 87
+  downloads:
+  - https://github.com/OrcaSlicer/OrcaSlicer/releases
+  sources:
+  - id: r-orca
+    title: OrcaSlicer/OrcaSlicer readme
+    url: https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer/main/README.md
+    kind: readme
+  - id: r-anext
+    title: ANYCUBIC-3D/AnycubicSlicerNext on GitHub
+    url: https://github.com/ANYCUBIC-3D/AnycubicSlicerNext
+    kind: readme
+  - id: t-orca
+    title: OrcaSlicer/OrcaSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/OrcaSlicer/OrcaSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+- id: creality-print
+  name: Creality Print
+  maker: Creality
+  kind: slicer
+  based_on: orcaslicer
+  based_on_note: 'Readme: derived from OrcaSlicer since version 5.0.'
+  first_release:
+    value: 2022-01
+    source: cp-3dn
+  last_release:
+    value: '2026-11-25'
+    version: 7.3.3
+    source: t-creality
+  state: active
+  licence: AGPL-3.0
+  open: partial
+  summary: Creality's slicer. It replaced the Cura-based Creality Slicer. Version 5 moved to the OrcaSlicer code.
+  milestones:
+  - date: 2022-01
+    what: Launched, replacing Creality Slicer.
+    source: cp-3dn
+  - date: '2023-09-26'
+    version: 4.3.7
+    what: Earliest release in the GitHub list.
+    source: t-creality
+  repo: https://github.com/CrealityOfficial/CrealityPrint
+  our_copy: CrealityPrint
+  versions: 39
+  used_by:
+  - creality
+  downloads:
+  - https://github.com/CrealityOfficial/CrealityPrint/releases
+  sources:
+  - id: r-creality
+    title: CrealityOfficial/CrealityPrint readme
+    url: https://raw.githubusercontent.com/CrealityOfficial/CrealityPrint/master/README.md
+    kind: readme
+  - id: cp-3dn
+    title: '3DNatives: Creality Print'
+    url: https://www.3dnatives.com/en/everything-you-need-to-know-about-the-creality-print-slicer-040920254/
+    kind: news
+    date: '2025-09-04'
+  - id: t-creality
+    title: CrealityOfficial/CrealityPrint releases (list fetched 2026-12-25)
+    url: https://github.com/CrealityOfficial/CrealityPrint/releases
+    kind: release list
+    date: '2026-12-25'
+- id: creality-slicer
+  name: Creality Slicer
+  maker: Creality
+  kind: slicer
+  based_on: cura
+  based_on_note: Described as a fork of Cura.
+  state: ended
+  summary: Creality's older slicer based on Cura. Creality Print replaced it in 2022.
+  milestones:
+  - date: 2022-01
+    what: Replaced by Creality Print.
+    source: cp-3dn
+  used_by:
+  - creality
+  sources:
+  - id: cp-3dn
+    title: '3DNatives: Creality Print'
+    url: https://www.3dnatives.com/en/everything-you-need-to-know-about-the-creality-print-slicer-040920254/
+    kind: news
+    date: '2025-09-04'
+- id: elegoo-slicer
+  name: ElegooSlicer
+  maker: Elegoo
+  kind: slicer
+  based_on: orcaslicer
+  based_on_note: 'Readme: based on OrcaSlicer.'
+  first_release:
+    value: '2024-12-20'
+    source: t-elegoo
+  last_release:
+    value: '2026-09-03'
+    version: 1.5.3.5
+    source: t-elegoo
+  state: active
+  licence: AGPL-3.0
+  open: partial
+  summary: Elegoo's version of OrcaSlicer for its printers.
+  repo: https://github.com/elegooofficial/ElegooSlicer
+  our_copy: ElegooSlicer
+  versions: 10
+  used_by:
+  - elegoo
+  downloads:
+  - https://github.com/elegooofficial/ElegooSlicer/releases
+  sources:
+  - id: r-elegoo
+    title: elegooofficial/ElegooSlicer readme
+    url: https://raw.githubusercontent.com/elegooofficial/ElegooSlicer/main/README.md
+    kind: readme
+  - id: t-elegoo
+    title: elegooofficial/ElegooSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/elegooofficial/ElegooSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+- id: anycubic-slicer
+  name: Anycubic Slicer (PrusaSlicer versions)
+  maker: Anycubic
+  kind: slicer
+  based_on: prusaslicer
+  based_on_note: The AnycubicSlicer_Prusa readme says it is based on PrusaSlicer. The older AnycubicSlicer repository has
+    no readme.
+  state: dormant
+  licence: AGPL-3.0
+  open: partial
+  summary: Anycubic's earlier slicer, built on PrusaSlicer.
+  milestones:
+  - date: '2023-09-21'
+    what: Last activity in the PrusaSlicer-based repository.
+    source: museum-sw
+  repo: https://github.com/ANYCUBIC-3D/AnycubicSlicer_Prusa
+  our_copy: AnycubicSlicer_Prusa
+  used_by:
+  - anycubic
+  downloads:
+  - https://github.com/ANYCUBIC-3D/AnycubicSlicer_Prusa/releases
+  sources:
+  - id: r-aold
+    title: ANYCUBIC-3D/AnycubicSlicer on GitHub
+    url: https://github.com/ANYCUBIC-3D/AnycubicSlicer
+    kind: repository
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: anycubic-slicer-next
+  name: Anycubic Slicer Next
+  maker: Anycubic
+  kind: slicer
+  based_on: orcaslicer
+  based_on_note: 'Readme: developed from OrcaSlicer.'
+  state: active
+  licence: AGPL-3.0
+  open: partial
+  summary: Anycubic's current slicer, built on OrcaSlicer.
+  milestones:
+  - date: '2026-02-03'
+    what: Latest activity in the repository when the museum checked.
+    source: museum-sw
+  repo: https://github.com/ANYCUBIC-3D/AnycubicSlicerNext
+  our_copy: AnycubicSlicerNext
+  used_by:
+  - anycubic
+  downloads:
+  - https://github.com/ANYCUBIC-3D/AnycubicSlicerNext/releases
+  sources:
+  - id: r-anext
+    title: ANYCUBIC-3D/AnycubicSlicerNext on GitHub
+    url: https://github.com/ANYCUBIC-3D/AnycubicSlicerNext
+    kind: readme
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: qidislicer
+  name: QIDISlicer
+  maker: QIDI
+  kind: slicer
+  based_on: prusaslicer
+  based_on_note: 'Readme: based on PrusaSlicer.'
+  first_release:
+    value: '2023-06-10'
+    source: t-qidi
+  last_release:
+    value: '2025-09-04'
+    version: 1.2.5
+    source: t-qidi
+  state: dormant
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: QIDI's version of PrusaSlicer for its printers.
+  repo: https://github.com/QIDITECH/QIDISlicer
+  our_copy: QIDISlicer
+  versions: 24
+  used_by:
+  - qidi
+  downloads:
+  - https://github.com/QIDITECH/QIDISlicer/releases
+  sources:
+  - id: r-qidis
+    title: QIDITECH/QIDISlicer readme
+    url: https://raw.githubusercontent.com/QIDITECH/QIDISlicer/main/README.md
+    kind: readme
+  - id: t-qidi
+    title: QIDITECH/QIDISlicer releases (list fetched 2026-12-25)
+    url: https://github.com/QIDITECH/QIDISlicer/releases
+    kind: release list
+    date: '2026-12-25'
+- id: qidi-studio
+  name: QIDI Studio
+  maker: QIDI
+  kind: slicer
+  based_on: bambu-studio
+  based_on_note: 'Readme: based on BambuStudio.'
+  licence: AGPL-3.0
+  open: partial
+  summary: QIDI's version of Bambu Studio.
+  repo: https://github.com/QIDITECH/QIDIStudio
+  our_copy: QIDIStudio
+  used_by:
+  - qidi
+  downloads:
+  - https://github.com/QIDITECH/QIDIStudio/releases
+  sources:
+  - id: r-qidist
+    title: QIDITECH/QIDIStudio on GitHub
+    url: https://github.com/QIDITECH/QIDIStudio
+    kind: readme
+- id: qidi-print
+  name: Qidi Print
+  maker: QIDI
+  kind: slicer
+  based_on: cura
+  based_on_note: The museum notes it as QIDI's Cura version.
+  state: dormant
+  licence: LGPL-3.0
+  open: 'yes'
+  summary: QIDI's earlier slicer, a version of Cura.
+  milestones:
+  - date: '2023-07-11'
+    what: Last activity in the repository.
+    source: museum-sw
+  repo: https://github.com/QIDITECH/Qidi-Print
+  our_copy: Qidi-Print
+  used_by:
+  - qidi
+  sources:
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: snapmaker-orca
+  name: Snapmaker Orca
+  maker: Snapmaker
+  kind: slicer
+  based_on: orcaslicer
+  based_on_note: 'Readme and fork label: forked from OrcaSlicer.'
+  first_release:
+    value: '2024-09-14'
+    source: t-snap
+  last_release:
+    value: '2026-12-21'
+    version: 2.4.3
+    source: t-snap
+  state: active
+  licence: AGPL-3.0
+  open: partial
+  summary: Snapmaker's version of OrcaSlicer for its printers.
+  repo: https://github.com/Snapmaker/OrcaSlicer
+  our_copy: Snapmaker-OrcaSlicer
+  versions: 43
+  used_by:
+  - snapmaker
+  downloads:
+  - https://github.com/Snapmaker/OrcaSlicer/releases
+  sources:
+  - id: r-snap
+    title: Snapmaker/OrcaSlicer on GitHub
+    url: https://github.com/Snapmaker/OrcaSlicer
+    kind: readme
+  - id: t-snap
+    title: Snapmaker/OrcaSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/Snapmaker/OrcaSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+- id: orca-flashforge
+  name: Orca-Flashforge / Flash Studio Desktop
+  maker: FlashForge
+  kind: slicer
+  based_on: orcaslicer
+  based_on_note: 'Readme: based on OrcaSlicer. FlashForge says Flash Studio Desktop replaces Orca-Flashforge.'
+  first_release:
+    value: '2026-05-28'
+    source: t-ff
+  last_release:
+    value: '2026-12-16'
+    version: 1.7.25-Beta
+    source: t-ff
+  state: active
+  licence: AGPL-3.0
+  open: partial
+  summary: FlashForge's version of OrcaSlicer. The maker's page shows a newer 1.7.26 with no date.
+  milestones:
+  - date: '2026-05-28'
+    version: 1.7.6
+    what: Earliest release in the GitHub list; older releases may have been removed.
+    source: t-ff
+  repo: https://github.com/FlashForge/Orca-Flashforge
+  our_copy: Orca-Flashforge
+  versions: 9
+  used_by:
+  - flashforge
+  downloads:
+  - https://github.com/FlashForge/Orca-Flashforge/releases
+  sources:
+  - id: r-ff
+    title: FlashForge/Orca-Flashforge on GitHub
+    url: https://github.com/FlashForge/Orca-Flashforge
+    kind: readme
+  - id: fsd
+    title: Flash Studio Desktop page
+    url: https://www.flashforge.com/pages/flash-studio-desktop
+    kind: maker page
+  - id: t-ff
+    title: FlashForge/Orca-Flashforge releases (list fetched 2026-12-25)
+    url: https://github.com/FlashForge/Orca-Flashforge/releases
+    kind: release list
+    date: '2026-12-25'
+- id: flsun-slicer
+  name: FlsunSlicer
+  maker: FLSUN
+  kind: slicer
+  based_on: prusaslicer
+  based_on_note: 'Readme: based on PrusaSlicer.'
+  first_release:
+    value: '2024-05-30'
+    source: t-flsun
+  last_release:
+    value: '2025-11-13'
+    version: 2.0.6
+    source: t-flsun
+  state: dormant
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: FLSUN's version of PrusaSlicer for its delta printers.
+  repo: https://github.com/Flsun3d/FlsunSlicer
+  our_copy: FlsunSlicer
+  versions: 11
+  used_by:
+  - flsun
+  downloads:
+  - https://github.com/Flsun3d/FlsunSlicer/releases
+  sources:
+  - id: r-flsun
+    title: Flsun3d/FlsunSlicer on GitHub
+    url: https://github.com/Flsun3d/FlsunSlicer
+    kind: readme
+  - id: t-flsun
+    title: Flsun3d/FlsunSlicer releases (list fetched 2026-12-25)
+    url: https://github.com/Flsun3d/FlsunSlicer/releases
+    kind: release list
+    date: '2026-12-25'
+- id: phrozen-orca
+  name: Phrozen Orca
+  maker: Phrozen
+  kind: slicer
+  based_on: orcaslicer
+  based_on_note: 'Readme: a fork of OrcaSlicer.'
+  state: active
+  licence: AGPL-3.0
+  open: partial
+  summary: Phrozen's version of OrcaSlicer.
+  milestones:
+  - date: '2026-11-18'
+    what: Latest activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/Phrozen3D/PhrozenOrca
+  our_copy: PhrozenOrca
+  used_by:
+  - phrozen
+  downloads:
+  - https://github.com/Phrozen3D/PhrozenOrca/releases
+  sources:
+  - id: r-phz
+    title: Phrozen3D/PhrozenOrca on GitHub
+    url: https://github.com/Phrozen3D/PhrozenOrca
+    kind: readme
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: eufymake-studio
+  name: eufyMake Studio (AnkerMake slicer)
+  maker: eufyMake (Anker)
+  kind: slicer
+  based_on: prusaslicer
+  based_on_note: 'Readme: based on PrusaSlicer.'
+  state: dormant
+  licence: AGPL-3.0
+  open: partial
+  summary: The slicer for AnkerMake and eufyMake printers, built on PrusaSlicer.
+  milestones:
+  - date: '2025-03-24'
+    what: Latest activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/eufymake/eufyMake-PrusaSlicer-Release
+  our_copy: eufyMake-PrusaSlicer-Release
+  used_by:
+  - ankermake
+  downloads:
+  - https://github.com/eufymake/eufyMake-PrusaSlicer-Release/releases
+  sources:
+  - id: r-eufy
+    title: eufymake/eufyMake-PrusaSlicer-Release on GitHub
+    url: https://github.com/eufymake/eufyMake-PrusaSlicer-Release
+    kind: readme
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: preflight
+  name: preFlight
+  maker: oozeBot
+  kind: slicer
+  based_on: prusaslicer
+  based_on_note: 'Readme: began as a PrusaSlicer fork; the Slic3r core was replaced.'
+  state: active
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A 2026 fork of PrusaSlicer with a new engine. It adds interlocking walls and mixed support types. It can read
+    PrusaSlicer, SuperSlicer and Orca profiles.
+  milestones:
+  - date: '2026-05-15'
+    what: Reported by Hackaday, with interlocking walls.
+    source: had-pf
+  repo: https://github.com/oozebot/preFlight
+  downloads:
+  - https://github.com/oozebot/preFlight/releases
+  sources:
+  - id: r-preflight
+    title: oozebot/preFlight on GitHub
+    url: https://github.com/oozebot/preFlight
+    kind: readme
+  - id: r-preflightr
+    title: preFlight releases (first page, no years shown)
+    url: https://github.com/oozebot/preFlight/releases
+    kind: release list
+  - id: had-pf
+    title: 'Hackaday: preFlight slicer'
+    url: https://hackaday.com/2026/05/15/preflight-slicer-brings-added-part-strength-feature-and-many-more/
+    kind: news
+    date: '2026-05-15'
+- id: kisslicer
+  name: KISSlicer
+  maker: Jonathan (lonesock)
+  kind: slicer
+  based_on_note: No parent found.
+  last_release:
+    value: '2023-05-05'
+    version: '23.05'
+    source: ks-home
+  state: dormant
+  licence: Proprietary; free, Pro and Premium editions
+  open: 'no'
+  summary: A closed slicer for Windows, macOS, Linux, FreeBSD and Raspberry Pi. The free edition prints with one extruder.
+    It was an early common choice beside Slic3r and Skeinforge.
+  milestones:
+  - date: '2011-11-30'
+    what: Earliest RepRap wiki text that names it.
+    source: wiki-hist
+  - date: '2014-04-23'
+    version: 1.4.x pre-release
+    what: Objects in several materials and four extruders, ahead of 1.5.
+    source: ks-15
+  - date: '2022-11-21'
+    version: '22.11'
+    what: Gyroid infill, ironing, arcs, 12 extruders.
+    source: ks-home
+  - date: '2023-05-05'
+    version: '23.05'
+    what: Current download.
+    source: ks-home
+  downloads:
+  - https://www.kisslicer.com/download-or-buy-v2305.html
+  sources:
+  - id: ks-buy
+    title: KISSlicer v23.05 download and licence terms
+    url: https://www.kisslicer.com/download-or-buy-v2305.html
+    kind: maker page
+  - id: ks-log
+    title: KISSlicer changelog
+    url: https://www.kisslicer.com/changelog.html
+    kind: maker page
+  - id: ks-home
+    title: KISSlicer home page
+    url: https://www.kisslicer.com/
+    kind: maker page
+  - id: wiki-hist
+    title: 'RepRap wiki full history, dump of 2025-06-12 (museum copy): earliest revision naming the program'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki history
+    date: '2025-06-12'
+  - id: ks-15
+    title: KISSlicer 1.5 preview (developer post)
+    url: https://groups.google.com/g/kisslicer-refugee-camp/c/avvwS8Tk5Yk
+    kind: forum
+    date: '2014-04-23'
+- id: cura-legacy
+  name: Cura (David Braam's line, to 15.x)
+  maker: David Braam (daid), later with Ultimaker
+  kind: slicer
+  based_on: skeinforge
+  based_on_note: Before June 2013 it drove a changed Skeinforge (RepRap wiki). The interface grew from SkeinPyPy patches.
+  first_release:
+    value: '2012-04-04'
+    source: lc-t1
+  last_release:
+    value: '2016-03-07'
+    version: 15.04.5-RC5
+    source: lc-t4
+  state: ended
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A slicer and printer control program from 2012. Its own C++ engine sliced in minutes instead of up to an hour.
+    Ultimaker shipped it.
+  milestones:
+  - date: '2012-04-04'
+    version: RC1
+    what: Early tag.
+    source: lc-t1
+  - date: '2012-07-09'
+    version: '12.07'
+    what: Tagged release.
+    source: lc-t2
+  - date: 2013-06
+    what: CuraEngine replaces the Skeinforge-based slicing.
+    source: wiki-cura
+  - date: '2015-02-18'
+    version: '15.02'
+    what: Tagged release.
+    source: lc-t3
+  - date: '2015-04-16'
+    version: '15.04'
+    what: Tagged release.
+    source: lc-t3
+  - date: '2016-01-05'
+    version: 15.04.4
+    what: Tagged release.
+    source: lc-t4
+  repo: https://github.com/daid/LegacyCura
+  our_copy: LegacyCura
+  used_by:
+  - ultimaker
+  downloads:
+  - http://software.ultimaker.com/old/
+  sources:
+  - id: lc
+    title: daid/LegacyCura on GitHub
+    url: https://github.com/daid/LegacyCura
+    kind: readme
+  - id: had-cura
+    title: 'Hackaday: an interview with David of Ultimaker'
+    url: https://hackaday.com/2013/06/20/an-interview-with-david-of-ulitimaker
+    kind: news
+    date: '2013-06-20'
+  - id: wiki-cura
+    title: 'RepRap wiki: Cura (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2013-10-07'
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+  - id: lc-t1
+    title: LegacyCura tags 2012 (RC1, RC3)
+    url: https://github.com/daid/LegacyCura/tags?after=RC4
+    kind: tags
+  - id: lc-t4
+    title: LegacyCura tags 2015-2016
+    url: https://github.com/daid/LegacyCura/tags
+    kind: tags
+  - id: lc-t2
+    title: LegacyCura tags 2012-2013
+    url: https://github.com/daid/LegacyCura/tags?after=14.01
+    kind: tags
+  - id: lc-t3
+    title: LegacyCura tags 2015
+    url: https://github.com/daid/LegacyCura/tags?after=15.04.3-RC1
+    kind: tags
+- id: curaengine
+  name: CuraEngine
+  maker: David Braam, then Ultimaker
+  kind: slicer
+  based_on_note: New C++ engine that replaced the Skeinforge-based one.
+  first_release:
+    value: 2013-06
+    source: wiki-cura
+  state: active
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: The slicing engine inside Cura. Other programs use it too, including MatterControl, Repetier-Host and Cura LulzBot
+    Edition.
+  milestones:
+  - date: 2013-06
+    what: Released with Cura.
+    source: wiki-cura
+  repo: https://github.com/Ultimaker/CuraEngine
+  our_copy: CuraEngine
+  used_by:
+  - ultimaker
+  downloads:
+  - https://github.com/Ultimaker/CuraEngine
+  sources:
+  - id: ce
+    title: Ultimaker/CuraEngine on GitHub
+    url: https://github.com/Ultimaker/CuraEngine
+    kind: readme
+  - id: rs
+    title: Repetier-Server home page
+    url: https://www.repetier-server.com/
+    kind: maker page
+  - id: wiki-cura
+    title: 'RepRap wiki: Cura (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2013-10-07'
+- id: cura
+  name: Ultimaker Cura 2.x to 5.x
+  maker: Ultimaker (UltiMaker)
+  kind: slicer
+  based_on: cura-legacy
+  based_on_note: A new program on the Uranium framework with CuraEngine.
+  first_release:
+    value: '2015'
+    source: wp-cura
+  last_release:
+    value: '2026-12-08'
+    version: 5.14.1
+    source: t-cura
+  state: active
+  licence: LGPL-3.0 (AGPL-3.0 before 2017-09-28)
+  open: 'yes'
+  summary: Ultimaker's slicer, rebuilt with a plug-in system. It supports many makes of printer. Several makers built their
+    own versions of it.
+  milestones:
+  - date: '2016-06-07'
+    version: 2.1.2
+    what: Announced.
+    source: wp-cura
+  - date: '2017-10-17'
+    version: '3.0'
+    what: New interface and plug-ins.
+    source: wp-cura
+  - date: 2019-03
+    version: '4.0'
+    what: New interface and cloud backup.
+    source: wp-cura
+  - date: '2022-05-17'
+    version: '5.0'
+    what: New slicing engine for thin walls.
+    source: wp-cura
+  - date: '2026-11-05'
+    version: 5.14.0
+    what: Release on GitHub.
+    source: t-cura
+  repo: https://github.com/Ultimaker/Cura
+  our_copy: Cura
+  versions: 96
+  used_by:
+  - ultimaker
+  downloads:
+  - https://github.com/Ultimaker/Cura/releases
+  sources:
+  - id: wp-cura
+    title: 'Wikipedia: Cura'
+    url: https://en.wikipedia.org/wiki/Cura_(software)
+    kind: encyclopedia
+  - id: t-cura
+    title: Ultimaker/Cura releases (list fetched 2026-12-25)
+    url: https://github.com/Ultimaker/Cura/releases
+    kind: release list
+    date: '2026-12-25'
+- id: cura-lulzbot
+  name: Cura LulzBot Edition
+  maker: Aleph Objects, then FAME 3D (LulzBot)
+  kind: slicer
+  based_on: cura-legacy
+  based_on_note: The alephobjects repository is forked from daid/LegacyCura. Later CuraLE is a fork of UltiMaker Cura.
+  first_release:
+    value: 2014-10
+    source: lulz
+  last_release:
+    value: '2025-07-15'
+    version: 4.13.17
+    source: museum-sw
+  state: dormant
+  licence: AGPL-3.0 (early), LGPL-3.0 (later)
+  open: 'yes'
+  summary: LulzBot's own version of Cura with settings for its printers. It was shipped with the Mini and TAZ.
+  milestones:
+  - date: 2014-10
+    version: '14.09'
+    what: First installer in the LulzBot file lists (file date).
+    source: lulz
+  - date: '2025-07-15'
+    version: 4.13.17
+    what: Last commit when the museum checked.
+    source: museum-sw
+  repo: https://github.com/lulzbot3d/CuraLE
+  our_copy: CuraLE
+  used_by:
+  - lulzbot
+  downloads:
+  - https://github.com/printermuseum/lulzbot
+  - https://gitlab.com/lulzbot3d/cura-le/cura-lulzbot
+  sources:
+  - id: ale
+    title: alephobjects/Cura on GitHub
+    url: https://github.com/alephobjects/Cura
+    kind: readme
+  - id: le
+    title: lulzbot3d/CuraLE on GitHub
+    url: https://github.com/lulzbot3d/CuraLE
+    kind: readme
+  - id: lulz
+    title: Printer Museum LulzBot mirror, file lists with dates
+    url: https://github.com/printermuseum/lulzbot/tree/main/manifests
+    kind: file list
+    date: '2026-12-23'
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: curabydagoma
+  name: Cura by Dagoma
+  maker: Dagoma
+  kind: slicer
+  based_on: cura-legacy
+  based_on_note: 'Readme: forked from Legacy Cura.'
+  state: dormant
+  licence: not stated
+  open: 'yes'
+  summary: Dagoma's version of Cura for its printers.
+  milestones:
+  - date: '2024-04-10'
+    what: Last activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/dagoma3d/CuraByDagoma
+  our_copy: CuraByDagoma
+  used_by:
+  - dagoma
+  sources:
+  - id: dag
+    title: dagoma3d/CuraByDagoma on GitHub
+    url: https://github.com/dagoma3d/CuraByDagoma
+    kind: readme
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: cura-smartavionics
+  name: Cura (smartavionics build)
+  maker: smartavionics
+  kind: slicer
+  based_on: cura
+  based_on_note: GitHub fork of Ultimaker/Cura.
+  state: dormant
+  licence: LGPL-3.0
+  open: 'yes'
+  summary: A long-running personal version of Cura.
+  milestones:
+  - date: '2025-06-22'
+    what: Last activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/smartavionics/Cura
+  our_copy: smartavionics-Cura
+  sources:
+  - id: smav
+    title: smartavionics/Cura on GitHub
+    url: https://github.com/smartavionics/Cura
+    kind: readme
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: bcn3d-stratos
+  name: BCN3D Stratos
+  maker: BCN3D
+  kind: slicer
+  based_on: cura
+  based_on_note: Built on Uranium with Cura files; no fork label.
+  state: active
+  licence: LGPL-3.0
+  open: 'yes'
+  summary: BCN3D's slicer for its printers, built on Cura.
+  milestones:
+  - date: '2026-11-06'
+    what: Latest activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/BCN3D/Stratos
+  our_copy: Stratos
+  used_by:
+  - bcn3d
+  sources:
+  - id: strat
+    title: BCN3D/Stratos on GitHub
+    url: https://github.com/BCN3D/Stratos
+    kind: readme
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: luban
+  name: Snapmaker Luban
+  maker: Snapmaker
+  kind: slicer
+  based_on_note: Own interface; slices with LunarSlicer.
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: Snapmaker's program for its machines.
+  repo: https://github.com/Snapmaker/Luban
+  our_copy: Luban
+  used_by:
+  - snapmaker
+  downloads:
+  - https://github.com/Snapmaker/Luban
+  sources:
+  - id: lub
+    title: Snapmaker/Luban on GitHub
+    url: https://github.com/Snapmaker/Luban
+    kind: readme
+- id: kiri-moto
+  name: Kiri:Moto
+  maker: GridSpace
+  kind: slicer
+  based_on_note: Own code.
+  first_release:
+    value: '2013'
+    source: kiri-doc
+  last_release:
+    value: '2026-08-16'
+    version: 4.7.3
+    source: t-kiri
+  state: active
+  licence: MIT
+  open: 'yes'
+  summary: A slicer that runs in the web browser. It also makes toolpaths for CNC mills and laser cutters.
+  milestones:
+  - date: '2024-06-21'
+    version: 4.0.0
+    what: Release on GitHub.
+    source: t-kiri
+  - date: '2026-05-25'
+    version: 4.7.0
+    what: Release on GitHub.
+    source: t-kiri
+  repo: https://github.com/GridSpace/grid-apps
+  our_copy: grid-apps
+  versions: 63
+  downloads:
+  - https://grid.space/kiri/
+  - https://github.com/GridSpace/grid-apps/releases
+  sources:
+  - id: r-grid
+    title: GridSpace/grid-apps readme
+    url: https://raw.githubusercontent.com/GridSpace/grid-apps/master/readme.md
+    kind: readme
+  - id: kiri-doc
+    title: Kiri:Moto documentation
+    url: https://docs.grid.space/kiri-moto/
+    kind: maker page
+  - id: t-kiri
+    title: GridSpace/grid-apps releases (list fetched 2026-12-25)
+    url: https://github.com/GridSpace/grid-apps/releases
+    kind: release list
+    date: '2026-12-25'
+- id: matterslice
+  name: MatterSlice
+  maker: MatterHackers
+  kind: slicer
+  based_on: curaengine
+  based_on_note: 'Readme: a C# port of CuraEngine.'
+  licence: not stated in the readme
+  open: 'yes'
+  summary: The slicing engine inside MatterControl, rewritten in C# from CuraEngine.
+  repo: https://github.com/MatterHackers/MatterSlice
+  our_copy: MatterSlice
+  used_by:
+  - matterhackers
+  downloads:
+  - https://github.com/MatterHackers/MatterSlice
+  sources:
+  - id: r-ms
+    title: MatterHackers/MatterSlice readme
+    url: https://raw.githubusercontent.com/MatterHackers/MatterSlice/master/README.md
+    kind: readme
+- id: mattercontrol
+  name: MatterControl
+  maker: MatterHackers
+  kind: host
+  based_on_note: Own code. Bundled other slicing engines and MatterSlice.
+  first_release:
+    value: '2013-10-17'
+    source: wiki-mc
+  last_release:
+    value: '2021-05-14'
+    version: Release/11012 (latest tag listed)
+    source: mc-tags
+  state: dormant
+  licence: BSD-2-Clause
+  open: 'yes'
+  summary: Printer control, print queue and slicing in one program. Later versions added design tools.
+  milestones:
+  - date: '2015-12-18'
+    version: '1.0'
+    what: 1.0 announcement page; text creator, macros, code on GitHub. The page date may be a site move.
+    source: mc-10
+  repo: https://github.com/MatterHackers/MatterControl
+  our_copy: MatterControl
+  used_by:
+  - matterhackers
+  downloads:
+  - https://www.matterhackers.com/store/l/mattercontrol/sk/MKZGTDW6
+  sources:
+  - id: r-mc
+    title: MatterHackers/MatterControl on GitHub
+    url: https://github.com/MatterHackers/MatterControl
+    kind: readme
+  - id: wiki-mc
+    title: 'RepRap wiki: MatterControl (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2013-10-17'
+  - id: mc-tags
+    title: MatterControl tags (first page)
+    url: https://github.com/MatterHackers/MatterControl/tags
+    kind: tags
+  - id: mc-10
+    title: MatterControl 1.0 released
+    url: https://www.matterhackers.com/news/mattercontrol-1-0-release!
+    kind: maker news
+    date: '2015-12-18'
+  - id: mc-store
+    title: MatterControl store page
+    url: https://www.matterhackers.com/store/l/mattercontrol/sk/MKZGTDW6
+    kind: maker page
+- id: ideamaker
+  name: ideaMaker
+  maker: Raise3D
+  kind: slicer
+  based_on_note: No parent stated.
+  last_release:
+    value: '2026-12-15'
+    version: 5.6.1
+    source: im-rn
+  state: active
+  licence: Proprietary, free of charge
+  open: 'no'
+  summary: Raise3D's free closed slicer. It handles filament, resin and powder machines in recent versions.
+  milestones:
+  - date: '2016-01-03'
+    version: 2.0.4
+    what: Earliest entry in the release notes list.
+    source: im-rn
+  - date: '2017-10-23'
+    version: 3.0.0
+    what: New major version.
+    source: im-rn
+  - date: '2020-10-14'
+    version: 4.0.0 beta
+    what: New major version.
+    source: im-rn
+  - date: '2024-03-27'
+    version: 5.0.5
+    what: Start of 5.x.
+    source: im-rn
+  - date: '2026-11-17'
+    version: 5.6.0
+    what: Per-material templates and a smaller G-code format.
+    source: im-rn
+  used_by:
+  - raise3d
+  downloads:
+  - https://www.raise3d.com/download/ideamaker-all-versions/
+  sources:
+  - id: im-all
+    title: ideaMaker all versions
+    url: https://www.raise3d.com/download/ideamaker-all-versions/
+    kind: maker page
+  - id: im-tou
+    title: Raise3D terms of use
+    url: https://www.raise3d.com/legal/terms-of-use/
+    kind: licence
+  - id: im-rn
+    title: ideaMaker release notes list
+    url: https://www.raise3d.com/?p=40584
+    kind: maker page
+    date: '2026-12-15'
+- id: craftware
+  name: CraftWare
+  maker: Craftunique (now Craftbot)
+  kind: slicer
+  based_on_note: Written from scratch (RepRap wiki).
+  first_release:
+    value: 2014-07
+    source: wiki-cw
+  state: ended
+  licence: Proprietary, free of charge
+  open: 'no'
+  summary: A closed slicer with supports placed by hand and a G-code viewer. It was made for the CraftBot and worked with
+    other printers. Craftbot stopped work on it in 2021.
+  milestones:
+  - date: '2014-07-08'
+    what: RepRap wiki page describes it.
+    source: wiki-cw
+  - date: '2021'
+    what: Work on the original CraftWare stops.
+    source: cb-leg
+  used_by:
+  - craftunique
+  downloads:
+  - https://craftbot.com/craftware/legacy
+  sources:
+  - id: wiki-cw
+    title: 'RepRap wiki: CraftWare (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2014-07-08'
+  - id: cb-leg
+    title: CraftWare Legacy page
+    url: https://craftbot.com/craftware/legacy
+    kind: maker page
+- id: craftware-pro
+  name: CraftWare Pro
+  maker: Craftbot
+  kind: slicer
+  based_on: craftware
+  based_on_note: Successor named by Craftbot.
+  first_release:
+    value: '2021-04-22'
+    source: cb-pro
+  last_release:
+    value: '2023-02-16'
+    version: 1.2.1
+    source: cb-pro
+  state: dormant
+  licence: Proprietary; free and paid tiers
+  open: 'no'
+  summary: The successor to CraftWare, with paid tiers.
+  milestones:
+  - date: '2021-04-22'
+    version: 1.0.0.118
+    what: First public release.
+    source: cb-pro
+  - date: '2021-10-08'
+    version: 1.1.0
+    what: New minor version.
+    source: cb-pro
+  used_by:
+  - craftunique
+  downloads:
+  - https://craftbot.com/craftware
+  sources:
+  - id: cb-pro
+    title: CraftWare Pro page
+    url: https://craftbot.com/craftware
+    kind: maker page
+- id: simplify3d
+  name: Simplify3D
+  maker: Simplify3D (Cincinnati)
+  kind: slicer
+  based_on_note: No parent stated.
+  first_release:
+    value: '2013'
+    source: s3d-30
+  last_release:
+    value: '2026-11-17'
+    version: '6.0'
+    source: s3d-6
+  state: active
+  licence: Proprietary, paid
+  open: 'no'
+  summary: A paid slicer for many makes of printer. It was known for hand-placed supports and settings per part of a print.
+    The museum keeps no copies.
+  milestones:
+  - date: '2015-06-23'
+    version: '3.0'
+    what: New interface and profile system.
+    source: s3d-30
+  - date: '2026-11-17'
+    version: '6.0'
+    what: New support system.
+    source: s3d-6
+  sources:
+  - id: s3d-feat
+    title: Simplify3D features page
+    url: https://www.simplify3d.com/products/simplify3d-software/features/
+    kind: maker page
+  - id: s3d-30
+    title: Simplify3D announces version 3.0
+    url: https://www.simplify3d.com/simplify3d-announces-version-3-0-of-universal-3d-printing-software/
+    kind: maker news
+    date: '2015-06-23'
+  - id: s3d-6
+    title: '3D Printing Industry: Simplify3D 6.0'
+    url: https://3dprintingindustry.com/news/simplify3d-6-0-can-cut-support-material-and-print-time-by-half-257398/
+    kind: news
+  - id: s3d-rn
+    title: Simplify3D release notes (no dates)
+    url: https://simplify3d.com/products/simplify3d-software/release-notes/
+    kind: maker page
+- id: repetier-host
+  name: Repetier-Host
+  maker: repetier (Hot-World)
+  kind: host
+  based_on_note: Own code. Calls Slic3r, Skeinforge, PrusaSlicer or CuraEngine.
+  first_release:
+    value: '2011-09-24'
+    source: wiki-hist
+  licence: Apache-2.0 to 0.91, closed after
+  open: partial
+  summary: Printer control with a plate layout and G-code editor. It bundles slicers. The old source is gone from the maker's
+    GitHub.
+  milestones:
+  - date: '2011-10-02'
+    version: '0.26'
+    what: Old source copy, which used Skeinforge.
+    source: museum-sw
+  - date: '2015-10-23'
+    version: after 0.91
+    what: RepRap wiki records it as closed source.
+    source: wiki-rh
+  repo: https://github.com/InlineTwin/Repetier-Host
+  our_copy: Repetier-Host
+  downloads:
+  - https://www.repetier.com/
+  sources:
+  - id: rh-it
+    title: InlineTwin/Repetier-Host on GitHub
+    url: https://github.com/InlineTwin/Repetier-Host
+    kind: readme
+  - id: rs
+    title: Repetier-Server home page
+    url: https://www.repetier-server.com/
+    kind: maker page
+  - id: wiki-rh
+    title: 'RepRap wiki: Repetier-Host (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2015-10-23'
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+  - id: wiki-hist
+    title: 'RepRap wiki full history, dump of 2025-06-12 (museum copy): earliest revision naming the program'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki history
+    date: '2025-06-12'
+  - id: wp-rh
+    title: 'Wikipedia: Repetier-Host'
+    url: https://en.wikipedia.org/wiki/Repetier-Host
+    kind: encyclopedia
+    date: '2026-11-28'
+- id: printrun
+  name: Printrun (Pronterface, Pronsole)
+  maker: Kliment Yanev and contributors
+  kind: host
+  based_on_note: Own code.
+  first_release:
+    value: '2011-06-13'
+    source: wiki-prun
+  last_release:
+    value: '2024-10-20'
+    version: 2.2.0
+    source: prun-t
+  state: dormant
+  licence: GPL-3.0 or later
+  open: 'yes'
+  summary: A small set of Python programs that send G-code to a printer. Pronterface is the window version. It was often
+    paired with Skeinforge or Slic3r.
+  milestones:
+  - date: '2013-06-03'
+    version: '20130604'
+    what: Tagged release.
+    source: prun-t
+  - date: '2023-03-15'
+    version: 2.0.0
+    what: Version 2.
+    source: prun-t
+  repo: https://github.com/kliment/Printrun
+  our_copy: Printrun
+  downloads:
+  - https://github.com/kliment/Printrun
+  sources:
+  - id: prun
+    title: kliment/Printrun on GitHub
+    url: https://github.com/kliment/Printrun
+    kind: readme
+  - id: wiki-prun
+    title: 'RepRap wiki: Printrun (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2011-06-13'
+  - id: prun-t
+    title: Printrun tags
+    url: https://github.com/kliment/Printrun/tags
+    kind: tags
+- id: replicatorg
+  name: ReplicatorG
+  maker: Zach Smith, Marius Kintel, Adam Mayer, Far McKon and others
+  kind: host
+  based_on_note: Forked from the Arduino program in August 2008.
+  first_release:
+    value: '2008-08-29'
+    source: repg-gc
+  last_release:
+    value: '2012-11-09'
+    version: '0040'
+    source: repg-gc
+  state: ended
+  licence: GPL-2.0
+  open: 'yes'
+  summary: Printer control for MakerBot and RepRap machines. It included Skeinforge to slice. MakerWare replaced it for
+    MakerBot printers.
+  milestones:
+  - date: 2008-08
+    what: Forked from Arduino.
+    source: repg
+  - date: '2008-08-29'
+    version: '0001'
+    what: First download.
+    source: repg-gc
+  - date: '2012-03-12'
+    version: '0034'
+    what: Tagged release.
+    source: repg-gc
+  repo: https://github.com/makerbot/ReplicatorG
+  our_copy: ReplicatorG
+  used_by:
+  - makerbot
+  downloads:
+  - https://code.google.com/archive/p/replicatorg/downloads
+  sources:
+  - id: repg
+    title: makerbot/ReplicatorG on GitHub
+    url: https://github.com/makerbot/ReplicatorG
+    kind: readme
+  - id: wiki-repg
+    title: 'RepRap wiki: ReplicatorG (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+    date: '2015-08-30'
+  - id: repg-gc
+    title: ReplicatorG downloads, Google Code archive (file data)
+    url: https://www.googleapis.com/storage/v1/b/google-code-archive/o/v2%2Fcode.google.com%2Freplicatorg%2Fdownloads-page-1.json?alt=media
+    kind: archive
+- id: miracle-grue
+  name: Miracle Grue
+  maker: MakerBot
+  kind: slicer
+  based_on_note: New C++ engine meant to supplement Skeinforge.
+  state: ended
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: MakerBot's own slicing engine, used in MakerWare.
+  repo: https://github.com/makerbot/Miracle-Grue
+  our_copy: Miracle-Grue
+  used_by:
+  - makerbot
+  downloads:
+  - https://github.com/makerbot/Miracle-Grue
+  sources:
+  - id: mg
+    title: makerbot/Miracle-Grue on GitHub
+    url: https://github.com/makerbot/Miracle-Grue
+    kind: readme
+- id: makerware
+  name: MakerWare / MakerBot Desktop
+  maker: MakerBot
+  kind: slicer
+  based_on: replicatorg
+  based_on_note: Successor, not shared code.
+  first_release:
+    value: '2012-09-20'
+    source: mw-3dpi
+  last_release:
+    value: '2022-12-18'
+    version: end of support
+    source: um-eol
+  state: ended
+  licence: Proprietary (engine open)
+  open: partial
+  summary: MakerBot's own print program, launched with the Replicator 2. It was renamed MakerBot Desktop.
+  milestones:
+  - date: '2012-09-20'
+    version: MakerWare
+    what: Launched with the Replicator 2.
+    source: mw-3dpi
+  - date: '2014-11-01'
+    version: Desktop 3.3
+    what: Print history added.
+    source: mb-d33
+  - date: '2022-12-18'
+    what: Support ends.
+    source: um-eol
+  used_by:
+  - makerbot
+  sources:
+  - id: mw-3dpi
+    title: '3D Printing Industry: MakerBot unveils Replicator 2'
+    url: https://3dprintingindustry.com/2012/09/20/makerbot-unveils-the-latest-3d-printer-replicator-2/
+    kind: news
+    date: '2012-09-20'
+  - id: um-eol
+    title: UltiMaker end-of-life table
+    url: https://support.ultimaker.com/articles/Knowledge/1667412437656
+    kind: maker page
+  - id: mb-d33
+    title: '3DPrint.com: MakerBot Desktop 3.3'
+    url: https://3dprint.com/22432/makerbot-desktop-3-3-history/
+    kind: news
+    date: '2014-11-01'
+- id: makerbot-print
+  name: MakerBot Print and CloudPrint
+  maker: MakerBot
+  kind: slicer
+  based_on_note: Separate from MakerBot Desktop.
+  last_release:
+    value: '2025-10-01'
+    version: CloudPrint end of support
+    source: um-eol
+  state: ended
+  licence: Proprietary
+  open: 'no'
+  summary: MakerBot's later desktop and browser print programs.
+  milestones:
+  - date: '2022-03-01'
+    version: 4.10.1
+    what: MakerBot Print support ends.
+    source: mb-print
+  - date: '2025-10-01'
+    version: CloudPrint
+    what: CloudPrint support ends.
+    source: um-eol
+  used_by:
+  - makerbot
+  downloads:
+  - https://www.makerbot.com/makerbot-print/
+  sources:
+  - id: um-eol
+    title: UltiMaker end-of-life table
+    url: https://support.ultimaker.com/articles/Knowledge/1667412437656
+    kind: maker page
+  - id: mb-print
+    title: MakerBot Print page
+    url: https://www.makerbot.com/makerbot-print/
+    kind: maker page
+- id: slicer-for-fusion
+  name: Slicer for Fusion 360
+  maker: Autodesk
+  kind: slicer
+  based_on_note: Successor to 123D Make.
+  first_release:
+    value: 2017-02
+    source: mz-fus
+  state: dormant
+  licence: Proprietary, free of charge
+  open: 'no'
+  summary: Cuts a model into flat parts for laser, router or mill. It is not a 3D printing slicer. Autodesk retired it;
+    the retirement page refused our request.
+  milestones:
+  - date: '2017-02-17'
+    what: Added to Fusion 360 after the 123D apps ended.
+    source: mz-fus
+  sources:
+  - id: mz-fus
+    title: 'Make: Autodesk adds a slicer to Fusion 360'
+    url: https://makezine.com/2017/02/17/autodesk-adds-slicer-fusion-360
+    kind: news
+    date: '2017-02-17'
+- id: icesl
+  name: IceSL
+  maker: MFX team (Inria, Université de Lorraine, CNRS)
+  kind: slicer
+  based_on_note: Own code.
+  first_release:
+    value: '2012'
+    source: ice-3dn
+  last_release:
+    value: '2025-07-10'
+    version: 2.5.4-beta5
+    source: ice-log
+  state: dormant
+  licence: Proprietary, free (own licence)
+  open: 'no'
+  summary: A research slicer that also models shapes with Lua scripts. It has variable infill and curved slicing.
+  milestones:
+  - date: '2024-05-15'
+    version: 2.5.3
+    what: Python bindings and a new infill.
+    source: ice-log
+  - date: '2024-11-08'
+    version: 2.5.4-beta1
+    what: Curved slicing and scarf joints.
+    source: ice-log
+  repo: https://github.com/icesl/icesl-builds
+  downloads:
+  - https://github.com/icesl/icesl-builds
+  sources:
+  - id: ice-dl
+    title: IceSL download page
+    url: https://icesl.github.io/icesl-website/download/
+    kind: maker page
+  - id: ice-3dn
+    title: '3DNatives: the IceSL slicer'
+    url: https://www.3dnatives.com/en/all-you-need-to-know-about-the-slicer-icesl-240520244/
+    kind: news
+  - id: ice-log
+    title: IceSL changelog
+    url: https://icesl.github.io/icesl-website/assets/other/changelog.txt
+    kind: changelog
+    date: '2025-07-10'
+- id: pathio
+  name: Pathio
+  maker: Developers sponsored by E3D
+  kind: slicer
+  based_on_note: Own engine.
+  first_release:
+    value: '2019'
+    source: had-path
+  state: dormant
+  summary: A beta slicer that worked on the 3D shape instead of flat layers, for truer wall thickness. No later release
+    was found.
+  milestones:
+  - date: '2019-02-24'
+    version: beta
+    what: Reported by Hackaday.
+    source: had-path
+  used_by:
+  - e3d
+  sources:
+  - id: had-path
+    title: 'Hackaday: Pathio tag page'
+    url: https://hackaday.com/tag/pathio/
+    kind: news
+    date: '2019-02-24'
+- id: mandoline
+  name: Mandoline Py
+  maker: revarbat
+  kind: slicer
+  based_on_note: Own code on the Clipper library.
+  licence: BSD-2-Clause
+  open: 'yes'
+  summary: A small slicer written in Python.
+  repo: https://github.com/revarbat/mandoline-py
+  our_copy: mandoline-py
+  downloads:
+  - https://github.com/revarbat/mandoline-py
+  sources:
+  - id: mand
+    title: revarbat/mandoline-py on GitHub
+    url: https://github.com/revarbat/mandoline-py
+    kind: readme
+- id: hslice
+  name: HSlice
+  maker: Catherine Moresco, Noah Halford, later Julia Longtin
+  kind: slicer
+  based_on_note: Own code; accepts Cura setting names.
+  state: active
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A slicer written in Haskell.
+  milestones:
+  - date: '2026-03-31'
+    what: Latest activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/Haskell-Things/HSlice
+  our_copy: HSlice
+  downloads:
+  - https://github.com/Haskell-Things/HSlice
+  sources:
+  - id: hsl
+    title: Haskell-Things/HSlice on GitHub
+    url: https://github.com/Haskell-Things/HSlice
+    kind: readme
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: gsslicer
+  name: gsSlicer
+  maker: gradientspace
+  kind: slicer
+  state: dormant
+  licence: MIT
+  open: 'yes'
+  summary: A slicer library in C#.
+  milestones:
+  - date: '2019-11-03'
+    what: Last activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/gradientspace/gsSlicer
+  our_copy: gsSlicer
+  sources:
+  - id: gss
+    title: gradientspace/gsSlicer on GitHub
+    url: https://github.com/gradientspace/gsSlicer
+    kind: repository
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: chitubox
+  name: CHITUBOX
+  maker: CBD-Tech
+  kind: resin-slicer
+  first_release:
+    value: '2017'
+    source: ct-3dn
+  licence: Proprietary; free and Pro
+  open: 'no'
+  summary: A closed slicer for resin printers.
+  milestones:
+  - date: '2017'
+    what: Launched.
+    source: ct-3dn
+  sources:
+  - id: ct-3dn
+    title: '3DNatives: ChiTuBox'
+    url: https://www.3dnatives.com/en/chitubox-the-slicer-for-resin-3d-printing-030120215/
+    kind: news
+    date: '2022-01-03'
+- id: lychee
+  name: Lychee Slicer
+  maker: Mango 3D (now Lychee)
+  kind: resin-slicer
+  state: active
+  licence: Proprietary; free and paid
+  open: 'no'
+  summary: A closed slicer for resin printers that also handles filament printers.
+  downloads:
+  - https://lychee.co/
+  sources:
+  - id: ly-fh
+    title: 'Flathub: Lychee Slicer (community package)'
+    url: https://flathub.org/apps/io.mango3d.LycheeSlicer
+    kind: package page
+  - id: ly-home
+    title: Lychee home page
+    url: https://lychee.co/?p=772
+    kind: maker page
+- id: uvtools
+  name: UVtools
+  maker: sn4k3
+  kind: resin-slicer
+  based_on_note: A tool for sliced resin files rather than a slicer.
+  last_release:
+    value: '2026-12-24'
+    version: 7.2.4
+    source: uvt-t
+  state: active
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: Opens, checks, repairs and converts resin print files. It adds calibration tests.
+  repo: https://github.com/sn4k3/UVtools
+  our_copy: UVtools
+  downloads:
+  - https://github.com/sn4k3/UVtools/releases
+  sources:
+  - id: uvt
+    title: sn4k3/UVtools on GitHub
+    url: https://github.com/sn4k3/UVtools
+    kind: readme
+  - id: uvt-t
+    title: UVtools tags
+    url: https://github.com/sn4k3/UVtools/tags?after=v1.0.0.3
+    kind: tags
+- id: mslicer
+  name: mslicer
+  maker: connorslade
+  kind: resin-slicer
+  state: active
+  licence: GPL-3.0
+  open: 'yes'
+  summary: An open slicer for resin printers, written in Rust.
+  milestones:
+  - date: '2026-12-23'
+    what: Latest activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/connorslade/mslicer
+  our_copy: mslicer
+  downloads:
+  - https://github.com/connorslade/mslicer
+  sources:
+  - id: msl
+    title: connorslade/mslicer on GitHub
+    url: https://github.com/connorslade/mslicer
+    kind: readme
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: flashprint
+  name: FlashPrint
+  maker: FlashForge
+  kind: slicer
+  based_on_note: Parent not stated.
+  licence: Proprietary
+  open: 'no'
+  summary: FlashForge's closed slicer for its printers.
+  used_by:
+  - flashforge
+  downloads:
+  - https://flashforge.com/blogs/download-center/software
+  sources:
+  - id: fp-dl
+    title: FlashForge software downloads
+    url: https://flashforge.com/blogs/download-center/software
+    kind: maker page
+- id: z-suite
+  name: Z-SUITE
+  maker: Zortrax
+  kind: slicer
+  licence: Proprietary
+  open: 'no'
+  summary: Zortrax's slicer for its printers. A version 3 beta is offered on the maker's page.
+  milestones:
+  - date: '2015-09-21'
+    version: 1.2.0
+    what: Model library added.
+    source: zs-15
+  used_by:
+  - zortrax
+  downloads:
+  - https://zortrax.com/software/
+  sources:
+  - id: zs-page
+    title: Zortrax software page
+    url: https://zortrax.com/software/
+    kind: maker page
+  - id: zs-15
+    title: '3DPrint.com: Zortrax software'
+    url: https://3dprint.com/96776/zortrax-software-and-contest/
+    kind: news
+    date: '2015-09-21'
+- id: up-studio
+  name: UP Studio
+  maker: Tiertime
+  kind: slicer
+  licence: Proprietary
+  open: 'no'
+  summary: Tiertime's program for UP printers. 
+  used_by:
+  - tiertime
+  sources:
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+- id: tinkerine-suite
+  name: Tinkerine Suite
+  maker: Tinkerine
+  kind: slicer
+  state: ended
+  summary: Tinkerine's program for its Ditto and Litto printers. Tinkerine Cloud replaced it.
+  milestones:
+  - date: '2016-02-23'
+    version: '2.0'
+    what: Released with new Ditto Pro firmware.
+    source: tk-20
+  used_by:
+  - tinkerine
+  downloads:
+  - https://tinkerine.com/tinkerine-cloud
+  sources:
+  - id: tk-page
+    title: Tinkerine Cloud page
+    url: https://tinkerine.com/tinkerine-cloud
+    kind: maker page
+  - id: tk-20
+    title: '3DPrint.com: Tinkerine Suite 2.0'
+    url: https://3dprint.com/121060/tinkerine-suite-v-2-0/
+    kind: news
+    date: '2016-02-23'
+- id: 3dprinteros
+  name: 3DPrinterOS
+  maker: 3DPrinterOS
+  kind: host
+  state: active
+  licence: Proprietary service
+  open: 'no'
+  summary: A browser service that slices and runs printers.
+  milestones:
+  - date: 2024-08
+    what: PrusaSlicer added to the service.
+    source: wp-ps
+  sources:
+  - id: wp-ps
+    title: 'Wikipedia: PrusaSlicer'
+    url: https://en.wikipedia.org/wiki/PrusaSlicer
+    kind: encyclopedia
+- id: astroprint
+  name: AstroPrint / AstroBox
+  maker: AstroPrint (from 3DaGoGo)
+  kind: host
+  based_on_note: AstroBox is open source; the cloud is not.
+  first_release:
+    value: 2014-05
+    source: wp-ap
+  licence: AGPL-3.0 (AstroBox)
+  open: partial
+  summary: A small box and web service that let a printer be run over Wi-Fi and slice in the cloud.
+  milestones:
+  - date: 2014-05
+    version: AstroBox
+    what: Funded on Kickstarter.
+    source: wp-ap
+  - date: 2017-05
+    version: AstroBox Touch
+    what: Touch screen version and apps.
+    source: wp-ap
+  repo: https://github.com/AstroPrint/AstroBox
+  our_copy: AstroBox
+  downloads:
+  - https://github.com/AstroPrint/AstroBox
+  sources:
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+  - id: wp-ap
+    title: 'Wikipedia: AstroPrint'
+    url: https://en.wikipedia.org/wiki/AstroPrint
+    kind: encyclopedia
+- id: octoprint
+  name: OctoPrint
+  maker: Gina Häusge and contributors
+  kind: host
+  first_release:
+    value: '2012'
+    source: wp-op
+  state: active
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A web page that runs a printer from a small computer.
+  repo: https://github.com/OctoPrint/OctoPrint
+  our_copy: OctoPrint
+  sources:
+  - id: wp-op
+    title: 'Wikipedia: OctoPrint'
+    url: https://en.wikipedia.org/wiki/OctoPrint
+    kind: encyclopedia
+    date: '2026-11-28'
+- id: repsnapper
+  name: RepSnapper
+  maker: Kulitorum and others
+  kind: host
+  based_on_note: Own code.
+  first_release:
+    value: '2010-02-19'
+    source: wiki-hist
+  state: dormant
+  licence: not stated
+  open: 'yes'
+  summary: An early program that both sliced and ran RepRap printers.
+  milestones:
+  - date: '2022-02-20'
+    what: Last activity when the museum checked.
+    source: museum-sw
+  repo: https://github.com/timschmidt/repsnapper
+  our_copy: repsnapper
+  downloads:
+  - https://github.com/timschmidt/repsnapper
+  sources:
+  - id: wiki-cam
+    title: 'RepRap wiki: CAM Toolchains (museum copy)'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki
+  - id: museum-sw
+    title: 'Printer Museum: docs/software-sources.md (checked 2026-12-24)'
+    url: https://github.com/printermuseum/archives/blob/main/docs/software-sources.md
+    kind: museum research
+    date: '2026-12-24'
+  - id: wiki-hist
+    title: 'RepRap wiki full history, dump of 2025-06-12 (museum copy): earliest revision naming the program'
+    url: https://github.com/printermuseum/reprap-wiki
+    kind: wiki history
+    date: '2025-06-12'

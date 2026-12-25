@@ -1,0 +1,131 @@
+id: dimension-1200es
+brand: stratasys
+name: Dimension BST 1200es and SST 1200es
+summary: The largest Dimension, announced in February 2008, with a 254 × 254 × 305 mm build space in ABSplus. It
+  was sold with breakaway (BST) or soluble (SST) supports.
+released:
+  value: 2008-02
+  display: February 2008
+  confidence: sourced
+  sources:
+  - pr-1200es
+discontinued:
+  value: 2017-02
+  display: February 2017 (end of sale)
+  confidence: sourced
+  sources:
+  - lifecycle
+  - eos
+  note: The Stratasys page gives the date as 2/29/2017. 2017 had no 29 February. A Stratasys notice, as posted to
+    a Google group, gives 29 February 2024 as the end of service.
+price:
+  value: 26000
+  display: US$26,000 (BST), US$34,900 (SST) at launch; later US$18,900 and US$32,900
+  unit: USD
+  confidence: sourced
+  sources:
+  - pr-1200es
+  - eng-price
+  note: The price-cut notice gives the old BST price as US$26,900.
+variants:
+- id: bst
+  name: BST 1200es
+  differences: Breakaway supports
+  sources:
+  - pr-1200es
+- id: sst
+  name: SST 1200es
+  differences: Soluble supports
+  sources:
+  - pr-1200es
+- id: '1200'
+  name: Dimension 1200
+  differences: The earlier model without “es”. Stratasys sold an upgrade to 1200es for US$5,000.
+  sources:
+  - pr-1200es
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The head moves over a platen that steps down (the manual speaks of a Z stage platen).
+flags:
+  open_hardware: none
+specs:
+  build_volume:
+    value:
+      x: 254
+      y: 254
+      z: 305
+    display: 254 × 254 × 305 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - dim-1200
+    - d12-guide
+  layer_height:
+    value: 0.254
+    display: 0.254 or 0.33 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - dim-1200
+    note: The archived page prints .245 mm (.010 in); .010 in is 0.254 mm.
+  weight:
+    value: 148
+    display: 148 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - d12-guide
+    - dim-1200
+  footprint:
+    value: 838 × 737 × 1143 mm
+    confidence: sourced
+    sources:
+    - dim-1200
+  filament:
+    confidence: needs-source
+    note: The filament comes in Stratasys cartridges or spools. The diameter was not on the pages read.
+  connectivity:
+    value: Ethernet TCP/IP
+    confidence: sourced
+    sources:
+    - dim-1200
+workflow:
+- step: Slicer
+  text: CatalystEX (or the older Catalyst) sliced STL files into CMB files and sent them over the network. GrabCAD
+    Print can still prepare jobs, but Stratasys no longer supports these printers there.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: pr-1200es
+  title: 'Stratasys: the Dimension 1200es Series'
+  url: https://investors.stratasys.com/news-events/press-releases/detail/133/x
+  kind: manufacturer
+  date: '2008-02-26'
+  note: Read 2026-12-25.
+- id: lifecycle
+  title: 'Stratasys support: Product Life Cycle Classification'
+  url: https://support.stratasys.com/en/Resources/Product-Life-Cycle-Classification
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: eos
+  title: Stratasys end of service notice, as posted to a Google group
+  url: https://groups.google.com/g/3d-printing-tips--tricks/c/k1GcSFMapgQ
+  kind: community
+  note: Read 2026-12-25.
+- id: eng-price
+  title: 'Engineering.com: Dimension reduces prices for Elite and 1200es'
+  url: https://www.engineering.com/dimension-reduces-prices-for-elite-and-1200es-series-3d-printers/
+  kind: review
+  note: Read 2026-12-25.
+- id: dim-1200
+  title: 'dimensionprinting.com: Dimension 1200es specifications (archived)'
+  url: https://web.archive.org/web/20080518210829/http://dimensionprinting.com:80/3d-printers/printing-productspecs1200series.aspx
+  kind: manufacturer
+  date: '2008-05-18'
+  note: Read 2026-12-25.
+- id: d12-guide
+  title: 'Stratasys: Dimension BST/SST 1200es user guide'
+  url: https://support.stratasys.com/-/preview-pdf/public1/fdm-technical-resources/printers/dimension-1200-and-1200es/user-guide---en---dimension-1200es-and-1200.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.

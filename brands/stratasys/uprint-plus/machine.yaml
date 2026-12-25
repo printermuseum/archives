@@ -1,0 +1,74 @@
+id: uprint-plus
+brand: stratasys
+name: uPrint Plus
+summary: 'A larger uPrint from early 2010, at US$19,900: 203 × 203 × 152 mm, two layer heights and more ABSplus
+  colours.'
+released:
+  confidence: needs-source
+  note: The review calls it new and gives no date. Search results point to Stratasys’s annual report for January
+    2010, which was not opened.
+price:
+  value: 19900
+  display: US$19,900
+  unit: USD
+  confidence: sourced
+  sources:
+  - de247-plus
+successor: uprint-se-plus
+process: filament
+kinematics: cartesian-bed-z
+kinematics_note: The head moves over a platen that steps down (the manual speaks of a Z stage platen).
+flags:
+  open_hardware: none
+specs:
+  filament:
+    confidence: needs-source
+    note: The filament comes in Stratasys cartridges or spools. The diameter was not on the pages read.
+  connectivity:
+    value: Ethernet TCP/IP 10/100
+    confidence: sourced
+    sources:
+    - uprint-guide
+  build_volume:
+    value:
+      x: 203
+      y: 203
+      z: 152
+    display: 203 × 203 × 152 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - uprint-guide
+    - de247-plus
+  layer_height:
+    value: 0.254
+    display: 0.254 or 0.33 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - uprint-guide
+  weight:
+    value: 59
+    display: 59 kg printer, 17 kg for each material bay
+    unit: kg
+    confidence: sourced
+    sources:
+    - uprint-guide
+workflow:
+- step: Slicer
+  text: CatalystEX (or the older Catalyst) sliced STL files into CMB files and sent them over the network. GrabCAD
+    Print can still prepare jobs, but Stratasys no longer supports these printers there.
+  alive: false
+model:
+  status: wanted
+sources:
+- id: de247-plus
+  title: 'Digital Engineering: uPrint and uPrint Plus'
+  url: https://www.digitalengineering247.com/article/check-it-out-stratasys-dimension-uprint-and-uprint-plus-3d-printers/
+  kind: review
+  note: Read 2026-12-25.
+- id: uprint-guide
+  title: 'Stratasys: uPrint and uPrint Plus user guide (copy on GoEngineer)'
+  url: https://cdn.goengineer.com/uprint-and-uprint-plus-3d-printer-user-guide_goengineer.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.
