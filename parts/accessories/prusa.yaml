@@ -1,0 +1,316 @@
+maker: Prusa Research
+parts:
+- id: mmu1
+  name: Original Prusa i3 MK2 Multi Material upgrade
+  group: multi-material
+  summary: An upgrade that lets an i3 MK2 print two or four filaments through one hotend. It uses a multiplexer to run several
+    extruder motors from one driver output.
+  aliases:
+  - MMU 1.0
+  released: '2016-09-28'
+  released_note: Announced and opened for pre-order. Shipping was planned for the end of November 2016.
+  facts:
+  - label: Filaments
+    value: Two or four, one hotend
+    sources:
+    - mmu1-3dp
+    - mmu1-had
+  - label: Connects
+    value: An SSR-based multiplexer drives the extra motors from one stepper output and a few pins
+    sources:
+    - mmu1-had
+  - label: Price
+    value: US$199 (two) or US$249 (four) at pre-order; the four material kit later US$299
+    sources:
+    - mmu1-blog
+    - mmu1-3dp
+  - label: Needs
+    value: Original Prusa i3 MK2
+    sources:
+    - mmu1-3dp
+  software:
+  - name: Slic3r Prusa Edition wipe tower, now in PrusaSlicer
+    url: https://github.com/prusa3d/PrusaSlicer
+    by: maker
+    state: works
+    note: The MK2 upgrade post describes ramming and a purge block for each change. PrusaSlicer last push 2026-12-16.
+  - name: KISSlicer
+    url: https://www.kisslicer.com/
+    by: community
+    state: works
+    note: 'Another slicer: the Pro version lists a "purge octagon" for several extruders into one nozzle, up to 12. No date
+      on the page. Seen 2026-12-25.'
+  sources:
+  - mmu1-blog
+  - mmu1-had
+  - mmu1-3dp
+- id: mmu2
+  name: Original Prusa Multi Material Upgrade 2.0
+  group: multi-material
+  summary: 'The second Prusa unit: five filaments, one feed motor and a moving selector in place of four extruder motors.'
+  aliases:
+  - MMU2
+  released: '2018-08-30'
+  released_note: Prusa had just started shipping to first customers.
+  based_on:
+  - name: Original Prusa i3 MK2 Multi Material upgrade
+    part: prusa/mmu1
+    sources:
+    - mmu2-blog
+  facts:
+  - label: Filaments
+    value: Five
+    sources:
+    - mmu2-blog
+  - label: Path
+    value: One extruder motor and a selector with the F.I.N.D.A. filament sensor
+    sources:
+    - mmu2-blog
+  - label: Price
+    value: US$299 or EUR 299, tax included, on Prusa's blog; 3D Printing Industry says US$299 before tax
+    sources:
+    - mmu2-blog
+    - mmu2-3dpi
+  - label: Needs
+    value: Original Prusa i3 MK3 or MK2.5
+    sources:
+    - mmu2-3dpi
+  files:
+  - title: MM-control-01 firmware
+    url: https://github.com/prusa3d/MM-control-01
+    note: GPL-3.0
+  - title: MM-control-2.0 board
+    url: https://github.com/prusa3d/MM-control-2.0
+  - title: Printed parts, branch MMU2 of Original-Prusa-i3
+    url: https://github.com/prusa3d/Original-Prusa-i3/tree/MMU2
+  note: The two sources give the price with and without tax.
+  software:
+  - name: MM-control-01 (MMU firmware)
+    url: https://github.com/prusa3d/MM-control-01
+    by: maker
+    state: old
+    note: Last push 2022-12-28 (GitHub, seen 2026-12-25). Replaced by Prusa-Firmware-MMU.
+  - name: Prusa-Firmware (MK3 printer firmware)
+    url: https://github.com/prusa3d/Prusa-Firmware
+    by: maker
+    state: works
+    note: Last push 2025-08-19 (GitHub, seen 2026-12-25).
+  - name: OctoPrint-Mmu2filamentselect
+    url: https://github.com/derpicknicker1/OctoPrint-Mmu2filamentselect
+    by: community
+    state: old
+    note: Last push 2021-02-22 (GitHub, seen 2026-12-25).
+  - name: mmu2 home-brew clone firmware
+    url: https://github.com/cskozlowski/mmu2
+    by: community
+    state: old
+    note: Last push 2019-07-13 (GitHub, seen 2026-12-25).
+  - name: Prusa MMU2S with Klipper
+    url: https://github.com/NikodemNokielski/Prusa-mmu2s-with-klipper
+    by: community
+    state: old
+    note: Last push 2024-02-11 (GitHub, seen 2026-12-25).
+  - name: PrusaSlicer
+    url: https://github.com/prusa3d/PrusaSlicer
+    by: maker
+    state: works
+    note: Last push 2026-12-16 (GitHub, seen 2026-12-25).
+  sources:
+  - mmu2-blog
+  - mmu2-3dpi
+  - mm01
+- id: mmu2s
+  name: Original Prusa MMU2S
+  group: multi-material
+  summary: The MMU2 with a changed extruder sensor on the MK3S, so the printer can tell that filament has reached the drive
+    gears.
+  released: '2019-02-12'
+  released_note: Date of the announcement, with the MK3S.
+  based_on:
+  - name: Original Prusa Multi Material Upgrade 2.0
+    part: prusa/mmu2
+    sources:
+    - mmu2s-blog
+  facts:
+  - label: Filaments
+    value: Five
+    sources:
+    - mmu2s-blog
+  - label: Change from MMU2
+    value: Sensor in the MK3S extruder detects when filament reaches the Bondtech gears
+    sources:
+    - mmu2s-blog
+  - label: Needs
+    value: MK3S or MK2.5S
+    sources:
+    - mmu2s-blog
+  - label: Upgrade from MMU2
+    value: Free to MMU2 owners; US$20 extra for factory printed parts
+    sources:
+    - mmu2s-blog
+  files:
+  - title: Prusa-Firmware-MMU
+    url: https://github.com/prusa3d/Prusa-Firmware-MMU
+    note: Firmware for MMU3 and MMU2S.
+  software:
+  - name: Prusa-Firmware-MMU
+    url: https://github.com/prusa3d/Prusa-Firmware-MMU
+    by: maker
+    state: works
+    note: Last push 2026-03-10 (GitHub, seen 2026-12-25).
+  - name: Octoprint-PrusaMMU
+    url: https://github.com/jukebox42/Octoprint-PrusaMMU
+    by: community
+    state: works
+    note: Last push 2026-12-13 (GitHub, seen 2026-12-25).
+  - name: PrusaSlicer
+    url: https://github.com/prusa3d/PrusaSlicer
+    by: maker
+    state: works
+    note: Last push 2026-12-16 (GitHub, seen 2026-12-25).
+  sources:
+  - mmu2s-blog
+  - mmu-fw
+- id: mmu3
+  name: Original Prusa MMU3
+  group: multi-material
+  summary: The third Prusa unit, five filaments on top of the printer frame, with rewritten firmware, redrawn plastic parts
+    and more metal parts.
+  released: '2023-07-27'
+  released_note: First units shipping for the MK3S+. The MK4 version was to follow.
+  based_on:
+  - name: Original Prusa MMU2S
+    part: prusa/mmu2s
+    sources:
+    - mmu3-blog
+  facts:
+  - label: Filaments
+    value: Five, one nozzle
+    sources:
+    - mmu3-blog
+  - label: Path
+    value: Idler barrel, selector and a filament buffer
+    sources:
+    - mmu3-blog
+  - label: Price
+    value: US$359 assembled for MK4S and MK3.9S, on Prusa's shop on 2026-12-25 (not the launch price)
+    sources:
+    - mmu3-shop
+  files:
+  - title: Prusa-Firmware-MMU
+    url: https://github.com/prusa3d/Prusa-Firmware-MMU
+  - title: Prusa Knowledge Base (manuals)
+    url: https://help.prusa3d.com/
+  software:
+  - name: Prusa-Firmware-MMU
+    url: https://github.com/prusa3d/Prusa-Firmware-MMU
+    by: maker
+    state: works
+    note: Last push 2026-03-10 (GitHub, seen 2026-12-25).
+  - name: Prusa-Firmware-Buddy
+    url: https://github.com/prusa3d/Prusa-Firmware-Buddy
+    by: maker
+    state: works
+    note: Last push 2026-12-18 (GitHub, seen 2026-12-25).
+  - name: klipper-mmu3
+    url: https://github.com/eoyilmaz/klipper-mmu3
+    by: community
+    state: works
+    note: Last push 2026-12-21 (GitHub, seen 2026-12-25). Needs a Klipper-ready board in place of the Prusa MMBoard, per its
+      README.
+  - name: Octoprint-PrusaMMU
+    url: https://github.com/jukebox42/Octoprint-PrusaMMU
+    by: community
+    state: works
+    note: Last push 2026-12-13 (GitHub, seen 2026-12-25).
+  - name: PrusaSlicer
+    url: https://github.com/prusa3d/PrusaSlicer
+    by: maker
+    state: works
+    note: Last push 2026-12-16 (GitHub, seen 2026-12-25).
+  sources:
+  - mmu3-blog
+  - mmu3-shop
+  - mmu-fw
+- id: xl-toolheads
+  name: Original Prusa XL tool heads
+  group: toolheads
+  summary: The XL takes up to five tool heads, each with its own filament. Heads are also sold to add to a machine bought
+    with fewer.
+  released: '2021-11-22'
+  released_note: Date the XL was announced. Deliveries were planned from the third quarter of 2022.
+  facts:
+  - label: Versions at launch
+    value: One head US$1,999, two US$2,499, five US$3,499 (whole printer)
+    sources:
+    - xl-3dpi
+  used_in:
+  - prusa/xl
+  note: No dated source was opened for the price of a single extra head.
+  sources:
+  - xl-3dpi
+sources:
+- id: mmu1-blog
+  title: 'Prusa blog: Original Prusa i3 MK2 Multi Material Upgrade Release'
+  url: https://blog.prusa3d.com/original-prusa-i3-mk2-multi-material-upgrade-release_4557/
+  kind: manufacturer
+  date: '2016-09-27'
+  note: Read 2026-12-25.
+- id: mmu1-had
+  title: 'Hackaday: Prusa Releases 4-Extruder Upgrade'
+  url: https://hackaday.com/2016/09/28/prusa-releases-4-extruder-upgrade
+  kind: review
+  date: '2016-09-28'
+  note: Read 2026-12-25.
+- id: mmu1-3dp
+  title: '3DPrint.com: New Multi-Material Upgrade Released For Prusa i3 MK2'
+  url: https://3dprint.com/150853/multi-material-prusa-upgrade/
+  kind: review
+  date: '2016-09-28'
+  note: Read 2026-12-25.
+- id: mmu2-blog
+  title: 'Prusa blog: Multi Material Upgrade 2.0 is here!'
+  url: https://blog.prusa3d.com/multi-material-upgrade-2-0-is-here_8700/
+  kind: manufacturer
+  date: '2018-08-30'
+  note: Read 2026-12-25.
+- id: mmu2-3dpi
+  title: '3D Printing Industry: Prusa releases MK3 upgrade to enable 5 material 3D printing'
+  url: https://3dprintingindustry.com/news/prusa-releases-mk3-upgrade-to-enable-5-material-3d-printing-and-improved-firmware-139906/
+  kind: review
+  date: '2018-09-17'
+  note: Read 2026-12-25.
+- id: mm01
+  title: 'GitHub: prusa3d/MM-control-01'
+  url: https://github.com/prusa3d/MM-control-01
+  kind: source-code
+  date: '2018-03-16'
+  note: Repository created 2018-03-16 (GitHub). Read 2026-12-25.
+- id: mmu2s-blog
+  title: 'Prusa blog: Original Prusa i3 MK3S and MMU2S release'
+  url: https://blog.prusa3d.com/original-prusa-i3-mk3s-and-mmu2s-release-sl1-and-powder-coated-sheets-update_29599/
+  kind: manufacturer
+  date: '2019-02-12'
+  note: Read 2026-12-25.
+- id: mmu-fw
+  title: 'GitHub: prusa3d/Prusa-Firmware-MMU'
+  url: https://github.com/prusa3d/Prusa-Firmware-MMU
+  kind: source-code
+  note: Read 2026-12-25.
+- id: mmu3-blog
+  title: 'Prusa blog: Original Prusa MMU3 now shipping'
+  url: https://blog.prusa3d.com/original-prusa-mmu3-is-here-multi-material-printing-with-improvements-all-around-now-shipping_80485/
+  kind: manufacturer
+  date: '2023-07-27'
+  note: Read 2026-12-25.
+- id: mmu3-shop
+  title: 'Prusa shop: Original Prusa MMU3 (for MK4S/MK3.9S), assembled unit'
+  url: https://www.prusa3d.com/product/original-prusa-mmu3-assembled-unit-for-mk4s-mk3-9s/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: xl-3dpi
+  title: '3D Printing Industry: Prusa debuts its large-format toolchanger system, the XL'
+  url: https://3dprintingindustry.com/news/prusa-debuts-its-large-format-toolchanger-system-the-xl-3d-printer-technical-specifications-and-pricing-199965/
+  kind: review
+  date: '2021-11-22'
+  note: Read 2026-12-25.

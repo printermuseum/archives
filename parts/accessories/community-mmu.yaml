@@ -1,0 +1,98 @@
+maker: Various
+parts:
+- id: mmx
+  name: MMX
+  group: multi-material
+  summary: A four-filament unit with one shared feed motor; a servo turns a cam between the paths.
+  known_by: '2025-04-09'
+  released_note: Date Happy Hare added support for it.
+  facts:
+  - label: Filaments
+    value: Four in the first version; a six-filament MMX6 also exists
+    sources:
+    - mmx
+  - label: Motors
+    value: One gear stepper and an MG-996R servo
+    sources:
+    - mmx
+  - label: Software
+    value: Happy Hare
+    sources:
+    - mmx
+  note: No dated source of the design itself was opened.
+  software:
+  - name: Happy Hare (Klipper MMU driver)
+    url: https://github.com/moggieuk/Happy-Hare
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - mmx
+  - mmx-hh
+- id: bmcu
+  name: BMCU
+  group: multi-material
+  summary: An open, low-cost feeder that works with Bambu Lab printers in place of an AMS, four channels per unit.
+  aliases:
+  - BMCU 370C
+  known_by: '2025-02-26'
+  released_note: Date the repository was created.
+  facts:
+  - label: Filaments
+    value: Four channels per unit
+    sources:
+    - bmcu
+  - label: Board
+    value: CH32 microcontroller
+    sources:
+    - bmcu
+  - label: Printers
+    value: Bambu Lab A1, A1 mini, P1S
+    sources:
+    - bmcu-fw
+  licence: GPL-2.0
+  files:
+  - title: BMCU firmware source
+    url: https://github.com/karlingen/BMCU
+  - title: BMCU hardware project
+    url: https://oshwhub.com/bamboo-shoot-xmcu-pcb-team/bmcu
+  note: A community firmware project reports that Bambu Lab printer firmware updates have limited third-party units like this.
+  software:
+  - name: BMCU
+    url: https://github.com/karlingen/BMCU
+    by: community
+    state: works
+    note: Last push 2026-01-08 (GitHub, seen 2026-12-25).
+  - name: BridgeBox (stock AMS on AFC and Klipper)
+    url: https://github.com/J0eB0l/BridgeBox
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - bmcu
+  - bmcu-fw
+sources:
+- id: mmx-hh
+  title: 'GitHub: moggieuk/Happy-Hare commit, Add support for new MMX MMU'
+  url: https://github.com/moggieuk/Happy-Hare/commits/main
+  kind: source-code
+  date: '2025-04-09'
+  note: Read 2026-12-25.
+- id: mmx
+  title: 'Happy Hare documentation: Getting Started with MMX'
+  url: https://github.com/moggieuk/Happy-Hare-Doc/blob/HEAD/doc/GettingStarted-MMX.md
+  kind: source-code
+  date: '2026-12-23'
+  note: Read 2026-12-25.
+- id: bmcu
+  title: 'GitHub: karlingen/BMCU'
+  url: https://github.com/karlingen/BMCU
+  kind: source-code
+  date: '2025-02-26'
+  note: Repository created 2025-02-26 (GitHub). Read 2026-12-25.
+- id: bmcu-fw
+  title: 'GitHub: jarczakpawel/BMCU-C-PJARCZAK'
+  url: https://github.com/jarczakpawel/BMCU-C-PJARCZAK
+  kind: source-code
+  date: '2026-01-05'
+  note: Repository created 2026-01-05 (GitHub). Read 2026-12-25.

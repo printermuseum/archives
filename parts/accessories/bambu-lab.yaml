@@ -1,0 +1,232 @@
+maker: Bambu Lab
+parts:
+- id: ams
+  name: Bambu Lab AMS
+  group: multi-material
+  summary: A four-spool box that feeds one nozzle, with filament tag reading. Up to four boxes chain for 16 filaments.
+  aliases:
+  - Automatic Material System
+  known_by: 2022-05
+  released_note: 'Tom''s Hardware: the X1-Carbon with AMS was launched as a crowdfunding campaign in May 2022.'
+  facts:
+  - label: Filaments
+    value: Four per unit, up to 16 with four units
+    sources:
+    - x1-make
+  - label: Printers
+    value: Bambu Lab X1 and P1 series
+    sources:
+    - lite-3dpi
+  used_in:
+  - bambu-lab/x1-carbon
+  software:
+  - name: Bambu Studio
+    url: https://github.com/bambulab/BambuStudio
+    by: maker
+    state: works
+    note: Last push 2026-12-21 (GitHub, seen 2026-12-25).
+  - name: OrcaSlicer
+    url: https://github.com/OrcaSlicer/OrcaSlicer
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: Bambuddy (self-hosted control, with AMS)
+    url: https://github.com/maziggy/bambuddy
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: ha-bambulab (Home Assistant)
+    url: https://github.com/greghesp/ha-bambulab
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: OpenAMS (runs stock AMS units from Klipper through a bridge board)
+    url: https://github.com/OpenAMSOrg/openams
+    by: community
+    state: works
+    note: Last push 2026-12-23 (GitHub, seen 2026-12-25). Licence MIT.
+  - name: BridgeBox (stock AMS on AFC and Klipper)
+    url: https://github.com/J0eB0l/BridgeBox
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - x1-tom
+  - x1-make
+  - lite-3dpi
+- id: ams-lite
+  name: Bambu Lab AMS lite
+  group: multi-material
+  summary: An open four-spool unit for the A1 series, each spool on its own motor, with fewer parts than the first AMS.
+  released: '2023-09-20'
+  released_note: Announced with the A1 mini. First batch due mid-October 2023.
+  based_on:
+  - name: Bambu Lab AMS
+    part: bambu-lab/ams
+    sources:
+    - lite-3dpi
+  facts:
+  - label: Filaments
+    value: Four
+    sources:
+    - lite-tom
+  - label: Price
+    value: US$249 alone; US$459 with the A1 mini
+    sources:
+    - lite-tom
+  - label: Printers
+    value: A1 series
+    sources:
+    - lite-3dpi
+  used_in:
+  - bambu-lab/a1-mini
+  software:
+  - name: Bambu Studio
+    url: https://github.com/bambulab/BambuStudio
+    by: maker
+    state: works
+    note: Last push 2026-12-21 (GitHub, seen 2026-12-25).
+  - name: OrcaSlicer
+    url: https://github.com/OrcaSlicer/OrcaSlicer
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: Bambuddy (self-hosted control, with AMS)
+    url: https://github.com/maziggy/bambuddy
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: BridgeBox (stock AMS on AFC and Klipper)
+    url: https://github.com/J0eB0l/BridgeBox
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - lite-3dpi
+  - lite-tom
+- id: ams-2-pro
+  name: Bambu Lab AMS 2 Pro
+  group: multi-material
+  summary: The four-spool AMS with a heater and vents, so it dries filament as well as feeding it.
+  released: '2025-03-25'
+  released_note: Announced with the H2D.
+  based_on:
+  - name: Bambu Lab AMS
+    part: bambu-lab/ams
+    sources:
+    - h2d-tom
+  facts:
+  - label: Filaments
+    value: Four
+    sources:
+    - h2d-tom
+  - label: Drying
+    value: Built-in heater with vents
+    sources:
+    - h2d-tom
+  - label: Price
+    value: H2D AMS Combo US$2,199 against US$1,899 for the H2D alone
+    sources:
+    - h2d-3dp
+  used_in:
+  - bambu-lab/h2d
+  software:
+  - name: Bambu Studio
+    url: https://github.com/bambulab/BambuStudio
+    by: maker
+    state: works
+    note: Last push 2026-12-21 (GitHub, seen 2026-12-25).
+  - name: OrcaSlicer
+    url: https://github.com/OrcaSlicer/OrcaSlicer
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: OpenAMS (runs stock AMS units from Klipper through a bridge board)
+    url: https://github.com/OpenAMSOrg/openams
+    by: community
+    state: works
+    note: Last push 2026-12-23 (GitHub, seen 2026-12-25). Licence MIT.
+  - name: BridgeBox (stock AMS on AFC and Klipper)
+    url: https://github.com/J0eB0l/BridgeBox
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - h2d-3dp
+  - h2d-tom
+- id: ams-ht
+  name: Bambu Lab AMS HT
+  group: multi-material
+  summary: A single-spool unit that dries at up to 85 C and feeds the printer.
+  released: '2025-03-25'
+  released_note: Announced with the H2D.
+  facts:
+  - label: Filaments
+    value: One per unit
+    sources:
+    - h2d-tom
+  - label: Drying
+    value: Up to 85 C
+    sources:
+    - h2d-tom
+  software:
+  - name: Bambu Studio
+    url: https://github.com/bambulab/BambuStudio
+    by: maker
+    state: works
+    note: Last push 2026-12-21 (GitHub, seen 2026-12-25).
+  - name: OrcaSlicer
+    url: https://github.com/OrcaSlicer/OrcaSlicer
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: OpenAMS (runs stock AMS units from Klipper through a bridge board)
+    url: https://github.com/OpenAMSOrg/openams
+    by: community
+    state: works
+    note: Last push 2026-12-23 (GitHub, seen 2026-12-25). Licence MIT.
+  - name: BridgeBox (stock AMS on AFC and Klipper)
+    url: https://github.com/J0eB0l/BridgeBox
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - h2d-3dp
+  - h2d-tom
+sources:
+- id: x1-tom
+  title: 'Tom''s Hardware: Bambu Lab X1-Carbon review'
+  url: https://www.tomshardware.com/3d-printing/bambu-lab-x1-carbon-3d-printer-review
+  kind: review
+  date: '2024-02-12'
+  note: Read 2026-12-25.
+- id: x1-make
+  title: 'Make: 3D Printer Review: Bambu X1 Carbon with AMS'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/3d-printer-review-bambu-x1-carbon-with-ams/
+  kind: review
+  date: '2023-08-23'
+  note: Read 2026-12-25.
+- id: lite-3dpi
+  title: '3D Printing Industry: Bambu Lab launches A1 mini and AMS lite'
+  url: https://3dprintingindustry.com/news/bambu-lab-launches-a1-mini-and-ams-lite-for-accessible-multi-color-3d-printing-technical-specifications-and-pricing-224795/
+  kind: review
+  date: '2023-09-20'
+  note: Read 2026-12-25.
+- id: lite-tom
+  title: 'Tom''s Hardware: Bambu Lab launches multicolor 3D printer for under $500'
+  url: https://www.tomshardware.com/news/bambu-lab-launches-multicolor-3d-printer-for-under-dollar500
+  kind: review
+  date: '2023-09-20'
+  note: Read 2026-12-25.
+- id: h2d-3dp
+  title: '3DPrint.com: Bambu closes the loop with new H2D 3D printer'
+  url: https://3dprint.com/317084/bambu-closes-the-loop-with-new-h2d-3d-printer/
+  kind: review
+  date: '2025-03-25'
+  note: Read 2026-12-25.
+- id: h2d-tom
+  title: 'Tom''s Hardware: Bambu Lab H2D review'
+  url: https://www.tomshardware.com/3d-printing/bambu-lab-h2d-review
+  kind: review
+  date: '2025-03-25'
+  note: Read 2026-12-25.

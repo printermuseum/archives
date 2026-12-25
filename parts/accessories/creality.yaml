@@ -1,0 +1,69 @@
+maker: Creality
+parts:
+- id: cfs
+  name: Creality Filament System (CFS)
+  group: multi-material
+  summary: A four-spool box with filament tag reading; up to four boxes give 16 filaments.
+  aliases:
+  - CFS
+  known_by: '2024-06-05'
+  released_note: Pre-sale announcement of the K2 Plus with CFS.
+  facts:
+  - label: Filaments
+    value: Up to 16 with four units
+    sources:
+    - cfs-guide
+  - label: Price
+    value: US$299, on a Creality guide dated 2024-12-23
+    sources:
+    - cfs-guide
+  - label: Connects
+    value: RS485 to the printer
+    sources:
+    - cfs-osk
+  used_in:
+  - creality/k2-plus
+  software:
+  - name: K2-OpenKlipper (mainline Klipper for K2, with CFS driver)
+    url: https://github.com/grant0013/K2-OpenKlipper
+    by: community
+    state: works
+    note: Last push 2026-12-24 (GitHub, seen 2026-12-25).
+  - name: creality-cfs-klipper (Klipper module over RS485)
+    url: https://github.com/gitstonelabs/creality-cfs-klipper
+    by: community
+    state: works
+    note: Last push 2026-09-29 (GitHub, seen 2026-12-25).
+  - name: afc-creality-cfs (AFC wrapper)
+    url: https://github.com/mikeinredding/afc-creality-cfs
+    by: community
+    state: works
+    note: Last push 2026-12-07 (GitHub, seen 2026-12-25).
+  - name: OrcaSlicer
+    url: https://github.com/OrcaSlicer/OrcaSlicer
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  sources:
+  - cfs-pre
+  - cfs-guide
+  - cfs-osk
+sources:
+- id: cfs-pre
+  title: 'Creality blog: pre-sale of the K2 Plus x CFS combo'
+  url: https://www.creality.com/blog/creality-announces-pre-sale-of-the-k2-plus-x-cfs-combo-its-first-multi-color-3d-printing-solution
+  kind: manufacturer
+  date: '2024-06-05'
+  note: Read 2026-12-25.
+- id: cfs-guide
+  title: 'Creality shop blog: How does CFS configure Creality K2 Plus'
+  url: https://store.creality.com/blogs/all/cfs-configure-creality-k2-plus
+  kind: manufacturer
+  date: '2024-12-23'
+  note: Read 2026-12-25.
+- id: cfs-osk
+  title: 'GitHub: gitstonelabs/creality-cfs-klipper'
+  url: https://github.com/gitstonelabs/creality-cfs-klipper
+  kind: source-code
+  date: '2026-03-28'
+  note: Repository created 2026-03-28 (GitHub). Community driver; says the unit talks over RS485. Read 2026-12-25.

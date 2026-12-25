@@ -1,0 +1,58 @@
+maker: LH (lhndo)
+parts:
+- id: pico-mmu
+  name: Pico MMU
+  group: multi-material
+  summary: 'A very small changer with one stepper and one servo: all filaments rest on one drive shaft and the servo presses
+    one onto it.'
+  aliases:
+  - LH Stinger Pico MMU
+  known_by: '2024-10-08'
+  released_note: Earliest commit to the folder User_Mods/MMU of the LH-Stinger repository.
+  facts:
+  - label: Motors
+    value: One stepper and one servo
+    sources:
+    - pico-vw
+  - label: Needs
+    value: Klipper, a spare stepper driver or small board, and a tool head filament sensor
+    sources:
+    - pico-wiki
+    - pico-vw
+  files:
+  - title: Pico MMU wiki
+    url: https://github.com/lhndo/LH-Stinger/wiki/Pico-MMU
+  - title: LH-Stinger, folder User_Mods/MMU
+    url: https://github.com/lhndo/LH-Stinger/tree/main/User_Mods/MMU
+  software:
+  - name: Happy Hare (Klipper MMU driver)
+    url: https://github.com/moggieuk/Happy-Hare
+    by: community
+    state: works
+    note: Last push 2026-12-25 (GitHub, seen 2026-12-25).
+  - name: creality-pico-mmu (an 8-filament design of the same name for the Ender 3 V3 KE, by another author)
+    url: https://github.com/fernandoglatz/creality-pico-mmu
+    by: community
+    state: works
+    note: Last push 2026-03-06 (GitHub, seen 2026-12-25).
+  sources:
+  - pico-wiki
+  - pico-vw
+  - pico-git
+sources:
+- id: pico-git
+  title: 'GitHub: history of lhndo/LH-Stinger, User_Mods/MMU'
+  url: https://github.com/lhndo/LH-Stinger/commits/main/User_Mods/MMU
+  kind: source-code
+  date: '2024-10-08'
+  note: Read 2026-12-25.
+- id: pico-wiki
+  title: 'LH-Stinger wiki: Pico MMU'
+  url: https://github.com/lhndo/LH-Stinger/wiki/Pico-MMU
+  kind: source-code
+  note: Read 2026-12-25.
+- id: pico-vw
+  title: 'Voron3D wiki: LH Pico MMU'
+  url: https://voron3d.wiki/MMUs/PICO-MMU/
+  kind: community
+  note: Read 2026-12-25.
