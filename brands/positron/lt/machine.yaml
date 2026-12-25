@@ -1,0 +1,125 @@
+id: lt
+brand: positron
+name: LT
+aliases: [Positron LT]
+tagline: A Positron V3 without machined parts, by Audiotronix
+summary: A version of the Positron V3 by Audiotronix, who is not part of the Positron team. LT stands for light. A
+  base of thin MakerBeam profiles and printed parts replaces the machined metal parts, so that anyone can buy or print
+  everything. The power supply is inside, a leadscrew moves Z and normal toothed belts move the head. It still folds
+  and fits in a filament box. The designer calls it a work in progress; the last change was in September 2023, and the
+  lists for extruder and print head are not complete.
+released:
+  value: '2022-12-05'
+  display: 5 December 2022 (repository started)
+  confidence: sourced
+  sources: [lt]
+price:
+  value: 530.27
+  display: About €530 for the parts, January 2023
+  confidence: sourced
+  sources: [lb]
+  note: Total of the parts list, with whole packs of screws.
+built_on:
+  relation: derived
+  name: Positron V3
+  machine: positron/v3
+  sources: [lt]
+kinematics: corexy
+kinematics_note: The hotend is under the bed and prints upward.
+frame: 10 × 10 mm MakerBeam profiles and printed parts
+key_facts:
+- value: '0'
+  label: machined parts
+- value: 2.3 kg
+  label: at the lightest
+- value: €530
+  label: parts in 2023
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0 for non-commercial use, a paid licence for the rest. Designed by Audiotronix from the V3
+    by Kralyn.
+specs:
+  build_volume:
+    value: {x: 180, y: 180, z: 180}
+    display: 180 × 180 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [lt]
+  bed:
+    value: Heated glass by Muon3D
+    confidence: sourced
+    sources: [lb]
+  hotend:
+    value: Funssor hotend for the Positron
+    confidence: sourced
+    sources: [lb]
+    note: The list says it was to be replaced by one from Phaetus.
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [lt]
+  max_bed_temp:
+    value: 100
+    display: 80 to 100 °C
+    unit: '°C'
+    confidence: sourced
+    sources: [lt]
+  max_speed:
+    value: 250
+    display: 250 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [lt]
+    note: The read me file says this was still being tested. 350 mm/s for travel.
+  weight:
+    value: 2.3
+    display: 2.3 to 2.5 kg, with the power supply
+    unit: kg
+    confidence: sourced
+    sources: [lt]
+  footprint:
+    value: {width: 200, depth: 200}
+    display: About 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [lt]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Pico and Raspberry Pi Zero 2 W
+    confidence: sourced
+    sources: [lb]
+  display:
+    value: 3.5 inch touch screen
+    confidence: sourced
+    sources: [lb]
+  motion:
+    value: Linear rails MGN12, MGN9 and MGW9; 3 mm GT2 belts on X and Y; T5×4 leadscrew on Z; three flat NEMA 17
+      motors (17HS08-1004S)
+    confidence: sourced
+    sources: [lb, lt]
+  psu:
+    value: Mean Well EPP-200-24, 24 V and 200 W, inside the printer
+    confidence: sourced
+    sources: [lb, lt]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP files of the parts are in the repository.
+sources:
+- id: lt
+  title: 'GitHub: Audiotronix/Positron_LT'
+  url: 'https://github.com/Audiotronix/Positron_LT'
+  kind: source-code
+  date: '2023-09-18'
+  note: Read me file, licences and list of files. Started on 5 December 2022. Read 24 December 2026.
+- id: lb
+  title: Positron LT parts list
+  url: 'https://github.com/Audiotronix/Positron_LT/tree/main/Parts'
+  kind: manufacturer
+  date: '2023-09-18'
+  note: Prices of 20 January 2023. Read 24 December 2026.

@@ -1,0 +1,94 @@
+id: rook-180
+brand: rolohaun
+name: Rook 180
+tagline: The larger printed Rook, 180 mm
+summary: A larger Rook with a 180 × 180 mm bed. The frame is printed, as on the small one, and stands on rods 8 and 12
+  mm thick in place of linear rails. Three belts lift the bed. The bed itself is the one of the Prusa MINI. Rolohaun
+  marked it as work in progress in January 2023. In February 2024 the page was marked out of date, and it now points
+  to a newer printer called Bastion.
+released:
+  value: '2023-01-08'
+  display: 8 January 2023 (repository started)
+  confidence: sourced
+  sources: [g180]
+  note: Marked as work in progress.
+price:
+  confidence: disputed
+  values:
+  - value: 400
+    display: About US$400
+    sources: [g180]
+    note: Read me file.
+  - value: 382.19
+    display: US$382.19
+    sources: [b18]
+    note: Total of the parts list.
+kinematics: corexy
+frame: Printed; no metal profiles
+key_facts:
+- value: 180 × 180
+  label: mm
+- value: '3'
+  label: belts for the bed
+- value: US$400
+  label: parts, about
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC 4.0: not for commercial use. Designed by Rolohaun.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The read me file gives 180 × 180 and no height.
+  bed:
+    value: Heated bed of the Prusa MINI, 24 V
+    confidence: sourced
+    sources: [b18]
+  bed_levelling:
+    value: Three belts, with a probe
+    confidence: sourced
+    sources: [g180, b18]
+  extruder:
+    value: HGX Lite
+    confidence: sourced
+    sources: [b18]
+  hotend:
+    value: Bambu Lab X1 style
+    confidence: sourced
+    sources: [b18]
+electronics:
+  mainboard:
+    value: MKS Monster8 V2
+    confidence: sourced
+    sources: [b18]
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources: [b18]
+  motion:
+    value: 8 mm rods on X and Y, 12 mm rods and three belts on Z; five NEMA 17 motors
+    confidence: sourced
+    sources: [b18, g180]
+  psu:
+    value: Mean Well LRS-200, 24 V, 200 W
+    confidence: sourced
+    sources: [b18]
+    note: The list warns that it may be too weak for the bed.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: Only STL files are in the repository.
+sources:
+- id: g180
+  title: 'GitHub: rolohaun/Rook-180'
+  url: 'https://github.com/rolohaun/Rook-180'
+  kind: source-code
+  date: '2024-02-02'
+  note: Read me file, licence and list of files. Started on 8 January 2023. Read 24 December 2026.
+- id: b18
+  title: Rook 180 parts list (shared spreadsheet)
+  url: 'https://docs.google.com/spreadsheets/d/1l0jujA7NeqoZIqLFWoQa9GS_q04f8Wfkya9Il5d2ubA/'
+  kind: manufacturer
+  note: Linked from the read me file. Read 24 December 2026.

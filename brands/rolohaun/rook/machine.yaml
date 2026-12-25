@@ -1,0 +1,86 @@
+id: rook
+brand: rolohaun
+name: Rook
+aliases: [Rook Legacy]
+tagline: A tiny CoreXY printer without a metal frame, 2022
+summary: 'The first Rook: a tiny CoreXY printer whose frame is printed. It has linear rails for the head and two
+  leadscrews for the bed. The parts list asks for a plain glass plate, so the bed is not heated. Rolohaun wanted a
+  cheap printer that anyone can build, and put the parts at about US$260. The files came out in November 2022. A month
+  later the Rook MK1 followed, and this one was renamed Rook Legacy.'
+released:
+  value: '2022-11-12'
+  display: 12 November 2022 (repository started)
+  confidence: sourced
+  sources: [gr]
+price:
+  value: 263.41
+  display: About US$263 for the parts
+  confidence: sourced
+  sources: [b0, gr]
+  note: Total of the parts list. The read me file says about US$260.
+successor: rook-mk1
+kinematics: corexy
+frame: Printed; no metal profiles
+key_facts:
+- value: 120 × 120
+  label: mm
+- value: US$263
+  label: parts
+- value: '0'
+  label: metal profiles
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC 4.0: not for commercial use. Designed by Rolohaun.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The read me file gives 120 × 120 and no height.
+  bed:
+    value: Glass plate, 120 mm; a 150 mm plate also fits
+    confidence: sourced
+    sources: [b0]
+  extruder:
+    value: BMG by Trianglelab, Bowden
+    confidence: sourced
+    sources: [b0]
+  hotend:
+    value: Trianglelab TCHC TD6S, or a CR-10 style hotend
+    confidence: sourced
+    sources: [b0]
+  homing:
+    value: Without switches on X and Y; an Omron switch on Z
+    confidence: sourced
+    sources: [b0]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V3
+    confidence: sourced
+    sources: [b0]
+  motion:
+    value: MGN9C linear rails on X and Y, 8 mm rods and two leadscrews on Z; five NEMA 17 motors
+    confidence: sourced
+    sources: [b0]
+  psu:
+    value: 24 V, 6 A power brick
+    confidence: sourced
+    sources: [b0]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and Fusion 360 files are in the folder Legacy of the repository.
+sources:
+- id: gr
+  title: 'GitHub: rolohaun/Rook'
+  url: 'https://github.com/rolohaun/Rook'
+  kind: source-code
+  date: '2023-06-26'
+  note: Read me files of the MK1 and of the first version, licence, list of files and list of changes. Started on 12
+    November 2022. MK1 since 21 December 2022. Read 24 December 2026.
+- id: b0
+  title: Rook Legacy parts list (shared spreadsheet)
+  url: 'https://docs.google.com/spreadsheets/d/1eSiEPep2t6hHPWwe1TDdTop5iFSTZ_aXrncyFnwd680/'
+  kind: manufacturer
+  note: Linked from the read me file. Read 24 December 2026.

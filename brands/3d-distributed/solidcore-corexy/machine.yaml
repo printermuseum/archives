@@ -1,0 +1,68 @@
+id: solidcore-corexy
+brand: 3d-distributed
+name: SolidCore CoreXY
+aliases: [SolidCore]
+tagline: A CoreXY printer in any size, for hot plastics
+summary: 'An open CoreXY design by Shane Hooper and Øyvind Sætre Amundsen. It has no fixed size: the builder cuts the
+  20 mm profiles as needed. The plates can be metal or printed. The bed stands on three points and three motors lift
+  it. The designers aim at plastics that need a lot of heat, such as PEEK. The shop sells the parts of the CoreXY
+  mechanism, not a whole printer. The page calls the design a work in progress.'
+released:
+  value: '2020-05-01'
+  display: 1 May 2020 (files on GitHub)
+  confidence: sourced
+  sources: [sc]
+price:
+  value: 185
+  display: US$185 for the CoreXY mechanism only
+  confidence: sourced
+  sources: [sw]
+  note: US$225 with better motor mounts. Not a whole printer.
+kinematics: corexy
+frame: 2020 aluminium profiles
+key_facts:
+- value: Any size
+  label: cut to need
+- value: '3'
+  label: Z motors
+- value: US$185
+  label: CoreXY mechanism
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0. Designed by Shane Hooper and Øyvind Sætre Amundsen.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The design has no fixed size. No example size was found in the files' read me text or on the shop's page.
+  bed:
+    value: Kinematic bed on three points
+    confidence: sourced
+    sources: [sw]
+  bed_levelling:
+    value: Three Z motors
+    confidence: sourced
+    sources: [sw]
+electronics:
+  motion:
+    value: Linear rails
+    confidence: sourced
+    sources: [sw]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP and Fusion 360 files are in the repository.
+sources:
+- id: sc
+  title: 'GitHub: ShaneHooper/SolidCore-CoreXY'
+  url: 'https://github.com/ShaneHooper/SolidCore-CoreXY'
+  kind: source-code
+  date: '2020-05-01'
+  note: Read me text, licence and list of files. Read 24 December 2026.
+- id: sw
+  title: '3D Distributed: SolidCore CoreXY 3D printer'
+  url: 'https://3ddistributed.com/corexy-3d-printer/'
+  kind: manufacturer
+  note: Read 24 December 2026.

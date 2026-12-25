@@ -1,0 +1,145 @@
+id: ender-3-ng
+brand: rh3d
+name: Ender 3 NG
+aliases: [E3NG]
+tagline: An Ender 3 rebuilt as a CoreXY printer
+summary: 'A conversion by RH3D. It starts from a Creality Ender 3 (Pro, V2, Neo or the first one) and turns it into a
+  CoreXY printer. The bed, its carriage, motors, most screws and even the board can be used again: up to 78 % of an
+  Ender 3 Pro by weight. New parts are two pairs of profiles, steel rods, leadscrews, belts and the printed pieces.
+  The electronics move to a closed space at the back. The builder picks the hotend, extruder and probe. Shops sell
+  kits for the standard version.'
+variants:
+- id: v1-2s
+  name: v1.2S, standard
+  differences: One fixed set of parts with a build guide. One motor turns all three leadscrews with a belt. Two 4010
+    fans cool the part.
+  sources: [st]
+- id: v1-2
+  name: v1.2, advanced
+  differences: 'The builder chooses the parts in a configurator: one or three Z motors, larger fans, a metal bed
+    carriage and other options.'
+  sources: [w]
+released:
+  value: '2024-06-14'
+  display: 14 June 2024 (first files of the website)
+  confidence: sourced
+  sources: [gd, ab]
+  note: Of version 1.2. RH3D writes that a beta was public for more than a year before. The page on Printables could
+    not be read.
+price:
+  value: 240
+  display: About US$240 for the cheapest conversion
+  confidence: sourced
+  sources: [fq]
+  note: Without the Ender 3 and without filament.
+built_on:
+  relation: derived
+  name: Creality Ender 3 Pro
+  machine: creality/ender-3-pro
+  note: Also works with the Ender 3, the V2 and the Neo.
+  sources: [w]
+kinematics: corexy
+frame: Profiles of the Ender 3 with four more 2040 profiles, steel rods and printed parts
+key_facts:
+- value: 78 %
+  label: of an Ender 3 Pro used again, at most
+- value: '3'
+  label: leadscrews
+- value: US$240
+  label: cheapest conversion
+flags:
+  open_hardware: partial
+  open_hardware_note: 'CC BY-NC-SA 4.0: not for commercial use. STL files are free. CAD files are for donors. Designed
+    by RH3D.'
+specs:
+  build_volume:
+    value: {x: 235, y: 235, z: 245}
+    display: 235 × 235 × 245 mm
+    unit: mm
+    confidence: sourced
+    sources: [w]
+    note: The height depends on the hotend.
+  bed:
+    value: The heated bed and carriage of the Ender 3
+    confidence: sourced
+    sources: [st]
+  bed_levelling:
+    value: Depends on the probe the builder picks
+    confidence: sourced
+    sources: [st]
+  extruder:
+    value: Not part of the design; the builder picks one
+    confidence: sourced
+    sources: [st]
+  hotend:
+    value: Not part of the design; the head takes most hotends
+    confidence: sourced
+    sources: [w, st]
+  max_speed:
+    value: 400
+    display: About 300 to 400 mm/s when well built
+    unit: mm/s
+    confidence: sourced
+    sources: [fq]
+    note: RH3D's own estimate, with the Creality motors.
+  footprint:
+    value: {width: 407, depth: 438, height: 440}
+    display: 407 × 438 × 440 mm
+    unit: mm
+    confidence: sourced
+    sources: [w]
+    note: 'Enclosed: 455 × 485 × 548 mm.'
+electronics:
+  mainboard:
+    value: The board of the Ender 3, or another; the standard version has a mount for the BigTreeTech SKR Mini E3 V2
+    confidence: sourced
+    sources: [st, w]
+  motion:
+    value: Linear rods on all axes, 8 and 12 mm; three T8 leadscrews turned by one motor and a belt
+    confidence: sourced
+    sources: [w, st, bm]
+firmware:
+  mainboard:
+    name: Marlin or Klipper
+    confidence: sourced
+    sources: [fq]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD files are only for donors; STL files are on Printables.
+sources:
+- id: w
+  title: 'RH3D documentation: E3NG v1.2'
+  url: 'https://rh3d.xyz/e3ng'
+  kind: manufacturer
+  note: Feature list and sizes. The pages were read in their repository, RH3D/RH3D.xyz_docs, which was started on 14
+    June 2024. Read 24 December 2026.
+- id: st
+  title: 'RH3D documentation: E3NG v1.2S'
+  url: 'https://rh3d.xyz/E3NG_v1_2/standard'
+  kind: manufacturer
+  note: What the standard version has. Read 24 December 2026.
+- id: bm
+  title: 'RH3D documentation: E3NG v1.2S bill of materials'
+  url: 'https://rh3d.xyz/E3NG_v1_2/standard/sourcing_parts/self_sourcing'
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: fq
+  title: 'RH3D documentation: E3NG questions'
+  url: 'https://rh3d.xyz/E3NG_v1_2/faq'
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: gd
+  title: 'GitHub: RH3D/RH3D.xyz_docs'
+  url: 'https://github.com/RH3D/RH3D.xyz_docs'
+  kind: source-code
+  date: '2026-12-15'
+  note: The pages of rh3d.xyz with their dates. Started on 14 June 2024. Read 24 December 2026.
+- id: ab
+  title: 'RH3D documentation: into the project'
+  url: 'https://rh3d.xyz/into.html'
+  kind: manufacturer
+  note: Read 24 December 2026.

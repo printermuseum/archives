@@ -1,0 +1,126 @@
+id: virtu-e3
+brand: rh3d
+name: Virtu E3
+aliases: [VIRTU]
+tagline: A small, stiff CoreXY printer with Ender 3 parts
+summary: A second conversion by RH3D. It uses the bed and other parts of a Creality Ender 3, but the design is new.
+  The frame is bolted from thick profiles without printed corners, and the builder has to drill holes into them. All
+  axes run on linear rails. Three motors lift and level the bed with belts. The V-ION print head belongs to the
+  project and weighs about 260 g. The settings for Klipper were not out yet when we read the site.
+released:
+  value: '2025-06-26'
+  display: 26 June 2025 (first page on the website)
+  confidence: sourced
+  sources: [gd]
+  note: The repository for its files was started on 17 April 2026.
+price:
+  confidence: needs-source
+  note: The site gives no price. There were no kits yet.
+built_on:
+  relation: derived
+  name: Creality Ender 3 Pro
+  machine: creality/ender-3-pro
+  note: Can also be built from new parts.
+  sources: [vw]
+kinematics: corexy
+frame: 2040 and 4040 aluminium profiles with blind joints
+key_facts:
+- value: 230 mm
+  label: cube
+- value: '3'
+  label: belt-driven Z motors
+- value: 260 g
+  label: print head
+flags:
+  open_hardware: partial
+  open_hardware_note: 'CC BY-NC-SA 4.0: not for commercial use. STL files are free. STEP files are for supporters.
+    Designed by RH3D.'
+specs:
+  build_volume:
+    value: {x: 230, y: 230, z: 230}
+    display: 230 × 230 × 230 mm
+    unit: mm
+    confidence: sourced
+    sources: [vw]
+  bed:
+    value: The heated bed of the Ender 3, 235 × 235 mm, with extra holes
+    confidence: sourced
+    sources: [vb]
+  bed_levelling:
+    value: Three Z motors tilt the bed
+    confidence: sourced
+    sources: [vw]
+  extruder:
+    value: Part of the V-ION head, with a NEMA 14 motor
+    confidence: sourced
+    sources: [vb]
+  hotend:
+    value: Phaetus Rapido 2 UHF, Trianglelab CHC XL or Goliath Air
+    confidence: sourced
+    sources: [vb]
+  max_speed:
+    value: 600
+    display: More than 600 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [vw]
+    note: RH3D's target.
+  footprint:
+    value: {width: 350, depth: 400}
+    display: 35 × 40 cm
+    unit: mm
+    confidence: sourced
+    sources: [vw]
+    note: 50 cm high.
+electronics:
+  mainboard:
+    value: Any board with six motor drivers or more, and a Raspberry Pi
+    confidence: sourced
+    sources: [vb]
+  probe:
+    value: Cartographer 3D or Beacon
+    confidence: sourced
+    sources: [vb]
+  motion:
+    value: MGN12 linear rails on all axes; 6 mm GT2 belts, also for Z at 2.5 to 1
+    confidence: sourced
+    sources: [vb, vw]
+  psu:
+    value: Mean Well LRS-350-24, 24 V
+    confidence: sourced
+    sources: [vb]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [vk]
+    note: The files were announced as coming soon.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STEP files are only for supporters; STL files are on Printables.
+sources:
+- id: vw
+  title: 'RH3D documentation: Virtu E3'
+  url: 'https://rh3d.xyz/virtu'
+  kind: manufacturer
+  note: Feature list and sizes. Read 24 December 2026.
+- id: vb
+  title: 'RH3D documentation: Virtu E3 bill of materials'
+  url: 'https://rh3d.xyz/virtu/build/sourcing_parts/self_sourcing'
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: vk
+  title: 'RH3D documentation: Virtu E3 firmware'
+  url: 'https://rh3d.xyz/virtu/build/firmware'
+  kind: manufacturer
+  note: Read 24 December 2026.
+- id: gd
+  title: 'GitHub: RH3D/RH3D.xyz_docs'
+  url: 'https://github.com/RH3D/RH3D.xyz_docs'
+  kind: source-code
+  date: '2026-12-15'
+  note: The pages of rh3d.xyz with their dates. Started on 14 June 2024. Read 24 December 2026.

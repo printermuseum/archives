@@ -1,0 +1,127 @@
+id: v-core-4-1
+brand: rat-rig
+name: V-Core 4.1
+tagline: The V-Core 4 with a metal print head and a steel X axis, 2026
+summary: 'An update of the V-Core 4 by Rat Rig. The print head is new and made of metal. It cools the part better, Rat
+  Rig says, and one cable connects it. The beam of the X axis is steel, so that it does not bend when the printer gets
+  warm. As on the V-Core 4 there are three setups: plain CoreXY, hybrid, and IDEX with two heads. There are kits for
+  the whole printer and to upgrade a V-Core 4.0. Rat Rig shares STEP files, a parts list and printed parts.'
+variants:
+- id: corexy
+  name: CoreXY
+  differences: The plain version.
+  sources: [docs-vc41]
+- id: hybrid
+  name: Hybrid
+  differences: The hybrid setup of the V-Core 4.
+  sources: [docs-vc41]
+- id: idex
+  name: IDEX
+  differences: Two print heads. Needs its own printed parts.
+  sources: [docs-vc41]
+released:
+  value: '2026-01-20'
+  display: 20 January 2026 (put in the shop)
+  confidence: sourced
+  sources: [shop-us41]
+  note: The printed parts were shared on 22 January 2026.
+price:
+  confidence: needs-source
+  note: The shop answered 429 (too many requests) and the archived page did not load. The archived data of the 300 mm,
+    110 V machine gives 1,127.89 but no currency (29 June 2026).
+predecessor: v-core-4
+kinematics: corexy
+kinematics_note: The hybrid and IDEX versions are a hybrid CoreXY.
+frame: Milled 3030 aluminium profiles, with a steel X axis
+key_facts:
+- value: Metal
+  label: print head
+- value: Steel
+  label: X axis
+- value: '3'
+  label: setups
+flags:
+  open_hardware: partial
+  open_hardware_note: 'Printed parts: CC BY-NC-SA 4.0, not for commercial use. STEP files and the parts list are on
+    the documentation site. Designer: Rat Rig.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Rat Rig sells it for beds of 300 × 300, 400 × 400 and 500 × 500 mm. The pages that were read give no height.
+  bed:
+    value: Milled cast plate, 329 × 329 × 6 mm, with a 600 W silicone heater for mains voltage
+    confidence: sourced
+    sources: [bom-vc41]
+    note: For the 300 mm size. 8 mm thick on the 400 and 500.
+  extruder:
+    value: LDO Orbiter V2.5
+    confidence: sourced
+    sources: [bom-vc41]
+  hotend:
+    value: Phaetus Rapido 2.0 Plus UHF
+    confidence: sourced
+    sources: [bom-vc41]
+electronics:
+  mainboard:
+    value: BigTreeTech Octopus V1.1
+    confidence: sourced
+    sources: [bom-vc41, shop-up41]
+    note: With an Orbitool O2S board on the print head.
+  drivers:
+    value: stepstick
+    display: Plug-in TMC2209
+    confidence: sourced
+    sources: [bom-vc41]
+  probe:
+    value: Beacon Rev H
+    confidence: sourced
+    sources: [bom-vc41]
+  psu:
+    value: 24 V, 250 W, no fan
+    confidence: sourced
+    sources: [bom-vc41]
+  motion:
+    value: MGN12 linear rails on X and Y, HG15 on Z; 9 mm Gates belts; steel beam for the X axis
+    confidence: sourced
+    sources: [bom-vc41, shop-up41]
+firmware:
+  mainboard:
+    name: Klipper
+    config: RatOS 2.1
+    confidence: sourced
+    sources: [shop-up41]
+    note: The page names RatOS 2.1, Rat Rig's Klipper system.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: Rat Rig's documentation has STEP files for every size. They were not opened.
+sources:
+- id: docs-vc41
+  title: 'Rat Rig docs: V-Core 4.1, files'
+  url: 'https://docs.ratrig.com/v-core-4-1/files'
+  archived_url: 'https://web.archive.org/web/20260209105604/https://docs.ratrig.com/v-core-4-1/files'
+  kind: manufacturer
+  date: '2026-02-09'
+  note: Read 24 December 2026.
+- id: shop-up41
+  title: 'Rat Rig shop: V-Core 4.1 upgrade kit'
+  url: 'https://ratrig.com/products/rat-rig-v-core-4-1-upgrade-kit'
+  archived_url: 'https://web.archive.org/web/20261115202410/https://ratrig.com/products/rat-rig-v-core-4-1-upgrade-kit'
+  kind: manufacturer
+  date: '2026-11-15'
+  note: Says what changed from the V-Core 4.0. Read 24 December 2026.
+- id: bom-vc41
+  title: 'Rat Rig: official parts list of the V-Core 4.1 (shared spreadsheet)'
+  url: 'https://docs.google.com/spreadsheets/d/1lGxKfwd0G22HPD6DDV5jK_a0T9UC1q8YWn3PXyn1YvQ/'
+  kind: manufacturer
+  note: Linked from the files page of the documentation. Read 24 December 2026.
+- id: shop-us41
+  title: 'Rat Rig shop: V-Core 4.1 300, 110 V machine (product data)'
+  url: 'https://ratrig.com/products/rat-rig-v-core-4-1-300mm-us.js'
+  archived_url: 'https://web.archive.org/web/20260629011821/https://ratrig.com/products/rat-rig-v-core-4-1-300mm-us.js'
+  kind: listing
+  date: '2026-06-29'
+  note: Has the date on which it went on sale. Read 24 December 2026.

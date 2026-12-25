@@ -1,0 +1,99 @@
+id: nebula
+brand: zerog
+name: Nebula
+aliases: [ZeroG Nebula]
+tagline: ZeroG's own closed frame for the Mercury One.1 and Hydra
+summary: A closed frame by ZeroG that takes the gantry of the Mercury One.1 and the bed of the Hydra. Nothing of the
+  Ender 5 frame is used. It is meant for ABS and ASA. Builders can move their parts over from an Ender 5 build, or
+  build it from nothing. It comes in two sizes, for a 255 mm or a 370 mm bed. LDO Motors makes the kits together with
+  ZeroG. ZeroG's bill of materials covers the frame; the gantry and bed have their own.
+variants:
+- id: nebula-255
+  name: Nebula 255
+  differences: 650 mm uprights, for the 255 mm bed.
+  sources: [wg, gn]
+- id: nebula-370
+  name: Nebula 370
+  differences: 800 mm uprights, for the 370 mm bed, with a double door.
+  sources: [wg, gn]
+released:
+  value: '2025-05-16'
+  display: 16 May 2025 (first files)
+  confidence: sourced
+  sources: [gn]
+  note: The documentation has had a Nebula page since December 2024.
+price:
+  confidence: needs-source
+  note: No price of the LDO kit was found on a page that opened. West3D and Fabreeko refused the request (too many
+    requests).
+kinematics: corexy
+kinematics_note: The gantry is that of the Mercury One.1.
+frame: Closed; 2020 and 2040 aluminium profile with hidden joints
+key_facts:
+- value: 255 or 370
+  label: mm bed
+- value: LDO
+  label: makes the kits
+- value: '2020'
+  label: profile
+flags:
+  open_hardware: full
+  open_hardware_note: 'CC BY-NC-SA 4.0: not for commercial use. Designed by ZeroG.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The sizes are named after the bed, 255 and 370 mm. No page that was read gives the printed volume.
+  bed:
+    value: The Hydra bed, 255 or 370 mm
+    confidence: sourced
+    sources: [ni, gn]
+electronics:
+  mainboard:
+    value: By choice; ZeroG lists the LDO Leviathan, BigTreeTech Kraken, Octopus Pro and Manta M8P
+    confidence: sourced
+    sources: [mb]
+  motion:
+    value: The rails and motors of the Mercury One.1 and Hydra
+    confidence: sourced
+    sources: [ni]
+electronics_note: The electronics have a bay of their own. The bill of materials has the hardware for that bay but no
+  electronics.
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [ni]
+    note: ZeroG has not written a configuration for it yet.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: CAD of both sizes is in the repository.
+sources:
+- id: gn
+  title: 'GitHub: ZeroGDesign/Nebula'
+  url: 'https://github.com/ZeroGDesign/Nebula'
+  kind: source-code
+  date: '2026-10-27'
+  note: Read me file, licence and list of files. Started on 16 May 2025. Read 24 December 2026.
+- id: ni
+  title: 'ZeroG documentation: Nebula introduction'
+  url: 'https://github.com/ZeroGDesign/documentation/blob/d5551e5f8e47fba700d74fbfe22262f054d165c0/projects/nebula/introduction.md'
+  kind: manufacturer
+  date: '2026-12-21'
+  note: Copy of the site in its repository. Read 24 December 2026.
+- id: wg
+  title: 'GitHub: ZeroGDesign/web-guides'
+  url: 'https://github.com/ZeroGDesign/web-guides'
+  kind: source-code
+  date: '2026-12-22'
+  note: 'Data of the Nebula 255 and Nebula 370 frame guides: names and lengths of the profiles. Read 24 December
+    2026.'
+- id: mb
+  title: 'ZeroG documentation: motherboards'
+  url: 'https://github.com/ZeroGDesign/documentation/blob/d5551e5f8e47fba700d74fbfe22262f054d165c0/docs/electronics/motherboards.md'
+  kind: manufacturer
+  date: '2026-12-21'
+  note: The page says that the list is not complete. Read 24 December 2026.

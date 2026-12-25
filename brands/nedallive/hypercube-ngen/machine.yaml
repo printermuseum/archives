@@ -1,0 +1,116 @@
+id: hypercube-ngen
+brand: nedallive
+name: Hypercube NGen
+aliases: [HyperCube Evolution NGen]
+tagline: A closed HyperCube Evolution with print heads that click on
+summary: A CoreXY printer by NedalLive, inspired by the HyperCube Evolution of SCOTT_3D but drawn anew. The frame of
+  thick 30 mm profiles is closed on all sides with panels. The print head holds on with magnets and has a DB15 plug,
+  so it can be swapped quickly. There are heads for Bowden and direct drive, and one for a laser. The files are in
+  French. A helper added up the parts of version 2 at about €690. The last change was in September 2021.
+variants:
+- id: v1
+  name: V1
+  differences: The first version.
+  sources: [ng]
+- id: v2
+  name: V2
+  differences: The version of the parts list.
+  sources: [ng, nb]
+released:
+  value: '2021-01-18'
+  display: 18 January 2021 (repository started)
+  confidence: sourced
+  sources: [ng]
+price:
+  value: 690.34
+  display: About €690 for the parts of version 2
+  confidence: sourced
+  sources: [nb]
+built_on:
+  relation: derived
+  name: HyperCube Evolution
+  machine: hypercube-evolution/hypercube-evolution
+  note: A new drawing after the same idea.
+  sources: [nn]
+kinematics: corexy
+frame: 3030 aluminium profiles with Dibond panels
+key_facts:
+- value: 300 mm
+  label: cube
+- value: Magnets
+  label: hold the print head
+- value: €690
+  label: parts
+flags:
+  open_hardware: full
+  open_hardware_note: GPL-3.0 licence file; the drawings ask for written permission for commercial use. Designed by
+    NedalLive.
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 300}
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [ng]
+  bed:
+    value: 328 × 328 mm plate with a 300 × 300 mm silicone heater for 220 V
+    confidence: sourced
+    sources: [nb]
+  extruder:
+    value: BMG, Bowden or direct drive
+    confidence: sourced
+    sources: [ng, nb]
+  hotend:
+    value: E3D V6 or an all-in-one hotend
+    confidence: sourced
+    sources: [ng, nb]
+  homing:
+    value: Optical end stops
+    confidence: sourced
+    sources: [nb]
+electronics:
+  mainboard:
+    value: Re-ARM with RAMPS 1.6, and a Raspberry Pi 3
+    confidence: sourced
+    sources: [nb]
+  display:
+    value: MKS TFT32
+    confidence: sourced
+    sources: [nb]
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources: [nb]
+  motion:
+    value: 10 mm rods on X and Y, 12 mm rods on Z; five 17HS4401 motors
+    confidence: sourced
+    sources: [nb]
+  psu:
+    value: 12 V, 500 W
+    confidence: sourced
+    sources: [nb]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: STL files are in the repository.
+sources:
+- id: ng
+  title: 'GitHub: NedalLive/Hypercube-NGen'
+  url: 'https://github.com/NedalLive/Hypercube-NGen'
+  kind: source-code
+  date: '2021-09-02'
+  note: Read me file, build tips, licence and list of files. In French. Started on 18 January 2021. Read 24 December
+    2026.
+- id: nb
+  title: Hypercube NGen V2 parts list (spreadsheet in the repository)
+  url: 'https://github.com/NedalLive/Hypercube-NGen'
+  kind: manufacturer
+  note: Made by a helper of the project. It says that it will not be kept up to date. Read 24 December 2026.
+- id: nn
+  title: 'Hypercube NGen: notes PL001 (PDF in the repository)'
+  url: 'https://github.com/NedalLive/Hypercube-NGen'
+  kind: manufacturer
+  note: Says where the design comes from and what the drawings may be used for. Read 24 December 2026.

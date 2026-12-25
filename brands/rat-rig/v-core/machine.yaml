@@ -1,0 +1,105 @@
+id: v-core
+brand: rat-rig
+name: V-Core
+aliases: [V-Core 1, V-Core 1.0]
+tagline: Rat Rig's first printer kit, a CoreXY of 2017
+summary: The first printer kit by Rat Rig, a Portuguese shop for aluminium profiles. The kit has the frame, black
+  aluminium plates and all moving parts for a CoreXY printer. The buyer adds the electronics and prints a few parts;
+  motors were an extra. Rat Rig wrote that builders could hardly find all the mechanical parts in one place. The bed
+  hangs on one side and is lifted by two leadscrews. The design was open and shared on Thingiverse. A kit to make a
+  V-Core 2 out of it came in 2019.
+released:
+  value: '2017'
+  display: '2017'
+  confidence: sourced
+  sources: [site-pro]
+price:
+  value: 325
+  display: €325.00 for the mechanical kit, July 2018
+  confidence: sourced
+  sources: [shop-vc1]
+  note: No electronics, motors or printed parts.
+successor: v-core-2
+kinematics: corexy
+frame: Black aluminium profile with milled aluminium plates
+key_facts:
+- value: 300 mm
+  label: cube
+- value: €325
+  label: mechanical kit, 2018
+- value: '2'
+  label: leadscrews
+flags:
+  open_hardware: full
+  open_hardware_note: 'The shop calls it open source. The licence was not found: the files are on Thingiverse, which
+    was not opened. Designer: Rat Rig.'
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 300}
+    display: 300 × 300 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-vc1]
+  bed:
+    confidence: disputed
+    values:
+    - value: 4 mm anodized aluminium plate
+      display: 4 mm anodized aluminium plate
+      sources: [shop-vc1]
+      note: Page of the kit.
+    - value: 3 mm plate
+      display: 3 mm plate
+      sources: [shop-vc2]
+      note: Page of the V-Core 2, on what it changed.
+  hotend:
+    value: Not in the kit; the mount fits an E3D V6
+    confidence: sourced
+    sources: [shop-vc1]
+  footprint:
+    value: {width: 570, depth: 506}
+    display: 570 × 506 mm
+    unit: mm
+    confidence: sourced
+    sources: [shop-vc1]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not in the kit. The shop page names no board.
+  probe:
+    value: Not in the kit; there is a mount for an inductive probe
+    confidence: sourced
+    sources: [shop-vc1]
+  motion:
+    value: Wheels on aluminium profile, polycarbonate for Z; 6 mm GT2 belts; two leadscrews; NEMA 17 motors as an
+      extra
+    confidence: sourced
+    sources: [shop-vc1]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: The shop page links to files on Thingiverse. They were not opened.
+sources:
+- id: shop-vc1
+  title: 'Rat Rig shop: V-Core, full mechanical kit'
+  url: 'https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/complete-kits/vcoremechanical.html'
+  archived_url: 'https://web.archive.org/web/20180707145252/https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/complete-kits/vcoremechanical.html'
+  kind: manufacturer
+  date: '2018-07-07'
+  note: The page calls its figures preliminary. Read 24 December 2026.
+- id: shop-vc2
+  title: 'Rat Rig shop: V-Core 2.0, full mechanical kit'
+  url: 'https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/complete-kits/vcoremechanical-2.html'
+  archived_url: 'https://web.archive.org/web/20190822124655/https://www.ratrig.com/3d-printing-cnc/3d-printer-kits/complete-kits/vcoremechanical-2.html'
+  kind: manufacturer
+  date: '2019-08-22'
+  note: Read 24 December 2026.
+- id: site-pro
+  title: 'v-core.ratrig.com: V-Core Pro 1.3'
+  url: 'https://v-core.ratrig.com/V-Core-Pro/'
+  archived_url: 'https://web.archive.org/web/20210729110444/https://v-core.ratrig.com/V-Core-Pro/'
+  kind: manufacturer
+  date: '2021-07-29'
+  note: The list of versions, from V-Core 1 to V-Core 3, is on this page. Read 24 December 2026.
