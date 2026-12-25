@@ -1,0 +1,251 @@
+id: three-up
+brand: qu-bd
+name: Three Up
+aliases:
+  - ThreeUp v2
+  - ThreeUp v3
+  - Three Up v3
+  - Q3D ThreeUp v2
+  - Q3D ThreeUp v3
+  - ThreeUp
+  - Q3D Three Up
+  - Q3D ThreeUp
+  - Three Up v2
+tagline: The tallest of the MDF kits, with two Z screws, 2015
+summary: The Three Up is the tallest of the MDF kits from Q3D, earlier called QU-BD. It prints 175 × 175 × 210 mm
+  and has two Z motors and screws, where the Two Up has one. It cost US$349 in 2015.
+variants:
+  - id: heated-bed
+    name: Heated bed
+    differences: Sold as its own kit with a heated basalt bed, US$399. It adds ABS. The bed alone cost US$79.99 and
+      came with a 150 W power supply.
+    sources:
+      - store-three-cat
+      - store-three-bed
+  - id: v3
+    name: v3
+    differences: The name in the store from 2016. The page changed only its title; the text still says v2.
+    sources:
+      - store-three-v3
+released:
+  value: 2015
+  display: 2015 (on sale by August)
+  confidence: sourced
+  sources:
+    - store-home-2015-08
+    - store-three-cat
+    - store-home-2015-05
+    - site-two-up
+  note: Not in the store on 30 May 2015. The One Up and Two Up pages of September 2014 already name a ThreeUp, but
+    no earlier kit was found in the store.
+discontinued:
+  value: 2017-12
+  display: December 2017 (last seen in the store)
+  confidence: sourced
+  sources:
+    - store-three-v3-2017
+    - store-expired
+  note: Still marked in stock in December 2017. By 3 March 2018 the store’s web address had expired.
+price:
+  value: 349
+  display: US$349 kit; US$279 as the v3 in 2017
+  confidence: sourced
+  sources:
+    - store-three-v2
+    - store-three-v3
+    - store-home-2016
+    - store-home-2017
+    - store-three-v3-2017
+    - aniwaa-three
+  note: The store asked US$349 until at least October 2016 and US$279 from May 2017 at the latest.
+successor_note: Kits turned a Two Up, v1 or v2, into a Three Up for US$79.99.
+kinematics: cartesian-bed-y
+kinematics_note: 'Read from the maker’s picture: the bed moves front to back and two screws lift the X axis.'
+frame: Laser-cut MDF with black melamine faces
+key_facts:
+  - value: 175 × 175 × 210
+    label: build volume, mm
+  - value: US$349
+    label: kit
+flags:
+  open_hardware: unknown
+  open_hardware_note: Q3D said it made everything open, but no drawings of this model were found in the archive.
+specs:
+  build_volume:
+    value:
+      x: 175
+      y: 175
+      z: 210
+    display: 175 × 175 × 210 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-three-v2
+      - aniwaa-three
+  bed:
+    value: Not heated; melamine-faced MDF
+    confidence: sourced
+    sources:
+      - store-three-v2
+    note: A heated basalt bed was an option.
+  bed_levelling:
+    confidence: needs-source
+    note: Not stated in the store page.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - aniwaa-three
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-three-v2
+    note: PLA, HIPS and some filled PLA. ABS needs the heated bed.
+  extruder:
+    value: Direct drive with a filament guide
+    confidence: sourced
+    sources:
+      - store-three-v2
+    note: The store names the drive gear and guide. The motor on the X carriage is seen in the maker’s pictures.
+  hotend:
+    value: Anubis with PTFE liner
+    confidence: sourced
+    sources:
+      - store-three-v2
+  max_hotend_temp:
+    confidence: needs-source
+    note: Not in the store page. The version 1 page gives 250 °C for the same Anubis hot end.
+  homing:
+    confidence: needs-source
+    note: Not stated for this model. The One Up and Two Up have no endstops and are homed by hand.
+  max_speed:
+    value: 60
+    display: 60 mm/s printing, 100 mm/s travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - store-three-v2
+    note: The maker’s figures, not a test.
+  layer_height:
+    value: 0.05
+    display: 0.05, 0.1, 0.2 or 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-three-v2
+  weight:
+    confidence: needs-source
+    note: Not stated in the store or on Aniwaa.
+  footprint:
+    confidence: needs-source
+    note: Not stated in the store or on Aniwaa.
+  connectivity:
+    confidence: needs-source
+    note: Not stated in the store page.
+electronics:
+  mainboard:
+    value: RAMPS
+    confidence: sourced
+    sources:
+      - store-three-v2
+  drivers:
+    value: stepstick
+    display: Plug-in drivers, up to 16 microsteps
+    confidence: sourced
+    sources:
+      - store-three-v2
+  motion:
+    value: HTD belts on X and Y, two ACME screws with two motors on Z
+    confidence: sourced
+    sources:
+      - store-three-v2
+  psu:
+    confidence: needs-source
+    note: Not stated. The heated bed kit came with a 12 V, 150 W supply.
+firmware:
+  mainboard:
+    name: Marlin (Q3D’s version)
+    confidence: sourced
+    sources:
+      - store-three-v2
+    note: The store says “Custom Marlin”.
+model:
+  status: wanted
+sources:
+  - id: store-three-cat
+    title: 'Q3D store: ThreeUp v2 Classic Black (archived 2015-09-21)'
+    url: https://web.archive.org/web/20150921140617/http://store.quintessentialuniversalbuildingdevice.com/category.php?id_category=78
+    kind: manufacturer
+    date: '2015-09-21'
+    note: Read 2026-12-24.
+  - id: store-three-bed
+    title: 'Q3D store: ThreeUp Heated Bed Upgrade (archived 2016-05-03)'
+    url: https://web.archive.org/web/20160503090916/http://store.quintessentialuniversalbuildingdevice.com/product.php?id_product=281
+    kind: manufacturer
+    date: '2016-05-03'
+    note: Read 2026-12-24.
+  - id: store-three-v3
+    title: 'Q3D store: ThreeUp v3 3D Printer Complete Kit (archived 2016-07-13)'
+    url: https://web.archive.org/web/20160713100008/http://store.quintessentialuniversalbuildingdevice.com/product.php?id_product=278
+    kind: manufacturer
+    date: '2016-07-13'
+    note: Read 2026-12-24.
+  - id: store-home-2015-08
+    title: 'Q3D store: front page (archived 2015-08-29)'
+    url: https://web.archive.org/web/20150829050324/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: manufacturer
+    date: '2015-08-29'
+    note: Read 2026-12-24.
+  - id: store-home-2015-05
+    title: 'Q3D store: front page (archived 2015-05-30)'
+    url: https://web.archive.org/web/20150530182059/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: manufacturer
+    date: '2015-05-30'
+    note: Read 2026-12-24.
+  - id: site-two-up
+    title: 'q3dprinter.com: TwoUp (archived 2014-09-08)'
+    url: https://web.archive.org/web/20140908001750/http://q3dprinter.com:80/twoup.htm
+    kind: manufacturer
+    date: '2014-09-08'
+    note: Read 2026-12-24.
+  - id: store-three-v3-2017
+    title: 'Q3D store: ThreeUp v3 3D Printer Complete Kit (archived 2017-12-19)'
+    url: https://web.archive.org/web/20171219034912/http://store.quintessentialuniversalbuildingdevice.com:80/product.php?id_product=278
+    kind: manufacturer
+    date: '2017-12-19'
+    note: Read 2026-12-24.
+  - id: store-expired
+    title: 'Q3D store: domain expired notice (archived 2018-03-03)'
+    url: https://web.archive.org/web/20180303180918/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: archive
+    date: '2018-03-03'
+    note: Read 2026-12-24.
+  - id: store-three-v2
+    title: 'Q3D store: ThreeUp v2 3D Printer Complete Kit (archived 2015-11-23)'
+    url: https://web.archive.org/web/20151123060020/http://store.quintessentialuniversalbuildingdevice.com:80/product.php?id_product=278
+    kind: manufacturer
+    date: '2015-11-23'
+    note: Read 2026-12-24.
+  - id: store-home-2016
+    title: 'Q3D store: front page (archived 2016-10-19)'
+    url: https://web.archive.org/web/20161019121450/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: manufacturer
+    date: '2016-10-19'
+    note: Read 2026-12-24.
+  - id: store-home-2017
+    title: 'Q3D store: front page (archived 2017-05-03)'
+    url: https://web.archive.org/web/20170503091701/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: manufacturer
+    date: '2017-05-03'
+    note: Read 2026-12-24.
+  - id: aniwaa-three
+    title: 'Aniwaa: Q3D ThreeUp (Kit) (archived 2015-11-30)'
+    url: https://web.archive.org/web/20151130030656/http://www.aniwaa.com:80/product/3d-printers/q3d-threeup-kit
+    kind: listing
+    date: '2015-11-30'
+    note: Aniwaa calls Q3D a Chinese maker, which is wrong. Read 2026-12-24.

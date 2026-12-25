@@ -1,0 +1,318 @@
+id: one-up
+brand: qu-bd
+name: One Up
+aliases:
+  - OneUp
+  - QU-BD One Up
+  - Q3D One Up
+  - Q3D OneUp
+  - OneUp v1
+tagline: Kit printer in laser-cut MDF for US$199, 2013
+summary: The One Up was a kit printer sold for US$199, first on Kickstarter in October 2013. The frame is laser-cut
+  MDF, the bed is not heated, and it prints 100 × 100 × 125 mm. The maker, QU-BD of Little Rock, Arkansas, was called
+  Q3D from 2014.
+variants:
+  - id: heated-bed
+    name: Heated bed
+    differences: Heated basalt bed, a choice in the store when ordering. As an upgrade kit it cost US$79.99 in March
+      2014. It adds ABS.
+    sources:
+      - store-one-2013
+      - store-one-bed
+  - id: colour-frame
+    name: Coloured acrylic frame
+    differences: Laser-cut acrylic frame in one of several colours, US$299 (June 2014). It also has a flexible shaft
+      coupler on Z.
+    sources:
+      - store-one-colour
+      - 3dpi-2014
+  - id: ramps
+    name: RAMPS electronics
+    differences: The last version 1 kits had a RAMPS 1.4 board instead of the Printrboard, with a 40 mm fan to cool
+      it.
+    sources:
+      - ramps-manual-v1
+released:
+  value: 2013-10
+  display: October 2013 (Kickstarter and pre-order)
+  confidence: sourced
+  sources:
+    - launch-post
+    - store-one-2013
+    - newatlas-2014
+  note: Offered on Kickstarter and in the QU-BD store at the same time. The store promised delivery for March 2014.
+    New Atlas wrote in May 2014 that backers were still waiting for printers. No date for the first delivery was found.
+discontinued:
+  value: 2015
+  display: 2015 (replaced by version 2)
+  confidence: sourced
+  sources:
+    - ramps-manual-v1
+    - store-home-2015-05
+    - store-one-v2
+  note: The maker's file folder is named “Version1-ThroughApril2015”. The store still showed the old name on 30 May
+    2015, and the v2 in September 2015.
+price:
+  value: 199
+  display: US$199 kit
+  confidence: sourced
+  sources:
+    - store-one-2013
+    - newatlas-2013
+    - store-one-2014
+    - store-one-2015
+  note: The price was the same in every copy of the store that was read, from November 2013 to March 2015.
+successor: one-up-v2
+kinematics: cartesian-bed-y
+kinematics_note: The manual has the owner push the extruder left, press the bed back and turn the Z screw to home
+  it. One Z screw lifts the X axis.
+frame: Laser-cut MDF with black melamine faces; coloured acrylic was an option
+key_facts:
+  - value: 100 × 100 × 125
+    label: build volume, mm
+  - value: US$199
+    label: kit
+flags:
+  open_hardware: full
+  open_hardware_note: QU-BD published the laser-cutting drawings and parts list. Its manual says anyone may use the
+    design, also commercially, but names no licence.
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 125
+    display: 100 × 100 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - launch-post
+      - site-one-up
+      - store-one-2014
+  bed:
+    value: Not heated; acrylic at first, melamine-faced MDF later
+    confidence: sourced
+    sources:
+      - launch-post
+      - store-one-2014
+    note: The launch post says acrylic. The store page of mid-2014 says melamine-faced MDF. A heated basalt bed was
+      an option.
+  bed_levelling:
+    confidence: needs-source
+    note: 'Not stated in the pages read: the store, the product page and the electronics manual. The assembly manual
+      was not readable.'
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - launch-post
+      - site-one-up
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - launch-post
+      - site-one-up
+    note: PLA only at launch. The store later added HIPS and others, and ABS with the heated bed.
+  extruder:
+    value: Direct drive on the X carriage, NEMA 17 motor
+    confidence: sourced
+    sources:
+      - launch-post
+      - bom-2013
+    note: The parts list has four NEMA 17 motors and a filament drive gear. The motor on the X carriage is seen in
+      the maker’s pictures.
+  hotend:
+    value: 'Anubis: PEEK barrel with PTFE liner, brass nozzle, 40 W heater'
+    confidence: sourced
+    sources:
+      - launch-post
+      - site-one-up
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - site-one-up
+  homing:
+    value: By hand; no endstops
+    confidence: sourced
+    sources:
+      - ramps-manual-v1
+    note: From the manual for the kits with RAMPS electronics.
+  max_speed:
+    value: 100
+    display: 100 mm/s printing, 150 mm/s travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - launch-post
+      - store-one-2014
+    note: The maker's figures, not a test.
+  layer_height:
+    value: 0.05
+    display: 0.05 mm minimum
+    unit: mm
+    confidence: sourced
+    sources:
+      - launch-post
+      - site-one-up
+  weight:
+    confidence: needs-source
+    note: 'Not stated in the pages read: the store, the product page and Aniwaa.'
+  footprint:
+    confidence: needs-source
+    note: Not stated for this version in the pages read. Aniwaa gives 254 × 254 × 381 mm for the kit sold in 2016.
+  connectivity:
+    value: USB and SD card
+    confidence: sourced
+    sources:
+      - launch-post
+      - site-one-up
+electronics:
+  mainboard:
+    value: Printrboard-style board; RAMPS 1.4 in the last kits
+    confidence: sourced
+    sources:
+      - launch-post
+      - store-one-2015
+      - ramps-manual-v1
+    note: The launch post says the board is based on the open Printrboard. The store calls it “Printrboard Electronics”.
+  drivers:
+    value: soldered
+    display: Four on the board (QU-BD writes “Allegro 4983”)
+    confidence: sourced
+    sources:
+      - launch-post
+    note: The kits with RAMPS have drivers that plug in.
+  motion:
+    value: HTD belts on X and Y, one 3/8-12 ACME screw on Z, 8 mm rods
+    confidence: sourced
+    sources:
+      - bom-2013
+      - site-one-up
+  psu:
+    confidence: disputed
+    values:
+      - value: 60 W
+        display: 60 W laptop supply
+        sources:
+          - launch-post
+          - store-one-2013
+      - value: 12 V, 100 W
+        display: 12 V, 100 W; 150 W with the heated bed
+        sources:
+          - bom-2013
+          - site-one-up
+    note: The launch text and the parts list of November 2013 do not agree.
+  usb:
+    value: Mini USB cable in the kit
+    confidence: sourced
+    sources:
+      - bom-2013
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - launch-post
+      - store-one-2014
+workflow:
+  - step: Slice
+    text: The maker recommended Repetier Host with Slic3r.
+    alive: true
+  - step: Print
+    text: Over USB from the computer, or from an SD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: store-one-2013
+    title: 'QU-BD store: OneUp 3D Printer Kit (archived 2013-11-03)'
+    url: https://web.archive.org/web/20131103031344/http://store.qu-bd.com:80/product.php?id_product=144
+    kind: manufacturer
+    date: '2013-11-03'
+    note: Read 2026-12-24.
+  - id: store-one-bed
+    title: 'QU-BD store: One Up Heated Bed Upgrade (archived 2014-03-16)'
+    url: https://web.archive.org/web/20140316091557/http://store.quintessentialuniversalbuildingdevice.com:80/product.php?id_product=163
+    kind: manufacturer
+    date: '2014-03-16'
+    note: Read 2026-12-24.
+  - id: store-one-colour
+    title: 'QU-BD store: OneUp Color (archived 2014-06-28)'
+    url: https://web.archive.org/web/20140628204545/http://store.quintessentialuniversalbuildingdevice.com/category.php?id_category=72
+    kind: manufacturer
+    date: '2014-06-28'
+    note: Read 2026-12-24.
+  - id: 3dpi-2014
+    title: '3D Printing Industry: Q3D has Sold 1000 3D printing units'
+    url: https://3dprintingindustry.com/news/q3d-3d-printing-units-29624/
+    kind: review
+    date: '2014-07-11'
+    note: Read 2026-12-24.
+  - id: ramps-manual-v1
+    title: 'Q3D: OneUp/TwoUp w/ RAMPS Electronics Manual, version 1 folder (archived 2015-05-13)'
+    url: https://web.archive.org/web/20150513212536/http://q3dprinter.com:80/files/OneUp-and-TwoUp/Version1-ThroughApril2015/For%20RAMPS%20Electronics/electronics_manual_for_RAMPS.pdf
+    kind: manufacturer
+    date: '2015-05-13'
+    note: The PDF was made on 24 April 2015. Read 2026-12-24.
+  - id: launch-post
+    title: 'QU-BD: OneUp and TwoUP 3D Printers Released On Kickstarter (archived 2013-10-28)'
+    url: https://web.archive.org/web/20131028170950/http://www.qu-bd.com:80/general/oneup-and-twoup-3d-printers-released-on-kickstarter/
+    kind: manufacturer
+    date: '2013-10-26'
+    note: Read 2026-12-24.
+  - id: newatlas-2014
+    title: 'New Atlas (then Gizmag): World''s cheapest 3D printer moves forward'
+    url: https://newatlas.com/worlds-cheapest-3d-printer-moves-forward-qu-bd/32151/
+    kind: review
+    date: '2014-05-24'
+    note: Read 2026-12-24.
+  - id: store-home-2015-05
+    title: 'Q3D store: front page (archived 2015-05-30)'
+    url: https://web.archive.org/web/20150530182059/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: manufacturer
+    date: '2015-05-30'
+    note: Read 2026-12-24.
+  - id: store-one-v2
+    title: 'Q3D store: OneUp v2 3D Printer Complete Kit (archived 2015-09-08)'
+    url: https://web.archive.org/web/20150908060735/http://store.quintessentialuniversalbuildingdevice.com/product.php?id_product=144
+    kind: manufacturer
+    date: '2015-09-08'
+    note: Read 2026-12-24.
+  - id: newatlas-2013
+    title: 'New Atlas (then Gizmag): QU-BD One Up, a 3D printer for under US$200'
+    url: https://newatlas.com/qu-bd-one-up-3d-printer/29760/
+    kind: review
+    date: '2013-11-13'
+    note: Read 2026-12-24.
+  - id: store-one-2014
+    title: 'QU-BD store: OneUp 3D Printer Complete Kit (archived 2014-05-31)'
+    url: https://web.archive.org/web/20140531233811/http://store.quintessentialuniversalbuildingdevice.com:80/product.php?id_product=144
+    kind: manufacturer
+    date: '2014-05-31'
+    note: Read 2026-12-24.
+  - id: store-one-2015
+    title: 'Q3D store: OneUp 3D Printer Complete Kit (archived 2015-03-22)'
+    url: https://web.archive.org/web/20150322114349/http://store.quintessentialuniversalbuildingdevice.com/product.php?id_product=144
+    kind: manufacturer
+    date: '2015-03-22'
+    note: Read 2026-12-24.
+  - id: site-one-up
+    title: 'q3dprinter.com: OneUp (archived 2014-09-12)'
+    url: https://web.archive.org/web/20140912184522/http://q3dprinter.com:80/oneup.htm
+    kind: manufacturer
+    date: '2014-09-12'
+    note: Read 2026-12-24.
+  - id: bom-2013
+    title: 'QU-BD: One Up / Two Up bill of materials (archived 2013-11-26)'
+    url: https://web.archive.org/web/20131126134235/http://www.qu-bd.com:80/BothUps/BOM.pdf
+    kind: manufacturer
+    date: '2013-11-26'
+    note: Read 2026-12-24.

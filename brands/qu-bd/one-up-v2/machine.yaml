@@ -1,0 +1,256 @@
+id: one-up-v2
+brand: qu-bd
+name: One Up v2
+aliases:
+  - OneUp v2
+  - OneUp v3
+  - One Up v3
+  - Q3D OneUp v2
+  - Q3D OneUp v3
+tagline: Second version of the US$199 kit, 2015
+summary: The One Up v2 is the 2015 version of the US$199 kit. It has bolted-on bearing brackets, a RAMPS board with
+  drivers that plug in, and a new Z nut. The size stayed at 100 × 100 × 125 mm. From 2016 it was sold as the v3.
+variants:
+  - id: heated-bed
+    name: Heated bed
+    differences: Sold as its own kit with a heated basalt bed, US$279.99. It adds ABS.
+    sources:
+      - store-one-v2-bed
+  - id: v3
+    name: v3
+    differences: The name in the store from 2016. The list of changes on its page is the same as for the v2, so no
+      difference is known.
+    sources:
+      - store-one-v3
+released:
+  value: 2015-05
+  display: May 2015
+  confidence: sourced
+  sources:
+    - chassis-v2
+    - store-one-v2
+    - store-home-2015-05
+  note: The maker’s file folder is named “Version2-FromMay2015” and its chassis instructions were made on 4 May 2015.
+    The store still showed the old name on 30 May 2015.
+discontinued:
+  value: 2017-12
+  display: December 2017 (last seen in the store)
+  confidence: sourced
+  sources:
+    - store-one-v3-2017
+    - store-expired
+  note: Out of stock on 27 December 2017. By 3 March 2018 the store’s web address had expired.
+price:
+  value: 199
+  display: US$199 kit
+  confidence: sourced
+  sources:
+    - store-one-v2
+    - store-one-v2-2016
+    - store-one-v3
+    - store-one-v3-2017
+predecessor: one-up
+kinematics: cartesian-bed-y
+kinematics_note: The manual has the owner push the extruder left, press the bed back and turn the Z screw to home
+  it.
+frame: Laser-cut MDF with black melamine faces
+key_facts:
+  - value: 100 × 100 × 125
+    label: build volume, mm
+  - value: US$199
+    label: kit
+flags:
+  open_hardware: full
+  open_hardware_note: The manual says the drawings are online and anyone may use the design, also commercially. It
+    names no licence.
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 125
+    display: 100 × 100 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-one-v2
+      - aniwaa-one
+  bed:
+    value: Not heated; melamine-faced MDF
+    confidence: sourced
+    sources:
+      - store-one-v2
+    note: A heated basalt bed was an option.
+  bed_levelling:
+    confidence: needs-source
+    note: Not stated in the pages read. The parts list in the chassis instructions has four bed springs, but the step
+      on the bed was not found.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - aniwaa-one
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-one-v2
+    note: PLA, HIPS and some filled PLA. ABS needs the heated bed.
+  extruder:
+    value: Direct drive with a filament guide
+    confidence: sourced
+    sources:
+      - store-one-v2
+    note: The store names the drive gear and guide. The motor on the X carriage is seen in the maker’s pictures.
+  hotend:
+    value: Anubis with PTFE liner
+    confidence: sourced
+    sources:
+      - store-one-v2
+  max_hotend_temp:
+    value: 250
+    display: Up to 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - ramps-manual-v2
+    note: From the heat warning in the electronics manual.
+  homing:
+    value: By hand; no endstops
+    confidence: sourced
+    sources:
+      - ramps-manual-v2
+  max_speed:
+    value: 60
+    display: 60 mm/s printing, 100 mm/s travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - store-one-v2
+    note: The maker’s figures, not a test. The first version was listed at 100 and 150 mm/s.
+  layer_height:
+    value: 0.05
+    display: 0.05, 0.1, 0.2 or 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - store-one-v2
+  weight:
+    confidence: needs-source
+    note: Not stated in the store or on Aniwaa.
+  footprint:
+    value: 254 × 254 × 381 mm
+    display: 254 × 254 × 381 mm (10 × 10 × 15 in)
+    confidence: sourced
+    sources:
+      - aniwaa-one
+    note: From one listing only.
+  connectivity:
+    value: USB
+    confidence: sourced
+    sources:
+      - ramps-manual-v2
+electronics:
+  mainboard:
+    value: RAMPS 1.4 on an Arduino Mega 2560
+    confidence: sourced
+    sources:
+      - store-one-v2
+      - ramps-manual-v2
+  drivers:
+    value: stepstick
+    display: Plug-in drivers, up to 16 microsteps
+    confidence: sourced
+    sources:
+      - store-one-v2
+  motion:
+    value: HTD belts on X and Y, one ACME screw on Z
+    confidence: sourced
+    sources:
+      - store-one-v2
+  psu:
+    confidence: needs-source
+    note: The manual shows a metal-cased supply but gives no power. The version 1 parts list has 12 V, 100 W, or 150
+      W with the heated bed.
+firmware:
+  mainboard:
+    name: Marlin (Q3D’s version)
+    confidence: sourced
+    sources:
+      - store-one-v2
+      - ramps-manual-v2
+    note: The store says “Custom Marlin”.
+workflow:
+  - step: Slice
+    text: The maker recommended Repetier Host, with Slic3r or Cura.
+    alive: true
+  - step: Print
+    text: Over USB from the computer.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: store-one-v2-bed
+    title: 'Q3D store: OneUp v2 w/ Heated Bed (archived 2016-04-28)'
+    url: https://web.archive.org/web/20160428022148/http://store.quintessentialuniversalbuildingdevice.com/product.php?id_product=284
+    kind: manufacturer
+    date: '2016-04-28'
+    note: Read 2026-12-24.
+  - id: store-one-v3
+    title: 'Q3D store: OneUp v3 3D Printer Complete Kit (archived 2016-10-19)'
+    url: https://web.archive.org/web/20161019212732/http://store.quintessentialuniversalbuildingdevice.com:80/product.php?id_product=144
+    kind: manufacturer
+    date: '2016-10-19'
+    note: Read 2026-12-24.
+  - id: chassis-v2
+    title: 'Q3D: version 2 build instructions, step 4, chassis (archived 2015-05-29)'
+    url: https://web.archive.org/web/20150529104955/http://q3dprinter.com:80/files/OneUp-and-TwoUp/Version2-FromMay2015/Step4-CHASSISassembly.pdf
+    kind: manufacturer
+    date: '2015-05-29'
+    note: Read 2026-12-24.
+  - id: store-one-v2
+    title: 'Q3D store: OneUp v2 3D Printer Complete Kit (archived 2015-09-08)'
+    url: https://web.archive.org/web/20150908060735/http://store.quintessentialuniversalbuildingdevice.com/product.php?id_product=144
+    kind: manufacturer
+    date: '2015-09-08'
+    note: Read 2026-12-24.
+  - id: store-home-2015-05
+    title: 'Q3D store: front page (archived 2015-05-30)'
+    url: https://web.archive.org/web/20150530182059/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: manufacturer
+    date: '2015-05-30'
+    note: Read 2026-12-24.
+  - id: store-one-v3-2017
+    title: 'Q3D store: OneUp v3 3D Printer Complete Kit (archived 2017-12-27)'
+    url: https://web.archive.org/web/20171227204013/http://store.quintessentialuniversalbuildingdevice.com:80/product.php?id_product=144
+    kind: manufacturer
+    date: '2017-12-27'
+    note: Read 2026-12-24.
+  - id: store-expired
+    title: 'Q3D store: domain expired notice (archived 2018-03-03)'
+    url: https://web.archive.org/web/20180303180918/http://store.quintessentialuniversalbuildingdevice.com/
+    kind: archive
+    date: '2018-03-03'
+    note: Read 2026-12-24.
+  - id: store-one-v2-2016
+    title: 'Q3D store: OneUp v2 3D Printer Complete Kit (archived 2016-06-19)'
+    url: https://web.archive.org/web/20160619102735/http://store.quintessentialuniversalbuildingdevice.com:80/product.php?id_product=144
+    kind: manufacturer
+    date: '2016-06-19'
+    note: Read 2026-12-24.
+  - id: aniwaa-one
+    title: 'Aniwaa: Q3D OneUp (Kit) (archived 2016-08-12)'
+    url: https://web.archive.org/web/20160812211047/http://www.aniwaa.com/product/3d-printers/q3d-oneup-kit/
+    kind: listing
+    date: '2016-08-12'
+    note: Aniwaa calls Q3D a Chinese maker, which is wrong. Read 2026-12-24.
+  - id: ramps-manual-v2
+    title: 'Q3D: OneUp/TwoUp w/ RAMPS Electronics Manual, version 2 folder (archived 2015-05-28)'
+    url: https://web.archive.org/web/20150528013820/http://q3dprinter.com:80/files/OneUp-and-TwoUp/Version2-FromMay2015/Step5-Electronics/electronics_manual_for_RAMPS.pdf
+    kind: manufacturer
+    date: '2015-05-28'
+    note: The same file as in the version 1 folder. Read 2026-12-24.
