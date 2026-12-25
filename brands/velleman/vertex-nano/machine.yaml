@@ -1,0 +1,150 @@
+id: vertex-nano
+brand: velleman
+name: Vertex Nano
+aliases:
+  - K8600
+  - Vertex Nano K8600
+tagline: A 2.3 kg kit with an 80 mm bed
+summary: Velleman’s third printer, a very small kit in a metal frame. It prints 80 × 80 × 75 mm and weighs 2.3 kg.
+  The bed is not heated, so Make advises PLA. Make tested an assembled one, found the prints good, and missed a fan
+  at the nozzle and a way to level the bed.
+released:
+  confidence: needs-source
+  note: On sale by January 2018, when Make reviewed it. An archived address on velleman.eu shows that a page existed
+    in December 2016, but its text could not be read.
+price:
+  value: 349
+  display: US$349 as a kit
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-nano
+predecessor: vertex
+kinematics: other
+kinematics_note: How the axes move is not said in the data sheet or in Make’s review.
+frame: Metal
+key_facts:
+  - value: 80 × 80 × 75
+    label: build volume, mm
+  - value: 2.3 kg
+    label: weight
+  - value: US$349
+    label: as a kit
+flags:
+  open_hardware: unknown
+  open_hardware_note: The data sheet calls the printer open source; Make lists the hardware as not open.
+specs:
+  build_volume:
+    value:
+      x: 80
+      y: 80
+      z: 75
+    display: 80 × 80 × 75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - vn-data
+      - mk-nano
+  bed:
+    value: Not heated, with a BuildTak sheet
+    confidence: sourced
+    sources:
+      - vn-data
+      - mk-nano
+  bed_levelling:
+    value: None
+    confidence: sourced
+    sources:
+      - mk-nano
+    note: 'Make: “There’s no bed leveling”.'
+  nozzle:
+    confidence: needs-source
+    note: Not in the data sheet or in Make’s review.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - vn-data
+      - mk-nano
+  max_hotend_temp:
+    value: 245
+    display: 245 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - mk-nano
+  layer_height:
+    value: 0.05–0.2 mm
+    display: 0.05–0.2 mm (0.1 mm standard)
+    unit: mm
+    confidence: sourced
+    sources:
+      - vn-data
+  weight:
+    value: 2.3
+    display: 2.3 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - vn-data
+  footprint:
+    value: 230 × 150 × 183 mm
+    confidence: sourced
+    sources:
+      - vn-data
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+      - vn-data
+      - mk-nano
+electronics:
+  mainboard:
+    value: Velleman’s own board
+    confidence: sourced
+    sources:
+      - vn-data
+    note: The data sheet names only its processor.
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+      - vn-data
+  display:
+    value: LCD, 4 × 20 characters, with a dial
+    confidence: sourced
+    sources:
+      - vn-data
+      - mk-nano
+firmware:
+  mainboard:
+    name: Marlin, changed by Velleman
+    confidence: sourced
+    sources:
+      - vn-data
+      - mk-nano
+workflow:
+  - step: Slicing
+    text: Velleman’s version of Repetier-Host. Windows only; other slicers work with the right end-stop settings,
+      says Make.
+    alive: true
+  - step: Printing
+    text: From an SD card.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: vn-data
+    title: 'velleman.eu: Vertex Nano K8600 data sheet, Dutch (archived)'
+    url: https://web.archive.org/web/20181218104602/https://www.velleman.eu/downloads/0/infosheets/datasheet_k8600_nl.pdf
+    kind: manufacturer
+    date: '2018-12-18'
+    note: Read 2026-12-25.
+  - id: mk-nano
+    title: 'Make: Reviewed, Vertex Nano'
+    url: https://makezine.com/products/3dprinters/vertex-nano/
+    kind: review
+    date: '2018-01-19'
+    note: Read 2026-12-25.

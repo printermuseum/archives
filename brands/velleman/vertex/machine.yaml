@@ -1,0 +1,188 @@
+id: vertex
+brand: velleman
+name: Vertex
+aliases:
+  - K8400
+  - Vertex K8400
+  - Vertex Original
+tagline: 'Velleman’s second kit: closed sides and room for a second head'
+summary: Velleman’s second 3D printer kit, sheet dated October 2014. The head moves in X and Y and the bed goes down,
+  in the manner of the Ultimaker. The sides are polycarbonate. One head came with it and a second was an option. The
+  bed is cold glass with a BuildTak sheet. Make tested it in 2015 and liked the prints and the price.
+released:
+  value: 2014-10
+  display: October 2014 (date of the data sheet)
+  confidence: sourced
+  sources:
+    - vv-data
+price:
+  value: 799
+  display: US$799 (November 2015)
+  unit: USD
+  confidence: sourced
+  sources:
+    - mk-vertex
+variants:
+  - id: dual
+    name: Second head
+    differences: A second extruder and nozzle, sold as an option.
+    sources:
+      - vv-data
+      - mk-vertex
+predecessor: k8200
+successor: vertex-nano
+kinematics: cartesian-bed-z
+frame: Polycarbonate panels and fibre-reinforced ABS mouldings
+key_facts:
+  - value: 180 × 200 × 190
+    label: build volume, mm
+  - value: US$799
+    label: as a kit, 2015
+  - value: 1 or 2
+    label: heads
+flags:
+  open_hardware: partial
+  open_hardware_note: Make lists the hardware as open under CC BY-NC-SA 3.0, which does not allow commercial use.
+specs:
+  build_volume:
+    value:
+      x: 180
+      y: 200
+      z: 190
+    display: 180 × 200 × 190 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - vv-data
+      - mk-vertex
+  bed:
+    value: Glass plate, 215 × 240 mm, with a BuildTak sheet; not heated
+    confidence: sourced
+    sources:
+      - vv-data
+      - mk-vertex
+    note: The data sheet says that the board can also drive a heated bed.
+  bed_levelling:
+    value: By hand, at three points
+    confidence: sourced
+    sources:
+      - mk-vertex
+  nozzle:
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - vv-data
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - vv-data
+  extruder:
+    value: Bowden, one; a second one as an option
+    confidence: sourced
+    sources:
+      - vv-data
+      - mk-vertex
+    note: The two nozzles are 23.7 mm apart.
+  max_hotend_temp:
+    value: 270
+    display: 270 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - vv-data
+  max_speed:
+    value: 30–120 mm/s printing, up to 300 mm/s in travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - vv-data
+  layer_height:
+    value: 0.05–0.2 mm
+    display: 0.05–0.2 mm (0.1 mm standard)
+    unit: mm
+    confidence: sourced
+    sources:
+      - vv-data
+  footprint:
+    value: 360 × 380 × 395 mm, without spools
+    confidence: sourced
+    sources:
+      - vv-data
+  connectivity:
+    value: USB, SD card
+    confidence: sourced
+    sources:
+      - vv-data
+      - mk-vertex
+electronics:
+  mainboard:
+    value: Velleman’s own board
+    confidence: sourced
+    sources:
+      - vv-data
+    note: The data sheet names only its processor.
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+      - vv-data
+  display:
+    value: LCD, 4 × 20 characters, with a dial
+    confidence: sourced
+    sources:
+      - vv-data
+      - mk-vertex
+  motion:
+    value: Igus polymer bearings
+    confidence: sourced
+    sources:
+      - mk-vertex
+  psu:
+    value: Mean Well RS-150, 150 W
+    confidence: sourced
+    sources:
+      - vv-safe
+      - vv-data
+electronics_note: 'In February 2015 Velleman wrote to customers about the power supply: small metal objects under
+  the printer could touch live parts through its openings. The letter says that no incident had been reported. The
+  maker offered a cover, part K8400BCP.'
+firmware:
+  mainboard:
+    name: Marlin, changed by Velleman
+    confidence: sourced
+    sources:
+      - vv-data
+      - mk-vertex
+workflow:
+  - step: Slicing
+    text: Velleman’s version of Repetier-Host, with CuraEngine inside. Windows only.
+    alive: true
+  - step: Printing
+    text: From an SD card or over USB.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: vv-data
+    title: 'velleman.eu: K8400 Vertex data sheet, Dutch (archived)'
+    url: https://web.archive.org/web/20160818183302/http://www.velleman.eu/downloads/0/infosheets/datasheet_k8400_nl.pdf
+    kind: manufacturer
+    date: 2014-10
+    note: Read 2026-12-25.
+  - id: vv-safe
+    title: 'velleman.eu: Safety concern on the Vertex K8400, letter to customers (archived)'
+    url: https://web.archive.org/web/20210227153150/https://www.velleman.eu/downloads/files/vertex/k8400_safety_concern.pdf
+    kind: manufacturer
+    date: 2015-02
+    note: Read 2026-12-25.
+  - id: mk-vertex
+    title: 'Make: Velleman Vertex 3D printer kit, two extruders, solid value'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/velleman-vertex-3d-printer-kit-two-extruders-solid-value/
+    kind: review
+    date: '2015-11-05'
+    note: Read 2026-12-25.

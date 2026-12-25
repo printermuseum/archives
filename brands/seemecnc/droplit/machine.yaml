@@ -1,0 +1,105 @@
+id: droplit
+brand: seemecnc
+name: DropLit
+aliases:
+  - DropLit v1
+  - DropLit DIY kit
+tagline: A kit for makers who bring their own projector, 2014
+summary: SeeMeCNC’s first resin printer, shown at Maker Faire Detroit in July 2014. The kit has only the laser-cut
+  frame, the lift for the plate, an Arduino Uno and a power supply. The buyer adds a projector, a vat (often a 100
+  mm petri dish) and software. The maker says that it is not a ready-to-print kit. The DropLit v2 replaced it in 2016.
+process: resin-dlp
+released:
+  value: 2014-07
+  display: July 2014 (shown, with a beta run of kits)
+  confidence: sourced
+  sources:
+    - 3dp-dl
+    - mk-dl
+    - dl-beta
+  note: 3DPrint.com expected a beta run of ten. The shop showed the beta kit as sold out on 28 July 2014.
+price:
+  value: 399
+  display: US$399, without a projector
+  unit: USD
+  confidence: sourced
+  sources:
+    - dl-beta
+    - dl-kit
+successor: droplit-v2
+kinematics: resin-vat
+frame: Laser-cut panels
+key_facts:
+  - value: US$399
+    label: kit
+  - value: Arduino Uno
+    label: controls the lift
+  - value: 5 hours
+    label: to build the mechanics
+flags:
+  open_hardware: partial
+  open_hardware_note: The maker calls it open source. The files and their licence were not found.
+specs:
+  build_volume:
+    value: About 3.5 in (89 mm) across, 7–8 in (178–203 mm) high
+    confidence: sourced
+    sources:
+      - 3dp-dl
+    note: The area depends on the projector and the vat.
+  layer_height:
+    value: 0.1 mm on average, set by the user
+    unit: mm
+    confidence: sourced
+    sources:
+      - dl-kit
+  light_source:
+    value: A DLP projector, not included
+    confidence: sourced
+    sources:
+      - dl-kit
+      - 3dp-dl
+      - mk-dl
+    note: The maker tested one with 1024 × 768 pixels and 3,000 lumens. An LCD projector does not work with the resins
+      it names.
+electronics:
+  mainboard:
+    value: Arduino Uno with a GRBL shield
+    confidence: sourced
+    sources:
+      - dl-kit
+  psu:
+    value: ATX computer power supply
+    confidence: sourced
+    sources:
+      - dl-kit
+workflow:
+  - step: Software
+    text: None came with it. The maker sent buyers to its forum.
+    alive: false
+model:
+  status: wanted
+sources:
+  - id: dl-beta
+    title: 'seemecnc.com: DropLit DIY kit BETA (archived)'
+    url: https://web.archive.org/web/20140728115730/http://seemecnc.com:80/products/droplit-diy-kit
+    kind: manufacturer
+    date: '2014-07-28'
+    note: Read 2026-12-25.
+  - id: dl-kit
+    title: 'seemecnc.com: DropLit DIY resin 3D printer kit (archived)'
+    url: https://web.archive.org/web/20151001203818/http://seemecnc.com:80/products/droplit-diy-kit?variant=861762473
+    kind: manufacturer
+    date: '2015-10-01'
+    note: Read 2026-12-25.
+  - id: 3dp-dl
+    title: '3DPrint.com: SeeMeCNC DropLit printer unveiled'
+    url: https://3dprint.com/10462/seemecnc-droplit-3d-printer/
+    kind: review
+    date: '2014-07-28'
+    note: Read 2026-12-25.
+  - id: mk-dl
+    title: 'Make: DropLit, the low-cost DIY resin printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/droplit-the-low-cost-diy-resin-printer/
+    kind: review
+    date: '2014-07-26'
+    note: Read 2026-12-25.

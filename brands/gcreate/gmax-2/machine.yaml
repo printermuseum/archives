@@ -1,0 +1,182 @@
+id: gmax-2
+brand: gcreate
+name: gMax 2
+tagline: 'The redesigned gMax: 18 × 18 × 24 inches, with linear guides'
+summary: The redesigned gMax, announced in January 2019. It grew to 18 × 18 × 24 inches and moved to metal linear
+  guides on every axis, an E3D V6 hot end and a BLTouch probe. It came fully assembled. The heated bed and the touch
+  screen were add-ons. The board is still a RAMPS 1.4 with Marlin.
+released:
+  value: 2019-01
+  display: January 2019 (announced; shipping planned for the first quarter)
+  confidence: sourced
+  sources:
+    - 3dp-2
+price:
+  confidence: needs-source
+  note: Not in the 3DPrint.com report or on the archived maker pages that were read.
+variants:
+  - id: dual
+    name: Dual extruder
+    differences: Two filaments through an E3D Chimera+ or Cyclops+ hot end, sold by the maker.
+    sources:
+      - gc-dual
+predecessor: gmax-1-5-plus
+successor: gmax-2-pro
+kinematics: other
+kinematics_note: The page names linear guides on X, Y and Z but does not say which axis moves the bed.
+frame: 80/20 aluminium profile with powder-coated aluminium and steel parts
+key_facts:
+  - value: 18 × 18 × 24 in
+    label: build volume
+  - value: 300 °C
+    label: hot end
+  - value: 70 lb
+    label: weight
+flags:
+  open_hardware: unknown
+  open_hardware_note: The maker lists 3D files of the printed parts for download. The licence was not read.
+specs:
+  build_volume:
+    value:
+      x: 457
+      y: 457
+      z: 609
+    display: 18 × 18 × 24 in (457 × 457 × 609 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-2
+      - 3dp-2
+  bed:
+    value: 18 × 18 in acrylic sheet; heated bed as an add-on (600 W, Keenovo heater, BuildTak surface)
+    confidence: sourced
+    sources:
+      - gc-2
+      - 3dp-2
+    note: The heater is switched by a relay outside the board and runs on 120 V only. 3DPrint.com also names a 4 mm
+      borosilicate glass plate.
+  bed_levelling:
+    value: BLTouch probe, 64-point mesh
+    confidence: sourced
+    sources:
+      - gc-2
+  nozzle:
+    value: 0.5
+    display: 0.5 mm (0.25–1.2 mm can be fitted)
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-2
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-2
+  extruder:
+    value: Single; a dual extruder was sold
+    confidence: sourced
+    sources:
+      - gc-2
+      - gc-dual
+  hotend:
+    value: E3D V6, all metal
+    confidence: sourced
+    sources:
+      - gc-2
+      - 3dp-2
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - gc-2
+      - 3dp-2
+  layer_height:
+    value: 0.04–0.72 mm, by nozzle
+    unit: mm
+    confidence: sourced
+    sources:
+      - gc-2
+  weight:
+    value: 31.8
+    display: about 70 lb (31.8 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+      - gc-2
+  connectivity:
+    value: USB, SD card; Wi-Fi, cloud and USB memory with the gTouch add-on
+    confidence: sourced
+    sources:
+      - gc-2
+electronics:
+  mainboard:
+    value: RAMPS 1.4
+    confidence: sourced
+    sources:
+      - gc-2
+  drivers:
+    value: stepstick
+    display: Pololu “Black Edition” plug-in drivers, 2 A
+    confidence: sourced
+    sources:
+      - gc-2
+  display:
+    value: 5-inch colour touch screen (gTouch, run by AstroPrint), an add-on
+    confidence: sourced
+    sources:
+      - gc-2
+      - 3dp-2
+  probe:
+    value: BLTouch
+    confidence: sourced
+    sources:
+      - gc-2
+  motion:
+    value: Metal linear guides on X, Y and Z; Tr10 lead screws, 4 mm pitch; NEMA 17 motors, 1.68 A
+    confidence: sourced
+    sources:
+      - gc-2
+  psu:
+    value: Micro ATX, 120/240 V
+    confidence: sourced
+    sources:
+      - gc-2
+firmware:
+  mainboard:
+    name: Marlin
+    config: gCreate’s own configuration
+    confidence: sourced
+    sources:
+      - gc-2
+workflow:
+  - step: Slicing
+    text: Simplify3D, Cura or PrusaSlicer with the maker’s profiles.
+    alive: true
+  - step: Printing
+    text: From an SD card or over USB. The gTouch add-on also prints over Wi-Fi through AstroPrint.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: gc-2
+    title: 'gcreate.com: gMax 2 (archived)'
+    url: https://web.archive.org/web/20200813235443/https://www.gcreate.com/gmax-2
+    kind: manufacturer
+    date: '2020-08-13'
+    note: Read 2026-12-25.
+  - id: 3dp-2
+    title: '3DPrint.com: The new gMax 2 has been redesigned and is even bigger'
+    url: https://3dprint.com/233926/new-gmax-2-from-gcreate-is-reddeisgned-and-bigger/
+    kind: review
+    date: '2019-01-16'
+    note: Read 2026-12-25.
+  - id: gc-dual
+    title: 'gcreate.com: gMax 2 dual extruder (archived)'
+    url: https://web.archive.org/web/20191112074618/https://www.gcreate.com/gmax-2-dual-extruder
+    kind: manufacturer
+    date: '2019-11-12'
+    note: Read 2026-12-25.

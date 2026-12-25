@@ -10,10 +10,13 @@ summary: >-
   shipped before the company ran out of money. About 12,000 backers got no printer and no refund. Its weak geared
   motors are known to slip and shift prints.
 released:
-  confidence: needs-source
+  value: "2016-07"
+  display: July 2016 (first shipments announced); the campaign was in April 2015
+  confidence: sourced
+  sources: [ p3-ship ]
   note: >-
-    The Kickstarter ran in spring 2015 and promised printers from November 2015. The date of the first delivery was not
-    found on the Kickstarter page, the company site, Hackaday or 3D Printing Industry.
+    The campaign promised printers from November 2015. The company said shipping would start on 1 July 2016, with a
+    few hundred printers in the first week. In November 2016 it said that over 1,000 had been sent.
 discontinued:
   value: "2017-02"
   display: February 2017
@@ -27,19 +30,22 @@ price:
   confidence: sourced
   sources: [ tiko-ks, tpi-launch ]
   note: >-
-    Early places cost $99 and $139. Shipping was charged later. The company's own shop later asked $199.
+    Early places cost $99 and $139. Shipping was charged later. Pre-orders opened on the company's own site on
+    28 November 2016 at $179 for twelve hours, then $199.
 kinematics: delta
 kinematics_note: The motors ride on the three carriages and drive along gear racks that are part of the body.
 frame: One-piece extruded body with the rails and gear racks built in
 key_facts:
   - { value: "US$179", label: Kickstarter price }
+  - { value: "US$2,950,874", label: "from 16,538 backers" }
   - { value: "About 4,000 of 16,000", label: printers shipped }
 flags:
   open_hardware: none
   open_hardware_note: Nearly every part was made only for this printer. No design files were found.
   cloud_note: >-
     The printer was set up and run from the company's web page over Wi-Fi. This page did not check whether that service
-    still answers.
+    still answers. The printer also has its own page on its own Wi-Fi network, with a “use offline” button, and an
+    owner's plug-in sends prints to it from Cura without the company's page.
   maker_closed: Tiko 3D let its team go in February 2017.
 specs:
   build_volume:
@@ -50,10 +56,9 @@ specs:
     sources: [ tiko-site, tpi-launch ]
     note: The company says there is some extra room in the corners.
   bed:
-    value: Flexible plate, taken out by lifting the printer off its base
+    value: Flexible plate with a textured rubber surface, taken out by lifting the printer off its base; not heated
     confidence: sourced
-    sources: [ tiko-ks, tpi-launch ]
-    note: No source read mentions a heated bed.
+    sources: [ tiko-ks, tpi-launch, th-1 ]
   bed_levelling:
     value: Automatic, with an accelerometer
     confidence: sourced
@@ -68,9 +73,14 @@ specs:
       The shop names PLA only. The 3D Printer Wiki also lists ABS, HIPS and nylon. A standard 1 kg spool 165 mm wide
       fits inside.
   nozzle:
-    confidence: needs-source
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources: [ th-1 ]
     note: >-
-      The Kickstarter page describes a titanium alloy nozzle but gives no hole size. The company site was also read.
+      From an owner's review of a printer that came at the end of 2016. The owner thinks the size was changed at some
+      point. The company's own pages give no hole size.
   hotend:
     value: Titanium alloy nozzle, cooled by air vents with no fan
     confidence: sourced
@@ -81,6 +91,16 @@ specs:
     unit: mm
     confidence: sourced
     sources: [ tiko-ks, tiko-site ]
+  weight:
+    value: 1.7
+    display: 3.7 lb (about 1.7 kg)
+    unit: kg
+    confidence: sourced
+    sources: [ p3-ship ]
+  footprint:
+    value: 15.4 × 8.7 × 9.3 in (about 391 × 221 × 236 mm)
+    confidence: sourced
+    sources: [ p3-ship, p3-pre ]
   connectivity:
     value: Wi-Fi only, on its own network or the home network
     confidence: sourced
@@ -111,10 +131,24 @@ electronics_note: >-
   Known faults. Slipping and play: Hackaday says the geared motors are too weak, so layers shift. The 3D Printer Wiki
   finds play in the motor gearboxes, which shows as rough or loose walls. Lights: the wiki says lights climbing the
   printer mean it is talking to the server, lights going down mean it is updating itself, and an SOS flash means it has
-  stalled.
+  stalled. An owner's review of January 2017 says the same: a lot of play in the motor mounts and gear racks, thin arms
+  that bend, and weak motors that miss steps. The same review praises the easy set-up, the wiring and the quiet running.
+  Its Wi-Fi network was open to anyone nearby, with no password.
+firmware:
+  mainboard:
+    name: Tiko's own firmware
+    confidence: sourced
+    sources: [ wk-fw, gh-cura ]
+    note: >-
+      The printer updates itself over the internet when it is switched on. Version 1.0.7 is the one the owner's Cura
+      plug-in was made for. No copy of the firmware, and no replacement for it, was found.
 workflow:
   - { step: Set-up, text: "Join the printer's own Wi-Fi network, then give it the home network.", alive: false }
   - { step: Slicing and printing, text: "Load an STL file in the company's web page, which slices it and sends it by Wi-Fi.", alive: false }
+  - { step: Printing without the company, text: "Join the printer's own Wi-Fi network. An owner's plug-in for Cura 15.04.3 sends G-code straight to the printer. This page did not test it.", alive: true }
+workflow_note: >-
+  The printer answers on its own network and takes plain G-code, so a slicer can drive it without the company. Read the
+  plug-in's code for the commands it knows.
 model:
   status: wanted
 sources:
@@ -168,3 +202,40 @@ sources:
     url: https://3dprinterwiki.info/tiko3d-unibody-delta-printer/
     kind: community
     note: Read 2026-12-24.
+  - id: p3-ship
+    title: "3DPrint.com: July 1 arrives and Tiko 3D printers ship from China"
+    url: https://3dprint.com/140613/tiko-3d-printers-set-to-ship/
+    kind: review
+    date: "2016-07-01"
+    note: Gives the campaign total, the number of backers, the size and the weight. Read 2026-12-25.
+  - id: p3-pre
+    title: "3DPrint.com: Tiko3D announces pre-order launch"
+    url: https://3dprint.com/156055/tiko3d-printer-pre-orders/
+    kind: review
+    date: "2016-11-21"
+    note: Read 2026-12-25.
+  - id: p3-land
+    title: "3DPrint.com: Tiko 3D printer, from soaring ambition to a hard landing"
+    url: https://3dprint.com/164651/tiko-3d-printer-hard-landing/
+    kind: review
+    date: "2017-02-13"
+    note: Read 2026-12-25.
+  - id: th-1
+    title: "Thrinter: Tiko part 1, first impressions"
+    url: http://thrinter.com/tiko-part-1-first-impressions/
+    archived_url: https://web.archive.org/web/20170205133437/http://thrinter.com:80/tiko-part-1-first-impressions/
+    kind: review
+    date: "2017-01-15"
+    note: An owner's review of a printer that came at the end of 2016. Read 2026-12-25 on the live site.
+  - id: wk-fw
+    title: "3D Printer Wiki: How do you update the Tiko firmware? (archived)"
+    url: https://web.archive.org/web/20161225142018/http://3dprinterwiki.info:80/faq/how-do-you-update-the-tiko-firmware/
+    kind: community
+    date: "2016-07-25"
+    note: Read 2026-12-25.
+  - id: gh-cura
+    title: "GitHub: dannyyiu/cura-tikoConnection"
+    url: https://github.com/dannyyiu/cura-tikoConnection
+    kind: source-code
+    date: "2016-08-15"
+    note: Read 2026-12-25.

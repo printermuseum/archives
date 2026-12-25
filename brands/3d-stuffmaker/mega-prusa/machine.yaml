@@ -1,0 +1,137 @@
+id: mega-prusa
+brand: 3d-stuffmaker
+name: Mega Prusa
+aliases:
+  - Mega Prusa Gen 2
+tagline: 'The largest 3D Stuffmaker: 290 × 270 mm'
+summary: The largest printer of 3D Stuffmaker, sold as a kit or assembled. The bed plate is 310 × 310 mm on the shop
+  page of 2014. 3D Printing Industry gives only up to 7 litres of volume for the Gen 2.
+released:
+  value: 2013
+  display: By 2013
+  confidence: needs-source
+  note: On sale by June 2013. The first sale date was not found.
+price:
+  value: 595
+  display: US$595 kit (Gen 2, October 2014)
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dpi-sm
+variants:
+  - id: gen2
+    name: Gen 2
+    differences: 'October 2014: 1.75 mm direct-feed extruder, quick-change nozzles with a fan, heavier print plate,
+      new wiring and belts.'
+    sources:
+      - 3dpi-sm
+kinematics: other
+kinematics_note: The sources do not say how the axes of this model move.
+key_facts:
+  - value: 290 × 270 × 220
+    label: build volume, mm
+  - value: 0.7 mm
+    label: standard nozzle
+  - value: PLA
+    label: only
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+      - value:
+          x: 290
+          y: 270
+          z: 200
+        display: 290 × 270 × 200 mm
+        sources:
+          - sm-spec
+        note: Specification sheet, 2013.
+      - value:
+          x: 290
+          y: 270
+          z: 220
+        display: 290 × 270 × 220 mm
+        sources:
+          - sm-shop
+        note: Shop page, March 2014.
+  bed:
+    value: 310 × 310 × 6 mm plate
+    confidence: sourced
+    sources:
+      - sm-shop
+    note: The sources do not mention heating.
+  nozzle:
+    value: 0.7
+    display: 0.7 mm; 0.4 and 0.2 mm as options
+    unit: mm
+    confidence: sourced
+    sources:
+      - sm-spec
+  filament:
+    value: 3
+    display: 3 mm; 1.75 mm on Gen 2
+    unit: mm
+    confidence: sourced
+    sources:
+      - sm-spec
+  extruder:
+    value: One; more heads were planned
+    confidence: sourced
+    sources:
+      - sm-spec
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sm-spec
+  weight:
+    value: 8.42
+    display: 8.42 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - sm-shop
+  footprint:
+    value: 58 × 56 × 51 cm
+    confidence: sourced
+    sources:
+      - sm-shop
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not on the shop page or in the specification sheet.
+  psu:
+    value: 12 V, 5 A
+    confidence: sourced
+    sources:
+      - sm-spec
+workflow:
+  - step: Slicing and printing
+    text: RepSnapper, from a computer. Later kits came with the maker’s EasyPrint software.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: sm-spec
+    title: '3dstuffmaker.com: technical specifications (archived)'
+    url: https://web.archive.org/web/20130626042239/http://www.3dstuffmaker.com:80/tech-specifications.pdf
+    kind: manufacturer
+    date: '2013-06-26'
+    note: Read 2026-12-25.
+  - id: sm-shop
+    title: '3dstuffmaker.com: Mega Prusa (archived)'
+    url: https://web.archive.org/web/20140324040756/http://www.3dstuffmaker.com:80/3d-printers/mega-prusa-3d-printer
+    kind: manufacturer
+    date: '2014-03-24'
+    note: Read 2026-12-25.
+  - id: 3dpi-sm
+    title: '3D Printing Industry: 3D Stuffmaker DIY 3D printers'
+    url: https://3dprintingindustry.com/news/3d-stuffmaker-diy-3d-printer-34898/
+    kind: review
+    date: '2014-10-20'
+    note: Read 2026-12-25.
