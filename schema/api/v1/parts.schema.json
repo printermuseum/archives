@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://printermuseum.xyz/schema/api/v1/parts.schema.json",
-  "title": "parts.json: boards, hotends and extruders, oldest first",
+  "title": "parts.json: boards, hotends, extruders and accessories, oldest first",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -40,7 +40,8 @@
             "enum": [
               "boards",
               "hotends",
-              "extruders"
+              "extruders",
+              "accessories"
             ]
           },
           "key": {
@@ -463,6 +464,56 @@
                 }
               }
             }
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Accessories only."
+          },
+          "software": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "url",
+                "by",
+                "state"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "by": {
+                  "enum": [
+                    "maker",
+                    "community"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "works",
+                    "old",
+                    "gone"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "picture": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A photo of the part, relative to the API root."
           }
         }
       }

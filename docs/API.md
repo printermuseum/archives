@@ -28,7 +28,7 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | `compare.json` | Every comparable field of every machine, for compare tables without N requests. |
 | `software.json` | Firmware, software and open hardware projects copied into the printermuseum organisation, by group. |
 | `coverage.json` | Dated posts and videos about 3D printers by eight authors, oldest first, each linked to the printers it covers. |
-| `parts.json` | Boards, hotends and extruders. `designs` lists a board's design files with full addresses (picture, 3D model, KiCad board, schematics, files), from `parts/designs.json`. `model` and `picture` are null while a part still has no 3D model. Each part also has a page at `parts/{kind}/{maker}/{id}/`, with `index.md`. |
+| `parts.json` | Boards, hotends, extruders and accessories. Accessories have a `group`; any part may have `software` (`{name, url, by, state, note}`) and a `picture`. `designs` lists a board's design files with full addresses (picture, 3D model, KiCad board, schematics, files), from `parts/designs.json`. `model` and `picture` are null while a part still has no 3D model. Each part also has a page at `parts/{kind}/{maker}/{id}/`, with `index.md`. |
 | `search.json` | A compact index (brands, machines, files, mods) for client-side search. |
 | `../../llms.txt`, `../../printers.md` | For AI assistants: how to use the archive, and a list of all printers. Every printer, brand and parts page also has a Markdown version at `index.md`. |
 | `schema/` | The data schemas and the API contract schemas. |
