@@ -1,0 +1,142 @@
+maker: RepRapDiscount
+parts:
+- id: smart-controller
+  name: RepRapDiscount Smart Controller
+  group: displays
+  summary: A character LCD with a knob and SD card slot that lets a RAMPS printer run without a computer. It set
+    the common LCD connection for cheap boards.
+  known_by: '2012-12-08'
+  released_note: Date of a user's post about fitting one.
+  facts:
+  - label: Controls
+    value: LCD with a rotary switch
+    sources:
+    - rav-2012
+  - label: Firmware
+    value: Marlin REPRAP_DISCOUNT_SMART_CONTROLLER
+    sources:
+    - rav-2012
+    - marlin-config
+  software:
+  - name: Marlin support
+    url: https://github.com/MarlinFirmware/Marlin
+    by: community
+    state: works
+    note: Listed in Configuration.h (seen 2026-12-25).
+  sources:
+  - rd-home-2013
+  - rav-2012
+  - marlin-config
+- id: full-graphic-smart-controller
+  name: RepRapDiscount Full Graphic Smart Controller
+  group: displays
+  summary: The same idea with a graphic LCD. Many copies are sold as the 12864 display.
+  aliases:
+  - 12864 LCD
+  known_by: '2013-06-21'
+  released_note: Listed in the maker's shop on this date.
+  based_on:
+  - name: RepRapDiscount Smart Controller
+    sources:
+    - rd-home-2013
+    part: reprapdiscount/smart-controller
+  facts:
+  - label: Firmware
+    value: Marlin REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
+    sources:
+    - marlin-config
+  software:
+  - name: Marlin support
+    url: https://github.com/MarlinFirmware/Marlin
+    by: community
+    state: works
+    note: Listed in Configuration.h (seen 2026-12-25).
+  sources:
+  - rd-home-2013
+  - marlin-config
+  - m-lulzbot-taz-2-taz2-bom
+  - m-lulzbot-taz-2-taz2-firmware
+  - m-lulzbot-taz-3-taz3-bom
+  - m-lulzbot-taz-3-taz3-firmware
+  - m-lulzbot-taz-4-taz4-bom
+  - m-lulzbot-taz-4-taz4-firmware
+  - m-lulzbot-taz-5-taz5-bom
+  - m-lulzbot-taz-5-taz5-firmware
+  - m-lulzbot-taz-6-taz6-bom
+  - m-lulzbot-taz-6-taz6-firmware
+  used_in:
+  - lulzbot/taz-2
+  - lulzbot/taz-3
+  - lulzbot/taz-4
+  - lulzbot/taz-5
+  - lulzbot/taz-6
+sources:
+- id: rav-2012
+  title: 'Rav''s Lab: Ramps 1.4 LCD with Marlin firmware'
+  url: https://crashoverr1de.blogspot.com/2012/12/ramps-14-lcd-with-marlin-firmware.html
+  kind: community
+  date: '2012-12-08'
+  note: Read 2026-12-25.
+- id: marlin-config
+  title: 'Marlin: Configuration.h, branch 2.1.x'
+  url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/2.1.x/Marlin/Configuration.h
+  kind: source-code
+  note: Read 2026-12-25.
+- id: rd-home-2013
+  title: reprapdiscount.com home page (archived 2013-06-21)
+  url: https://web.archive.org/web/20130621234816/http://www.reprapdiscount.com:80/
+  kind: manufacturer
+  date: '2013-06-21'
+  note: Read 2026-12-25.
+- id: m-lulzbot-taz-2-taz2-bom
+  title: TAZ 2.1 bill of materials
+  url: https://download.lulzbot.com/TAZ/2.1/production_docs/TAZ-BOM-version2.1.ods
+  kind: manufacturer
+  note: Source of the entry brands/lulzbot/taz-2 in this archive; not reopened.
+- id: m-lulzbot-taz-2-taz2-firmware
+  title: TAZ 2.1 Marlin configuration
+  url: https://download.lulzbot.com/TAZ/2.1/software/current/firmware/marlin_taz/Marlin/Configuration.h
+  kind: source-code
+  date: '2013-10-29'
+  note: Source of the entry brands/lulzbot/taz-2 in this archive; not reopened.
+- id: m-lulzbot-taz-3-taz3-bom
+  title: TAZ 3.1 bill of materials
+  url: https://download.lulzbot.com/TAZ/3.1/production_docs/TAZ-BOM-version3.1.ods
+  kind: manufacturer
+  note: Source of the entry brands/lulzbot/taz-3 in this archive; not reopened.
+- id: m-lulzbot-taz-3-taz3-firmware
+  title: TAZ 3.1 Marlin configuration
+  url: https://download.lulzbot.com/TAZ/3.1/software/current/firmware/marlin_taz/Marlin/Configuration.h
+  kind: source-code
+  date: '2013-12-16'
+  note: Source of the entry brands/lulzbot/taz-3 in this archive; not reopened.
+- id: m-lulzbot-taz-4-taz4-bom
+  title: TAZ 4.0 bill of materials
+  url: https://download.lulzbot.com/TAZ/4.0/production_docs/TAZ-BOM-Guava.ods
+  kind: manufacturer
+  note: Source of the entry brands/lulzbot/taz-4 in this archive; not reopened.
+- id: m-lulzbot-taz-4-taz4-firmware
+  title: TAZ 4.0 Marlin configuration (2014 Q2)
+  url: https://download.lulzbot.com/TAZ/4.0/software/2014Q2/firmware/Marlin/Marlin/Configuration.h
+  kind: source-code
+  note: Source of the entry brands/lulzbot/taz-4 in this archive; not reopened.
+- id: m-lulzbot-taz-5-taz5-bom
+  title: TAZ 5.0 bill of materials
+  url: https://download.lulzbot.com/TAZ/5.0/production_docs/TAZ-BOM-Juniper_1500order.ods
+  kind: manufacturer
+  note: Source of the entry brands/lulzbot/taz-5 in this archive; not reopened.
+- id: m-lulzbot-taz-5-taz5-firmware
+  title: TAZ 5.0 Marlin configuration (2015 Q1)
+  url: https://download.lulzbot.com/TAZ/5.0/software/2015Q1/firmware/Marlin_2015Q1_TAZ5/Configuration.h
+  kind: source-code
+  note: Source of the entry brands/lulzbot/taz-5 in this archive; not reopened.
+- id: m-lulzbot-taz-6-taz6-bom
+  title: TAZ 6.0 bill of materials
+  url: https://download.lulzbot.com/TAZ/6.0/production_docs/TAZ6-BOM.ods
+  kind: manufacturer
+  note: Source of the entry brands/lulzbot/taz-6 in this archive; not reopened.
+- id: m-lulzbot-taz-6-taz6-firmware
+  title: TAZ 6 Marlin configuration (1.0.2.22)
+  url: https://download.lulzbot.com/TAZ/6.02/software/firmware/Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d/Marlin/Configuration.h
+  kind: source-code
+  note: Source of the entry brands/lulzbot/taz-6 in this archive; not reopened.

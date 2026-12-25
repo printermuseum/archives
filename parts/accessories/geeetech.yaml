@@ -1,0 +1,49 @@
+maker: Geeetech
+parts:
+- id: 3dtouch
+  name: 3DTouch
+  group: probes
+  summary: Geeetech's probe with a solenoid, Hall sensor and push pin, driven like a servo. It is one of many BLTouch-style
+    probes.
+  known_by: '2016-09-13'
+  released_note: File dates shown in a screenshot in the maker's manual.
+  based_on:
+  - name: BLTouch
+    sources:
+    - marlin-wiki-sensors
+    part: antclabs/bltouch
+    note: Counted among BLTouch clones by the community wiki.
+  facts:
+  - label: Parts
+    value: ATtiny13A, solenoid and push pin, read by a Hall effect
+    sources:
+    - gee-manual
+  - label: Power
+    value: 5 V, 15 mA standby, under 300 mA moving
+    sources:
+    - gee-manual
+  - label: Connection
+    value: 'Five wires: three to a servo port, two to Z min'
+    sources:
+    - gee-manual
+  - label: Repeatability
+    value: Standard deviation about 0.005 mm, by the maker
+    sources:
+    - gee-manual
+  files:
+  - title: User manual (PDF, 1.7 MB)
+    url: https://cdn.shopify.com/s/files/1/0559/1970/6265/files/3DTouch-auto-leveling-sensor-User-Manual.pdf
+  sources:
+  - gee-manual
+  - marlin-wiki-sensors
+sources:
+- id: marlin-wiki-sensors
+  title: 'kad/Marlin wiki: Leveling sensors'
+  url: https://github.com/kad/Marlin/wiki/Leveling-sensors
+  kind: community
+  note: Read 2026-12-25.
+- id: gee-manual
+  title: 3DTouch auto leveling sensor, user manual (PDF)
+  url: https://cdn.shopify.com/s/files/1/0559/1970/6265/files/3DTouch-auto-leveling-sensor-User-Manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-25.

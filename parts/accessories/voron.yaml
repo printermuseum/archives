@@ -1,0 +1,56 @@
+maker: Voron Design
+parts:
+- id: tap
+  name: Voron Tap
+  group: probes
+  summary: The whole toolhead lifts on a rail and trips an optical switch when the nozzle touches the bed.
+  known_by: '2022-09-21'
+  released_note: Date the repository was created.
+  facts:
+  - label: Type
+    value: Nozzle probe with an optical switch
+    sources:
+    - tap-readme
+  - label: Fits
+    value: Voron 2 and Trident, MGN12H X axis
+    sources:
+    - tap-readme
+  - label: Probing force
+    value: 500 to 800 g, so the bed must be rigid
+    sources:
+    - tap-readme
+  - label: Power
+    value: 5 V at the toolhead, or the 24 V sensor board
+    sources:
+    - tap-readme
+  open: full
+  licence: GPL-3.0
+  files:
+  - title: Assembly manual (PDF)
+    url: https://raw.githubusercontent.com/VoronDesign/Voron-Tap/main/Manual/Assembly_Manual_Tap.pdf
+  software:
+  - name: Parts and Klipper instructions
+    url: https://github.com/VoronDesign/Voron-Tap
+    by: maker
+    state: old
+    note: Last change 2024-08-04, 30 open issues (seen 2026-12-25).
+  - name: TapChanger
+    url: https://github.com/viesturz/tapchanger
+    by: community
+    state: works
+    note: Tool changer built on Tap. Last change 2025-12-31, 9 open issues (seen 2026-12-25).
+  sources:
+  - tap-repo
+  - tap-readme
+sources:
+- id: tap-readme
+  title: Voron Tap README
+  url: https://raw.githubusercontent.com/VoronDesign/Voron-Tap/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: tap-repo
+  title: 'GitHub: VoronDesign/Voron-Tap'
+  url: https://github.com/VoronDesign/Voron-Tap
+  kind: source-code
+  date: '2022-09-21'
+  note: The date is the day the repository was created. Read 2026-12-25.

@@ -249,6 +249,223 @@ parts:
   note: No dated source was opened for the price of a single extra head.
   sources:
   - xl-3dpi
+- id: pinda
+  name: P.I.N.D.A. and M.I.N.D.A. probes
+  group: probes
+  summary: The inductive probe that Prusa used to level and measure the bed from the MK2 on.
+  aliases:
+  - PINDA 2
+  - MINDA
+  known_by: '2016-05-14'
+  released_note: Release post of the MK2, which introduced an induction probe.
+  facts:
+  - label: Type
+    value: Inductive probe with a calibration point grid on the bed
+    sources:
+    - prusa-mk2
+  - label: Versions
+    value: P.I.N.D.A. 2 with the MK2.5 and MK3 generation; M.I.N.D.A. on the MINI, without temperature compensation
+    sources:
+    - prusa-mk3
+    - prusa-superpinda
+  used_in:
+  - prusa/mk2
+  - prusa/mk3
+  - prusa/mini
+  sources:
+  - prusa-mk2
+  - prusa-mk3
+  - prusa-superpinda
+- id: superpinda
+  name: SuperPINDA
+  group: probes
+  summary: The probe that replaced the PINDA 2 and MINDA.
+  released: '2020-11-24'
+  based_on:
+  - name: P.I.N.D.A. probe
+    sources:
+    - prusa-superpinda
+    part: prusa/pinda
+  facts:
+  - label: Fitted to
+    value: MK3S+ and MINI+
+    sources:
+    - prusa-superpinda
+  used_in:
+  - prusa/mk3s-plus
+  - prusa/mini-plus
+  sources:
+  - prusa-superpinda
+- id: laser-filament-sensor
+  name: Prusa laser filament sensor
+  group: filament-sensors
+  summary: A laser sensor on the MK3 extruder that saw both the presence and the movement of filament.
+  released: '2017-09-22'
+  released_note: Announced with the MK3.
+  facts:
+  - label: Detects
+    value: Runout and stuck filament; also used to load filament automatically
+    sources:
+    - prusa-mk3
+  - label: Weakness
+    value: Did not work well with some filaments, so it was replaced in 2019
+    sources:
+    - prusa-mk3s
+    - prusa-ir-help
+  used_in:
+  - prusa/mk3
+  sources:
+  - prusa-mk3
+  - prusa-mk3s
+  - prusa-ir-help
+- id: ir-filament-sensor
+  name: Prusa IR filament sensor
+  group: filament-sensors
+  summary: An optical switch worked by a small lever, so the filament's colour and finish do not matter.
+  released: '2019-02-12'
+  released_note: Announced with the MK3S.
+  based_on:
+  - name: Prusa laser filament sensor
+    sources:
+    - prusa-mk3s
+    part: prusa/laser-filament-sensor
+  facts:
+  - label: Detects
+    value: Filament present or not; it does not detect clogs
+    sources:
+    - prusa-ir-help
+  - label: Fitted to
+    value: MK2.5S, MK3S, MK3S+ and MK3.5/S
+    sources:
+    - prusa-ir-help
+  used_in:
+  - prusa/mk3s
+  - prusa/mk3s-plus
+  sources:
+  - prusa-mk3s
+  - prusa-ir-help
+- id: load-cell
+  name: Prusa nozzle load cell
+  group: probes
+  summary: A load cell in the extruder. The nozzle touches the bed, so the probe and the nozzle are the same point.
+  known_by: '2023-03-13'
+  released_note: Release of the Original Prusa XL, the earliest listed printer that has it.
+  facts:
+  - label: Original Prusa MK4
+    value: Load cell in the extruder; the nozzle touches the bed
+    sources:
+    - m-prusa-mk4-page-mk4-2023
+    - m-prusa-mk4-handbook-mk4
+  - label: Original Prusa MK4S
+    value: Load cell in the extruder; the nozzle touches the bed
+    sources:
+    - m-prusa-mk4s-page-mk4s-2025
+  - label: Original Prusa XL
+    value: Load cell in the extruder; the nozzle touches the bed
+    sources:
+    - m-prusa-xl-page-xl-2024
+  - label: Prusa XL+
+    value: Load cell in the extruder, plus a fixed eddy-current sensor that lines up the toolheads
+    sources:
+    - m-prusa-xl-plus-page-xlp-2026-10
+    - m-prusa-xl-plus-blog-2026
+  - label: Prusa CORE One
+    value: Load cell in the extruder; the nozzle touches the bed
+    sources:
+    - m-prusa-core-one-page-c1-2025
+  - label: Prusa CORE One L
+    value: Load cell in the extruder; the nozzle touches the bed
+    sources:
+    - m-prusa-core-one-l-page-c1l-2025-10
+  - label: Prusa CORE One L+
+    value: Load cell in the extruder
+    sources:
+    - m-prusa-core-one-l-plus-page-lp
+  - label: Prusa CORE One+
+    value: Load cell in the extruder; the nozzle touches the bed
+    sources:
+    - m-prusa-core-one-plus-page-c1p-2025-12
+  - label: Prusa CORE One+ (Gen 2)
+    value: Load cell in the extruder; the nozzle touches the bed
+    sources:
+    - m-prusa-core-one-plus-gen-2-page-g2
+  - label: Prusa Signature Oak
+    value: Load cell in the extruder
+    sources:
+    - m-prusa-signature-oak-page-oak
+  used_in:
+  - prusa/mk4
+  - prusa/mk4s
+  - prusa/xl
+  - prusa/xl-plus
+  - prusa/core-one
+  - prusa/core-one-l
+  - prusa/core-one-l-plus
+  - prusa/core-one-plus
+  - prusa/core-one-plus-gen-2
+  - prusa/signature-oak
+  sources:
+  - m-prusa-mk4-page-mk4-2023
+  - m-prusa-mk4-handbook-mk4
+  - m-prusa-mk4s-page-mk4s-2025
+  - m-prusa-xl-page-xl-2024
+  - m-prusa-xl-plus-page-xlp-2026-10
+  - m-prusa-xl-plus-blog-2026
+  - m-prusa-core-one-page-c1-2025
+  - m-prusa-core-one-l-page-c1l-2025-10
+  - m-prusa-core-one-l-plus-page-lp
+  - m-prusa-core-one-plus-page-c1p-2025-12
+  - m-prusa-core-one-plus-gen-2-page-g2
+  - m-prusa-signature-oak-page-oak
+  - m-prusa-xl-blog-xl-ship
+  - m-prusa-xl-blog-xl
+- id: bed-load-cells
+  name: Prusa Pro HT90 bed load cells
+  group: probes
+  summary: Three load cells in the heated bed level the Pro HT90.
+  known_by: '2024-06-25'
+  released_note: Release of the Prusa Pro HT90, the earliest listed printer that has it.
+  facts:
+  - label: Prusa Pro HT90
+    value: Three load cells in the heated bed
+    sources:
+    - m-prusa-pro-ht90-page-ht90
+    - m-prusa-pro-ht90-blog-ht90
+  used_in:
+  - prusa/pro-ht90
+  sources:
+  - m-prusa-pro-ht90-page-ht90
+  - m-prusa-pro-ht90-blog-ht90
+  - m-prusa-pro-ht90-about-prusa
+- id: buddy3d-camera
+  name: Prusa Buddy3D cameras
+  group: remote-control
+  summary: Prusa's cameras for watching prints through the Prusa App, one of them a motorised stand-alone unit.
+  known_by: '2025-07-08'
+  released_note: Date of an update post; the launch date was not found.
+  facts:
+  - label: Stand-alone model
+    value: Motorised, so it can be turned from the app to watch several printers
+    sources:
+    - prusa-buddy3d
+  - label: Timelapse
+    value: Records an image sequence, added for both cameras in July 2025
+    sources:
+    - prusa-buddy3d
+  sources:
+  - prusa-buddy3d
+- id: cw1
+  group: finishing
+  name: Original Prusa CW1
+  summary: One machine that washes, dries and cures resin prints.
+  known_by: '2020-10-06'
+  facts:
+  - label: Price
+    value: US$699 (2020)
+    sources:
+    - aw-had
+  sources:
+  - aw-had
 sources:
 - id: mmu1-blog
   title: 'Prusa blog: Original Prusa i3 MK2 Multi Material Upgrade Release'
@@ -313,4 +530,146 @@ sources:
   url: https://3dprintingindustry.com/news/prusa-debuts-its-large-format-toolchanger-system-the-xl-3d-printer-technical-specifications-and-pricing-199965/
   kind: review
   date: '2021-11-22'
+  note: Read 2026-12-25.
+- id: prusa-mk2
+  title: 'Prusa blog: Original Prusa i3 MK2 release'
+  url: https://blog.prusa3d.com/original-prusa-i3-mk2-release_4332/
+  kind: manufacturer
+  date: '2016-05-14'
+  note: Read 2026-12-25.
+- id: prusa-mk3
+  title: 'Prusa blog: Original Prusa i3 MK3'
+  url: https://blog.prusa3d.com/original-prusa-i3-mk3-bloody-smart_7201/
+  kind: manufacturer
+  date: '2017-09-22'
+  note: Read 2026-12-25.
+- id: prusa-superpinda
+  title: 'Prusa blog: November 2020 update'
+  url: https://blog.prusa3d.com/november2020_40870/
+  kind: manufacturer
+  date: '2020-11-24'
+  note: Read 2026-12-25.
+- id: prusa-mk3s
+  title: 'Prusa blog: MK3S and MMU2S release'
+  url: https://blog.prusa3d.com/original-prusa-i3-mk3s-and-mmu2s-release-sl1-and-powder-coated-sheets-update_29599/
+  kind: manufacturer
+  date: '2019-02-12'
+  note: Read 2026-12-25.
+- id: prusa-ir-help
+  title: 'Prusa help: IR Filament Sensor'
+  url: https://help.prusa3d.com/article/ir-filament-sensor-mk2-5s-mk3s-mk3-5-s_112214
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: m-prusa-mk4-page-mk4-2023
+  title: 'Prusa: Original Prusa MK4 (archived 29 March 2023)'
+  url: https://web.archive.org/web/20230329155940/https://www.prusa3d.com/product/original-prusa-mk4-2/
+  kind: manufacturer
+  date: '2023-03-29'
+  note: Source of the entry brands/prusa/mk4 in this archive; not reopened.
+- id: m-prusa-mk4-handbook-mk4
+  title: 'Prusa: 3D Printing Handbook for the MK4, version 1.01 (PDF)'
+  url: https://www.prusa3d.com/downloads/manual/prusa3d_manual_mk4_en_1_01.pdf
+  kind: manufacturer
+  date: '2023-03-30'
+  note: Source of the entry brands/prusa/mk4 in this archive; not reopened.
+- id: m-prusa-mk4s-page-mk4s-2025
+  title: 'Prusa: Original Prusa MK4S (archived 5 June 2025)'
+  url: https://web.archive.org/web/20250605223637/https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/
+  kind: manufacturer
+  date: '2025-06-05'
+  note: Source of the entry brands/prusa/mk4s in this archive; not reopened.
+- id: m-prusa-xl-page-xl-2024
+  title: 'Prusa: Original Prusa XL, assembled (archived 3 April 2024)'
+  url: https://web.archive.org/web/20240403141815/https://www.prusa3d.com/product/original-prusa-xl-assembled-single-toolhead-3d-printer/
+  kind: manufacturer
+  date: '2024-04-03'
+  note: Source of the entry brands/prusa/xl in this archive; not reopened.
+- id: m-prusa-xl-plus-page-xlp-2026-10
+  title: 'Prusa: Prusa XL+ Single-Tool (archived 14 October 2026)'
+  url: https://web.archive.org/web/20261014201800/https://www.prusa3d.com/product/original-prusa-xl-assembled-single-toolhead-3d-printer/
+  kind: manufacturer
+  date: '2026-10-14'
+  note: Source of the entry brands/prusa/xl-plus in this archive; not reopened.
+- id: m-prusa-xl-plus-blog-2026
+  title: 'Prusa blog: XL+, CORE One L+ and CORE One+ Gen 2'
+  url: https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/
+  kind: manufacturer
+  date: '2026-08-13'
+  note: Source of the entry brands/prusa/xl-plus in this archive; not reopened.
+- id: m-prusa-core-one-page-c1-2025
+  title: 'Prusa: Prusa CORE One (archived 6 June 2025)'
+  url: https://web.archive.org/web/20250606023033/https://www.prusa3d.com/product/prusa-core-one/
+  kind: manufacturer
+  date: '2025-06-06'
+  note: Source of the entry brands/prusa/core-one in this archive; not reopened.
+- id: m-prusa-core-one-l-page-c1l-2025-10
+  title: 'Prusa: Prusa CORE One L (archived 31 October 2025)'
+  url: https://web.archive.org/web/20251031150251/https://www.prusa3d.com/product/prusa-core-one-l/
+  kind: manufacturer
+  date: '2025-10-31'
+  note: Source of the entry brands/prusa/core-one-l in this archive; not reopened.
+- id: m-prusa-core-one-l-plus-page-lp
+  title: 'Prusa: Prusa CORE One L+'
+  url: https://www.prusa3d.com/product/prusa-core-one-l/
+  kind: manufacturer
+  date: '2026-12-22'
+  note: Source of the entry brands/prusa/core-one-l-plus in this archive; not reopened.
+- id: m-prusa-core-one-plus-page-c1p-2025-12
+  title: 'Prusa: Prusa CORE One+ (archived 3 December 2025)'
+  url: https://web.archive.org/web/20251203015051/https://www.prusa3d.com/product/prusa-core-one/
+  kind: manufacturer
+  date: '2025-12-03'
+  note: Source of the entry brands/prusa/core-one-plus in this archive; not reopened.
+- id: m-prusa-core-one-plus-gen-2-page-g2
+  title: 'Prusa: Prusa CORE One+ (Gen 2)'
+  url: https://www.prusa3d.com/product/prusa-core-one/
+  kind: manufacturer
+  date: '2026-12-08'
+  note: Source of the entry brands/prusa/core-one-plus-gen-2 in this archive; not reopened.
+- id: m-prusa-signature-oak-page-oak
+  title: 'Prusa: Prusa Signature Oak'
+  url: https://www.prusa3d.com/p/prusa-signature-oak/
+  kind: manufacturer
+  date: '2026-12-21'
+  note: Source of the entry brands/prusa/signature-oak in this archive; not reopened.
+- id: m-prusa-xl-blog-xl-ship
+  title: 'Prusa blog: Original Prusa XL, first units ship'
+  url: https://blog.prusa3d.com/original-prusa-xl-now-shipping_75721/
+  kind: manufacturer
+  date: '2023-03-13'
+  note: Source of the entry brands/prusa/xl in this archive; not reopened.
+- id: m-prusa-xl-blog-xl
+  title: 'Prusa blog: Original Prusa XL first look'
+  url: https://blog.prusa3d.com/original-prusa-xl-first-look_58312/
+  kind: manufacturer
+  date: '2021-11-18'
+  note: Source of the entry brands/prusa/xl in this archive; not reopened.
+- id: m-prusa-pro-ht90-page-ht90
+  title: 'Prusa: Prusa Pro HT90'
+  url: https://www.prusa3d.com/product/prusa-pro-ht90/
+  kind: manufacturer
+  date: '2026-11-19'
+  note: Source of the entry brands/prusa/pro-ht90 in this archive; not reopened.
+- id: m-prusa-pro-ht90-blog-ht90
+  title: 'Prusa blog: Prusa Pro HT90 is here'
+  url: https://blog.prusa3d.com/prusa-pro-ht90-is-here-the-only-3d-printer-an-engineer-needs_98411/
+  kind: manufacturer
+  date: '2024-06-25'
+  note: Source of the entry brands/prusa/pro-ht90 in this archive; not reopened.
+- id: m-prusa-pro-ht90-about-prusa
+  title: 'Prusa: About us, with a company timeline'
+  url: https://www.prusa3d.com/page/about-us_77/
+  kind: manufacturer
+  note: Source of the entry brands/prusa/pro-ht90 in this archive; not reopened.
+- id: prusa-buddy3d
+  title: 'Prusa blog: A big update for the Buddy3D cameras and Prusa App'
+  url: https://blog.prusa3d.com/a-big-update-for-the-buddy3d-cameras-and-prusa-app-is-here_117723/
+  kind: manufacturer
+  date: '2025-07-08'
+  note: Read 2026-12-25.
+- id: aw-had
+  title: 'Hackaday: 3D Printering, wash parts better and make solvent last longer'
+  url: https://hackaday.com/2020/10/06/3d-printering-wash-parts-better-and-make-solvent-last-longer/
+  kind: review
+  date: '2020-10-06'
   note: Read 2026-12-25.

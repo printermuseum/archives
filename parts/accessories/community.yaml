@@ -1,0 +1,589 @@
+maker: Community designs
+about: Designs published by one person or a group, often made by many vendors.
+parts:
+- id: servo-probe
+  name: Servo-deployed switch probe
+  group: probes
+  summary: A small switch on a servo arm that swings down to touch the bed and swings away to print.
+  facts:
+  - label: Type
+    value: Mechanical switch on a servo arm
+    sources:
+    - marlin-abl
+  - label: Firmware
+    value: Marlin Z servo probe; Duet lists it as a probe type
+    sources:
+    - marlin-config
+    - duet-probe-choose
+  note: No single designer or first date was found.
+  sources:
+  - marlin-abl
+  - marlin-config
+  - duet-probe-choose
+- id: inductive-capacitive-probe
+  name: Inductive and capacitive probes
+  group: probes
+  summary: Industrial proximity sensors fixed beside the nozzle. Inductive ones read the metal under the bed surface; capacitive
+    ones also read glass.
+  facts:
+  - label: Type
+    value: Fixed sensor that triggers at a set distance
+    sources:
+    - marlin-abl
+    - marlin-config
+  - label: Weakness
+    value: Inductive readings change with temperature
+    sources:
+    - duet-probe-choose
+  - label: Glass beds
+    value: An inductive sensor reads the metal below the glass, not the surface
+    sources:
+    - th3d-myths
+  sources:
+  - marlin-abl
+  - duet-probe-choose
+  - marlin-config
+  - th3d-myths
+- id: fsr-endstop
+  name: FSR bed probing and FSR Endstop board
+  group: probes
+  summary: Force sensitive resistors under the bed let the nozzle find it by touch, mostly on delta printers.
+  designer: Johann (idea), John Socha (controller board)
+  known_by: '2014-03-19'
+  facts:
+  - label: Sensing
+    value: Three FSRs under the build plate, wired in parallel
+    sources:
+    - had-fsr-2014
+  - label: Limit
+    value: The sensors used were rated to 70 C
+    sources:
+    - had-fsr-2014
+  - label: Board
+    value: First run of 100 controller boards, 2014; later sold by Tridprinting and UltiBots
+    sources:
+    - socha-fsr
+    - fsr-readme
+  open: unknown
+  licence: MIT
+  software:
+  - name: FSR_Endstop
+    url: https://github.com/JohnSL/FSR_Endstop
+    by: community
+    state: old
+    note: Last change 2022-07-24, 7 open issues (seen 2026-12-25).
+  sources:
+  - had-fsr-2014
+  - socha-fsr
+  - fsr-repo
+  - fsr-readme
+- id: euclid
+  name: Euclid Probe
+  group: probes
+  summary: A touch probe held on by magnets that also carry its signal, picked up from a dock and put back.
+  known_by: '2020-11-20'
+  released_note: Date the repository was created.
+  facts:
+  - label: Coupling
+    value: Screwed-on magnets hold it and make the circuit
+    sources:
+    - euclid-readme
+  - label: Sold as
+    value: Parts kits and assembled probes
+    sources:
+    - euclid-readme
+  open: full
+  licence: CC-BY-NC-SA-4.0
+  files:
+  - title: Euclid documentation site (archived 2022-02-13)
+    url: https://web.archive.org/web/20220213015753/https://euclidprobe.github.io/
+  software:
+  - name: Docks, mounts and macros
+    url: https://github.com/nionio6915/Euclid_Probe
+    by: community
+    state: old
+    note: Last change 2024-03-11, 8 open issues (seen 2026-12-25).
+  sources:
+  - euclid-repo
+  - euclid-readme
+- id: quickdraw
+  name: Quickdraw Probe
+  group: probes
+  summary: A microswitch probe that docks to the toolhead with magnets, from Annex Engineering.
+  designer: Annex Engineering
+  known_by: '2021-06-11'
+  released_note: Date the repository was created. The idea is older.
+  facts:
+  - label: Switch
+    value: Omron D2F-5 recommended
+    sources:
+    - quickdraw-readme
+  - label: Docking
+    value: Dock on the bed or the gantry, with automatic docking macros
+    sources:
+    - quickdraw-readme
+  open: full
+  software:
+  - name: Parts and macros
+    url: https://github.com/Annex-Engineering/Quickdraw_Probe
+    by: community
+    state: old
+    note: 'Licence: see the repository. Last change 2023-10-27, 1 open issues (seen 2026-12-25).'
+  sources:
+  - quickdraw-repo
+  - quickdraw-readme
+- id: klicky
+  name: Klicky Probe
+  group: probes
+  summary: A printed microswitch probe on magnets for CoreXY printers, first for Voron, and the start of many variants.
+  designer: jlas1
+  known_by: '2021-05-12'
+  released_note: Date the repository was created.
+  based_on:
+  - name: Quickdraw Probe
+    sources:
+    - klicky-readme
+    part: community/quickdraw
+  - name: Euclid Probe
+    sources:
+    - klicky-readme
+    part: community/euclid
+  facts:
+  - label: Type
+    value: Microswitch, magnetic attachment, no soldering needed
+    sources:
+    - klicky-readme
+  - label: Replaces
+    value: Inductive probes and BLTouch
+    sources:
+    - klicky-readme
+  - label: Firmware
+    value: Klipper macros; some work for RepRapFirmware
+    sources:
+    - klicky-readme
+  open: full
+  licence: GPL-3.0
+  software:
+  - name: Parts and Klipper macros
+    url: https://github.com/jlas1/Klicky-Probe
+    by: community
+    state: works
+    note: Last change 2026-05-09, 84 open issues (seen 2026-12-25).
+  - name: klipper_z_calibration
+    url: https://github.com/protoloft/klipper_z_calibration
+    by: community
+    state: works
+    note: Sets Z offset from the probe and the Z switch. Last change 2026-10-05, 6 open issues (seen 2026-12-25).
+  - name: Klicky-00
+    url: https://github.com/DW-Tas/Klicky-00
+    by: community
+    state: works
+    note: A variant. Last change 2026-09-27, 2 open issues (seen 2026-12-25).
+  sources:
+  - klicky-repo
+  - klicky-readme
+- id: unklicky
+  name: Unklicky
+  group: probes
+  summary: A small drop-in version of the magnetic switch probe.
+  designer: majarspeed
+  known_by: '2022-03-26'
+  released_note: Date the repository was created.
+  based_on:
+  - name: Klicky Probe
+    sources:
+    - unklicky-readme
+    part: community/klicky
+  facts:
+  - label: Magnets
+    value: Original size, and a 6 x 3 mm variant
+    sources:
+    - unklicky-readme
+  open: full
+  licence: GPL-3.0
+  software:
+  - name: Parts
+    url: https://github.com/majarspeed/Unklicky
+    by: community
+    state: old
+    note: Last change 2023-10-21, 3 open issues (seen 2026-12-25).
+  - name: Unclid
+    url: https://github.com/Minsekt/Unclid
+    by: community
+    state: old
+    note: Unklicky combined with Euclid. Last change 2022-05-13, 0 open issues (seen 2026-12-25).
+  sources:
+  - unklicky-repo
+  - unklicky-readme
+- id: klackender
+  name: KlackEnder Probe
+  group: probes
+  summary: A cheap magnetic switch probe for the Creality Ender 3 and printers with the same X plate.
+  designer: kevinakasam
+  known_by: '2022-03-14'
+  released_note: Date the repository was created.
+  based_on:
+  - name: Klicky Probe
+    sources:
+    - klackender-readme
+    part: community/klicky
+  - name: Quickdraw Probe
+    sources:
+    - klackender-readme
+    part: community/quickdraw
+  facts:
+  - label: Fits
+    value: Ender 3 and comparable Creality printers
+    sources:
+    - klackender-readme
+  open: full
+  licence: GPL-3.0
+  software:
+  - name: Parts
+    url: https://github.com/kevinakasam/KlackEnder-Probe
+    by: community
+    state: works
+    note: Last change 2026-01-15, 8 open issues (seen 2026-12-25).
+  sources:
+  - klackender-repo
+  - klackender-readme
+- id: optical-filament-width-sensor
+  name: Optical filament width sensor
+  group: filament-sensors
+  summary: A linear light sensor reads the shadow of the filament, and the firmware changes the flow to match the measured
+    diameter.
+  designer: flipper, then others
+  known_by: '2016-02-05'
+  released_note: Date of the article; flipper's design was then in its third version.
+  facts:
+  - label: Sensing
+    value: Shadow of the filament on an optical array
+    sources:
+    - had-width-2016
+  - label: Firmware
+    value: Marlin, and a Klipper TSL1401CL module
+    sources:
+    - had-width-2016
+    - klipper-tsl
+  software:
+  - name: Klipper TSL1401CL filament width sensor
+    url: https://www.klipper3d.org/TSL1401CL_Filament_Width_Sensor.html
+    by: community
+    state: works
+    note: Documented by Klipper (seen 2026-12-25).
+  - name: Klipper Hall filament width sensor
+    url: https://www.klipper3d.org/Hall_Filament_Width_Sensor.html
+    by: community
+    state: works
+    note: Documented by Klipper (seen 2026-12-25). A second kind of sensor.
+  - name: ATtiny85 width sensor
+    url: https://github.com/mafe72/3D-Printer-Filament-Width-Sensor
+    by: community
+    state: old
+    note: Last change 2023-11-23, 0 open issues (seen 2026-12-25).
+  - name: FWS 3.2
+    url: https://github.com/jasonmarkham/FWS_V3.2
+    by: community
+    state: old
+    note: Last change 2018-11-16, 0 open issues (seen 2026-12-25).
+  - name: ActuallyLinearFilamentWidthSensor
+    url: https://github.com/chestwood96/ActuallyLinearFilamentWidthSensor
+    by: community
+    state: works
+    note: Klipper. Last change 2025-03-30, 0 open issues (seen 2026-12-25).
+  - name: Aus3D Filament-Width-Sensor
+    url: https://github.com/Aus3D/Filament-Width-Sensor
+    by: community
+    state: old
+    note: Last change 2016-09-20, 0 open issues (seen 2026-12-25).
+  sources:
+  - had-width-2016
+  - klipper-tsl
+- id: infidel
+  name: InFiDEL
+  group: filament-sensors
+  summary: 'A cheap diameter sensor: a roller on a lever moves a magnet over a Hall sensor.'
+  aliases:
+  - Inline Filament Diameter Estimator, Lowcost
+  designer: Thomas Sanladerer
+  known_by: '2021-02-07'
+  facts:
+  - label: Sensing
+    value: Roller lever, magnet and Hall sensor
+    sources:
+    - had-infidel-2021
+  - label: Parts cost
+    value: Under US$5, by the project
+    sources:
+    - infidel-readme
+  - label: Connection
+    value: I2C and a fault pin
+    sources:
+    - infidel-readme
+  open: full
+  licence: CC0-1.0
+  files:
+  - title: InFiDEL documentation
+    url: https://infidel-sensor.readthedocs.io/
+  software:
+  - name: infidel-sensor
+    url: https://github.com/drspangle/infidel-sensor
+    by: community
+    state: old
+    note: Last change 2021-11-26, 19 open issues (seen 2026-12-25).
+  - name: InfidelK
+    url: https://github.com/SinisterRj/InfidelK
+    by: community
+    state: works
+    note: Klipper version. Last change 2025-03-21, 0 open issues (seen 2026-12-25).
+  sources:
+  - had-infidel-2021
+  - infidel-readme
+- id: roadrunner
+  name: Roadrunner filament sensor
+  group: filament-sensors
+  summary: A high resolution motion sensor built on an AS5600 magnetic encoder.
+  designer: EiNSTeiN-
+  known_by: '2023-11-14'
+  released_note: Date the repository was created.
+  facts:
+  - label: Sensing
+    value: AS5600 magnetic rotary encoder
+    sources:
+    - roadrunner-repo
+  software:
+  - name: roadrunner-filament-sensor
+    url: https://github.com/EiNSTeiN-/roadrunner-filament-sensor
+    by: community
+    state: works
+    note: Last change 2025-08-24, 17 open issues (seen 2026-12-25).
+  sources:
+  - roadrunner-repo
+- id: blue-tape
+  group: print-surfaces
+  name: Blue painter's tape
+  summary: Masking tape laid on the bed, the common surface of early desktop printing.
+  note: It often tore or stayed stuck to the part.
+  sources:
+  - bt-mh
+- id: hairspray
+  group: print-surfaces
+  name: Hairspray and ABS slurry
+  summary: Hairspray on the bed for PLA, or ABS dissolved in acetone wiped on for ABS.
+  known_by: '2013-04-06'
+  sources:
+  - mm-had
+- id: pei-sheet
+  group: print-surfaces
+  name: PEI sheet
+  summary: A sheet of polyetherimide taped to the bed; parts stick to it with no glue.
+  known_by: '2016-02-22'
+  released_note: Date of a LulzBot forum thread where the printer already had a PEI plate.
+  sources:
+  - pei-had
+  - zb-lz
+- id: acetone-vapour
+  group: finishing
+  name: Acetone vapour smoothing
+  summary: Warmed acetone gives off vapour that smooths the surface of ABS prints.
+  known_by: '2013-03-23'
+  facts:
+  - label: Material
+    value: ABS only
+    sources:
+    - av-had
+  - label: Danger
+    value: Acetone vapour is flammable
+    sources:
+    - av-had
+  sources:
+  - av-had
+- id: ultrasonic-mister
+  group: finishing
+  name: Ultrasonic acetone mister
+  summary: A humidifier rebuilt to mist acetone without heating it.
+  known_by: '2015-05-07'
+  sources:
+  - am-tdp
+- id: bed-as-dryer
+  group: filament-care
+  name: Drying filament on the heated bed
+  summary: Macros that hold the printer's own bed warm as a filament dryer.
+  known_by: '2024-01-18'
+  released_note: Date the repository was made.
+  software:
+  - name: klipper_filament_dryer
+    url: https://github.com/Turge08/klipper_filament_dryer
+    by: community
+    state: old
+    note: Klipper macros. GPL-3.0. Last change 2024-11-07.
+  sources:
+  - kfd
+sources:
+- id: marlin-abl
+  title: 'Marlin documentation: Automatic Bed Leveling'
+  url: https://marlinfw.org/docs/features/auto_bed_leveling.html
+  kind: community
+  note: Read 2026-12-25.
+- id: marlin-config
+  title: 'Marlin: Configuration.h, branch 2.1.x'
+  url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/2.1.x/Marlin/Configuration.h
+  kind: source-code
+  note: Read 2026-12-25.
+- id: duet-probe-choose
+  title: 'Duet3D documentation: choosing a Z probe'
+  url: https://docs.duet3d.com/User_manual/Connecting_hardware/Z_probe_choosing
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: th3d-myths
+  title: 'TH3D: EZABL sensor myths (archived 2023-12-10)'
+  url: https://web.archive.org/web/20231210193108/https://www.th3dstudio.com/2018/08/21/ezabl-sensor-myths-toms3d-sensor-test-and-other-myths/
+  kind: manufacturer
+  date: '2018-08-22'
+  note: Read 2026-12-25.
+- id: had-fsr-2014
+  title: 'Hackaday: Ask Hackaday, auto bed leveling and high temperature FSRs'
+  url: https://hackaday.com/2014/03/19/ask-hackaday-auto-bed-leveling-and-high-temperature-force-sensitive-resistors
+  kind: review
+  date: '2014-03-19'
+  note: Read 2026-12-25.
+- id: socha-fsr
+  title: 'John Socha: Manufacturing the FSR Endstop Controller'
+  url: https://trains.socha.com/2014/09/manufacturing-fsr-endstop-controller.html
+  kind: community
+  date: '2014-09-20'
+  note: Read 2026-12-25.
+- id: fsr-readme
+  title: JohnSL/FSR_Endstop README
+  url: https://raw.githubusercontent.com/JohnSL/FSR_Endstop/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: fsr-repo
+  title: 'GitHub: JohnSL/FSR_Endstop'
+  url: https://github.com/JohnSL/FSR_Endstop
+  kind: source-code
+  date: '2014-04-08'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: euclid-readme
+  title: Euclid Probe README
+  url: https://raw.githubusercontent.com/nionio6915/Euclid_Probe/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: euclid-repo
+  title: 'GitHub: nionio6915/Euclid_Probe'
+  url: https://github.com/nionio6915/Euclid_Probe
+  kind: source-code
+  date: '2020-11-20'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: quickdraw-readme
+  title: Quickdraw Probe README
+  url: https://raw.githubusercontent.com/Annex-Engineering/Quickdraw_Probe/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: quickdraw-repo
+  title: 'GitHub: Annex-Engineering/Quickdraw_Probe'
+  url: https://github.com/Annex-Engineering/Quickdraw_Probe
+  kind: source-code
+  date: '2021-06-11'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: klicky-readme
+  title: Klicky Probe README
+  url: https://raw.githubusercontent.com/jlas1/Klicky-Probe/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: klicky-repo
+  title: 'GitHub: jlas1/Klicky-Probe'
+  url: https://github.com/jlas1/Klicky-Probe
+  kind: source-code
+  date: '2021-05-12'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: unklicky-readme
+  title: Unklicky README
+  url: https://raw.githubusercontent.com/majarspeed/Unklicky/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: unklicky-repo
+  title: 'GitHub: majarspeed/Unklicky'
+  url: https://github.com/majarspeed/Unklicky
+  kind: source-code
+  date: '2022-03-26'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: klackender-readme
+  title: KlackEnder Probe README
+  url: https://raw.githubusercontent.com/kevinakasam/KlackEnder-Probe/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: klackender-repo
+  title: 'GitHub: kevinakasam/KlackEnder-Probe'
+  url: https://github.com/kevinakasam/KlackEnder-Probe
+  kind: source-code
+  date: '2022-03-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: had-width-2016
+  title: 'Hackaday: Filament thickness sensors, what are they and what are they good for'
+  url: https://hackaday.com/2016/02/05/filament-thickness-sensors-what-are-they-and-what-are-they-good-for
+  kind: review
+  date: '2016-02-05'
+  note: Read 2026-12-25.
+- id: klipper-tsl
+  title: 'Klipper documentation: TSL1401CL filament width sensor'
+  url: https://www.klipper3d.org/TSL1401CL_Filament_Width_Sensor.html
+  kind: community
+  note: Read 2026-12-25.
+- id: had-infidel-2021
+  title: 'Hackaday: Simple sensor makes filament measurements a snap'
+  url: https://hackaday.com/2021/02/07/simple-sensor-makes-filament-measurements-a-snap
+  kind: review
+  date: '2021-02-07'
+  note: Read 2026-12-25.
+- id: infidel-readme
+  title: drspangle/infidel-sensor README
+  url: https://raw.githubusercontent.com/drspangle/infidel-sensor/main/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: roadrunner-repo
+  title: 'GitHub: EiNSTeiN-/roadrunner-filament-sensor'
+  url: https://github.com/EiNSTeiN-/roadrunner-filament-sensor
+  kind: source-code
+  date: '2023-11-14'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: bt-mh
+  title: 'MatterHackers: Tech breakdown, BuildTak collection'
+  url: https://www.matterhackers.com/articles/tech-breakdown-buildtak-collection
+  kind: listing
+  note: Read 2026-12-25.
+- id: mm-had
+  title: 'Hackaday: Making PLA stick with hairspray or an acetone and ABS slurry'
+  url: https://hackaday.com/2013/04/06/making-pla-stick-to-a-3d-printer-build-platform-by-using-hairspray-or-an-acetone-abs-slurry/
+  kind: review
+  date: '2013-04-06'
+  note: Read 2026-12-25.
+- id: pei-had
+  title: 'Hackaday: BuildTak, PEI, and early adopter syndrome'
+  url: https://hackaday.com/2016/10/07/buildtak-pei-and-early-adopter-syndrome/
+  kind: review
+  date: '2016-10-07'
+  note: Read 2026-12-25.
+- id: zb-lz
+  title: 'LulzBot forum: Zebra Plate'
+  url: https://forum.lulzbot.com/t/zebra-plate/2997
+  kind: community
+  date: '2016-02-22'
+  note: Read 2026-12-25.
+- id: av-had
+  title: 'Hackaday: Smoothing 3D prints with acetone vapor'
+  url: https://hackaday.com/2013/03/23/smoothing-3d-prints-with-acetone-vapor/
+  kind: review
+  date: '2013-03-23'
+  note: Read 2026-12-25.
+- id: am-tdp
+  title: '3DPrint.com: Build your own ultrasonic acetone mister'
+  url: https://3dprint.com/63013/ultrasonic-vapor-polisher/
+  kind: review
+  date: '2015-05-07'
+  note: Read 2026-12-25.
+- id: kfd
+  title: 'GitHub: Turge08/klipper_filament_dryer'
+  url: https://github.com/Turge08/klipper_filament_dryer
+  kind: source-code
+  note: Read 2026-12-25.

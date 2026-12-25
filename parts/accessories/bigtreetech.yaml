@@ -51,6 +51,244 @@ parts:
   - vivid-shop
   - vivid-repo
   - vivid-hh
+- id: eddy
+  name: BTT Eddy
+  group: probes
+  summary: An eddy current probe in USB and coil forms for Klipper.
+  known_by: '2024-04-22'
+  released_note: Date the repository was created.
+  facts:
+  - label: Versions
+    value: Eddy USB and Eddy Coil
+    sources:
+    - eddy-readme
+  - label: Firmware
+    value: Mainline Klipper; the BigTreeTech fork is no longer needed
+    sources:
+    - eddy-readme
+  software:
+  - name: Eddy files and configurations
+    url: https://github.com/bigtreetech/Eddy
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 62 open issues (seen 2026-12-25).
+  sources:
+  - eddy-repo
+  - eddy-readme
+- id: microprobe
+  name: BTT MicroProbe
+  group: probes
+  summary: A very small bed probe from BigTreeTech.
+  known_by: '2022-09-24'
+  released_note: Date the repository was created.
+  software:
+  - name: MicroProbe files
+    url: https://github.com/bigtreetech/MicroProbe
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 36 open issues (seen 2026-12-25).
+  note: No specifications were read.
+  sources:
+  - microprobe-repo
+- id: btt-tft
+  name: BTT TFT touch screens
+  group: displays
+  summary: Colour touch screens that replace a printer's LCD. They work by serial in touch mode or copy a 12864 LCD over the
+    ribbon cables.
+  aliases:
+  - TFT24
+  - TFT28
+  - TFT35
+  - TFT43
+  - TFT50
+  - TFT70
+  - TFT35 E3
+  known_by: '2019-07-16'
+  released_note: Date the firmware repository was created.
+  facts:
+  - label: Sizes
+    value: 2.4 to 7 inch
+    sources:
+    - tft-readme
+  - label: Modes
+    value: Touch mode over serial, or Marlin mode on EXP1 and EXP2
+    sources:
+    - tft-readme
+  licence: GPL-3.0 (firmware)
+  software:
+  - name: TouchScreenFirmware
+    url: https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware
+    by: maker
+    state: works
+    note: Also runs some MKS TFTs, maintained by volunteers. Last change 2026-11-19, 13 open issues (seen 2026-12-25).
+  sources:
+  - tft-repo
+  - tft-readme
+- id: knomi
+  name: KNOMI
+  group: displays
+  summary: A small round screen on the toolhead that shows the printer's state over Wi-Fi.
+  known_by: '2023-03-20'
+  released_note: Date the repository was created.
+  facts:
+  - label: Versions
+    value: KNOMI and KNOMI 2
+    sources:
+    - knomi-repo
+  - label: Firmware
+    value: Klipper only for KNOMI 2 for Stealthburner
+    sources:
+    - knomi-shop
+  software:
+  - name: KNOMI firmware and configuration
+    url: https://github.com/bigtreetech/KNOMI
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 50 open issues (seen 2026-12-25).
+  sources:
+  - knomi-repo
+  - knomi-shop
+- id: panda-touch
+  name: Panda Touch
+  group: displays
+  summary: A 5-inch wireless touch screen made for Bambu Lab printers.
+  known_by: '2024-01-25'
+  released_note: Date the repository was created; the first manual is dated 2024-01-27.
+  facts:
+  - label: Screen
+    value: 5-inch touch screen
+    sources:
+    - knomi-shop
+  - label: Printers
+    value: Bambu Lab X1, P1 and A1, over Wi-Fi
+    sources:
+    - knomi-shop
+  files:
+  - title: Manual, January 2024 (English)
+    url: https://raw.githubusercontent.com/bigtreetech/PandaTouch/master/Panda_Touch_Manual_20240127.pdf
+  software:
+  - name: Firmware releases and CAD
+    url: https://github.com/bigtreetech/PandaTouch
+    by: maker
+    state: works
+    note: Last change 2026-12-11, 106 open issues (seen 2026-12-25).
+  sources:
+  - pandatouch-repo
+  - knomi-shop
+- id: pad-7
+  name: BTT Pad 7
+  group: displays
+  summary: A 7-inch screen with a CB1 compute module inside that runs Klipper for the printer.
+  known_by: '2022-12-29'
+  released_note: Date the repository was created; review dated 2023-05-02.
+  facts:
+  - label: Screen
+    value: 7-inch IPS touch screen
+    sources:
+    - cnx-pad7
+  - label: Computer
+    value: CB1 module (Allwinner H616); takes a Raspberry Pi CM4
+    sources:
+    - cnx-pad7
+  software:
+  - name: Pad7 files
+    url: https://github.com/bigtreetech/Pad7
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 15 open issues (seen 2026-12-25).
+  - name: CB1 operating system images
+    url: https://github.com/bigtreetech/CB1
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 170 open issues (seen 2026-12-25).
+  - name: KlipperScreen
+    url: https://github.com/KlipperScreen/KlipperScreen
+    by: community
+    state: works
+    note: The usual touch interface for Klipper screens. Last change 2026-12-24, 28 open issues (seen 2026-12-25).
+  sources:
+  - cnx-pad7
+  - pad7-repo
+- id: smart-filament-sensor
+  name: BTT Smart Filament Sensor (SFS) V1.0
+  group: filament-sensors
+  summary: A filament sensor that watches movement, so it can catch a jam as well as a runout.
+  known_by: '2019-10-17'
+  released_note: Date the repository was created; in the shop by 2019-12-07.
+  facts:
+  - label: Price
+    value: US$17.85, December 2019
+    sources:
+    - sfs-v1-shop
+  software:
+  - name: Manuals and examples
+    url: https://github.com/bigtreetech/smart-filament-detection-module
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 72 open issues (seen 2026-12-25).
+  sources:
+  - sfs-v1-shop
+  - sfs-repo
+- id: sfs-v2
+  name: BTT SFS V2.0
+  group: filament-sensors
+  summary: The second sensor, with an encoder, pulley and microswitch.
+  known_by: '2023-09-30'
+  released_note: Earliest capture of the maker's announcement.
+  based_on:
+  - name: BTT Smart Filament Sensor V1.0
+    sources:
+    - sfs-v2-news
+    part: bigtreetech/smart-filament-sensor
+  facts:
+  - label: Detects
+    value: Clog, runout, tangle and extruder fault
+    sources:
+    - sfs-v2-news
+  - label: Sensing
+    value: Encoder, pulley and microswitch
+    sources:
+    - sfs-v2-news
+  - label: Detection length
+    value: 2.88 mm in theory
+    sources:
+    - sfs-v2-news
+  - label: Firmware
+    value: Klipper, Marlin and RepRapFirmware
+    sources:
+    - sfs-v2-news
+  software:
+  - name: Manuals and examples
+    url: https://github.com/bigtreetech/smart-filament-detection-module
+    by: maker
+    state: works
+    note: Last change 2026-11-19, 72 open issues (seen 2026-12-25).
+  sources:
+  - sfs-v2-news
+  - sfs-repo
+- id: s42b
+  group: motion
+  name: BIGTREETECH S42B
+  summary: A closed-loop driver board for a NEMA 17 motor that corrects lost steps.
+  known_by: '2020-01-04'
+  released_note: Date the repository was made.
+  facts:
+  - label: Does
+    value: Compares the commanded and measured angle and corrects the error
+    sources:
+    - s42-repo
+  files:
+  - title: 'GitHub: manuals and firmware'
+    url: https://github.com/bigtreetech/BIGTREETECH-S42B-V1.0
+  software:
+  - name: Open FOC firmware for S42B and S57B V2.0
+    url: https://github.com/jajmangold/btt-s42b-s57b-foc
+    by: community
+    state: works
+    note: MIT. Last change 2026-10-17. Its page calls the boards discontinued.
+  sources:
+  - s42-repo
+  - s42-foc
 sources:
 - id: vivid-shop
   title: 'Biqu Equipment: BIGTREETECH ViViD product page'
@@ -66,5 +304,90 @@ sources:
 - id: vivid-hh
   title: 'Happy Hare documentation: Getting Started with BTT ViViD'
   url: https://github.com/moggieuk/Happy-Hare-Doc/blob/HEAD/doc/GettingStarted-ViViD.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: eddy-readme
+  title: BTT Eddy installation guide
+  url: https://raw.githubusercontent.com/bigtreetech/Eddy/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: eddy-repo
+  title: 'GitHub: bigtreetech/Eddy'
+  url: https://github.com/bigtreetech/Eddy
+  kind: source-code
+  date: '2024-04-22'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: microprobe-repo
+  title: 'GitHub: bigtreetech/MicroProbe'
+  url: https://github.com/bigtreetech/MicroProbe
+  kind: source-code
+  date: '2022-09-24'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: tft-readme
+  title: BTT TouchScreenFirmware README
+  url: https://raw.githubusercontent.com/bigtreetech/BIGTREETECH-TouchScreenFirmware/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: tft-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-TouchScreenFirmware'
+  url: https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware
+  kind: source-code
+  date: '2019-07-16'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: knomi-repo
+  title: 'GitHub: bigtreetech/KNOMI'
+  url: https://github.com/bigtreetech/KNOMI
+  kind: source-code
+  date: '2023-03-20'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: knomi-shop
+  title: 'Biqu shop: KNOMI 2'
+  url: https://biqu.equipment/products/bigtreetech-knomi-2-for-voron-stealthburner
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pandatouch-repo
+  title: 'GitHub: bigtreetech/PandaTouch'
+  url: https://github.com/bigtreetech/PandaTouch
+  kind: source-code
+  date: '2024-01-25'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: cnx-pad7
+  title: 'CNX Software: BIGTREETECH Pad 7'
+  url: https://www.cnx-software.com/2023/05/02/bigtreetech-pad-7-7-inch-3d-printer-control-display-runs-klipper-on-allwinner-h616-som-or-raspberry-pi-cm4/
+  kind: review
+  date: '2023-05-02'
+  note: Read 2026-12-25.
+- id: pad7-repo
+  title: 'GitHub: bigtreetech/Pad7'
+  url: https://github.com/bigtreetech/Pad7
+  kind: source-code
+  date: '2022-12-29'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: sfs-v1-shop
+  title: 'Biqu shop: BTT SFS V1.0 (archived 2019-12-07)'
+  url: https://web.archive.org/web/20191207191543/https://www.biqu.equipment/products/btt-sfs-v1-0-smart-filament-sensor-detection-stuck-blocking-filament-module
+  kind: manufacturer
+  date: '2019-12-07'
+  note: Read 2026-12-25.
+- id: sfs-repo
+  title: 'GitHub: bigtreetech/smart-filament-detection-module'
+  url: https://github.com/bigtreetech/smart-filament-detection-module
+  kind: source-code
+  date: '2019-10-17'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: sfs-v2-news
+  title: 'BIGTREETECH news: SFS V2.0 (archived 2023-09-30)'
+  url: https://web.archive.org/web/20230930201122/https://bigtree-tech.com/blogs/news/new-release-bigtreetech-sfs-v2-0
+  kind: manufacturer
+  date: '2023-09-30'
+  note: Read 2026-12-25.
+- id: s42-repo
+  title: 'GitHub: bigtreetech/BIGTREETECH-S42B-V1.0'
+  url: https://github.com/bigtreetech/BIGTREETECH-S42B-V1.0
+  kind: source-code
+  note: Read 2026-12-25.
+- id: s42-foc
+  title: 'GitHub: jajmangold/btt-s42b-s57b-foc'
+  url: https://github.com/jajmangold/btt-s42b-s57b-foc
   kind: source-code
   note: Read 2026-12-25.

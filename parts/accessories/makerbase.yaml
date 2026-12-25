@@ -1,0 +1,205 @@
+maker: Makerbase
+parts:
+- id: tft
+  name: MKS TFT touch screens
+  group: displays
+  summary: A family of colour touch screens, 2.4 to 7 inches, that drive a printer over its serial port.
+  known_by: '2016-11-22'
+  released_note: Day the repository was created.
+  facts:
+  - label: Sizes
+    value: TFT24, TFT28, TFT32, TFT35 and TFT70
+    sources:
+    - mks-tft-readme
+    - gh-mks-tft
+  - label: Source
+    value: Code and schematics published
+    sources:
+    - mks-tft-readme
+  - label: TFT35
+    value: STM32F407 processor; works with Marlin and Smoothieware
+    sources:
+    - mks-tft-hw
+  software:
+  - name: MKS-TFT firmware and schematics
+    url: https://github.com/makerbase-mks/MKS-TFT
+    by: maker
+    state: old
+    note: Last change 2022-01-15, 202 open issues (seen 2026-12-25).
+  - name: TFT35 firmware source
+    url: https://github.com/makerbase-mks/MKS-TFT35-Firmware
+    by: maker
+    state: old
+    note: Last change 2022-01-15, 31 open issues (seen 2026-12-25).
+  - name: TFT28/32 firmware source
+    url: https://github.com/makerbase-mks/MKS-TFT28-32-Firmware
+    by: maker
+    state: old
+    note: Last change 2022-01-15, 0 open issues (seen 2026-12-25).
+  sources:
+  - mks-tft-readme
+  - mks-tft-hw
+  - gh-mks-tft
+  - m-tevo-little-monster-tv-lm
+  - m-tevo-little-monster-tdp-lm
+  used_in:
+  - tevo/little-monster
+- id: wifi-module
+  name: MKS Wi-Fi module
+  group: remote-control
+  summary: An ESP8266 module for MKS screens and boards. It takes prints and commands from host software, a Cura plugin or
+    the maker's cloud.
+  known_by: '2020-02-26'
+  released_note: Day the repository was created.
+  facts:
+  - label: Module
+    value: ESP8266
+    sources:
+    - mks-wifi-readme
+  - label: Use
+    value: RepetierHost and Pronterface over the network, the MKS Cura plugin, MKS Cloud and mobile apps
+    sources:
+    - mks-wifi-readme
+  software:
+  - name: Module firmware
+    url: https://github.com/makerbase-mks/MKS-WIFI
+    by: maker
+    state: old
+    note: Last change 2022-01-15, 26 open issues (seen 2026-12-25).
+  sources:
+  - mks-wifi-readme
+  - gh-mks-wifi
+- id: mini12864
+  name: MKS Mini 12864 V3
+  group: displays
+  summary: A small graphic LCD with a colour backlight, for boards with EXP1 and EXP2 headers.
+  known_by: '2021-07-09'
+  released_note: Day the repository was created.
+  facts:
+  - label: Firmware
+    value: Marlin 2 and Klipper
+    sources:
+    - mks-mini12864-readme
+  - label: Backlight
+    value: RGB, colour set from the screen menu
+    sources:
+    - mks-mini12864-readme
+  licence: GPL-3.0
+  software:
+  - name: Hardware files
+    url: https://github.com/makerbase-mks/MKS-MINI12864-V3
+    by: maker
+    state: old
+    note: Last change 2022-01-15, 7 open issues (seen 2026-12-25).
+  sources:
+  - mks-mini12864-readme
+  - gh-mks-mini12864
+- id: servo42b
+  group: motion
+  name: MKS SERVO42B
+  summary: A closed-loop stepper board for NEMA 17 motors.
+  known_by: '2019-11-04'
+  released_note: Date the repository was made.
+  based_on:
+  - name: Mechaduino
+    note: Hardware.
+    sources:
+    - mks-b
+  - name: nano_stepper
+    part: misfit-tech/smart-stepper
+    note: Firmware.
+    sources:
+    - mks-b
+  facts:
+  - label: Processor
+    value: STM32F103C8T6
+    sources:
+    - mks-b
+  open: full
+  licence: Hardware CC BY-SA 4.0; firmware GPL-3.0 for non-commercial use
+  files:
+  - title: 'GitHub: MKS-SERVO42B'
+    url: https://github.com/makerbase-mks/MKS-SERVO42B
+  sources:
+  - mks-b
+- id: servo42c
+  group: motion
+  name: MKS SERVO42C
+  summary: The upgraded board, with field-oriented control for quieter running.
+  known_by: '2021-09-30'
+  released_note: Date the repository was made.
+  based_on:
+  - name: MKS SERVO42B
+    part: makerbase/servo42b
+    sources:
+    - mks-c
+  facts:
+  - label: Control
+    value: Field-oriented; position, speed and torque loops; serial control
+    sources:
+    - mks-c
+  files:
+  - title: 'GitHub: MKS-SERVO42C'
+    url: https://github.com/makerbase-mks/MKS-SERVO42C
+  sources:
+  - mks-c
+sources:
+- id: mks-tft-readme
+  title: makerbase-mks/MKS-TFT README
+  url: https://raw.githubusercontent.com/makerbase-mks/MKS-TFT/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-mks-tft
+  title: 'GitHub: makerbase-mks/MKS-TFT'
+  url: https://github.com/makerbase-mks/MKS-TFT
+  kind: source-code
+  date: '2016-11-22'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: mks-tft-hw
+  title: makerbase-mks/MKS-TFT-Hardware README
+  url: https://raw.githubusercontent.com/makerbase-mks/MKS-TFT-Hardware/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: m-tevo-little-monster-tv-lm
+  title: 'TEVO: Little Monster page (archived)'
+  url: https://web.archive.org/web/20180531233006/http://tevo.cn:80/product/little-monster.php
+  kind: manufacturer
+  note: Source of the entry brands/tevo/little-monster in this archive; not reopened.
+- id: m-tevo-little-monster-tdp-lm
+  title: '3DPrint.com: TEVO Little Monster delta kit'
+  url: https://3dprint.com/159288/tevo-little-monster-delta-kit/
+  kind: review
+  date: '2016-12-20'
+  note: Source of the entry brands/tevo/little-monster in this archive; not reopened.
+- id: mks-wifi-readme
+  title: makerbase-mks/MKS-WIFI README
+  url: https://raw.githubusercontent.com/makerbase-mks/MKS-WIFI/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-mks-wifi
+  title: 'GitHub: makerbase-mks/MKS-WIFI'
+  url: https://github.com/makerbase-mks/MKS-WIFI
+  kind: source-code
+  date: '2020-02-26'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: mks-mini12864-readme
+  title: makerbase-mks/MKS-MINI12864-V3 README
+  url: https://raw.githubusercontent.com/makerbase-mks/MKS-MINI12864-V3/master/README.md
+  kind: source-code
+  note: Read 2026-12-25.
+- id: gh-mks-mini12864
+  title: 'GitHub: makerbase-mks/MKS-MINI12864-V3'
+  url: https://github.com/makerbase-mks/MKS-MINI12864-V3
+  kind: source-code
+  date: '2021-07-09'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: mks-b
+  title: 'GitHub: makerbase-mks/MKS-SERVO42B'
+  url: https://github.com/makerbase-mks/MKS-SERVO42B
+  kind: source-code
+  note: Read 2026-12-25.
+- id: mks-c
+  title: 'GitHub: makerbase-mks/MKS-SERVO42C'
+  url: https://github.com/makerbase-mks/MKS-SERVO42C
+  kind: source-code
+  note: Read 2026-12-25.

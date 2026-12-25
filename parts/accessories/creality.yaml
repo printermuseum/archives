@@ -48,6 +48,166 @@ parts:
   - cfs-pre
   - cfs-guide
   - cfs-osk
+- id: cr-touch
+  name: CR Touch
+  group: probes
+  summary: Creality's bed probe, sold as an add-on kit for its Ender and CR printers.
+  known_by: '2022-04-28'
+  released_note: Earliest capture found of the product page. It may be older.
+  facts:
+  - label: Fits
+    value: Firmware offered for Ender-3, Ender-5, Ender-6, Ender-7 and CR-10 machines with 32-bit boards
+    sources:
+    - cr-touch-2022
+  files:
+  - title: Creality support page, CR Touch
+    url: https://www.creality.com/support/cr-touch-auto-leveling-kit
+  software:
+  - name: crtouch-stc8h-firmware
+    url: https://github.com/Luerl21/crtouch-stc8h-firmware
+    by: community
+    state: works
+    note: Open replacement firmware for the probe's own microcontroller. No licence file. Last change 2026-12-05, 0 open issues
+      (seen 2026-12-25).
+  sources:
+  - cr-touch-2022
+  - m-creality-cr-10-se-toms-cr10se
+  - m-creality-cr-m4-crm4-page
+  - m-creality-ender-3-max-neo-3dpi-neo
+  - m-creality-ender-3-max-neo-fab-e3
+  - m-creality-ender-3-s1-s1-page
+  - m-creality-ender-3-s1-s1-manual
+  - m-creality-ender-3-s1-plus-3dpi-s1plus
+  - m-creality-ender-3-s1-plus-s1plus-page
+  - m-creality-ender-3-s1-pro-fab-s1pro
+  - m-creality-ender-3-s1-pro-s1p-page
+  - m-creality-ender-3-v3-ke-toms-v3ke
+  - m-creality-ender-3-v3-se-toms-v3se
+  - m-creality-ender-5-s1-toms-e5s1
+  - m-creality-ender-5-s1-3dpi-e5s1
+  - m-sovol-sv01-pro-toms-sv01pro
+  used_in:
+  - creality/cr-10-se
+  - creality/cr-m4
+  - creality/ender-3-max-neo
+  - creality/ender-3-neo
+  - creality/ender-3-s1
+  - creality/ender-3-s1-plus
+  - creality/ender-3-s1-pro
+  - creality/ender-3-v2-neo
+  - creality/ender-3-v3-ke
+  - creality/ender-3-v3-se
+  - creality/ender-5-s1
+  - sovol/sv01-pro
+- id: wifi-box
+  name: Creality Wi-Fi Box
+  group: remote-control
+  summary: A small box that puts a printer on Creality Cloud so that prints can be started from a phone.
+  known_by: '2020-08-13'
+  facts:
+  - label: Does
+    value: Remote start of prints through the Creality Cloud app
+    sources:
+    - creality-cloud-2020
+  software:
+  - name: Creality Cloud app
+    url: https://www.creality.com/blog/creality-releasing-3d-printing-app-creality-cloud-to-achieve-remote-3d-printing
+    by: maker
+    state: works
+    note: Announced 2020-08-13. The current app was not tested.
+  sources:
+  - creality-cloud-2020
+- id: sonic-pad
+  name: Sonic Pad
+  group: displays
+  summary: A 7-inch touch screen with its own computer that runs Klipper for a printer on USB.
+  released: 2022-09
+  released_note: The maker's post of 2022-09-08 says it launches the next week.
+  facts:
+  - label: Screen
+    value: 7-inch colour touch screen
+    sources:
+    - sonic-blog
+  - label: Memory
+    value: 2 GB RAM, 8 GB storage
+    sources:
+    - sonic-blog
+  - label: Connection
+    value: USB cable to the printer; four USB ports, Ethernet and Wi-Fi
+    sources:
+    - sonic-blog
+  - label: Printers
+    value: Set up for Ender-3 V2, S1 and S1 Pro; others by manual configuration
+    sources:
+    - sonic-blog
+  open: partial
+  licence: GPL-3.0
+  software:
+  - name: Sonic Pad configurations
+    url: https://github.com/CrealityOfficial/Creality_Sonic_Pad
+    by: maker
+    state: old
+    note: Last change 2023-09-11, 58 open issues (seen 2026-12-25).
+  - name: Sonic Pad firmware images
+    url: https://github.com/CrealityOfficial/Creality_Sonic_Pad_Firmware
+    by: maker
+    state: old
+    note: Last change 2023-05-15, 11 open issues (seen 2026-12-25).
+  - name: sonic_pad_os
+    url: https://github.com/CrealityTech/sonic_pad_os
+    by: maker
+    state: old
+    note: Operating system source. Last change 2023-05-23, 5 open issues (seen 2026-12-25).
+  - name: Sonic-Pad-Updates
+    url: https://github.com/smwoodward/Sonic-Pad-Updates
+    by: community
+    state: old
+    note: Updates and root access. Last change 2023-01-05, 0 open issues (seen 2026-12-25).
+  sources:
+  - sonic-blog
+  - sonic-repo
+- id: nozzle-pressure-sensor
+  name: Creality pressure sensor
+  group: probes
+  summary: A pressure sensor, at the nozzle or under the bed, that sets the nozzle height beside a CR Touch.
+  known_by: '2023'
+  released_note: Release of the CR-10 SE, the earliest listed printer that has it.
+  facts:
+  - label: CR-10 SE
+    value: CR Touch, and a pressure sensor
+    sources:
+    - m-creality-cr-10-se-toms-cr10se
+  - label: Ender 3 V3 KE
+    value: CR Touch, and a pressure sensor
+    sources:
+    - m-creality-ender-3-v3-ke-toms-v3ke
+  - label: Ender 3 V3 SE
+    value: CR Touch, and a pressure sensor under the bed
+    sources:
+    - m-creality-ender-3-v3-se-toms-v3se
+  used_in:
+  - creality/cr-10-se
+  - creality/ender-3-v3-ke
+  - creality/ender-3-v3-se
+  sources:
+  - m-creality-cr-10-se-toms-cr10se
+  - m-creality-ender-3-v3-ke-toms-v3ke
+  - m-creality-ender-3-v3-se-toms-v3se
+  - m-creality-cr-10-se-wiki-creality
+- id: nebula-smart-kit
+  name: Creality Nebula Smart Kit (Nebula Pad and camera)
+  group: displays
+  summary: A 4.3-inch touch screen computer sold with a camera, to add to an Ender 3 class printer.
+  aliases:
+  - Nebula Pad
+  facts:
+  - label: Pad
+    value: 4.3 inch touch screen, dual-core processor, Creality OS
+    sources:
+    - 3idea-nebula
+  note: No release date was found.
+  sources:
+  - 3idea-nebula
 sources:
 - id: cfs-pre
   title: 'Creality blog: pre-sale of the K2 Plus x CFS combo'
@@ -67,3 +227,123 @@ sources:
   kind: source-code
   date: '2026-03-28'
   note: Repository created 2026-03-28 (GitHub). Community driver; says the unit talks over RS485. Read 2026-12-25.
+- id: cr-touch-2022
+  title: 'Creality: CR Touch Auto Leveling Kit (archived 2022-04-28)'
+  url: https://web.archive.org/web/20220428172731/https://www.creality.com/products/cr-touch-auto-leveling-kit
+  kind: manufacturer
+  date: '2022-04-28'
+  note: Read 2026-12-25.
+- id: m-creality-cr-10-se-toms-cr10se
+  title: 'Tom''s Hardware: CR10 SE review'
+  url: https://www.tomshardware.com/3d-printing/creality-cr10-se-review
+  kind: review
+  date: '2024-02-07'
+  note: Source of the entry brands/creality/cr-10-se in this archive; not reopened.
+- id: m-creality-cr-m4-crm4-page
+  title: 'creality.com: CR-M4'
+  url: https://www.creality.com/products/cr-m4-3d-printer
+  kind: manufacturer
+  note: Source of the entry brands/creality/cr-m4 in this archive; not reopened.
+- id: m-creality-ender-3-max-neo-3dpi-neo
+  title: '3D Printing Industry: the Ender-3 Neo printers'
+  url: https://3dprintingindustry.com/news/ender-3-neo-ender-3-v2-neo-and-ender-3-max-neo-which-creality-is-the-right-one-for-you-214121/
+  kind: review
+  date: '2022-08-29'
+  note: Source of the entry brands/creality/ender-3-max-neo in this archive; not reopened.
+- id: m-creality-ender-3-max-neo-fab-e3
+  title: 'Fabbaloo: Creality''s Ender-3 printers of 2022'
+  url: https://www.fabbaloo.com/news/sorting-through-crealitys-current-ender-3-3d-printer-series
+  kind: review
+  date: '2022-08-30'
+  note: Source of the entry brands/creality/ender-3-max-neo in this archive; not reopened.
+- id: m-creality-ender-3-s1-s1-page
+  title: 'Creality: Ender-3 S1 product page (archived 14 March 2023)'
+  url: https://web.archive.org/web/20230314023844/https://www.creality.com/ae/products/creality-ender-3-s1-3d-printer
+  kind: manufacturer
+  date: '2023-03-14'
+  note: Source of the entry brands/creality/ender-3-s1 in this archive; not reopened.
+- id: m-creality-ender-3-s1-s1-manual
+  title: 'Creality: Ender-3 S1 quick installation guide V1.1 (PDF)'
+  url: https://img.staticdj.com/176a642244a56d133e30883492628d47.pdf
+  kind: manufacturer
+  note: Source of the entry brands/creality/ender-3-s1 in this archive; not reopened.
+- id: m-creality-ender-3-s1-plus-3dpi-s1plus
+  title: '3D Printing Industry: the Ender-3 S1 Plus'
+  url: https://3dprintingindustry.com/news/creality-launches-the-ender-3-s1-plus-3d-printer-technical-specifications-and-pricing-212251/
+  kind: review
+  date: '2022-07-18'
+  note: Source of the entry brands/creality/ender-3-s1-plus in this archive; not reopened.
+- id: m-creality-ender-3-s1-plus-s1plus-page
+  title: 'creality.com: Ender-3 S1 Plus'
+  url: https://www.creality.com/products/creality-ender-3-s1-plus-3d-printer
+  kind: manufacturer
+  note: Source of the entry brands/creality/ender-3-s1-plus in this archive; not reopened.
+- id: m-creality-ender-3-s1-pro-fab-s1pro
+  title: 'Fabbaloo: the Ender-3 S1 Pro'
+  url: https://www.fabbaloo.com/news/the-creality-ender-3-s1-pro
+  kind: review
+  date: '2022-05-30'
+  note: Source of the entry brands/creality/ender-3-s1-pro in this archive; not reopened.
+- id: m-creality-ender-3-s1-pro-s1p-page
+  title: 'creality.com: Ender-3 S1 Pro'
+  url: https://www.creality.com/products/creality-ender-3-s1-pro-fdm-3d-printer
+  kind: manufacturer
+  note: Source of the entry brands/creality/ender-3-s1-pro in this archive; not reopened.
+- id: m-creality-ender-3-v3-ke-toms-v3ke
+  title: 'Tom''s Hardware: Ender 3 V3 KE review'
+  url: https://www.tomshardware.com/3d-printing/creality-ender-3-v3-ke-review
+  kind: review
+  date: '2024-02-20'
+  note: Source of the entry brands/creality/ender-3-v3-ke in this archive; not reopened.
+- id: m-creality-ender-3-v3-se-toms-v3se
+  title: 'Tom''s Hardware: Ender 3 V3 SE review'
+  url: https://www.tomshardware.com/reviews/creality-ender-3-v3-se
+  kind: review
+  date: '2023-09-24'
+  note: Source of the entry brands/creality/ender-3-v3-se in this archive; not reopened.
+- id: m-creality-ender-5-s1-toms-e5s1
+  title: 'Tom''s Hardware: Ender 5 S1 review'
+  url: https://www.tomshardware.com/reviews/creality-ender-5-s1
+  kind: review
+  date: '2022-11-11'
+  note: Source of the entry brands/creality/ender-5-s1 in this archive; not reopened.
+- id: m-creality-ender-5-s1-3dpi-e5s1
+  title: '3D Printing Industry: Ender-5 S1 review'
+  url: https://3dprintingindustry.com/news/ender-5-s1-review-a-speedy-3d-printer-with-premium-upgrades-223306/
+  kind: review
+  date: '2023-07-11'
+  note: Source of the entry brands/creality/ender-5-s1 in this archive; not reopened.
+- id: m-sovol-sv01-pro-toms-sv01pro
+  title: 'Tom''s Hardware: Sovol SV01 Pro review'
+  url: https://www.tomshardware.com/reviews/sovol-sv01-pro
+  kind: review
+  date: '2022-07-21'
+  note: Source of the entry brands/sovol/sv01-pro in this archive; not reopened.
+- id: creality-cloud-2020
+  title: 'Creality: Creality releasing 3D printing app Creality Cloud'
+  url: https://www.creality.com/blog/creality-releasing-3d-printing-app-creality-cloud-to-achieve-remote-3d-printing
+  kind: manufacturer
+  date: '2020-08-13'
+  note: Read 2026-12-25.
+- id: sonic-blog
+  title: 'Creality: Creality to advance 3D printing with the Klipper-integrated Sonic Pad'
+  url: https://www.creality.com/blog/creality-to-advance-3d-printing-with-industrys-first-klipper-integrated-sonic-pad
+  kind: manufacturer
+  date: '2022-09-08'
+  note: Read 2026-12-25.
+- id: sonic-repo
+  title: 'GitHub: CrealityOfficial/Creality_Sonic_Pad'
+  url: https://github.com/CrealityOfficial/Creality_Sonic_Pad
+  kind: source-code
+  date: '2022-07-29'
+  note: The date is the day the repository was created. Read 2026-12-25.
+- id: m-creality-cr-10-se-wiki-creality
+  title: 'Wikipedia: Creality'
+  url: https://en.wikipedia.org/wiki/Creality
+  kind: community
+  note: Source of the entry brands/creality/cr-10-se in this archive; not reopened.
+- id: 3idea-nebula
+  title: '3Idea: Creality Nebula Smart Kit'
+  url: https://www.3idea.in/product-detail/creality-nebula-smart-kit
+  kind: listing
+  note: Read 2026-12-25.
