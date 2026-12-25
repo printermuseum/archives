@@ -1,0 +1,111 @@
+id: tiny-m
+brand: gsl12
+name: Tiny-M
+tagline: A Voron V0 in 20 mm extrusion, with a 150 mm bed
+summary: A small printer based on the Voron V0, but in 20 mm extrusion, with NEMA 17 motors and a 150 mm print space. The
+  designer made it in 2020 from parts left over from an old printer. The last version is a beta of version 5; the page advises
+  the parts of version 4. Work stopped in 2023, and the repository is no longer online.
+variants:
+  - id: v3
+    name: V3
+    differences: Drive parts with toothed idlers and no M5 nuts.
+    sources: [tm, tm0]
+  - id: v4
+    name: V4
+    differences: New XY joints in three parts and a better belt path. The version that the page advises.
+    sources: [tm]
+  - id: v5
+    name: V5 beta
+    differences: The version named at the top of the last page.
+    sources: [tm]
+released:
+  value: 2020-05
+  display: By May 2020
+  confidence: sourced
+  sources: [tm0]
+  note: 20 May 2020 is the oldest file date on the archived page. The repository may be older.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+frame: 2020 aluminium extrusion with a 6 mm slot
+key_facts:
+  - value: 150 mm
+    label: cube
+  - value: '2020'
+    label: extrusion
+  - value: NEMA 17
+    label: motors
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: gsl12. Parts list: a draft by CookieSN, offline with the repository.'
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 150 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources: [tm, tm0, ants]
+    note: A change by users gives 190 mm, with a Prusa MINI plate.
+  extruder:
+    value: 'Bowden or on the head: CroXY''s Sailfin, Annex Engineering''s Sherpa Mini or Bondtech''s LGX Lite'
+    confidence: sourced
+    sources: [tm]
+electronics:
+  mainboard:
+    value: Fysetc Cheetah V1.1b or SKR Mini E3
+    confidence: sourced
+    sources: [tm, tm0]
+  drivers:
+    value: TMC2209
+    confidence: sourced
+    sources: [tm, tm0]
+  psu:
+    value: 24 V
+    confidence: sourced
+    sources: [tm, tm0]
+  motion:
+    value: '200 mm rails: one MGN12H on X, two MGN9H on Y, two MGN12H on Z; NEMA 17 motors'
+    confidence: sourced
+    sources: [tm]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [tm0]
+    note: The repository had a folder named klipper_firmware with the settings.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: The CAD was on Onshape and in the repository, which is offline. We have found no copy that we checked.
+built_on:
+  relation: derived
+  name: Voron V0
+  machine: voron/v0
+  note: The page says it is based on the Voron V0.
+  sources: [tm, tm0]
+sources:
+  - id: tm
+    title: 'GitHub: gsl12/Tiny-M (archived 28 December 2024)'
+    url: https://web.archive.org/web/20241228004212/https://github.com/gsl12/Tiny-M
+    kind: archive
+    date: '2024-12-28'
+    note: Read me file of version 5 beta. The repository was closed to changes on 1 November 2023 and is no longer online.
+      Read 24 December 2026.
+  - id: tm0
+    title: 'GitHub: gsl12/Tiny-M (archived 23 October 2020)'
+    url: https://web.archive.org/web/20201023004818/https://github.com/gsl12/Tiny-M
+    kind: archive
+    date: '2020-10-23'
+    note: An early read me file. The oldest folder shown is from 20 May 2020. Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

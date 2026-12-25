@@ -1,0 +1,84 @@
+id: crucible
+brand: printers-for-ants
+name: Crucible
+tagline: A Voron V0.1 with three lead screws under the bed
+summary: An upgrade that gives the Voron V0.1 the bed drive of the larger Voron Trident. Three lead screws carry the bed
+  on three ball joints, so the printer can level it by itself. The frame gets 360 mm uprights and the panels come off quickly.
+  The read me file calls it a work in progress. The last change to the files is from January 2023.
+released:
+  value: '2021-11-18'
+  display: November 2021 (repository started)
+  confidence: sourced
+  sources: [cr]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: The bed moves in Z on three lead screws.
+frame: 1515 aluminium extrusion with 360 mm uprights, closed
+key_facts:
+  - value: 120 mm
+    label: cube
+  - value: '3'
+    label: lead screws
+  - value: '1515'
+    label: extrusion
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Maverick-3D. Parts list: a short one in the read me file.'
+specs:
+  build_volume:
+    value:
+      x: 120
+      y: 120
+      z: 120
+    display: 120 × 120 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources: [cr]
+  bed_levelling:
+    value: Automatic, with three Z motors and a probe
+    confidence: sourced
+    sources: [cr, ants]
+  footprint:
+    value: 230 × 230 × 360 mm, whole printer
+    confidence: sourced
+    sources: [cr]
+electronics:
+  mainboard:
+    value: Any board, or two boards, with drivers for the two extra motors
+    confidence: sourced
+    sources: [cr]
+  probe:
+    value: Klicky; the list of small printers also names SideSwipe
+    confidence: sourced
+    sources: [cr, ants]
+  motion:
+    value: Two extra NEMA 17 motors with a built-in 200 mm T8x8 screw; one extra 150 mm MGN9C rail
+    confidence: sourced
+    sources: [cr]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0.1
+  machine: voron/v0-1
+  note: The parts list is for converting a V0.1.
+  sources: [cr]
+sources:
+  - id: cr
+    title: 'GitHub: PrintersForAnts/Crucible'
+    url: https://github.com/PrintersForAnts/Crucible/tree/26851c238f0398d8462f09ddc64e423b6d6f918f
+    kind: source-code
+    date: '2023-01-08'
+    note: Read me file. Repository started on 18 November 2021. Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

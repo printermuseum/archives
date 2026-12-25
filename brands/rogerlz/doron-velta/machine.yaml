@@ -1,0 +1,158 @@
+id: doron-velta
+brand: rogerlz
+name: Doron-Velta
+aliases: [Doron Velta, DV]
+tagline: A delta that looks like a Voron, begun as a joke
+summary: 'A delta printer that looks like a Voron. It began as an April joke: Voron Design has never brought out a delta.
+  The designer used the arms of a FLSUN Q5 and drew the rest. The page says it works but is far from perfect, and that the
+  head cannot reach the whole 200 mm bed. Fysetc and Fabreeko sold kits. The name swaps the first letters of "Voron Delta".'
+variants:
+  - id: r1
+    name: Release 1
+    differences: Tagged in June 2024. About 5 mm more travel than before.
+    sources: [dv]
+  - id: r2
+    name: Release 2
+    differences: 13 July 2024. About 10 mm more travel, wider panels, new skirts, and the CraneFly head by chirpy.
+    sources: [dv]
+  - id: fysetc
+    name: Fysetc kit
+    differences: Kit without the printed parts. Fysetc R4 board with a Raspberry Pi 3 or 4, Mean Well LRS-200-24, 10.2 kg.
+    sources: [lf]
+  - id: fabreeko
+    name: Fabreeko kit
+    differences: By Fabreeko and HoneyBadger, 2024. Parts renamed in the Voron way, with a third colour by choice and their
+      own CAD.
+    sources: [fb]
+released:
+  value: '2024-04-02'
+  display: 2 April 2024
+  confidence: sourced
+  sources: [dv]
+  note: The date of the change named "first public version". The repository was started on 13 March 2024.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: delta
+kinematics_note: Three carriages on rails move the head on 210 mm rods.
+frame: 2020 uprights (500 mm) and 2040 aluminium extrusion, closed
+key_facts:
+  - value: 200 mm
+    label: round bed
+  - value: 210 mm
+    label: rods
+  - value: R2
+    label: last release
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Rogerio Goncalves (rogerlz). Parts list: the file BOM.md in the repository.'
+specs:
+  build_volume:
+    value:
+      x: 140
+      y: 140
+      z: 160
+    display: Ø140 × 160 mm closed, Ø170 × 160 mm open (Fysetc kit)
+    unit: mm
+    confidence: sourced
+    sources: [lf]
+    note: The design itself gives no print volume. It only says the head does not reach the whole bed.
+  bed:
+    value: 200 mm round aluminium plate, 5 mm thick, with a PEI sheet and a 200 W mains heater
+    confidence: sourced
+    sources: [dv]
+  nozzle:
+    value: 0.4
+    display: 0.4 mm (Fysetc kit)
+    unit: mm
+    confidence: sourced
+    sources: [lf]
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [lf]
+  hotend:
+    value: CraneFly head by chirpy; Mini Stealthburner before release 2
+    confidence: sourced
+    sources: [dv]
+  max_hotend_temp:
+    value: 300
+    display: 300 °C (Fysetc kit)
+    unit: °C
+    confidence: sourced
+    sources: [lf]
+  max_bed_temp:
+    value: 120
+    display: 120 °C (Fysetc kit)
+    unit: °C
+    confidence: sourced
+    sources: [lf]
+  max_speed:
+    value: 200
+    display: 200 mm/s; 20 to 80 mm/s advised (Fysetc kit)
+    unit: mm/s
+    confidence: sourced
+    sources: [lf]
+  layer_height:
+    value: 0.05 to 0.3 mm (Fysetc kit)
+    confidence: sourced
+    sources: [lf]
+  weight:
+    value: 10.2 kg (Fysetc kit)
+    confidence: sourced
+    sources: [lf]
+  footprint:
+    value: 344 × 360 × 625 mm (Fysetc kit)
+    confidence: sourced
+    sources: [lf]
+electronics:
+  mainboard:
+    value: Any board with four or more motor drivers, such as the BigTreeTech SKR Pico
+    confidence: sourced
+    sources: [dv]
+  probe:
+    value: Klicky by choice
+    confidence: sourced
+    sources: [dv]
+  psu:
+    value: Mean Well UHP-200-24, 200 W; LRS-200-24 in the Fysetc kit
+    confidence: sourced
+    sources: [dv, lf]
+  motion:
+    value: Three 350 mm MGN9H rails (up to 400 mm fits), 9 mm belts, three NEMA 17 motors
+    confidence: sourced
+    sources: [dv]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [dv]
+    note: The designer wrote that the aim was to try delta movement in Klipper.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in both repositories.
+sources:
+  - id: dv
+    title: 'GitHub: rogerlz/Doron-Velta'
+    url: https://github.com/rogerlz/Doron-Velta/tree/a82c296ccb510cbbfe7076c85b129f3d522aef9e
+    kind: source-code
+    date: '2024-08-20'
+    note: Read me file with its list of changes, and parts list. Repository started on 13 March 2024. Read 24 December 2026.
+  - id: fb
+    title: 'GitHub: Fabreeko/Doron-Velta'
+    url: https://github.com/Fabreeko/Doron-Velta/tree/8a97a5aa49f6af327aa9d1a0d459b01e28246ba6
+    kind: source-code
+    date: '2024-09-01'
+    note: Read me file and list of files. Repository started on 15 August 2024. Read 24 December 2026.
+  - id: lf
+    title: 'Fysetc: Doron Velta introduction and safety guide V1.1'
+    url: https://github.com/Fabreeko/Doron-Velta/blob/8a97a5aa49f6af327aa9d1a0d459b01e28246ba6/Doron_Velta%20introduction%20%26%20safety%20guide%20V1.1.pdf
+    kind: manufacturer
+    date: '2024-08-11'
+    note: Two-page leaflet of the Fysetc kit, kept in the Fabreeko repository. Read 24 December 2026.

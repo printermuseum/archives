@@ -1,0 +1,95 @@
+id: am8-switchwire
+brand: maximilian-foerg
+name: AM8 Switchwire Mod
+aliases: [AM8-Switchwire]
+tagline: An Anet A8 with the belt drive of the Voron Switchwire
+summary: 'An upgrade for the Anet A8 after it has been given the AM8 metal frame. It takes the idea of the Voron Switchwire:
+  two belts move the head in X and Z together, so the motors for them stay on the frame and the threaded rods go. It keeps
+  the rods, extrusion sizes and, if you like, the Y axis of the AM8. The designer says a real Voron would be better, but
+  that this is for people who like to tinker.'
+variants:
+  - id: a8-head
+    name: Anet A8 print head
+    differences: X rods 45 or 46 mm apart, as the A8 has them.
+    sources: [am]
+  - id: afterburner
+    name: Voron Afterburner
+    differences: X rods 40 mm apart, with an adapter.
+    sources: [am]
+released:
+  value: '2021-05-22'
+  display: May 2021 (repository started)
+  confidence: sourced
+  sources: [am]
+  note: Release 1.0.0 is tagged 18 December 2021 and 1.0.1 on 26 December 2021.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexz
+frame: 2040 aluminium extrusion, the same lengths as the AM8
+key_facts:
+  - value: 220 mm
+    label: bed
+  - value: CoreXZ
+    label: belt drive
+  - value: AM8
+    label: frame
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: maximilian-foerg. Parts list: in the read me file.'
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+      - value:
+          x: 220
+          y: 220
+          z: 270
+        display: 220 × 220 × 220 mm with the A8 head; up to 220 × 220 × 270 mm with the Afterburner
+        sources: [am]
+        note: From the list of facts on the page.
+      - value:
+          x: 220
+          y: 220
+          z: 250
+        display: 220 mm high with the A8 head; 250 mm with the Afterburner
+        sources: [am]
+        note: From the firmware tips on the same page (highest Z position).
+    note: The two parts of the page agree for the A8 head and differ for the Afterburner.
+electronics:
+  mainboard:
+    value: 'A newer board with TMC drivers is advised, such as the SKR Mini E3. The page warns against the A8 board: it
+      could give the one Z motor twice the current it should get'
+    confidence: sourced
+    sources: [am]
+  motion:
+    value: 'Rods from the Anet A8: two of 436 mm and four of 380 mm; 6 mm belts; one motor fewer than before'
+    confidence: sourced
+    sources: [am]
+electronics_note: Do not turn off the motors after a print. The head would fall on the print or the bed.
+firmware:
+  mainboard:
+    name: Klipper or Marlin
+    confidence: sourced
+    sources: [am]
+    note: The designer advises Klipper with a Raspberry Pi. Marlin can also be set for CoreXZ.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Anet A8
+  machine: anet/a8
+  note: It starts from an Anet A8 with the AM8 frame. The belt drive follows the Voron Switchwire.
+  sources: [am]
+sources:
+  - id: am
+    title: 'GitHub: maximilian-foerg/AM8-Switchwire-Mod'
+    url: https://github.com/maximilian-foerg/AM8-Switchwire-Mod/tree/dbc4f57fbc57d3b6c6be7f476c188fe8539e32ae
+    kind: source-code
+    date: '2022-01-30'
+    note: Read me file with the parts list, and release tags. Repository started on 22 May 2021. Read 24 December 2026.

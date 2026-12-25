@@ -1,0 +1,64 @@
+id: baby-legacy
+brand: printers-for-ants
+name: Baby Legacy
+aliases: [Baby-Legacy]
+tagline: The Voron Legacy, made as small as a V0
+summary: A small printer based on the Voron Legacy, with the 120 mm bed of the Voron V0. Like the Legacy it runs on 6 mm
+  steel shafts, not on linear rails. The page says it is still being worked on, and that the newest STL files are not up
+  yet. The last change to the files is from October 2022, when a skirt was added.
+released:
+  value: '2022-02-06'
+  display: February 2022 (repository started)
+  confidence: sourced
+  sources: [bl]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+frame: 1515 aluminium extrusion
+key_facts:
+  - value: 120 mm
+    label: bed
+  - value: 6 mm
+    label: steel shafts
+  - value: '1515'
+    label: extrusion
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Super6b, who made the changes in the repository. Parts list: extrusions, shafts
+    and motors only, in the read me file.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The page gives the bed, 120 × 120 mm. It gives no height.
+  bed:
+    value: 120 × 120 mm, the same as the Voron V0
+    confidence: sourced
+    sources: [bl]
+electronics:
+  motion:
+    value: 6 mm steel shafts of 188, 200 and 210 mm; NEMA 14 motors on X and Y; NEMA 17 with a 200 mm screw on Z; flat NEMA
+      14 on the extruder
+    confidence: sourced
+    sources: [bl]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron Legacy
+  machine: voron/legacy
+  note: The page says it is based on the Voron Legacy.
+  sources: [bl]
+sources:
+  - id: bl
+    title: 'GitHub: PrintersForAnts/Baby-Legacy'
+    url: https://github.com/PrintersForAnts/Baby-Legacy/tree/56a8fe1c9ae80117f9c2b5575e6eddb5dca67e2e
+    kind: source-code
+    date: '2022-10-16'
+    note: Read me file, in English and Chinese, and list of files. Repository started on 6 February 2022. Read 24 December
+      2026.

@@ -1,0 +1,105 @@
+id: tridex
+brand: frankenvoron
+name: Tridex
+aliases: [TrideX, Voron Tridex]
+tagline: A Voron Trident with two print heads on one rail
+summary: A Voron Trident with two print heads on the same X rail. It is meant for parts with supports in a second material
+  that can be washed or broken off. The printer is 100 mm wider than a 250 mm Trident and has two more motors for Y. The
+  page calls it an advanced build and not a first printer. A later version by YesterdaysCoffee, TrideX_17, uses larger motors.
+released:
+  value: '2021-12-23'
+  display: December 2021 (repository started)
+  confidence: sourced
+  sources: [td]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: other
+kinematics_note: 'Like CoreXY, but with two carriages on X (IDEX): one belt holds the left head and the other the right
+  head. Two more motors with their own belts move Y. The bed moves in Z.'
+frame: 2020 aluminium extrusion, closed, 100 mm wider than the 250 mm Trident
+key_facts:
+  - value: '2'
+    label: print heads
+  - value: 225 × 250 × 250
+    label: mm with one head
+  - value: '4'
+    label: NEMA 14 motors for XY
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: eddietheengineer. Parts list: in the folder Documentation; it lists what differs
+    from a Trident.'
+specs:
+  build_volume:
+    value:
+      x: 225
+      y: 250
+      z: 250
+    display: 225 × 250 × 250 mm with one head, 205 × 250 × 250 mm with both
+    unit: mm
+    confidence: sourced
+    sources: [td]
+  extruder:
+    value: Two Stealthburner heads with Clockwork 2
+    confidence: sourced
+    sources: [td]
+  bed_levelling:
+    value: Three Z motors level the bed with a probe
+    confidence: sourced
+    sources: [td]
+  homing:
+    value: X switch for each head, two Y switches, and a pin for Z that the nozzle presses
+    confidence: sourced
+    sources: [td]
+electronics:
+  mainboard:
+    value: Any board with seven or more motor drivers, and a CAN board on each head
+    confidence: sourced
+    sources: [td]
+  probe:
+    value: Omron probe, Klicky or similar
+    confidence: sourced
+    sources: [td]
+  motion:
+    value: 400 mm MGN12H rail with two carriages on X; four V0.1-style NEMA 14 motors for X and Y
+    confidence: sourced
+    sources: [td]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [td]
+    note: Mirror and copy printing did not work with Klipper when the page was written.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron Trident
+  machine: voron/trident
+  note: The page says it is based on the official Trident files.
+  sources: [td]
+sources:
+  - id: td
+    title: 'GitHub: FrankenVoron/Tridex'
+    url: https://github.com/FrankenVoron/Tridex/tree/e81abf1519dcd1ead141bc3ad16c281365a4d6df
+    kind: source-code
+    date: '2023-01-28'
+    note: Read me file, parts list, start and calibration guides. Repository started on 23 December 2021. Read 24 December
+      2026.
+  - id: t7
+    title: 'GitHub: YesterdaysCoffee/TrideX_17'
+    url: https://github.com/YesterdaysCoffee/TrideX_17/tree/619bde41393ae00a58d63018b45f4dbce9bce53e
+    kind: source-code
+    date: '2024-11-11'
+    note: Read me file, version 0.9. Repository started on 27 March 2024. Read 24 December 2026.
+  - id: dz
+    title: 'GitHub: zruncho3d/DuelingZero'
+    url: https://github.com/zruncho3d/DuelingZero/tree/7a85927dd0ee221bc8fa4290032449a11e584b16
+    kind: source-code
+    date: '2023-10-02'
+    note: Read me file; it names the designer of the Tridex. Read 24 December 2026.

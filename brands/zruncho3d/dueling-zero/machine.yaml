@@ -1,0 +1,108 @@
+id: dueling-zero
+brand: zruncho3d
+name: Dueling Zero
+aliases: [D0]
+tagline: Two print heads, each with its own gantry
+summary: A small printer with two whole gantries. Each print head has its own CoreXY motion, so neither has to carry the
+  other. It started as an upgrade of the Voron V0, and also uses Tri-Zero, BoxZero and ZeroPanels. Version 3, of September
+  2023, has a new belt path taken from Pandora's Box, and the nozzle itself probes the bed. The designer says it is about
+  twice the work of a normal printer.
+variants:
+  - id: v1
+    name: Version 1
+    differences: First release, alpha-1, 20 August 2022. The files are kept in the folder Archived_v1.
+    sources: [dz]
+  - id: v3
+    name: Version 3
+    differences: 16 September 2023. New belt path with fewer kinds of parts, more travel, Boop probing and two spools inside.
+    sources: [dz]
+released:
+  value: '2022-08-20'
+  display: 20 August 2022 (alpha-1)
+  confidence: sourced
+  sources: [dz]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: Two separate CoreXY gantries face each other in one frame. The bed moves in Z.
+frame: 1515 aluminium extrusion, a full box, closed
+key_facts:
+  - value: '2'
+    label: gantries
+  - value: 180 mm
+    label: cube
+  - value: v3
+    label: present version
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Zruncho (zruncho3d). Parts list: the file PARTS.md in the repository; it does
+    not count every part.'
+specs:
+  build_volume:
+    value:
+      x: 180
+      y: 180
+      z: 180
+    display: 180 × 180 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources: [dz]
+    note: 'With the frame size that the parts list advises: 350 mm wide, 450 mm uprights. The travel is about 188 × 194
+      × 180 mm. The CAD shows a smaller printer.'
+  bed_levelling:
+    value: Automatic, with the three Z belts of Tri-Zero; a build with one Z motor is also possible
+    confidence: sourced
+    sources: [dz]
+  extruder:
+    value: Two, each on its own gantry
+    confidence: sourced
+    sources: [dz]
+  hotend:
+    value: By choice; the V0.2 Mini Stealthburner head is the default
+    confidence: sourced
+    sources: [dz]
+electronics:
+  mainboard:
+    value: The builder's choice; GBB15 boards on the gantries and boards on the heads are advised
+    confidence: sourced
+    sources: [dz]
+  probe:
+    value: 'Boop: the nozzle touches the bed'
+    confidence: sourced
+    sources: [dz]
+  motion:
+    value: Two 300 mm MGN7H rails on X, two 250 mm MGN9H on Y, four MGN7H of 200 to 220 mm on Z
+    confidence: sourced
+    sources: [dz]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [dz]
+    note: Tircown helped make Klipper work with it. The page says RepRapFirmware also runs two gantries.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: Voron V0.2
+  machine: voron/v0-2
+  note: The page says to change a Voron Zero, or to build it from nothing.
+  sources: [dz]
+sources:
+  - id: dz
+    title: 'GitHub: zruncho3d/DuelingZero'
+    url: https://github.com/zruncho3d/DuelingZero/tree/7a85927dd0ee221bc8fa4290032449a11e584b16
+    kind: source-code
+    date: '2023-10-02'
+    note: Read me file, parts list and list of updates. Repository started on 17 July 2022. Read 24 December 2026.
+  - id: ants
+    title: 3D Printers… for ants
+    url: https://3dprintersforants.com/
+    kind: community
+    note: A list of small open printers, kept by members of the community. Read 24 December 2026.

@@ -1,0 +1,93 @@
+id: tridex-17
+brand: yesterdayscoffee
+name: TrideX_17
+aliases: [TrideX-17]
+tagline: The Tridex with larger motors and a bed on belts
+summary: A changed version of the Tridex by eddietheengineer, which is a Voron Trident with two print heads on one rail.
+  This one has larger NEMA 17 motors for X and Y, a changed belt path and a bed on belts instead of lead screws. The electronics
+  can be reached from inside the chamber. The files are for beds of 200, 250 and 300 mm. The page is for version 0.9 and
+  says it is for people who have built printers before.
+variants:
+  - id: '200'
+    name: 200 mm bed
+    differences: Frame 300 mm wide and 250 mm deep. The page warns that the electronics are very crowded.
+    sources: [t7]
+  - id: '250'
+    name: 250 mm bed
+    differences: Frame 350 mm wide and 300 mm deep. The size that the page advises.
+    sources: [t7]
+  - id: '300'
+    name: 300 mm bed
+    differences: Frame 400 mm wide and 350 mm deep.
+    sources: [t7]
+released:
+  value: '2024-03-27'
+  display: March 2024 (repository started)
+  confidence: sourced
+  sources: [t7]
+  note: The first CAD files came in April 2024.
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: other
+kinematics_note: Two carriages on X (IDEX), as on the Tridex. The bed moves in Z on belts; the Z drive of the Trident also
+  fits.
+frame: Aluminium extrusion as on the Voron Trident, 100 mm wider and 50 mm deeper than the bed
+key_facts:
+  - value: '2'
+    label: print heads
+  - value: 200–300
+    label: mm beds
+  - value: NEMA 17
+    label: XY motors
+flags:
+  open_hardware: unknown
+  open_hardware_note: 'The repository has no licence file. Designer: YesterdaysCoffee, after the Tridex by eddietheengineer.
+    Parts list: a shared spreadsheet, linked from the read me file.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The page gives bed sizes, 200, 250 and 300 mm square. It gives no print volume.
+  hotend:
+    value: Dragon Burner heads; the designer used the Rapido HF
+    confidence: sourced
+    sources: [t7]
+electronics:
+  mainboard:
+    value: A CAN board on each head
+    confidence: sourced
+    sources: [t7]
+  probe:
+    value: Klicky, the version with a circuit board
+    confidence: sourced
+    sources: [t7]
+  motion:
+    value: NEMA 17 motors for X, Y and Z
+    confidence: sourced
+    sources: [t7]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [t7]
+    note: The page says Klipper can now print two copies at once. Levelling the two nozzles is hard.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository, which has no licence.
+built_on:
+  relation: derived
+  name: FrankenVoron Tridex
+  machine: frankenvoron/tridex
+  note: The page calls it an updated version of the TrideX by eddietheengineer.
+  sources: [t7]
+sources:
+  - id: t7
+    title: 'GitHub: YesterdaysCoffee/TrideX_17'
+    url: https://github.com/YesterdaysCoffee/TrideX_17/tree/619bde41393ae00a58d63018b45f4dbce9bce53e
+    kind: source-code
+    date: '2024-11-11'
+    note: Read me file, version 0.9. Repository started on 27 March 2024. Read 24 December 2026.

@@ -1,0 +1,60 @@
+id: stealth-fork
+brand: printers-for-ants
+name: Stealth Fork
+tagline: The gantry of the Salad Fork with the looks of the Micron
+summary: 'A small closed printer that joins two others from this group: the looks and the compact shape of the Micron R1,
+  and the fixed gantry of the Salad Fork. A Salad Fork can be changed into one. It has a bottom panel and room for a 3.5
+  or 4.3 inch display. It is a beta. The page says that every part had been printed, but that a whole printer had not yet
+  been put together.'
+variants:
+  - id: '160'
+    name: 160 mm
+    differences: Skirts and bottom panel for this size came on 15 and 18 March 2025.
+    sources: [sk]
+  - id: '180'
+    name: 180 mm
+    differences: The size of the first files.
+    sources: [sk]
+released:
+  value: '2025-03-10'
+  display: 10 March 2025 (beta)
+  confidence: sourced
+  sources: [sk]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: The gantry stays at one height, as on the Salad Fork.
+frame: That of the Salad Fork, closed, with a bottom panel
+key_facts:
+  - value: 160 or 180
+    label: mm sizes
+  - value: Beta
+    label: state
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Kyle, who published it, with parts by JADECKY; it joins designs by hartk1213 and
+    Yeri. Parts list: not finished; the read me file lists what differs from its parents.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The page names the sizes 160 mm and 180 mm. It gives no height.
+electronics:
+  display:
+    value: 3.5 or 4.3 inch; the parts list names a Waveshare 4.3 inch
+    confidence: sourced
+    sources: [sk]
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: STL files are in the repository. The CAD of the whole printer was announced; the CAD of the skirts is there.
+sources:
+  - id: sk
+    title: 'GitHub: PrintersForAnts/StealthFork'
+    url: https://github.com/PrintersForAnts/StealthFork/tree/26cb249b9d6995a2bf0f11d0f3c06a1c4b777b56
+    kind: source-code
+    date: '2025-10-29'
+    note: Read me file with its dated list of versions. Repository started on 11 March 2025. Read 24 December 2026.

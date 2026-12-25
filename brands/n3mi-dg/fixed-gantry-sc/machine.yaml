@@ -1,0 +1,68 @@
+id: fixed-gantry-sc
+brand: n3mi-dg
+name: Fixed-Gantry-SC
+aliases: [Fixed Gantry StealthChanger Mod]
+tagline: StealthChanger for printers with a fixed gantry
+summary: 'A set of parts that brings StealthChanger to printers whose gantry cannot move up and down, such as the Voron
+  Trident. StealthChanger normally lifts the head off by moving the gantry. Here ramps in the dock do that: the head runs
+  into the dock in Y, which lifts it part of the way, and a push in X lifts it off. The page calls the way it works a little
+  crude, but reliable.'
+released:
+  value: '2026-03-25'
+  display: March 2026 (repository started)
+  confidence: sourced
+  sources: [fg]
+price:
+  confidence: needs-source
+  note: No price is given on the pages that were read.
+kinematics: corexy
+kinematics_note: That of the printer it goes on. The gantry stays at one height and the bed moves in Z.
+frame: That of the printer; the docks bolt to it
+key_facts:
+  - value: '2'
+    label: moves to let go of a head
+  - value: '2026'
+    label: first files
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: N3MI-DG. Parts list: on the page of each group of parts.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: It depends on the printer. The page gives no number.
+  hotend:
+    value: A4T or AntHead
+    confidence: sourced
+    sources: [fg]
+electronics:
+  motion:
+    value: A milled StealthChanger shuttle with an added push block, the shover
+    confidence: sourced
+    sources: [fg]
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [fg]
+    note: With klipper-toolchanger-easy and changed paths for picking up and dropping the heads.
+workflow:
+  - step: Slicer
+    text: Any slicer that writes G-code.
+    alive: true
+model:
+  status: wanted
+  note: CAD and STL files are in the repository.
+built_on:
+  relation: derived
+  name: DraftShift Design StealthChanger
+  machine: draftshift/stealthchanger
+  note: It uses the StealthChanger shuttle and pins. The dock page is for the Voron Trident.
+  sources: [fg]
+sources:
+  - id: fg
+    title: 'GitHub: N3MI-DG/Fixed-Gantry-SC'
+    url: https://github.com/N3MI-DG/Fixed-Gantry-SC/tree/ba257556bbe1e6233ee78b3e39e2169c420c9ab9
+    kind: source-code
+    date: '2026-04-10'
+    note: Read me file and the pages on the docks, the shover and the Klipper settings. Repository started on 25 March 2026.
+      Read 24 December 2026.
