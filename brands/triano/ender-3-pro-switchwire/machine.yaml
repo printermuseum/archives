@@ -1,0 +1,105 @@
+id: ender-3-pro-switchwire
+brand: triano
+name: Ender 3 Pro Switchwire
+aliases: [Enderwire, EnderWire]
+tagline: An Ender 3 Pro with the belt drive of the Voron Switchwire
+summary: A set of printed parts, rails and belts that turns a Creality Ender 3 Pro or V2 into a printer like the Voron Switchwire.
+  Two crossed belts move the head sideways and up, so the Z screw goes. The Ender's frame, bed, motors and power supply can stay.
+  It has no enclosure.
+released:
+  value: '2021-01-16'
+  display: 16 January 2021 (first files)
+  confidence: sourced
+  sources: [tri]
+  note: The parts list came on 5 February 2021.
+price:
+  confidence: needs-source
+  note: No price is given in the read me file or the parts list.
+kinematics: corexz
+kinematics_note: The bed moves in Y.
+frame: The frame of the Ender 3 Pro, with a shorter X extrusion
+key_facts:
+- value: Ender 3 Pro
+  label: starts from
+- value: CoreXZ
+  label: belt drive
+- value: '5'
+  label: linear rails
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0, the licence of VoronUsers. Designer: Triano. Parts list: BOM/SW_to_E3P_BOM.xlsx in the folder.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not in the read me file or the parts list. DaRk_dOg's Ender_SW, which starts from this design, gives about 220 × 220 × 220 mm.
+  bed:
+    value: The bed of the Ender 3, on spacers in place of the springs
+    confidence: sourced
+    sources: [tri, bom]
+  bed_levelling:
+    value: Mesh measured by the probe
+    confidence: sourced
+    sources: [tri]
+  extruder:
+    value: Voron Afterburner print head
+    confidence: sourced
+    sources: [bom]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V2
+    confidence: sourced
+    sources: [bom]
+  display:
+    value: None; the Mini 12864 is an option
+    confidence: sourced
+    sources: [tri, bom]
+  probe:
+    value: Inductive, Omron TL-Q5MC2
+    confidence: sourced
+    sources: [bom]
+  motion:
+    value: Five 300 mm MGN12H rails, two of them on Y; 6 mm GT2 belts; a Key-Bak reel
+    confidence: sourced
+    sources: [tri, bom]
+  psu:
+    value: Mean Well LRS-350-24 from the Ender 3 Pro, and an RS-25-5 for 5 V
+    confidence: sourced
+    sources: [bom]
+electronics_note: A Raspberry Pi 4 is in the parts list. The electronics are under the deck, as on the Switchwire.
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [tri, sw]
+    note: The page says to use the settings of the Voron Switchwire, which are for Klipper. It also names Mainsail.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'The whole printer as STEP is in the folder, CAD/Ender_3_Pro_Switchwire_v15.step.'
+built_on:
+  relation: derived
+  name: Creality Ender 3 Pro
+  machine: creality/ender-3-pro
+  note: It starts from an Ender 3 Pro or V2. The belt drive and many parts are from the Voron Switchwire.
+  sources: [tri]
+sources:
+- id: tri
+  title: 'GitHub: Triano, Ender 3 Pro and V2 to Switchwire Mod'
+  url: https://github.com/walttriano/VoronUsers/tree/1ffc9f986b47e2bad5350afc876a72fce21a7a3b/printer_mods/Triano/Ender_3Pro_Switchwire
+  kind: source-code
+  date: '2021-06-18'
+  note: Read me file, list of files and list of changes. First files on 16 January 2021. Read 25 December 2026.
+- id: bom
+  title: 'Triano: parts list, Switchwire to Ender 3 Pro'
+  url: https://github.com/walttriano/VoronUsers/blob/1ffc9f986b47e2bad5350afc876a72fce21a7a3b/printer_mods/Triano/Ender_3Pro_Switchwire/BOM/SW_to_E3P_BOM.xlsx
+  kind: manufacturer
+  date: '2021-02-05'
+  note: It marks which parts of the Voron Switchwire list are needed and which come from the Ender. Read 25 December 2026.
+- id: sw
+  title: 'GitHub: VoronDesign/Voron-Switchwire, firmware folder'
+  url: https://github.com/VoronDesign/Voron-Switchwire/tree/master/Firmware
+  kind: source-code
+  note: Only the list of files was read. Read 25 December 2026.

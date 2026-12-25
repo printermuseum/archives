@@ -1,0 +1,132 @@
+id: valkyrie-v2
+brand: roy-berntsen
+name: Valkyrie V2
+aliases: [Project Valkyrie V2]
+tagline: A closed printer to build, with a chamber heated to 110 °C
+summary: A new design of the Valkyrie, a CoreXY printer to build for plastics that need heat. The hotend and its motor are cooled
+  with water. The chamber reached 110 °C in the designer's test. Three belts lift the bed, and a sensor on the bed measures the
+  height of the nozzle. The version read here is a release candidate.
+released:
+  value: '2026-08-04'
+  display: 4 August 2026 (first beta)
+  confidence: sourced
+  sources: [tags]
+  note: The release candidate V2.0.0-rc.1 is from 1 October 2026. No final version was out on 25 December 2026.
+price:
+  value: 2345
+  display: About US$2,345 in parts, without tax, insulation and panels
+  unit: USD
+  confidence: sourced
+  sources: [bom]
+  note: The sum in the parts list.
+kinematics: corexy
+kinematics_note: The bed moves in Z.
+frame: 2040 and 2020 aluminium extrusion with hidden M6 joints, closed, with a door that lifts
+key_facts:
+- value: 330 × 300 × 280
+  label: print volume, mm
+- value: 500 °C
+  label: nozzle, up to
+- value: 110 °C
+  label: chamber, up to
+flags:
+  open_hardware: full
+  open_hardware_note: 'CERN-OHL-S 2.0; GPL 3.0 or later for firmware, CC BY 4.0 for documents. Lead designer: Roy Berntsen. Parts
+    lists: in the BOM folder.'
+specs:
+  build_volume:
+    value: {x: 330, y: 300, z: 280}
+    display: 330 × 300 × 280 mm
+    unit: mm
+    confidence: sourced
+    sources: [rc1]
+  bed:
+    value: 350 × 350 × 8 mm cast aluminium 5083
+    confidence: sourced
+    sources: [rc1]
+    note: The read me file gives a 330 × 330 mm sheet on top; the parts list gives 350 mm.
+  bed_levelling:
+    value: Three Z motors level the bed; mesh; a sensor on the bed measures the nozzle height
+    confidence: sourced
+    sources: [rc1]
+  extruder:
+    value: BigTreeTech V2X, cooled with water
+    confidence: sourced
+    sources: [rc1]
+  hotend:
+    value: The project's own, cooled with water
+    confidence: sourced
+    sources: [rc1]
+  max_hotend_temp:
+    value: 500
+    display: 500 °C
+    unit: °C
+    confidence: sourced
+    sources: [rc1]
+  max_bed_temp:
+    value: 150
+    display: 150 °C
+    unit: °C
+    confidence: sourced
+    sources: [rc1]
+  max_speed:
+    value: 500
+    display: 500 mm/s recommended; 1,000 mm/s in the designer's test
+    unit: mm/s
+    confidence: sourced
+    sources: [rc1]
+electronics:
+  mainboard:
+    value: Duet 3 Mainboard 6HC
+    confidence: sourced
+    sources: [rc1]
+  motion:
+    confidence: disputed
+    values:
+    - value: MGN12 rails on X and Y
+      display: MGN12 rails for the CoreXY
+      sources: [rc1]
+      note: The table in the read me file.
+    - value: MGN9H rail on X
+      display: An MGN9H rail on X
+      sources: [bom]
+      note: The parts list.
+    note: Both agree on five NEMA 17 motors, two for the head and three for the bed.
+  psu:
+    value: 24 V, 350 W, and a second supply for 12 V
+    confidence: sourced
+    sources: [rc1]
+electronics_note: The chamber has a 750 W heater and the filament box one of its own, up to 80 °C. The design is for 230 V; 120 V needs
+  other parts.
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    confidence: sourced
+    sources: [rc1]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'The read me file links to the whole printer on Autodesk''s site, a360.co/4jWV6mN. It was not opened. Drawings as PDF and
+    STL files are in the repository.'
+predecessor: valkyrie-v1
+sources:
+- id: rc1
+  title: 'GitHub: Project Valkyrie, V2.0.0-rc.1'
+  url: https://github.com/RoyBerntsenDesign/Project-Valkyrie/tree/e3e88d12a97c194bf2d8931bf8e1bcd5c4b2d532
+  kind: source-code
+  date: '2026-10-01'
+  note: Read me file, licences and list of files. Read 25 December 2026.
+- id: bom
+  title: 'Valkyrie V2: complete parts list'
+  url: https://github.com/RoyBerntsenDesign/Project-Valkyrie/tree/e3e88d12a97c194bf2d8931bf8e1bcd5c4b2d532/BOM
+  kind: manufacturer
+  date: '2026-10-01'
+  note: The file 0 Valkyrie V2 COMPLETE PARTS LIST.pdf in this folder. Read 25 December 2026.
+- id: tags
+  title: 'GitHub: Project Valkyrie, tags'
+  url: https://github.com/RoyBerntsenDesign/Project-Valkyrie/tags
+  kind: source-code
+  note: Dates of the versions. The first files are from 16 April 2021. Read 25 December 2026.

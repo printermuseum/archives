@@ -1,0 +1,114 @@
+id: babybelt-pro-v2-5
+brand: printcepts
+name: BabyBelt Pro V2.5
+tagline: The BabyBelt Pro made ready for kits
+summary: A small open belt printer that works at 30 or 45 degrees, and the first BabyBelt Pro made with kits in mind. It has more ways to
+  mount a Raspberry Pi and a better tensioner for the X belt. Fabreeko sold a kit, and so did LDO with West3D. The kits leave out
+  the printed parts.
+variants:
+- id: heated
+  name: Heated bed
+  differences: The 120 mm bed of a Voron 0.1, under the belt.
+  sources: [bom, guide]
+- id: unheated
+  name: No heated bed
+  differences: A printed part in its place.
+  sources: [guide]
+released:
+  value: '2025-01-01'
+  display: 1 January 2025
+  confidence: sourced
+  sources: [first]
+  note: The day the read me file was changed to V2.5.
+price:
+  confidence: needs-source
+  note: No price is given in the repository. The shops that sold the kits do not allow automated reading, so their pages were not
+    opened.
+predecessor: babybelt-pro-v2
+successor: babybelt-pro-v2-6
+kinematics: belt
+kinematics_note: The nozzle works at 30 or 45 degrees over the belt. The owner bolts the gantry at one angle or the other.
+frame: 3D-printed parts
+key_facts:
+- value: Endless
+  label: length
+- value: 30° or 45°
+  label: print angle
+- value: '3'
+  label: linear rails
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Rob Mink. The parts list is a shared spreadsheet, linked from the documents in the repository.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The papers that were read give no print size. The build guide has the owner measure the height and set it. This field also needs three numbers, and a belt has no fixed length.
+  bed:
+    value: Cloth belt over a 120 mm, 24 V Voron 0.1 bed, or with no heat
+    confidence: sourced
+    sources: [bom]
+  filament:
+    confidence: needs-source
+    note: Not stated in the read me file, the parts list or the guides.
+  extruder:
+    value: Any that bolts to a NEMA 17 motor, such as a Bondtech BMG or an E3D Titan; it feeds through a tube
+    confidence: sourced
+    sources: [bom]
+  hotend:
+    value: Bambu Lab X1 style in the kits; an E3D Revo Micro also fits
+    confidence: sourced
+    sources: [guide]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V3
+    confidence: sourced
+    sources: [bom]
+  display:
+    value: BigTreeTech TFT35-E3 V3
+    confidence: sourced
+    sources: [bom]
+  motion:
+    value: Three 150 mm MGN7H rails; two NEMA 11 and two NEMA 17 motors; GT2 belts
+    confidence: sourced
+    sources: [bom]
+  psu:
+    value: 24 V, 6 A, or 8 A with a heated bed
+    confidence: sourced
+    sources: [bom]
+electronics_note: The LDO kit adds a small board on the head, so that fewer wires run to the main board.
+firmware:
+  mainboard:
+    name: Marlin or Klipper
+    confidence: sourced
+    sources: [guide]
+    note: The kits run Marlin as they come. Klipper needs a Raspberry Pi or a board like it, which is not in the kits.
+workflow:
+- step: Slicer
+  text: It needs a slicer for belt printers, such as IdeaMaker, Kiri:Moto or the belt test version of OrcaSlicer.
+  alive: true
+model:
+  status: wanted
+  note: The whole printer as STEP is in the repository, CAD/BBProV2r1-4-2025.stp on the branch 2.5.
+sources:
+- id: v25
+  title: 'GitHub: RobMink/BabyBeltPro, branch 2.5'
+  url: https://github.com/RobMink/BabyBeltPro/tree/36fdacc3fcaa12e45be92c72708eaf0b1f62dd95
+  kind: source-code
+  date: '2026-07-25'
+  note: Read me file, licence and list of files. Read 25 December 2026.
+- id: first
+  title: 'GitHub: RobMink/BabyBeltPro, the change to V2.5'
+  url: https://github.com/RobMink/BabyBeltPro/commit/957f454
+  kind: source-code
+  date: '2025-01-01'
+  note: Read 25 December 2026.
+- id: bom
+  title: 'Rob Mink: BabyBelt Pro V2 and V2.5 parts list'
+  url: https://docs.google.com/spreadsheets/d/19PbR3nFbQ4-eIOTU0kmoTl5-mHv_KsTnUdfFXekWg-I/
+  kind: manufacturer
+  note: A shared spreadsheet, used for both versions. Read 25 December 2026.
+- id: guide
+  title: 'BabyBelt Pro build guide'
+  url: https://github.com/RobMink/BabyBeltPro/blob/25425534cb05711336183e8c71a60cc616c6f789/documentation/bbpv2_build_guide.md
+  kind: manufacturer
+  note: Written for the V2.5 and brought up to date for the V2.6. Read 25 December 2026.

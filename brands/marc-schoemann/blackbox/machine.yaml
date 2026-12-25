@@ -1,0 +1,102 @@
+id: blackbox
+brand: marc-schoemann
+name: Blackbox
+tagline: An open CoreXY printer that changes water-cooled tools
+summary: An open CoreXY printer that swaps whole print tools, made to print soft and hard plastics in one part. The tools have
+  no hoses or fans of their own. They are cooled by touching the water-cooled tool bank or X axis. This page is about Marc
+  Schömann's own design of 2018 and 2019. The Blackbox CE came after it.
+released:
+  confidence: disputed
+  values:
+  - value: 2017
+    display: '2017'
+    sources: [wiki]
+    note: The wiki says the design was released as an open project in 2017.
+  - value: '2018-04-14'
+    display: 14 April 2018
+    sources: [old]
+    note: The first files in the repository. The project page on Hackaday.io was started on 17 February 2018.
+price:
+  confidence: needs-source
+  note: No price is given in the repository of 2018 or on the two project pages.
+successor: blackbox-ce
+kinematics: corexy
+kinematics_note: The bed goes up and down on belts, with a 1:10 reduction.
+frame: 40 × 40 mm aluminium extrusion with acrylic sheets
+key_facts:
+- value: Up to 6
+  label: tools (2019)
+- value: 300 × 300 × 275
+  label: print volume, mm
+- value: Water
+  label: cools the tools
+flags:
+  open_hardware: partial
+  open_hardware_note: The licence file of 2018 says CC BY-NC 3.0, so no commercial use. The read me file also says CC BY-NC but
+    links to CC BY-SA 4.0. The repository had no full parts list; the project page lists 25 parts.
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 275}
+    display: 300 × 300 × 275 mm
+    unit: mm
+    confidence: sourced
+    sources: [hio2]
+    note: The page of 2019 says any tool can reach all of it. The page of 2018 gives 300 × 300 mm and no height.
+  extruder:
+    value: 'One motor on the X axis, shared by all tools'
+    confidence: sourced
+    sources: [hio2]
+    note: In 2018 only one tool was direct drive, for soft filament. The others were fed through tubes.
+  footprint:
+    value: 500 × 550 mm, 470 mm high (frame)
+    confidence: sourced
+    sources: [hio1]
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: No parts list names one. In June 2018 the plate for the board fitted only an Ultratronics. The page of 2019 says the
+      printer is tailored for a Duet3D board, and does not say which.
+  motion:
+    value: Linear rails and 9 mm GT2 belts on all axes; three 0.9° NEMA 17 motors
+    confidence: sourced
+    sources: [hio1, hio2]
+    note: The page of 2018 has a small 9 mm rail on a carbon tube for X. The page of 2019 lists MGN12 rails.
+  psu:
+    value: Mean Well RSP-500-24
+    confidence: sourced
+    sources: [hio1]
+    note: The files of June 2018 have a holder for it.
+electronics_note: The first version had a ball screw for Z. It was changed to belts because the screw could not speed up fast
+  enough.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'The whole printer as STEP and Rhino files, version 0.42, is in the repository as it was on 11 June 2018. The files were
+    removed on 30 July 2019, but the history still has them.'
+sources:
+- id: old
+  title: 'GitHub: com9/blackbox, as it was on 11 June 2018'
+  url: https://github.com/com9/blackbox/tree/bd273de9a18b021ed90fb22fc07ce8892723fb34
+  kind: source-code
+  date: '2018-06-11'
+  note: Read me file, licence and list of files. First files on 14 April 2018. Read 25 December 2026.
+- id: wiki
+  title: 'BlackBox Toolchanger wiki: home'
+  url: https://blackbox3d.xyz/
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: hio1
+  title: 'Hackaday.io: Blackbox - Tool Changing 3D Printer'
+  url: https://hackaday.io/project/57020-blackbox-tool-changing-3d-printer
+  kind: manufacturer
+  date: '2019-07-31'
+  note: The designer's first project page and its log, started on 17 February 2018. Read 25 December 2026.
+- id: hio2
+  title: 'Hackaday.io: Multitool 3D Printer - Blackbox'
+  url: https://hackaday.io/project/166860-multitool-3d-printer-blackbox
+  kind: manufacturer
+  date: '2019-09-29'
+  note: The designer's second project page, started on 31 July 2019. Read 25 December 2026.

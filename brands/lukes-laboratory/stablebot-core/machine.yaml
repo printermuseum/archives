@@ -1,0 +1,131 @@
+id: stablebot-core
+brand: lukes-laboratory
+name: Stablebot Core
+aliases: [StableBot Core, Stablebot-Core]
+tagline: A CoreXY printer made in any size up to one metre
+summary: A CoreXY printer whose frame can be cut to any size. Three motors carry and level the bed. The files were shared in 2021 as
+  a first attempt, without a full parts list or build guide. Luke's Laboratory also sells it built, with one print head, two, or a
+  tool changer.
+released:
+  value: '2021-01-04'
+  display: 4 January 2021 (first files)
+  confidence: sourced
+  sources: [sb]
+price:
+  confidence: needs-source
+  note: The leaflet of August 2022 gives no price.
+kinematics: corexy
+kinematics_note: The bed moves in Z.
+frame: Aluminium extrusion, cut to the size wanted
+key_facts:
+- value: 300 mm to 1 m
+  label: print sizes
+- value: 500 °C
+  label: nozzle, up to
+- value: '3'
+  label: Z motors
+flags:
+  open_hardware: partial
+  open_hardware_note: 'CC BY-NC 3.0, which does not allow sale by others. Designer: Luke Ashley. The parts list and the build guide
+    are still on the list of things to do.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: There is no single size. The leaflet offers 300 × 300 × 300 to 1000 × 1000 × 1000 mm. The shared files are from a machine
+      that measures 622 × 622 × 1000.
+  bed:
+    value: MIC-6 aluminium on a kinematic mount, a silicone heater on mains power and PEI spring steel
+    confidence: sourced
+    sources: [spec]
+  bed_levelling:
+    value: Three Z motors level the bed; mesh
+    confidence: sourced
+    sources: [spec]
+  nozzle:
+    value: 0.4 to 1.8 mm
+    confidence: sourced
+    sources: [spec]
+  filament:
+    value: 1.75 mm
+    confidence: sourced
+    sources: [spec]
+  extruder:
+    value: Orbiter; LGX or Hemera to order
+    confidence: sourced
+    sources: [spec]
+  hotend:
+    value: Takoto HE20; others to order
+    confidence: sourced
+    sources: [spec]
+  max_hotend_temp:
+    value: 500
+    display: 500 °C
+    unit: °C
+    confidence: sourced
+    sources: [spec]
+  max_bed_temp:
+    value: 130
+    display: 130 °C
+    unit: °C
+    confidence: sourced
+    sources: [spec]
+  max_speed:
+    value: 800
+    display: Up to 800 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources: [spec]
+    note: With the standard hotend.
+electronics:
+  mainboard:
+    value: BigTreeTech Octopus Pro; Duet 3 6HC to order
+    confidence: sourced
+    sources: [spec]
+    note: The firmware settings in the repository are for a Duet.
+  display:
+    value: 5-inch touch screen
+    confidence: sourced
+    sources: [spec]
+  probe:
+    value: Euclid
+    confidence: sourced
+    sources: [spec]
+  motion:
+    value: MGN12 rails; NEMA 17 motors from LDO
+    confidence: sourced
+    sources: [spec]
+  psu:
+    value: Mean Well, 24 V and 5 V
+    confidence: sourced
+    sources: [spec]
+electronics_note: The head has its own board, joined by CAN.
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [spec]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'Printed parts as 3MF and STL files are in the repository. No file of the whole printer was found there.'
+sources:
+- id: sb
+  title: 'GitHub: lukeslaboratory/Stablebot-Core'
+  url: https://github.com/lukeslaboratory/Stablebot-Core/tree/549b6f81c302e89fe2916a2916539ada7d7e18d1
+  kind: source-code
+  date: '2022-01-23'
+  note: Read me file, list of files and list of changes. First files on 4 January 2021. Read 25 December 2026.
+- id: spec
+  title: "Luke's Laboratory: Stablebot Core 3D Printers (PDF)"
+  url: https://cdn.shopify.com/s/files/1/0574/8129/8105/files/Stablebot_Core_Specifications.pdf?v=1679586475
+  kind: manufacturer
+  date: '2022-08'
+  note: Read 25 December 2026.
+- id: shop
+  title: "Luke's Laboratory: Stablebot printers"
+  url: https://www.lukeslabonline.com/pages/stablebot-printers
+  kind: manufacturer
+  note: Read 25 December 2026.

@@ -1,0 +1,137 @@
+id: valkyrie-v1
+brand: roy-berntsen
+name: Valkyrie V1
+aliases: [Project Valkyrie, Valkyrie]
+tagline: A closed printer to build, with a chamber heated to 80 °C
+summary: An open design for a CoreXY printer with a heated chamber. The bed rests on three points, each with its own motor, so the
+  printer levels it. All five motors are outside the chamber. A heated box for filament is part of the design.
+variants:
+- id: v1-0
+  name: V1.0
+  differences: 1 August 2022. Print volume 310 × 310 × 300 mm.
+  sources: [v10]
+- id: v1-2-0
+  name: V1.2.0
+  differences: 26 July 2024, the last version 1. Print volume 320 × 320 × 280 mm.
+  sources: [v12]
+released:
+  value: '2022-08-01'
+  display: 1 August 2022 (V1.0)
+  confidence: sourced
+  sources: [tags]
+  note: The repository was started on 16 April 2021, and a beta came out on 17 April 2022.
+price:
+  value: 1535
+  display: About US$1,535 in parts; US$1,903 with the heated chamber and filament box, without tax
+  unit: USD
+  confidence: sourced
+  sources: [bom]
+  note: The sums in the parts list of V1.2.0. It was not sold as a whole printer.
+kinematics: corexy
+kinematics_note: The bed moves in Z.
+frame: 2040 and 2020 aluminium extrusion, closed with panels
+key_facts:
+- value: 320 × 320 × 280
+  label: print volume, mm
+- value: 450 °C
+  label: nozzle, up to
+- value: 80 °C
+  label: chamber, up to
+flags:
+  open_hardware: partial
+  open_hardware_note: 'CC BY-NC 4.0, which does not allow sale. Designers: Roy Berntsen, Mark Bridgewater and Chris Lombardi. Parts
+    list: in the repository.'
+specs:
+  build_volume:
+    value: {x: 320, y: 320, z: 280}
+    display: 320 × 320 × 280 mm; V1.0 310 × 310 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources: [v12, v10]
+  bed:
+    value: 350 × 350 × 8 mm cast aluminium, a 330 × 330 mm PEI sheet and a 750 W Keenovo heater
+    confidence: sourced
+    sources: [bom]
+  bed_levelling:
+    value: Three Z motors level the bed
+    confidence: sourced
+    sources: [v12]
+  extruder:
+    value: BIQU H2 V2S Lite
+    confidence: sourced
+    sources: [bom]
+  hotend:
+    value: NF-Smart Dg V2.0
+    confidence: sourced
+    sources: [bom]
+  max_hotend_temp:
+    value: 450
+    display: 450 °C
+    unit: °C
+    confidence: sourced
+    sources: [v12]
+  homing:
+    value: By motor stall on every axis
+    confidence: sourced
+    sources: [v12]
+  weight:
+    value: 45
+    display: About 45 kg
+    unit: kg
+    confidence: sourced
+    sources: [v12]
+  footprint:
+    value: 500 × 520 × 750 mm
+    confidence: sourced
+    sources: [v12]
+electronics:
+  mainboard:
+    value: Duet 3 Mainboard 6HC
+    confidence: sourced
+    sources: [bom]
+  motion:
+    value: MGN12H rails on Y and Z, an MGN9H rail on X; 9 mm GT2 belts; five NEMA 17 motors
+    confidence: sourced
+    sources: [v12, bom]
+  psu:
+    value: 24 V, 240 W
+    confidence: sourced
+    sources: [bom]
+electronics_note: The filament box has a heater of its own, up to 70 °C, a load cell and a moisture sensor.
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    confidence: sourced
+    sources: [bom]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'There is a STEP file in the repository, Part File Library/Source Files/Valkyrie HT V1.1.0.step. It was not opened.'
+successor: valkyrie-v2
+sources:
+- id: v12
+  title: 'GitHub: Project Valkyrie, V1.2.0'
+  url: https://github.com/RoyBerntsenDesign/Project-Valkyrie/tree/835d4fe4e178e28b216e5f95d9cfdda829a35170
+  kind: source-code
+  date: '2024-07-26'
+  note: Read me file. Read 25 December 2026.
+- id: v10
+  title: 'GitHub: Project Valkyrie, V1.0'
+  url: https://github.com/RoyBerntsenDesign/Project-Valkyrie/tree/36453b77a9c82933d8054efdff2ec454b69c9893
+  kind: source-code
+  date: '2022-08-01'
+  note: Read me file. Read 25 December 2026.
+- id: bom
+  title: 'Project Valkyrie: parts list of V1.2.0'
+  url: https://github.com/RoyBerntsenDesign/Project-Valkyrie/tree/835d4fe4e178e28b216e5f95d9cfdda829a35170
+  kind: manufacturer
+  date: '2024-07-26'
+  note: The parts list in this version of the repository. Read 25 December 2026.
+- id: tags
+  title: 'GitHub: Project Valkyrie, tags'
+  url: https://github.com/RoyBerntsenDesign/Project-Valkyrie/tags
+  kind: source-code
+  note: Dates of the versions. The first files are from 16 April 2021. Read 25 December 2026.
