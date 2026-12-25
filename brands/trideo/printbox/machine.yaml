@@ -1,0 +1,220 @@
+id: printbox
+brand: trideo
+name: PrintBox
+aliases:
+- PRINTbox
+- Print Box
+tagline: Trideo’s first printer, a closed cube from Buenos Aires
+summary: 'Trideo’s first printer: a closed cube with a 200 mm print volume, sold ready to use in black, white or
+  blue. It runs Marlin on a RAMPS 1.4 board. Trideo showed it in 2015.'
+released:
+  value: 2015
+  display: 2015 (presented February, launched April)
+  confidence: sourced
+  sources:
+  - video
+  - tpi
+  note: The article of January 2016 says February and April without a year. The maker’s presentation video is dated
+    2 April 2015.
+price:
+  value: 26999
+  display: AR$26,999 plus 10.5% VAT (basic pack, July 2015)
+  unit: ARS
+  confidence: sourced
+  sources:
+  - home-2015
+  note: 'A premium pack was AR$32,999 plus VAT. Later prices: AR$33,999 (July 2016), AR$39,999 (July 2017).'
+variants:
+- id: colours
+  name: Black, white or blue
+  differences: Colour of the panels. The maker also offered custom looks.
+  sources:
+  - page-2015
+- id: e3d-v6
+  name: Later build with E3D v6
+  differences: By 2019 the maker listed an original E3D v6 hotend with a 0.4 mm nozzle instead of the J-Head with
+    0.35 mm.
+  sources:
+  - page-2019
+kinematics: cartesian-bed-z
+kinematics_note: The bed moves up and down. Seen in the maker’s photos; no page we read names the motion system.
+frame: Aluminium profiles with screwed-on panels
+key_facts:
+- value: 200 mm
+  label: cube print volume
+- value: '2015'
+  label: launched
+flags:
+  open_hardware: unknown
+  open_hardware_note: The firmware and the slicer are on GitHub. We found no design files for the machine.
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 200
+    display: 200 × 200 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-2015
+    note: The firmware allows 210 × 210 × 200 mm of travel.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - tpi
+    - firmware
+  nozzle:
+    value: 0.35
+    display: 0.35 mm (J-Head); 0.4 mm on the later E3D v6
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-2015
+    - page-2017
+    - page-2019
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-2015
+  extruder:
+    value: Direct drive, single
+    confidence: sourced
+    sources:
+    - page-2015
+    - tpi
+  hotend:
+    value: J-Head Mk V-BV; E3D v6 by 2019
+    confidence: sourced
+    sources:
+    - page-2015
+    - page-2019
+  max_hotend_temp:
+    value: 245
+    display: 245 °C (firmware limit)
+    unit: °C
+    confidence: sourced
+    sources:
+    - firmware
+  max_bed_temp:
+    value: 130
+    display: 130 °C (firmware limit)
+    unit: °C
+    confidence: sourced
+    sources:
+    - firmware
+  homing:
+    value: Endstop switches at the minimum of X, Y and Z
+    confidence: sourced
+    sources:
+    - firmware
+  layer_height:
+    value: 0.08
+    display: Down to 0.08 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-2017
+    note: The 2015 page said down to 0.1 mm.
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+    - page-2015
+electronics:
+  mainboard:
+    value: RAMPS 1.4 with an Arduino Mega 2560
+    confidence: sourced
+    sources:
+    - page-2015
+  mcu:
+    value: ATmega2560 (Arduino Mega 2560)
+    confidence: sourced
+    sources:
+    - page-2015
+  display:
+    value: Full Graphic Smart Controller LCD with SD card reader
+    confidence: sourced
+    sources:
+    - page-2015
+  motion:
+    value: 'Steps per mm: X 160, Y 160, Z 2560, extruder 184. Older PrintBox machines drive Z with M8 threaded rods.'
+    confidence: sourced
+    sources:
+    - firmware
+    - acme
+electronics_note: 'From the maker’s firmware: Marlin, board 33 (RAMPS 1.3/1.4 with extruder, fan and bed outputs),
+  250000 baud. Hotend sensor type 5 (ATC Semitec 104GT-2, 4.7k pull-up). Bed sensor type 1 (EPCOS 100k). Endstops
+  at the minimum of X, Y and Z; the maximum ones are turned off. pins.h is Marlin’s own file. The maker’s 2018 upgrade
+  post says PrintBox Kit and older PrintBox machines move Z on M8 threaded rods, and shows how to fit 8 mm ACME
+  screws (260 mm long) instead.'
+firmware:
+  mainboard:
+    name: Marlin (Trideo configuration)
+    config: Marlin/Configuration.h
+    rollback_file: firmware
+    confidence: sourced
+    sources:
+    - firmware
+workflow:
+- step: Slice
+  text: Slice in TrideoSoft, the maker’s version of Slic3r for Windows, or in another slicer.
+  alive: true
+- step: Print
+  text: Copy the G-code to an SD card and print from the screen.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: page-2015
+  title: 'trideo3d.com: PrintBox page (archived 2015-09-28)'
+  url: https://web.archive.org/web/20150928171628/http://www.trideo3d.com/printbox
+  kind: manufacturer
+  date: '2015-09-28'
+  note: Read 2026-12-25.
+- id: page-2017
+  title: 'trideo3d.com: PrintBox page (archived 2017-02-13)'
+  url: https://web.archive.org/web/20170213150559/http://www.trideo3d.com/printbox
+  kind: manufacturer
+  date: '2017-02-13'
+  note: Read 2026-12-25.
+- id: page-2019
+  title: 'trideo3d.com: PrintBox page (archived 2019-07-18)'
+  url: https://web.archive.org/web/20190718085602/https://www.trideo3d.com/printbox
+  kind: manufacturer
+  date: '2019-07-18'
+  note: Read 2026-12-25.
+- id: home-2015
+  title: 'trideo3d.com: home page with prices (archived 2015-07-10)'
+  url: https://web.archive.org/web/20150710173657/http://www.trideo3d.com/
+  kind: manufacturer
+  date: '2015-07-10'
+  note: Read 2026-12-25.
+- id: tpi
+  title: '3D Printing Industry: Buenos Aires startup Trideo 3D prints across continental borders'
+  url: https://3dprintingindustry.com/news/buenos-aires-startup-trideo-3d-prints-across-continental-borders-65519/
+  kind: review
+  date: '2016-01-28'
+  note: Read 2026-12-25.
+- id: video
+  title: 'Trideo on YouTube: PrintBox, presentation video'
+  url: https://www.youtube.com/watch?v=8yVwUz7xICE
+  kind: manufacturer
+  date: '2015-04-02'
+  note: Read 2026-12-25.
+- id: firmware
+  title: 'Trideo/PrintBox: Marlin firmware (Configuration.h, pins.h)'
+  url: https://github.com/Trideo/PrintBox/blob/d0eeee978d2ecae8a811f93bcb4692704d9c3132/Marlin/Configuration.h
+  kind: source-code
+  date: '2016-09-15'
+  note: Read 2026-12-25.
+- id: acme
+  title: 'trideo3d.com: Upgrade to ACME screws: PrintBox and PrintBox Kit (post dated 26 July 2018) (archived 2019-08-18)'
+  url: https://web.archive.org/web/20190818024339/http://www.trideo3d.com/blog/actualizacion-barras-acme-printbox-y-printbox-kit
+  kind: manufacturer
+  date: '2019-08-18'
+  note: Read 2026-12-25.
