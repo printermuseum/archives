@@ -151,7 +151,7 @@ const make = {
   },
   async kicad(src, title) {
     await import(`${base}vendor/kicanvas.js`);
-    const el = addStyle(document.createElement('kicanvas-embed'), { controls: 'full', controlslist: 'nodownload', 'aria-label': title });
+    const el = addStyle(document.createElement('kicanvas-embed'), { controls: 'full', controlslist: 'nodownload nooverlay', 'aria-label': title });
     for (const s of src) el.append(addStyle(document.createElement('kicanvas-source'), { src: s }));
     return el;
   },
