@@ -6,11 +6,15 @@ All issues for the archive come here, to `printermuseum/archives`. The other rep
 
 | Label | What to do |
 |---|---|
-| `request` | Close it if the page exists. Otherwise research it (`docs/research-brief.md`). |
+| `request` | Research it (`docs/research-brief.md`), publish, and keep going. It stays open until the printer is fully covered and everyone in it agrees, the person who asked included. |
 | `fix-fact` | Open the source, compare, change the YAML, close with the commit. No source: ask, or mark the fact `disputed`. |
 | `ready-for-pr` | The form is complete. The bot's comment holds a draft for new printers. |
 | `needs-check` | Unofficial CAD: do the check in `docs/cad.md`. |
 | `other` | Website problems, questions, and things that should not be here (`TAKEDOWN.md`). |
+
+A request is the working thread for that printer. The bot's comment there keeps a list of what the page has and what is
+still wanted, and updates itself when the data changes. Post a comment when something new is live, and ask there for the
+measurements, photos and files that are missing. In commits and pull requests write "For #5", never "Closes #5".
 
 ## Pull requests from other people
 
