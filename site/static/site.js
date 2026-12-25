@@ -12,7 +12,7 @@ function show(change) {
   if (shown.brand && !has.has(shown.brand)) shown.brand = '';
   for (const b of kinds) b.setAttribute('aria-pressed', String(b.dataset.kindFilter === shown.kind));
   brand.replaceChildren(brand.options[0], ...brands.filter((o) => has.has(o.value))); // only brands that made this kind
-  brand.value = shown.brand;
+  if (brand) brand.value = shown.brand;
   let last;
   for (const e of exhibits) {
     e.hidden = !ofKind(e) || (Boolean(shown.brand) && e.dataset.brand !== shown.brand);
@@ -25,23 +25,60 @@ function show(change) {
 function pick(change) {
   show(change);
   const hash = [shown.kind, shown.brand].filter(Boolean).join('/');
-  history.replaceState(null, '', hash ? `#${hash}` : location.pathname);
+  history.pushState(null, '', hash ? `#${hash}` : location.pathname);
 }
 for (const b of kinds) b.addEventListener('click', () => pick({ kind: b.dataset.kindFilter }));
 brand?.addEventListener('change', () => pick({ brand: brand.value }));
-if (brand && location.hash) {
+const fromAddress = () => {
   const want = location.hash.slice(1).split('/');
   show({ kind: want.find((w) => kinds.some((b) => b.dataset.kindFilter === w)) || '', brand: want.find((w) => brands.some((o) => o.value === w)) || '' });
-}
+};
+if (brand) { if (location.hash) fromAddress(); for (const e of ['hashchange', 'popstate']) addEventListener(e, fromAddress); }
 
-// Parts lists: one maker at a time; sections with nothing left go away.
+// "Ender-3", "ender 3" and "ender3" are the same name.
+const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}+.]/gu, '');
+const words = (s) => s.split(/\s+/).map(plain).filter(Boolean);
+
+// The box that narrows the list on a page, with the maker list and the ticks beside it. Empty sections go away.
+const find = document.querySelector('[data-find]');
 const maker = document.querySelector('#maker');
-maker?.addEventListener('change', () => {
-  for (const s of document.querySelectorAll('.partgroup,.partyear')) {
-    for (const e of s.querySelectorAll('[data-maker]')) e.hidden = Boolean(maker.value) && e.dataset.maker !== maker.value;
-    s.hidden = !s.querySelector('[data-maker]:not([hidden])');
+const ticked = document.querySelector('#ticked');
+if (find) {
+  const items = [...document.querySelectorAll(find.dataset.find)].map((el) => ({ el, text: plain(el.dataset.brandcard || (el.cells ? el.cells[0] : el).textContent) }));
+  const sections = find.dataset.in ? [...document.querySelectorAll(find.dataset.in)].filter((s) => s.querySelector(find.dataset.find)) : [];
+  const none = document.createElement('p'); none.textContent = 'Nothing here matches.'; none.hidden = true; none.setAttribute('role', 'status');
+  find.closest('.filter').after(none);
+  const narrow = () => {
+    const terms = words(find.value); let left = 0;
+    const only = ticked?.getAttribute('aria-pressed') === 'true';
+    for (const { el, text } of items) {
+      el.hidden = only ? !el.querySelector('input').checked : !terms.every((w) => text.includes(w)) || (Boolean(maker?.value) && el.dataset.maker !== maker.value);
+      if (!el.hidden) left += 1;
+    }
+    for (const s of sections) s.hidden = !s.querySelector(`:is(${find.dataset.find}):not([hidden])`);
+    none.hidden = left > 0;
+  };
+  find.addEventListener('input', () => { ticked?.setAttribute('aria-pressed', 'false'); narrow(); });
+  maker?.addEventListener('change', narrow);
+  if (ticked) {
+    // Compare: tick rows, then show only those. The address keeps them: #creality/ender-3,prusa/mk3s
+    const want = new Set(decodeURIComponent(location.hash.slice(1)).split(','));
+    const boxes = items.map(({ el }) => {
+      const b = document.createElement('input'); b.type = 'checkbox'; b.setAttribute('aria-label', `Compare ${el.cells[0].textContent}`); b.checked = want.has(el.dataset.key);
+      const l = document.createElement('label'); l.className = 'tick'; l.append(b); el.cells[0].prepend(l); return [b, el.dataset.key];
+    });
+    const count = () => {
+      const on = boxes.filter(([b]) => b.checked).map(([, k]) => k);
+      ticked.disabled = !on.length; ticked.textContent = on.length ? `Show only the ticked ones (${on.length})` : 'Show only the ticked ones';
+      if (!on.length) ticked.setAttribute('aria-pressed', 'false');
+      history.replaceState(null, '', on.length ? `#${on.join(',')}` : location.pathname);
+      return on.length;
+    };
+    for (const [b] of boxes) b.addEventListener('change', () => { count(); narrow(); });
+    ticked.addEventListener('click', () => { ticked.setAttribute('aria-pressed', String(ticked.getAttribute('aria-pressed') !== 'true')); narrow(); });
+    if (boxes.some(([b]) => b.checked)) { count(); ticked.setAttribute('aria-pressed', 'true'); narrow(); }
   }
-});
+}
 
 for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('click', () => {
   const th = b.closest('th'); const body = b.closest('table').tBodies[0]; const i = Number(b.dataset.sort);
@@ -52,7 +89,8 @@ for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('cl
   body.append(...[...body.rows].sort((a, c) => {
     const x = val(a); const y = val(c);
     if (x === '' || y === '') return (x === '') - (y === ''); // blanks stay last either way
-    return (up ? 1 : -1) * x.localeCompare(y, 'en', { numeric: true });
+    const n = Number(x) - Number(y);
+    return (up ? 1 : -1) * (Number.isNaN(n) ? x.localeCompare(y, 'en', { numeric: true }) : n);
   }));
 });
 
@@ -111,13 +149,25 @@ if (box && feedback) {
   });
 }
 
+// How many letters two names differ by.
+function apart(a, b) {
+  if (Math.abs(a.length - b.length) > 3) return 9;
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j += 1) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row.at(-1);
+}
+
 const results = document.getElementById('results');
 if (results) {
   const input = document.querySelector('.bigsearch input');
   const load = Promise.all(['search', 'files', 'software', 'parts'].map((n) => fetch(`${base}api/v1/${n}.json`).then((r) => (r.ok ? r.json() : null), () => null)));
   const run = async () => {
     const [s, f, w, q] = await load;
-    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const terms = words(input.value); const whole = plain(input.value);
     history.replaceState(null, '', terms.length ? `?q=${encodeURIComponent(input.value)}` : location.pathname);
     if (!s) { results.textContent = 'The search list did not load. Reload the page to try again.'; return; }
     const all = [
@@ -126,11 +176,21 @@ if (results) {
       ...(q?.parts || []).map((x) => ({ kind: 'Parts', title: x.name, text: `${x.maker}. ${x.summary} ${x.aliases.join(' ')}`, url: `${base}parts/${x.key}/` })),
       ...(w?.projects || []).map((x) => ({ kind: 'Software', title: x.name, text: `${x.description || ''} ${x.source}`, url: x.url })),
     ];
-    const score = (h) => (terms.every((t) => h.title.toLowerCase().includes(t)) ? 0 : 1);
-    const hits = terms.length ? all.filter((h) => terms.every((t) => `${h.title} ${h.text}`.toLowerCase().includes(t))).sort((a, b) => score(a) - score(b)) : [];
+    for (const h of all) { h.name = plain(h.title); h.all = `${h.name} ${plain(h.text)}`; }
+    // The thing itself first, then names that hold the words, then pages that only mention them.
+    const score = (h) => (h.name === whole ? 0 : h.name.endsWith(whole) ? 1 : h.name.includes(whole) ? 2 : terms.every((w) => h.name.includes(w)) ? 3 : 4);
+    const hits = terms.length ? all.filter((h) => h.all.includes(whole) || terms.every((w) => h.all.includes(w))).map((h) => ({ ...h, score: score(h) })).sort((a, b) => a.score - b.score) : [];
     results.replaceChildren();
-    if (terms.length && !hits.length) results.textContent = `Nothing matches “${input.value}”. Try a model name, such as Ender 3 or TAZ. Missing a printer? Tell us below.`;
-    for (const kind of ['Printers', 'Brands', 'Parts', 'Files', 'Software']) {
+    if (!terms.length) results.textContent = 'Type a printer, brand, part, file or program: for example Ender 3, RAMPS 1.4, TAZ or Marlin.';
+    if (terms.length && !hits.length) {
+      const near = [...new Set(all.filter((h) => h.kind !== 'Files' && h.kind !== 'Software').map((h) => [apart(h.name, whole), h.title, h.kind]).filter(([d]) => d <= Math.max(1, Math.floor(whole.length / 4))).sort((a, b) => a[0] - b[0]).map(([, n]) => n))].slice(0, 5);
+      const p = document.createElement('p'); p.append(`Nothing matches “${input.value}”.${near.length ? ' Did you mean ' : ' Try a model name, such as Ender 3 or TAZ. Missing a printer? Tell us below.'}`);
+      near.forEach((n, i) => { const a = document.createElement('a'); a.href = `?q=${encodeURIComponent(n)}`; a.textContent = n; p.append(i ? ', ' : '', a); });
+      if (near.length) p.append('?');
+      results.append(p);
+    }
+    const best = (kind) => (hits.find((h) => h.kind === kind)?.score ?? 9) + (kind === 'Files' || kind === 'Software' ? 2 : 0); // the machine or part before a program named after it
+    for (const kind of ['Printers', 'Brands', 'Parts', 'Files', 'Software'].sort((a, b) => best(a) - best(b))) {
       const list = hits.filter((h) => h.kind === kind).slice(0, 40);
       if (!list.length) continue;
       const h2 = document.createElement('h2'); h2.textContent = kind;

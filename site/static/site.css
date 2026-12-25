@@ -107,7 +107,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem var(--edge) 2.5rem;displa
 footer p{margin:0}footer a{margin-right:1.1rem}footer p:first-child a{margin:0}
 [hidden]{display:none!important}
 @media(max-width:62rem){.thin .facts{columns:1}.hero,.columns{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:44rem){.filter select{flex:1 1 100%;max-width:none}.wall,.wall.time{grid-template-columns:repeat(2,minmax(0,1fr))}.stand{padding:0 .4rem}.stand:has(img){height:9.5rem}.fact{grid-template-columns:7rem minmax(0,1fr)}.bar form,.bar input{width:100%}.bar nav{gap:0 .9rem;order:3;font-size:.97rem}.name{width:100%}}
+@media(max-width:44rem){.filter select,.filter input{flex:1 1 100%;width:100%;min-width:0;max-width:100%}.wall,.wall.time{grid-template-columns:repeat(2,minmax(0,1fr))}.stand{padding:0 .4rem}.stand:has(img){height:9.5rem}.fact{grid-template-columns:7rem minmax(0,1fr)}.bar form,.bar input{width:100%}.bar nav{gap:0 .9rem;font-size:.97rem}.name{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Parts timelines */
@@ -185,3 +185,11 @@ section.wide p { max-width: none; }
 .more a{display:inline-block;padding:.15rem 0}.exhibit:target .stand{border-color:var(--tape)}.more li:target{background:#fff3c4}
 .yy{white-space:nowrap}.yy::before{content:"· "}.jump a[aria-current]{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:3px solid var(--ink)}
 .parts .partyear{border-top-width:1px;border-color:var(--line);margin-top:1.25rem;padding-top:1rem}.partyear .more{margin-top:0}
+/* Lists with a box to narrow them */
+html:not(.js) .needs-js,main [hidden]{display:none!important}
+.filter input[type=search]{width:16rem;padding:.4rem .9rem}.filter button:disabled{color:var(--soft,#5d6673);cursor:default}
+.letters{margin:1rem 0 0}.exhibit[id]{scroll-margin-top:1rem}.brandwall{margin-top:0}
+.tick{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;margin:-.4rem .3rem -.4rem -.4rem;vertical-align:middle;cursor:pointer}.tick input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--tape)}
+@media(max-width:44rem){.jump a{padding:.5rem 0}.letters a{min-width:2.5rem;text-align:center}.compare th[scope=row]{position:sticky;left:0;background:#fff;max-width:11rem;white-space:normal;border-right:1px solid var(--line)}.compare button{min-height:2.5rem}.tick{width:2.5rem;height:2.5rem}.hero .plinth img{max-height:42vh}.more a,.tree a{padding:.35rem 0}}
+h1+.filter,.intro+.filter{margin-top:1rem}
+@media(max-width:44rem){.jump{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin-right:calc(-1*var(--edge));padding-right:var(--edge);scrollbar-width:none}.jump a{flex:none}}
