@@ -1,0 +1,105 @@
+id: ft-enderwire
+brand: fizzystech
+name: FT Enderwire
+tagline: The Ender_SW with a new enclosure and tidier wiring
+summary: A conversion of the Creality Ender 3 Pro or V2 to the belt drive of the Voron Switchwire. It is a changed version of
+  DaRk_dOg's Ender_SW with a new enclosure, a door at the back, new wiring to the head and room for an air filter. A guide in the
+  wiki goes through the build. The first Ender 3 does not fit.
+released:
+  value: '2023-10-14'
+  display: 14 October 2023 (repository started)
+  confidence: sourced
+  sources: [ft]
+  note: Release v0.1 is dated 13 December 2023. Version 2.0 of the CAD came later.
+price:
+  confidence: needs-source
+  note: No price is given in the read me file or on the wiki pages that were read.
+kinematics: corexz
+kinematics_note: The bed moves in Y.
+frame: The frame of the Ender 3 Pro or V2 with printed extensions and panels, closed
+key_facts:
+- value: Ender 3
+  label: starts from
+- value: CoreXZ
+  label: belt drive
+- value: '5'
+  label: linear rails
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Fizzy, from a design by DaRk_dOg. Parts lists: the wiki pages Hardware used and Electronics
+    used.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not in the read me file or on the wiki pages that were read. The Ender_SW it starts from gives about 220 × 220 × 220 mm.
+  extruder:
+    value: Voron Stealthburner print head with the Galileo 2
+    confidence: sourced
+    sources: [wiki, elec]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V3
+    confidence: sourced
+    sources: [elec]
+    note: The parts the designer used. The page says many others will work.
+  display:
+    value: BigTreeTech Pi TFT50
+    confidence: sourced
+    sources: [elec]
+  probe:
+    value: Cartographer
+    confidence: sourced
+    sources: [elec]
+  motion:
+    value: Five 300 mm MGN12H rails; 6 mm GT2 belts; three NEMA 17 motors
+    confidence: sourced
+    sources: [hard]
+  psu:
+    value: Mean Well UHP-350-24, or the one from the Ender 3; RS-15-5 for 5 V
+    confidence: sourced
+    sources: [elec]
+electronics_note: The head has its own BigTreeTech EBB2209 board, joined by CAN. A Raspberry Pi 4 runs the printer.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'The whole printer is in the repository, CAD/FT Enderwire V2-0.zip.'
+built_on:
+  relation: derived
+  name: Creality Ender 3 Pro
+  machine: creality/ender-3-pro
+  note: It starts from an Ender 3 Pro or V2, and is a changed version of DaRk_dOg's Ender_SW.
+  sources: [ft, frame]
+sources:
+- id: ft
+  title: 'GitHub: fizzystech/ft_enderwire'
+  url: https://github.com/fizzystech/ft_enderwire/tree/c80c8981a83c18c29b995e89e38cea4ad974226d
+  kind: source-code
+  date: '2025-01-23'
+  note: Read me file, licence, list of files and list of changes. Started on 14 October 2023. Read 25 December 2026.
+- id: wiki
+  title: 'GitHub: FT Enderwire wiki'
+  url: https://github.com/fizzystech/ft_enderwire/wiki
+  kind: manufacturer
+  date: '2024-11-03'
+  note: The front page. Read 25 December 2026.
+- id: elec
+  title: 'FT Enderwire wiki: Electronics used'
+  url: https://github.com/fizzystech/ft_enderwire/wiki/Electronics-used
+  kind: manufacturer
+  date: '2024-09-04'
+  note: Read 25 December 2026.
+- id: hard
+  title: 'FT Enderwire wiki: Hardware used'
+  url: https://github.com/fizzystech/ft_enderwire/wiki/Hardware-used
+  kind: manufacturer
+  date: '2024-09-04'
+  note: Read 25 December 2026.
+- id: frame
+  title: 'FT Enderwire wiki: Frame'
+  url: https://github.com/fizzystech/ft_enderwire/wiki/1.-FT-Enderwire-Frame
+  kind: manufacturer
+  date: '2024-09-10'
+  note: It says which Ender 3 models fit. Read 25 December 2026.

@@ -1,0 +1,97 @@
+id: babybelt-pro-v1
+brand: printcepts
+name: BabyBelt Pro V1
+tagline: A small belt printer with linear rails
+summary: The first BabyBelt Pro, a small open printer with a cloth belt for a bed. It keeps the printed frame of the BabyBelt but
+  has linear rails, stronger motors and a 24 V hotend. The bed can be heated with the plate of a small Voron.
+released:
+  value: '2023-08-12'
+  display: 12 August 2023 (repository started)
+  confidence: sourced
+  sources: [log]
+  note: It was marked as a beta on 16 August 2023.
+price:
+  confidence: needs-source
+  note: No price is given in the repository or the parts list.
+predecessor: babybelt
+successor: babybelt-pro-v2
+kinematics: belt
+kinematics_note: The nozzle works at an angle over the belt. The read me file of the V1 does not give the angle.
+frame: 3D-printed parts
+key_facts:
+- value: Endless
+  label: length
+- value: '4'
+  label: linear rails
+- value: 24 V
+  label: parts
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: Rob Mink. The parts list is a shared spreadsheet, linked from the read me file.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The read me file and the parts list give no print size. This field also needs three numbers, and a belt has no fixed length.
+  bed:
+    value: Cloth belt over a 120 mm, 24 V Voron 0.1 bed, or over a printed part with no heat
+    confidence: sourced
+    sources: [bom]
+  filament:
+    confidence: needs-source
+    note: Not stated in the read me file, the parts list or the guides.
+  extruder:
+    value: Any that bolts to a NEMA 17 motor; it feeds through a tube
+    confidence: sourced
+    sources: [bom]
+  hotend:
+    value: E3D Revo Micro with a nozzle for non-flat printing, or a Bambu Lab hotend
+    confidence: sourced
+    sources: [bom]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V3
+    confidence: sourced
+    sources: [bom]
+  display:
+    value: BigTreeTech TFT35-E3 V3
+    confidence: sourced
+    sources: [bom]
+  motion:
+    value: Four 150 mm MGN7H rails; two NEMA 11 and two NEMA 17 motors; GT2 belts
+    confidence: sourced
+    sources: [bom]
+  psu:
+    value: 24 V, 6 A; 8 A could be better
+    confidence: sourced
+    sources: [bom]
+firmware:
+  mainboard:
+    name: Marlin or Klipper
+    confidence: sourced
+    sources: [v1]
+    note: Files for both are in the repository.
+workflow:
+- step: Slicer
+  text: It needs a slicer for belt printers.
+  alive: true
+model:
+  status: wanted
+  note: The whole printer as STEP is in the repository, BBPro.stp on the branch Pro-V1-(Old-Version).
+sources:
+- id: v1
+  title: 'GitHub: RobMink/BabyBeltPro, branch Pro-V1'
+  url: https://github.com/RobMink/BabyBeltPro/tree/0e4f016ce5985009e0003ed88b98cb5478ad8481
+  kind: source-code
+  date: '2023-12-28'
+  note: Read me file, licence and list of files. Read 25 December 2026.
+- id: bom
+  title: 'Rob Mink: BabyBelt Pro V1 parts list'
+  url: https://docs.google.com/spreadsheets/d/18tzwZBVWanrHeX3lQtCtIlJUTP7IhFuw84tJ17kZWZY/
+  kind: manufacturer
+  note: A shared spreadsheet. Read 25 December 2026.
+- id: log
+  title: 'GitHub: RobMink/BabyBeltPro, list of changes'
+  url: https://github.com/RobMink/BabyBeltPro/commits/2.6
+  kind: source-code
+  date: '2026-08-13'
+  note: The first files came on 12 August 2023, V2 on 30 April 2024. Read 25 December 2026.

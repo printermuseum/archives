@@ -1,0 +1,123 @@
+id: babybelt
+brand: printcepts
+name: BabyBelt
+aliases: [Babybelt, Baby Belt]
+tagline: A tiny printer with an endless belt, made to be cheap
+summary: A very small printer with a cloth belt for a bed, so parts can be longer than the machine. The nozzle works at 45 degrees.
+  Almost all of it is printed. It uses the small 28BYJ-48 motors, 3 mm rods and only two kinds of screw. Rob Mink's aim was a
+  price near US$100 if it were made in numbers.
+variants:
+- id: v9
+  name: Versions 9 and 10
+  differences: The belt is cotton on paper with carpet tape. 85 × 86 mm.
+  sources: [old]
+- id: v11
+  name: Version 11
+  differences: The belt is iron-on cloth. About 90 × 86 mm, 24 V parts and a fan to cool the print.
+  sources: [bb, bom]
+released:
+  value: '2022-02-24'
+  display: 24 February 2022 (repository started)
+  confidence: sourced
+  sources: [log]
+  note: A small update to version 10 came on 20 September 2022. The list of changes names version 11 on 5 October 2023.
+price:
+  value: 130
+  display: US$130 for the parts, US$180 for the full kit
+  unit: USD
+  confidence: sourced
+  sources: [had]
+  note: Prices of October 2022. The read me file aims at about US$100 if made in numbers and US$200 before that.
+kinematics: belt
+kinematics_note: The nozzle works at 45 degrees over the belt, on an arm held at one end.
+frame: 3D-printed parts
+key_facts:
+- value: Endless
+  label: length
+- value: 90 × 86
+  label: mm, about
+- value: 45°
+  label: print angle
+flags:
+  open_hardware: partial
+  open_hardware_note: 'CC BY-NC-SA 4.0, so no commercial use. Designer: Rob Mink. The parts list is a shared spreadsheet, linked from
+    the read me file.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: About 90 × 86 mm with no limit on length, says the read me file of version 11. Earlier versions were 85 × 86 mm. This field
+      needs three numbers.
+  bed:
+    value: Unheated cloth belt, made at home with an iron
+    confidence: sourced
+    sources: [bb, bom]
+    note: The parts list has no heater for the bed.
+  extruder:
+    value: One 28BYJ-48 motor with a steel MK8 gear, feeding through a tube
+    confidence: sourced
+    sources: [bb, bom]
+    note: The parts list has four of these motors and a tube fitting.
+  hotend:
+    value: MK8, as on Creality printers
+    confidence: sourced
+    sources: [bom]
+  homing:
+    value: Sensorless
+    confidence: sourced
+    sources: [bb]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V3, or one like it
+    confidence: sourced
+    sources: [bom]
+  motion:
+    value: Four 28BYJ-48 motors; 3 mm rods that slide in PTFE tube; GT2 belts
+    confidence: sourced
+    sources: [bb, bom]
+  psu:
+    value: Laptop power supply of about 19 V and 60 W or more
+    confidence: sourced
+    sources: [bom]
+    note: For version 11. The list tells builders to match it to the voltage of the hotend and fan.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources: [bb]
+workflow:
+- step: Slicer
+  text: It needs a slicer for belt printers. The repository has a profile for versions 10 and 11.
+  alive: true
+model:
+  status: wanted
+  note: The whole printer as STEP is in the repository, bb.stp.
+sources:
+- id: bb
+  title: 'GitHub: RobMink/Babybelt'
+  url: https://github.com/RobMink/Babybelt/tree/49f0c6f97736a6ab4561d0bf8e321e0d6e24f952
+  kind: source-code
+  date: '2023-10-09'
+  note: Read me file, licence and list of files. Read 25 December 2026.
+- id: old
+  title: 'GitHub: RobMink/Babybelt, branch Old-Pre10'
+  url: https://github.com/RobMink/Babybelt/tree/e8c7e8c3b6f56b6d367d8d89dd4ca1a8823c7116
+  kind: source-code
+  date: '2022-09-20'
+  note: Read me file of versions 9 and 10. Read 25 December 2026.
+- id: log
+  title: 'GitHub: RobMink/Babybelt, list of changes'
+  url: https://github.com/RobMink/Babybelt/commits/main
+  kind: source-code
+  date: '2023-10-09'
+  note: Read 25 December 2026.
+- id: bom
+  title: 'Rob Mink: BabyBelt parts list'
+  url: https://docs.google.com/spreadsheets/d/1HSS2FmvWl4BJgFne0Ccxiv6K9c1OWvDrwnjKOO4NND4/
+  kind: manufacturer
+  note: A shared spreadsheet with a column for each version. Read 25 December 2026.
+- id: had
+  title: 'Hackaday: Baby Belt Promises Infinite Z For Under $200'
+  url: https://hackaday.com/2022/10/23/errf-22-baby-belt-promises-infinite-z-for-under-200/
+  kind: review
+  date: '2022-10-23'
+  note: Read 25 December 2026.

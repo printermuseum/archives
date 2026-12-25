@@ -1,0 +1,109 @@
+id: ender-sw
+brand: dark-dog
+name: Ender_SW
+aliases: [Enderwire, EnderWire, Ender SW]
+tagline: An Ender 3 made into a closed Voron Switchwire
+summary: A full conversion of the Creality Ender 3 Pro or V2 to a Voron Switchwire, with panels that close it in. Two crossed belts
+  move the head sideways and up. The frame, power supply, bed, board and motors of the Ender can be used again. The FT Enderwire
+  is a changed version of it.
+variants:
+- id: v1-0
+  name: Version 1.0
+  differences: The first release, 16 December 2021, for the Voron Afterburner print head. It came with Klipper settings for the SKR
+    Mini E3 V2.
+  sources: [v1]
+- id: release-2
+  name: Release 2
+  differences: 13 February 2023, for the Voron Stealthburner print head. New mounts for the board and power supply, longer sides
+    and standard Voron screws. The Ender 3 screen can stay.
+  sources: [esw]
+released:
+  value: '2021-07-08'
+  display: 8 July 2021 (first files)
+  confidence: sourced
+  sources: [esw]
+  note: Version 1.0 is dated 16 December 2021 and Release 2 13 February 2023.
+price:
+  confidence: needs-source
+  note: No price is given in the read me file or the wiki.
+kinematics: corexz
+kinematics_note: The bed moves in Y.
+frame: The frame of the Ender 3 Pro or V2, with a 310 mm X extrusion, printed side extensions and panels
+key_facts:
+- value: Ender 3
+  label: starts from
+- value: 220 × 220 × 220
+  label: print volume, mm, about
+- value: '5'
+  label: linear rails
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: DaRk_dOg, from a design by Triano. There is no full parts list. The page says to use the
+    CAD and the Voron Switchwire list; the wiki adds the extra screws.'
+specs:
+  build_volume:
+    value: {x: 220, y: 220, z: 220}
+    display: About 220 × 220 × 220 mm
+    unit: mm
+    confidence: sourced
+    sources: [esw, v1]
+  bed:
+    value: The bed of the Ender 3
+    confidence: sourced
+    sources: [esw]
+  extruder:
+    value: Voron Stealthburner print head; Afterburner in version 1.0
+    confidence: sourced
+    sources: [esw, v1]
+electronics:
+  mainboard:
+    value: The Ender's own board, or a BigTreeTech SKR Mini E3
+    confidence: sourced
+    sources: [esw, v1]
+    note: The files have a holder for the SKR Mini E3. The settings of version 1.0 are for the V2 of that board.
+  display:
+    value: Mini 12864, or the screen of the Ender 3 since Release 2
+    confidence: sourced
+    sources: [esw]
+  motion:
+    value: Five 300 mm MGN12H rails, two of them on Y
+    confidence: sourced
+    sources: [esw]
+  psu:
+    value: The Mean Well supply of the Ender 3
+    confidence: sourced
+    sources: [esw]
+electronics_note: The files have holders for a Raspberry Pi and a Mean Well RS-25 supply.
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'The whole printer is in the repository as a Fusion 360 file and a zip, CAD/Ender SW Release_2.'
+built_on:
+  relation: derived
+  name: Creality Ender 3 Pro
+  machine: creality/ender-3-pro
+  note: It starts from an Ender 3 Pro or V2. The belt drive is that of the Voron Switchwire, and Triano's conversion was the
+    starting point.
+  sources: [esw]
+sources:
+- id: esw
+  title: 'GitHub: boubounokefalos/Ender_SW'
+  url: https://github.com/boubounokefalos/Ender_SW/tree/f5556ba3f83db3e15cfd411859f369d85cbd6634
+  kind: source-code
+  date: '2023-02-13'
+  note: Read me file, licence, list of files, release tags and list of changes. First files on 8 July 2021. Read 25 December 2026.
+- id: v1
+  title: 'GitHub: boubounokefalos/Ender_SW, version 1.0'
+  url: https://github.com/boubounokefalos/Ender_SW/tree/929ed268641fbec9534b361a5c5678707c81dd58
+  kind: source-code
+  date: '2021-12-16'
+  note: Read me file. Read 25 December 2026.
+- id: wiki
+  title: 'GitHub: Ender_SW wiki'
+  url: https://github.com/boubounokefalos/Ender_SW/wiki
+  kind: source-code
+  date: '2021-07-24'
+  note: The pages Home, Frame and Custom Bom. Read 25 December 2026.

@@ -1,0 +1,90 @@
+id: enderwire-open
+brand: rickg7191
+name: EnderWire-Open
+tagline: An Ender 3 Pro with Switchwire belts and the full bed size
+summary: A conversion of the Creality Ender 3 Pro to the belt drive of the Voron Switchwire. New bars at the top and bottom of the
+  frame and on X let it use the whole 235 × 235 mm bed. It has no enclosure, which keeps it small.
+released:
+  value: '2024-01-15'
+  display: 15 January 2024
+  confidence: sourced
+  sources: [rick]
+price:
+  confidence: needs-source
+  note: No price is given in the read me file or the parts list.
+kinematics: corexz
+kinematics_note: The bed moves in Y.
+frame: The frame of the Ender 3 Pro with new 280, 340 and 360 mm extrusions; open
+key_facts:
+- value: Ender 3 Pro
+  label: starts from
+- value: 235 × 235 × 210
+  label: print volume, mm
+- value: '5'
+  label: linear rails
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designer: RickG7191. Parts list: BOM-By-Component.md in the repository. It leaves out the print head,
+    the display and two options.'
+specs:
+  build_volume:
+    value: {x: 235, y: 235, z: 210}
+    display: 235 × 235 × 210 mm
+    unit: mm
+    confidence: sourced
+    sources: [rick]
+  bed:
+    value: The bed of the Ender 3 Pro; a lighter plate is an option
+    confidence: sourced
+    sources: [rick]
+  extruder:
+    value: Voron Stealthburner print head
+    confidence: sourced
+    sources: [rick, bom]
+    note: The cable mount is for the Clockwork 2.
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not named in the read me file, the parts list or the notes on the frame.
+  display:
+    value: Mini 12864, or none
+    confidence: sourced
+    sources: [rick]
+  probe:
+    value: Klicky, on a printed circuit board; a servo can move its dock
+    confidence: sourced
+    sources: [rick, bom]
+  motion:
+    value: Five 300 mm MGN12 rails; 6 mm GT2 belts, or 9 mm on Y
+    confidence: sourced
+    sources: [rick, bom]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'The whole printer as STEP is in the repository, CAD/EnderWire Open STEP.zip.'
+built_on:
+  relation: derived
+  name: Creality Ender 3 Pro
+  machine: creality/ender-3-pro
+  note: It starts from an Ender 3 Pro. The belt drive is that of the Voron Switchwire.
+  sources: [rick]
+sources:
+- id: rick
+  title: 'GitHub: RickG7191/EnderWire-Open'
+  url: https://github.com/RickG7191/EnderWire-Open/tree/f7a4c7b926436904f989559de8b9310eb2f360a0
+  kind: source-code
+  date: '2024-10-08'
+  note: Read me file, licence, list of files and list of changes. Started on 15 January 2024. Read 25 December 2026.
+- id: bom
+  title: 'EnderWire-Open: parts list'
+  url: https://github.com/RickG7191/EnderWire-Open/blob/f7a4c7b926436904f989559de8b9310eb2f360a0/BOM-By-Component.md
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: frame
+  title: 'EnderWire-Open: notes on the frame'
+  url: https://github.com/RickG7191/EnderWire-Open/blob/f7a4c7b926436904f989559de8b9310eb2f360a0/Frame-Gantry-Details.md
+  kind: manufacturer
+  note: Read 25 December 2026.

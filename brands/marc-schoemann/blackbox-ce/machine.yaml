@@ -1,0 +1,172 @@
+id: blackbox-ce
+brand: marc-schoemann
+name: Blackbox CE
+aliases: [Blackbox Community Edition, Blackbox Toolchanger]
+tagline: The Blackbox, made easier to buy parts for and to build
+summary: The Community Edition of Marc Schömann's Blackbox, a closed CoreXY printer that swaps up to five water-cooled print
+  tools. One motor on the X axis drives the filament for every tool. The design came out in 2024 with step-by-step guides. The
+  shop KB-3D sells its parts and full kits.
+released:
+  value: '2024-02-01'
+  display: 1 February 2024
+  confidence: sourced
+  sources: [gh]
+  note: The first CE files in the repository. V1.1 is dated 18 August 2024 and V1.1 R1 15 February 2025.
+price:
+  value: 2450
+  display: US$2,450 to US$3,800 (kit)
+  unit: USD
+  confidence: sourced
+  sources: [kit]
+  note: KB-3D's kit, read in December 2026, when it was sold out. The price depends on the number of tools and the options.
+predecessor: blackbox
+kinematics: corexy
+kinematics_note: The bed goes up and down on two belts, with a counterweight.
+frame: 40 × 40 mm aluminium extrusion with acrylic panels; the top cover is optional
+key_facts:
+- value: Up to 5
+  label: tools
+- value: 300 × 300 × 275
+  label: print volume, mm
+- value: Water
+  label: cools the tools
+flags:
+  open_hardware: full
+  open_hardware_note: 'CERN-OHL-W 2. Designer: Marc Schömann, with the Blackbox CE team. Parts list: BOM/BlackBox_BOM.pdf in the
+    repository.'
+specs:
+  build_volume:
+    value: {x: 300, y: 300, z: 275}
+    display: 300 × 300 × 275 mm
+    unit: mm
+    confidence: sourced
+    sources: [gh, wiki, kit]
+  bed:
+    value: Mains-heated plate with a silicone heater, on a mount with three points of contact
+    confidence: sourced
+    sources: [gh, bom]
+    note: The design credits the Voron 2 for the heated bed. A 135 °C thermal fuse is in the parts list.
+  bed_levelling:
+    value: Automatic, with a mechanical switch as the probe
+    confidence: sourced
+    sources: [gh, com]
+  nozzle:
+    confidence: needs-source
+    note: The parts list has a nozzle but no size. The 0.4 mm in the getting started guide is for the printer that makes the parts.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources: [tool]
+  extruder:
+    value: Direct drive with Bondtech gears in each tool; one motor on the X axis turns them
+    confidence: sourced
+    sources: [gh, bom, tool]
+  hotend:
+    value: E3D V6 parts with a Chimera heatbreak in a water-cooled block, or E3D Revo
+    confidence: sourced
+    sources: [bom, tool]
+    note: The parts list has the V6 and Chimera parts. The guide also covers tools with the Revo.
+  homing:
+    value: BlackStop Hall effect sensors, and one that tells if the tool is locked
+    confidence: sourced
+    sources: [gh, bom]
+  connectivity:
+    value: Network socket; the printer is run from a web page
+    confidence: sourced
+    sources: [bom, com]
+  footprint:
+    value: 570 × 520 mm (frame)
+    confidence: sourced
+    sources: [frame]
+electronics:
+  mainboard:
+    value: Duet 3 6HC, with a Duet 3 3HC board for three or more tools
+    confidence: sourced
+    sources: [bom, wiring]
+  display:
+    value: PanelDue 7i, optional
+    confidence: sourced
+    sources: [bom, encl]
+  probe:
+    value: Mechanical microswitch
+    confidence: sourced
+    sources: [com]
+    note: A second switch on the frame measures the height of each tool.
+  motion:
+    value: Six MGN12 rails; 9 mm GT2 belts; three 47 mm NEMA 17 motors for the axes
+    confidence: sourced
+    sources: [bom]
+  psu:
+    value: 24 V, Mean Well LRS-350-24, with converters for 12 V and 5 V
+    confidence: sourced
+    sources: [bom]
+electronics_note: A Raspberry Pi 4 is in the parts list. It can run TAMV, a program that finds the position of each tool with a
+  camera. A small NEMA 8 motor with a worm gear locks the tool.
+firmware:
+  mainboard:
+    name: RepRapFirmware
+    confidence: sourced
+    sources: [com]
+    note: Settings for one to five tools are in the repository.
+workflow:
+- step: Slicer
+  text: A slicer that can handle several tools. The repository has a PrusaSlicer profile.
+  alive: true
+model:
+  status: wanted
+  note: The whole printer as STEP is in the repository, CAD/Blackbox_CE_V33_STEP.zip.
+built_on:
+  relation: derived
+  name: Blackbox by Marc Schömann
+  machine: marc-schoemann/blackbox
+  sources: [gh]
+sources:
+- id: gh
+  title: 'GitHub: com9/blackbox'
+  url: https://github.com/com9/blackbox/tree/1e856d49469be2a22a7289704f94f231eccf895f
+  kind: source-code
+  date: '2026-11-26'
+  note: Read me file, licence, list of files, release tags and list of changes. Read 25 December 2026.
+- id: bom
+  title: 'Blackbox CE: parts list'
+  url: https://github.com/com9/blackbox/blob/1e856d49469be2a22a7289704f94f231eccf895f/BOM/BlackBox_BOM.pdf
+  kind: manufacturer
+  date: '2024-08-18'
+  note: Read 25 December 2026.
+- id: frame
+  title: 'Blackbox CE guide 01: Frame'
+  url: https://github.com/com9/blackbox/blob/1e856d49469be2a22a7289704f94f231eccf895f/Guides/Blackbox%20CE%2001%20-%20Frame.pdf
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: tool
+  title: 'Blackbox CE guide 07: FDM Tool'
+  url: https://github.com/com9/blackbox/blob/1e856d49469be2a22a7289704f94f231eccf895f/Guides/Blackbox%20CE%2007%20-%20FDM%20Tool%20V1.pdf
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: encl
+  title: 'Blackbox CE guide 10: Enclosure'
+  url: https://github.com/com9/blackbox/blob/1e856d49469be2a22a7289704f94f231eccf895f/Guides/Blackbox%20CE%2010%20-%20Enclosure.pdf
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: wiring
+  title: 'Blackbox CE guide: Wiring'
+  url: https://github.com/com9/blackbox/blob/1e856d49469be2a22a7289704f94f231eccf895f/Guides/Blackbox%20CE%20-%20Wiring.pdf
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: com
+  title: 'Blackbox CE guide: Commissioning'
+  url: https://github.com/com9/blackbox/blob/1e856d49469be2a22a7289704f94f231eccf895f/Guides/Blackbox%20CE%20-%20Commissioning.pdf
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: wiki
+  title: 'BlackBox Toolchanger wiki: home'
+  url: https://blackbox3d.xyz/
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: kit
+  title: 'KB-3D: Blackbox ToolChanger Kit - CE - Configurator'
+  url: https://kb-3d.com/store/blackbox-kits-packages/581-blackbox-toolchanger-kit-ce-configurator-1656901596020.html
+  kind: listing
+  note: Read 25 December 2026.

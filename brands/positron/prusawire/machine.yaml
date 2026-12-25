@@ -1,0 +1,131 @@
+id: prusawire
+brand: positron
+name: Prusawire
+tagline: A Prusa MK3 or MK4 with the belt drive of the Voron Switchwire
+summary: A conversion of the Original Prusa MK3 or MK4. Two crossed belts move the head sideways and up, in the way of the Voron
+  Switchwire, so the Z screws go. It keeps the Prusa frame and bed and can use many other Prusa parts again. It began as an April
+  Fools joke of the Positron team in 2025. The team says plainly that it is not a Voron Switchwire.
+variants:
+- id: beta-1
+  name: Beta 1
+  differences: The first release, 21 August 2025. Its X, Y and Z parts do not fit 2026.R1.
+  sources: [pw, log]
+- id: 2026-r1
+  name: 2026.R1
+  differences: 24 July 2026. New parts for X, Y and Z. The belts, the board mounts and some covers of Beta 1 can be used again.
+  sources: [pw, log]
+released:
+  value: '2025-08-21'
+  display: 21 August 2025 (Beta 1)
+  confidence: sourced
+  sources: [pw]
+  note: The first files are from 25 April 2025. 2026.R1 followed on 24 July 2026.
+price:
+  confidence: needs-source
+  sources: [kb]
+  note: There is no full kit on the pages that were read. KB-3D sells the screws and other hardware from the parts list for US$49.99, as read in December 2026.
+kinematics: corexz
+kinematics_note: The bed moves in Y.
+frame: The frame of the Prusa MK3 or MK4, with a 350 mm 2020 extrusion for X
+key_facts:
+- value: Prusa MK3 or MK4
+  label: starts from
+- value: CoreXZ
+  label: belt drive
+- value: 250 × 210 × 185
+  label: print volume, mm
+flags:
+  open_hardware: full
+  open_hardware_note: 'GPL 3.0. Designers: the Positron 3D team; Ella Fox made Beta 1, and Safe leads the design of 2026.R1. Parts
+    list: in the BOM folder of the repository.'
+specs:
+  build_volume:
+    value: {x: 250, y: 210, z: 185}
+    display: 250 × 210 × 185 mm
+    unit: mm
+    confidence: sourced
+    sources: [pw]
+  bed:
+    value: The MK52 heatbed of the Prusa
+    confidence: sourced
+    sources: [bom]
+  extruder:
+    value: Voron Stealthburner print head; the list suggests the Clockwork 2
+    confidence: sourced
+    sources: [bom]
+  hotend:
+    value: Revo Voron suggested
+    confidence: sourced
+    sources: [bom]
+electronics:
+  mainboard:
+    value: BigTreeTech SKR Mini E3 V3, or the Einsy RAMBo from the Prusa
+    confidence: sourced
+    sources: [bom]
+    note: The list recommends the SKR Mini E3 V3.
+  display:
+    value: The screen of the Prusa MK3, with the Einsy board
+    confidence: sourced
+    sources: [bom]
+  probe:
+    value: SuperPINDA
+    confidence: sourced
+    sources: [bom]
+  motion:
+    value: One 300 mm MGN12H rail on X; smooth rods on Y and Z; 6 mm GT2 belts; three LDO 42STH40-1684AC motors or those of the Prusa
+    confidence: sourced
+    sources: [bom]
+    note: A spring reel, sold to pull doors shut, carries the weight of the head.
+  psu:
+    value: 24 V, from the Prusa, or a Mean Well LRS-350-24
+    confidence: sourced
+    sources: [bom]
+electronics_note: The head has its own board, an LDO Nitehawk-SB or a BigTreeTech EBB SB2209. A Raspberry Pi 4 or BigTreeTech Pi 2
+  runs the printer.
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources: [pw, cfg]
+workflow:
+- step: Slicer
+  text: Any slicer that writes G-code.
+  alive: true
+model:
+  status: wanted
+  note: 'STEP files of the parts and STL files are in the repository. The team shows the whole printer in its own viewer, cad.positron3d.com.'
+built_on:
+  relation: derived
+  name: Original Prusa i3 MK3
+  machine: prusa/mk3
+  note: It starts from a MK3, MK3S, MK3S+, MK4 or MK4S, or from the parts left over after an MK4S becomes a Core One. The belt drive
+    is that of the Voron Switchwire.
+  sources: [pw]
+sources:
+- id: pw
+  title: 'GitHub: Positron3D/Prusawire'
+  url: https://github.com/Positron3D/Prusawire/tree/9e8b38c5526af6d4a09e12072b77efb90c0c399e
+  kind: source-code
+  date: '2026-12-24'
+  note: Read me file, licence, tags and list of files. Read 25 December 2026.
+- id: log
+  title: 'Prusawire: list of changes'
+  url: https://github.com/Positron3D/Prusawire/blob/9e8b38c5526af6d4a09e12072b77efb90c0c399e/CHANGELOG.md
+  kind: manufacturer
+  note: Read 25 December 2026.
+- id: bom
+  title: 'Prusawire: parts list for 2026.R1'
+  url: https://github.com/Positron3D/Prusawire/tree/9e8b38c5526af6d4a09e12072b77efb90c0c399e/BOM
+  kind: manufacturer
+  date: '2026-07-19'
+  note: The spreadsheet in this folder. Read 25 December 2026.
+- id: cfg
+  title: 'GitHub: Positron3D/prusawire-klipper-config'
+  url: https://github.com/Positron3D/prusawire-klipper-config
+  kind: source-code
+  note: Only the read me file and the list of files were read. Read 25 December 2026.
+- id: kb
+  title: 'KB-3D: Prusawire'
+  url: https://kb-3d.com/store/258-prusawire
+  kind: listing
+  note: It gives the price of the hardware kit. Read 25 December 2026.
