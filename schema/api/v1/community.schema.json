@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printermuseum.xyz/schema/api/v1/community.schema.json",
+  "title": "Printer Museum Archives API v1: community.json (community builds)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["api_version", "generated", "builds"],
+  "properties": {
+    "api_version": { "const": 1 },
+    "generated": { "type": "string", "format": "date-time" },
+    "builds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "designer", "year", "summary", "text", "facts", "differences", "based_on", "files", "links", "photos", "sources", "edit_url"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "designer": { "type": "string" },
+          "year": { "type": "integer" },
+          "summary": { "type": "string" },
+          "text": { "type": "string" },
+          "facts": { "type": "array", "items": { "type": "object", "required": ["label", "value", "sources"] } },
+          "differences": { "type": "array", "items": { "type": "object", "required": ["text", "sources"] } },
+          "based_on": { "type": "array", "items": { "type": "object", "required": ["name", "machine", "sources"] } },
+          "files": { "type": "array", "items": { "type": "object", "required": ["id", "name", "kind", "licence", "status", "download", "download_url", "thumbnail", "badge"] } },
+          "links": { "type": "array", "items": { "type": "object", "required": ["title", "url"] } },
+          "photos": { "type": "array", "items": { "type": "object", "required": ["src", "caption"] } },
+          "sources": { "type": "array", "items": { "type": "object", "required": ["id", "title"] } },
+          "edit_url": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

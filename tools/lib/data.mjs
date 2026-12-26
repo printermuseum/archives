@@ -70,6 +70,12 @@ export function loadAll() {
   return brands;
 }
 
+/** Community builds: community/<id>.yaml, with what it stores in community/<id>/ (files/, photos/, thumbs/). */
+export const COMMUNITY_DIR = path.join(ROOT, 'community');
+export function loadCommunity() {
+  return readYamlDir(COMMUNITY_DIR).map((x) => ({ ...x, id: path.basename(x.file).replace(/\.ya?ml$/, ''), dir: COMMUNITY_DIR }));
+}
+
 /** The how-to guides in guides/: facts at the top between --- lines, the text in Markdown under them. */
 export function loadGuides() {
   const dir = path.join(ROOT, 'guides');

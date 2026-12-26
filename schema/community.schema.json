@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printermuseum.xyz/schema/community.schema.json",
+  "title": "A community build (community/<id>.yaml): designed and built by somebody, never a product or a widely built design",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "designer", "year", "summary", "facts", "links", "sources"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "name": { "type": "string", "minLength": 2 },
+    "designer": { "$ref": "common.schema.json#/$defs/credit" },
+    "year": { "type": "integer", "minimum": 1980, "maximum": 2100 },
+    "summary": { "type": "string", "maxLength": 140, "description": "One line, shown on the card." },
+    "text": { "type": "string" },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "value", "sources"],
+        "properties": { "label": { "type": "string" }, "value": { "type": "string" }, "note": { "type": "string" }, "sources": { "$ref": "common.schema.json#/$defs/sourceRefs", "minItems": 1 } }
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "sources"],
+        "properties": { "text": { "type": "string" }, "sources": { "$ref": "common.schema.json#/$defs/sourceRefs", "minItems": 1 } }
+      }
+    },
+    "based_on": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "sources"],
+        "anyOf": [{ "required": ["machine"] }, { "required": ["url"] }],
+        "properties": {
+          "name": { "type": "string" },
+          "what": { "type": "string", "description": "What was taken from it." },
+          "machine": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$", "description": "brand/machine, when the archive has its page." },
+          "url": { "$ref": "common.schema.json#/$defs/url" },
+          "licence": { "type": "string" },
+          "sources": { "$ref": "common.schema.json#/$defs/sourceRefs", "minItems": 1 }
+        }
+      }
+    },
+    "files": { "$ref": "files.schema.json#/properties/files", "description": "As in files.yaml. A repo path is relative to community/ and starts with <id>/files/." },
+    "links": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/link" } },
+    "photos": { "$ref": "photos.schema.json#/properties/photos", "description": "Images are in community/<id>/photos/." },
+    "sources": { "$ref": "common.schema.json#/$defs/sources", "minItems": 1 }
+  }
+}

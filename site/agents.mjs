@@ -27,7 +27,7 @@ function facts(group, labels) {
 
 const mark = (x) => (x.badge ? ` [${x.badge.label}]` : '');
 
-export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press }) {
+export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press, builds = [] }) {
   const url = `${site}/${m.key}/`;
   const o = [`# ${m.full_name}`, '', `> ${flat(m.tagline || m.summary)}`, '', `Page: ${url}`, `Data (JSON): ${site}/api/v1/machines/${m.key}.json`, '', 'Everything here describes the machine as it was sold, except under "Changes people made". Codes in [brackets] name the sources at the end.', ''];
   const h = (t, lines) => { if (lines.length) o.push(`## ${t}`, '', ...lines, ''); };
@@ -58,6 +58,7 @@ export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press }) {
   h('Running it today', [...m.workflow.map((s, i) => `${i + 1}. ${s.step}${s.alive ? '' : ' (offline now)'}: ${flat(s.text)}`), ...(m.workflow_note ? ['', flat(m.workflow_note)] : [])]);
   h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}${x.author ? ` By ${x.author}.` : ''}${x.licence ? ` Licence: ${x.licence}.` : ''}${(x.links || []).map((l) => ` [${l.title}](${l.url})`).join('')}`));
   if (m.flags.open_hardware_note) h('Design files', [flat(m.flags.open_hardware_note)]);
+  h('Community builds from this design', builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md) by ${b.designer}, ${b.year}: ${flat(b.summary)}`));
   h('Reviews and reports', press.map((i) => `- ${i.date}: [${i.title}](${i.url})`));
   h('Sources', m.sources.map((s) => `- [${s.id}] ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}${s.archived_url ? `, [archived copy](${s.archived_url})` : ''}`));
   h('Report or add something', [
@@ -81,6 +82,22 @@ export function brandMd(b, { site, repo, byKey }) {
   if (b.sources.length) o.push('## Sources', '', ...b.sources.map((s) => `- [${s.id}] ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}`), '');
   return o.join('\n');
 }
+
+export const communityMd = {
+  list: (builds, { site }) => ['# Community builds', '', 'Printers that somebody designed and built, but that were never a product or a widely built design. They are not in the list of printers.', '', ...builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md) by ${b.designer}, ${b.year}: ${flat(b.summary)}`), ''].join('\n'),
+  one(b, { site, byKey, fileUrl, abs }) {
+    const o = [`# ${b.name}`, '', `> ${flat(b.summary)}`, '', `A community build by ${b.designer}, ${b.year}. It was never a product.`, '', `Page: ${site}/community/${b.id}/`, `Data (JSON): ${site}/api/v1/community.json (id "${b.id}")`, '', b.text, ''];
+    const h = (t, lines) => { if (lines.length) o.push(`## ${t}`, '', ...lines, ''); };
+    const ids = (x) => ` [${x.sources.join(', ')}]`;
+    h('Facts', b.facts.map((f) => `- ${f.label}: ${flat(f.value)}${f.note ? ` (${flat(f.note)})` : ''}${ids(f)}`));
+    h('What it does differently', b.differences.map((x) => `- ${flat(x.text)}${ids(x)}`));
+    h('Based on', b.based_on.map((x) => { const m = byKey.get(x.machine); return `- ${m ? `[${m.full_name}](${site}/${m.key}/index.md)` : `[${x.name}](${x.url})`}${x.what ? `: ${flat(x.what)}` : ''}${x.licence ? `, ${x.licence}` : ''}${ids(x)}`; }));
+    h('Files', b.files.map((f) => { const u = fileUrl(f); return `- [${f.name}](${u.startsWith('http') ? u : abs(f.download)}): ${flat(f.description)} (licence: ${f.licence}; ${f.status === 'archived' ? 'copy kept here' : 'link to the original'})`; }));
+    h('Links', b.links.map((l) => `- [${l.title}](${l.url})`));
+    h('Sources', b.sources.map((s) => `- [${s.id}] ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}`));
+    return o.join('\n');
+  },
+};
 
 export const GROUPS = { 'multi-material': 'Multi-material', probes: 'Bed probes', displays: 'Screens', 'remote-control': 'Print servers and Wi-Fi boxes', 'filament-sensors': 'Filament sensors', 'filament-care': 'Drying and storing filament', 'filament-making': 'Making filament', toolheads: 'Toolheads', 'print-surfaces': 'Print surfaces', finishing: 'Washing and finishing', motion: 'Motion upgrades', cooling: 'Fans and air', lights: 'Lights', cameras: 'Cameras', power: 'Power', electronics: 'Adapters and sensors', stands: 'Stands and enclosures', automation: 'Automatic plate changing', other: 'Other' };
 export const SOFTWARE = { by: { maker: 'by the maker', community: 'by the community' }, state: { works: 'works', old: 'no longer kept up', gone: 'gone' } };
@@ -144,7 +161,7 @@ export function printersMd(machines, { site }) {
   return [`# All ${machines.length} printers, oldest first`, '', ...machines.map((m) => `- [${m.full_name}](${site}/${m.key}/index.md)${m.year ? ` (${m.year})` : ''}${m.aliases?.length ? `, also ${m.aliases.join(', ')}` : ''}`), ''].join('\n');
 }
 
-export function llms({ site, repo, brands, machines, kinds, agentRepo }) {
+export function llms({ site, repo, brands, machines, kinds, agentRepo, builds = [] }) {
   return `# Printer Museum Archives
 
 > Facts, sources, manuals, firmware and CAD for ${machines.length} desktop 3D printers from ${brands.length} makers, as they were sold. Free to use, no account and no key.
@@ -194,7 +211,13 @@ Before drawing CAD or making a simulation of a printer, claim it: with the perso
 - [software.json](${site}/api/v1/software.json): firmware and software projects, each with a copy that is updated daily
 - [Skill and MCP server](${agentRepo}): the same help as an installable tool
 
-## Parts
+${builds.length ? `## Community builds
+
+Printers that somebody designed and built, never a product or a widely built design. They are not counted above. Data: [community.json](${site}/api/v1/community.json).
+
+${builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md): ${b.designer}, ${b.year}`).join('\n')}
+
+` : ''}## Parts
 
 Each board, stepper driver, hotend, extruder and accessory also has its own page: \`${site}/parts/<kind>/<maker>/<part>/index.md\`. Boards with published design files list them there.
 
