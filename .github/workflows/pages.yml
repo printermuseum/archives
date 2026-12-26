@@ -43,6 +43,11 @@ jobs:
           FEEDBACK_URL: ${{ vars.FEEDBACK_URL }} # empty until the box exists, docs/feedback.md
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/ # empty path on our own domain, /repo on github.io
         run: node site/build.mjs _site/api/v1 _site
+      - name: Get the forum archives
+        uses: actions/checkout@v4
+        with: { repository: printermuseum/forums, path: .cache/forums }
+      - name: Build the forum archives (_site/forums)
+        run: python3 -I .cache/forums/tool/build.py --museum . --out _site/forums .cache/forums/conceptforge
       - if: ${{ !github.event.repository.private }}
         uses: actions/upload-pages-artifact@v3
   deploy:
