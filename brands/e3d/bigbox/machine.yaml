@@ -2,7 +2,10 @@ id: bigbox
 brand: e3d
 name: BigBox
 tagline: E3D's first printer, funded on Kickstarter in 2015
-summary: A large open source printer by E3D and LittleBox, funded on Kickstarter in July and August 2015. It came as the Lite and Pro kits and an assembled Factory version. Production ended by February 2017.
+summary: >-
+  A large printer by E3D and LittleBox with a laser-cut box frame, funded on Kickstarter in July and August 2015. It
+  came as the Lite, Pro and Dual kits and as an assembled Pro. A version 1.1 with E3D's Titan extruder followed in
+  2016. Production ended by February 2017. The design is open, under CC BY-SA 4.0.
 released:
   value: 2015-07-17
   display: 17 July 2015 (Kickstarter opened)
@@ -20,38 +23,121 @@ price:
   confidence: sourced
   sources: [ tct-bigbox ]
 successor: toolchanger
-kinematics: other
+kinematics: cartesian-bed-z
+kinematics_note: >-
+  The print head moves in X and Y. The bed moves only in Z, on two lead screws and four shafts.
+frame: Laser-cut 5 mm birch plywood or acrylic, bolted together
 key_facts:
-  - value: 300 × 200 × 280
-    label: build volume, mm
+  - value: 300 × 200 × 300
+    label: build volume of version 1.1, mm
   - value: £455
     label: lowest Kickstarter price
 specs:
   build_volume:
-    value: { x: 300, y: 200, z: 280 }
-    display: 300 × 200 × 280 mm
-    unit: mm
+    confidence: disputed
+    values:
+      - value: { x: 300, y: 200, z: 300 }
+        display: 300 × 200 × 300 mm
+        sources: [ which-bigbox, versions ]
+      - value: { x: 300, y: 200, z: 280 }
+        display: 300 × 200 × 280 mm
+        sources: [ features-2015, make-bigbox, threedprint ]
+    note: >-
+      280 mm was given at the Kickstarter, 300 mm later. The version 1.0 Dual printed 220 mm wide with both heads and
+      260 mm with one. A Kickstarter printer upgraded to 1.1 gets 290 mm in X.
+  bed:
+    value: 24 V heated bed with variable power density, with a glass plate held by clips
     confidence: sourced
-    sources: [ make-bigbox, threedprint ]
+    sources: [ bom, commissioning, which-bigbox ]
+  bed_levelling: { value: 'Automatic, with an infrared probe', confidence: sourced, sources: [ bom, features-2015, firmware-src ] }
+  nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: sourced, sources: [ bom ] }
+  filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: sourced, sources: [ features-2015 ] }
+  hotend:
+    value: E3D V6 (one on the Pro, two on the Dual); E3D Lite6 on the Lite
+    confidence: sourced
+    sources: [ which-bigbox, lite-page ]
+  extruder:
+    value: E3D direct extruder in version 1.0; E3D Titan in version 1.1
+    confidence: sourced
+    sources: [ versions, which-bigbox ]
+  max_hotend_temp: { value: 300, display: 300 °C, unit: °C, confidence: sourced, sources: [ which-bigbox, firmware-src ] }
+  layer_height: { value: 0.05 mm minimum, confidence: sourced, sources: [ which-bigbox ] }
+  max_speed: { value: 100 mm/s printing and 150 mm/s travel, confidence: sourced, sources: [ which-bigbox ] }
+  footprint: { value: 550 × 490 mm on the desk, confidence: sourced, sources: [ which-bigbox ] }
+  connectivity:
+    value: SD card and USB. A Raspberry Pi with OctoPrint and a camera was a £75 option.
+    confidence: sourced
+    sources: [ features-2015, flashing, which-bigbox ]
+electronics:
+  mainboard: { value: RUMBA, confidence: sourced, sources: [ which-bigbox, bom, firmware-src ] }
+  mcu: { value: ATmega2560, confidence: sourced, sources: [ flashing ] }
+  drivers:
+    value: stepstick
+    display: A4988 modules on the board, four (Pro) or five (Dual)
+    confidence: sourced
+    sources: [ which-bigbox, bom ]
+  display:
+    value: Graphic LCD with click wheel and SD card slot
+    confidence: sourced
+    sources: [ features-2015, firmware-src ]
+  probe: { value: 'Infrared sensor, fixed', confidence: sourced, sources: [ bom, firmware-src ] }
+  motion:
+    value: >-
+      Ground, hardened 8 mm shafts with long linear bearings. Belts in X and Y, with 0.9 degree motors and a 1:2.25
+      gear stage on Y. Two Z lead screws with 1.8 degree motors. Cable chains on every axis.
+    confidence: sourced
+    sources: [ faqs, features-2015, which-bigbox ]
+    note: E3D's manual names two lead screws, an older one with a 2 mm pitch and a newer one with 8 mm.
+  psu: { value: '24 V, 400 W, inside the box', confidence: sourced, sources: [ which-bigbox, bom ] }
+firmware:
+  mainboard:
+    name: Marlin
+    version: 1.1.0-RC6
+    confidence: sourced
+    sources: [ firmware-src, versions ]
+    note: Set up by the BigBox team, with one branch each for Pro, Dual, Hybrid Pro and Hybrid Dual.
 flags:
   open_hardware: full
-  open_hardware_note: Make reported in August 2015 that the design was fully open source under CC BY-SA 4.0. We have not found the files yet.
+  open_hardware_note: >-
+    E3D's design files are on Thingiverse under CC BY-SA 4.0: the frame as DXF and PDF drawings, the printed parts as
+    STEP, STL and 123D files, and the parts list. There is no assembly of the whole printer among them. The firmware is
+    Marlin, under the GPL.
 variants:
+  - id: frame-colours
+    name: Frame colours
+    differences: >-
+      Birch plywood, or for £99 more, frosted acrylic: Polar White, Slate Grey, Sapphire Blue or Chilli Red, and five
+      two-colour sets (Polar White with Sapphire Blue, Slate Grey or Chilli Red, and Chilli Red with Slate Grey or
+      Sapphire Blue). Not every colour was offered at every time. The first shop list, in July 2015, also had Lime
+      Green.
+    sources: [ lite-page, shop-ks, shop-pro-11, design ]
   - id: lite
     name: Lite
-    differences: The basic kit, announced at under £500.
-    sources: [ threedprint ]
+    differences: >-
+      The basic kit, with a Lite6 hot end and no heated bed, for PLA and other low temperature materials. E3D's shop
+      listed it at £475 in July 2015 and at £650 from September 2015.
+    sources: [ lite-page, shop-jul15, shop-sep15 ]
   - id: pro
     name: Pro
-    differences: The full-featured kit.
-    sources: [ threedprint ]
+    differences: >-
+      The full kit, with one E3D V6 and a heated bed. Shop price £575 in July 2015 and £750 from September 2015.
+    sources: [ shop-jul15, shop-sep15, features-2015 ]
+  - id: dual
+    name: Dual
+    differences: >-
+      Two hot ends and two extruders, sold as a slightly experimental kit. Shop price £675 in July 2015 and £850 from
+      September 2015.
+    sources: [ shop-jul15, shop-sep15, features-2015 ]
   - id: factory
-    name: Factory
-    differences: Sold assembled.
-    sources: [ threedprint ]
-model:
-  status: wanted
-  note: The design was published as open source. The files still have to be found.
+    name: Factory assembled
+    differences: A Pro sold built. Shop price £875 in July 2015 and £1,050 from September 2015.
+    sources: [ shop-jul15, shop-sep15, threedprint ]
+  - id: v1-1
+    name: Version 1.1 (Hybrid)
+    differences: >-
+      A new print head for one or two hot ends and the Titan extruder, announced in April 2016. The Pro kit cost £895
+      and the Dual kit £995. Upgrade kits were sold for version 1.0 printers. Shop prices leave out VAT.
+    sources: [ versions, shop-jul16, forum-11 ]
 sources:
   - id: threedprint
     title: '3DPrint.com: BigBox on Kickstarter'
@@ -76,3 +162,98 @@ sources:
     url: https://all3dp.com/e3d-ends-bigbox-production/
     kind: review
     date: '2017-02-06'
+  - id: features-2015
+    title: 'BigBox website: features and specifications (archived December 2015)'
+    url: http://bigbox-3d.com/features
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20151228232432/http://bigbox-3d.com/features
+    note: Read 2026-12-26.
+  - id: which-bigbox
+    title: 'BigBox website: which BigBox do I need (archived November 2016)'
+    url: http://bigbox-3d.com/which-bigbox
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20161104165757/http://bigbox-3d.com/which-bigbox
+    note: Read 2026-12-26.
+  - id: faqs
+    title: 'BigBox website: FAQs (archived October 2016)'
+    url: http://bigbox-3d.com/faqs
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20161031083806/http://bigbox-3d.com/faqs
+    note: Read 2026-12-26.
+  - id: shop-jul15
+    title: 'E3D shop: BigBox printers (archived 18 July 2015)'
+    url: http://e3d-online.com/BigBox
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20150718034437/http://e3d-online.com/BigBox
+    note: Read 2026-12-26.
+  - id: lite-page
+    title: 'E3D shop: BigBox Lite (archived July 2015)'
+    url: http://e3d-online.com/BigBox?product_id=611
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20150721124457/http://e3d-online.com/BigBox?product_id=611
+    note: Read 2026-12-26.
+  - id: shop-sep15
+    title: 'E3D shop: BigBox (archived 12 September 2015)'
+    url: http://e3d-online.com/BigBox
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20150912061404/http://e3d-online.com/BigBox
+    note: Read 2026-12-26.
+  - id: shop-jul16
+    title: 'E3D shop: BigBox (archived 27 July 2016)'
+    url: http://e3d-online.com/BigBox
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20160727152413/http://e3d-online.com/BigBox
+    note: Read 2026-12-26.
+  - id: shop-pro-11
+    title: 'E3D shop: BigBox Pro V1.1 kit, with its frame options (archived July 2016)'
+    url: http://e3d-online.com/bigbox-3d-printer-kit-titan-pro
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20160728041520/http://e3d-online.com/bigbox-3d-printer-kit-titan-pro
+    note: Read 2026-12-26.
+  - id: shop-ks
+    title: 'E3D shop: Kickstarter backer kit, with its frame options (archived December 2015)'
+    url: http://e3d-online.com/BigBox-Kickstarter-Kit
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20151230042541/http://e3d-online.com/BigBox-Kickstarter-Kit
+    note: Read 2026-12-26.
+  - id: versions
+    title: 'E3D wiki: BigBox version overview'
+    url: https://wiki.e3d-online.com/BigBox_Version_Overview
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20210128113613/https://wiki.e3d-online.com/BigBox_Version_Overview
+    note: Read 2026-12-26.
+  - id: bom
+    title: 'E3D wiki: BigBox bill of materials'
+    url: https://wiki.e3d-online.com/Bill_Of_Materials
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20210416002713/https://wiki.e3d-online.com/Bill_Of_Materials
+    note: Read 2026-12-26.
+  - id: commissioning
+    title: 'E3D wiki: BigBox printer commissioning'
+    url: https://wiki.e3d-online.com/Printer_Commissioning
+    kind: manufacturer
+    archived_url: https://web.archive.org/web/20210415222724/https://wiki.e3d-online.com/Printer_Commissioning
+    note: Read 2026-12-26.
+  - id: flashing
+    title: 'E3D wiki: BigBox firmware flashing guide'
+    url: https://wiki.e3d-online.com/BigBox_Firmware_Flashing_Guide
+    archived_url: https://web.archive.org/web/20201204013533/https://wiki.e3d-online.com/BigBox_Firmware_Flashing_Guide
+    kind: archive
+    note: Read 2026-12-26.
+  - id: firmware-src
+    title: 'BigBox3D Marlin, configuration of the four branches'
+    url: https://github.com/printermuseum/Marlin-3
+    kind: source-code
+    note: Read 2026-12-26.
+  - id: design
+    title: 'Thingiverse 1521722: E3D BigBox design files'
+    url: https://www.thingiverse.com/thing:1521722
+    kind: manufacturer
+    note: Read 2026-12-26.
+  - id: forum-11
+    title: 'E3D forum: BigBox 1.1, by Greg Holloway'
+    url: https://forum.e3d-online.com/threads/bigbox-1-1.1041/
+    kind: community
+    archived_url: https://web.archive.org/web/20201129015659/https://forum.e3d-online.com/threads/bigbox-1-1.1041/
+    date: '2016-04-08'
+    note: Read 2026-12-26.
