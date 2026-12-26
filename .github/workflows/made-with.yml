@@ -1,0 +1,28 @@
+# A pull request with a 3D model or simulation says how it was made. No secrets, read-only, safe for forks.
+# The check comes from the tool repository, so a pull request cannot change its own judge.
+name: How this was made
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    paths:
+      - 'brands/*/*/model/**'
+      - 'brands/*/*/simulation/**'
+permissions:
+  contents: read
+jobs:
+  made-with:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: printermuseum/simulations
+          path: .made-with-tool
+          persist-credentials: false
+      - name: Check made_with and the attestation
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 -I .made-with-tool/make/check_made_with.py --base "$BASE" --event "$GITHUB_EVENT_PATH"
