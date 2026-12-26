@@ -50,3 +50,7 @@ Run `node tools/validate.mjs` from the repo root. It must report **0 errors** fo
 
 A short list: machines added (folder names), how many facts are sourced vs needs-source, and any open
 questions (disputed facts, models you were unsure counted as separate machines).
+
+## Simulations
+
+Asked to "make this one" or to add a `simulation/` folder: that is a different job from this data brief. Read https://github.com/printermuseum/simulations (`AGENTS.md` there) and follow it. The first step there is the claim: read and, with the person's yes, comment on https://github.com/printermuseum/simulations/issues/1 before any CAD or simulation work. Its output goes to `brands/BRAND/MODEL/model/` and `brands/BRAND/MODEL/simulation/`. The data rules here still hold for `machine.yaml`, `files.yaml` and every source.
