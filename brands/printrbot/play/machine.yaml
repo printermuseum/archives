@@ -147,17 +147,32 @@ electronics:
     note: Position measured; offset from M503.
 model:
   status: in-progress
-  note: The factory import and a version with working axes are ready. A complete version, with the missing fasteners and belts, is next.
+  note: The complete version is here. Small details are still being improved.
   viewers:
     - title: Move it in your browser
       url: "https://raykholo.github.io/printer-simulations/view/?model=printrbot-play&embed=1"
-      size_mb: 2.1
+      size_mb: 4.3
       credit: Printrbot (original CAD), CC-BY-SA-3.0
     - title: Watch it print
       url: "https://raykholo.github.io/printer-simulations/view/?sim=printrbot-play-benchy&embed=1"
       size_mb: 4.2
       credit: Printrbot (original CAD), CC-BY-SA-3.0
   versions:
+    - id: complete
+      kind: complete
+      name: Complete stock model
+      file: model/play-complete.sc
+      summary: The factory CAD with moving axes, every screw from the kit guide, belts, both bending cable sleeves, the Printrboard F5 with its plugs, and all 60 wires from end to end. Moving an axis moves its belt and cables too.
+      based_on: play-step
+      assumed:
+        - 43 of the 203 screw seats show no drive in any photo of the kit guide; theirs is assumed.
+        - Hidden parts of the wire paths, the wires' lengths and the sleeves' 10 mm outside diameter.
+        - The power jack's sizes, and which way the motor plugs' windows face.
+        - The green colour of the board's power LED.
+        - The Z screw moves 1.584 mm per turn, worked out from the published steps per mm.
+      note: "Not under the CC licence: the Micro-USB and microSD connector models (10118194-0001LF, 114-00841-68) are by Amphenol Communications Solutions, and some screws, spacers, the insert and the press-in nuts are catalogue models by McMaster-Carr and PEM. Their makers' terms apply."
+      licence: CC-BY-SA-3.0
+      credit: Printrbot (original CAD and Printrboard); Amphenol Communications Solutions (USB and microSD connector models)
     - id: constrained
       kind: constrained
       name: Working axes
