@@ -1,0 +1,182 @@
+id: eustathios-spider-v2
+brand: eric-lien
+name: Eustathios Spider V2
+aliases:
+- Eustathios V2
+tagline: The Eustathios redrawn, with a mains heated bed, 2015
+summary: Eric Lien's second version of the Eustathios, from 2015, with a few ideas taken from the HercuLien. Belts move
+  a single head on crossed rods, the bed is heated from the mains, and the build volume is 285 × 285 × 295 mm. In 2016
+  Lien wrote that more people had built it than the HercuLien.
+variants:
+- id: v2-5
+  name: Spider V2.5 (2020)
+  differences: Gathers changes made by the community. 300 × 300 × 300 mm print area, SKR V1.4 Turbo board with TMC2209
+    drivers and Marlin 2, a motor on each Z lead screw, Bondtech BMG extruder and an optional BLTouch probe.
+  sources:
+  - es25-readme
+  - es25-bom
+released:
+  value: 2015-02
+  display: February 2015, repository opened
+  confidence: sourced
+  sources:
+  - es2-repo
+price:
+  value: 1089
+  display: About US$1,089 in parts for V2.5, by the designer's list
+  confidence: sourced
+  sources:
+  - es25-bom
+  note: A builder added up at least US$700 for V2, with shipping and tax, in January 2016. No kit of the whole machine
+    was on sale.
+kinematics: cartesian-bed-z
+kinematics_note: The head rides on two crossed rods, driven by belts through the turning rods on the frame. The bed moves
+  up and down.
+frame: 20 × 20 mm aluminium extrusion with acrylic panels
+key_facts:
+- value: 285 × 285 × 295
+  label: build volume, mm
+- value: 500 W
+  label: mains heated bed
+- value: 300 × 300 × 300
+  label: V2.5 print area, mm
+flags:
+  open_hardware: unknown
+  open_hardware_note: 'Designer: Eric Lien. Files: github.com/eclsnowman/Eustathios-Spider-V2 and -V2.5. Neither repository
+    states a licence.'
+specs:
+  build_volume:
+    value:
+      x: 285
+      y: 285
+      z: 295
+    display: 285 × 285 × 295 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - es2-readme
+  bed:
+    value: Silicone heater, 120 V, 500 W, switched by a solid-state relay
+    confidence: sourced
+    sources:
+    - es2-readme
+    - es2-bom
+  bed_levelling:
+    value: By hand; V2.5 can use a BLTouch or 3DTouch probe
+    confidence: sourced
+    sources:
+    - es25-readme
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - es25-bom
+    note: As listed for V2.5.
+  extruder:
+    value: Single, Bowden
+    confidence: sourced
+    sources:
+    - es2-readme
+    - es2-bom
+  hotend:
+    value: E3D V6
+    confidence: sourced
+    sources:
+    - es2-bom
+    - es25-bom
+electronics:
+  mainboard:
+    value: Azteeg X5 Mini (V2); BigTreeTech SKR V1.4 Turbo (V2.5)
+    confidence: sourced
+    sources:
+    - es2-readme
+    - es25-readme
+  drivers:
+    value: TMC2209 on V2.5
+    confidence: sourced
+    sources:
+    - es25-readme
+  display:
+    value: Viki2 (V2); BigTreeTech TFT35 V3 (V2.5)
+    confidence: sourced
+    sources:
+    - es2-readme
+    - es25-bom
+  psu:
+    value: 24 V, 200 W
+    confidence: sourced
+    sources:
+    - es2-readme
+    - es25-bom
+  motion:
+    value: GT2 belts on X and Y with 60 mm NEMA 17 motors; two lead screws on Z, driven by one motor and a belt on V2
+    confidence: sourced
+    sources:
+    - es2-bom
+    - es25-bom
+firmware:
+  mainboard:
+    name: Smoothieware (V2), Marlin 2.0.7 (V2.5)
+    confidence: sourced
+    sources:
+    - es2-repo
+    - es25-readme
+model:
+  status: wanted
+  note: SolidWorks files, STEP and Fusion 360 exports of the whole machine are in both repositories, at commits 33098c9
+    and e76e980.
+built_on:
+  relation: derived
+  name: Eustathios by Jason Smith
+  machine: jason-smith/eustathios
+  sources:
+  - es2-readme
+sources:
+- id: es2-readme
+  title: 'GitHub: eclsnowman/Eustathios-Spider-V2, readme'
+  url: https://github.com/eclsnowman/Eustathios-Spider-V2/blob/33098c98f3c307abd98d90611258e53f31cfde3b/README.md
+  kind: source-code
+  date: '2020-06-16'
+  note: Read 26 December 2026.
+- id: es25-readme
+  title: 'GitHub: eclsnowman/Eustathios-Spider-V2.5, readme'
+  url: https://github.com/eclsnowman/Eustathios-Spider-V2.5/blob/e76e9807a61e79c3946ea416411d7358fb895150/README.md
+  kind: source-code
+  date: '2023-02-26'
+  note: Eric Lien's account of the family. Read 26 December 2026.
+- id: es2-repo
+  title: 'GitHub: eclsnowman/Eustathios-Spider-V2'
+  url: https://github.com/eclsnowman/Eustathios-Spider-V2/tree/33098c98f3c307abd98d90611258e53f31cfde3b
+  kind: source-code
+  date: '2015-02-09'
+  note: Repository opened 9 February 2015. It has a Smoothieware folder. Read 26 December 2026.
+- id: es2-bom
+  title: Eustathios Spider V2 BOM (updated 20 February 2018)
+  url: https://github.com/eclsnowman/Eustathios-Spider-V2/blob/33098c98f3c307abd98d90611258e53f31cfde3b/Documentation/BOM/Eustathios%20Spider%20V2%20BOM%20(updated%2002-20-18).xlsx
+  kind: manufacturer
+  note: Read 26 December 2026.
+- id: es25-bom
+  title: Eustathios Spider V2.5 BOM
+  url: https://github.com/eclsnowman/Eustathios-Spider-V2.5/blob/e76e9807a61e79c3946ea416411d7358fb895150/BOM/ES25%20BOM.xlsx
+  kind: manufacturer
+  note: Read 26 December 2026.
+- id: g-compare
+  title: 'Google+ community archive: HercuLien or Eustathios'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2016-01-30-Other-than-build-volume-and-cost-what-would-be-the-advantages-of-my-initially-building-the-HercuLien-over-the-Eustathios-design.md
+  kind: community
+  date: '2016-01-30'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-nokits
+  title: 'Google+ community archive: is there any company selling HercuLien kits?'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2016-07-17-Eric-Lein-is-there-any-company-selling-HercuLien-Kits.md
+  kind: community
+  date: '2016-07-17'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-cost
+  title: 'Google+ community archive: HercuLien or Eustathios V2, what it costs'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2016-01-10-HercuLien-or-Eustathios-V2-Am-I-ready-to-build-one-now-or-should-I-wait.md
+  kind: community
+  date: '2016-01-10'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.

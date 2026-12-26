@@ -1,0 +1,159 @@
+id: eustathios
+brand: jason-smith
+name: Eustathios
+tagline: The Ingentis with belts and lead screws, 2014
+summary: An open printer by Jason Smith, published in March 2014 and built on Tim Rastall's Ingentis. GT2 belts take
+  the place of fishing line in X and Y, and two lead screws lift the bed. The frame is aluminium extrusion and the build
+  volume is 300 × 300 × 270 mm.
+variants:
+- id: spider
+  name: Eustathios Spider (first version)
+  differences: Eric Lien's redraw in SolidWorks with some changes, May 2014, named for its colours.
+  sources:
+  - es25-readme
+  - g-spider1
+- id: linear-carriage
+  name: Carriage on linear bearings
+  differences: Later head carriage with M8 linear bearings in place of bushings.
+  sources:
+  - g-clean
+released:
+  value: '2014-03-10'
+  display: 10 March 2014, files published
+  confidence: sourced
+  sources:
+  - jason-history
+  note: The first print was shown on 30 March 2014.
+price:
+  value: 851
+  display: About US$851 for the parts in the designer's list
+  confidence: sourced
+  sources:
+  - bom
+  note: The list has no motors, electronics or power supply.
+kinematics: cartesian-bed-z
+kinematics_note: The head rides on two crossed rods, driven by belts through the turning rods on the frame. The bed moves
+  up and down.
+frame: 20 × 20 mm aluminium extrusion with acrylic panels
+key_facts:
+- value: 300 × 300 × 270
+  label: build volume, mm
+- value: '2'
+  label: lead screws on Z
+- value: GT2
+  label: belts on X and Y
+flags:
+  open_hardware: unknown
+  open_hardware_note: 'Designer: Jason Smith. Files: github.com/jasonsmit4/Eustathios. The repository states no licence.'
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 270
+    display: 300 × 300 × 270 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - jason-readme
+  bed:
+    value: Not heated at first
+    confidence: sourced
+    sources:
+    - g-clean
+    - g-plexi
+    note: The first acrylic bed base warped under heat. In February 2015 the designer's own machine was getting an aluminium
+      plate.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - bom
+  extruder:
+    value: Bowden
+    confidence: sourced
+    sources:
+    - bom
+  hotend:
+    value: E3D
+    confidence: sourced
+    sources:
+    - bom
+electronics:
+  mainboard:
+    value: RAMBo on the designer's machine
+    confidence: sourced
+    sources:
+    - g-shot
+    note: The demonstration video in the readme uses a TinyG board.
+  psu:
+    value: 24 V, 14 A
+    confidence: sourced
+    sources:
+    - g-shot
+  motion:
+    value: GT2 belts on X and Y, two 12 mm lead screws on Z, 10 mm and 8 mm rods
+    confidence: sourced
+    sources:
+    - jason-readme
+    - bom
+model:
+  status: wanted
+  note: The designer drew it in SketchUp (Eustathios - v1.2.skp) and published STL files, one of them of the whole machine,
+    at commit 6457406.
+built_on:
+  relation: derived
+  name: Ingentis by Tim Rastall
+  machine: tim-rastall/ingentis
+  sources:
+  - jason-readme
+sources:
+- id: jason-readme
+  title: 'GitHub: jasonsmit4/Eustathios, readme'
+  url: https://github.com/jasonsmit4/Eustathios/blob/6457406fb1ccf4f310043a6a09fe83282266e0eb/Readme.md
+  kind: source-code
+  date: '2015-10-31'
+  note: Read 26 December 2026.
+- id: jason-history
+  title: 'GitHub: jasonsmit4/Eustathios, history'
+  url: https://github.com/jasonsmit4/Eustathios/commits/6457406fb1ccf4f310043a6a09fe83282266e0eb
+  kind: source-code
+  date: '2014-03-10'
+  note: The first commit is of 10 March 2014. Read 26 December 2026.
+- id: bom
+  title: Eustathios BOM (spreadsheet linked from the readme)
+  url: https://docs.google.com/spreadsheets/d/0Am629YCI5h_wdHkxa1gyajBrak5LbDVwejFldXFORUE
+  kind: manufacturer
+  note: Read 26 December 2026.
+- id: g-shot
+  title: 'Google+ community archive: Jason Smith, a fast print'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2014-12-10-Shot-glass-in-3-minutes-This-is-about-as-fast-as-Ive-been-able-to-print-with-the.md
+  kind: community
+  date: '2014-12-10'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-clean
+  title: 'Google+ community archive: Jason Smith, new carriage and bed'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2015-02-18-FIINALLY-cleaned-up-the-wiring-and-installed-the-lower-plexiglass-plates.md
+  kind: community
+  date: '2015-02-18'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-plexi
+  title: 'Google+ community archive: Jason Smith, the acrylic parts'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2014-03-26-Some-pics-of-the-plexiglass-parts.md
+  kind: community
+  date: '2014-03-26'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-spider1
+  title: 'Google+ community archive: the first Eustathios Spider'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2014-05-14-Eustathios-build-getting-closer-I-am-calling-it-the-Eustathios-Spider-due-to-the-color-scheme-and-a-few-design-items-I-am-still-working-on.md
+  kind: community
+  date: '2014-05-14'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: es25-readme
+  title: 'GitHub: eclsnowman/Eustathios-Spider-V2.5, readme'
+  url: https://github.com/eclsnowman/Eustathios-Spider-V2.5/blob/e76e9807a61e79c3946ea416411d7358fb895150/README.md
+  kind: source-code
+  date: '2023-02-26'
+  note: Eric Lien's account of the family. Read 26 December 2026.

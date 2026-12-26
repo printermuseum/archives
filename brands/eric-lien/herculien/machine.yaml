@@ -1,0 +1,162 @@
+id: herculien
+brand: eric-lien
+name: HercuLien
+tagline: The large, enclosed one, with two extruders, 2014
+summary: A large open printer by Eric Lien, first running in August 2014. It scales the crossed-rod layout of the Eustathios
+  up to a 338 × 358 × 320 mm volume, with two extruders, a heated bed and a case that can be closed for ABS. The name
+  joins its size with the designer's family name.
+variants:
+- id: direct-drive
+  name: Direct-drive module
+  differences: An extruder that bolts onto the carriage in place of the two Bowden tube holders.
+  sources:
+  - g-finished
+  - herc-repo
+released:
+  value: '2014-08-23'
+  display: 23 August 2014, first one assembled
+  confidence: sourced
+  sources:
+  - g-finished
+  note: The repository was opened on 4 September 2014.
+price:
+  value: 1500
+  display: About US$1,500 in parts, a builder's estimate of 2016
+  confidence: sourced
+  sources:
+  - g-cost
+  note: No kit of the whole machine was on sale in July 2016. Makeralot sold the frame extrusions for US$140 to US$160.
+kinematics: cartesian-bed-z
+kinematics_note: The head rides on two crossed rods, driven by belts through the turning rods on the frame. The bed moves
+  up and down.
+frame: 20 × 80 and 20 × 20 mm aluminium extrusion, with clear panels
+key_facts:
+- value: 338 × 358 × 320
+  label: usable volume, mm
+- value: '2'
+  label: extruders
+- value: 10 mm
+  label: cross rods
+flags:
+  open_hardware: unknown
+  open_hardware_note: 'Designer: Eric Lien. Files: github.com/eclsnowman/HercuLien. No licence is stated for the design.'
+specs:
+  build_volume:
+    value:
+      x: 338
+      y: 358
+      z: 320
+    display: 338 × 358 × 320 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - g-volume
+    - herc-repo
+  bed:
+    value: Silicone mains heater; 800 W, 380 × 380 mm on the designer's machine
+    confidence: sourced
+    sources:
+    - g-bed
+  filament:
+    confidence: needs-source
+    note: The diameter is not stated in the pages read.
+  extruder:
+    value: Two, Bowden; direct-drive module optional
+    confidence: sourced
+    sources:
+    - herc-readme
+    - g-finished
+  hotend:
+    value: E3D V6
+    confidence: sourced
+    sources:
+    - herc-repo
+electronics:
+  mainboard:
+    value: Azteeg X3, later Azteeg X5 GT
+    confidence: sourced
+    sources:
+    - herc-repo
+    - herc-readme
+  display:
+    value: Viki2
+    confidence: sourced
+    sources:
+    - herc-readme
+  motion:
+    value: GT2 belts, X and Y motors at the top, 10 mm cross rods
+    confidence: sourced
+    sources:
+    - g-motors
+    - g-volume
+firmware:
+  mainboard:
+    name: Marlin (Azteeg X3), Smoothieware (Azteeg X5 GT)
+    confidence: sourced
+    sources:
+    - herc-repo
+model:
+  status: wanted
+  note: SolidWorks assembly of the whole machine, with STEP and other formats in 7z archives, at commit 0c09beb.
+built_on:
+  relation: derived
+  name: Eustathios Spider, a redraw of the Eustathios
+  machine: jason-smith/eustathios
+  sources:
+  - herc-readme
+  - es25-readme
+sources:
+- id: herc-readme
+  title: 'GitHub: eclsnowman/HercuLien, readme'
+  url: https://github.com/eclsnowman/HercuLien/blob/0c09beb0e26d5c7ee1b76b093518dc631999627a/README.md
+  kind: source-code
+  date: '2020-06-16'
+  note: Read 26 December 2026.
+- id: es25-readme
+  title: 'GitHub: eclsnowman/Eustathios-Spider-V2.5, readme'
+  url: https://github.com/eclsnowman/Eustathios-Spider-V2.5/blob/e76e9807a61e79c3946ea416411d7358fb895150/README.md
+  kind: source-code
+  date: '2023-02-26'
+  note: Eric Lien's account of the family. Read 26 December 2026.
+- id: herc-repo
+  title: 'GitHub: eclsnowman/HercuLien, files'
+  url: https://github.com/eclsnowman/HercuLien/tree/0c09beb0e26d5c7ee1b76b093518dc631999627a
+  kind: source-code
+  date: '2020-06-16'
+  note: Parts list, firmware folders, build guide. Read 26 December 2026.
+- id: g-finished
+  title: 'Google+ community archive: HercuLien assembled'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2014-08-23-I-finished-assembly-and-wiring-of-late-last-night.md
+  kind: community
+  date: '2014-08-23'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-volume
+  title: 'Google+ community archive: Eric Lien on size'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2015-12-06-Seeing-this-Eustathios-Spider-v2-in-action-I-think-it-would-be-cool-to-make-a-larger-40x40cm-version-and-somewhat-simple-you-would-just-need-to-add-10cm-to-the-horizontal-extrusions-and-linear-rails.md
+  kind: community
+  date: '2015-12-06'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-bed
+  title: 'Google+ community archive: heater mats'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2016-01-06-Has-anyone-purchased-this-12V-heater-mat-from-RobotDigg.md
+  kind: community
+  date: '2016-01-06'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-motors
+  title: 'Google+ community archive: Eric Lien on belts and motors'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2015-08-17-Time-for-another-edition-of-Eriks-Stupid-Question-of-the-Week.md
+  kind: community
+  date: '2015-08-17'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-cost
+  title: 'Google+ community archive: what a HercuLien costs'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2016-01-23-this-is-what-an-entire-Herculien-build-looks-like-after-disassembly-and-arrangement-into-grouped-components.md
+  kind: community
+  date: '2016-01-23'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-nokits
+  title: 'Google+ community archive: is there any company selling HercuLien kits?'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2016-07-17-Eric-Lein-is-there-any-company-selling-HercuLien-Kits.md
+  kind: community
+  date: '2016-07-17'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
