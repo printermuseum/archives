@@ -83,8 +83,8 @@ export function loadGuides() {
   return fs.readdirSync(dir).filter((n) => n.endsWith('.md')).sort().map((n) => {
     const [, head, text] = fs.readFileSync(path.join(dir, n), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) || [];
     if (!head) throw new Error(`guides/${n}: starts with a --- block holding title and summary`);
-    const { title, summary, link, printers = [] } = YAML.parse(head);
-    return { id: n.slice(0, -3), title, summary, link: link || title, printers, text: text.trim() };
+    const { title, summary, link, printers = [], section, pictures } = YAML.parse(head);
+    return { id: n.slice(0, -3), title, summary, link: link || title, printers, section: section || 'software', pictures: !!pictures, text: text.trim() };
   });
 }
 
