@@ -1,0 +1,127 @@
+id: ingentis
+brand: tim-rastall
+name: Ingentis
+tagline: A large Tantillus on an extrusion frame, 2013
+summary: A large open printer by Tim Rastall, begun in 2013. It takes the head motion of the Ultimaker and the fishing
+  line of Sublime's Tantillus to a cube of aluminium extrusion about 465 mm on a side. The bed only moves up and down,
+  on belts. The Eustathios grew from it.
+variants:
+- id: belt-xy
+  name: Belts in X and Y
+  differences: XY ends drawn for belts in place of fishing line, shown in March 2014 and shared as CAD files in May 2014.
+  sources:
+  - g-belt
+  - g-files
+released:
+  value: '2013-10-20'
+  display: 20 October 2013, build blog opened
+  confidence: sourced
+  sources:
+  - blog-intro
+price:
+  confidence: needs-source
+  note: Self-sourced. The designer's parts list was a spreadsheet that is gone.
+kinematics: cartesian-bed-z
+kinematics_note: The head rides on two crossed rods. Their ends slide on rods along the frame, which also turn and drive
+  the fishing line. The bed moves up and down.
+frame: Cube of 20 × 20 mm aluminium extrusion, 465 mm outside
+key_facts:
+- value: 465 mm
+  label: cube, outside
+- value: 10 mm
+  label: turning rods on the frame
+- value: Fishing line
+  label: moves X and Y
+flags:
+  open_hardware: unknown
+  open_hardware_note: 'Designer: Tim Rastall. Files were published on YouMagine; their licence was not read.'
+specs:
+  build_volume:
+    value: 300 × 300 mm in X and Y
+    display: Sized for 300 × 300 mm in X and Y
+    confidence: sourced
+    sources:
+    - g-301
+    note: The height is not given in the pages read. One builder set out for 300 × 300 × 450 mm.
+  extruder:
+    value: Bowden, up to two
+    confidence: sourced
+    sources:
+    - blog-intro
+  hotend:
+    value: E3D all-metal
+    confidence: sourced
+    sources:
+    - blog-intro
+    note: Recommended by the designer.
+  footprint:
+    value: 465 × 465 × 465 mm frame
+    confidence: sourced
+    sources:
+    - blog-frame
+electronics:
+  motion:
+    value: Spectra fishing line on X and Y, belts on Z; 10 mm rods on the frame in press-fit bronze bushings
+    confidence: sourced
+    sources:
+    - blog-intro
+    - blog-rails
+electronics_note: No mainboard or firmware is named on the build blog pages read. Builders chose their own.
+model:
+  status: wanted
+  note: The designer's files were on YouMagine (ingentis-a-tantillus-variant) and, as IGES and STEP, in a shared drive
+    folder whose address did not survive. We hold no copy.
+built_on:
+  relation: derived
+  name: Sublime's Tantillus, by way of Brad Hill's T-slot Tantillus
+  machine: sublime/tantillus
+  sources:
+  - blog-intro
+  - es25-readme
+sources:
+- id: blog-intro
+  title: 'Ingentis build blog: Large Form Factor T-Slot Tantillus'
+  url: https://ingentistst.blogspot.com/2013/10/large-form-factor-t-slot-tantillus.html
+  kind: manufacturer
+  date: '2013-10-20'
+  note: Tim Rastall's blog. Read 26 December 2026.
+- id: blog-frame
+  title: 'Ingentis build blog: Frame'
+  url: https://ingentistst.blogspot.com/p/blog-page.html
+  kind: manufacturer
+  note: Tim Rastall's blog. Read 26 December 2026.
+- id: blog-rails
+  title: 'Ingentis build blog: Exterior bearing mounts'
+  url: https://ingentistst.blogspot.com/p/blog-page_20.html
+  kind: manufacturer
+  note: Tim Rastall's blog. Read 26 December 2026.
+- id: g-301
+  title: 'Google+ community archive: Tim Rastall, 301 members'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2015-01-09-Huh-Look-at-that-301-members-Weird-to-think-that-this-all-started-18-months-ago-after-ThantiK-pointed-me-towards-the-T-Slot-Tantillus.md
+  kind: community
+  date: '2015-01-09'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-belt
+  title: 'Google+ community archive: Tim Rastall, XY ends for line and for belts'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2014-03-16-Heres-a-printed-version-of-the-spectra-model-xy-end.md
+  kind: community
+  date: '2014-03-16'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-files
+  title: 'Google+ community archive: Tim Rastall shares Ingentis files'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2014-05-19-Assuming-Ive-set-up-permissions-correctly-there-are-a-number-of-Ingentis-files-in-this-folder.md
+  kind: community
+  date: '2014-05-19'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: g-moving
+  title: 'Google+ community archive: a builder, "Finally have a moving Ingentis"'
+  url: https://gitlab.com/eclsnowman/eustathios_herculien_ingentis_gplus/-/blob/3c3712dff5d2d3721f6ccdd61be8d40c139f1041/_posts/2014-12-10-Finally-have-a-moving-Ingentis-just-the-single-head-at-the-moment-to-go-with-the-Azteeg-X3-Pro-and-RepRapDiscount-Full-Graphic-Smart-Controller.md
+  kind: community
+  date: '2014-12-10'
+  note: A post in the copy of the group made by Eric Lien. Read 26 December 2026.
+- id: es25-readme
+  title: 'GitHub: eclsnowman/Eustathios-Spider-V2.5, readme'
+  url: https://github.com/eclsnowman/Eustathios-Spider-V2.5/blob/e76e9807a61e79c3946ea416411d7358fb895150/README.md
+  kind: source-code
+  date: '2023-02-26'
+  note: Eric Lien's account of the family. Read 26 December 2026.
