@@ -1,0 +1,68 @@
+id: phoenix
+brand: ez3d
+name: Phoenix
+aliases: [Phoenix 3D Printer]
+tagline: A belt-driven Z axis and a campaign with disputed delivery reports
+summary: >-
+  EZ3D offered the Phoenix assembled for US$399. The campaign was due to close on 11 October 2013.
+  3DPrint.com reported US$109,563 pledged by 284 backers and complaints about missing printers in March 2015.
+  EZ3D said some customers had received kits.
+released:
+  confidence: needs-source
+  note: >-
+    3D Printing Industry gave delivery estimates. 3DPrint.com reported no shipments but also quoted
+    EZ3D on kits received. Neither confirms when assembled printers reached backers.
+price:
+  value: 399
+  display: US$399 assembled or US$374 as a kit
+  confidence: sourced
+  sources: [a2, pho]
+variants:
+  - id: kit
+    name: Kit
+    differences: US$374 for the unassembled printer.
+    sources: [pho]
+kinematics: other
+kinematics_note: 3D Printing Industry describes a belt drive on Z. The bed axis is unclear.
+specs:
+  build_volume:
+    value: {x: 240, y: 215, z: 200}
+    display: 240 × 215 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [a2]
+  bed: {value: Heated platform, confidence: sourced, sources: [a2]}
+  filament: {value: 1.75, unit: mm, confidence: sourced, sources: [a2]}
+  extruder: {confidence: needs-source, note: 3ders.org describes changes to limit heat transfer without naming the drive.}
+  hotend: {value: 12 V 40 W heater and brass nozzle, confidence: sourced, sources: [pho]}
+  nozzle: {value: 0.35, unit: mm, confidence: sourced, sources: [pho]}
+  homing: {value: Adjustable Z cutoff switch, confidence: sourced, sources: [pho]}
+electronics:
+  psu: {value: 12 V at 20 A (240 W), confidence: sourced, sources: [pho]}
+  motion: {value: Belt drive on Z, confidence: sourced, sources: [a2]}
+  mainboard: {confidence: needs-source, note: No board identified in the press reports.}
+firmware:
+  mainboard:
+    name: Unknown
+    confidence: needs-source
+    note: 3D Printing Industry describes Windows software. It does not name the firmware.
+model: { status: wanted }
+sources:
+  - id: a2
+    title: "3D Printing Industry on the Phoenix campaign"
+    url: https://3dprintingindustry.com/news/phoenix-pushing-limits-sub-400-3d-printer-market-17467/
+    kind: review
+    date: "2013-09-26"
+    note: Read 2026-12-25.
+  - id: e
+    title: "3DPrint.com on Phoenix orders and the response from EZ3D"
+    url: https://3dprint.com/50561/bbb-ez3d-kickstarter/
+    kind: review
+    date: "2015-03-12"
+    note: Read 2026-12-25.
+  - id: pho
+    title: "3ders.org on Phoenix kit pricing and specifications"
+    url: http://www.3ders.org/articles/20130922-the-phoenix-another-low-cost-3d-printer-cracks-400-dollar-barrier.html
+    kind: review
+    date: "2013-09-22"
+    note: Read 2026-12-25.

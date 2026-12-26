@@ -1,0 +1,70 @@
+id: b2
+brand: biqu
+name: B2
+summary: BIQU describes the B2 as an upgrade of the B1. Two extruders feed a single outlet.
+kinematics: other
+kinematics_note: Axis layout unconfirmed in the listed sources.
+released:
+  confidence: needs-source
+  note: Not established by BIGTREETECH BIQU-B2 firmware and TF card files.
+price:
+  confidence: needs-source
+  note: Not established by BIGTREETECH BIQU-B2 firmware and TF card files.
+specs:
+  build_volume:
+    value:
+      x: 235
+      y: 235
+      z: 270
+    confidence: sourced
+    sources:
+    - b2repo
+    display: 235 × 235 × 270 mm
+    note: From the supplied touchscreen config.ini.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - b2repo
+    note: From the supplied touchscreen config.ini.
+  extruder:
+    value: Two extruders
+    confidence: sourced
+    sources:
+    - b2repo
+  hotend:
+    value: Two inputs and one outlet
+    confidence: sourced
+    sources:
+    - b2repo
+electronics:
+  mainboard:
+    value: BIQU provides builds for the SKR V1.4 and SKR 2.
+    confidence: sourced
+    sources:
+    - b2repo
+  motion:
+    confidence: needs-source
+    note: Not established by BIGTREETECH BIQU-B2 firmware and TF card files.
+  display:
+    value: Touchscreen with TFT35 V3.0 firmware
+    confidence: sourced
+    sources:
+    - b2repo
+firmware:
+  mainboard:
+    name: Marlin bugfix-2.0.7.2.x
+    note: Version in the two published motherboard images. The first shipping version is unknown.
+    confidence: sourced
+    sources:
+    - b2repo
+model:
+  status: wanted
+sources:
+- id: b2repo
+  title: BIGTREETECH BIQU-B2 firmware and TF card files
+  url: https://github.com/bigtreetech/BIQU-B2
+  kind: manufacturer
+  note: Read 2026-12-25. The README describes the upgrade. The two motherboard binaries identify Marlin in their firmware
+    strings.
+  date: '2021-07-13'
