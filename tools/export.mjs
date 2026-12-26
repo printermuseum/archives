@@ -377,6 +377,10 @@ function designDoc(d, { base, repo }) {
     picture: d.placeholders === 0 ? url(d.picture) : null, model: d.placeholders === 0 ? url(d.model) : null, model_size: d.placeholders === 0 ? d.model_size ?? null : null,
     board: at(d.board), schematics: (d.schematics || []).map(at), repo,
     files: d.files.map((f) => ({ path: f.path, url: url(f.path), kind: f.kind, label: f.label, size: f.size ?? null, badge: designBadge(f, d) })),
+    ...(d.versions ? {
+      versions: d.versions.map((v) => ({ id: v.id, name: v.name, about: v.about, picture: d.placeholders === 0 ? url(v.picture) : null })),
+      version_sources: d.version_sources.map(({ title, url }) => ({ title, url })),
+    } : {}),
   };
 }
 

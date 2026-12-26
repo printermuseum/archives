@@ -1,5 +1,7 @@
 // Design files of boards: parts/designs.json, an index of the files repository (printermuseum/boards).
 // Paths in it are relative to its `base`. The file may be missing: then no part has designs.
+// A design may list the `versions` it was sold in: {id, name, about, picture?}. The first one is shown at first, and each
+// `id` is the name of a material variant (KHR_materials_variants) in the 3D model. `version_sources` says who says so.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './data.mjs';
@@ -33,6 +35,7 @@ export function designProblems(doc, partKeys) {
     else if (d.placeholders !== 0) for (const k of ['model', 'picture']) if (d[k]) say(`${k} must be null while ${d.placeholders ?? 'uncounted'} placeholders are left`);
     for (const k of ['picture', 'model', 'board']) if (d[k] && !relative(d[k])) say(`${k} must be a path below base`);
     for (const s of d.schematics || []) if (!relative(s)) say(`schematic "${s}" must be a path below base`);
+    if (d.versions !== undefined || d.version_sources !== undefined) versionProblems(d, say);
     for (const f of d.files || []) {
       if (!relative(f.path)) say(`file path "${f.path}" must be a path below base`);
       if (!['original', 'converted', 'view'].includes(f.kind)) say(`file "${f.path}": kind must be original, converted or view`);
@@ -40,4 +43,22 @@ export function designProblems(doc, partKeys) {
     }
   }
   return out;
+}
+
+function versionProblems(d, say) {
+  if (!Array.isArray(d.versions) || !d.versions.length) return say('versions must be a list with at least one version');
+  const ids = new Set();
+  for (const v of d.versions) {
+    const id = v?.id;
+    if (typeof id !== 'string' || !/^[A-Za-z0-9-]+$/.test(id)) say(`version id "${id}" must be letters, digits or -`);
+    if (ids.has(id)) say(`version "${id}" is listed twice`);
+    ids.add(id);
+    if (!v?.name) say(`version "${id}" has no name`);
+    if (!v?.about || v.about.length > 80) say(`version "${id}": about must be one sentence of at most 80 characters`);
+    for (const k of Object.keys(v || {})) if (!['id', 'name', 'about', 'picture'].includes(k)) say(`version "${id}": unknown field ${k}`);
+    if (v?.picture && !relative(v.picture)) say(`version "${id}": picture must be a path below base`);
+    if (v?.picture && d.placeholders !== 0) say(`version "${id}": picture must be null while ${d.placeholders ?? 'uncounted'} placeholders are left`);
+  }
+  if (!Array.isArray(d.version_sources) || !d.version_sources.length) return say('versions need version_sources');
+  for (const s of d.version_sources) if (!s?.title || !https(s.url)) say('each of version_sources needs a title and an https url');
 }

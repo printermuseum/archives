@@ -90,3 +90,25 @@ test('drivers: designs, and lineage across kinds, both ways', () => {
   assert.equal(b.based_on[0].part, 'drivers/x/chip');
   assert.equal(a.designs.length, 1);
 });
+
+test('designs: the versions a board was sold in are checked and reach the API', () => {
+  const versions = [{ id: '5XC', name: '5XC', about: 'Five drivers, connectors soldered on', picture: 'x/one/view/5XC.webp' }, { id: 'bare', name: 'Bare board', about: 'No parts' }];
+  const version_sources = [{ title: 'Shop page', url: 'https://example.org/shop' }];
+  assert.deepEqual(designProblems(doc(design({ versions, version_sources })), keys), []);
+  const found = (over, re) => { const msgs = designProblems(doc(design({ versions, version_sources, ...over })), keys); assert.ok(msgs.some((m) => re.test(m)), `${re} in ${JSON.stringify(msgs)}`); };
+  found({ versions: [] }, /at least one version/);
+  found({ versions: [versions[0], versions[0]] }, /listed twice/);
+  found({ versions: [{ ...versions[1], id: 'a b' }] }, /letters, digits or -/);
+  found({ versions: [{ ...versions[1], about: 'x'.repeat(81) }] }, /at most 80/);
+  found({ versions: [{ ...versions[1], picture: '../a.webp' }] }, /path below base/);
+  found({ versions: [{ ...versions[1], leave_out: [] }] }, /unknown field leave_out/);
+  found({ version_sources: undefined }, /need version_sources/);
+  found({ version_sources: [{ title: 'Shop', url: 'http://example.org/' }] }, /https url/);
+  const real = 'boards/printrbot/printrboard';
+  const api = buildApi({ history: false, designs: doc(design({ parts: [real], versions, version_sources }), design({ id: 'x/two', parts: [real] })) });
+  assert.deepEqual(checkApi(api.files), []);
+  const [one, two] = api.files.get('parts.json').parts.find((p) => p.key === real).designs;
+  assert.deepEqual(one.versions.map((v) => [v.id, v.picture]), [['5XC', 'https://example.org/boards/x/one/view/5XC.webp'], ['bare', null]]);
+  assert.deepEqual(one.version_sources, version_sources);
+  assert.equal(two.versions, undefined);
+});
