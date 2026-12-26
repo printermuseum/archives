@@ -121,9 +121,13 @@ specs:
     sources: [ mp-15711a, mm-15711 ]
 electronics:
   display:
-    value: 3.25 inch colour touch screen
-    confidence: sourced
-    sources: [ a3-plus ]
+    confidence: disputed
+    values:
+      - value: 3.25 inch colour touch screen
+        sources: [ a3-plus ]
+      - value: 4.3 inch colour touch screen, 480 x 272
+        sources: [ andrivet-hw ]
+    note: The 4.3 inch size comes with the part number read off the screen, DMT48270M043.
   mainboard:
     value: Wanhao i3 Plus board, 24 V bed
     confidence: sourced
@@ -133,6 +137,13 @@ electronics:
     value: 100 to 120 V AC, 60 Hz, 3.5 A input
     confidence: sourced
     sources: [ mm-15711 ]
+safety:
+  - text: >-
+      This is a Wanhao Duplicator i3 Plus, and the stock Wanhao firmware doesn't stop a heater that runs away. It can also
+      end a print early and leave the nozzle hot. The test ran in simulation, not on a real printer. Never leave it
+      heating alone. The [Duplicator i3 Plus page](/wanhao/duplicator-i3-plus/#other-firmware) has the details, the other
+      firmware and what to check before you flash.
+    sources: [ fw-tests ]
 electronics_note: >-
   Known fault. The bed springs can cut into the bed's circuit board and short it. Wanhao's bulletin covers machines
   made before 19 September 2016 and the cure is an insulating washer under each spring. The wiki says the notice
@@ -156,6 +167,18 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: andrivet-hw
+    title: "Sebastien Andrivet: Wanhao Duplicator i3 Plus 3D printers"
+    url: https://sebastien.andrivet.com/en/posts/wanhao-duplicator-i3-plus-3d-printers/
+    kind: community
+    date: "2026-10-27"
+    note: Lists the Maker Select Plus among the same machines. Read 2026-12-26.
+  - id: fw-tests
+    title: "Printer Museum Archives: Duplicator i3 Plus firmware tests"
+    url: https://printermuseum.xyz/software/guides/duplicator-i3-plus-firmware/
+    kind: measured
+    date: "2026-12-26"
+    note: The real firmware files on a simulated board. Nothing was tried on a real printer.
   - id: a3-plus
     title: "All3DP: Monoprice Maker Select Plus (archived)"
     url: https://web.archive.org/web/20210502213607/https://all3dp.com/1/monoprice-maker-select-plus-3d-printer-review/?critical=1

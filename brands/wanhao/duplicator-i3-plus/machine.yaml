@@ -122,10 +122,15 @@ electronics:
     confidence: sourced
     sources: [ tpi-plus, wh-plus-cat ]
   display:
-    value: 3.25 inch colour touch screen
-    confidence: sourced
-    sources: [ tpi-plus ]
-    note: The screen has its own firmware, loaded from a card.
+    confidence: disputed
+    values:
+      - value: 4.3 inch colour touch screen, 480 x 272
+        sources: [ andrivet-hw ]
+      - value: 3.25 inch colour touch screen
+        sources: [ tpi-plus ]
+    note: >-
+      The 4.3 inch size comes with the part number read off the screen, DMT48270M043. The 3.25 inch size is from the
+      launch news. The screen has its own firmware, loaded from a card.
   probe:
     value: None on the first version; a levelling sensor on the Mark II
     confidence: sourced
@@ -134,23 +139,85 @@ electronics:
     value: 240 W, 24 V bed
     confidence: sourced
     sources: [ wh-plus-cat, wk-plusfaq ]
+safety:
+  - text: >-
+      The stock firmware doesn't stop a heater that runs away. With a temperature sensor that has slipped out, versions
+      2.1.803, v3, Balco 1.1.2 and Mark II 1.02 keep both heaters at full power. This was tested in a simulation of the
+      board, not on a real printer. In the 2.18 source the check is switched off. Never leave the printer heating alone.
+    sources: [ fw-tests, src-218 ]
+  - text: >-
+      Prints can end early, and the nozzle can stay hot. If the G-code file doesn't end with a line break, the stock
+      firmware loses the last command, often the one that turns the nozzle off. Versions 2.1.803 and Balco 1.1.2 also
+      show the home page while commands are still waiting, and touching Print there cuts the print off. End the file with
+      a line break, and leave the screen alone until the motors stop.
+    sources: [ fw-tests ]
+  - text: >-
+      The springs under the bed can touch the bed's contacts and short. Wanhao's bulletin of 20 September 2016 covers
+      printers made before 19 September 2016. The 3D Printer Wiki names serial numbers Bi3/201603420 to Bi3/201605810.
+      The remedy is a fibre washer and a metal washer between spring and bed.
+    sources: [ wh-plus-insul, wk-plusbed ]
 electronics_note: >-
-  Known fault. Wanhao's bulletin of 20 September 2016 says the springs under the bed can touch the bed's contacts and
-  short. It covers printers made before 19 September 2016 and tells owners to insulate the bed and springs. The 3D
-  Printer Wiki carries the same safety notice.
+  The mainboard differs by version: 5.1 in the original and most rebrands, 5.2C in the Balco HE180021 and 5.4 in the Mark
+  II. A switch on the power supply sets 115 or 230 V. It doesn't change by itself.
 firmware:
   mainboard:
-    name: Wanhao i3 Plus firmware (Marlin-based)
-    confidence: needs-source
+    name: Wanhao i3 Plus firmware, a version of Marlin
+    confidence: sourced
+    sources: [ src-218 ]
     note: >-
-      The Internet Archive has Wanhao files marked V2.1.1, 2.1.7 and V2.1.8. The source was not read, so the base is
-      not confirmed here.
+      Known versions are 2.1.1, 2.1.7, 2.1.8, 2.1.803, 2.18 and v3, and 0.161 and 1.02 for the Mark II.
   display:
     name: Display firmware
     version: "2.1.7"
     confidence: sourced
     sources: [ wk-plusdocs ]
     note: Matches the 2.1.7 main firmware.
+  alternatives:
+    - name: ADVi3++
+      by: Sebastien Andrivet
+      state: active
+      last_release: 6.1.0, 18 September 2026
+      heater_protection: Yes, tested in simulation (3.0.2 and 6.1.0)
+      adds: Mesh levelling, linear advance, BLTouch and filament sensor support, its own screens
+      based_on: Marlin 2.1
+      files: The source is free. Finished files are for the author's Patreon supporters.
+      licence: GPL-3.0; screens and manual CC BY-NC-SA 4.0
+      links:
+        - { title: Project, url: 'https://github.com/andrivet/ADVi3pp' }
+        - { title: Manual, url: 'https://manual.advi3pp.com' }
+        - { title: Our copy, url: 'https://github.com/printermuseum/ADVi3pp' }
+      sources: [ gh-advi3pp, fw-tests ]
+    - name: i3Plus+
+      by: Leo Lüker (Silverquark)
+      state: ended
+      last_release: Beta 3, 5 June 2017
+      heater_protection: Yes, read in the source, not tested
+      adds: Temperature presets, faster filament loading, print statistics, its own screens
+      based_on: i3Extra; Marlin 1.1.4 since August 2017
+      files: Finished files are free.
+      licence: GPL-3.0
+      links:
+        - { title: Project, url: 'https://github.com/Silverquark/i3PlusPlus' }
+        - { title: Website, url: 'https://silverquark.github.io/i3PlusPlusSite/' }
+        - { title: Our copy, url: 'https://github.com/printermuseum/i3PlusPlus' }
+      sources: [ gh-i3plusplus, fw-tests ]
+  alternatives_note: >-
+    The names look alike, but these are two projects. ADVi3++ took ideas from i3Plus+ and is its own fork of Marlin.
+  before_flashing:
+    - text: >-
+        Read the version number on the mainboard. ADVi3++ has a different file for 5.1, 5.2C and 5.4. One owner who put
+        the 5.2C file on a 5.1 board reported that the end switches weren't seen and the head drove past its limits.
+      sources: [ andrivet-hw, advi-forum ]
+    - text: >-
+        The mainboard and the touch screen are flashed separately, and the two must match.
+      sources: [ fw-tests ]
+    - text: >-
+        Read out the mainboard first and keep that file. The stock screen files can't be read out, so have a stock set
+        ready.
+      sources: [ fw-tests ]
+    - text: >-
+        We didn't check which board versions i3Plus+ fits. Follow each project's own instructions.
+      sources: [ fw-tests ]
 workflow:
   - step: Slicer
     text: Cura, Wanhao edition, or any slicer that writes G-code.
@@ -160,8 +227,7 @@ workflow:
     alive: true
   - step: Firmware
     text: >-
-      Wanhao's site no longer answers. Its files are in the Internet Archive. The community firmware ADVi3++ is an
-      alternative, not stock.
+      Wanhao's site no longer answers. Its files are in the Internet Archive, and the stock sets are under Files.
     alive: true
 model:
   status: wanted
@@ -215,6 +281,40 @@ sources:
     url: https://github.com/andrivet/Duplicator-i3-Plus-firmware-collection
     kind: community
     note: Stock firmware for the i3 Plus and its clones. README and file list only. Read 2026-12-24.
+  - id: src-218
+    title: "Wanhao i3 Plus firmware 2.18 source: Configuration.h and Configuration_adv.h (copy by jamesarm97)"
+    url: https://github.com/jamesarm97/Wanhao-I3-Plus
+    kind: source-code
+    date: "2016"
+    note: A Marlin source tree. WATCH_TEMP_PERIOD and USE_WATCHDOG are commented out. Read 2026-12-26.
+  - id: fw-tests
+    title: "Printer Museum Archives: Duplicator i3 Plus firmware tests"
+    url: https://printermuseum.xyz/software/guides/duplicator-i3-plus-firmware/
+    kind: measured
+    date: "2026-12-26"
+    note: The real firmware files on a simulated board. Nothing was tried on a real printer.
+  - id: andrivet-hw
+    title: "Sebastien Andrivet: Wanhao Duplicator i3 Plus 3D printers"
+    url: https://sebastien.andrivet.com/en/posts/wanhao-duplicator-i3-plus-3d-printers/
+    kind: community
+    date: "2026-10-27"
+    note: Hardware article by the ADVi3++ author. Read 2026-12-26.
+  - id: gh-advi3pp
+    title: andrivet/ADVi3pp
+    url: https://github.com/andrivet/ADVi3pp
+    kind: source-code
+    note: Release list and licence read 2026-12-26.
+  - id: gh-i3plusplus
+    title: Silverquark/i3PlusPlus
+    url: https://github.com/Silverquark/i3PlusPlus
+    kind: source-code
+    note: Release list and licence read 2026-12-26.
+  - id: advi-forum
+    title: "ADVi3++ community: report of a wrong board file, by user nat"
+    url: https://community.advfirmwares.com/t/4340
+    kind: community
+    date: "2026-04-23"
+    note: One owner's report. Read 2026-12-26.
   - id: wk-plusbed
     title: "3D Printer Wiki: Duplicator i3 Plus safety notice, bed"
     url: https://3dprinterwiki.info/wanhao-i3-safety-notice-bed/

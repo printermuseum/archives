@@ -333,6 +333,12 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
   if (fs.existsSync(filesDir)) {
     for (const p of walk(filesDir)) if (!listedPaths.has(path.normalize(p))) err(p, 'this file is not listed in files.yaml (every archived file needs its licence and checksum)');
   }
+  // Small pictures for the file lists: thumbs/<file id>.webp
+  if (fs.existsSync(path.join(m.dir, 'thumbs'))) for (const f of fs.readdirSync(path.join(m.dir, 'thumbs'))) {
+    const at = path.join(m.dir, 'thumbs', f);
+    if (!f.endsWith('.webp') || !fileIds.has(f.slice(0, -5))) err(at, 'this picture belongs to no file: name it <id in files.yaml>.webp');
+    else if (fs.statSync(at).size > 100e3) err(at, 'a file picture is 100 kB at most (tools/file-pictures.py makes them)');
+  }
   if (d.firmware) for (const fw of Object.values(d.firmware)) if (fw.rollback_file && !fileIds.has(fw.rollback_file)) err(m.file, `rollback_file "${fw.rollback_file}" is not in files.yaml`);
 
   // A page describes the stock machine and its mods, never one owner's machine and its state.

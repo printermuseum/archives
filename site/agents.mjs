@@ -47,6 +47,8 @@ export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press }) {
   ]);
   const fw = ['mainboard', 'display'].flatMap((k) => (m.firmware?.[k] ? [`- ${k === 'mainboard' ? 'Firmware' : 'Screen firmware'}: ${[m.firmware[k].name, m.firmware[k].version].filter(Boolean).join(' ')}${m.firmware[k].note ? ` (${flat(m.firmware[k].note)})` : ''}`] : []));
   h('Electronics', [...facts(m.electronics, F.electronics), ...fw, ...(m.electronics_note ? ['', flat(m.electronics_note)] : [])]);
+  h('Other firmware (not stock)', [...(m.firmware?.alternatives || []).map((x) => `- **${x.name}** by ${x.by}: ${[{ active: 'still developed', ended: 'no longer developed', unknown: 'state unknown' }[x.state], x.last_release && `last release ${x.last_release}`, x.heater_protection && `heater protection: ${x.heater_protection}`, x.adds && `adds: ${x.adds}`, x.based_on && `based on ${x.based_on}`, x.files && `files: ${x.files}`, x.licence && `licence: ${x.licence}`].filter(Boolean).map(flat).join('; ')}. ${(x.links || []).map((l) => `[${l.title}](${l.url})`).join(', ')}`), ...(m.firmware?.alternatives_note ? ['', flat(m.firmware.alternatives_note)] : [])]);
+  h('Before you flash', (m.firmware?.before_flashing || []).map((x) => `- ${flat(x.text)}`));
   h('Versions', m.variants.map((v) => `- **${v.name}**: ${flat(v.differences)}`));
   const link = (f) => { const u = fileUrl(f); return u ? `[${f.name}](${u.startsWith('http') ? u : abs(u)})` : f.name; };
   const mirror = (f) => (f.storage || []).find((s) => s.type === 'git-mirror' && s.url !== fileUrl(f))?.url;

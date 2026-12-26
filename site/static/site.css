@@ -85,6 +85,9 @@ details summary{cursor:pointer;color:var(--tape)}
 .files:first-of-type{margin-top:.6rem}h2+h3{margin-top:1.25rem}
 .files,.projects{list-style:none;padding:0;margin:.6rem 0 1.75rem;max-width:60rem}
 .files li,.projects li{display:grid;gap:.1rem;padding:.65rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.files:not(.software) li{grid-template-columns:7.5rem minmax(0,1fr);gap:0 1.1rem;align-items:center}.files li>div{display:grid;gap:.1rem;align-content:center}
+.fpic{display:flex;align-items:center;justify-content:center;height:5.6rem;background:var(--floor);border:1px solid var(--line);border-radius:3px;color:var(--soft);overflow:hidden}.fpic.shot{background:#fff}.fpic img{width:100%;height:100%;object-fit:contain}.fpic svg{width:2.6rem;height:2.6rem}
+@media(max-width:44rem){.files:not(.software) li{grid-template-columns:5rem minmax(0,1fr);gap:0 .8rem}.fpic{height:4.2rem}.fpic svg{width:2rem;height:2rem}}
 .files small,.projects small{color:var(--soft);font-size:.9rem}.files details{display:inline}
 .projects{max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:0 var(--gap)}.projects li{align-content:start}
 .jump{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem}
@@ -197,3 +200,6 @@ h1+.filter,.intro+.filter{margin-top:1rem}
 .guides{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}.guides li{margin:0;max-width:none}.guides span{display:block}
 .guide pre{overflow-x:auto;padding:.8rem 1rem;border:1px solid;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:6px;max-width:85ch}.guide pre code{overflow-wrap:normal;white-space:pre}.guide td{vertical-align:top;padding:.4rem .8rem .4rem 0}.guide td code{overflow-wrap:normal}
 .programs{display:grid;gap:0 var(--gap);grid-template-columns:repeat(auto-fill,minmax(min(26rem,100%),1fr));align-items:start}.program{border-top:1px solid var(--line);padding:1rem 0 1.25rem;scroll-margin-top:1rem}.program h3{margin:0}.program p{margin:.35rem 0}.program .acts a{margin-right:1rem;display:inline-block;padding:.15rem 0}.program:target h3{background:#fff3c4}.history{list-style:none;padding:0}.history li{margin:.4rem 0}.history time{font-variant-numeric:tabular-nums;font-weight:600;margin-right:.4rem}
+
+.scroll .versus{table-layout:fixed;min-width:0;width:100%;margin:1rem 0}.scroll .versus th,.scroll .versus td{white-space:normal;overflow-wrap:break-word;padding-right:.9rem;vertical-align:top;text-align:left}.versus thead td{width:22%;border:0}.versus tbody th{font-weight:500}#other-firmware .safety{margin-top:2rem}.safety h3{margin:0 0 .6rem}
+@media(max-width:40rem){.scroll .versus{font-size:.875rem}.scroll .versus th,.scroll .versus td{padding-right:.5rem}}
