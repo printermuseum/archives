@@ -12,9 +12,216 @@ parts:
   note: No printer guide for this board was opened.
   sources:
   - seeed
+- id: beaglebone-green
+  name: BeagleBone Green
+  summary: Seeed's version of the BeagleBone Black, with two Grove sockets and no HDMI.
+  group: computers
+  released: 2015-08
+  open: full
+  files:
+  - title: Board and schematic, revision 1.2
+    url: https://files.seeedstudio.com/products/102010027/Res/202003277_BeagleBone_Green_REV1.2.zip
+    note: Allegro board file and OrCAD schematic.
+  facts:
+  - label: Processor
+    value: TI AM335x, 1 GHz Cortex-A8
+    sources:
+    - sg-wiki
+  - label: Memory
+    value: 512 MB DDR3, 4 GB eMMC
+    sources:
+    - sg-wiki
+  - label: Real-time units
+    value: 2 PRU
+    sources:
+    - sg-wiki
+  - label: Price
+    value: US$39
+    sources:
+    - cnx-bbg
+  - label: Size
+    value: 86.4 x 53.3 x 18 mm
+    sources:
+    - sge-wiki
+  - label: Expansion headers
+    value: 2 headers of 46 pins; Seeed calls it fully compatible with BeagleBone Black
+    sources:
+    - sg-wiki
+  sources:
+  - sg-wiki
+  - cnx-bbg
+  - sge-wiki
+  - green-page
+- id: beaglebone-green-wireless
+  name: BeagleBone Green Wireless
+  summary: A BeagleBone Green with Wi-Fi and Bluetooth.
+  group: computers
+  known_by: '2016-05-16'
+  open: full
+  files:
+  - title: Board and schematic in Allegro
+    url: https://github.com/SeeedDocument/BeagleBone_Green_Wireless/tree/master/resources
+    note: The file "SCH&PCB in Allegro.zip".
+  facts:
+  - label: Processor
+    value: TI AM335x, 1 GHz Cortex-A8
+    sources:
+    - sgw-wiki
+  - label: Memory
+    value: 512 MB DDR3, 4 GB eMMC
+    sources:
+    - sgw-wiki
+  - label: Wireless
+    value: Wi-Fi 802.11n and Bluetooth 4.1 LE
+    sources:
+    - cnx-bbgw
+  - label: Real-time units
+    value: 2 PRU
+    sources:
+    - sgw-wiki
+  - label: Price
+    value: US$44.90 pre-order; shipping was set for 2016-05-21
+    sources:
+    - cnx-bbgw
+  - label: Expansion headers
+    value: 2 headers of 46 pins
+    sources:
+    - sgw-wiki
+  sources:
+  - sgw-wiki
+  - cnx-bbgw
+- id: beaglebone-green-gateway
+  name: BeagleBone Green Gateway
+  summary: A BeagleBone Green with both Ethernet and wireless.
+  group: computers
+  known_by: '2020-05-13'
+  open: full
+  files:
+  - title: Board and schematic
+    url: https://files.seeedstudio.com/wiki/BeagleBone-Green-Gateway/SeeedStudio-BeagleBoneGreemGateway-SCH.zip
+    note: Allegro board file and OrCAD schematic.
+  facts:
+  - label: Processor
+    value: TI AM3358, 1 GHz Cortex-A8
+    sources:
+    - sgg-wiki
+  - label: Memory
+    value: 512 MB DDR3, 4 GB eMMC
+    sources:
+    - sgg-wiki
+  - label: Real-time units
+    value: 2 PRU
+    sources:
+    - sgg-wiki
+  - label: Price
+    value: US$59.99
+    sources:
+    - cnx-bbgg
+  - label: Expansion headers
+    value: 2 headers of 46 pins
+    sources:
+    - sgg-wiki
+  sources:
+  - sgg-wiki
+  - cnx-bbgg
+- id: beaglebone-green-eco
+  name: BeagleBone Green Eco
+  summary: A newer BeagleBone Green with 16 GB eMMC and Gigabit Ethernet.
+  group: computers
+  known_by: '2025-09-12'
+  open: partial
+  files:
+  - title: Schematic V1.0
+    url: https://files.seeedstudio.com/products/102111198/res/BeagleBone%20Green%20Eco_V1.0_SCH_250814.pdf
+  - title: Structure drawing (DXF)
+    url: https://files.seeedstudio.com/products/102111198/res/BBG_Eco_Structure_Reference_20251219.dxf
+  facts:
+  - label: Processor
+    value: TI AM3358, 1 GHz Cortex-A8
+    sources:
+    - sge-wiki
+  - label: Memory
+    value: 512 MB DDR3L, 16 GB eMMC
+    sources:
+    - sge-wiki
+  - label: Network
+    value: Gigabit Ethernet
+    sources:
+    - sge-wiki
+    - lg-eco
+  - label: Real-time units
+    value: 2 PRU (PRU-ICSS)
+    sources:
+    - sge-wiki
+  - label: Price
+    value: US$42
+    sources:
+    - hk-eco
+  - label: Size
+    value: 86.4 x 53.3 x 18 mm
+    sources:
+    - sge-wiki
+  - label: Expansion headers
+    value: 2 headers of 46 pins
+    sources:
+    - sge-wiki
+  sources:
+  - sge-wiki
+  - lg-eco
+  - hk-eco
 sources:
 - id: seeed
   title: 'Seeed wiki: 2-Channel CAN-BUS FD Shield for Raspberry Pi'
   url: https://wiki.seeedstudio.com/2-Channel-CAN-BUS-FD-Shield-for-Raspberry-Pi/
   kind: manufacturer
+  note: Read 2026-12-25.
+- id: sg-wiki
+  title: 'Seeed wiki: BeagleBone Green'
+  url: https://wiki.seeedstudio.com/BeagleBone_Green/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-bbg
+  title: 'CNX Software: BeagleBone Green, 2015-08-12'
+  url: https://www.cnx-software.com/2015/08/12/39-beaglebone-green-loses-hdmi-and-dc-jack-gains-grove-connectors/
+  kind: review
+  note: Read 2026-12-25.
+- id: sge-wiki
+  title: 'Seeed wiki: BeagleBone Green Eco'
+  url: https://wiki.seeedstudio.com/getting_started_with_seeedstudio_beaglebone_green_eco/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: green-page
+  title: 'BeagleBoard.org: BeagleBone Green'
+  url: https://www.beagleboard.org/boards/seeedstudio-beaglebone-green
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: sgw-wiki
+  title: 'Seeed wiki: BeagleBone Green Wireless'
+  url: https://wiki.seeedstudio.com/BeagleBone_Green_Wireless/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-bbgw
+  title: 'CNX Software: BeagleBone Green Wireless, 2016-05-16'
+  url: https://www.cnx-software.com/2016/05/16/beaglebone-green-wireless-board-adds-802-11n-wifi-bluetooth-4-1-le-and-more-usb-ports/
+  kind: review
+  note: Read 2026-12-25.
+- id: sgg-wiki
+  title: 'Seeed wiki: BeagleBone Green Gateway'
+  url: https://wiki.seeedstudio.com/BeagleBone-Green-Gateway/
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-bbgg
+  title: 'CNX Software: BeagleBone Green Gateway, 2020-05-13'
+  url: https://www.cnx-software.com/2020/05/13/buy-beaglebone-green-gateway-ethernet-wifi-bluetooth/
+  kind: review
+  note: Read 2026-12-25.
+- id: lg-eco
+  title: 'LinuxGizmos: BeagleBone Green Eco, 2025-09-12'
+  url: https://linuxgizmos.com/beaglebone-green-eco-receives-refresh-with-gigabit-ethernet-and-16gb-emmc/
+  kind: review
+  note: Read 2026-12-25.
+- id: hk-eco
+  title: 'Hackster.io: BeagleBone Green Eco'
+  url: https://www.hackster.io/news/seeed-studio-surprises-with-a-new-beaglebone-green-eco-upgraded-and-tweaked-for-energy-efficiency-0c05b3683551
+  kind: review
   note: Read 2026-12-25.
