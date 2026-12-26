@@ -233,7 +233,14 @@ const make = {
     return el;
   },
   async frame(src, title) {
-    return addStyle(document.createElement('iframe'), { src: src[0], title, loading: 'lazy', allow: 'fullscreen; xr-spatial-tracking', allowfullscreen: '' });
+    const box = addStyle(document.createElement('div'), { class: 'frame-box' });
+    const frame = addStyle(document.createElement('iframe'), { src: src[0], title, allow: 'fullscreen; xr-spatial-tracking', allowfullscreen: '' });
+    // The program inside is a large download, and a dropped connection stops it for good: this starts it again without losing your place.
+    const again = addStyle(document.createElement('button'), { type: 'button', class: 'again' });
+    again.textContent = 'Reload the viewer';
+    again.addEventListener('click', () => { frame.src = src[0]; });
+    box.append(frame, again);
+    return box;
   },
 };
 for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', async () => {
