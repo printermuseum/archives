@@ -96,6 +96,13 @@ electronics:
     value: 100 to 240 V AC, 3.5 A input
     confidence: sourced
     sources: [ ps-plus-man ]
+safety:
+  - text: >-
+      This is a Wanhao Duplicator i3 Plus, and the stock Wanhao firmware doesn't stop a heater that runs away. It can also
+      end a print early and leave the nozzle hot. The test ran in simulation, not on a real printer. Never leave it
+      heating alone. The [Duplicator i3 Plus page](/wanhao/duplicator-i3-plus/#other-firmware) has the details, the other
+      firmware and what to check before you flash.
+    sources: [ fw-tests ]
 workflow:
   - step: Slicer
     text: Cura Edition 15.04 is named in the manual.
@@ -107,6 +114,12 @@ workflow_note: The PowerSpec support files are gone from powerspec.com. Copies a
 model:
   status: wanted
 sources:
+  - id: fw-tests
+    title: "Printer Museum Archives: Duplicator i3 Plus firmware tests"
+    url: https://printermuseum.xyz/software/guides/duplicator-i3-plus-firmware/
+    kind: measured
+    date: "2026-12-26"
+    note: The real firmware files on a simulated board. Nothing was tried on a real printer.
   - id: ps-plus-man
     title: "PowerSpec: Duplicator i3 Plus user manual (archived PDF)"
     url: https://web.archive.org/web/20180820110718/http://powerspec.com:80/support/3DPrinters/i3plus/I3-Plus_UserManual.pdf

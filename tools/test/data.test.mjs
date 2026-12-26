@@ -23,6 +23,19 @@ test('an unknown source id is an error', () => {
   assert.ok(errors.some((e) => /unknown source "nope"/.test(e.msg)), JSON.stringify(errors));
 });
 
+test('a file picture must belong to a listed file', () => {
+  const brands = printrbot();
+  const m = brands[0].machines.find((x) => x.id === 'play');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'thumbs-'));
+  fs.cpSync(m.dir, dir, { recursive: true });
+  fs.mkdirSync(path.join(dir, 'thumbs'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'thumbs', 'no-such-file.webp'), '');
+  m.dir = dir;
+  const { errors } = validate({ brands, checkFiles: false });
+  fs.rmSync(dir, { recursive: true });
+  assert.ok(errors.some((e) => /belongs to no file/.test(e.msg)), JSON.stringify(errors));
+});
+
 test('a sourced fact without sources is an error', () => {
   const brands = printrbot();
   brands[0].machines.find((m) => m.id === 'simple-pro').data.specs.bed = { value: 'Heated', confidence: 'sourced' };

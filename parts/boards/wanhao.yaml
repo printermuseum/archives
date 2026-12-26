@@ -1,6 +1,50 @@
 maker: Wanhao
 about: A printer maker; the Duplicator i3 board is a Melzi.
 parts:
+- id: melzi
+  name: Wanhao Melzi
+  aliases:
+  - Duplicator i3 board
+  summary: Wanhao's version of the Melzi, used in the Duplicator i3 and sold under other names, such as the Monoprice Maker Select.
+    Known for its heated bed connector, which can overheat, melt and in some printers caught fire.
+  known_by: '2016-03-07'
+  released_note: Date of the 3D Printer Wiki page about it. The first Duplicator i3 of 2015 already had a Melzi.
+  based_on:
+  - name: Melzi 2.0
+    part: reprappro/melzi
+    note: The bed wires go to a plug-in connector here. On the original every wire is held by a screw.
+    sources:
+    - wk-melzi
+    - had-thermal
+  facts:
+  - label: Power
+    value: 12 V, with a linear regulator for 5 V
+    sources:
+    - wk-melzi
+  - label: Weak point
+    value: Heated bed connector
+    sources:
+    - had-thermal
+    - wk-bedterm
+  - label: Usual cure
+    value: Solder on XT60 connectors, or switch the bed with a separate MOSFET board
+    sources:
+    - wk-bedterm
+  open: unknown
+  used_in:
+  - wanhao/duplicator-i3
+  - monoprice/maker-select
+  note: Scott Rider examined a Chinese copy of the Melzi in 2017. The pads of the bed connector joined the copper through thin
+    bridges (thermal reliefs), the copper was thin (1 oz), and the connector was rated too low, so it overheated right at the
+    connector. An owner of a Duplicator i3 V2.1 saw a flame there in January 2017, and no fuse tripped. A charred bed
+    connector was also found in a Monoprice Maker Select V2 in December 2016. Look for brown marks or a soft plug before
+    using one of these printers, and don't leave it running alone.
+  sources:
+  - wk-melzi
+  - wk-bedterm
+  - had-thermal
+  - had-monoprice
+  - hubs-fire
 - id: i3-plus
   name: Duplicator i3 Plus board
   summary: The ATmega2560 board that replaced the Melzi in the i3 Plus.
@@ -15,7 +59,7 @@ parts:
   open: unknown
   used_in:
   - wanhao/duplicator-i3-plus
-  note: The earlier i3 uses a changed Melzi; see reprappro/melzi.
+  note: The earlier i3 uses a changed Melzi; see wanhao/melzi.
   sources:
   - kl-printer-wanhao-duplicator-i3-plus-2017
   - marlin-boards
@@ -45,3 +89,28 @@ sources:
   url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-wanhao-duplicator-i3-plus-2017.cfg
   kind: community
   note: Read 2026-12-25.
+- id: wk-melzi
+  title: '3D Printer Wiki: Printer board (Melzi) info'
+  url: https://3dprinterwiki.info/printer-board-melzi-info/
+  kind: community
+  note: 7 March 2016. Read 2026-12-26.
+- id: wk-bedterm
+  title: '3D Printer Wiki: Heat bed terminal burning fix'
+  url: https://3dprinterwiki.info/di3-mods/heat-bed-terminal-burning-fix/
+  kind: community
+  note: 6 November 2016. Read 2026-12-26.
+- id: had-thermal
+  title: 'Hackaday: Bad thermal design and burning down the house'
+  url: https://hackaday.com/2017/03/25/bad-thermal-design-and-burning-down-the-house
+  kind: community
+  note: 25 March 2017, on Scott Rider's look at a Chinese Melzi. Read 2026-12-26.
+- id: had-monoprice
+  title: "Hackaday: Don't leave 3D printers unattended, they can catch fire"
+  url: https://hackaday.com/2016/12/07/dont-leave-3d-printers-unattended-they-can-catch-fire/
+  kind: community
+  note: 7 December 2016, a Monoprice Maker Select V2. Read 2026-12-26.
+- id: hubs-fire
+  title: 'Hubs forum: Wanhao i3 V2.1 catches fire'
+  url: https://www.hubs.com/talk/t/wanhao-i3-v2-1-catches-fire/8651
+  kind: community
+  note: Owner's report, 5 January 2017. Read 2026-12-26.
