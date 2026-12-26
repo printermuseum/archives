@@ -1,0 +1,78 @@
+id: i3pro-xl
+brand: makerfront
+name: i3PRO XL
+aliases: [i3PRO – XL, MakerFront I3 Pro XL, FW_i3PROXL]
+tagline: The i3PRO with a 300 mm long bed
+summary: >-
+  MakerFront's steel Prusa i3 kit with a longer bed. It prints 200 x 300 x 185 mm, where the i3PRO prints 200 mm deep.
+  It has its own firmware, longer Y rods and belt, and a relay that switches the larger heated bed.
+predecessor: i3pro
+released:
+  value: 2016-01
+  display: By January 2016
+  confidence: sourced
+  sources: [asm]
+  note: The oldest dated document we have that names the XL is the build manual of 14 January 2016.
+kinematics: cartesian-bed-y
+frame: Laser-cut 3 mm steel, as the i3PRO, with two diagonal supports at the front of the base
+key_facts:
+  - { value: 200 × 300 × 185, label: 'build volume, mm' }
+  - { value: 3 mm steel, label: frame }
+flags:
+  open_hardware: none
+  open_hardware_note: >-
+    The firmware is Marlin, under the GPL. We found no drawing of the XL's own frame plates.
+specs:
+  build_volume: { value: { x: 200, y: 300, z: 185 }, display: 200 × 300 × 185 mm, unit: mm, confidence: sourced, sources: [fw, slicer] }
+  bed:
+    value: Heated bed with a 7 7/8 × 12 1/2 in, 1/8 in thick glass plate
+    confidence: sourced
+    sources: [asm, cfg]
+    note: The bed has two solder pads and is switched by a relay. It sits on washers and springs.
+  bed_levelling: { value: 'By hand, with a screw at each corner and a sheet of paper', confidence: sourced, sources: [cfg] }
+  nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: sourced, sources: [slicer] }
+  filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: sourced, sources: [slicer] }
+  extruder: { confidence: needs-source, note: The shared build manual does not name the extruder of the XL. }
+  weight: { confidence: needs-source }
+  footprint: { confidence: needs-source }
+electronics:
+  mainboard: { value: RAMPS 1.4 with an Arduino Mega 2560, confidence: sourced, sources: [asm, fw] }
+  drivers: { confidence: needs-source }
+  motion:
+    value: Stepper motors, GT2 belts, 8 mm smooth rods and threaded rods for Z
+    confidence: sourced
+    sources: [asm]
+    note: The Y rods are 495 mm and the Y belt 950 mm, against 395 mm and 750 mm on the i3PRO.
+  psu: { confidence: needs-source }
+electronics_note: >-
+  The relay is screwed to the frame through a hole the builder drills. It is driven from the bed output of the RAMPS
+  board.
+firmware:
+  mainboard:
+    name: Marlin, set up by MakerFront
+    version: "1.0.0"
+    confidence: sourced
+    sources: [fw, fwbeta]
+    note: >-
+      Differs from the i3PRO build in the Y travel (300 mm) and the machine name. The release source has no thermal
+      runaway protection; the beta of 1 April 2016 turns it on. We read this in the source and did not test it.
+      MakerFront said the beta was not ready for use.
+workflow:
+  - step: Firmware
+    text: Upload the XL firmware with the Arduino IDE. We have a copy of MakerFront's own download folder.
+    alive: true
+  - step: Levelling
+    text: As the i3PRO, but the rear of the bed is at Y 280 and the middle at Y 150.
+    alive: true
+  - step: Slicing
+    text: MakerFront's Cura settings for the i3PRO, with a depth of 300 mm.
+    alive: true
+model: { status: wanted }
+sources:
+  - { id: shoplist, title: 'MakerFront shop: 3D printers (i3PRO and i3PRO XL for sale)', url: 'https://web.archive.org/web/20160708203124/http://store.makerfront.com/product-category/3d-printers/', kind: manufacturer, date: '2016-07-08', note: Read 2026-12-26. }
+  - { id: asm, title: 'MakerFront: i3PRO/XL build manual V1.5', kind: manufacturer, date: '2016-01-14', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: cfg, title: 'MakerFront: i3PRO/XL configuration manual V1.0', kind: manufacturer, date: '2016-01-14', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: slicer, title: 'MakerFront: i3PRO/XL Cura setup', kind: manufacturer, date: '2016-01-14', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: fw, title: 'MakerFront: firmware FW_i3PRO_XL.zip', kind: source-code, date: '2015', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: fwbeta, title: 'MakerFront: beta 3 firmware for the i3PRO XL', kind: source-code, date: '2016-04-01', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: owner, title: 'YouTube: Makerfront I3 Pro XL build 2 (an owner unpacks one)', url: 'https://www.youtube.com/watch?v=Z7fU9kzSHw8', kind: community, date: '2016-04-19', note: Title and description read 2026-12-26. }

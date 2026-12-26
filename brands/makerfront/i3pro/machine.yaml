@@ -4,16 +4,27 @@ name: i3PRO
 aliases: [MakerFront i3, i3 Pro Steel, i3PRO All-Steel]
 tagline: All-steel Prusa i3 kit with no printed parts, 2015
 summary: >-
-  A Prusa i3 kit whose frame, extruder and carriages are cut from 3 mm steel. MakerFront based it on the P3Steel, an
-  open design, and redrew the plates. The electronics are the usual RAMPS 1.4 on an Arduino Mega.
+  A Prusa i3 kit whose frame and carriages are cut from 3 mm steel. MakerFront based it on the P3Steel, an open
+  design, and redrew the plates. The electronics are a RAMPS 1.4 on an Arduino Mega. A version with a longer bed,
+  the i3PRO XL, has its own page.
 built_on:
   relation: derived
   name: P3Steel
   machine: p3steel/p3steel
   note: >-
     MakerFront names Thingiverse design 463371 by revolucion3D as its starting point, with 6 major and over 40 minor
-    changes.
-  sources: [launch]
+    changes. The manuals credit the original Prusa design. MakerFront's drawing holds 45 flat parts under 33 names,
+    such as main frame, rear verticals, bed frame and X carriage. Its layout is close to revolucion3D's drawing: a
+    rectangular main frame, two side plates that brace it, a square bed frame and two spool arms. MakerFront's name is cut
+    into the main frame. The same drawing also holds parts for the LCD and for a longer bed.
+  sources: [launch, asm, dwg]
+variants:
+  - id: v1-5
+    name: Version 1.5
+    differences: >-
+      Both vertical frame supports are the same part. Small washers sit beside the Y idler bearings, the Y motor mount
+      can tension the belt, the bed is black and the fan is wired to other pins. The shop sold it as "Black V1.5".
+    sources: [asm, shopfront]
 released:
   value: 2015-05
   display: May 2015
@@ -29,40 +40,90 @@ price:
 kinematics: cartesian-bed-y
 frame: Laser-cut 3 mm steel, powder coated
 key_facts:
-  - { value: No printed parts, label: 'all plates, carriages and the extruder are steel' }
+  - { value: No printed parts, label: 'frame, carriages and mounts are steel' }
   - { value: 200 × 200 × 185, label: 'build volume, mm' }
   - { value: 'US$399', label: kit }
 flags:
   open_hardware: none
   open_hardware_note: >-
     The P3Steel it is based on is published under CC BY-SA 3.0, as MakerFront says. A forum user asked for MakerFront's
-    own drawings. It answered that it was still working on the licence. We found no copy of those drawings.
+    own drawings. It answered that it was still working on the licence. We have a copy of its drawing of the plates. It
+    states no licence, so we do not publish it. The firmware is Marlin, under the GPL.
 specs:
-  build_volume: { value: { x: 200, y: 200, z: 185 }, display: 200 × 200 × 185 mm, unit: mm, confidence: sourced, sources: [launch, shop15] }
-  bed: { value: "Heated; the 8 × 8 in glass plate is not included", confidence: sourced, sources: [shop15] }
-  nozzle: { value: 0.4, unit: mm, confidence: sourced, sources: [launch] }
-  filament: { value: 1.75, unit: mm, confidence: sourced, sources: [launch] }
-  extruder: { value: MK8 with adjustable tension, confidence: sourced, sources: [launch] }
+  build_volume: { value: { x: 200, y: 200, z: 185 }, display: 200 × 200 × 185 mm, unit: mm, confidence: sourced, sources: [launch, shop15, slicer, fw] }
+  bed:
+    value: MK2B heated bed with an 8 × 8 in, 1/8 in thick glass plate held by four binder clips
+    confidence: sourced
+    sources: [bom, cfg, shop15]
+    note: The shop did not include the glass plate.
+  bed_levelling: { value: 'By hand, with a screw at each corner and a sheet of paper', confidence: sourced, sources: [cfg] }
+  nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: sourced, sources: [launch, slicer] }
+  filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: sourced, sources: [launch, slicer] }
+  extruder: { value: MK8 with adjustable tension, confidence: sourced, sources: [launch, bom] }
+  hotend:
+    value: Comes built on the MK8 extruder assembly
+    confidence: sourced
+    sources: [bom, asm]
+    note: MakerFront's documents do not name the maker of the hot end.
   layer_height: { value: 0.1 mm, confidence: sourced, sources: [launch] }
   footprint: { value: "390 × 396 mm, 370 mm tall", confidence: sourced, sources: [shop15] }
   weight: { value: 22 lb (about 10 kg), confidence: sourced, sources: [shop15] }
+  connectivity: { value: USB at 250000 baud; an SD card slot came with the LCD kit, confidence: sourced, sources: [fw, launch] }
 electronics:
-  mainboard: { value: RAMPS 1.4 with an Arduino Mega 2560, confidence: sourced, sources: [launch] }
-  drivers: { value: A4988, confidence: sourced, sources: [launch] }
+  mainboard: { value: RAMPS 1.4 with an Arduino Mega 2560, confidence: sourced, sources: [launch, bom, fw] }
+  drivers: { value: Five A4988, confidence: sourced, sources: [bom] }
   display:
-    value: None; a 2004 LCD with card slot was an option at first
+    value: None in the kit; a 20 × 4 character LCD was an option at first
     confidence: sourced
-    sources: [launch, shop15]
-    note: Dropped on 16 June 2015 because of interference.
-  motion: { value: 'NEMA 17 motors, GT2 belts, 8 mm rods, threaded rods for Z', confidence: sourced, sources: [launch, pw2] }
-  psu: { value: '12 V, 400 W', confidence: sourced, sources: [launch] }
-electronics_note: The frame has holes for a Raspberry Pi above the Arduino. MakerFront recommended OctoPrint in place of the display.
+    sources: [launch, shop15, lcd, fw]
+    note: The shop dropped the LCD kit on 16 June 2015 because of interference.
+  motion:
+    value: Four NEMA 17 motors for X, Y and Z, GT2 belts, 8 mm smooth rods and two M5 threaded rods for Z
+    confidence: sourced
+    sources: [bom, asm]
+    note: >-
+      Rods: four of 395 mm for X and Y, two of 320 mm for Z. Threaded rods of 300 mm on 5 mm couplers. Belts of 910 mm
+      (X) and 750 mm (Y) with 20 tooth pulleys. Twelve LM8UU bearings and four 623ZZ.
+  psu: { value: '12 V, 400 W', confidence: sourced, sources: [launch, bom] }
+electronics_note: >-
+  Three mechanical end switches. The kit came with a 110 V power cord, and the manual says to set the supply to 110 V.
+  The frame has holes for a Raspberry Pi above the Arduino, and MakerFront recommended OctoPrint in place of the display.
+firmware:
+  mainboard:
+    name: Marlin, set up by MakerFront
+    version: "1.0.0"
+    confidence: sourced
+    sources: [cfg, fw, fwbeta]
+    note: >-
+      The release build reports Marlin 1.0.0; MakerFront's notes end on 27 May 2015. MakerFront also gave out a beta
+      marked "MF i3PRO v1.5", dated 1 April 2016, and said it was not ready for use. The release source has no thermal
+      runaway protection; the beta turns it on. We read this in the source and did not test it.
 workflow:
-  - { step: Firmware, text: 'MakerFront shared its manuals and firmware in a Google Drive folder that is no longer public. Marlin supports this board.', alive: true }
-  - { step: Slicing and printing, text: Any slicer. G-code by USB or from OctoPrint., alive: true }
+  - step: Firmware
+    text: >-
+      Upload it with the Arduino IDE. MakerFront's own download folder held it with the manuals, the parts list and the
+      drawing of the plates. That folder now asks for a sign-in; we have a copy.
+    alive: true
+  - step: First start
+    text: Home each axis and level the bed with Pronterface, as the configuration manual shows.
+    alive: true
+  - step: Slicing and printing
+    text: >-
+      MakerFront set up Cura 15.02.1, with 0.2 mm layers, 40 mm/s, 200 °C and a 40 °C bed for PLA. G-code goes over USB
+      or from OctoPrint.
+    alive: true
 model: { status: wanted }
 sources:
   - { id: launch, title: 'RepRap forum: Introducing the i3PRO, from MakerFront', url: 'https://reprap.org/forum/read.php?94,505482', kind: manufacturer, date: '2015-05-05', note: Written by MakerFront. Read 2026-12-26. }
   - { id: shop15, title: 'MakerFront shop: i3PRO', url: 'https://web.archive.org/web/20150719211919/http://store.makerfront.com:80/index.php?route=product/product&product_id=125', kind: manufacturer, date: '2015-07-19', note: Read 2026-12-26. }
   - { id: shop16, title: 'MakerFront shop: i3PRO, later page', url: 'https://web.archive.org/web/20160113032411/https://www.makerfront.com/shop/3d-printers/i3pro/', kind: manufacturer, date: '2016-01-13', note: Read 2026-12-26. }
   - { id: pw2, title: 'Positronic Works: Makerfront rebuild, part 2', url: 'https://positronic.works/makerfront-rebuild-part-2-printed-parts/', kind: community, date: '2022-01-26', note: Read 2026-12-26. }
+  - { id: asm, title: 'MakerFront: i3PRO/XL build manual V1.5', kind: manufacturer, date: '2016-01-14', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: cfg, title: 'MakerFront: i3PRO/XL configuration manual V1.0', kind: manufacturer, date: '2016-01-14', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: slicer, title: 'MakerFront: i3PRO/XL Cura setup', kind: manufacturer, date: '2016-01-14', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: lcd, title: 'MakerFront: i3PRO LCD kit manual', kind: manufacturer, date: '2015-05-31', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: bom, title: 'MakerFront: i3PRO kit parts list, rev. 1.2', kind: manufacturer, date: '2015-04-26', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: dwg, title: 'MakerFront: drawing i3PRO_050815 (DWG and PDF)', kind: manufacturer, date: '2015-05', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: fw, title: 'MakerFront: firmware FW_i3PRO.zip', kind: source-code, date: '2015-05', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: fwbeta, title: 'MakerFront: beta 3 firmware for the i3PRO', kind: source-code, date: '2016-04-01', note: "From MakerFront's own download folder. Read 2026-12-26." }
+  - { id: shopfront, title: 'MakerFront shop: front page', url: 'https://web.archive.org/web/20151127163058/http://store.makerfront.com/', kind: manufacturer, date: '2015-11-27', note: Read 2026-12-26. }
