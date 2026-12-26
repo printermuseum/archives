@@ -172,6 +172,7 @@ if (results) {
     if (!s) { results.textContent = 'The search list did not load. Reload the page to try again.'; return; }
     const all = [
       ...s.entries.filter((e) => e.type === 'brand' || e.type === 'machine').map((e) => ({ kind: e.type === 'brand' ? 'Brands' : 'Printers', title: e.title, text: e.text, url: `${base}${e.key}/` })),
+      ...s.entries.filter((e) => e.type === 'community').map((e) => ({ kind: 'Community builds', title: e.title, text: e.text, url: `${base}community/${e.key}/` })),
       ...(f?.files || []).map((x) => ({ kind: 'Files', title: x.name, text: x.description || '', url: `${base}${x.machine}/` })),
       ...(q?.parts || []).map((x) => ({ kind: 'Parts', title: x.name, text: `${x.maker}. ${x.summary} ${x.aliases.join(' ')}`, url: `${base}parts/${x.key}/` })),
       ...(w?.projects || []).map((x) => ({ kind: 'Software', title: x.name, text: `${x.description || ''} ${x.source}`, url: x.url })),
@@ -190,7 +191,7 @@ if (results) {
       results.append(p);
     }
     const best = (kind) => (hits.find((h) => h.kind === kind)?.score ?? 9) + (kind === 'Files' || kind === 'Software' ? 2 : 0); // the machine or part before a program named after it
-    for (const kind of ['Printers', 'Brands', 'Parts', 'Files', 'Software'].sort((a, b) => best(a) - best(b))) {
+    for (const kind of ['Printers', 'Brands', 'Community builds', 'Parts', 'Files', 'Software'].sort((a, b) => best(a) - best(b))) {
       const list = hits.filter((h) => h.kind === kind).slice(0, 40);
       if (!list.length) continue;
       const h2 = document.createElement('h2'); h2.textContent = kind;

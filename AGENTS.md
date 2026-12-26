@@ -27,6 +27,7 @@ node tools/cad-report.mjs <file.step>                 # measure CAD
 ## Where things go
 
 - `brands/<brand>/<printer>/machine.yaml`: facts, as sold. Example: `brands/printrbot/simple-pro/`.
+- `community/<id>.yaml`: a printer somebody designed and built that was never a product (CONTRIBUTING.md, Community builds).
 - `brands/<brand>/<printer>/files.yaml`: firmware, manuals, CAD, each with licence and origin.
 - `brands/<brand>/<printer>/mods/`: changes people made. Never mix them into `machine.yaml`.
 - `parts/{boards,drivers,hotends,extruders,accessories}/<maker>.yaml`: the history of parts and accessories. A picture is

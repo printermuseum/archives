@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
-import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms, GROUPS, BOARDGROUPS, SOFTWARE } from './agents.mjs';
+import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms, communityMd, GROUPS, BOARDGROUPS, SOFTWARE } from './agents.mjs';
 
 const [api, out] = process.argv.slice(2);
 if (!api || !out) throw new Error('usage: build.mjs <api dir> <out dir>');
@@ -209,6 +209,7 @@ const GUIDES = readIf('guides.json')?.guides || [];
 const PARTS = readIf('parts.json')?.parts || [];
 const PARTKIND = { boards: ['Boards', 'Control boards'], drivers: ['Drivers', 'Stepper drivers'], hotends: ['Hotends', 'Hotends'], extruders: ['Extruders', 'Extruders'], accessories: ['Accessories', 'Accessories'] };
 const COVER = readIf('coverage.json') || { authors: [], items: [] };
+const BUILDS = readIf('community.json')?.builds || [];
 const AUTHOR = new Map(COVER.authors.map((a) => [a.id, a]));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const day = (d, year) => { const [y, m, n] = d.split('-').map(Number); return [n, m && MONTHS[m - 1].slice(0, 3), year && y].filter(Boolean).join(' '); };
@@ -286,7 +287,7 @@ async function brands() {
     cards.push(`<a class="exhibit" data-brandcard="${esc(b.name)}" href="${BASE}${b.id}/"${letter === last ? '' : ` id="letter-${letter}"`}><span class="stand"><img src="${p.url}" width="${p.w}" height="${p.h}" alt="" loading="lazy"></span><span class="placard"><b>${esc(b.name)}</b><span>${about}</span></span></a>`);
     if (letter !== last) letters.push(letter); last = letter;
   }
-  const body = `<section class="intro small"><h1>${idx.brands.length} brands</h1></section><div class="filter needs-js">${finder('[data-brandcard]', 'main>section', 'Find a brand')}</div><nav class="jump letters" aria-label="Letters">${letters.map((l) => `<a href="#letter-${l}">${l}</a>`).join('')}</nav><section><div class="wall brandwall">${cards.join('')}</div></section>${plain.length ? `<section><h2>No picture yet</h2><ul class="more">${plain.join('')}</ul></section>` : ''}`;
+  const body = `<section class="intro small"><h1>${idx.brands.length} brands</h1></section><div class="filter needs-js">${finder('[data-brandcard]', 'main>section', 'Find a brand')}</div><nav class="jump letters" aria-label="Letters">${letters.map((l) => `<a href="#letter-${l}">${l}</a>`).join('')}</nav><section><div class="wall brandwall">${cards.join('')}</div></section>${plain.length ? `<section><h2>No picture yet</h2><ul class="more">${plain.join('')}</ul></section>` : ''}${BUILDS.length ? `<section class="prose"><h2>Not from a brand</h2><p>Printers that people designed and built themselves are under <a href="${BASE}community/">Community builds</a>.</p></section>` : ''}`;
   page('brands/', { title: 'Brands', desc: 'The makers in the archive.', body });
 }
 
@@ -380,6 +381,8 @@ async function machine(key) {
   if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
   if (m.variants.length) body += `<section class="prose"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'Versions' : 'Versions sold'}</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
   if (m.mods.length) body += `<section><h2>Changes people made</h2><p>Everything above is stock. These are not.</p><dl class="facts wide">${m.mods.map((x) => `<div class="fact"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}${modFoot(x)}</dd></div>`).join('')}</dl></section>`;
+  const from = buildsFrom(key);
+  if (from.length) body += `<section><h2>Community builds from this design</h2>${buildList(from)}</section>`;
   const press = COVER.items.filter((i) => i.machines.includes(m.key));
   if (press.length) body += `<section><h2>Reviews and reports</h2>${coverList(press.slice(0, 8), true)}${press.length > 8 ? `<details><summary>${press.length - 8} more</summary>${coverList(press.slice(8), true)}</details>` : ''}</section>`;
   if (shots.length > 1) body += `<section><h2>Pictures</h2><div class="shots">${shots.filter((x) => x !== main).map(([p, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(p.alt || p.caption)}"><figcaption>${esc(p.caption)}${p.licence ? `. ${esc(p.credit || 'Unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
@@ -393,7 +396,7 @@ async function machine(key) {
   if (main?.[0].licence) body += `<p class="quiet">Main picture: ${main[0].caption === 'CAD model' ? 'CAD model, ' : ''}${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
   const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
   body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${helpRow(m)}`;
-  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main && await shareCard(key, [main[1]]), md: machineMd(m, { F, site: SITE, repo: REPO, fileUrl, abs: (p) => (/^https?:/.test(p) ? p : p.startsWith(BASE) ? `${SITE}/${p.slice(BASE.length)}` : `${SITE}/api/v1/${p}`), parts: PARTS.filter((p) => p.used_in.some((x) => x.machine === key)), press }) });
+  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main && await shareCard(key, [main[1]]), md: machineMd(m, { F, site: SITE, repo: REPO, fileUrl, abs: (p) => (/^https?:/.test(p) ? p : p.startsWith(BASE) ? `${SITE}/${p.slice(BASE.length)}` : `${SITE}/api/v1/${p}`), parts: PARTS.filter((p) => p.used_in.some((x) => x.machine === key)), press, builds: from }) });
 }
 
 // Community firmware next to each other, then what to check before changing it.
@@ -598,6 +601,35 @@ async function yearPages() {
     page(`years/${y}/`, { title: `${y}`, desc: `3D printers that came out in ${y}, and what people wrote and filmed about them.`, body: `<section class="intro small"><h1>${y}</h1></section>${x.out.length ? `<section><h2>New printers</h2>${await wall(x.out, 'brand')}</section>` : ''}${x.inside.length ? `<section><h2>New parts</h2><p>${x.inside.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.said.length ? `<section><h2>Written and filmed that year</h2>${months.map((k) => `<div class="month"><h3>${k ? MONTHS[Number(k) - 1] : 'Month not known'}</h3>${coverList(x.said.filter((i) => i.date.slice(5, 7) === k))}</div>`).join('')}</section>` : ''}<nav class="pager" aria-label="Other years">${n ? `<a rel="prev" href="${BASE}years/${all[n - 1]}/">${all[n - 1]}</a>` : '<span></span>'}${n < all.length - 1 ? `<a rel="next" href="${BASE}years/${all[n + 1]}/">${all[n + 1]}</a>` : ''}</nav>` });
   }
 }
+// ---- Community builds: printers somebody designed and built. They are not machines, so no timeline, brand or count has them.
+const buildsFrom = (key) => BUILDS.filter((b) => b.based_on.some((x) => x.machine === key));
+const buildList = (list) => `<ul class="guides">${list.map((b) => `<li><a href="${BASE}community/${b.id}/"><b>${esc(b.name)}</b></a><span>${esc(b.designer)}, ${b.year}. ${esc(b.summary)}</span></li>`).join('')}</ul>`;
+const plainShot = (b) => b.photos.find((p) => p.stock && p.background === 'plain');
+async function community() {
+  if (!BUILDS.length) return;
+  const cards = await Promise.all(BUILDS.map(async (b) => {
+    const p = await picture(plainShot(b)?.src, 440);
+    return `<a class="exhibit" href="${BASE}community/${b.id}/"><span class="stand">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="" loading="lazy">` : `<span class="words" aria-hidden="true">${esc(b.name)}</span>`}</span><span class="placard"><b>${esc(b.name)}</b><span>${esc(b.designer)}, ${b.year}</span><span>${esc(b.summary)}</span></span></a>`;
+  }));
+  const about = 'Printers that somebody designed and built, but that were never a product or a widely built design.';
+  page('community/', { title: 'Community builds', desc: about, md: communityMd.list(BUILDS, { site: SITE }), body: `<section class="intro small"><h1>Community builds</h1><p>${about} <a href="${REPO}/blob/main/CONTRIBUTING.md#community-builds">Add yours</a>.</p></section><div class="wall builds">${cards.join('')}</div>` });
+  for (const b of BUILDS) {
+    const S = b.sources;
+    noteSources = S;
+    const shots = [];
+    for (const p of b.photos) shots.push([p, await picture(p.src, 1100)]);
+    const fact = (f) => `<div class="fact"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}${cite(f, S)}${f.note ? `<small>${note(f.note)}</small>` : ''}</dd></div>`;
+    const from = (x) => `<li>${x.machine && byKey.has(x.machine) ? `<a href="${BASE}${x.machine}/">${esc(byKey.get(x.machine).full_name)}</a>` : `<a href="${esc(x.url)}">${esc(x.name)}</a>`}${x.what ? `: ${esc(x.what.toLowerCase())}` : ''}${x.licence ? `, ${esc(x.licence)}` : ''}${x.machine && x.url ? ` (<a href="${esc(x.url)}">design files</a>)` : ''}${cite(x, S)}</li>`;
+    let body = `<header class="head"><p class="crumb"><a href="${BASE}community/">Community builds</a></p><h1>${esc(b.name)}</h1><p class="lead">${esc(b.summary)}</p><p class="quiet">Designed and built by ${esc(b.designer)}, ${b.year}.</p></header><section class="prose">${paras(b.text)}${!shots.length && b.links.length ? `<p><a href="${esc(b.links[0].url)}">${esc(b.links[0].title)}</a></p>` : ''}</section>`;
+    body += `<section class="prose"><h2>Facts</h2><dl class="facts wide">${b.facts.map(fact).join('')}</dl></section>`;
+    if (b.differences.length) body += `<section class="prose"><h2>What it does differently</h2><ul>${b.differences.map((x) => `<li>${esc(x.text)}${cite(x, S)}</li>`).join('')}</ul></section>`;
+    if (b.based_on.length) body += `<section class="prose"><h2>Based on</h2><ul>${b.based_on.map(from).join('')}</ul></section>`;
+    if (shots.length) body += `<section><h2>Pictures</h2><div class="shots">${shots.map(([p, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(p.alt || p.caption)}"><figcaption>${esc(p.caption)}${p.licence ? `. ${esc(p.credit || 'Unknown')}, ${esc(p.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
+    if (b.files.length) body += `<section><h2>Files</h2>${badgeKey(b.files.map((f) => f.badge))}<ul class="files">${b.files.map((f) => fileRow({ url: fileUrl(f), name: f.name, kind: f.kind, thumb: f.thumbnail && apiUrl(f.thumbnail), about: f.description, small: [f.size ? kb(f.size) : '', /^not stated$/i.test(f.licence) ? 'licence not stated' : f.licence, f.status === 'archived' ? '' : (f.sha256 ? 'copy kept, not published here' : 'not archived yet')], mark: f.badge, sum: f.sha256 })).join('')}</ul></section>`;
+    body += `<section class="prose"><h2>Links</h2><ul>${b.links.map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`).join('')}</ul></section>${sourceList(S)}${b.edit_url ? `<p><a href="${esc(b.edit_url)}">Edit this entry</a> or <a href="${ask('1-fix-fact.yml', { title: `[fix] ${b.name}: `, page: `${SITE}/community/${b.id}/` })}">tell us what is wrong</a>.</p>` : ''}`;
+    page(`community/${b.id}/`, { title: b.name, desc: b.summary, body, image: shots[0] && await shareCard(`community-${b.id}`, [shots[0][1]]), md: communityMd.one(b, { site: SITE, byKey, fileUrl, abs: (p) => `${SITE}/api/v1/${p}` }) });
+  }
+}
 function help() {
   const printer = 'Printrbot Simple Pro';
   page('help/', { title: 'Help', desc: 'Get help with a 3D printer from your own AI assistant, report a mistake, or add a printer.', body: `<article class="prose"><h1>Help</h1>
@@ -624,7 +656,7 @@ function rest() {
 
 function forAgents() {
   write('printers.md', printersMd(machines, { site: SITE }));
-  write('llms.txt', llms({ site: SITE, repo: REPO, brands: idx.brands, machines, agentRepo: AGENT, kinds: Object.entries(PARTKIND).map(([k, v]) => [k, v[1], PARTS.filter((p) => p.kind === k).length]).filter((x) => x[2]) }));
+  write('llms.txt', llms({ site: SITE, repo: REPO, brands: idx.brands, machines, agentRepo: AGENT, builds: BUILDS, kinds: Object.entries(PARTKIND).map(([k, v]) => [k, v[1], PARTS.filter((p) => p.kind === k).length]).filter((x) => x[2]) }));
   write('robots.txt', `User-agent: *\nAllow: /\n\n${idx.site_url ? `Sitemap: ${idx.site_url}/sitemap.txt\n` : ''}`);
 }
 
@@ -633,7 +665,7 @@ fs.cpSync(path.join(here, 'static'), out, { recursive: true });
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); help(); rest(); forAgents();
+compare(); files(); guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);

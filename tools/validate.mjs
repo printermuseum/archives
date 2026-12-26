@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { gunzipSync } from 'node:zlib';
-import { ROOT, BRANDS_DIR, loadAll, loadGuides, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
+import { ROOT, BRANDS_DIR, COMMUNITY_DIR, loadAll, loadCommunity, loadGuides, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
 import { loadDesigns, designProblems, DESIGNS_FILE } from './lib/designs.mjs';
 
 export const LIMITS = {
@@ -86,7 +86,7 @@ function factRefs(obj, out = []) {
   return out;
 }
 
-export function validate({ brands = loadAll(), checkFiles = true, designs } = {}) {
+export function validate({ brands = loadAll(), community = loadCommunity(), checkFiles = true, designs } = {}) {
   const ajv = makeAjv();
   const errors = [];
   const warnings = [];
@@ -159,9 +159,11 @@ export function validate({ brands = loadAll(), checkFiles = true, designs } = {}
     for (const m of b.machines) validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, checkPhotos });
   }
 
+  for (const c of community) validateBuild(c, { check, err, checkFiles, machineIndex, checkPhotos });
+
   // Personal data and image sizes across the whole data tree.
-  if (fs.existsSync(BRANDS_DIR)) {
-    for (const p of walk(BRANDS_DIR)) {
+  {
+    for (const p of [BRANDS_DIR, COMMUNITY_DIR].filter((d) => fs.existsSync(d)).flatMap((d) => walk(d))) {
       if (/\.ya?ml$/.test(p)) {
         const lines = fs.readFileSync(p, 'utf8').split('\n');
         lines.forEach((line, i) => {
@@ -265,6 +267,63 @@ function dupes(list) {
   return [...out];
 }
 
+/** A list of files (files.yaml, or the files of a community build) with what `dir` stores of them in files/ and thumbs/. Returns the ids. */
+function checkFileList(data, file, dir, { check, err, checkFiles }) {
+  const fileIds = new Set();
+  const listedPaths = new Set();
+  if (data) {
+    check('files', data, file);
+    const list = data.files || [];
+    dupes(list.map((f) => f.id)).forEach((x) => err(file, `duplicate file id "${x}"`));
+    for (const f of list) {
+      fileIds.add(f.id);
+      for (const s of f.storage || []) {
+        if (s.type !== 'repo') continue;
+        const p = path.join(dir, s.path);
+        listedPaths.add(path.normalize(p));
+        if (!fs.existsSync(p)) {
+          err(file, `file "${f.id}": ${s.path} does not exist`);
+          continue;
+        }
+        if (!checkFiles) continue;
+        const size = fs.statSync(p).size;
+        if (f.size !== undefined && f.size !== size) err(file, `file "${f.id}": size is ${size}, the list says ${f.size}`);
+        if (f.sha256) {
+          const sum = sha256File(p);
+          if (sum !== f.sha256) err(file, `file "${f.id}": sha256 is ${sum}, the list says ${f.sha256}`);
+        } else err(file, `file "${f.id}" is stored in the repo but has no sha256`);
+      }
+      if (f.cad_origin === 'unofficial' && f.status === 'archived' && !f.cad_check) err(file, `file "${f.id}": unofficial CAD is published only after a check against the real machine; add cad_check, or use status "pending" (docs/cad.md)`);
+      if (f.status === 'archived' && !(f.storage || []).some((s) => s.type !== 'origin')) err(file, `file "${f.id}" is "archived" but has no copy of ours (repo, release, ia or git-mirror)`);
+    }
+  }
+  const own = (sub) => (fs.existsSync(path.join(dir, sub)) ? path.join(dir, sub) : null);
+  if (own('files')) for (const p of walk(own('files'))) if (!listedPaths.has(path.normalize(p))) err(p, 'this file is not listed in files.yaml (every archived file needs its licence and checksum)');
+  // Small pictures for the file lists: thumbs/<file id>.webp
+  if (own('thumbs')) for (const f of fs.readdirSync(own('thumbs'))) {
+    const at = path.join(own('thumbs'), f);
+    if (!f.endsWith('.webp') || !fileIds.has(f.slice(0, -5))) err(at, 'this picture belongs to no file: name it <id in files.yaml>.webp');
+    else if (fs.statSync(at).size > 100e3) err(at, 'a file picture is 100 kB at most (tools/file-pictures.py makes them)');
+  }
+  return fileIds;
+}
+
+/** community/<id>.yaml: a printer somebody designed and built that was never a product or a widely built design. */
+function validateBuild(c, { check, err, checkFiles, machineIndex, checkPhotos }) {
+  const d = c.data;
+  check('community', d, c.file);
+  if (d.id !== c.id) err(c.file, `id "${d.id}" must match the file name "${c.id}"`);
+  const sources = new Set((d.sources || []).map((s) => s.id));
+  dupes((d.sources || []).map((s) => s.id)).forEach((x) => err(c.file, `duplicate source id "${x}"`));
+  for (const ref of factRefs({ ...d, sources: undefined, files: undefined, photos: undefined })) if (!sources.has(ref)) err(c.file, `unknown source "${ref}"`);
+  for (const b of d.based_on || []) if (b.machine && !machineIndex.has(b.machine)) err(c.file, `based_on "${b.machine}" has no page`);
+  const own = path.join(c.dir, c.id);
+  // Paths in the file list are relative to community/; only this build's own folder is looked through for strays.
+  for (const f of d.files || []) for (const s of f.storage || []) if (s.type === 'repo' && !s.path.startsWith(`${c.id}/files/`)) err(c.file, `file "${f.id}": store it in ${c.id}/files/`);
+  checkFileList({ files: (d.files || []).map((f) => ({ ...f, storage: (f.storage || []).map((s) => (s.type === 'repo' ? { ...s, path: s.path.slice(c.id.length + 1) } : s)) })) }, c.file, own, { check, err, checkFiles });
+  if (d.photos) checkPhotos({ file: c.file, data: { photos: d.photos } }, own, sources);
+}
+
 function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, checkPhotos }) {
   const d = m.data;
   check('machine', d, m.file);
@@ -300,45 +359,7 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
   const modelDir = path.join(m.dir, 'model');
   if (fs.existsSync(modelDir)) for (const f of fs.readdirSync(modelDir)) if (f.endsWith('.sc') && !versions.some((v) => v.file === `model/${f}`)) err(m.file, `model/${f} is not listed in model.versions`);
 
-  // Files
-  const fileIds = new Set();
-  const listedPaths = new Set();
-  if (m.files) {
-    check('files', m.files.data, m.files.file);
-    const list = m.files.data.files || [];
-    dupes(list.map((f) => f.id)).forEach((x) => err(m.files.file, `duplicate file id "${x}"`));
-    for (const f of list) {
-      fileIds.add(f.id);
-      for (const s of f.storage || []) {
-        if (s.type !== 'repo') continue;
-        const p = path.join(m.dir, s.path);
-        listedPaths.add(path.normalize(p));
-        if (!fs.existsSync(p)) {
-          err(m.files.file, `file "${f.id}": ${s.path} does not exist`);
-          continue;
-        }
-        if (!checkFiles) continue;
-        const size = fs.statSync(p).size;
-        if (f.size !== undefined && f.size !== size) err(m.files.file, `file "${f.id}": size is ${size}, files.yaml says ${f.size}`);
-        if (f.sha256) {
-          const sum = sha256File(p);
-          if (sum !== f.sha256) err(m.files.file, `file "${f.id}": sha256 is ${sum}, files.yaml says ${f.sha256}`);
-        } else err(m.files.file, `file "${f.id}" is stored in the repo but has no sha256`);
-      }
-      if (f.cad_origin === 'unofficial' && f.status === 'archived' && !f.cad_check) err(m.files.file, `file "${f.id}": unofficial CAD is published only after a check against the real machine; add cad_check, or use status "pending" (docs/cad.md)`);
-      if (f.status === 'archived' && !(f.storage || []).some((s) => s.type !== 'origin')) err(m.files.file, `file "${f.id}" is "archived" but has no copy of ours (repo, release, ia or git-mirror)`);
-    }
-  }
-  const filesDir = path.join(m.dir, 'files');
-  if (fs.existsSync(filesDir)) {
-    for (const p of walk(filesDir)) if (!listedPaths.has(path.normalize(p))) err(p, 'this file is not listed in files.yaml (every archived file needs its licence and checksum)');
-  }
-  // Small pictures for the file lists: thumbs/<file id>.webp
-  if (fs.existsSync(path.join(m.dir, 'thumbs'))) for (const f of fs.readdirSync(path.join(m.dir, 'thumbs'))) {
-    const at = path.join(m.dir, 'thumbs', f);
-    if (!f.endsWith('.webp') || !fileIds.has(f.slice(0, -5))) err(at, 'this picture belongs to no file: name it <id in files.yaml>.webp');
-    else if (fs.statSync(at).size > 100e3) err(at, 'a file picture is 100 kB at most (tools/file-pictures.py makes them)');
-  }
+  const fileIds = checkFileList(m.files?.data, m.files?.file, m.dir, { check, err, checkFiles });
   if (d.firmware) for (const fw of Object.values(d.firmware)) if (fw.rollback_file && !fileIds.has(fw.rollback_file)) err(m.file, `rollback_file "${fw.rollback_file}" is not in files.yaml`);
 
   // A page describes the stock machine and its mods, never one owner's machine and its state.

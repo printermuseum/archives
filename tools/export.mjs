@@ -15,17 +15,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { ROOT, loadAll, loadGuides, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
+import { ROOT, loadAll, loadCommunity, loadGuides, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
 import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
 import { loadDesigns } from './lib/designs.mjs';
-import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL } from './lib/badges.mjs';
+import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL, COMMUNITY } from './lib/badges.mjs';
 
 export const API_VERSION = 1;
 const SOLIDCRAFT_APP = 'https://docs.solidcraft.io/app/';
 
 const env = (k, d = '') => (process.env[k] || d).replace(/\/+$/, '');
 
-export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true, designs = loadDesigns() } = {}) {
+export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true, designs = loadDesigns(), community = loadCommunity() } = {}) {
   const allKeys = new Set(brands.flatMap((b) => b.machines.map((m) => `${b.id}/${m.id}`)));
   const fields = readYaml(path.join(ROOT, 'schema', 'fields.yaml'));
   const generated = new Date().toISOString();
@@ -58,6 +58,22 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       return out;
     });
 
+  // A listed file with its download address. `dir` holds what `storage` names; `thumbs` is the folder with thumbs/.
+  const fileEntry = (f, dir, thumbs, extra, badge) => {
+    const repo = (f.storage || []).find((s) => s.type === 'repo');
+    const download = repo ? addAsset(path.join(dir, repo.path)) : null;
+    const thumb = path.join(thumbs, 'thumbs', `${f.id}.webp`);
+    return {
+      ...f,
+      ...extra,
+      download,
+      download_url: download ? absolute(download) : (f.storage || []).find((s) => s.type === 'release' || s.type === 'ia' || (s.type === 'git-mirror' && s.url?.includes('/raw/')))?.url || null,
+      // A snapshot of what is in the file, made by tools/file-pictures.py.
+      thumbnail: fs.existsSync(thumb) ? addAsset(thumb) : null,
+      badge,
+    };
+  };
+
   const out = { files: new Map() };
   const put = (p, data) => out.files.set(p, data);
 
@@ -74,17 +90,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       const key = `${b.id}/${m.id}`;
       const counts = countFacts(md);
       const files = (m.files?.data.files || []).map((f) => {
-        const repo = (f.storage || []).find((s) => s.type === 'repo');
-        const download = repo ? addAsset(path.join(m.dir, repo.path)) : null;
-        const file = {
-          ...f,
-          machine: key,
-          download,
-          download_url: download ? absolute(download) : (f.storage || []).find((s) => s.type === 'release' || s.type === 'ia' || (s.type === 'git-mirror' && s.url?.includes('/raw/')))?.url || null,
-          // A snapshot of what is in the file, made by tools/file-pictures.py.
-          thumbnail: fs.existsSync(path.join(m.dir, 'thumbs', `${f.id}.webp`)) ? addAsset(path.join(m.dir, 'thumbs', `${f.id}.webp`)) : null,
-          badge: fileBadge(f, bd),
-        };
+        const file = fileEntry(f, m.dir, m.dir, { machine: key }, fileBadge(f, bd));
         allFiles.push(file);
         return file;
       });
@@ -248,6 +254,19 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     mods: allMods.length,
     family_models: brandSummaries.reduce((n, b) => n + b.family_count, 0),
   };
+  // Community builds: apart from brands and machines, so they are in no count, timeline or comparison.
+  const builds = community.map(({ id, data: d, dir, file }) => ({
+    id, name: d.name, designer: d.designer, year: d.year, summary: d.summary, text: d.text || '',
+    facts: d.facts || [], differences: d.differences || [],
+    based_on: (d.based_on || []).map((b) => ({ ...b, machine: allKeys.has(b.machine) ? b.machine : null })),
+    files: (d.files || []).map((f) => fileEntry(f, dir, path.join(dir, id), {}, COMMUNITY)),
+    links: d.links || [],
+    photos: photoList(d.photos ? { data: { photos: d.photos } } : null, path.join(dir, id)),
+    sources: d.sources,
+    edit_url: editUrl(file),
+  })).sort((a, b) => a.year - b.year || a.name.localeCompare(b.name));
+  put('community.json', { api_version: API_VERSION, generated, builds });
+
   put('index.json', {
     api_version: API_VERSION,
     generated,
@@ -269,6 +288,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       slicers: 'slicers.json',
       parts: 'parts.json',
       coverage: 'coverage.json',
+      community: 'community.json',
       search: 'search.json',
       schema: 'schema/',
     },
@@ -360,6 +380,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
         return { type: 'machine', key: m.key, title: m.full_name, text: [m.summary, ...(md.aliases || []), md.electronics?.mainboard?.value].filter(Boolean).join(' '), url: m.url };
       }),
       ...allFiles.map((f) => ({ type: 'file', key: `${f.machine}#${f.id}`, title: f.name, text: `${f.description} ${f.kind} ${f.licence}`, url: `machines/${f.machine}.json` })),
+      ...builds.map((c) => ({ type: 'community', key: c.id, title: c.name, text: `${c.summary} Designed by ${c.designer}.`, url: 'community.json' })),
       ...allMods.map((x) => ({ type: 'mod', key: `${x.machine}#${x.id}`, title: x.title, text: `${x.summary} ${x.author}`, url: `machines/${x.machine}.json` })),
     ],
   });

@@ -24,6 +24,7 @@ name, so open the sources yourself.
 ## Files
 
 ```
+community/<id>.yaml                          a community build (see Community builds below)
 brands/<brand>/brand.yaml
 brands/<brand>/<machine>/machine.yaml       stock data only
 brands/<brand>/<machine>/files.yaml         archived files: sha256, size, licence, origin, where stored
@@ -38,6 +39,18 @@ brands/<brand>/<machine>/simulation/        the machine moved by its own firmwar
 
 Start a machine with `npm run new-machine -- <brand> <id> "<Model name>"`. The worked example is
 `brands/printrbot/simple-pro/`. Schemas are in `schema/`; `docs/research-brief.md` has the rules in one page.
+
+## Community builds
+
+A community build is a printer that somebody designed and built, but that was never a product or a widely built design.
+A printer that was sold, or a design that many people built, belongs in the timeline, under `brands/`.
+
+To add your own, copy `community/micro-kossel.yaml` to `community/<id>.yaml` and change it (`schema/community.schema.json`):
+name, designer (a name or handle you want shown), year, a one-line summary, facts with sources, what it is based on, links
+and files. Your blog, repository or forum thread is a fine source. Files go in `community/<id>/files/` and need a licence;
+without one we link to them. Pictures go in `community/<id>/photos/` and are listed under `photos:`, with the same fields
+as `photos.yaml`, so say under which licence we may show them. No git? [Open an issue](https://github.com/printermuseum/archives/issues/new/choose)
+with a link to your build.
 
 ## Rules
 
