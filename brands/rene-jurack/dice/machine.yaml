@@ -1,0 +1,140 @@
+id: dice
+brand: rene-jurack
+name: DICE
+tagline: A metal CoreXY printer in a 20 cm cube, 2016
+summary: >-
+  A small CoreXY printer to build yourself, made from laser-cut and milled metal plates with a few printed parts. The
+  case is 20 cm on each side and prints 90 × 75 × 80 mm. It runs Smoothieware and takes its power from a 24 V supply
+  outside the case.
+variants:
+  - id: milled-carriages
+    name: Milled aluminium parts
+    differences: The parts that are usually printed can be milled from aluminium instead.
+    sources: [ible]
+  - id: water-cooled
+    name: Water-cooled
+    differences: >-
+      The designer's second large update. Water cools the stepper drivers and the hotend. It adds a new printhead, a
+      radiator on the back, a pump on top, two part cooling fans and changed side and back plates.
+    sources: [update2]
+  - id: magnetic-head
+    name: Magnetic swappable printheads
+    differences: >-
+      Printed holders with four magnets each, to change printheads quickly. One takes the Bowden hotend, one a direct
+      extruder.
+    sources: [package]
+released:
+  value: 2016
+  confidence: sourced
+  sources: [ible]
+  note: >-
+    The build guide is dated 28 April 2016. The designer marked the file package as final on 7 January 2018 and said
+    changes could still follow.
+price:
+  value: 900
+  display: About €900 in parts
+  unit: EUR
+  confidence: sourced
+  sources: [ible, bom]
+  note: >-
+    Not a sale price. The designer's estimate from April 2016, with shipping, or about €700 with printed parts and some
+    parts sourced yourself. The parts list of 30 September 2017 adds up to €1,095.41.
+kinematics: corexy
+frame: >-
+  Load-bearing plates, 4 mm aluminium outside and 2 mm stainless steel around the XY stage
+key_facts:
+  - { value: 20 cm, label: cube }
+  - { value: 90 × 75 × 80, label: 'build volume, mm' }
+  - { value: CoreXY, label: on linear rails }
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    The designer shares the files under a Creative Commons licence that does not allow commercial use (CC BY-NC-SA). The
+    drawings for the metal plates are not in the file package we have.
+specs:
+  build_volume:
+    value: { x: 90, y: 75, z: 80 }
+    display: 90 × 75 × 80 mm
+    unit: mm
+    confidence: sourced
+    sources: [ible]
+    note: >-
+      The head can travel 98 mm in X, so it can park beside the bed. With the part cooling fan fitted, Y loses 5 mm.
+  bed: { value: 'Heated, milled aluminium with a PEI surface; 24 V, 60 W heater of 90 × 90 mm', confidence: sourced, sources: [ible, build, bom] }
+  bed_levelling: { value: "By hand, with three springs and knurled nuts", confidence: sourced, sources: [bom] }
+  nozzle:
+    value: 0.3
+    unit: mm
+    confidence: sourced
+    sources: [package]
+    note: The size in the name of the supplied slicer profile. The parts list names no size.
+  filament: { value: 1.75, unit: mm, confidence: sourced, sources: [ible] }
+  extruder:
+    value: Bowden, about 35 cm of tube; E3D Titan in the last parts list
+    confidence: sourced
+    sources: [ible, bom]
+    note: >-
+      The 2016 guide uses a small printed MK8 extruder by scarou. Its parts are still in the package. The 2017 parts
+      list names an E3D Titan.
+  hotend: { value: 'E3D V6, all metal', confidence: sourced, sources: [ible, bom] }
+  homing:
+    value: A switch for Z only. The head is moved by hand to the front left corner for X and Y.
+    confidence: sourced
+    sources: [ible, package]
+    note: Z homes to the maximum end.
+  max_speed:
+    confidence: disputed
+    values:
+      - value: 833 mm/s travel
+        sources: [ible, package, hackaday]
+        note: With up to 12,000 mm/s² acceleration in the build guide. The supplied settings limit X and Y to the same speed.
+      - value: 1000 mm/s travel
+        sources: [page]
+        note: With up to 10,000 mm/s² acceleration on the designer's project page.
+  layer_height:
+    value: 0.1 mm
+    confidence: sourced
+    sources: [package]
+    note: As set in the supplied slicer profile.
+  footprint: { value: '200 × 200 mm, 200 mm tall', confidence: sourced, sources: [ible], note: The case only. }
+  weight: { confidence: needs-source }
+  connectivity: { value: 'USB from a Raspberry Pi 3 inside the printer; SD card on the controller', confidence: sourced, sources: [bom, package] }
+electronics:
+  mainboard:
+    value: Cohesion3D Mini
+    confidence: sourced
+    sources: [update2, bom]
+    note: >-
+      The first version used an AZSMZ Mini. The designer changed the recommendation because of failures and missing
+      support. Settings for both boards are in the package.
+  drivers: { value: stepstick, display: Four TMC2100, confidence: sourced, sources: [ible, bom] }
+  display: { value: None, confidence: sourced, sources: [bom], note: The package also has settings for a small OLED screen. }
+  motion:
+    value: 'Linear rails on X, Y and Z, GT2 belts, four NEMA 17 motors with the extruder, TR8x4 screw on the Z motor'
+    confidence: sourced
+    sources: [ible, bom]
+    note: The guide names Hiwin MGN9 rails. The 2017 parts list names Misumi SSEBL10 rails.
+  psu: { value: '24 V, 5 A (120 W) desktop supply, outside the case', confidence: sourced, sources: [build, bom] }
+electronics_note: >-
+  The first DICE had a mains voltage bed and the power supply inside. The version published for others to build uses
+  24 V from outside, which made room for the Raspberry Pi. The wiring picture also shows LED strips, a webcam, a Wi-Fi
+  stick and a battery backup board for the Pi.
+firmware:
+  mainboard:
+    name: Smoothieware
+    confidence: sourced
+    sources: [ible, package]
+    note: The package holds a firmware file and settings for each board.
+workflow:
+  - { step: Firmware, text: Copy the Smoothieware file and config.txt to the SD card and press reset., alive: true }
+  - { step: Slicing, text: The package has a Simplify3D profile. Other slicers can be used., alive: true }
+  - { step: Printing, text: Move the head to the front left corner by hand. The start G-code sets that spot as zero in X and Y., alive: true }
+model: { status: wanted }
+sources:
+  - { id: ible, title: 'Instructables: DICE, a Tiny, Rigid and Superfast 3D-printer', url: 'https://web.archive.org/web/20180111082036/http://www.instructables.com:80/id/DICE-a-Tiny-Rigid-and-Superfast-3D-printer/', kind: manufacturer, date: '2016-04-28', note: "Written by René Jurack, with their answers in the comments. Read 2026-12-26." }
+  - { id: page, title: 'well-engineered.net: DICE, tiny, compact, rigid and superfast', url: 'https://web.archive.org/web/20190716024736/https://well-engineered.net/index.php/en/projects/10-dice-en/12-dice-english', kind: manufacturer, note: The designer's site. Describes the first version. Read 2026-12-26. }
+  - { id: build, title: 'well-engineered.net: Build your own DICE', url: 'https://web.archive.org/web/20190823000249/https://well-engineered.net/index.php/en/projects/10-dice-en/35-build-your-own-dice', kind: manufacturer, note: Read 2026-12-26. }
+  - { id: update2, title: 'well-engineered.net: second DICE update', url: 'https://web.archive.org/web/20190823012301/https://well-engineered.net/index.php/en/82-this-time-not-a-teaser-seconddiceupdate', kind: manufacturer, date: '2017', note: Read 2026-12-26. }
+  - { id: hackaday, title: 'Hackaday: Sexiest Tiny Metal Core-XY 3D Printer', url: 'https://hackaday.com/2017/04/27/sexiest-tiny-metal-core-xy-3d-printer/', kind: review, date: '2017-04-27', note: Read 2026-12-26. }
+  - { id: bom, title: 'DICE parts list (Google Sheets)', url: 'https://docs.google.com/spreadsheets/d/1rdxKzCCWACPqPtby6bYP5xPDgSupsl8gtncckqbfDJk/', kind: manufacturer, date: '2017-09-30', note: Read 2026-12-26. }
+  - { id: package, title: 'DICE file package (Dropbox)', url: 'https://www.dropbox.com/sh/gwami0y4ph6xgnb/AADKMVqwPDY6mA5tmLvnhJNoa?dl=0', kind: source-code, date: '2018-01-07', note: 'Readme, licence, settings files, wiring pictures and printed parts. Read 2026-12-26.' }

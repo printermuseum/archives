@@ -81,6 +81,8 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
           machine: key,
           download,
           download_url: download ? absolute(download) : (f.storage || []).find((s) => s.type === 'release' || s.type === 'ia' || (s.type === 'git-mirror' && s.url?.includes('/raw/')))?.url || null,
+          // A snapshot of what is in the file, made by tools/file-pictures.py.
+          thumbnail: fs.existsSync(path.join(m.dir, 'thumbs', `${f.id}.webp`)) ? addAsset(path.join(m.dir, 'thumbs', `${f.id}.webp`)) : null,
           badge: fileBadge(f, bd),
         };
         allFiles.push(file);
