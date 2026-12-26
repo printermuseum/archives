@@ -20,6 +20,8 @@ const groups = [
   { id: 'jubilee', name: 'Jubilee: the machine, its tools and its settings' },
   { id: 'hardware', name: 'Complete printer designs' },
   { id: 'boards', name: 'Control boards and electronics' },
+  { id: 'beagle', name: 'BeagleBone boards, capes and their software' },
+  { id: 'lights', name: 'Lights, enclosures, air filters and filament scales' },
   { id: 'parts', name: 'Extruders, hotends and other parts' },
   { id: 'resin', name: 'Resin printers' },
   { id: 'tools', name: 'G-code tools, simulators and guides' },
