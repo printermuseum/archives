@@ -56,7 +56,7 @@ export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press }) {
   h('3D in the browser', (m.model.viewers || []).map((x) => `- [${x.title}](${x.url}) (${x.size_mb} MB): CAD: ${x.credit}.${x.note ? ` ${x.note}` : ''}`));
   h('3D models', (m.model.versions || []).map((v) => `- [${v.name}](${abs(v.download)})${mark(v)}: ${flat(v.summary)} (${cadWords(v.official, v.checked)}; licence: ${v.licence})${v.exports?.step ? ` [STEP](${abs(v.exports.step)})` : ''}`));
   h('Running it today', [...m.workflow.map((s, i) => `${i + 1}. ${s.step}${s.alive ? '' : ' (offline now)'}: ${flat(s.text)}`), ...(m.workflow_note ? ['', flat(m.workflow_note)] : [])]);
-  h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}`));
+  h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}${x.author ? ` By ${x.author}.` : ''}${x.licence ? ` Licence: ${x.licence}.` : ''}${(x.links || []).map((l) => ` [${l.title}](${l.url})`).join('')}`));
   if (m.flags.open_hardware_note) h('Design files', [flat(m.flags.open_hardware_note)]);
   h('Reviews and reports', press.map((i) => `- ${i.date}: [${i.title}](${i.url})`));
   h('Sources', m.sources.map((s) => `- [${s.id}] ${s.url ? `[${flat(s.title)}](${s.url})` : flat(s.title)}${s.archived_url ? `, [archived copy](${s.archived_url})` : ''}`));
