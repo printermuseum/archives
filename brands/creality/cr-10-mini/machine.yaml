@@ -1,0 +1,104 @@
+id: cr-10-mini
+brand: creality
+name: CR-10 Mini
+summary: The Mini is a smaller member of the CR-10 line. It ships with a metal frame, one extruder and a heated bed.
+kinematics: other
+kinematics_note: Axis layout unconfirmed in the listed sources.
+frame: Metal
+released:
+  confidence: needs-source
+  note: Not established by 3DJake CR-10 Mini listing.
+price:
+  confidence: needs-source
+  note: Not established by 3DJake CR-10 Mini listing.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 220
+        y: 220
+        z: 300
+      display: 220 × 220 × 300 mm
+      sources:
+      - ks
+      - l1
+    - value:
+        x: 300
+        y: 220
+        z: 300
+      display: 300 × 220 × 300 mm
+      sources:
+      - mini-fw
+    note: Both listings give 220 mm for X. The community configuration sets X_BED_SIZE to 300 mm. A factory specification
+      is needed.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - ks
+  extruder:
+    value: Single
+    confidence: sourced
+    sources:
+    - ks
+  hotend:
+    confidence: needs-source
+    note: Not established by 3DJake CR-10 Mini listing.
+  filament:
+    value: 1.75
+    confidence: sourced
+    sources:
+    - ks
+  connectivity:
+    value: SD card
+    confidence: sourced
+    sources:
+    - ks
+  nozzle:
+    value: 0.4
+    confidence: sourced
+    sources:
+    - l1
+  max_hotend_temp:
+    value: 260
+    confidence: sourced
+    sources:
+    - l1
+    display: 260 °C
+  weight:
+    value: 7.5
+    confidence: sourced
+    sources:
+    - l1
+    display: 7.5 kg
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: Not established by 3DJake CR-10 Mini listing.
+  motion:
+    confidence: needs-source
+    note: Not established by 3DJake CR-10 Mini listing.
+firmware:
+  mainboard:
+    name: Unknown
+    confidence: needs-source
+    note: Not established by 3DJake CR-10 Mini listing.
+model:
+  status: wanted
+sources:
+- id: ks
+  title: 3DJake CR-10 Mini listing
+  url: https://www.3djake.com/creality-3d-printers-spare-parts/cr-10-mini
+  kind: listing
+  note: Read 2026-12-25.
+- id: l1
+  title: Les Imprimantes 3D catalogue for CR-10 Mini
+  url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/creality-3d/cr-10-mini/
+  kind: listing
+  note: Read 2026-12-25.
+- id: mini-fw
+  title: Marlin CR-10 Mini example for Creality V1 boards
+  url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Creality/CR-10%20Mini/CrealityV1/Configuration.h
+  kind: community
+  note: Read 2026-12-25.

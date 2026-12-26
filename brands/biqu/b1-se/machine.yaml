@@ -1,0 +1,58 @@
+id: b1-se
+brand: biqu
+name: B1 SE
+summary: BIQU provides a separate firmware build for the B1 SE. It identifies one extruder and an SKR 2 board.
+kinematics: other
+kinematics_note: Axis layout unconfirmed in the listed sources.
+released:
+  confidence: needs-source
+  note: Not established by BIGTREETECH B1 SE and B1 SE Plus firmware, Marlin B1 SE example configuration.
+price:
+  confidence: needs-source
+  note: Not established by BIGTREETECH B1 SE and B1 SE Plus firmware, Marlin B1 SE example configuration.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: The Marlin example sets 235 × 235 × 270 mm. The BIQU repository does not confirm the usable volume.
+    sources:
+    - seconf
+  bed:
+    confidence: needs-source
+    note: The Marlin example enables a bed sensor. No factory bed specification found in the BIQU repository.
+  extruder:
+    value: Single
+    confidence: sourced
+    sources:
+    - b1se
+  hotend:
+    confidence: needs-source
+    note: Not established by BIGTREETECH B1 SE and B1 SE Plus firmware, Marlin B1 SE example configuration.
+electronics:
+  mainboard:
+    value: BTT SKR 2
+    confidence: sourced
+    sources:
+    - b1se
+  motion:
+    confidence: needs-source
+    note: Not established by BIGTREETECH B1 SE and B1 SE Plus firmware, Marlin B1 SE example configuration.
+firmware:
+  mainboard:
+    name: Marlin (BIQU B1-SE/PLUS 2.1.1 build)
+    confidence: sourced
+    sources:
+    - b1se
+model:
+  status: wanted
+sources:
+- id: b1se
+  title: BIGTREETECH B1 SE and B1 SE Plus firmware
+  url: https://github.com/bigtreetech/BIQU-B1-SE-PLUS
+  kind: manufacturer
+  note: Read 2026-12-25. The Marlin-mode binary in the B1 SE firmware folder identifies BIQU-B1SE, one extruder and BTT SKR 2. Its
+    build date is 3 July 2021.
+- id: seconf
+  title: Marlin B1 SE example configuration
+  url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/BIQU/B1%20SE/Configuration.h
+  kind: community
+  note: Read 2026-12-25.
