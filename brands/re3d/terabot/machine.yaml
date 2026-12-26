@@ -1,7 +1,7 @@
 id: terabot
 brand: re3d
 name: Terabot
-tagline: Heated-chamber printer with a 915 × 915 × 1,000 mm volume, 2020
+tagline: Large heated-chamber printer introduced in 2020
 summary: A much larger printer than the Gigabots, added to the regular range in November 2020. It has a heated chamber
   of polycarbonate sheet, two extruders, linear guides and NEMA 23 motors. The maker first built it for customers
   who asked for up to one cubic metre.
@@ -12,26 +12,30 @@ released:
   sources:
     - tb-meet
 price:
-  confidence: needs-source
-  note: The product page read gives no price.
+  value: 34400
+  display: US$34,400 in January 2021
+  unit: USD
+  confidence: sourced
+  sources: [ter]
 kinematics: cartesian-bed-z
 kinematics_note: Assumed from the other re:3D printers. The maker names linear guides on X and Y.
 frame: Aluminium frame with polycarbonate panels, on casters
 key_facts:
-  - value: 915 × 915 × 1,000
-    label: build volume, mm
+  - value: US$34,400
+    label: January 2021 shop price
 specs:
   build_volume:
-    value:
-      x: 915
-      y: 915
-      z: 1000
-    display: 915 × 915 × 1,000 mm
+    confidence: disputed
     unit: mm
-    confidence: sourced
-    sources:
-      - tb-page
-      - tb-meet
+    values:
+      - value: {x: 915, y: 915, z: 1000}
+        display: 915 × 915 × 1,000 mm
+        sources: [tb-page, tb-meet, ter]
+        note: The product page, launch post and shop specification table agree.
+      - value: {x: 915, y: 915, z: 915}
+        display: 915 × 915 × 915 mm
+        sources: [ter]
+        note: The introduction on the same shop page gives a shorter Z height.
   bed:
     value: Cast aluminium, set level at nine points, in a heated chamber
     confidence: sourced
@@ -91,4 +95,10 @@ sources:
     url: https://web.archive.org/web/20210128091155/https://re3d.org/meet-terabot/
     kind: manufacturer
     date: '2020-11-27'
+    note: Read 2026-12-25.
+  - id: ter
+    title: "re:3D shop, Terabot"
+    url: https://web.archive.org/web/20210127173308/https://shop.re3d.org/collections/gigabot-3d/products/terabot
+    kind: manufacturer
+    date: "2021-01-27"
     note: Read 2026-12-25.

@@ -1,0 +1,76 @@
+id: choc-creator
+brand: choc-edge
+name: Choc Creator
+aliases: [Choc Creator V1]
+tagline: A desktop chocolate printer with a 10 ml syringe
+summary: >-
+  Choc Edge sold the original Choc Creator from 2012. A stepper motor pushed chocolate
+  from a syringe to draw decorations or build up layers. The company shipped it assembled and tested.
+released:
+  value: 2012
+  confidence: sourced
+  sources: [c4, c3]
+  note: 3D Printing Industry reports sales in Brazil, the US, China and France.
+price:
+  value: 2888
+  display: £2,888 excluding VAT
+  unit: GBP
+  confidence: sourced
+  sources: [cv, c3]
+process: other
+kinematics: other
+kinematics_note: Choc Edge lists three axes without specifying which move the platform.
+specs:
+  build_volume:
+    value: {x: 175, y: 175, z: 70}
+    display: 175 × 175 × 70 mm
+    unit: mm
+    confidence: sourced
+    sources: [cv, bro]
+  extruder:
+    value: Stepper motor driving a 10 ml chocolate syringe
+    confidence: sourced
+    sources: [cv, bro]
+    note: The maker gives a line width of 0.5 to 1.5 mm. The nozzle bore is unspecified.
+  bed: {confidence: needs-source, note: Choc Edge lists substrates such as paper and cakes but gives no platform material.}
+  hotend: {confidence: needs-source, note: The V1 specifications do not describe heating. The later II had a heated syringe.}
+  connectivity: {value: USB, confidence: sourced, sources: [cv, bro]}
+  max_speed:
+    value: 2000
+    unit: mm/min
+    display: 2,000 mm/min linear travel
+    confidence: sourced
+    sources: [cv, bro]
+electronics:
+  mainboard: {confidence: needs-source, note: The shop identifies the syringe motor but no board.}
+firmware:
+  mainboard:
+    name: Unknown
+    confidence: needs-source
+    note: Choc Edge mentions open source control software without naming the firmware or its licence.
+model: { status: wanted }
+sources:
+  - id: cv
+    title: "Choc Edge shop, Choc Creator V1 specifications"
+    url: https://web.archive.org/web/20131212100331/https://chocedge.com/choc-creator-v1.php
+    kind: manufacturer
+    date: "2013-12-12"
+    note: Read 2026-12-25.
+  - id: c3
+    title: "3D Printing Industry on Choc Creator V1 sales"
+    url: https://3dprintingindustry.com/news/choc-edge-festive-chocolate-from-3d-printers-3786/
+    kind: review
+    date: "2012-12-08"
+    note: Read 2026-12-25.
+  - id: c4
+    title: "3D Printing Industry on the Choc Creator II launch and original sales"
+    url: https://3dprintingindustry.com/news/choc-edge-unveils-2nd-gen-chocolate-3d-printer-china-29039/
+    kind: review
+    date: "2014-06-30"
+    note: Read 2026-12-25.
+  - id: bro
+    title: "Choc Edge product information, technical specifications on pages 6 and 7"
+    url: https://web.archive.org/web/20140802124641/http://chocedge.com/new-site/Choc-Edge-Choc-Creater-Product-Information.pdf
+    kind: manufacturer
+    date: "2012-06"
+    note: Read 2026-12-25.

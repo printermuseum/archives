@@ -1,0 +1,77 @@
+id: prusa-i3
+brand: replikeo
+name: Prusa i3
+summary: The wiki says Replikeo combined the Prusa i3 Rework with parts of the Ormerod 2 design. Their assembly manual
+  covers two Bowden extruders and automatic bed levelling.
+kinematics: cartesian-bed-y
+built_on:
+  relation: derived
+  name: eMotionTech Prusa i3 Rework and RepRap Pro Ormerod 2
+  sources:
+  - replikeo
+flags:
+  open_hardware: unknown
+  open_hardware_note: The Replikeo wiki manual lists GPL for the design without a version.
+frame: Single frame with threaded rods
+released:
+  confidence: needs-source
+  note: 'Not established by RepRap wiki: Replikeo Prusa i3.'
+price:
+  confidence: needs-source
+  note: 'Not established by RepRap wiki: Replikeo Prusa i3.'
+specs:
+  build_volume:
+    confidence: needs-source
+    note: 'Not established by RepRap wiki: Replikeo Prusa i3.'
+  bed:
+    value: Heated bed on a Y carriage
+    confidence: sourced
+    sources:
+    - replikeo
+  extruder:
+    value: Two Bowden drives with PTFE tubes
+    confidence: sourced
+    sources:
+    - replikeo
+  hotend:
+    value: Quick-set heater block, nozzle and cooling block
+    confidence: sourced
+    sources:
+    - replikeo
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+    - replikeo
+electronics:
+  mainboard:
+    value: RAMPS on an Arduino Mega
+    confidence: sourced
+    sources:
+    - replikeo
+  motion:
+    value: GT2 pulleys, LM8UU linear bearings and two M5 threaded Z rods
+    confidence: sourced
+    sources:
+    - replikeo
+  probe:
+    value: Proximity sensor
+    confidence: sourced
+    sources:
+    - replikeo
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - replikeo
+model:
+  status: wanted
+sources:
+- id: replikeo
+  title: 'RepRap wiki: Replikeo Prusa i3'
+  url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Replikeo_Prusa_i3.md
+  kind: community
+  note: Read 2026-12-25. Replikeo wrote this assembly manual. Revision 173324 lists the design licence as GPL without
+    a version.
+  date: '2016-03-12'
