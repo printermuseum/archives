@@ -20,6 +20,68 @@ parts:
   - ultibots/mini-kossel-v-slot
   sources:
   - micro
+- id: umbee
+  name: UMBEE
+  aliases:
+  - Unified MagBall Extruder and Effector
+  designer: Brad Norman
+  summary: A direct drive extruder, delta effector and magnetic ball arm mount in one part, for an E3D v6 or Lite6 hot end.
+  released: 2015-10
+  released_note: The first files on GitHub date from 8 October 2015. The shop page was archived on 23 November 2015.
+  based_on:
+  - name: Micro Extruder
+    part: ultibots/micro
+    note: The maker built on the Micro Extruder design.
+    sources:
+    - umbee-repo
+  - name: Metal extruder effector by Nick Foley
+    note: The maker credits Foley's work with Shapeways metal parts and the PG35L-048 motor.
+    sources:
+    - umbee-repo
+    - umbee-metal
+  facts:
+  - label: Motor
+    value: PG35L-048 geared stepper
+    sources:
+    - umbee-repo
+  - label: Drive
+    value: MK8 style drive gear and a sprung idler bearing
+    sources:
+    - umbee-repo
+  - label: Hot end
+    value: E3D v6 or Lite6, 1.75 mm
+    sources:
+    - umbee-repo
+  - label: Arms
+    value: MagBall magnetic ball mounts
+    sources:
+    - umbee-repo
+  - label: Body, retainer and arm
+    value: Metal 3D printed parts, sold through Shapeways and later by the UltiBots shop
+    sources:
+    - umbee-repo
+    - umbee-gen1
+  - label: Shop versions
+    value: Metal parts, hardware kit with or without MagBalls, and kits with an E3D v6 or Lite6
+    sources:
+    - umbee-shop
+  - label: Later metal parts
+    value: Fan and accessory mount holes added, in stainless steel
+    sources:
+    - umbee-metal
+  open: full
+  licence: Not stated
+  files:
+  - title: 'GitHub: Verohomie/UMBEE (Alibre CAD source, STEP and STL files)'
+    url: https://github.com/Verohomie/UMBEE
+  - title: Our fork on GitHub
+    url: https://github.com/printermuseum/UMBEE
+  note: Neither the README nor the files name a licence. The shop page of June 2016 calls it a beta product that is not thoroughly tested.
+  sources:
+  - umbee-repo
+  - umbee-shop
+  - umbee-gen1
+  - umbee-metal
 sources:
 - id: micro
   title: 'RepRap wiki: Ultibots/Micro Extruder'
@@ -28,3 +90,24 @@ sources:
   kind: community
   date: '2014-06-22'
   note: First written 2013-03-07. Read with its page history in the Internet Archive's copy of the wiki of 12 June 2025.
+- id: umbee-repo
+  title: 'GitHub: Verohomie/UMBEE, README'
+  url: https://github.com/Verohomie/UMBEE
+  kind: source-code
+  date: '2016-11-25'
+  note: Read at commit 6d8a4ba.
+- id: umbee-shop
+  title: 'UltiBots shop: UMBEE'
+  url: http://www.ultibots.com/umbee/
+  archived_url: https://web.archive.org/web/20160123113949/http://www.ultibots.com:80/umbee/
+  kind: manufacturer
+- id: umbee-gen1
+  title: 'UltiBots shop: UMBEE GEN1 Metal Parts'
+  url: http://www.ultibots.com/umbee-gen1-metal-parts/
+  archived_url: https://web.archive.org/web/20151201184951/http://www.ultibots.com:80/umbee-gen1-metal-parts/
+  kind: manufacturer
+- id: umbee-metal
+  title: 'UltiBots shop: UMBEE Metal Parts'
+  url: http://www.ultibots.com/umbee-metal-parts/
+  archived_url: https://web.archive.org/web/20160624025634/http://www.ultibots.com/umbee-metal-parts/
+  kind: manufacturer

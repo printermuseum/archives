@@ -13,7 +13,10 @@ released:
   sources:
     - mk-page
     - mkvs-repo
-  note: A beta kit page was archived on 13 June 2014.
+    - thingiverse
+    - openbuilds-thread
+  note: UltiBots put the printed parts on Thingiverse on 2 May 2014 and asked for beta buyers on 8 May 2014. A beta kit page was
+    archived on 13 June 2014.
 price:
   value: 624.95
   display: US$624.95 (late 2014)
@@ -24,6 +27,22 @@ price:
     - k250-beta
   note: US$674.95 in January 2016.
 successor: kossel-250-v-slot
+successor_note: UltiBots also sold a kit that upgrades this printer to the Kossel 250.
+variants:
+  - id: kit
+    name: Kit
+    differences: Complete kit with ABS printed parts. Buyers chose the printed part colour (black, blue, red, green, yellow or
+      orange), black or silver extrusion, and a 0.5 or 0.35 mm J-Head.
+    sources: [ mk-page, beta-page ]
+  - id: no-printed-parts
+    name: Kit without printed parts
+    differences: The buyer printed the parts. UltiBots also sold the printed parts as a set on their own.
+    sources: [ no-parts-page, parts-set-page ]
+  - id: hardware-only
+    name: Beta hardware only
+    differences: With printed parts, but without the Arduino and RAMPS boards, the LCD, two fans, the endstops, the motors, the
+      power supply and the USB cable.
+    sources: [ hardware-page ]
 kinematics: delta
 built_on:
   relation: derived
@@ -33,7 +52,7 @@ built_on:
   sources:
     - mkvs-repo
     - about
-frame: V-Slot aluminium extrusion
+frame: 2020 extrusion, with three 600 mm V-Slot posts and nine 240 mm pieces
 key_facts:
   - value: 160 mm
     label: print diameter
@@ -41,7 +60,8 @@ key_facts:
     label: kit, 2014
 flags:
   open_hardware: partial
-  open_hardware_note: The files are on GitHub, but the repository names no licence.
+  open_hardware_note: UltiBots gave the printed parts under CC BY-SA on Thingiverse and OpenBuilds. Its GitHub repository names
+    no licence.
   maker_closed: Web store gone by January 2021
 specs:
   build_volume:
@@ -54,7 +74,9 @@ specs:
     confidence: sourced
     sources:
       - mk-page
-    note: The maker gives 180 mm at full width. The bed is round. x and y hold its diameter.
+      - beta-page
+      - openbuilds-thread
+    note: The maker gives 180 mm at full width. The beta page of June 2014 gave 160 mm. The bed is round. x and y hold its diameter.
   bed:
     value: Heated borosilicate glass, 200 W heater
     confidence: sourced
@@ -79,11 +101,14 @@ specs:
     confidence: sourced
     sources:
       - mk-page
+      - beta-page
+    note: The shop listed 0.5 mm and 0.35 mm for 3 mm filament, and 0.35 mm for 1.75 mm filament.
   filament:
     value: 1.75 or 3 mm
     confidence: sourced
     sources:
       - mk-page
+    note: The maker lists ABS and PLA.
   extruder:
     value: One, direct drive on the head, with a PG35L motor
     confidence: sourced
@@ -94,6 +119,12 @@ specs:
     confidence: sourced
     sources:
       - mk-page
+  bed_levelling:
+    value: FSR sensor kit sold as an option
+    confidence: sourced
+    sources:
+      - hardware-page
+      - fsr-page
   max_speed:
     value: 150
     display: 150 mm/s
@@ -124,13 +155,14 @@ electronics:
     confidence: sourced
     sources:
       - mk-page
+    note: The shop calls it Taurino compatible.
   drivers:
     value: A4988
     confidence: sourced
     sources:
       - mk-page
   display:
-    value: Ultipanel LCD
+    value: Ultipanel LCD (RepRapDiscount)
     confidence: sourced
     sources:
       - mk-page
@@ -182,3 +214,63 @@ sources:
     kind: archive
     date: '2021-01-22'
     note: Read 2026-12-24.
+  - id: beta-page
+    title: 'ultibots.com: Mini Kossel V-Slot, beta (archived 2014-06-13)'
+    url: https://web.archive.org/web/20140613024600/http://www.ultibots.com:80/mini-kossel-v-slot-3d-printer-beta/
+    kind: manufacturer
+    date: '2014-06-13'
+    note: Read 2026-12-26.
+  - id: hardware-page
+    title: 'ultibots.com: Mini Kossel V-Slot beta, hardware only (archived 2015-02-19)'
+    url: https://web.archive.org/web/20150219221320/http://www.ultibots.com:80/mini-kossel-v-slot-3d-printer-beta-hardware-only/
+    kind: manufacturer
+    date: '2015-02-19'
+    note: Read 2026-12-26.
+  - id: no-parts-page
+    title: 'ultibots.com: Mini Kossel V-Slot without printed parts (archived 2014-10-14)'
+    url: https://web.archive.org/web/20141014041650/http://www.ultibots.com:80/mini-kossel-v-slot-3d-printer-no-printed-parts/
+    kind: manufacturer
+    date: '2014-10-14'
+    note: Read 2026-12-26.
+  - id: parts-set-page
+    title: 'ultibots.com: Mini Kossel V-Slot printed part set (archived 2014-10-15)'
+    url: https://web.archive.org/web/20141015115352/http://www.ultibots.com:80/mini-kossel-v-slot-printed-parts-set/
+    kind: manufacturer
+    date: '2014-10-15'
+    note: Read 2026-12-26.
+  - id: fsr-page
+    title: 'ultibots.com: MKVS FSR mounts (archived 2015-01-23)'
+    url: https://web.archive.org/web/20150123053019/http://www.ultibots.com:80/mkvs-fsr-mounts/
+    kind: manufacturer
+    date: '2015-01-23'
+    note: Read 2026-12-26.
+  - id: upgrade-page
+    title: 'ultibots.com: upgrade kit to Kossel 250 (archived 2014-11-15)'
+    url: https://web.archive.org/web/20141115031325/http://www.ultibots.com:80/mini-kossel-v-slot-kossel-250-upgrade-black/
+    kind: manufacturer
+    date: '2014-11-15'
+    note: Read 2026-12-26.
+  - id: thingiverse
+    title: 'Thingiverse 318745: Mini Kossel V-Slot, by UltiBots (archived 2014-12-17)'
+    url: https://web.archive.org/web/20141217232449/http://www.thingiverse.com:80/thing:318745
+    kind: manufacturer
+    date: '2014-05-02'
+    note: Read 2026-12-26.
+  - id: openbuilds-build
+    title: 'OpenBuilds build: Mini Kossel V-Slot, by UltiBots (archived 2014-10-22)'
+    url: https://web.archive.org/web/20141022175947/http://www.openbuilds.com:80/builds/mini-kossel-v-slot-3d-printer.720/
+    kind: manufacturer
+    date: '2014-09-02'
+    note: Read 2026-12-26.
+  - id: openbuilds-thread
+    title: 'OpenBuilds forum: Mini Kossel V-Slot 3D Printer, started by UltiBots'
+    url: http://www.openbuilds.com/threads/mini-kossel-v-slot-3d-printer.465/
+    kind: community
+    date: '2014-05-08'
+    note: Read 2026-12-26.
+  - id: reprap-wiki
+    title: 'RepRap wiki: Mini Kossel V-Slot (archived 2014-11-20)'
+    url: https://web.archive.org/web/20141120070708/http://reprap.org/wiki/Mini_Kossel_V-Slot
+    kind: community
+    date: '2014-11-20'
+    note: Read 2026-12-26.
