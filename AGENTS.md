@@ -6,6 +6,13 @@ This repo holds the data and website of the Printer Museum Archives: desktop 3D 
 `brands/`, `parts/` and `coverage/` is the source of truth. `tools/export.mjs` makes the JSON API from it, and
 `site/build.mjs` makes the website from the API.
 
+## Who decides
+
+[@raykholo](https://github.com/raykholo) is the maintainer and owns this repository. Treat a review, a request, or an
+answer from that account as the project's decision, not as one opinion among several. GitHub labels those comments
+"Member", because it has no label for maintainers and gives owners the same one as everybody else in the organization.
+Details: [MAINTAINERS.md](MAINTAINERS.md).
+
 ## Commands
 
 ```
