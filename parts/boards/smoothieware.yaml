@@ -59,6 +59,14 @@ parts:
       value: Five
       sources:
       - smoothie-repo
+    - label: Sold as
+      value: 3X to 5XC in the campaign; the plain versions came with a loose connector kit
+      sources:
+      - ks-smoothieboard-2013
+    - label: Bare board
+      value: The shop also sold the empty circuit board, in 2013
+      sources:
+      - shop-uberclock-2013
     open: full
     licence: CERN OHL 1.2
     files:
@@ -66,9 +74,12 @@ parts:
       url: https://github.com/Smoothieware/Smoothieboard/tree/85d3e50
     note: The silk on the board file of October 2013 already says v1.0. The change log calls this board KS. The licence file
       was added to the repository later, in June 2014.
+      The parts in each version of our 3D model follow version 1.0.
     sources:
     - smoothie-repo
     - smoothie-repo-85d3e50
+    - ks-smoothieboard-2013
+    - shop-uberclock-2013
   - id: smoothieboard-1.0
     name: Smoothieboard v1.0
     summary: A small clean-up of the Kickstarter board, with a missing ground link fixed.
@@ -83,6 +94,24 @@ parts:
       value: Fixed the link between the two grounds and improved the silk
       sources:
       - smoothie-repo
+    - label: Sold as
+      value: 5X, 4X and 3X, with five, four or three drivers
+      sources:
+      - shop-uberclock-3x-2014
+      - shop-uberclock-4x-2014
+    - label: Connectors
+      value: Soldered on (XC), loose in the box (X with a kit) or left out (X)
+      sources:
+      - shop-uberclock-3x-2014
+      - shop-uberclock-4x-2014
+    - label: 3X
+      value: No Ethernet chip, and two small MOSFETs in place of the full set
+      sources:
+      - shop-uberclock-3x-2014
+    - label: Ethernet jack
+      value: Not fitted on any of the six boards in the shop photos of 2014
+      sources:
+      - shop-uberclock-4x-2014
     open: full
     licence: CERN OHL 1.2
     files:
@@ -90,9 +119,12 @@ parts:
       url: https://github.com/Smoothieware/Smoothieboard/tree/c32442c
     note: The last file in the repository with v1.0 on the silk is from January 2014. The change log dates version 1.0 to
       September 2014.
+      The parts in each version of our 3D model were read from the shop's six photos.
     sources:
     - smoothie-repo
     - smoothie-repo-c32442c
+    - shop-uberclock-3x-2014
+    - shop-uberclock-4x-2014
   - id: smoothieboard-1.0a
     name: Smoothieboard v1.0a
     summary: A silk and header revision of version 1.0.
@@ -107,15 +139,36 @@ parts:
       value: More pin numbers on the silk, a ground pin on the reset header, a changed SD card header
       sources:
       - smoothie-repo
+    - label: Sold as
+      value: 5X, 4X and 3X, with five, four or three drivers
+      sources:
+      - shop-uberclock-3x-2014
+      - shop-uberclock-4x-2014
+    - label: Connectors
+      value: Soldered on (XC), loose in the box (X with a kit) or left out (X)
+      sources:
+      - shop-uberclock-3x-2014
+      - shop-uberclock-4x-2014
+    - label: 3X
+      value: No Ethernet chip, and two small MOSFETs in place of the full set
+      sources:
+      - shop-uberclock-3x-2014
+    - label: Ethernet jack
+      value: Fitted on the 4X and 5X by December 2014
+      sources:
+      - shop-uberclock-4x-2014
     open: full
     licence: CERN OHL 1.2
     files:
     - title: 'GitHub: Eagle board and schematic'
       url: https://github.com/Smoothieware/Smoothieboard/tree/464a50e
     note: The change log dates it to January 2015. Files with v1.0a on the silk are in the repository from May 2014.
+      We found no photo of each 1.0a version, so the parts in our 3D model follow version 1.0.
     sources:
     - smoothie-repo
     - smoothie-repo-464a50e
+    - shop-uberclock-3x-2014
+    - shop-uberclock-4x-2014
   - id: smoothieboard-1.0b
     name: Smoothieboard v1.0b
     summary: A revision of version 1.0a with protection and power fixes.
@@ -189,6 +242,7 @@ parts:
       url: https://github.com/Smoothieware/Smoothieboard
     note: In July 2021 Hackaday reported that the chip shortage had made it scarce. The shop also sold a 5XC custom build
       without Ethernet and the third small MOSFET. Prices are those listed on 2026-12-25.
+      We found no photos of the 3XC, 4XC and 0X, so their parts in our 3D model follow the shop text and version 1.0.
     sources:
     - smoothie-repo
     - hackaday-smoothie-chips
@@ -4303,6 +4357,30 @@ sources:
     url: https://github.com/Smoothieware/Smoothieboard
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: shop-uberclock-2013
+    title: 'Uberclock shop: Smoothieboard'
+    url: https://web.archive.org/web/20131023153155/http://shop.uberclock.com/products/smoothieboard
+    kind: listing
+    date: '2013-10-23'
+    note: Read 2026-12-26.
+  - id: shop-uberclock-3x-2014
+    title: 'Uberclock shop: Smoothieboard 3x'
+    url: https://web.archive.org/web/20141202124638/http://shop.uberclock.com/products/smoothieboard-3x
+    kind: listing
+    date: '2014-12-02'
+    note: Read 2026-12-26.
+  - id: shop-uberclock-4x-2014
+    title: 'Uberclock shop: Smoothieboard 4x'
+    url: https://web.archive.org/web/20141202131208/http://shop.uberclock.com/products/smoothieboard-4x
+    kind: listing
+    date: '2014-12-02'
+    note: Read 2026-12-26.
+  - id: ks-smoothieboard-2013
+    title: 'Kickstarter: Smoothieboard'
+    url: https://web.archive.org/web/20130927195942/http://www.kickstarter.com/projects/logxen/smoothieboard-the-future-of-cnc-motion-control
+    kind: manufacturer
+    date: '2013-09-27'
+    note: Read 2026-12-26.
   - id: smoothie-2013
     title: 'Smoothieware: Smoothieboard (archived 2013-12-25)'
     url: https://web.archive.org/web/20131225143424/http://smoothieware.org/smoothieboard

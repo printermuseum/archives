@@ -367,7 +367,7 @@ parts:
   - Duex2
   - Duex5
   summary: Expansion boards for the Duet 2 WiFi and Ethernet. DueX5 adds up to five stepper and heater channels; DueX2 is
-    the same board with three left unfitted.
+    the same board without the parts for three of the drivers.
   known_by: '2017-01-12'
   facts:
   - label: Channels
@@ -376,6 +376,18 @@ parts:
     - w-duex
   - label: Connects to
     value: Duet 2 WiFi or Ethernet
+    sources:
+    - w-duex
+  - label: DueX2
+    value: Two stepper drivers. The parts for drivers D7, D8 and D9 and their motor sockets were not fitted
+    sources:
+    - w-duex
+  - label: Early DueX2
+    value: Boards of revision 0.8 and older also had only two heater, two temperature and two endstop channels
+    sources:
+    - w-duex
+  - label: Fuse
+    value: Revision 0.9 added a blade fuse holder, supplied with a 7.5 A fuse
     sources:
     - w-duex
   open: full

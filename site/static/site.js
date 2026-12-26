@@ -257,3 +257,33 @@ for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('cl
     label.textContent = `${was}: it did not load, try again`;
   }
 });
+
+// Boards sold in several versions: one model, and a button for each version. The address keeps the choice (#version=5XC).
+const pickers = [...document.querySelectorAll('.versions')].map((group) => {
+  const section = group.closest('section');
+  const buttons = [...group.querySelectorAll('[data-version]')];
+  const about = section.querySelector('.vabout');
+  const still = section.querySelector('.viewer.model img')?.getAttribute('src');
+  const chosen = () => buttons.find((b) => b.getAttribute('aria-pressed') === 'true');
+  const apply = (button) => {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+    if (about.textContent !== button.dataset.about) about.textContent = button.dataset.about;
+    const img = section.querySelector('.viewer.model button img');
+    if (img) img.src = button.dataset.picture || still;
+    const model = section.querySelector('model-viewer');
+    if (model?.loaded) model.variantName = button.dataset.version;
+  };
+  // The viewer arrives later, when somebody asks for it. Its load event does not bubble, so it is caught on the way down.
+  section.addEventListener('load', (e) => { if (e.target.localName === 'model-viewer') e.target.variantName = chosen().dataset.version; }, true);
+  for (const b of buttons) b.addEventListener('click', () => { apply(b); history.replaceState(null, '', `#version=${b.dataset.version}`); });
+  return { apply, buttons };
+});
+const versionFromAddress = () => {
+  const id = /^#version=([A-Za-z0-9-]+)$/.exec(location.hash)?.[1];
+  for (const { apply, buttons } of pickers) {
+    const button = buttons.find((b) => b.dataset.version === id);
+    if (button) apply(button);
+  }
+};
+versionFromAddress();
+addEventListener('hashchange', versionFromAddress);

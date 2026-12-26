@@ -471,7 +471,13 @@ function designBody(p, d, h, anchor) {
   const what = `${p.name}${d.rev ? ` ${d.rev}` : ''}`;
   const links = (list) => list.filter(Boolean).map((x) => ({ url: x.url, name: x.name }));
   let out = '';
-  if (d.model) out += `<section>${head('3D view')}${viewer('model', [d.model], `Load the 3D view${mb(d.model_size)}`, `3D view of ${what}`, { picture: d.picture, links: [{ url: d.model, name: 'The 3D model (GLB)' }] })}<p class="quiet">Drag to turn it, scroll or pinch to zoom.${d.colour_known ? '' : " The board's colour is not known."}</p></section>`;
+  // The versions sold: buttons that change the model (site.js), and the same list in words for a page without scripts.
+  const versions = d.versions || [];
+  const versionList = `<ul>${versions.map((v) => `<li><b>${esc(v.name)}</b>: ${esc(v.about)}</li>`).join('')}</ul>`;
+  const versionFrom = versions.length ? `<p class="quiet">Versions, from: ${d.version_sources.map((s) => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(', ')}.</p>` : '';
+  const versionPick = versions.length ? `<div class="filter versions needs-js" role="group" aria-label="Version of ${esc(what)}">${versions.map((v, i) => `<button type="button" data-version="${esc(v.id)}" data-about="${esc(v.about)}"${v.picture ? ` data-picture="${esc(v.picture)}"` : ''} aria-pressed="${i === 0}">${esc(v.name)}</button>`).join('')}</div><p class="vabout needs-js" aria-live="polite">${esc(versions[0].about)}</p><noscript><p>Sold in these versions:</p>${versionList}</noscript>` : '';
+  if (versions.length && !d.model) out += `<section class="prose">${head('Versions sold')}${versionList}${versionFrom}</section>`;
+  if (d.model) out += `<section>${head('3D view')}${versionPick}${viewer('model', [d.model], `Load the 3D view${mb(d.model_size)}`, `3D view of ${what}`, { picture: d.picture, links: [{ url: d.model, name: 'The 3D model (GLB)' }] })}<p class="quiet">Drag to turn it, scroll or pinch to zoom.${d.colour_known ? '' : " The board's colour is not known."}</p>${versionFrom}</section>`;
   if (d.board?.name.endsWith('.kicad_pcb')) out += `<section>${head('Board layers')}${viewer('kicad', [d.board.url], `Show the board layers${mb(d.board.size)}`, `Board layers of ${what}`, { links: links([d.board]) })}</section>`;
   const sheets = d.schematics.filter((x) => x.name.endsWith('.kicad_sch')), drawn = d.schematics.filter((x) => x.name.endsWith('.svg'));
   const total = (list) => mb(list.reduce((n, x) => n + (x.size || 0), 0));

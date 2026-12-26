@@ -416,6 +416,60 @@
                     }
                   }
                 },
+                "versions": {
+                  "type": "array",
+                  "description": "The versions the board was sold in, when there was more than one. The first is shown at first. id names a material variant (KHR_materials_variants) in the model.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "name",
+                      "about",
+                      "picture"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9-]+$"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "about": {
+                        "type": "string"
+                      },
+                      "picture": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^https://"
+                      }
+                    }
+                  }
+                },
+                "version_sources": {
+                  "type": "array",
+                  "description": "Where the list of versions comes from.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "title",
+                      "url"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      }
+                    }
+                  }
+                },
                 "repo": {
                   "type": "string",
                   "pattern": "^https://"

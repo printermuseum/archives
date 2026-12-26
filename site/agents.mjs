@@ -127,6 +127,11 @@ export function partMd(p, { site, byKey }) {
       ...(d.colour_known ? [] : ["- The board's colour is not known."]),
       ...(d.model ? [`- [3D model (GLB)](${d.model})`] : [`- No 3D view yet${d.placeholders ? `: ${d.placeholders} parts have no model` : ''}.`]),
       ...d.files.map((f) => `- [${f.label}](${f.url})${mark(f)}`),
+      ...(d.versions ? [
+        `- Versions sold: ${d.versions.length}. The 3D model shows ${d.versions[0].name} at first.`,
+        ...d.versions.map((v) => `  - [${v.name}](${site}/parts/${p.key}/#version=${v.id}): ${flat(v.about)}`),
+        `- Versions, from: ${d.version_sources.map((s) => `[${flat(s.title)}](${s.url})`).join(', ')}`,
+      ] : []),
     ]);
   }
   h('Software', p.software.map((s) => `- [${s.name}](${s.url}): ${SOFTWARE.by[s.by]}, ${SOFTWARE.state[s.state]}${s.note ? `. ${flat(s.note)}` : ''}`));
