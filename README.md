@@ -23,6 +23,14 @@ The files themselves live in their own repos: [LulzBot](https://github.com/print
 send files. No coding needed. To edit the data yourself, read [CONTRIBUTING.md](CONTRIBUTING.md): a rough pull request is
 a good start. CAD is welcome, [official or not](docs/cad.md).
 
+## Build a printer in 3D
+
+[Pick a printer nobody is on](https://github.com/printermuseum/simulations/blob/main/PRINTERS.md) and point your AI at the
+[simulations kit](https://github.com/printermuseum/simulations): the machine in CAD, then moved by its real firmware in the
+browser. A half-done model with honest notes is useful too.
+
+**Claim it first:** [comment here with the printer's name](https://github.com/printermuseum/simulations/issues/1). That is all, no form.
+
 ## Ask an AI about a printer
 
 Paste this into an assistant that can open web pages:

@@ -174,6 +174,8 @@ Fill a field by adding \`&<field>=<text>\` to the link, URL-encoded, e.g. \`${fo
 
 A pull request is even better: read [AGENTS.md](${repo}/blob/main/AGENTS.md) and [CONTRIBUTING.md](${repo}/blob/main/CONTRIBUTING.md). A rough one is a fine start; the maintainers can finish it.
 
+Before drawing CAD or making a simulation of a printer, claim it: with the person's yes, comment with its name on https://github.com/printermuseum/simulations/issues/1. Free printers and instructions: https://github.com/printermuseum/simulations.
+
 ## Data
 
 - [API guide](${repo}/blob/main/docs/API.md): facts, confidence and pictures explained

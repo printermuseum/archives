@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { gunzipSync } from 'node:zlib';
 import { ROOT, BRANDS_DIR, loadAll, loadGuides, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
 import { loadDesigns, designProblems, DESIGNS_FILE } from './lib/designs.mjs';
 
@@ -19,6 +20,33 @@ const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 // Private infrastructure that must never be published: tailnet hosts and local home paths (not a /home/ inside a web address).
 const PRIVATE = /\b[\w-]+\.ts\.net\b|(?<!https?:\/\/[^\s\"']*)\/(?:var\/)?home\/[\w.-]+|(?<!\d\.)\b(?:127|10|192\.168|172\.(?:1[6-9]|2\d|3[01])|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))(?:\.\d{1,3}){2,3}\b(?!\.\d)/; // private ranges only: firmware versions look like 1.0.2.22 or 01.10.00.00
 const TEXT_EXT = /\.(ya?ml|json|txt|cfg|md|csv|tsv|gcode|ini|h)$/i;
+
+const UNPACKED = 256 * 1024 * 1024; // the most a packed simulation file may hold; also stops a zip bomb
+const glbHeader = (b) => (b.subarray(0, 4).toString() === 'glTF' ? b.subarray(20, 20 + b.readUInt32LE(12)) : null);
+
+/** A printer's simulation/ folder: the needed files are there, readable, and hold no paths, addresses or emails, also inside .gz. */
+export function simulationProblems(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  const bad = (file, msg) => out.push({ file, msg });
+  const need = (d, names) => names.forEach((n) => fs.existsSync(path.join(d, n)) || bad(d, `${n} is missing (CONTRIBUTING.md, Simulations)`));
+  need(dir, ['model.glb.gz', 'motion.json', 'machine.json']);
+  const prints = path.join(dir, 'prints');
+  if (fs.existsSync(prints)) for (const n of fs.readdirSync(prints)) need(path.join(prints, n), ['sim.json', 'run.json.gz', 'print.gcode.gz']);
+  for (const e of fs.readdirSync(dir, { recursive: true, withFileTypes: true })) {
+    if (!e.isFile()) { if (!e.isDirectory()) bad(path.join(e.parentPath, e.name), 'only plain files, no links'); continue; }
+    const file = path.join(e.parentPath, e.name);
+    if (!/\.(json|gz)$/.test(file)) continue;
+    let b = fs.readFileSync(file);
+    try { if (file.endsWith('.gz')) b = gunzipSync(b, { maxOutputLength: UNPACKED }); } catch { bad(file, `cannot be unpacked, or holds more than ${UNPACKED / 1048576} MB`); continue; }
+    if (/\.glb\.gz$/.test(file) && !(b = b.length > 20 ? glbHeader(b) : null)) { bad(file, 'is not a binary glTF model'); continue; }
+    const text = b.toString('utf8');
+    if (/\.json(\.gz)?$/.test(file)) try { JSON.parse(text); } catch { bad(file, 'is not valid JSON'); }
+    const hit = text.match(PRIVATE) || text.match(EMAIL);
+    if (hit) bad(file, `contains "${hit[0].slice(0, 80)}", which looks like a private host, local path or email address. Remove it.`);
+  }
+  return out;
+}
 
 export function makeAjv() {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -268,6 +296,7 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
     if (!isOfficial(v, m.files?.data.files) && !v.checked) (d.model.status === 'done' ? err : warn)(m.file, `model version "${v.id}" is not made from the maker's CAD and has no "checked" entry yet (docs/cad.md)`);
     if (v.kind === 'factory' && !v.based_on) err(m.file, `model version "${v.id}": a factory model needs based_on, the maker's CAD file in files.yaml`);
   }
+  for (const x of simulationProblems(path.join(m.dir, 'simulation'))) err(x.file, x.msg);
   const modelDir = path.join(m.dir, 'model');
   if (fs.existsSync(modelDir)) for (const f of fs.readdirSync(modelDir)) if (f.endsWith('.sc') && !versions.some((v) => v.file === `model/${f}`)) err(m.file, `model/${f} is not listed in model.versions`);
 
