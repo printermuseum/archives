@@ -206,6 +206,8 @@ function relatives(m, S) {
 
 // ---- Page frame
 const GUIDES = readIf('guides.json')?.guides || [];
+const SOFTGUIDES = GUIDES.filter((g) => g.section !== 'community');
+const SITE_HOME = 'https://printermuseum.xyz/';
 const PARTS = readIf('parts.json')?.parts || [];
 const PARTKIND = { boards: ['Boards', 'Control boards'], drivers: ['Drivers', 'Stepper drivers'], hotends: ['Hotends', 'Hotends'], extruders: ['Extruders', 'Extruders'], accessories: ['Accessories', 'Accessories'] };
 const COVER = readIf('coverage.json') || { authors: [], items: [] };
@@ -425,12 +427,31 @@ function files() {
   const big = idx.brands.map((b) => read(`brands/${b.id}.json`)).filter((b) => /^https?:/.test(b.mirror?.manifest || ''));
   page('files/', { title: 'Files', desc: 'Firmware, CAD and manuals in the archive.', body: `<h1>Files</h1><div class="filter needs-js">${finder(".pf", "main>section", "Find a printer or file")}</div><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${big.length + collections.length ? '<a href="#collections">Complete collections</a>' : ''}</nav>${badgeKey(all.map((f) => f.badge))}${big.length + collections.length ? `<section class="wide" id="collections"><h2>Complete collections</h2>${big.map((b) => `<p class="pf"><a href="${esc(b.mirror.manifest)}"><b>${esc(b.name)}</b></a>: ${esc(b.mirror.note)}</p>`).join('')}${collections.map((c) => `<p class="pf"><a href="${esc(c.url)}"><b>${esc(c.name)}</b></a>: ${esc(c.note)}</p>`).join('')}<p>Website copies are ours, not the shops'. Text and pictures belong to each shop; buy there.</p></section>` : ''}<section id="by-printer"><h2>By printer</h2>${[...by].sort((a, b) => order(byKey.get(a[0]), byKey.get(b[0]))).map(([k, fs_]) => `<div class="pf"><h3><a href="${BASE}${k}/">${esc(byKey.get(k)?.full_name || k)}</a></h3><ul class="files">${fs_.map((f) => fileRow({ url: fileUrl(f), name: f.name, kind: f.kind, thumb: f.thumbnail && apiUrl(f.thumbnail), about: f.description, small: [f.size ? kb(f.size) : '', f.licence], mark: f.badge })).join('')}</ul></div>`).join('')}</section>` });
 }
-const guideList = (list, name = 'title') => `<ul class="guides">${list.map((g) => `<li><a href="${BASE}software/guides/${g.id}/"><b>${esc(g[name])}</b></a><span>${esc(g.summary)}</span></li>`).join('')}</ul>`;
-function guides() {
+// A guide about printers themselves sits with the community builds, the rest under Software.
+const guideUrl = (g) => `${g.section === 'community' ? 'community' : 'software'}/guides/${g.id}/`;
+const guideList = (list, name = 'title') => `<ul class="guides">${list.map((g) => `<li><a href="${BASE}${guideUrl(g)}"><b>${esc(g[name])}</b></a><span>${esc(g.summary)}</span></li>`).join('')}</ul>`;
+// In a guide with `pictures: true`, each list item that starts with a link to a printer or a build gets its picture.
+async function withPictures(html) {
+  const parts = html.split(/(<li><a href="[^"]+")/);
+  for (let i = 1; i < parts.length; i += 2) {
+    const at = parts[i].match(/href="(.*)\/"/)?.[1].replace(SITE_HOME, '');
+    if (at === undefined || at === parts[i].match(/href="(.*)\/"/)?.[1]) continue;
+    const build = at.startsWith('community/') && BUILDS.find((b) => b.id === at.slice(10));
+    const m = byKey.get(at);
+    if (!build && !m) continue;
+    const p = await picture(build ? plainShot(build)?.src : m.picture?.src, 220);
+    parts[i] = parts[i].replace('<li>', `<li class="pic">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="" loading="lazy">` : '<span></span>'}<div>`);
+    parts[i + 1] = parts[i + 1].replace('</li>', '</div></li>');
+  }
+  return parts.join('');
+}
+async function guides() {
   for (const g of GUIDES) {
     const on = g.printers.map((k) => byKey.get(k)).filter(Boolean);
     const heads = [...g.text.matchAll(/^## (.+)$/gm)].map((x) => x[1]);
-    page(`software/guides/${g.id}/`, { title: g.title, desc: g.summary, md: `# ${g.title}\n\n${g.text}\n`, body: `<article class="prose guide"><p class="crumb"><a href="${BASE}software/">Software</a></p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.summary)}</p><nav class="jump" aria-label="On this page">${heads.map((x) => `<a href="#${anchor(x)}">${esc(x)}</a>`).join('')}</nav>${markdown(g.text)}${on.length ? `<h2>Printers this is for</h2><p>${on.map((m) => `<a href="${BASE}${m.key}/">${esc(m.full_name)}</a>`).join(', ')}</p>` : ''}</article>` });
+    const html = markdown(g.text);
+    const text = (g.pictures ? await withPictures(html) : html).replaceAll(`href="${SITE_HOME}`, `href="${BASE}`);
+    page(guideUrl(g), { title: g.title, desc: g.summary, md: `# ${g.title}\n\n${g.text}\n`, body: `<article class="prose guide"><p class="crumb">${g.section === 'community' ? `<a href="${BASE}community/">Community builds</a>` : `<a href="${BASE}software/">Software</a>`}</p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.summary)}</p><nav class="jump" aria-label="On this page">${heads.map((x) => `<a href="#${anchor(x)}">${esc(x)}</a>`).join('')}</nav>${text}${on.length ? `<h2>Printers this is for</h2><p>${on.map((m) => `<a href="${BASE}${m.key}/">${esc(m.full_name)}</a>`).join(', ')}</p>` : ''}</article>` });
   }
 }
 const SLICERS = readIf('slicers.json')?.programs || [];
@@ -457,7 +478,7 @@ function slicers() {
 function software() {
   const s = readIf('software.json');
   if (!s) return page('software/', { title: 'Software', desc: 'Firmware and software for 3D printers.', body: '<h1>Software</h1><p>The list is being built.</p>' });
-  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section>${SLICERS.length || GUIDES.length ? `<section><h2>Start here</h2><ul class="guides">${SLICERS.length ? `<li><a href="${BASE}software/slicers/"><b>Slicers and where they came from</b></a><span>${SLICERS.length} programs from Skeinforge to today, with a family tree and old versions.</span></li>` : ''}${guideList(GUIDES).replace(/^<ul class="guides">|<\/ul>$/g, '')}</ul></section>` : ''}<div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
+  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section>${SLICERS.length || SOFTGUIDES.length ? `<section><h2>Start here</h2><ul class="guides">${SLICERS.length ? `<li><a href="${BASE}software/slicers/"><b>Slicers and where they came from</b></a><span>${SLICERS.length} programs from Skeinforge to today, with a family tree and old versions.</span></li>` : ''}${guideList(SOFTGUIDES).replace(/^<ul class="guides">|<\/ul>$/g, '')}</ul></section>` : ''}<div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
 }
 // ---- Boards, stepper drivers, hotends and extruders: one timeline each, with what each grew out of and led to. Accessories: by group.
 const partLink = (x) => (x.part ? `<a href="${BASE}parts/${x.part}/">${esc(x.name)}</a>` : esc(x.name));
@@ -612,7 +633,7 @@ async function community() {
     return `<a class="exhibit" href="${BASE}community/${b.id}/"><span class="stand">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="" loading="lazy">` : `<span class="words" aria-hidden="true">${esc(b.name)}</span>`}</span><span class="placard"><b>${esc(b.name)}</b><span>${esc(b.designer)}, ${b.year}</span><span>${esc(b.summary)}</span></span></a>`;
   }));
   const about = 'Printers that somebody designed and built, but that were never a product or a widely built design.';
-  page('community/', { title: 'Community builds', desc: about, md: communityMd.list(BUILDS, { site: SITE }), body: `<section class="intro small"><h1>Community builds</h1><p>${about} <a href="${REPO}/blob/main/CONTRIBUTING.md#community-builds">Add yours</a>.</p></section><div class="wall builds">${cards.join('')}</div>` });
+  page('community/', { title: 'Community builds', desc: about, md: communityMd.list(BUILDS, { site: SITE }), body: `<section class="intro small"><h1>Community builds</h1><p>${about} <a href="${REPO}/blob/main/CONTRIBUTING.md#community-builds">Add yours</a>.</p>${GUIDES.filter((g) => g.section === 'community').map((g) => `<p><a href="${BASE}${guideUrl(g)}">${esc(g.link)}</a></p>`).join('')}</section><div class="wall builds">${cards.join('')}</div>` });
   for (const b of BUILDS) {
     const S = b.sources;
     noteSources = S;
@@ -626,6 +647,8 @@ async function community() {
     if (b.based_on.length) body += `<section class="prose"><h2>Based on</h2><ul>${b.based_on.map(from).join('')}</ul></section>`;
     if (shots.length) body += `<section><h2>Pictures</h2><div class="shots">${shots.map(([p, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(p.alt || p.caption)}"><figcaption>${esc(p.caption)}${p.licence ? `. ${esc(p.credit || 'Unknown')}, ${esc(p.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
     if (b.files.length) body += `<section><h2>Files</h2>${badgeKey(b.files.map((f) => f.badge))}<ul class="files">${b.files.map((f) => fileRow({ url: fileUrl(f), name: f.name, kind: f.kind, thumb: f.thumbnail && apiUrl(f.thumbnail), about: f.description, small: [f.size ? kb(f.size) : '', /^not stated$/i.test(f.licence) ? 'licence not stated' : f.licence, f.status === 'archived' ? '' : (f.sha256 ? 'copy kept, not published here' : 'not archived yet')], mark: f.badge, sum: f.sha256 })).join('')}</ul></section>`;
+    const how = GUIDES.filter((g) => g.text.includes(`${SITE_HOME}community/${b.id}/`));
+    if (how.length) body += `<section><h2>Guides</h2>${guideList(how, 'link')}</section>`;
     body += `<section class="prose"><h2>Links</h2><ul>${b.links.map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`).join('')}</ul></section>${sourceList(S)}${b.edit_url ? `<p><a href="${esc(b.edit_url)}">Edit this entry</a> or <a href="${ask('1-fix-fact.yml', { title: `[fix] ${b.name}: `, page: `${SITE}/community/${b.id}/` })}">tell us what is wrong</a>.</p>` : ''}`;
     page(`community/${b.id}/`, { title: b.name, desc: b.summary, body, image: shots[0] && await shareCard(`community-${b.id}`, [shots[0][1]]), md: communityMd.one(b, { site: SITE, byKey, fileUrl, abs: (p) => `${SITE}/api/v1/${p}` }) });
   }
@@ -665,7 +688,7 @@ fs.cpSync(path.join(here, 'static'), out, { recursive: true });
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
+compare(); files(); await guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);
