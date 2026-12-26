@@ -1,0 +1,139 @@
+id: u20
+brand: alfawise
+name: U20
+summary: The U20 is a kit with a heated bed and a filament runout sensor. It can resume a print after a power cut.
+kinematics: other
+kinematics_note: Axis layout unconfirmed in the listed sources.
+released:
+  value: '2018-09'
+  confidence: sourced
+  sources:
+  - l3
+price:
+  confidence: disputed
+  values:
+  - value: 300
+    display: About €300 in the text
+    sources:
+    - af
+  - value: 499
+    display: From €499 in the price box
+    sources:
+    - af
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    confidence: sourced
+    sources:
+    - longer
+    - af
+    display: 300 × 300 × 400 mm
+  bed:
+    value: Heated bed with a thermistor
+    confidence: sourced
+    sources:
+    - longer
+    - af
+  extruder:
+    value: One extruder
+    confidence: sourced
+    sources:
+    - longer
+  hotend:
+    confidence: needs-source
+    note: Not established by Longer Marlin 2.0 configuration for the U series, 3Dnatives Alfawise U20 catalogue entry.
+  filament:
+    value: 1.75
+    confidence: sourced
+    sources:
+    - longer
+    - af
+  connectivity:
+    value: SD card and serial port
+    confidence: sourced
+    sources:
+    - longer
+  max_bed_temp:
+    value: 100
+    confidence: sourced
+    sources:
+    - af
+    display: 100 °C
+  nozzle:
+    value: 0.4
+    confidence: sourced
+    sources:
+    - af
+  max_speed:
+    value: 150
+    confidence: sourced
+    sources:
+    - af
+    display: 150 mm/s
+  footprint:
+    value: 470 × 575 × 610 mm
+    confidence: sourced
+    sources:
+    - af
+  weight:
+    value: 12
+    confidence: sourced
+    sources:
+    - af
+    display: 12 kg
+  max_hotend_temp:
+    value: 250
+    confidence: sourced
+    sources:
+    - l3
+    display: 250 °C
+  layer_height:
+    value: 100–400 microns
+    confidence: sourced
+    sources:
+    - l3
+electronics:
+  mainboard:
+    value: BOARD_LONGER3D_LK in the Longer configuration
+    confidence: sourced
+    sources:
+    - longer
+  motion:
+    confidence: needs-source
+    note: Not established by Longer Marlin 2.0 configuration for the U series, 3Dnatives Alfawise U20 catalogue entry.
+  display:
+    value: 2.8-inch TFT touchscreen
+    confidence: sourced
+    sources:
+    - longer
+    - af
+firmware:
+  mainboard:
+    name: Marlin 2.0 (Longer configuration)
+    note: The version installed at the factory is unknown.
+    confidence: sourced
+    sources:
+    - longer
+model:
+  status: wanted
+sources:
+- id: longer
+  title: Longer Marlin 2.0 configuration for the U series
+  url: https://github.com/LONGER3D/Marlin2.0-lgt
+  kind: source-code
+  note: Read 2026-12-25. Configuration.h names both Alfawise models. This establishes supported settings. The factory
+    firmware version is unknown.
+- id: af
+  title: 3Dnatives Alfawise U20 catalogue entry
+  url: https://www.3dnatives.com/3d-materials/imprimantes-3d/alfawise-u20/
+  kind: listing
+  note: Read 2026-12-25.
+- id: l3
+  title: Les Imprimantes 3D catalogue for U20
+  url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/alfawise/u20/
+  kind: listing
+  note: Read 2026-12-25.
+frame: Aluminium

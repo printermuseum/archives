@@ -1,0 +1,61 @@
+id: solus
+brand: reify-3d
+name: Solus
+tagline: A DLP printer with an external projector. Campaign delivery unconfirmed.
+summary: >-
+  The original Solus used a tilt mechanism to peel each layer from the tank film. According to 3ders.org,
+  the campaign opened on 13 November 2014 and attracted US$26,000 in pledges against a US$50,000 goal.
+  Reify showed a revised design in April 2015.
+process: resin-dlp
+released:
+  confidence: needs-source
+  note: The 3ders.org follow-up describes future preorders for a redesign. It gives no campaign close date, backer count or confirmation of deliveries.
+price:
+  value: 999
+  display: US$999 first tier, then US$1,099 and US$1,199 assembled
+  unit: USD
+  confidence: sourced
+  sources: [sl, sol]
+  note: These were the November 2014 offers.
+kinematics: resin-vat
+kinematics_note: The 2014 reports describe bottom-up printing with a tilting release mechanism.
+frame: Laser-cut anodised aluminium and stainless steel
+specs:
+  build_volume:
+    value: {x: 110, y: 145, z: 200}
+    display: 110 × 145 × 200 mm
+    unit: mm
+    confidence: sourced
+    sources: [sl, sf]
+    note: The 2014 offer specified 11 × 14.5 × 20 cm. The April 2015 redesign had a smaller print area.
+  resin: {value: Tested with MakerJuice and Spot A Materials resins, confidence: sourced, sources: [sl]}
+  light_source: {value: External DLP projector from SVGA to HD, confidence: sourced, sources: [sl, sol]}
+  xy_resolution: {value: 25, display: Down to 25 µm with an HD projector, unit: µm, confidence: sourced, sources: [sl, sol]}
+electronics:
+  motion: {value: Z stepper with integrated lead screw and anti-backlash nut, confidence: sourced, sources: [sl, sol]}
+  mainboard: {confidence: needs-source, note: Neither launch report identifies the controller.}
+firmware:
+  mainboard:
+    name: Unknown
+    confidence: needs-source
+    note: The 2015 report names Creation Workshop for the redesign. The launch reports give no firmware name.
+model: { status: wanted }
+sources:
+  - id: sl
+    title: "3ders.org on the Solus launch"
+    url: http://www.3ders.org/articles/20141114-solus-high-resolution-3d-dlp-printer-launches-on-indiegogo.html
+    kind: review
+    date: "2014-11-14"
+    note: Read 2026-12-25.
+  - id: sol
+    title: "3D Printing Industry on the Solus projector and lift"
+    url: https://3dprintingindustry.com/news/reify-solus-dlp-3d-printer-37009/
+    kind: review
+    date: "2014-11-25"
+    note: Read 2026-12-25.
+  - id: sf
+    title: "3ders.org on the campaign result and revised Solus"
+    url: http://www.3ders.org/articles/20150428-redesigned-solus-dlp-3d-printer-to-open-for-pre-orders-soon.html
+    kind: review
+    date: "2015-04-28"
+    note: Read 2026-12-25.

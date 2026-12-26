@@ -27,11 +27,16 @@ key_facts:
     label: price
 specs:
   build_volume:
-    confidence: needs-source
-    note: The post gives no size.
+    value: {x: 60, y: 80, z: 120}
+    display: 60 × 80 × 120 mm
+    unit: mm
+    confidence: sourced
+    sources: [detail]
   light_source:
-    confidence: needs-source
-    note: The post calls it Thermal Masking Technology and does not explain it.
+    value: UV source with thermal masking
+    confidence: sourced
+    sources: [detail]
+  wavelength: {value: 405, unit: nm, confidence: sourced, sources: [detail]}
 model:
   status: wanted
 sources:
@@ -40,4 +45,10 @@ sources:
     url: https://web.archive.org/web/20170822225517/http://www.ilios3d.com:80/en/news/85-ilios-nano-sla-3d-printer
     kind: manufacturer
     date: '2017-08-22'
+    note: Read 2026-12-25.
+  - id: detail
+    title: "Ilios Nano shop specifications"
+    url: https://web.archive.org/web/20170807031445/http://www.ilios3d.com/en/shop/shop-3d-printing/ilios-nano/ilios-nano-detail
+    kind: manufacturer
+    date: "2017-08-07"
     note: Read 2026-12-25.

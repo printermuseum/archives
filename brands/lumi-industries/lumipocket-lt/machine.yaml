@@ -1,10 +1,11 @@
 id: lumipocket-lt
 brand: lumi-industries
 name: LumiPocket LT
-tagline: Resin printer that draws with a laser on a SCARA arm, and engraves too
-summary: 'A LumiPocket with its own light: a UV laser on a small two-joint arm. The same laser engraves wood and leather
-  and exposes circuit boards. It works without a computer. The Kickstarter campaign of August 2015 was fully funded
-  by October. The company said later that it came to market in late 2017.'
+tagline: Resin printer and engraver with a belt-driven laser
+summary: >-
+  The production LumiPocket LT moved its UV laser on two belt-driven axes. The same laser engraved
+  wood and leather and exposed circuit boards. 3ders.org reports that backers received printers in
+  summer 2017 and the printer went on general sale that November.
 process: resin-laser
 released:
   confidence: disputed
@@ -13,11 +14,12 @@ released:
       display: Late 2017 (Lumi Industries, November 2019)
       sources:
         - lu-cube2
+        - lu-retail
     - value: '2016'
       display: 2016 (Lumi Industries, November 2018)
       sources:
         - lu-int
-  note: Both dates come from the company. The campaign planned delivery from February 2016.
+  note: Both dates come from the company. 3ders.org reports shipments to backers in summer 2017 and general availability in November 2017.
 price:
   value: 399
   display: US$399 (first 15 backers), then US$499
@@ -25,25 +27,27 @@ price:
   confidence: sourced
   sources:
     - lu-tpilt
-  note: The expected shop price was about US$750. Owners of a LumiPocket could buy the change for US$299.
+    - lu-retail
+  note: 3ders.org reported a retail price of €655 in November 2017. Owners of a LumiPocket could buy the change for US$299.
 predecessor: lumipocket
 kinematics: resin-vat
-kinematics_note: The platform moves up and down. A SCARA arm moves the laser over the resin.
+kinematics_note: The platform moves up and down. 3ders.org reports that a Cartesian belt drive replaced the proposed SCARA arm before production.
 key_facts:
   - value: 3 in 1
     label: prints, engraves, exposes circuit boards
-  - value: SCARA arm
-    label: moves the laser
+  - value: 60 × 70 × 70
+    label: build volume, mm
 specs:
   build_volume:
-    confidence: needs-source
-    note: The articles read do not give it.
-  light_source:
-    value: UV laser on a SCARA arm, above the resin
+    value: {x: 60, y: 70, z: 70}
+    display: 60 × 70 × 70 mm
+    unit: mm
     confidence: sourced
-    sources:
-      - lu-3dplt
-      - lu-tpilt
+    sources: [lu-retail]
+  light_source:
+    value: UV laser with belt-driven X and Y axes
+    confidence: sourced
+    sources: [lu-retail]
   xy_resolution:
     value: 0.1
     display: 0.1 mm
@@ -52,13 +56,12 @@ specs:
     sources:
       - lu-3dplt
   layer_height:
-    value: 0.05
-    display: Down to 0.05 mm
+    value: 0.1
+    display: Down to 0.1 mm on the production model
     unit: mm
     confidence: sourced
-    sources:
-      - lu-3dplt
-      - lu-tpilt
+    sources: [lu-retail]
+    note: The 2015 campaign proposed 0.05 mm before the motion system changed.
   max_speed:
     value: 25
     display: 25 mm/s when engraving
@@ -108,4 +111,10 @@ sources:
     url: https://3dprint.com/259995/formnext-lumi-industries-present-unique-resin-printer-lumi-lumicube/
     kind: review
     date: '2019-11-16'
+    note: Read 2026-12-25.
+  - id: lu-retail
+    title: 3ders.org on the production LumiPocket LT and shipments to backers
+    url: http://www.3ders.org/articles/20171101-lumipocket-lt-personal-fabricator-multifunctional-uv-resin-3d-printer-on-market-for-760-dollars.html
+    kind: review
+    date: '2017-11-01'
     note: Read 2026-12-25.
