@@ -1,10 +1,194 @@
 maker: BeagleBoard.org
 parts:
+- id: beagleboard
+  name: BeagleBoard
+  summary: The first board from BeagleBoard.org. It has no real-time units.
+  group: computers
+  released: '2008-07-28'
+  licence: Creative Commons share-alike (Wikipedia); no licence file in the repository
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/BeagleBoard'
+    url: https://github.com/beagleboard/BeagleBoard
+    note: Allegro board and OrCAD schematic inside zip files (revision C5).
+  facts:
+  - label: Processor
+    value: TI OMAP3530, 720 MHz Cortex-A8
+    sources:
+    - bo-page
+  - label: Memory
+    value: 256 MB RAM and 256 MB NAND flash; SD/MMC card (revision B had 128 MB RAM)
+    sources:
+    - bo-page
+    - wp-bb
+  - label: Real-time units
+    value: None
+    sources:
+    - bo-page
+  - label: Price
+    value: US$149 at launch (title of the Digi-Key press release, as cited by Wikipedia)
+    sources:
+    - wp-bb
+  - label: Size
+    value: About 75 x 75 mm
+    sources:
+    - wp-bb
+  - label: Made by
+    value: Circuitco for BeagleBoard.org; designed at TI
+    sources:
+    - wp-bb
+  sources:
+  - bo-page
+  - wp-bb
+  - bo-repo
+- id: beagleboard-xm
+  name: BeagleBoard-xM
+  summary: A faster BeagleBoard with USB ports and Ethernet on the board. It has no real-time units.
+  group: computers
+  released: '2010-09-14'
+  released_note: Wikipedia gives 2010-09-14 and also says shipping started 2010-08-27.
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/beagleboard-xm'
+    url: https://github.com/beagleboard/beagleboard-xm
+    note: Allegro board file and OrCAD schematic.
+  facts:
+  - label: Processor
+    value: TI DM3730 (AM37x), 1 GHz Cortex-A8
+    sources:
+    - xm-page
+  - label: Memory
+    value: 512 MB LPDDR; microSD card; no NAND flash
+    sources:
+    - xm-page
+  - label: Ports
+    value: 4 USB and 10/100 Ethernet
+    sources:
+    - xm-page
+    - xm-repo
+  - label: Real-time units
+    value: None
+    sources:
+    - xm-page
+  - label: Price
+    value: US$179 in the Digi-Key announcement of 2010-06-07
+    sources:
+    - pr-xm
+  - label: Size
+    value: 3.25 x 3.25 inch (82.55 x 82.55 mm)
+    sources:
+    - xm-repo
+    - wp-bb
+  sources:
+  - xm-page
+  - xm-repo
+  - pr-xm
+  - wp-bb
+- id: beagleboard-x15
+  name: BeagleBoard-X15
+  summary: The large BeagleBoard with two Cortex-A15 cores and four real-time units.
+  group: computers
+  released: '2015-11-01'
+  released_note: Wikipedia has 2015-11-01 in one place and 2016-09-23 in another.
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/beagleboard-x15'
+    url: https://github.com/beagleboard/beagleboard-x15
+    note: Board file (.brd) and schematic inside zip files (revision B1).
+  facts:
+  - label: Processor
+    value: 'TI AM5728: 2x Cortex-A15 1.5 GHz, 2x C66x DSP, 2x Cortex-M4'
+    sources:
+    - x15-page
+  - label: Memory
+    value: 2 GB DDR3, 4 GB eMMC, microSD
+    sources:
+    - x15-page
+  - label: Real-time units
+    value: 4 PRU
+    sources:
+    - x15-page
+  - label: Price
+    value: US$239 announced
+    sources:
+    - cnx-x15
+  - label: Size
+    value: 4 x 4.2 inch
+    sources:
+    - x15-page
+  - label: Expansion headers
+    value: 4 headers of 60 pins
+    sources:
+    - x15-page
+  sources:
+  - x15-page
+  - cnx-x15
+  - wp-bb
+  - x15-repo
+- id: beaglebone
+  name: BeagleBone (original)
+  summary: The first BeagleBone, the white board, with two real-time units.
+  group: computers
+  released: '2011-10-31'
+  aliases:
+  - BeagleBone White
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/BeagleBone'
+    url: https://github.com/beagleboard/BeagleBone
+    note: Allegro board file inside a zip (revision C2); OrCAD schematic.
+  facts:
+  - label: Processor
+    value: TI AM335x, 720 MHz Cortex-A8
+    sources:
+    - bbw-page
+  - label: Memory
+    value: 256 MB DDR2; microSD
+    sources:
+    - bbw-page
+  - label: Real-time units
+    value: 2 PRU
+    sources:
+    - bbw-page
+  - label: Price
+    value: US$89 suggested retail price
+    sources:
+    - bbw-page
+    - wp-bb
+  - label: Size
+    value: 86.40 x 53.3 mm
+    sources:
+    - wp-bb
+  - label: Expansion headers
+    value: 2 headers of 46 pins
+    sources:
+    - bbw-page
+  - label: 3D printing
+    value: The BeBoPr cape was designed for it. The CRAMPS page describes building on it.
+    sources:
+    - bebopr
+    - rr-cramps
+  sources:
+  - bbw-page
+  - wp-bb
+  - bebopr
+  - rr-cramps
+  - bbw-repo
 - id: beaglebone-black
   name: BeagleBone Black
-  summary: A Linux board with two real-time units. Replicape plugged onto it, and Klipper runs on its real-time unit.
+  summary: A Linux board with two real-time units. Replicape plugged onto it, and Klipper runs on its real-time
+    unit.
   group: computers
   released: '2013-04-23'
+  designer: Gerald Coley (EmProDesign)
+  licence: CC BY-SA 4.0 (manual); no licence file in the repository
+  open: full
+  files:
+  - title: Schematic
+    url: https://github.com/beagleboard/beaglebone-black/blob/c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca/BBB-SCH.pdf
+  - title: 'GitHub: beagleboard/beaglebone-black'
+    url: https://github.com/beagleboard/beaglebone-black
+    note: Allegro board file and manufacturing files.
   facts:
   - label: Processor
     value: TI Sitara AM3358, 1 GHz
@@ -16,29 +200,374 @@ parts:
     sources:
     - bb-page
     - wp-bb
+  - label: Real-time units
+    value: 2 PRU, 200 MHz
+    sources:
+    - bb-page
   - label: Price
     value: US$45 at launch
     sources:
     - wp-bb
+  - label: Size
+    value: 86.40 x 53.3 mm
+    sources:
+    - wp-bb
+  - label: Expansion headers
+    value: 2 headers of 46 pins
+    sources:
+    - bb-page
+  - label: Revisions
+    value: A5A (first production, April 2013), A5B, A5C, A6, A6A, B (new processor version), C (eMMC 2 GB to 4 GB),
+      C1, C2, C3, C3a
+    sources:
+    - bb-srm2
+  - label: Who designed it
+    value: Gerald Coley of EmProDesign
+    sources:
+    - bb-srm4
+  - label: Who made it
+    value: Circuitco did the layout up to revision B and paid for production; Embest did later revisions
+    sources:
+    - bb-srm4
+    - cnx-revc
+  - label: End
+    value: No end notice found. BeagleBoard.org still lists it.
+    sources:
+    - bb-page
+  - label: Replicape
+    value: Replicape is a cape for BeagleBone and BeagleBone Black
+    sources:
+    - rr-replicape
+  - label: Other printer capes
+    value: CRAMPS has pin conflicts with eMMC and HDMI. The BeBoPr needs a boot change and a patch, or an adapter.
+    sources:
+    - rr-cramps
+    - bebopr
   - label: Klipper
     value: The host runs on the board and its PRU acts as the microcontroller
     sources:
     - kl-bb
-  open: full
-  files:
-  - title: Schematic
-    url: https://github.com/beagleboard/beaglebone-black/blob/c7bbdb9676c0cacc8dd9a2f656ee2dab34d98fca/BBB-SCH.pdf
-  - title: 'GitHub: beagleboard/beaglebone-black'
-    url: https://github.com/beagleboard/beaglebone-black
-    note: Allegro board file and manufacturing files.
   sources:
   - bb-page
   - wp-bb
+  - bb-srm2
+  - bb-srm4
+  - cnx-revc
+  - rr-replicape
+  - rr-cramps
+  - bebopr
   - kl-bb
+  - bb-srm1
+  - bb-srm11
+  - bb-repo
+- id: beaglebone-black-wireless
+  name: BeagleBone Black Wireless
+  summary: A BeagleBone Black with Wi-Fi and Bluetooth in place of Ethernet.
+  group: computers
+  released: '2016-09-27'
+  licence: CC BY 4.0
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/beaglebone-black-wireless'
+    url: https://github.com/beagleboard/beaglebone-black-wireless
+    note: EAGLE board and schematic.
+  facts:
+  - label: Processor
+    value: Octavo OSD3358 package with TI AM3358, 1 GHz
+    sources:
+    - bbbw-page
+    - cnx-bbbw
+  - label: Memory
+    value: 512 MB DDR3L, 4 GB eMMC, microSD
+    sources:
+    - bbbw-page
+  - label: Wireless
+    value: Wi-Fi 802.11b/g/n 2.4 GHz and Bluetooth 4.1
+    sources:
+    - bbbw-page
+  - label: Real-time units
+    value: 2 PRU
+    sources:
+    - bbbw-page
+  - label: Price
+    value: US$68.75 at Mouser at launch
+    sources:
+    - cnx-bbbw
+  - label: Expansion headers
+    value: 2 headers of 46 pins
+    sources:
+    - bbbw-page
+  - label: Replicape
+    value: Kamikaze 2.1.0-rc1 did not boot on it. Umikaze 2.1.1 lists support for it.
+    sources:
+    - rf-20
+    - um-rn
+  sources:
+  - bbbw-page
+  - cnx-bbbw
+  - rf-20
+  - um-rn
+  - bbbw-repo
+- id: beaglebone-black-industrial
+  name: BeagleBone Black Industrial
+  summary: A BeagleBone Black for a wider temperature range.
+  group: computers
+  known_by: '2016-01-28'
+  open: unknown
+  facts:
+  - label: Processor
+    value: TI AM3358, 1 GHz
+    sources:
+    - bbbi-page
+  - label: Temperature
+    value: -40 to 85 C (BeagleBoard.org)
+    sources:
+    - bbbi-page
+  - label: Compatibility
+    value: Software and cape compatible with BeagleBone Black
+    sources:
+    - bbbi-page
+  - label: Element14 version
+    value: Industrial 4G, red board, US$69, -20 to 85 C
+    sources:
+    - cnx-bbbi
+  sources:
+  - bbbi-page
+  - cnx-bbbi
+- id: beaglebone-blue
+  name: BeagleBone Blue
+  summary: A board for robots, with motor and servo outputs. It has no 46-pin cape headers.
+  group: computers
+  released: 2017-03
+  licence: CC BY 4.0
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/beaglebone-blue'
+    url: https://github.com/beagleboard/beaglebone-blue
+    note: EAGLE board, and enclosure STL and STEP.
+  facts:
+  - label: Processor
+    value: Octavo OSD3358 package, TI AM335x
+    sources:
+    - blue-page
+  - label: Memory
+    value: 512 MB, 4 GB eMMC, microSD
+    sources:
+    - blue-page
+  - label: On the board
+    value: Wi-Fi, Bluetooth 4.1, motion sensor, barometer, 4 DC motor and encoder ports, 8 servo ports, 2-cell LiPo
+      support
+    sources:
+    - blue-page
+  - label: Real-time units
+    value: 2 PRU
+    sources:
+    - blue-page
+  - label: Price
+    value: About US$80 at launch (Arrow US$79.94, Element14 US$79.95, Mouser US$82)
+    sources:
+    - lg-blue
+  - label: Size
+    value: 3.5 x 2.15 inch
+    sources:
+    - blue-page
+  - label: Expansion headers
+    value: JST connectors; no 46-pin headers
+    sources:
+    - blue-page
+  sources:
+  - blue-page
+  - lg-blue
+  - blue-repo
+- id: beaglebone-ai
+  name: BeagleBone AI
+  summary: A faster BeagleBone with the shape and headers of the Black.
+  group: computers
+  released: '2019-09-19'
+  licence: CC BY 4.0
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/beaglebone-ai'
+    url: https://github.com/beagleboard/beaglebone-ai
+    note: Allegro board files and KiCad conversions.
+  facts:
+  - label: Processor
+    value: 'TI AM5729: 2x Cortex-A15, 2x C66x DSP, 4x EVE'
+    sources:
+    - ai-page
+    - ai-doc
+  - label: Memory
+    value: 1 GB RAM, 16 GB eMMC, microSD
+    sources:
+    - ai-page
+  - label: Real-time units
+    value: 4 PRU
+    sources:
+    - ai-page
+  - label: Price
+    value: US$118 at launch
+    sources:
+    - cnx-ai
+  - label: Size
+    value: 89 x 54 x 15 mm
+    sources:
+    - wp-bb
+  - label: Expansion headers
+    value: BeagleBone Black mechanical and header compatibility
+    sources:
+    - ai-page
+  sources:
+  - ai-page
+  - ai-doc
+  - cnx-ai
+  - wp-bb
+  - ai-repo
+- id: beaglebone-ai-64
+  name: BeagleBone AI-64
+  summary: A 64-bit BeagleBone with cape headers.
+  group: computers
+  released: '2022-06-14'
+  licence: CC BY 4.0 (LICENSE file)
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/beaglebone-ai-64'
+    url: https://github.com/beagleboard/beaglebone-ai-64
+    note: Allegro board file (revision B1) and schematic.
+  facts:
+  - label: Processor
+    value: 'TI TDA4VM: 2x Cortex-A72 2 GHz, 6x Cortex-R5F, C7x and C66x DSP'
+    sources:
+    - ai64-page
+    - ai64-doc
+  - label: Memory
+    value: 4 GB LPDDR4, 16 GB eMMC, microSD
+    sources:
+    - ai64-page
+  - label: Real-time units
+    value: Up to two PRU_ICSSG subsystems
+    sources:
+    - ai64-doc
+  - label: Price
+    value: About US$187
+    sources:
+    - cnx-ai64
+  - label: Size
+    value: 102.5 x 80 mm
+    sources:
+    - ai64-doc
+  - label: Expansion headers
+    value: BeagleBone Black compatible headers
+    sources:
+    - ai64-page
+  sources:
+  - ai64-page
+  - ai64-doc
+  - cnx-ai64
+  - ai64-blog
+  - ai64-repo
+- id: pocketbeagle
+  name: PocketBeagle
+  summary: A very small BeagleBone. We know of no printer that used it.
+  group: computers
+  released: '2017-09-21'
+  licence: CC BY 4.0
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/pocketbeagle'
+    url: https://github.com/beagleboard/pocketbeagle
+    note: EAGLE and KiCad board files.
+  facts:
+  - label: Processor
+    value: Octavo OSD3358-SM, 1 GHz Cortex-A8
+    sources:
+    - pb-doc
+    - pr-pb
+  - label: Memory
+    value: 512 MB DDR3; microSD; no eMMC
+    sources:
+    - pb-doc
+    - pr-pb
+  - label: Real-time units
+    value: 2 PRU, 200 MHz
+    sources:
+    - pr-pb
+  - label: Price
+    value: US$25 at launch
+    sources:
+    - pr-pb
+  - label: Size
+    value: 56 x 35 x 5 mm
+    sources:
+    - pr-pb
+  - label: Expansion headers
+    value: 72 pins on two headers
+    sources:
+    - pr-pb
+    - pb-doc
+  - label: Revisions
+    value: A1 (prototype), A2 (production, September 2017), A2a, A2b
+    sources:
+    - pb-doc2
+  - label: 3D printing
+    value: The launch announcement names 3D printing as a possible use. We found no printer that used it.
+    sources:
+    - pr-pb
+  sources:
+  - pb-doc
+  - pr-pb
+  - pb-doc2
+  - pb-repo
+- id: pocketbeagle-2
+  name: PocketBeagle 2
+  summary: The second PocketBeagle, with a 64-bit TI AM62x processor.
+  group: computers
+  known_by: '2025-02-18'
+  licence: CC BY-SA 4.0
+  open: full
+  files:
+  - title: 'GitHub: beagleboard/pocketbeagle-2'
+    url: https://github.com/beagleboard/pocketbeagle-2
+    note: Allegro board file and OrCAD schematic.
+  facts:
+  - label: Processor
+    value: TI AM6254, four Cortex-A53 at 1.4 GHz, and a Cortex-M4F (revision A0 shipped with the two-core AM6232)
+    sources:
+    - pb2-page
+    - pb2-doc
+    - cnx-pb2
+  - label: Second microcontroller
+    value: TI MSPM0L1105
+    sources:
+    - pb2-doc
+  - label: Memory
+    value: 512 MB DDR4, microSD
+    sources:
+    - pb2-page
+  - label: Real-time units
+    value: PRU subsystem with two cores, up to 333 MHz
+    sources:
+    - pb2-doc
+  - label: Price
+    value: US$29
+    sources:
+    - cnx-pb2
+  - label: Size
+    value: 55 x 35 mm (the manual also gives 56 x 35 mm)
+    sources:
+    - pb2-doc
+  - label: Expansion headers
+    value: 72 pins
+    sources:
+    - pb2-page
+  sources:
+  - pb2-page
+  - pb2-doc
+  - cnx-pb2
+  - pb2-repo
 sources:
-- id: bb-page
-  title: 'BeagleBoard.org: BeagleBone Black'
-  url: https://www.beagleboard.org/boards/beaglebone-black
+- id: bo-page
+  title: 'BeagleBoard.org: BeagleBoard'
+  url: https://www.beagleboard.org/boards/beagleboard
   kind: manufacturer
   note: Read 2026-12-25.
 - id: wp-bb
@@ -46,8 +575,238 @@ sources:
   url: https://en.wikipedia.org/wiki/BeagleBoard
   kind: community
   note: Read 2026-12-25.
+- id: bo-repo
+  title: 'GitHub: beagleboard/BeagleBoard'
+  url: https://github.com/beagleboard/BeagleBoard
+  kind: source-code
+  note: Read 2026-12-25.
+- id: xm-page
+  title: 'BeagleBoard.org: BeagleBoard-xM'
+  url: https://www.beagleboard.org/boards/beagleboard-xm
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: xm-repo
+  title: 'GitHub: beagleboard/beagleboard-xm'
+  url: https://github.com/beagleboard/beagleboard-xm
+  kind: source-code
+  note: Read 2026-12-25.
+- id: pr-xm
+  title: 'PR Newswire: Digi-Key press release, BeagleBoard-xM, 2010-06-07'
+  url: https://www.prnewswire.com/news-releases/new-beagleboard-xm-from-digi-key-breaks-1ghz-barrier-for-embedded-design-innovators-and-developers-95788904.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: x15-page
+  title: 'BeagleBoard.org: BeagleBoard-X15'
+  url: https://www.beagleboard.org/boards/beagleboard-x15
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-x15
+  title: 'CNX Software: BeagleBoard-X15 announced, 2015-10-15'
+  url: https://www.cnx-software.com/2015/10/15/beagleboard-x15-board-based-on-ti-sitara-am52x-soc-announced-to-sell-for-239/
+  kind: review
+  note: Read 2026-12-25.
+- id: x15-repo
+  title: 'GitHub: beagleboard/beagleboard-x15'
+  url: https://github.com/beagleboard/beagleboard-x15
+  kind: source-code
+  note: Read 2026-12-25.
+- id: bbw-page
+  title: 'BeagleBoard.org: BeagleBone'
+  url: https://www.beagleboard.org/boards/beaglebone
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bebopr
+  title: 'GitHub: modmaker/BeBoPr, README'
+  url: https://github.com/modmaker/BeBoPr
+  kind: source-code
+  note: Read 2026-12-25.
+- id: rr-cramps
+  title: 'RepRap wiki: CRAMPS'
+  url: https://reprap.org/wiki/CRAMPS
+  kind: community
+  note: Read 2026-12-25.
+- id: bbw-repo
+  title: 'GitHub: beagleboard/BeagleBone'
+  url: https://github.com/beagleboard/BeagleBone
+  kind: source-code
+  note: Read 2026-12-25.
+- id: bb-page
+  title: 'BeagleBoard.org: BeagleBone Black'
+  url: https://www.beagleboard.org/boards/beaglebone-black
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bb-srm2
+  title: 'BeagleBoard documentation: BeagleBone Black, change history'
+  url: https://docs.beagleboard.org/boards/beaglebone/black/ch02.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bb-srm4
+  title: 'BeagleBoard documentation: BeagleBone Black, overview'
+  url: https://docs.beagleboard.org/boards/beaglebone/black/ch04.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-revc
+  title: 'CNX Software: BeagleBone Black gets 4GB flash, 2014-04-18'
+  url: https://www.cnx-software.com/2014/04/18/beaglebone-black-gets-4gb-flash-a-price-increase-and-better-availability/
+  kind: review
+  note: Read 2026-12-25.
+- id: rr-replicape
+  title: 'RepRap wiki: Replicape'
+  url: https://reprap.org/wiki/Replicape
+  kind: community
+  note: Read 2026-12-25.
 - id: kl-bb
   title: 'Klipper documentation: Beaglebone'
   url: https://www.klipper3d.org/Beaglebone.html
   kind: manufacturer
+  note: Read 2026-12-25.
+- id: bb-srm1
+  title: 'BeagleBoard documentation: BeagleBone Black, introduction'
+  url: https://docs.beagleboard.org/boards/beaglebone/black/ch01.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bb-srm11
+  title: 'BeagleBoard documentation: BeagleBone Black, support information'
+  url: https://docs.beagleboard.org/boards/beaglebone/black/ch11.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bb-repo
+  title: 'GitHub: beagleboard/beaglebone-black'
+  url: https://github.com/beagleboard/beaglebone-black
+  kind: source-code
+  note: Read 2026-12-25.
+- id: bbbw-page
+  title: 'BeagleBoard.org: BeagleBone Black Wireless'
+  url: https://www.beagleboard.org/boards/beaglebone-black-wireless
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-bbbw
+  title: 'CNX Software: BeagleBone Black Wireless, 2016-09-27'
+  url: https://www.cnx-software.com/2016/09/27/beaglebone-black-wireless-board-gets-wifi-and-bluetooth-4-1-le-drops-ethernet/
+  kind: review
+  note: Read 2026-12-25.
+- id: rf-20
+  title: 'GitHub: intelligent-agent/Refactor, issue 20'
+  url: https://github.com/intelligent-agent/Refactor/issues/20
+  kind: community
+  note: Read 2026-12-25.
+- id: um-rn
+  title: 'iagent wiki: Release notes Umikaze 2.1.1'
+  url: https://wiki.iagent.no/wiki/Release_notes_Umikaze_2.1.1
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: bbbw-repo
+  title: 'GitHub: beagleboard/beaglebone-black-wireless'
+  url: https://github.com/beagleboard/beaglebone-black-wireless
+  kind: source-code
+  note: Read 2026-12-25.
+- id: bbbi-page
+  title: 'BeagleBoard.org: BeagleBone Black Industrial'
+  url: https://www.beagleboard.org/boards/beaglebone-black-industrial
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-bbbi
+  title: 'CNX Software: BeagleBone Black Industrial 4G, 2016-01-28'
+  url: https://www.cnx-software.com/2016/01/28/beaglebone-black-industrial-4g-is-red-and-offers-an-extended-temperature-range/
+  kind: review
+  note: Read 2026-12-25.
+- id: blue-page
+  title: 'BeagleBoard.org: BeagleBone Blue'
+  url: https://www.beagleboard.org/boards/beaglebone-blue
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: lg-blue
+  title: 'LinuxGizmos: BeagleBone Blue'
+  url: https://linuxgizmos.com/robotics-savvy-beaglebone-blue-turns-on-the-servos/
+  kind: review
+  note: Read 2026-12-25.
+- id: blue-repo
+  title: 'GitHub: beagleboard/beaglebone-blue'
+  url: https://github.com/beagleboard/beaglebone-blue
+  kind: source-code
+  note: Read 2026-12-25.
+- id: ai-page
+  title: 'BeagleBoard.org: BeagleBone AI'
+  url: https://www.beagleboard.org/boards/beaglebone-ai
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ai-doc
+  title: 'BeagleBoard documentation: BeagleBone AI'
+  url: https://docs.beagleboard.org/boards/beaglebone/ai/03-design-and-specifications.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-ai
+  title: 'CNX Software: buy BeagleBone AI, 2019-09-20'
+  url: https://www.cnx-software.com/2019/09/20/buy-beaglebone-ai-sbc-ai-edge-applications/
+  kind: review
+  note: Read 2026-12-25.
+- id: ai-repo
+  title: 'GitHub: beagleboard/beaglebone-ai'
+  url: https://github.com/beagleboard/beaglebone-ai
+  kind: source-code
+  note: Read 2026-12-25.
+- id: ai64-page
+  title: 'BeagleBoard.org: BeagleBone AI-64'
+  url: https://www.beagleboard.org/boards/beaglebone-ai-64
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ai64-doc
+  title: 'BeagleBoard documentation: BeagleBone AI-64'
+  url: https://docs.beagleboard.org/boards/beaglebone/ai-64/03-design-and-specifications.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-ai64
+  title: 'CNX Software: BeagleBone AI-64, 2022-06-15'
+  url: https://www.cnx-software.com/2022/06/15/beaglebone-ai-64-sbc-features-ti-tda4vm-cortex-a72-r5f-soc-with-8-tops-ai-accelerator/
+  kind: review
+  note: Read 2026-12-25.
+- id: ai64-blog
+  title: 'BeagleBoard.org blog: BeagleBone AI-64, 2022-06-14'
+  url: https://www.beagleboard.org/blog/2022-06-14-beaglebone-ai-64-our-first-broadly-available-64-bit-open-hardware-single-board-computer
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: ai64-repo
+  title: 'GitHub: beagleboard/beaglebone-ai-64'
+  url: https://github.com/beagleboard/beaglebone-ai-64
+  kind: source-code
+  note: Read 2026-12-25.
+- id: pb-doc
+  title: 'BeagleBoard documentation: PocketBeagle'
+  url: https://docs.beagleboard.org/boards/pocketbeagle/ch05.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pr-pb
+  title: 'PR Newswire: PocketBeagle launch release, 2017-09-21'
+  url: https://www.prnewswire.com/news-releases/small-in-size--cost-meet-pocketbeagle-the-25-development-board-for-hobbyists-educators-and-professionals-300519950.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pb-doc2
+  title: 'BeagleBoard documentation: PocketBeagle, change history'
+  url: https://docs.beagleboard.org/boards/pocketbeagle/ch02.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pb-repo
+  title: 'GitHub: beagleboard/pocketbeagle'
+  url: https://github.com/beagleboard/pocketbeagle
+  kind: source-code
+  note: Read 2026-12-25.
+- id: pb2-page
+  title: 'BeagleBoard.org: PocketBeagle 2'
+  url: https://www.beagleboard.org/boards/pocketbeagle-2
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: pb2-doc
+  title: 'BeagleBoard documentation: PocketBeagle 2'
+  url: https://docs.beagleboard.org/boards/pocketbeagle-2/03-design-and-specifications.html
+  kind: manufacturer
+  note: Read 2026-12-25.
+- id: cnx-pb2
+  title: 'CNX Software: PocketBeagle 2, 2025-02-18'
+  url: https://www.cnx-software.com/2025/02/18/pocketbeagle-2-sbc-combines-ti-am6232-soc-with-mspm0-mcu/
+  kind: review
+  note: Read 2026-12-25.
+- id: pb2-repo
+  title: 'GitHub: beagleboard/pocketbeagle-2'
+  url: https://github.com/beagleboard/pocketbeagle-2
+  kind: source-code
   note: Read 2026-12-25.
