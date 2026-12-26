@@ -26,7 +26,7 @@ const ask = (template, fields) => esc(form(REPO, template, fields));
 const write = (p, s) => { const f = path.join(out, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const apiUrl = (p) => (/^https?:/.test(p) ? p : `${BASE}api/v1/${p}`);
-const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:)]|$)/g, '$1<em>$2</em>');
+const inline = (s) => esc(s).replace(/\[([^\]]+)\]\((\/|https:\/\/)([^\s)]+)\)/g, (all, t, at, to) => `<a href="${at === '/' ? BASE : at}${to}">${t}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:)]|$)/g, '$1<em>$2</em>');
 // A small part of Markdown: paragraphs, ### headings, numbered and dashed lists.
 const block = (p) => {
   const h = p.match(/^#{2,4} +(.+)$/);
@@ -88,6 +88,11 @@ const badgeKey = (badges) => {
   return kinds.length ? `<p class="quiet badgekey">${kinds.map((k) => `<span><span class="badge ${k}">${k === 'official' ? 'Official source' : k === 'ours' ? 'Built by us' : 'Community'}</span> ${KEY[k]}</span>`).join('')}</p>` : '';
 };
 const mb = (n) => (n ? ` (${kb(n)})` : '');
+// One file in a list, the same on every page: a snapshot of what is in it (CAD, drawings, documents), or else an icon for its type.
+const ICON = { firmware: 'firmware', source: 'code', profile: 'settings', config: 'settings', docs: 'document', manual: 'document', cad: 'cad', drawing: 'drawing', hardware: 'hardware', schematic: 'electronics', 'parts-list': 'list', image: 'disc', software: 'program' };
+const TYPE = [[/\.(sc|step|stp|stl|3mf|igs|iges|glb|f3d|scad)$/i, 'cad'], [/\.(dxf|dwg)$/i, 'drawing'], [/\.(hex|bin|uf2)$/i, 'firmware'], [/\.(kicad_pcb|brd|pcbdoc)$/i, 'board'], [/\.(kicad_sch|sch|schdoc)$/i, 'electronics'], [/gerber/i, 'layers'], [/\.(csv|tsv|xlsx?)$/i, 'list'], [/\.(pdf|md|txt|docx?)$/i, 'document']];
+const iconFor = (name, kind) => ICON[kind] || TYPE.find(([re]) => re.test(name))?.[1] || 'archive';
+const fileRow = ({ url, name, file = '', about = '', small = [], mark, sum, kind, thumb }) => `<li><span class="fpic${thumb ? ' shot' : ''}">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<svg aria-hidden="true"><use href="${BASE}files.svg#${iconFor(file || name, kind)}"/></svg>`}</span><div><span>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<b>${esc(name)}</b>`}${badge(mark)}</span>${about ? `<span>${esc(about)}</span>` : ''}${small.filter(Boolean).length || sum ? `<small>${small.filter(Boolean).map(esc).join(', ')}${sum ? ` <details><summary>checksum</summary><code>${sum}</code></details>` : ''}</small>` : ''}</div></li>`;
 // The button keeps what to load; site.js puts the viewer in the button's place.
 const viewer = (kind, src, label, title, { picture: pic, links = [] } = {}) => `<div class="viewer ${kind}"><button type="button" data-view="${kind}" data-src="${esc(src.join(' '))}" data-title="${esc(title)}">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : ''}<span class="btn">${esc(label)}</span></button>${links.length ? `<noscript><p>${links.map((l) => `<a href="${esc(l.url)}">${esc(l.name)}</a>`).join(', ')}</p></noscript>` : ''}</div>`;
 
@@ -314,6 +319,7 @@ async function brand(id) {
 }
 
 const KIND = { factory: 'Original CAD, untouched', constrained: 'Original CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
+const FWSTATE = { active: 'Still developed', ended: 'No longer developed', unknown: 'Unknown' };
 const FILEKIND = { docs: 'Guides and data sheets', image: 'System images', hardware: 'Hardware', source: 'Firmware source', profile: 'Slicer profiles', drawing: 'Drawings', firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
 const cadNote = (official, checked) => { const w = cadWords(official, checked); return w[0].toUpperCase() + w.slice(1); };
 const fileUrl = (f) => (f.download ? apiUrl(f.download) : f.download_url || f.origin_url);
@@ -358,14 +364,15 @@ async function machine(key) {
   }
   if (m.files.length || vs.length) {
     const kinds = [...new Set(m.files.map((f) => f.kind))];
-    const item = (url, name, about, small, mark, sum) => `<li><span>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<b>${esc(name)}</b>`}${badge(mark)}</span><span>${esc(about)}</span><small>${small.filter(Boolean).map(esc).join(', ')}${sum ? ` <details><summary>checksum</summary><code>${sum}</code></details>` : ''}</small></li>`;
+    const thumbs = new Map(); for (const x of vs) if (x.preview && fs.existsSync(path.join(api, x.preview))) thumbs.set(x, (await picture(x.preview, 320)).url);
     const models = vs.flatMap((x) => [
-      item(apiUrl(x.download), `${x.name} (.sc)`, 'SolidCraft file of this model, with its history.', [x.size ? kb(x.size) : '', x.licence], x.badge),
-      ...(x.exports?.step ? [item(apiUrl(x.exports.step), `${x.name} (STEP)`, 'STEP export of this model.', [x.step_size ? kb(x.step_size) : '', x.licence], x.badge)] : []),
+      fileRow({ url: apiUrl(x.download), name: `${x.name} (.sc)`, about: 'SolidCraft file of this model, with its history.', small: [x.size ? kb(x.size) : '', x.licence], mark: x.badge, kind: 'cad', thumb: thumbs.get(x) }),
+      ...(x.exports?.step ? [fileRow({ url: apiUrl(x.exports.step), name: `${x.name} (STEP)`, about: 'STEP export of this model.', small: [x.step_size ? kb(x.step_size) : '', x.licence], mark: x.badge, kind: 'cad', thumb: thumbs.get(x) })] : []),
     ]).join('');
     const listed = m.files.filter((f) => fileUrl(f));
-    body += `<section><h2>Files</h2>${badgeKey([...listed, ...m.files, ...vs].map((f) => f.badge))}${models ? `<h3>3D models</h3><ul class="files">${models}</ul>` : ''}${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => item(fileUrl(f), f.name, f.description || '', [f.size ? kb(f.size) : '', /^(not|none) stated$/i.test(f.licence) ? 'licence not stated' : /^not confirmed/i.test(f.licence) ? 'licence not confirmed' : f.licence, f.status === 'archived' ? '' : (f.sha256 ? 'copy kept, not published here' : 'not archived yet'), f.cad_origin === 'unofficial' ? cadWords(false, f.cad_check) : ''], f.badge, f.sha256)).join('')}</ul>`).join('')}</section>`;
+    body += `<section><h2>Files</h2>${badgeKey([...listed, ...m.files, ...vs].map((f) => f.badge))}${models ? `<h3>3D models</h3><ul class="files">${models}</ul>` : ''}${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => fileRow({ url: fileUrl(f), name: f.name, kind: f.kind, thumb: f.thumbnail && apiUrl(f.thumbnail), about: f.description, small: [f.size ? kb(f.size) : '', /^(not|none) stated$/i.test(f.licence) ? 'licence not stated' : /^not confirmed/i.test(f.licence) ? 'licence not confirmed' : f.licence, f.status === 'archived' ? '' : (f.sha256 ? 'copy kept, not published here' : 'not archived yet'), f.cad_origin === 'unofficial' ? cadWords(false, f.cad_check) : ''], mark: f.badge, sum: f.sha256 })).join('')}</ul>`).join('')}</section>`;
   }
+  body += otherFirmware(m, S);
   const how = GUIDES.filter((g) => g.printers.includes(m.key));
   if (how.length) body += `<section><h2>Guides</h2>${guideList(how, 'link')}</section>`;
   if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
@@ -387,6 +394,14 @@ async function machine(key) {
   page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main && await shareCard(key, [main[1]]), md: machineMd(m, { F, site: SITE, repo: REPO, fileUrl, abs: (p) => (/^https?:/.test(p) ? p : p.startsWith(BASE) ? `${SITE}/${p.slice(BASE.length)}` : `${SITE}/api/v1/${p}`), parts: PARTS.filter((p) => p.used_in.some((x) => x.machine === key)), press }) });
 }
 
+// Community firmware next to each other, then what to check before changing it.
+function otherFirmware(m, S) {
+  const list = m.firmware?.alternatives || [], before = m.firmware?.before_flashing || [];
+  if (!list.length && !before.length) return '';
+  const row = (label, f) => (list.some((x) => x[f]) ? `<tr><th scope="row">${label}</th>${list.map((x) => `<td>${x[f] ? esc(x[f]) : 'Not found'}</td>`).join('')}</tr>` : '');
+  return `<section id="other-firmware"><h2>${list.length ? 'Other firmware for it' : 'Changing the firmware'}</h2>${list.length ? `<p>Not stock. Made by other people for this printer.</p><div class="scroll"><table class="versus"><thead><tr><td></td>${list.map((x) => `<th scope="col">${esc(x.name)}${cite(x, S)}</th>`).join('')}</tr></thead><tbody>${row('Made by', 'by')}<tr><th scope="row">State</th>${list.map((x) => `<td>${FWSTATE[x.state]}</td>`).join('')}</tr>${row('Last release', 'last_release')}${row('Heater protection', 'heater_protection')}${row('Adds', 'adds')}${row('Based on', 'based_on')}${row('Files', 'files')}${row('Licence', 'licence')}<tr><th scope="row">Links</th>${list.map((x) => `<td>${(x.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.title)}</a>`).join('<br>')}</td>`).join('')}</tr></tbody></table></div>` : ''}${m.firmware.alternatives_note ? `<p>${esc(m.firmware.alternatives_note)}</p>` : ''}${before.length ? `<div class="safety"><h3>Before you flash</h3><ul>${before.map((x) => `<li>${inline(x.text)}${cite(x, S)}</li>`).join('')}</ul></div>` : ''}</section>`;
+}
+
 // Under every printer: what a visitor can do about the page, with the forms already filled in.
 function helpRow(m) {
   const f = (template, tag, label) => `<a href="${ask(template, { title: `[${tag}] ${m.full_name}${tag === 'photo' ? '' : ': '}`, [tag === 'fix' ? 'page' : 'machine']: tag === 'fix' ? `${SITE}/${m.key}/` : m.key })}">${label}</a>`;
@@ -403,7 +418,7 @@ function files() {
   const { files: all, collections = [] } = read('files.json');
   const by = new Map(); for (const f of all) { if (!by.has(f.machine)) by.set(f.machine, []); by.get(f.machine).push(f); }
   const big = idx.brands.map((b) => read(`brands/${b.id}.json`)).filter((b) => /^https?:/.test(b.mirror?.manifest || ''));
-  page('files/', { title: 'Files', desc: 'Firmware, CAD and manuals in the archive.', body: `<h1>Files</h1><div class="filter needs-js">${finder(".pf", "main>section", "Find a printer or file")}</div><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${big.length + collections.length ? '<a href="#collections">Complete collections</a>' : ''}</nav>${badgeKey(all.map((f) => f.badge))}${big.length + collections.length ? `<section class="wide" id="collections"><h2>Complete collections</h2>${big.map((b) => `<p class="pf"><a href="${esc(b.mirror.manifest)}"><b>${esc(b.name)}</b></a>: ${esc(b.mirror.note)}</p>`).join('')}${collections.map((c) => `<p class="pf"><a href="${esc(c.url)}"><b>${esc(c.name)}</b></a>: ${esc(c.note)}</p>`).join('')}<p>Website copies are ours, not the shops'. Text and pictures belong to each shop; buy there.</p></section>` : ''}<section id="by-printer"><h2>By printer</h2>${[...by].sort((a, b) => order(byKey.get(a[0]), byKey.get(b[0]))).map(([k, fs_]) => `<div class="pf"><h3><a href="${BASE}${k}/">${esc(byKey.get(k)?.full_name || k)}</a></h3><ul class="files">${fs_.map((f) => `<li><span>${fileUrl(f) ? `<a href="${esc(fileUrl(f))}">${esc(f.name)}</a>` : esc(f.name)}${badge(f.badge)}</span><span>${esc(f.description || '')}</span><small>${[f.size ? kb(f.size) : '', f.licence].filter(Boolean).map(esc).join(', ')}</small></li>`).join('')}</ul></div>`).join('')}</section>` });
+  page('files/', { title: 'Files', desc: 'Firmware, CAD and manuals in the archive.', body: `<h1>Files</h1><div class="filter needs-js">${finder(".pf", "main>section", "Find a printer or file")}</div><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${big.length + collections.length ? '<a href="#collections">Complete collections</a>' : ''}</nav>${badgeKey(all.map((f) => f.badge))}${big.length + collections.length ? `<section class="wide" id="collections"><h2>Complete collections</h2>${big.map((b) => `<p class="pf"><a href="${esc(b.mirror.manifest)}"><b>${esc(b.name)}</b></a>: ${esc(b.mirror.note)}</p>`).join('')}${collections.map((c) => `<p class="pf"><a href="${esc(c.url)}"><b>${esc(c.name)}</b></a>: ${esc(c.note)}</p>`).join('')}<p>Website copies are ours, not the shops'. Text and pictures belong to each shop; buy there.</p></section>` : ''}<section id="by-printer"><h2>By printer</h2>${[...by].sort((a, b) => order(byKey.get(a[0]), byKey.get(b[0]))).map(([k, fs_]) => `<div class="pf"><h3><a href="${BASE}${k}/">${esc(byKey.get(k)?.full_name || k)}</a></h3><ul class="files">${fs_.map((f) => fileRow({ url: fileUrl(f), name: f.name, kind: f.kind, thumb: f.thumbnail && apiUrl(f.thumbnail), about: f.description, small: [f.size ? kb(f.size) : '', f.licence], mark: f.badge })).join('')}</ul></div>`).join('')}</section>` });
 }
 const guideList = (list, name = 'title') => `<ul class="guides">${list.map((g) => `<li><a href="${BASE}software/guides/${g.id}/"><b>${esc(g[name])}</b></a><span>${esc(g.summary)}</span></li>`).join('')}</ul>`;
 function guides() {
@@ -465,12 +480,13 @@ function designBody(p, d, h, anchor) {
   const groups = [['original', "The maker's files"], ['converted', 'Converted by us'], ['view', 'For the viewers']];
   out += `<section>${head('Files')}${badgeKey(d.files.map((f) => f.badge))}<div class="filegroups">${groups.map(([k, title]) => {
     const list = d.files.filter((f) => f.kind === k);
-    return list.length ? `<div><h4>${title}</h4><ul class="files">${list.map((f) => `<li><span><a href="${esc(f.url)}">${esc(f.label)}</a>${badge(f.badge)}</span><small>${[f.path.split('/').at(-1), f.size ? kb(f.size) : ''].filter(Boolean).map(esc).join(', ')}</small></li>`).join('')}</ul></div>` : '';
+    return list.length ? `<div><h4>${title}</h4><ul class="files">${list.map((f) => fileRow({ url: f.url, name: f.label, file: f.path, thumb: /\.(step|glb|kicad_pcb)$/.test(f.path) && d.picture, small: [f.path.split('/').at(-1), f.size ? kb(f.size) : ''], mark: f.badge })).join('')}</ul></div>` : '';
   }).join('')}</div><p class="quiet">${esc(d.licence)}, ${esc(d.credit)}. <a href="${esc(d.source_url)}">Where these came from</a>. <a href="${esc(d.repo)}">All files in our repository</a>.</p></section>`;
   const notes = [
     d.route,
     d.native ? '' : "Compare with the maker's file before you order boards from it.",
     d.colour_known ? (d.colour ? `The real board is ${d.colour}.` : '') : "The board's colour is not known.",
+    d.model && d.components === 0 ? 'Only the files for making the board are published, with no list of parts, so it is shown bare.' : '',
     d.placeholders ? `There is no 3D view yet: ${plural(d.placeholders, 'part')} still ${d.placeholders === 1 ? 'has' : 'have'} no model.` : d.model ? '' : 'There is no 3D view yet.',
   ].filter(Boolean);
   out += `<section class="prose">${head(d.native ? 'About these files' : 'How we converted it')}<ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p class="quiet">The maker's file is ${esc(d.format)}.</p></section>`;
@@ -496,7 +512,7 @@ async function partPages() {
       : `<header class="hero parthead"><div>${intro}</div><dl class="facts">${partFacts(p)}</dl></header>`;
     if (many) body += `<nav class="jump designs" aria-label="Designs">${group.map((d, i) => `<a href="#design-${i + 1}">${esc(designName(d))}</a>`).join('')}</nav>`;
     body += group.map((d, i) => `<div class="design" id="design-${i + 1}">${many ? `<h2>${esc(designName(d))}</h2>` : ''}${designBody(p, d, many ? 'h3' : 'h2', `design-${i + 1}`)}</div>`).join('');
-    const files = p.files.length ? `<section><h2>${group.length ? 'Elsewhere' : 'Files'}</h2>${badgeKey(p.files.map((f) => f.badge))}<ul class="files">${p.files.map((f) => `<li><span><a href="${esc(f.url)}">${esc(f.title)}</a>${badge(f.badge)}</span>${f.note ? `<small>${esc(f.note)}</small>` : ''}</li>`).join('')}</ul></section>` : '';
+    const files = p.files.length ? `<section><h2>${group.length ? 'Elsewhere' : 'Files'}</h2>${badgeKey(p.files.map((f) => f.badge))}<ul class="files">${p.files.map((f) => fileRow({ url: f.url, name: f.title, file: /^https:\/\/(www\.)?git(hub|lab)\.com\/[^/]+\/[^/]+\/?$/.test(f.url) ? 'x' : new URL(f.url).pathname, kind: /^https:\/\/(www\.)?git(hub|lab)\.com\/[^/]+\/[^/]+\/?$/.test(f.url) ? 'source' : null, small: [f.note], mark: f.badge })).join('')}</ul></section>` : '';
     body += partSoftware(p);
     body += `<div class="partfoot">${files}<section><h2>Sources</h2>${partSources(p).replace('<ul>', '<ul class="sources">')}</section></div>${p.edit_url ? `<p><a href="${esc(p.edit_url)}">Edit this entry</a> or <a href="${ask('1-fix-fact.yml', { title: `[fix] ${p.name}: `, page: `${SITE}/${url}` })}">tell us what is wrong</a>.</p>` : ''}`;
     page(url, { title: p.name, desc: p.summary, body, image: p.picture && await shareCard(url.replace(/\/$/, ''), [pic]), md: partMd(p, { site: SITE, byKey }) });

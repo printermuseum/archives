@@ -1,0 +1,68 @@
+id: i3pro
+brand: makerfront
+name: i3PRO
+aliases: [MakerFront i3, i3 Pro Steel, i3PRO All-Steel]
+tagline: All-steel Prusa i3 kit with no printed parts, 2015
+summary: >-
+  A Prusa i3 kit whose frame, extruder and carriages are cut from 3 mm steel. MakerFront based it on the P3Steel, an
+  open design, and redrew the plates. The electronics are the usual RAMPS 1.4 on an Arduino Mega.
+built_on:
+  relation: derived
+  name: P3Steel
+  machine: p3steel/p3steel
+  note: >-
+    MakerFront names Thingiverse design 463371 by revolucion3D as its starting point, with 6 major and over 40 minor
+    changes.
+  sources: [launch]
+released:
+  value: 2015-05
+  display: May 2015
+  confidence: sourced
+  sources: [launch]
+  note: The launch post gives 8 May 2015 as the shipping date.
+price:
+  value: 399
+  display: US$399 (kit)
+  confidence: sourced
+  sources: [shop15, shop16]
+  note: July 2015, without a display. US$499 in January 2016.
+kinematics: cartesian-bed-y
+frame: Laser-cut 3 mm steel, powder coated
+key_facts:
+  - { value: No printed parts, label: 'all plates, carriages and the extruder are steel' }
+  - { value: 200 × 200 × 185, label: 'build volume, mm' }
+  - { value: 'US$399', label: kit }
+flags:
+  open_hardware: none
+  open_hardware_note: >-
+    The P3Steel it is based on is published under CC BY-SA 3.0, as MakerFront says. A forum user asked for MakerFront's
+    own drawings. It answered that it was still working on the licence. We found no copy of those drawings.
+specs:
+  build_volume: { value: { x: 200, y: 200, z: 185 }, display: 200 × 200 × 185 mm, unit: mm, confidence: sourced, sources: [launch, shop15] }
+  bed: { value: "Heated; the 8 × 8 in glass plate is not included", confidence: sourced, sources: [shop15] }
+  nozzle: { value: 0.4, unit: mm, confidence: sourced, sources: [launch] }
+  filament: { value: 1.75, unit: mm, confidence: sourced, sources: [launch] }
+  extruder: { value: MK8 with adjustable tension, confidence: sourced, sources: [launch] }
+  layer_height: { value: 0.1 mm, confidence: sourced, sources: [launch] }
+  footprint: { value: "390 × 396 mm, 370 mm tall", confidence: sourced, sources: [shop15] }
+  weight: { value: 22 lb (about 10 kg), confidence: sourced, sources: [shop15] }
+electronics:
+  mainboard: { value: RAMPS 1.4 with an Arduino Mega 2560, confidence: sourced, sources: [launch] }
+  drivers: { value: A4988, confidence: sourced, sources: [launch] }
+  display:
+    value: None; a 2004 LCD with card slot was an option at first
+    confidence: sourced
+    sources: [launch, shop15]
+    note: Dropped on 16 June 2015 because of interference.
+  motion: { value: 'NEMA 17 motors, GT2 belts, 8 mm rods, threaded rods for Z', confidence: sourced, sources: [launch, pw2] }
+  psu: { value: '12 V, 400 W', confidence: sourced, sources: [launch] }
+electronics_note: The frame has holes for a Raspberry Pi above the Arduino. MakerFront recommended OctoPrint in place of the display.
+workflow:
+  - { step: Firmware, text: 'MakerFront shared its manuals and firmware in a Google Drive folder that is no longer public. Marlin supports this board.', alive: true }
+  - { step: Slicing and printing, text: Any slicer. G-code by USB or from OctoPrint., alive: true }
+model: { status: wanted }
+sources:
+  - { id: launch, title: 'RepRap forum: Introducing the i3PRO, from MakerFront', url: 'https://reprap.org/forum/read.php?94,505482', kind: manufacturer, date: '2015-05-05', note: Written by MakerFront. Read 2026-12-26. }
+  - { id: shop15, title: 'MakerFront shop: i3PRO', url: 'https://web.archive.org/web/20150719211919/http://store.makerfront.com:80/index.php?route=product/product&product_id=125', kind: manufacturer, date: '2015-07-19', note: Read 2026-12-26. }
+  - { id: shop16, title: 'MakerFront shop: i3PRO, later page', url: 'https://web.archive.org/web/20160113032411/https://www.makerfront.com/shop/3d-printers/i3pro/', kind: manufacturer, date: '2016-01-13', note: Read 2026-12-26. }
+  - { id: pw2, title: 'Positronic Works: Makerfront rebuild, part 2', url: 'https://positronic.works/makerfront-rebuild-part-2-printed-parts/', kind: community, date: '2022-01-26', note: Read 2026-12-26. }

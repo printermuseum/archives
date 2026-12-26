@@ -28,6 +28,7 @@ brands/<brand>/brand.yaml
 brands/<brand>/<machine>/machine.yaml       stock data only
 brands/<brand>/<machine>/files.yaml         archived files: sha256, size, licence, origin, where stored
 brands/<brand>/<machine>/files/             small files (< 20 MB) stored in the repo
+brands/<brand>/<machine>/thumbs/<id>.webp   small picture for a file in files.yaml (see File pictures below)
 brands/<brand>/<machine>/mods/<id>.yaml     changes to the machine, kept apart from stock
 brands/<brand>/<machine>/photos/photos.yaml + images (≤ 1.5 MB each, licence per photo; the first stock photo is the card picture)
 brands/<brand>/photos/photos.yaml           optional brand picture (otherwise the brand card uses a machine's)
@@ -64,6 +65,19 @@ npm run export       # writes build/api/v1
 ## Licences
 
 Data: CC BY-SA 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`). Each archived file keeps its own licence.
+
+## File pictures
+
+Every file on the site has a picture or an icon. Drawings, CAD and documents show what is in them: a PDF its first page,
+a DXF or STL a drawing of the part, a STEP file a render. Firmware, settings, code and archives get an icon by
+themselves. To make the pictures (needs PyYAML, Pillow, PyMuPDF, ezdxf, matplotlib and numpy):
+
+```
+python3 tools/file-pictures.py --keep /some/folder <brand>/<machine>       PDF, DXF and STL files that have none yet
+python3 tools/file-pictures.py --from render.png <brand>/<machine>/<id>    your own render, for STEP and other CAD
+```
+
+The name is the file's `id` in `files.yaml`. Leaving the picture out is fine; the file then shows an icon.
 
 ## Photos
 
