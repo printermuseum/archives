@@ -253,6 +253,7 @@ for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('cl
     const el = await make[b.dataset.view](b.dataset.src.split(' '), b.dataset.title);
     b.parentElement.classList.add('open');
     b.replaceWith(el);
+    if (matchMedia('(max-width:44rem)').matches && el.querySelector('iframe')) el.querySelector('iframe').scrollIntoView({ block: 'center' });
   } catch {
     b.disabled = false;
     label.textContent = `${was}: it did not load, try again`;

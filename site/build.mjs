@@ -401,6 +401,7 @@ async function machine(key) {
   noteSources = S;
   const gaps = [...id.missing, ...sp.missing, ...el.missing];
   body += `</div><aside class="sheet"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'As designed' : 'As sold'}</h2><dl class="facts">${sp.html}${shape}</dl>${el.html || m.electronics_note ? `<h2>Electronics</h2>${el.html ? `<dl class="facts">${el.html}</dl>` : ''}${m.electronics_note ? `<p class="quiet">${note(m.electronics_note)}</p>` : ''}` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${ask('1-fix-fact.yml', { title: `[fix] ${m.full_name}: `, page: `${SITE}/${key}/` })}">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
+  if (main?.[0].note) body += `<p class="quiet">${esc(main[0].note)}</p>`;
   if (main?.[0].licence) body += `<p class="quiet">Main picture: ${main[0].caption === 'CAD model' ? 'CAD model, ' : ''}${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
   const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
   body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${helpRow(m)}`;
