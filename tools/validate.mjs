@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { gunzipSync } from 'node:zlib';
-import { ROOT, BRANDS_DIR, COMMUNITY_DIR, loadAll, loadCommunity, loadGuides, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
+import { ROOT, BRANDS_DIR, COMMUNITY_DIR, GENERAL_MODS_FILE, loadAll, loadCommunity, loadGeneralMods, loadGuides, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
 import { loadDesigns, designProblems, DESIGNS_FILE } from './lib/designs.mjs';
 
 export const LIMITS = {
@@ -76,6 +76,22 @@ export function modLinkProblems(m, machineKeys) {
   return out;
 }
 
+/** mods/general.yaml: no id or address twice, no address that a printer already lists, and every printer exists. */
+export function generalModProblems(general, brands, machineKeys) {
+  const list = (Array.isArray(general) ? general : []).filter((x) => x && typeof x === 'object');
+  const out = modLinkProblems({ mods: [], modLinks: { file: GENERAL_MODS_FILE, data: list } }, machineKeys);
+  const at = new Map();
+  for (const b of brands) for (const m of b.machines) {
+    for (const x of m.mods) for (const l of x.data.links || []) at.set(sameLink(l.url), rel(x.file));
+    for (const l of Array.isArray(m.modLinks?.data) ? m.modLinks.data : []) if (l?.url) at.set(sameLink(l.url), rel(m.modLinks.file));
+  }
+  for (const x of list) {
+    if (x.url && at.has(sameLink(x.url))) out.push({ file: GENERAL_MODS_FILE, msg: `"${x.id}": ${x.url} is already in ${at.get(sameLink(x.url))}: a mod is in one printer's list or in this one, not both` });
+    for (const k of Array.isArray(x.machines) ? x.machines : []) if (!machineKeys.has(k)) out.push({ file: GENERAL_MODS_FILE, msg: `"${x.id}": machine "${k}" is not in the archive` });
+  }
+  return out;
+}
+
 export function makeAjv() {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
@@ -114,7 +130,7 @@ function factRefs(obj, out = []) {
   return out;
 }
 
-export function validate({ brands = loadAll(), community = loadCommunity(), checkFiles = true, designs } = {}) {
+export function validate({ brands = loadAll(), community = loadCommunity(), generalMods = loadGeneralMods(), checkFiles = true, designs } = {}) {
   const ajv = makeAjv();
   const errors = [];
   const warnings = [];
@@ -152,6 +168,9 @@ export function validate({ brands = loadAll(), community = loadCommunity(), chec
 
   const machineIndex = new Set();
   for (const b of brands) for (const m of b.machines) machineIndex.add(`${b.id}/${m.id}`);
+
+  if (generalMods.length) check('mods-general', generalMods, GENERAL_MODS_FILE);
+  for (const x of generalModProblems(generalMods, brands, machineIndex)) err(x.file, x.msg);
 
   for (const b of brands) {
     if (!b.data) {

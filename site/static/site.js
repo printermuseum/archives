@@ -173,6 +173,7 @@ if (results) {
     const all = [
       ...s.entries.filter((e) => e.type === 'brand' || e.type === 'machine').map((e) => ({ kind: e.type === 'brand' ? 'Brands' : 'Printers', title: e.title, text: e.text, url: `${base}${e.key}/` })),
       ...s.entries.filter((e) => e.type === 'community').map((e) => ({ kind: 'Community builds', title: e.title, text: e.text, url: `${base}community/${e.key}/` })),
+      ...s.entries.filter((e) => e.type === 'mod').map((e) => { const [at, id] = e.key.split('#'); return { kind: 'Mods', title: e.title, text: e.text, url: `${base}${at === 'general' ? 'mods' : at}/#mod-${id}` }; }),
       ...(f?.files || []).map((x) => ({ kind: 'Files', title: x.name, text: x.description || '', url: `${base}${x.machine}/` })),
       ...(q?.parts || []).map((x) => ({ kind: 'Parts', title: x.name, text: `${x.maker}. ${x.summary} ${x.aliases.join(' ')}`, url: `${base}parts/${x.key}/` })),
       ...(w?.projects || []).map((x) => ({ kind: 'Software', title: x.name, text: `${x.description || ''} ${x.source}`, url: x.url })),
@@ -184,14 +185,14 @@ if (results) {
     results.replaceChildren();
     if (!terms.length) results.textContent = 'Type a printer, brand, part, file or program: for example Ender 3, RAMPS 1.4, TAZ or Marlin.';
     if (terms.length && !hits.length) {
-      const near = [...new Set(all.filter((h) => h.kind !== 'Files' && h.kind !== 'Software').map((h) => [apart(h.name, whole), h.title, h.kind]).filter(([d]) => d <= Math.max(1, Math.floor(whole.length / 4))).sort((a, b) => a[0] - b[0]).map(([, n]) => n))].slice(0, 5);
+      const near = [...new Set(all.filter((h) => h.kind !== 'Files' && h.kind !== 'Software' && h.kind !== 'Mods').map((h) => [apart(h.name, whole), h.title, h.kind]).filter(([d]) => d <= Math.max(1, Math.floor(whole.length / 4))).sort((a, b) => a[0] - b[0]).map(([, n]) => n))].slice(0, 5);
       const p = document.createElement('p'); p.append(`Nothing matches “${input.value}”.${near.length ? ' Did you mean ' : ' Try a model name, such as Ender 3 or TAZ. Missing a printer? Tell us below.'}`);
       near.forEach((n, i) => { const a = document.createElement('a'); a.href = `?q=${encodeURIComponent(n)}`; a.textContent = n; p.append(i ? ', ' : '', a); });
       if (near.length) p.append('?');
       results.append(p);
     }
-    const best = (kind) => (hits.find((h) => h.kind === kind)?.score ?? 9) + (kind === 'Files' || kind === 'Software' ? 2 : 0); // the machine or part before a program named after it
-    for (const kind of ['Printers', 'Brands', 'Community builds', 'Parts', 'Files', 'Software'].sort((a, b) => best(a) - best(b))) {
+    const best = (kind) => (hits.find((h) => h.kind === kind)?.score ?? 9) + (kind === 'Files' || kind === 'Software' || kind === 'Mods' ? 2 : 0); // the machine or part before a program named after it
+    for (const kind of ['Printers', 'Brands', 'Community builds', 'Parts', 'Files', 'Software', 'Mods'].sort((a, b) => best(a) - best(b))) {
       const list = hits.filter((h) => h.kind === kind).slice(0, 40);
       if (!list.length) continue;
       const h2 = document.createElement('h2'); h2.textContent = kind;
@@ -296,3 +297,12 @@ const versionFromAddress = () => {
 };
 versionFromAddress();
 addEventListener('hashchange', versionFromAddress);
+
+// A link to one mod opens the folded list it is in.
+const showMod = () => {
+  if (!location.hash.startsWith('#mod-')) return;
+  const li = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const box = li?.closest('details');
+  if (box && !box.open) { box.open = true; li.scrollIntoView(); }
+};
+showMod(); addEventListener('hashchange', showMod);

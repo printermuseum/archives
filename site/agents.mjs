@@ -58,7 +58,7 @@ export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press, builds
   h('Running it today', [...m.workflow.map((s, i) => `${i + 1}. ${s.step}${s.alive ? '' : ' (offline now)'}: ${flat(s.text)}`), ...(m.workflow_note ? ['', flat(m.workflow_note)] : [])]);
   h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}${x.author ? ` By ${x.author}.` : ''}${x.licence ? ` Licence: ${x.licence}.` : ''}${(x.links || []).map((l) => ` [${l.title}](${l.url})`).join('')}`));
   const from = (x) => (x.based_on ? ` Based on ${x.based_on.map((b) => (b.url ? `[${b.name}](${b.url})` : b.machine ? `[${b.name}](${site}/${b.machine}/index.md)` : b.name)).join(', ')}.` : '');
-  h('More changes people made (not stock; we link to these and have not tested them)', (m.mod_links || []).map((x) => `- [${x.title}](${x.url}) (${x.type}) by ${x.author}: ${flat(x.summary)}${from(x)}${x.licence ? ` Licence: ${x.licence}.` : ''}`));
+  h('More changes people made (not stock; we link to these and have not tested them)', [...(m.mod_links || []), ...(m.general_mods || [])].map((x) => `- [${x.title}](${x.url}) (${x.type}) by ${x.author}: ${flat(x.summary)}${from(x)}${x.licence ? ` Licence: ${x.licence}.` : ''}`));
   if (m.flags.open_hardware_note) h('Design files', [flat(m.flags.open_hardware_note)]);
   h('Community builds from this design', builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md) by ${b.designer}, ${b.year}: ${flat(b.summary)}`));
   h('Reviews and reports', press.map((i) => `- ${i.date}: [${i.title}](${i.url})`));
@@ -85,6 +85,9 @@ export function brandMd(b, { site, repo, byKey }) {
   return o.join('\n');
 }
 
+export const modsMd = ({ general, groups, name, brands, count, desc, site }) => ['# Mods', '', `${desc} We link to them and have not tested them. Data: ${site}/api/v1/mods.json`, '',
+  ...groups.flatMap((g) => [`## ${name(g)}`, '', ...general.filter((x) => x.group === g).map((x) => `- [${x.title}](${x.url}) (${x.type}) by ${x.author}: ${flat(x.summary)}${x.licence ? ` Licence: ${x.licence}.` : ''}`), '']),
+  '## Mods for one printer', '', ...brands.map(([b, l]) => `- ${b.name}: ${l.map((m) => `[${m.name}](${site}/${m.key}/index.md) (${count.get(m.key)})`).join(', ')}`), ''].join('\n');
 export const communityMd = {
   list: (builds, { site }) => ['# Community builds', '', 'Printers that somebody designed and built, but that were never a product or a widely built design. They are not in the list of printers.', '', ...builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md) by ${b.designer}, ${b.year}: ${flat(b.summary)}`), ''].join('\n'),
   one(b, { site, byKey, fileUrl, abs }) {
@@ -219,7 +222,11 @@ Printers that somebody designed and built, never a product or a widely built des
 
 ${builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md): ${b.designer}, ${b.year}`).join('\n')}
 
-` : ''}## Parts
+` : ''}## Mods
+
+- [Mods](${site}/mods/index.md): changes people made, for many printers and for one
+
+## Parts
 
 Each board, stepper driver, hotend, extruder and accessory also has its own page: \`${site}/parts/<kind>/<maker>/<part>/index.md\`. Boards with published design files list them there.
 

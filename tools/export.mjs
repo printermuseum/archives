@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { ROOT, loadAll, loadCommunity, loadGuides, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
+import { ROOT, loadAll, loadCommunity, loadGeneralMods, GENERAL_MODS_FILE, loadGuides, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
 import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
 import { loadDesigns } from './lib/designs.mjs';
 import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL, COMMUNITY } from './lib/badges.mjs';
@@ -25,7 +25,7 @@ const SOLIDCRAFT_APP = 'https://docs.solidcraft.io/app/';
 
 const env = (k, d = '') => (process.env[k] || d).replace(/\/+$/, '');
 
-export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true, designs = loadDesigns(), community = loadCommunity() } = {}) {
+export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true, designs = loadDesigns(), community = loadCommunity(), generalMods = loadGeneralMods() } = {}) {
   const allKeys = new Set(brands.flatMap((b) => b.machines.map((m) => `${b.id}/${m.id}`)));
   const fields = readYaml(path.join(ROOT, 'schema', 'fields.yaml'));
   const generated = new Date().toISOString();
@@ -82,6 +82,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   const allFiles = [];
   const allMods = [];
   const allModLinks = [];
+  const general = generalMods.map((x) => ({ ...x, machines: x.machines || [], edit_url: editUrl(GENERAL_MODS_FILE) }));
 
   for (const b of brands) {
     const bd = b.data;
@@ -185,6 +186,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
         files,
         mods,
         mod_links: modLinks,
+        general_mods: general.filter((x) => x.machines.includes(key)),
         photos,
         sources: md.sources || [],
         brand_info: { id: b.id, name: bd.name, accent: bd.accent, accent_dark: bd.accent_dark || bd.accent, status: bd.status, family: bd.family || [] },
@@ -257,6 +259,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     files_archived: allFiles.filter((f) => f.status === 'archived').length,
     mods: allMods.length,
     mod_links: allModLinks.length,
+    general_mods: general.length,
     family_models: brandSummaries.reduce((n, b) => n + b.family_count, 0),
   };
   // Community builds: apart from brands and machines, so they are in no count, timeline or comparison.
@@ -332,7 +335,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title)),
   });
   put('files.json', { api_version: API_VERSION, generated, collections: readYaml(path.join(ROOT, 'mirrors', 'collections.yaml')).collections, files: allFiles });
-  put('mods.json', { api_version: API_VERSION, generated, mods: allMods, links: allModLinks });
+  put('mods.json', { api_version: API_VERSION, generated, mods: allMods, links: allModLinks, general });
   put('timeline.json', {
     api_version: API_VERSION,
     generated,
@@ -386,6 +389,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       }),
       ...allFiles.map((f) => ({ type: 'file', key: `${f.machine}#${f.id}`, title: f.name, text: `${f.description} ${f.kind} ${f.licence}`, url: `machines/${f.machine}.json` })),
       ...builds.map((c) => ({ type: 'community', key: c.id, title: c.name, text: `${c.summary} Designed by ${c.designer}.`, url: 'community.json' })),
+      ...general.map((x) => ({ type: 'mod', key: `general#${x.id}`, title: x.title, text: `${x.summary} ${x.author}`, url: 'mods.json' })),
       ...[...allMods, ...allModLinks].map((x) => ({ type: 'mod', key: `${x.machine}#${x.id}`, title: x.title, text: `${x.summary} ${x.author}`, url: `machines/${x.machine}.json` })),
     ],
   });

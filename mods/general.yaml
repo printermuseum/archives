@@ -1,0 +1,934 @@
+- id: pertinax
+  title: Pertinax / Hartpapier als Druckauflage
+  author: toolson
+  url: https://scheuten.me/?p=902
+  type: hardware
+  group: accessories
+  summary: Bonds 1 mm phenolic sheet to a heated bed with transfer adhesive, then drills, trims and finishes the surface.
+  checked: '2026-12-27'
+- id: anet-boilerplate
+  title: ANET Boilerplate
+  author: TCM5
+  url: https://github.com/TCM5/AnetBoilerplate
+  type: hardware
+  group: accessories
+  summary: Staged upgrade guide for A6 and A8 owners covering Marlin, a heated-bed MOSFET and optional glass.
+  machines:
+  - anet/a6
+  - anet/a8
+  checked: '2026-12-27'
+- id: fuzion-klipper
+  title: Klipper en tu impresora 3D,..!!
+  author: Fuzion3d-klipper
+  url: https://github.com/Fuzion3d-klipper/CFG
+  type: firmware
+  group: firmware
+  summary: Provides separate Klipper configuration files for the 2017 and 2019 A8 and the 2014 Hephestos.
+  machines:
+  - anet/a8
+  - bq/hephestos
+  checked: '2026-12-27'
+- id: mini-ir-board
+  title: Mini height sensor board
+  author: dc42
+  url: https://miscsolutions.wordpress.com/mini-height-sensor-board/
+  type: hardware
+  group: toolheads
+  summary: Compares reflected light from two LEDs to locate the top of the bed, including glass surfaces.
+  checked: '2026-12-27'
+- id: lincomatic-marlin
+  title: Marlin
+  author: lincomatic
+  url: https://github.com/lincomatic/Marlin
+  type: firmware
+  group: firmware
+  summary: Lincomatic’s fork of Marlin adds Panucatt ViKi panel support for Printrboard and RAMPS.
+  based_on:
+  - name: Marlin
+    url: https://github.com/MarlinFirmware/Marlin
+  checked: '2026-12-27'
+- id: modern-marlin
+  title: Printrboard and Modern Marlin
+  author: Dr.Phil3D
+  url: https://github.com/Printrbot/printrboardmodernmarlin
+  type: firmware
+  group: firmware
+  summary: Printrboard fork for Marlin 1.1.9 and 2.0.1. The 1.1.9 changelog includes a heated Smalls configuration.
+  based_on:
+  - name: Marlin
+    url: https://github.com/MarlinFirmware/Marlin
+  checked: '2026-12-27'
+- id: lincomatic-grbl
+  title: grbl CNC Firmware Ported to Printrboard
+  author: Lincomatic
+  url: https://blog.lincomatic.com/grbl-cnc-firmware-runs-on-printrboard/
+  type: firmware
+  group: firmware
+  summary: Use Lincomatic’s Grbl fork for CNC control on a Printrboard. The board guide describes this as unofficial support.
+  based_on:
+  - name: Grbl
+    url: https://reprap.org/wiki/Grbl
+  checked: '2026-12-27'
+- id: at90usb-bootloaders
+  title: Bootloaders for AT90USB1286
+  author: Lincomatic
+  url: https://blog.lincomatic.com/bootloaders-for-at90usb1286/
+  type: firmware
+  group: firmware
+  summary: Choose a precompiled CDC, HID or DFU bootloader for the AT90USB1286 used by Printrboard.
+  checked: '2026-12-27'
+- id: arduino-cdc
+  title: How to Program an AT90USB1286/Teensylu/Printrboard with Arduino and USBtinyISP
+  author: Lincomatic
+  url: https://blog.lincomatic.com/how-to-program-an-at90usb1286teensyluprintrboard-with-arduino/
+  type: software
+  group: firmware
+  summary: Set up Arduino to program the Printrboard over ICSP with a USBtinyISP or compatible programmer.
+  checked: '2026-12-27'
+- id: arduino-hid
+  title: Printrboard HID Arduino IDE Support for Arduino 1.6ish
+  author: scwimbush
+  url: https://github.com/scwimbush/Printrboard-HID-Arduino-IDE-Support
+  type: software
+  group: firmware
+  summary: Combine Teensyduino with the LUFA HID bootloader and uploader for Arduino IDE 1.6.8.
+  based_on:
+  - name: Teensyduino
+    url: https://www.pjrc.com/teensy/td_download.html
+  checked: '2026-12-27'
+- id: marlin-config
+  title: marlin-config
+  author: akaJes
+  url: https://github.com/akaJes/marlin-config
+  type: software
+  group: firmware
+  summary: Preconfigured environment listed for building Marlin in the Printrboard firmware guide.
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: sprinter
+  title: Sprinter
+  author: Kliment, caru and midopple
+  url: https://github.com/kliment/Sprinter
+  type: firmware
+  group: firmware
+  summary: Select motherboard 9 to run Sprinter on a Printrboard.
+  based_on:
+  - name: Tonokip
+    url: https://reprap.org/wiki/Tonokip
+  checked: '2026-12-27'
+- id: repetier
+  title: Repetier-Firmware
+  author: repetier
+  url: https://github.com/repetier/Repetier-Firmware
+  type: firmware
+  group: firmware
+  summary: Use Repetier’s motherboard 9 configuration for Printrboard electronics.
+  checked: '2026-12-27'
+- id: klipper
+  title: Klipper
+  author: KevinOConnor
+  url: https://github.com/KevinOConnor/klipper
+  type: firmware
+  group: firmware
+  summary: Move motion calculations to a host such as a Raspberry Pi while keeping the AVR Printrboard as the controller.
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: panelolu2
+  title: Panelolu2
+  author: Think3dPrint3d
+  url: https://github.com/T3P3/Panelolu2
+  type: hardware
+  group: electronics
+  summary: Add an LCD and rotary encoder using an I2C expander. The updated panel includes a buzzer and indicator LEDs.
+  checked: '2026-12-27'
+- id: sav-mki
+  title: SAV MkI
+  author: Fmalpartida
+  url: https://reprap.org/wiki/SAV_MKI
+  type: hardware
+  group: electronics
+  summary: Redesign of the Printrboard and Teensylu controller with native USB, microSD and four Pololu-compatible driver positions.
+  based_on:
+  - name: Teensylu
+    url: https://reprap.org/wiki/Teensylu
+  - name: Printrboard
+    url: https://reprap.org/wiki/Printrboard
+  licence: CC BY-SA 3.0
+  checked: '2026-12-27'
+- id: teensyluv1
+  title: TeensyluV1
+  author: StephS
+  url: https://github.com/StephS/Teensylu/tree/master/TeensyluV1-2Layer
+  type: hardware
+  group: electronics
+  summary: Experimental two-layer Teensylu redesign influenced by Printrboard, with a regulator, microSD slot and blade fuse.
+  based_on:
+  - name: Teensylu
+    url: https://reprap.org/wiki/Teensylu
+  - name: Printrboard
+    url: https://reprap.org/wiki/Printrboard
+  checked: '2026-12-27'
+- id: sav-3d-lcd
+  title: SAV 3D LCD
+  author: Fmalpartida
+  url: https://reprap.org/wiki/SAV_3D_LCD
+  type: hardware
+  group: electronics
+  summary: Connect a shift-register LCD, encoder and two buttons to a Printrboard running Marlin.
+  licence: CC BY-NC-SA 4.0
+  checked: '2026-12-27'
+- id: sav-oled
+  title: SAV OLÉd
+  author: Fmalpartida
+  url: https://reprap.org/wiki/SAV_OLED
+  type: hardware
+  group: electronics
+  summary: Use a 1.3-inch graphical OLED, encoder and push button to operate a Marlin printer with a Printrboard.
+  licence: CC BY-SA 3.0
+  checked: '2026-12-27'
+- id: stepper-expander
+  title: Stepper Expander
+  author: Kenneth Weiss
+  url: https://reprap.org/wiki/Stepper_Expander
+  type: hardware
+  group: electronics
+  summary: Bypass a soldered stepper driver with an external driver. The guide shows the connection points on a Printrboard.
+  licence: CC BY-NC-SA
+  checked: '2026-12-27'
+- id: farynozzle-2
+  title: Farynozzle-2.0
+  author: FaryNozzle
+  url: https://reprap.org/wiki/Farynozzle2.0
+  type: hardware
+  group: toolheads
+  summary: Replacement hot end with a revised PEEK thread. The compatibility list pairs it with a Bowden holder for the early Printrbot.
+  based_on:
+  - name: Farynozzle1.0
+    url: https://reprap.org/wiki/Farynozzle1.0
+  - name: Budaschnozzle 1.2
+    url: https://reprap.org/wiki/Budaschnozzle
+  licence: Creative Commons By-SA 3.0 Unported
+  checked: '2026-12-27'
+- id: trixtruder
+  title: triXtruder
+  author: Avalero
+  url: https://reprap.org/wiki/Clone_wars:TriXtruder
+  type: hardware
+  group: toolheads
+  summary: Bowden head prototype for Prusa, Air and Printrbot. The author tested the fit of two height-adjustable hot ends and explored adding a third.
+  checked: '2026-12-27'
+- id: printrboard-pi-link
+  title: Printrboard-Pi-Link
+  author: j-laird
+  url: https://github.com/j-laird/Printrboard-Pi-Link
+  type: hardware
+  group: electronics
+  summary: Connect a Pi to Printrboard via UART and let the Pi switch off the board’s 12 V supply. Requires matching firmware.
+  licence: CC0-1.0
+  checked: '2026-12-27'
+- id: fabx-2-marlin
+  title: Marlin-Printrbot-FabX-2
+  author: CodeMangler
+  url: https://github.com/CodeMangler/Marlin-Printrbot-FabX-2
+  type: firmware
+  group: firmware
+  summary: Marlin fork for Printrbot and FabX 2 machines.
+  based_on:
+  - name: Marlin
+    url: https://github.com/MarlinFirmware/Marlin
+  checked: '2026-12-27'
+- id: arduino-at90usb1286
+  title: Arduino 1.0.5-r2 for AT90USB1286/Printrboard for Windows
+  author: lincomatic
+  url: https://github.com/lincomatic/arduino-1.0.5-r2-at90usb1286
+  type: software
+  group: firmware
+  summary: Arduino 1.0.5-r2 for the AT90USB1286 used on Printrboard.
+  based_on:
+  - name: Teensyduino
+    url: https://www.pjrc.com/teensy/td_download.html
+  checked: '2026-12-27'
+- id: helical-gear
+  title: topopt-helical-printrbot-gear
+  author: jstults
+  url: https://github.com/jstults/topopt-helical-printrbot-gear
+  type: hardware
+  group: toolheads
+  summary: Topology optimization of a reinforced helical gear for a Printrbot extruder.
+  checked: '2026-12-27'
+- id: kos
+  title: KOS
+  author: syntetyczny
+  url: https://github.com/syntetyczny/KOS
+  type: hardware
+  group: electronics
+  summary: RepRap controller derived from Teensylu and Printrboard designs.
+  based_on:
+  - name: Printrboard
+    url: https://reprap.org/wiki/Printrboard
+  - name: Teensylu
+    url: https://reprap.org/wiki/Teensylu
+  checked: '2026-12-27'
+- id: ramps-marlin
+  title: PrintBot Firmware for RAMPS
+  author: techboycr
+  url: https://github.com/techboycr/PrintrBot-Firmware-for-RAMPS
+  type: firmware
+  group: firmware
+  summary: Adapt Printrbot firmware for RAMPS 1.4 with an Arduino Mega and DRV8825 drivers.
+  based_on:
+  - name: Printrbot Marlin
+    url: https://github.com/Printrbot/Marlin
+  checked: '2026-12-27'
+- id: pen-plotter
+  title: Printrbot Pen Plotter
+  author: CocoHusky
+  url: https://github.com/CocoHusky/printrbot-penplotter
+  type: software
+  group: accessories
+  summary: Use a repurposed Printrbot as a plotter for typed text, SVG files and images.
+  licence: Apache-2.0
+  checked: '2026-12-27'
+- id: nocturnal-klipper
+  title: printrbot_klipper
+  author: nocturnal33
+  url: https://github.com/nocturnal33/printrbot_klipper
+  type: firmware
+  group: firmware
+  summary: Klipper and Orca Slicer settings for Printrbot hardware.
+  based_on:
+  - name: Klipper
+    url: https://github.com/KevinOConnor/klipper
+  checked: '2026-12-27'
+- id: f5-bare-metal
+  title: Printrboard Rev F5 experiments
+  author: dale-stewart
+  url: https://github.com/dale-stewart/printrboard-experiments
+  type: firmware
+  group: firmware
+  summary: Bare-metal firmware and tools for Rev F5. The accompanying board conversion is separately licensed under CC BY-SA 3.0.
+  based_on:
+  - name: Printrboard
+    url: https://github.com/Printrbot/printrboard
+  licence: MIT
+  checked: '2026-12-27'
+- id: g2-gcode
+  title: Simplify3D to PrintrbotG2 converter
+  author: Barafu
+  url: https://github.com/Barafu/Simpl3d_to_PrintrbotG2
+  type: software
+  group: slicing
+  summary: Translate slicer output for g2core boards. The default probe positions assume a Simple with an upgraded bed.
+  licence: MIT
+  checked: '2026-12-27'
+- id: xl-flashing
+  title: printrbot
+  author: jdonmoyer
+  url: https://github.com/jdonmoyer/printrbot
+  type: firmware
+  group: firmware
+  summary: Build and flash Marlin on a Printrboard, including changes for the XL bed and Z travel.
+  based_on:
+  - name: Marlin
+    url: https://github.com/MarlinFirmware/Marlin
+  - name: jdwallace’s Marlin guide
+    url: https://www.jdwallace.com/post/printrbot-simple-metal-marlin2
+  checked: '2026-12-27'
+- id: timed-pause
+  title: pauseAtZprb
+  author: philtgarner
+  url: https://github.com/philtgarner/pauseAtZprb
+  type: software
+  group: slicing
+  summary: Pause at a given layer height for a fixed time in Cura so a Printrbot can resume without a button.
+  based_on:
+  - name: pauseAtZ
+    url: http://wiki.ultimaker.com/CuraPlugin:_Pauseatz
+  licence: AGPL-3.0
+  checked: '2026-12-27'
+- id: revf-titan
+  title: Printrbot-Marlin-Firmware
+  author: ryanscharf
+  url: https://github.com/ryanscharf/Printrbot-Marlin-Firmware
+  type: firmware
+  group: firmware
+  summary: Marlin 1.1.9 settings for Rev F with an E3D V6 thermistor, Titan extruder and 8 mm Z rod.
+  based_on:
+  - name: Marlin
+    url: https://github.com/MarlinFirmware/Marlin
+  checked: '2026-12-27'
+- id: octoprint-update
+  title: OctoPrint Firmware Updater Plugin
+  author: OctoPrint
+  url: https://github.com/OctoPrint/OctoPrint-FirmwareUpdater
+  type: software
+  group: remote
+  summary: Flash precompiled firmware from OctoPrint to an AT90USB Printrboard with dfuprog.
+  licence: AGPL-3.0
+  checked: '2026-12-27'
+- id: gcode-sender
+  title: gcodesender.py
+  author: bborncr
+  url: https://github.com/bborncr/gcodesender.py
+  type: software
+  group: remote
+  summary: Python USB sender tested with a pcDuino v2 and Printrbot. Removes Slic3r comments.
+  checked: '2026-12-27'
+- id: width-sensor
+  title: 3D Printer Filament Width Sensor
+  author: mafe72
+  url: https://github.com/mafe72/3D-Printer-Filament-Width-Sensor
+  type: hardware
+  group: electronics
+  summary: Optical filament gauge using an ATtiny85 and TSL1401CL, with a pinout for Printrboard revisions B through E.
+  checked: '2026-12-27'
+- id: bot-cubed
+  title: Bot Cubed
+  author: DDRBoxman
+  url: https://github.com/DDRBoxman/Bot-3
+  type: software
+  group: remote
+  summary: Operate a Printrboard from Android as a USB host or as a panel on a secondary serial connection.
+  checked: '2026-12-27'
+- id: pid-bed
+  title: Heating Up A Printrbot’s Bed
+  author: Erin
+  url: https://hackaday.com/2014/06/16/heating-up-a-printrbots-bed/
+  type: hardware
+  group: electronics
+  summary: Rewire a PCB bed heater as parallel traces and regulate the bed temperature with a thermistor and PID.
+  checked: '2026-12-27'
+- id: four-mm-panels
+  title: PRUSA-Enclosure-4mm-Panels-Mod
+  author: DPHAD
+  url: https://github.com/DPHAD/PRUSA-Enclosure-4mm-Panels-Mod
+  type: hardware
+  group: accessories
+  summary: Adapts the Prusa V2 LACK enclosure for 4 mm corrugated plastic panels.
+  based_on:
+  - name: Prusa Enclosure V2 - MMU2S
+    url: https://www.prusaprinters.org/prints/3673-prusa-enclosure-v2-mmu2s
+  checked: '2026-12-27'
+- id: arc-overhangs
+  title: Arc Overhang
+  author: nicolai-wachenschwan
+  url: https://github.com/nicolai-wachenschwan/arc-overhang-prusaslicer-integration
+  type: software
+  group: slicing
+  summary: Adds unsupported arc overhangs to PrusaSlicer through a post-processing script.
+  based_on:
+  - name: Arc Overhang
+    url: https://github.com/stmcculloch/arc-overhang
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: connect-touch
+  title: Prusa Touch
+  author: nomadsgalaxy
+  url: https://github.com/nomadsgalaxy/Prusa-Connect-Touch
+  type: firmware
+  group: remote
+  summary: Displays printer status on a K-Touch or Panda Touch, either over the LAN or through Prusa Connect.
+  based_on:
+  - name: PandaTouch_IDF
+    url: https://github.com/bigtreetech/PandaTouch_IDF
+  licence: OCL v1.1 + SWAtt v1
+  checked: '2026-12-27'
+- id: pa-tuner
+  title: Prusa PA Tuner
+  author: CNCKitchen
+  url: https://github.com/CNCKitchen/PrusaPATuner
+  type: software
+  group: slicing
+  summary: Uses the nozzle load cell to tune pressure advance on CORE One, MK4, MK4S, MK3.9 and XL.
+  machines:
+  - prusa/core-one
+  - prusa/mk4
+  - prusa/mk4s
+  - prusa/mk3-9
+  - prusa/xl
+  licence: AGPL-3.0
+  checked: '2026-12-27'
+- id: esp32-cam
+  title: PrusaConnect ESP32-CAM
+  author: SamLovick
+  url: https://github.com/SamLovick/Prusa-Firmware-ESP32-Cam
+  type: firmware
+  group: remote
+  summary: Adds OV5640 autofocus, zoom and pan controls to Prusa’s camera firmware for the XIAO ESP32-S3 Sense.
+  based_on:
+  - name: Prusa-Firmware-ESP32-Cam
+    url: https://github.com/prusa3d/Prusa-Firmware-ESP32-Cam
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: bed-mesh
+  title: Bed Mesh for Prusa Connect
+  author: HonzaJaros
+  url: https://github.com/HonzaJaros/connect-bed-mesh
+  type: software
+  group: remote
+  summary: Plots and compares saved bed meshes from Buddy printers in Prusa Connect Local.
+  licence: MIT
+  checked: '2026-12-27'
+- id: reset-mode
+  title: OctoPrint-PrusaResetMode
+  author: jacopotediosi
+  url: https://github.com/jacopotediosi/Octoprint-PrusaResetMode
+  type: software
+  group: remote
+  summary: Keeps an MK2 through MK3S+ from rebooting when OctoPrint connects.
+  machines:
+  - prusa/mk2
+  - prusa/mk2s
+  - prusa/mk3
+  - prusa/mk3s
+  - prusa/mk3s-plus
+  licence: AGPL-3.0
+  checked: '2026-12-27'
+- id: tasmota
+  title: Tasmota Lights for Prusa Connect
+  author: RobeeeJay
+  url: https://github.com/RobeeeJay/prusa-tasmota-lights
+  type: software
+  group: remote
+  summary: Uses an enclosure LED strip to signal warmup, printing, filament changes and completion.
+  licence: MIT
+  checked: '2026-12-27'
+- id: mesh-map
+  title: OctoPrint-PrusaMeshMap
+  author: PrusaOwners
+  url: https://github.com/PrusaOwners/OctoPrint-PrusaMeshMap
+  type: software
+  group: remote
+  summary: Turns the G81 bed mesh into a heatmap in an OctoPrint tab.
+  licence: MIT
+  checked: '2026-12-27'
+- id: klipper-mmu3
+  title: Klipper MMU3
+  author: eoyilmaz
+  url: https://github.com/eoyilmaz/klipper-mmu3
+  type: software
+  group: multi-material
+  summary: Reimplements Klipper’s MMU3 macros in Python and adds filament management through Spoolman.
+  based_on:
+  - name: Klipper
+    url: https://github.com/Klipper3d/klipper
+  checked: '2026-12-27'
+- id: skele-script
+  title: Skelestruder_Firmware_Patch
+  author: nato2k
+  url: https://github.com/nato2k/Skelestruder_Firmware_Patch
+  type: software
+  group: firmware
+  summary: Patches Prusa firmware for Skelestruder and accepts custom extruder steps and microsteps.
+  based_on:
+  - name: Prusa Firmware
+    url: https://github.com/prusa3d/Prusa-Firmware
+  checked: '2026-12-27'
+- id: alignment
+  title: Bear_Alignment_Tools
+  author: nato2k
+  url: https://github.com/nato2k/Bear_Alignment_Tools
+  type: hardware
+  group: accessories
+  summary: Provides three gauges to position the Y motor mount and rod holders on a Bear frame.
+  checked: '2026-12-27'
+- id: snakeoil
+  title: Bear upgrade snakeoil mod
+  author: ChipCE
+  url: https://github.com/ChipCE/Bear-upgrade-snakeoil-mod
+  type: hardware
+  group: motion
+  summary: Adapts Bear frame and extruder parts to a nonstandard frame.
+  based_on:
+  - name: Bear Extruder And X Axis (BearExxa)
+    url: https://github.com/gregsaun/bear_extruder_and_x_axis
+  - name: Prusa i3 Bear Upgrade
+    url: https://github.com/gregsaun/prusa_i3_bear_upgrade
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: ninja-turtle
+  title: Ninja Turtle
+  author: andrhamm
+  url: https://github.com/andrhamm/mmu-ninja-turtle
+  type: firmware
+  group: multi-material
+  summary: Experimental MMU3 firmware fork for a Box Turtle filament changer on a stock Prusa. Tested only in simulation.
+  based_on:
+  - name: Prusa MMU3 firmware
+    url: https://github.com/prusa3d/Prusa-Firmware-MMU
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: makerworld
+  title: MakerWorld to PrusaSlicer
+  author: Hepper85
+  url: https://github.com/Hepper85/makerworld-to-prusaslicer
+  type: software
+  group: slicing
+  summary: Converts multicolour 3MF files for Prusa MMU, INDX or multi-tool XL setups in a browser.
+  checked: '2026-12-27'
+- id: updates
+  title: Firmware Updates for Prusa Connect
+  author: LDR8
+  url: https://github.com/LDR8/connect-firmware-updates
+  type: software
+  group: remote
+  summary: Checks Buddy releases against connected printer models and offers on-demand firmware installation.
+  licence: MIT
+  checked: '2026-12-27'
+- id: filabridge
+  title: FilaBridge
+  author: sargonas
+  url: https://github.com/sargonas/filabridge
+  type: software
+  group: remote
+  summary: Continues needo37’s filament tracker, sending PrusaLink usage to Spoolman for automatic inventory updates.
+  based_on:
+  - name: FilaBridge
+    url: https://github.com/needo37/filabridge
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: klipper-connect
+  title: klipper-connect
+  author: amd989
+  url: https://github.com/amd989/klipper-connect
+  type: software
+  group: remote
+  summary: Connects Klipper printers to Prusa Connect alongside Moonraker. Tested on an MK3S and a MINI.
+  machines:
+  - prusa/mk3s
+  - prusa/mini
+  licence: MIT
+  checked: '2026-12-27'
+- id: local-bot
+  title: prusa-connect-local-bot
+  author: Denhac
+  url: https://github.com/Denhac/prusa-connect-local-bot
+  type: software
+  group: remote
+  summary: Reports print starts and finishes to Slack from a self-hosted Prusa Connect server.
+  licence: MIT
+  checked: '2026-12-27'
+- id: connect-upload
+  title: OctoPrint upload for Prusa Connect
+  author: ZachGoldberg
+  url: https://github.com/ZachGoldberg/connect-octoprint-upload
+  type: software
+  group: remote
+  summary: Lets PrusaSlicer 2.x send jobs to a self-hosted Connect server through its OctoPrint interface.
+  licence: MIT
+  checked: '2026-12-27'
+- id: availability
+  title: Prusa_prog_viewer
+  author: Soham1010
+  url: https://github.com/Soham1010/Prusa_prog_viewer
+  type: software
+  group: remote
+  summary: Polls PrusaLink and shows which printers are free on a shared wall display.
+  checked: '2026-12-27'
+- id: wled
+  title: wled-printer-status
+  author: nothingmn
+  url: https://github.com/nothingmn/wled-printer-status
+  type: software
+  group: remote
+  summary: Mirrors printer states on WLED strips or panels through a Prusa Connect service module.
+  licence: MIT
+  checked: '2026-12-27'
+- id: canvas
+  title: Printer Canvas
+  author: mikolaszuza
+  url: https://github.com/mikolaszuza/printer-canvas
+  type: software
+  group: remote
+  summary: Arranges live printer status cards in Prusa Connect to match the layout of a print room.
+  licence: MIT
+  checked: '2026-12-27'
+- id: yolo
+  title: YOLO mode
+  author: mikolaszuza
+  url: https://github.com/mikolaszuza/yolo-mode
+  type: software
+  group: remote
+  summary: Automatically answers selected printer prompts in Prusa Connect Local, allowing jobs to proceed unattended.
+  licence: MIT
+  checked: '2026-12-27'
+- id: ntfy
+  title: ntfy Notifications
+  author: antonionardella
+  url: https://github.com/antonionardella/ntfy-notifications
+  type: software
+  group: remote
+  summary: Sends job events and requests for attention from Prusa Connect to an ntfy server.
+  based_on:
+  - name: pushover-notifications
+    url: https://github.com/ccmpbll/pushover-notifications
+  licence: MIT
+  checked: '2026-12-27'
+- id: access
+  title: Access & Groups for Prusa Connect
+  author: hanzov69
+  url: https://github.com/hanzov69/pcl-access-groups
+  type: software
+  group: remote
+  summary: Adds group and individual permissions to local Prusa Connect for printers, files and extensions.
+  licence: OCL v1.1 + Micro v1 + NoSaaS v1 + SWAtt v1
+  checked: '2026-12-27'
+- id: buddy-patches
+  title: Prusa-Firmware-Buddy-Patches
+  author: erikbuild
+  url: https://github.com/erikbuild/Prusa-Firmware-Buddy-Patches
+  type: firmware
+  group: firmware
+  summary: Adds a custom boot image, a wavy purge line and extra PrusaLink controls to Buddy firmware.
+  based_on:
+  - name: Prusa Firmware Buddy
+    url: https://github.com/prusa3d/Prusa-Firmware-Buddy
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: wipe-cancel
+  title: Cancellable wipe tower — a PrusaSlicer slicing plugin
+  author: dzwiedziu-nkg
+  url: https://github.com/dzwiedziu-nkg/wipe-tower-cancel-plugin
+  type: software
+  group: slicing
+  summary: Makes the wipe tower independently cancellable during a print through PrusaSlicer 3.x object labels.
+  licence: AGPL-3.0
+  checked: '2026-12-27'
+- id: bear-fan
+  title: Upgrade of Noctua hotend fan
+  author: gregsaun
+  url: https://github.com/gregsaun/bear_extruder_and_x_axis/blob/HEAD/optional_parts/hotend_fan/README.md
+  type: hardware
+  group: toolheads
+  summary: Replaces the Bear extruder’s Noctua fan with a higher pressure fan from OEM3D, Sunon or Delta.
+  based_on:
+  - name: Bear Extruder And X Axis (BearExxa)
+    url: https://github.com/gregsaun/bear_extruder_and_x_axis
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: bear-e3d-x
+  title: X-End Idler Tensioner for E3D toothed idler
+  author: gregsaun
+  url: https://github.com/gregsaun/bear_extruder_and_x_axis/blob/HEAD/optional_parts/x_end_idler_tensioner_e3d/README.md
+  type: hardware
+  group: motion
+  summary: Revises the shape and clearance of the Bear X tensioner around an E3D toothed idler.
+  based_on:
+  - name: Matthew Humphrey’s E3D idler tensioner
+    url: https://www.thingiverse.com/thing:3308226
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: bear-reverse
+  title: Reverse Bowden
+  author: gregsaun
+  url: https://github.com/gregsaun/bear_extruder_and_x_axis/blob/HEAD/optional_parts/reverse_bowden/README.md
+  type: hardware
+  group: toolheads
+  summary: Guides filament from a remote spool through a straight or angled V-slot mount on the Bear.
+  based_on:
+  - name: Bear Extruder And X Axis (BearExxa)
+    url: https://github.com/gregsaun/bear_extruder_and_x_axis
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: bear-e3d-y
+  title: Y idler tensioner for E3D toothed idler
+  author: gregsaun
+  url: https://github.com/gregsaun/prusa_i3_bear_upgrade/blob/HEAD/optional_parts/y_idler_tensioner_e3d/README.md
+  type: hardware
+  group: motion
+  summary: Fits an E3D toothed idler to the Bear 2.1 Y axis.
+  based_on:
+  - name: Prusa i3 Bear Upgrade
+    url: https://github.com/gregsaun/prusa_i3_bear_upgrade
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: pushover
+  title: Pushover Notifications
+  author: ccmpbll
+  url: https://github.com/ccmpbll/pushover-notifications
+  type: software
+  group: remote
+  summary: Sends Prusa Connect job updates to Pushover, including optional cancellation alerts.
+  licence: MIT
+  checked: '2026-12-27'
+- id: ps2to3
+  title: ps2to3
+  author: nomadsgalaxy
+  url: https://github.com/nomadsgalaxy/ps2to3
+  type: software
+  group: slicing
+  summary: Converts printer profiles to PrusaSlicer 3.x YAML presets.
+  licence: OCL v1.1 + SWAtt v1
+  checked: '2026-12-27'
+- id: octoeverywhere
+  title: OctoEverywhere for Prusa Connect Local
+  author: OctoEverywhere
+  url: https://github.com/OctoEverywhere/connect-extension
+  type: software
+  group: remote
+  summary: Adds camera-based failure monitoring with optional automatic pausing to Prusa Connect Local.
+  licence: MIT
+  checked: '2026-12-27'
+- id: printaigotchi
+  title: PrintAIgotchi
+  author: lukas-brzak-prusa
+  url: https://github.com/lukas-brzak-prusa/print-ai-gotchi
+  type: software
+  group: remote
+  summary: Watches printers in Prusa Connect and reports which machines need attention using a local language model.
+  licence: MIT
+  checked: '2026-12-27'
+- id: streamer
+  title: Printer Streamer
+  author: erikbuild
+  url: https://github.com/erikbuild/printer-streamer
+  type: software
+  group: remote
+  summary: Combines Buddy Cam video and PrusaLink job status on a single web page.
+  licence: MIT
+  checked: '2026-12-27'
+- id: revo-nozzles
+  title: Revo Nozzle Holder
+  author: Paul_GD
+  url: https://github.com/PaulGameDev/prusa_i3_bear_upgrade/blob/dev/optional_parts/revo_nozzle_holder/README.md
+  type: hardware
+  group: accessories
+  summary: Stores spare E3D Revo nozzles in a slide-in holder on the Bear 2.1 extrusion.
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: buddy-ready
+  title: Prusa-Firmware-Buddy-READY
+  author: sbernd78
+  url: https://github.com/sbernd78/Prusa-Firmware-Buddy-READY
+  type: firmware
+  group: firmware
+  summary: Adds local PrusaLink control over the printer’s READY state to Buddy firmware.
+  based_on:
+  - name: Prusa Firmware Buddy
+    url: https://github.com/prusa3d/Prusa-Firmware-Buddy
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: creality-wifi-openwrt
+  title: OpenWrt
+  author: figgyc
+  url: https://github.com/figgyc/openwrt
+  type: firmware
+  group: firmware
+  summary: Installs an OpenWrt fork on the Creality Wi-Fi Box accessory.
+  licence: GPL-2.0
+  checked: '2026-12-27'
+- id: klipperwrt
+  title: KlipperWrt
+  author: ihrapsa
+  url: https://github.com/ihrapsa/KlipperWrt
+  type: software
+  group: firmware
+  summary: Turns an OpenWrt device such as the Creality Wi-Fi Box into a Klipper host with a web interface.
+  checked: '2026-12-27'
+- id: creality-filament-system-cfs-klipper-integration
+  title: Creality Filament System (CFS) Klipper Integration
+  author: gitstonelabs
+  url: https://github.com/gitstonelabs/creality-cfs-klipper
+  type: software
+  group: multi-material
+  summary: Lets Klipper printers use the Creality CFS multi-material unit.
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: creality-cfs-sync-for-orcaslicer
+  title: Creality CFS Sync for OrcaSlicer
+  author: heydemoura
+  url: https://github.com/heydemoura/creality-orca-integration
+  type: software
+  group: multi-material
+  summary: Reads and writes K-series CFS slot records in OrcaSlicer over the local network.
+  licence: AGPL-3.0
+  checked: '2026-12-27'
+- id: 3dpmon
+  title: 3dpmon
+  author: pumpCurry
+  url: https://github.com/pumpCurry/3dpmon
+  type: software
+  group: remote
+  summary: Monitors a fleet of K1 and K2 printers on the local network with separate panels for each machine.
+  licence: BSD-3-Clause
+  checked: '2026-12-27'
+- id: happy-hare-for-the-original-creality-cfs
+  title: Happy Hare for the original Creality CFS
+  author: Riccorbypro
+  url: https://github.com/Riccorbypro/happyhare-cfs
+  type: software
+  group: multi-material
+  summary: Connects Happy Hare to an original four-slot CFS running its stock firmware.
+  based_on:
+  - name: Happy Hare
+    url: https://github.com/moggieuk/Happy-Hare
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: panel-creality
+  title: Panel Creality
+  author: Atomik0
+  url: https://github.com/Atomik0/Creality-Panel
+  type: software
+  group: remote
+  summary: Controls multiple Klipper machines in a browser with support for Creality cameras and filament systems.
+  checked: '2026-12-27'
+- id: creality-websocket-integration-for-home-assistant
+  title: Creality WebSocket Integration for Home Assistant
+  author: 3dg1luk43
+  url: https://github.com/3dg1luk43/ha_creality_ws
+  type: software
+  group: remote
+  summary: Brings Creality telemetry, controls and camera views into Home Assistant for K1 and Ender 3 V3 machines.
+  licence: AGPL-3.0
+  checked: '2026-12-27'
+- id: klipper-test-repo
+  title: klipper-Test-repo
+  author: GregO1778
+  url: https://github.com/GregO1778/klipper-Test-repo
+  type: firmware
+  group: firmware
+  summary: Reworks the Sonic Pad OS build to restore missing dependencies and prepare a Klipper update.
+  based_on:
+  - name: Sonic Pad OS
+    url: https://github.com/CrealityTech/sonic_pad_os
+  checked: '2026-12-27'
+- id: afc-creality-cfs
+  title: AFC Creality CFS
+  author: mikeinredding
+  url: https://github.com/mikeinredding/afc-creality-cfs
+  type: software
+  group: multi-material
+  summary: Implements a Creality CFS filament box as an AFC unit over RS-485 for Klipper or Kalico.
+  based_on:
+  - name: AFC
+    url: https://github.com/suchmememanyskill/AFC-Klipper-Add-On
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: fix-missing-g-code-previews-on-creality-printers
+  title: Fix missing G-code previews on Creality printers
+  author: FedorSosnin
+  url: https://github.com/FedorSosnin/creality-previews
+  type: software
+  group: remote
+  summary: Restores G-code file thumbnails in Fluidd or Mainsail on Creality Klipper machines.
+  licence: MIT
+  checked: '2026-12-27'
+- id: sonicpad-debian
+  title: SonicPad Debian
+  author: Jpe230
+  url: https://github.com/Jpe230/SonicPad-Debian
+  type: software
+  group: firmware
+  summary: Ports Debian 11 Bullseye to the Sonic Pad’s Allwinner R818 hardware.
+  licence: GPL-3.0
+  checked: '2026-12-27'
+- id: gcode2ws
+  title: G-Code to Websocket
+  author: keredson
+  url: https://github.com/keredson/gcode2ws
+  type: software
+  group: remote
+  summary: Streams G-code through a browser to WebSocket printers including the Select Mini V2 and Malyan M200.
+  machines:
+  - monoprice/select-mini-v2
+  checked: '2026-12-27'

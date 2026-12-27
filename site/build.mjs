@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
-import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms, communityMd, GROUPS, BOARDGROUPS, SOFTWARE } from './agents.mjs';
+import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms, communityMd, modsMd, GROUPS, BOARDGROUPS, SOFTWARE } from './agents.mjs';
 
 const [api, out] = process.argv.slice(2);
 if (!api || !out) throw new Error('usage: build.mjs <api dir> <out dir>');
@@ -93,10 +93,20 @@ const ICON = { firmware: 'firmware', source: 'code', profile: 'settings', config
 const TYPE = [[/\.(sc|step|stp|stl|3mf|igs|iges|glb|f3d|scad)$/i, 'cad'], [/\.(dxf|dwg)$/i, 'drawing'], [/\.(hex|bin|uf2)$/i, 'firmware'], [/\.(kicad_pcb|brd|pcbdoc)$/i, 'board'], [/\.(kicad_sch|sch|schdoc)$/i, 'electronics'], [/gerber/i, 'layers'], [/\.(csv|tsv|xlsx?)$/i, 'list'], [/\.(pdf|md|txt|docx?)$/i, 'document']];
 const iconFor = (name, kind) => ICON[kind] || TYPE.find(([re]) => re.test(name))?.[1] || 'archive';
 // who made an upgrade, its licence and where to get it
+const MODS = readIf('mods.json') || {};
 const MODKIND = [['hardware', 'Parts and hardware'], ['firmware', 'Firmware'], ['software', 'Software and settings']];
 const modFrom = (x, m) => (x.based_on || []).map((b) => { const to = b.url || (b.machine ? `${BASE}${b.machine}/` : [...m.mods, ...(m.mod_links || [])].some((y) => y.id === b.mod) ? `#mod-${b.mod}` : ''); return to ? `<a href="${esc(to)}">${esc(b.name)}</a>` : esc(b.name); }).join(', ');
 // Mods we only link to: a short list by kind. A long one stays folded, so the page keeps its length.
-const modLinks = (m) => { const all = m.mod_links || []; return MODKIND.map(([k, name]) => { const list = all.filter((x) => x.type === k).sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })); if (!list.length) return ''; const ul = `<ul class="modlinks">${list.map((x) => `<li id="mod-${x.id}"><a href="${esc(x.url)}">${esc(x.title)}</a> <span class="by">by ${esc(x.author)}</span><p>${esc(x.summary)}</p>${x.based_on || x.licence || x.archive_url ? `<small>${[x.based_on ? `Based on ${modFrom(x, m)}` : '', x.licence ? `Licence: ${esc(x.licence)}` : '', x.archive_url ? `<a href="${esc(x.archive_url)}">Saved copy</a>` : ''].filter(Boolean).join('. ')}</small>` : ''}</li>`).join('')}</ul>`; return all.length > 10 ? `<details class="modkind"><summary>${name} (${list.length})</summary>${ul}</details>` : `<h3>${name}</h3>${ul}`; }).join(''); };
+const byTitle = (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
+const modList = (list, m = { mods: [] }) => `<ul class="modlinks">${[...list].sort(byTitle).map((x) => `<li id="mod-${x.id}"><a href="${esc(x.url)}">${esc(x.title)}</a> <span class="by">by ${esc(x.author)}</span><p>${esc(x.summary)}</p>${x.based_on || x.licence || x.archive_url ? `<small>${[x.based_on ? `Based on ${modFrom(x, m)}` : '', x.licence ? `Licence: ${esc(x.licence)}` : '', x.archive_url ? `<a href="${esc(x.archive_url)}">Saved copy</a>` : ''].filter(Boolean).join('. ')}</small>` : ''}</li>`).join('')}</ul>`;
+const modLinks = (m) => {
+  const all = [...(m.mod_links || []), ...(m.general_mods || [])];
+  return MODKIND.map(([k, name]) => {
+    const list = all.filter((x) => x.type === k);
+    if (!list.length) return '';
+    return all.length > 10 ? `<details class="modkind"><summary>${name} (${list.length})</summary>${modList(list, m)}</details>` : `<h3>${name}</h3>${modList(list, m)}`;
+  }).join('');
+};
 const modFoot = (x) => { const who = [x.author ? `By ${x.author}` : '', x.licence].filter(Boolean).map(esc).join('. '); const links = (x.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.title)}</a>`).join(', '); return who || links ? `<small class="modfoot">${who}${who && links ? '. ' : ''}${links}</small>` : ''; };
 const fileRow = ({ url, name, file = '', about = '', small = [], mark, sum, kind, thumb, gets = [] }) => `<li><span class="fpic${thumb ? ' shot' : ''}">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<svg aria-hidden="true"><use href="${BASE}files.svg#${iconFor(file || name, kind)}"/></svg>`}</span><div><span>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<b>${esc(name)}</b>`}${badge(mark)}</span>${about ? `<span>${esc(about)}</span>` : ''}${small.filter(Boolean).length || sum ? `<small>${small.filter(Boolean).map(esc).join(', ')}${sum ? ` <details><summary>checksum</summary><code>${sum}</code></details>` : ''}</small>` : ''}${gets.length ? `<span class="gets">${gets.map(([u, l, n]) => `<a class="btn" href="${esc(u)}" aria-label="${esc(`${name}, ${l}`)}">${esc(l)}${n ? ` <small>${kb(n)}</small>` : ''}</a>`).join('')}</span>` : ''}</div></li>`;
 // The button keeps what to load; site.js puts the viewer in the button's place.
@@ -396,7 +406,7 @@ async function machine(key) {
   if (how.length) body += `<section><h2>Guides</h2>${guideList(how, 'link')}</section>`;
   if (m.workflow.length) body += `<section class="prose"><h2>Running it today</h2><ol>${m.workflow.map((s) => `<li><b>${esc(s.step)}</b>${s.alive ? '' : ' <span class="mark">offline now</span>'}: ${esc(s.text)}</li>`).join('')}</ol>${m.workflow_note ? `<p>${esc(m.workflow_note)}</p>` : ''}</section>`;
   if (m.variants.length) body += `<section class="prose"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'Versions' : 'Versions sold'}</h2><dl class="facts wide">${m.variants.map((x) => `<div class="fact"><dt>${esc(x.name)}</dt><dd>${esc(x.differences)}${cite(x, S)}</dd></div>`).join('')}</dl></section>`;
-  if (m.mods.length || m.mod_links?.length) body += `<section id="mods"><h2>Changes people made</h2><p>Everything above is stock. These are not. <a href="${REPO}/issues/new?template=7-add-mod.yml">Add a mod</a></p>${m.mods.length ? `<dl class="facts wide">${m.mods.map((x) => `<div class="fact" id="mod-${x.id}"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}${modFoot(x)}${x.based_on ? `<small class="modfoot">Based on ${modFrom(x, m)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}${modLinks(m)}</section>`;
+  if (m.mods.length || m.mod_links?.length || m.general_mods?.length) body += `<section id="mods"><h2>Changes people made</h2><p>Everything above is stock. These are not. <a href="${REPO}/issues/new?template=7-add-mod.yml">Add a mod</a>${MODS.general?.length ? ` or see <a href="${BASE}mods/">mods for many printers</a>` : ''}</p>${m.mods.length ? `<dl class="facts wide">${m.mods.map((x) => `<div class="fact" id="mod-${x.id}"><dt>${esc(x.name || x.title)}</dt><dd>${esc(x.summary || x.description || '')}${modFoot(x)}${x.based_on ? `<small class="modfoot">Based on ${modFrom(x, m)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}${modLinks(m)}</section>`;
   const from = buildsFrom(key);
   if (from.length) body += `<section><h2>Community builds from this design</h2>${buildList(from)}</section>`;
   const press = COVER.items.filter((i) => i.machines.includes(m.key));
@@ -493,7 +503,7 @@ function slicers() {
 function software() {
   const s = readIf('software.json');
   if (!s) return page('software/', { title: 'Software', desc: 'Firmware and software for 3D printers.', body: '<h1>Software</h1><p>The list is being built.</p>' });
-  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length.toLocaleString('en-US')} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section>${SLICERS.length || SOFTGUIDES.length ? `<section><h2>Start here</h2><ul class="guides">${SLICERS.length ? `<li><a href="${BASE}software/slicers/"><b>Slicers and where they came from</b></a><span>${SLICERS.length} programs from Skeinforge to today, with a family tree and old versions.</span></li>` : ''}${guideList(SOFTGUIDES).replace(/^<ul class="guides">|<\/ul>$/g, '')}</ul></section>` : ''}<div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
+  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length.toLocaleString('en-US')} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section>${SLICERS.length || SOFTGUIDES.length ? `<section><h2>Start here</h2><ul class="guides">${SLICERS.length ? `<li><a href="${BASE}software/slicers/"><b>Slicers and where they came from</b></a><span>${SLICERS.length} programs from Skeinforge to today, with a family tree and old versions.</span></li>` : ''}${guideList(SOFTGUIDES).replace(/^<ul class="guides">|<\/ul>$/g, '')}</ul></section>` : ''}${MODS.general?.length ? `<p>Changes to a printer, such as a new toolhead or a Klipper setup, are on the <a href="${BASE}mods/">Mods</a> page.</p>` : ''}<div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
 }
 // ---- Boards, stepper drivers, hotends and extruders: one timeline each, with what each grew out of and led to. Accessories: by group.
 const partLink = (x) => (x.part ? `<a href="${BASE}parts/${x.part}/">${esc(x.name)}</a>` : esc(x.name));
@@ -638,6 +648,20 @@ async function yearPages() {
     page(`years/${y}/`, { title: `${y}`, desc: `3D printers that came out in ${y}, and what people wrote and filmed about them.`, body: `<section class="intro small"><h1>${y}</h1></section>${x.out.length ? `<section><h2>New printers</h2>${await wall(x.out, 'brand')}</section>` : ''}${x.inside.length ? `<section><h2>New parts</h2><p>${x.inside.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.said.length ? `<section><h2>Written and filmed that year</h2>${months.map((k) => `<div class="month"><h3>${k ? MONTHS[Number(k) - 1] : 'Month not known'}</h3>${coverList(x.said.filter((i) => i.date.slice(5, 7) === k))}</div>`).join('')}</section>` : ''}<nav class="pager" aria-label="Other years">${n ? `<a rel="prev" href="${BASE}years/${all[n - 1]}/">${all[n - 1]}</a>` : '<span></span>'}${n < all.length - 1 ? `<a rel="next" href="${BASE}years/${all[n + 1]}/">${all[n + 1]}</a>` : ''}</nav>` });
   }
 }
+// ---- Mods that fit many printers, and which printers have mods of their own
+const MODGROUPS = { toolheads: 'Toolheads, extruders and probes', motion: 'Frame and motion', 'multi-material': 'Multi-material', electronics: 'Electronics', firmware: 'Firmware', remote: 'Remote control and cameras', slicing: 'Slicing', accessories: 'Accessories' };
+function mods() {
+  const general = MODS.general || [];
+  if (!general.length) return;
+  const groups = [...new Set([...Object.keys(MODGROUPS), ...general.map((x) => x.group)])].filter((g) => general.some((x) => x.group === g));
+  const name = (g) => MODGROUPS[g] || g;
+  const count = new Map();
+  for (const x of [...(MODS.mods || []), ...(MODS.links || [])]) count.set(x.machine, (count.get(x.machine) || 0) + 1);
+  const total = [...count.values()].reduce((a, b) => a + b, 0);
+  const brands = idx.brands.map((b) => [b, machines.filter((m) => m.brand === b.id && count.has(m.key)).sort((x, y) => count.get(y.key) - count.get(x.key))]).filter(([, l]) => l.length);
+  const desc = `${general.length} mods that fit many printers, and ${total.toLocaleString('en-US')} more on the pages of ${count.size} printers.`;
+  page('mods/', { title: 'Mods', desc, md: modsMd({ general, groups, name, brands, count, desc, site: SITE }), body: `<section class="intro small"><h1>Mods</h1><p>${desc} We link to them; we have not tested them. <a href="${REPO}/issues/new?template=7-add-mod.yml">Add a mod</a></p></section><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${groups.map((g) => `<a href="#${g}">${esc(name(g))}</a>`).join('')}</nav><section id="by-printer"><h2>Mods for one printer</h2><dl class="facts wide">${brands.map(([b, l]) => `<div class="fact"><dt>${esc(b.name)}</dt><dd>${l.map((m) => `<a href="${BASE}${m.key}/#mods">${esc(m.name)}</a> (${count.get(m.key)})`).join(', ')}</dd></div>`).join('')}</dl></section>${groups.map((g) => `<section id="${g}"><h2>${esc(name(g))}</h2>${modList(general.filter((x) => x.group === g), { mods: general })}</section>`).join('')}` });
+}
 // ---- Community builds: printers somebody designed and built. They are not machines, so no timeline, brand or count has them.
 const buildsFrom = (key) => BUILDS.filter((b) => b.based_on.some((x) => x.machine === key));
 const buildList = (list) => `<ul class="guides">${list.map((b) => `<li><a href="${BASE}community/${b.id}/"><b>${esc(b.name)}</b></a><span>${esc(b.designer)}, ${b.year}. ${esc(b.summary)}</span></li>`).join('')}</ul>`;
@@ -704,7 +728,7 @@ fs.cpSync(path.join(here, 'static'), out, { recursive: true });
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); await guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
+compare(); files(); mods(); await guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);
