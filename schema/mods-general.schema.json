@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printermuseum.xyz/schema/mods-general.schema.json",
+  "title": "Mods that fit many printers (mods/general.yaml)",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "common.schema.json#/$defs/modLink",
+    "unevaluatedProperties": false,
+    "required": [
+      "group"
+    ],
+    "properties": {
+      "group": {
+        "description": "What it changes.",
+        "oneOf": [
+          {
+            "const": "toolheads",
+            "description": "Extruders, hot ends, fan ducts, probes."
+          },
+          {
+            "const": "motion",
+            "description": "Frame, axes, belts, screws, couplings."
+          },
+          {
+            "const": "multi-material",
+            "description": "Filament changers and filament boxes."
+          },
+          {
+            "const": "electronics",
+            "description": "Boards, drivers, screens, sensors, lights."
+          },
+          {
+            "const": "firmware",
+            "description": "Marlin, Klipper, bootloaders, systems for a printer's computer."
+          },
+          {
+            "const": "remote",
+            "description": "Monitoring, web interfaces, cameras, notifications, OctoPrint, home automation."
+          },
+          {
+            "const": "slicing",
+            "description": "Slicers, profiles, G-code tools."
+          },
+          {
+            "const": "accessories",
+            "description": "Enclosures, spool holders, cases, gauges, tools."
+          }
+        ]
+      },
+      "machines": {
+        "description": "Printers in the archive that the author names. Their pages show the mod too.",
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+        }
+      }
+    }
+  }
+}

@@ -197,3 +197,17 @@ test('mod links: a mod is written up or a link, never both, and based_on leads s
   assert.match(run({ ...link, based_on: [{ name: 'No address' }] }), /based_on/);
   assert.match(run({ ...link, checked: undefined }), /checked/);
 });
+
+test('general mods: a group, printers that exist, and no address that a printer already lists', () => {
+  const brands = printrbot();
+  const mod = brands[0].machines.find((x) => x.id === 'simple-pro').mods.find((x) => x.data.links?.length).data;
+  const x = { id: 'a-tool', title: 'A tool', author: 'someone', url: 'https://example.com/a', type: 'software', group: 'slicing', summary: 'One line.', checked: '2026-12-27' };
+  const run = (...generalMods) => validate({ brands, generalMods, checkFiles: false }).errors.filter((e) => /general/.test(e.file)).map((e) => e.msg).join('\n');
+  assert.equal(run({ ...x, machines: ['printrbot/play'] }), '');
+  assert.match(run({ ...x, group: undefined }), /group/);
+  assert.match(run({ ...x, group: 'other' }), /group/);
+  assert.match(run({ ...x, colour: 'red' }), /unevaluated/);
+  assert.match(run({ ...x, machines: ['printrbot/nothing'] }), /not in the archive/);
+  assert.match(run({ ...x, url: mod.links[0].url }), /not both/);
+  assert.match(run(x, { ...x, id: 'b-tool' }), /already in this list/);
+});

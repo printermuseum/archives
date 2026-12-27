@@ -50,6 +50,9 @@ There are two ways to list a mod, and one mod is only ever in one of them:
 - **Written up** in `mods/<id>.yaml`: what it needs, the steps, and how to go back to stock. When you write up a link, keep its
   `id` and take it out of `mod-links.yaml`.
 
+A mod that fits many printers (a toolhead, a Klipper add-on, a slicer script) goes in `mods/general.yaml`, in the same format plus a
+`group`; the groups are in `schema/mods-general.schema.json`. `machines` names printers only where the author does.
+
 `based_on` says what a mod was made from, so people get credit for the work others built on. Give a name and one of `mod` (another
 mod or link of this machine), `machine` (a printer in the archive) or `url`. Add it only where the author says so. Write a
 `licence` only as the page states it. Your own mod counts: publish it anywhere public, then link it here.
