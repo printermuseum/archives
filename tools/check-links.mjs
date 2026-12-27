@@ -3,7 +3,7 @@
 // --strict. A dead source should get an archived_url (web.archive.org) rather than be deleted.
 //   node tools/check-links.mjs [--strict] [--json out.json]
 import fs from 'node:fs';
-import { loadAll, rel } from './lib/data.mjs';
+import { loadAll, loadGeneralMods, rel } from './lib/data.mjs';
 
 const urls = new Map(); // url -> [where]
 const add = (url, where) => {
@@ -30,6 +30,8 @@ for (const b of loadAll()) {
     if (m.modLinks) scan(m.modLinks.data, rel(m.modLinks.file));
   }
 }
+
+scan(loadGeneralMods(), 'mods/general.yaml');
 
 async function check(url) {
   for (const method of ['HEAD', 'GET']) {

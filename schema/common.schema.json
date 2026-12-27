@@ -241,14 +241,42 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "mod": { "$ref": "#/$defs/slug" },
-          "machine": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
-          "url": { "$ref": "#/$defs/url" }
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mod": {
+            "$ref": "#/$defs/slug"
+          },
+          "machine": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          },
+          "url": {
+            "$ref": "#/$defs/url"
+          }
         },
-        "oneOf": [{ "required": ["mod"] }, { "required": ["machine"] }, { "required": ["url"] }]
+        "oneOf": [
+          {
+            "required": [
+              "mod"
+            ]
+          },
+          {
+            "required": [
+              "machine"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ]
       }
     },
     "credit": {
@@ -287,6 +315,64 @@
         "note": {
           "type": "string",
           "description": "What was measured, and anything that did not match."
+        }
+      }
+    },
+    "modLink": {
+      "description": "One mod that we link to.",
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "author",
+        "url",
+        "type",
+        "summary",
+        "checked"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "$ref": "#/$defs/credit"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "archive_url": {
+          "$ref": "#/$defs/url",
+          "description": "A saved copy of the page."
+        },
+        "type": {
+          "enum": [
+            "hardware",
+            "firmware",
+            "software"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[^\\n]*$",
+          "description": "One line, in your own words."
+        },
+        "based_on": {
+          "$ref": "#/$defs/basedOn"
+        },
+        "licence": {
+          "type": "string",
+          "description": "Only as the page states it."
+        },
+        "checked": {
+          "type": "string",
+          "format": "date",
+          "description": "The day someone last opened the page."
         }
       }
     }

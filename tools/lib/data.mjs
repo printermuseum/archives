@@ -78,6 +78,10 @@ export function loadCommunity() {
   return readYamlDir(COMMUNITY_DIR).map((x) => ({ ...x, id: path.basename(x.file).replace(/\.ya?ml$/, ''), dir: COMMUNITY_DIR }));
 }
 
+/** Mods that fit many printers, links only. */
+export const GENERAL_MODS_FILE = path.join(ROOT, 'mods', 'general.yaml');
+export const loadGeneralMods = () => (fs.existsSync(GENERAL_MODS_FILE) ? readYaml(GENERAL_MODS_FILE) || [] : []);
+
 /** The how-to guides in guides/: facts at the top between --- lines, the text in Markdown under them. */
 export function loadGuides() {
   const dir = path.join(ROOT, 'guides');
