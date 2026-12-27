@@ -179,6 +179,8 @@ test('unofficial CAD is an error until it has been checked', () => {
 
 test('mod links: a mod is written up or a link, never both, and based_on leads somewhere', () => {
   const brands = printrbot();
+  // Only one brand is loaded here, so the real lists would point at printers it can't see.
+  for (const x of brands[0].machines) x.modLinks = null;
   const m = brands[0].machines.find((x) => x.id === 'simple-pro');
   const link = { id: 'a-link', title: 'A link', author: 'someone', url: 'https://example.com/a', type: 'hardware', summary: 'One line.', checked: '2026-12-27' };
   const run = (...data) => {
