@@ -47,7 +47,7 @@ for (const m of hi.machines) {
   for (const k of ['released', 'discontinued', 'price', 'summary', 'kinematics', 'frame']) if (!same(a[k], b[k])) rows.push(`| ${m.full_name} | ${k} | ${show(a[k])} | ${show(b[k])} |`);
   for (const k of ['files', 'mods', 'mod_links', 'sources', 'photos']) {
     const n = (x) => (x[k] || []).length;
-    if (!same(a[k], b[k])) rows.push(`| ${m.full_name} | ${k} | ${n(a)} | ${n(b)}${n(a) === n(b) ? ' (edited)' : ''} |`);
+    if (!same(a[k] || [], b[k] || [])) rows.push(`| ${m.full_name} | ${k} | ${n(a)} | ${n(b)}${n(a) === n(b) ? ' (edited)' : ''} |`);
   }
   if (a.health.score !== b.health.score) rows.push(`| ${m.full_name} | page health | ${a.health.score} | ${b.health.score} |`);
 }
