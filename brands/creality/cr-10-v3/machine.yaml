@@ -1,0 +1,128 @@
+id: cr-10-v3
+brand: creality
+name: CR-10 V3
+tagline: The CR-10 V2 with a direct-drive Titan extruder
+summary: The third version of the CR-10, with an E3D Titan extruder directly over the hot end in place of the Bowden
+  tube of the V2. It has two Z motors, quiet TMC2208 drivers, a filament sensor and a 24 V supply.
+released:
+  value: 2020
+  display: '2020'
+  confidence: sourced
+  sources:
+  - store-v3
+  note: On Creality's store by May 2020, sold as the 2020 version, with shipping promised for June.
+price:
+  value: 529
+  display: US$529, Creality store, May 2020
+  unit: USD
+  confidence: sourced
+  sources:
+  - store-v3
+predecessor: cr-10-v2
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion
+key_facts:
+- value: 300 × 300 × 400
+  label: build volume, mm
+- value: Titan
+  label: direct-drive extruder
+- value: 24 V
+  label: power
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - jake-v3
+    - klipper-v3
+  bed:
+    value: Carborundum glass plate, heated
+    confidence: sourced
+    sources:
+    - jake-v3
+  bed_levelling:
+    value: Manual; BLTouch sold as an option
+    confidence: sourced
+    sources:
+    - jake-v3
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-v3
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-v3
+  extruder:
+    value: E3D Titan, direct drive
+    confidence: sourced
+    sources:
+    - store-v3
+    - jake-v3
+  layer_height:
+    value: From 0.1 mm
+    confidence: sourced
+    sources:
+    - jake-v3
+  max_hotend_temp:
+    confidence: needs-source
+    note: No rated figure on the pages read.
+  max_bed_temp:
+    confidence: needs-source
+    note: No rated figure on the pages read.
+electronics:
+  mainboard:
+    value: Creality 3D v2.5.2 (ATmega2560)
+    confidence: sourced
+    sources:
+    - klipper-v3
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+    - store-v3
+    - jake-v3
+    - creality-v3-blog
+  psu:
+    value: 24 V 350 W Mean Well
+    confidence: sourced
+    sources:
+    - store-v3
+model:
+  status: wanted
+sources:
+- id: store-v3
+  title: 'Creality3D Store: CR-10 V3 (archived May 2020)'
+  url: https://web.archive.org/web/20200528032942/https://www.creality3dofficial.com/products/creality-cr-10-v3-3d-printer-with-genuine-e3d-direct-drive-extruder-2020-latest-version
+  kind: manufacturer
+  date: '2020-05-28'
+  note: Read 2026-12-27.
+- id: jake-v3
+  title: '3DJake: Creality CR-10 V3'
+  url: https://www.3djake.com/creality-3d-printers-spare-parts/cr-10-v3
+  kind: listing
+  note: Read 2026-12-27.
+- id: creality-v3-blog
+  title: 'Creality blog: CR-10, CR-10 V2 and CR-10 V3 compared'
+  url: https://www.creality.com/blog/creality-cr-10-vs-cr-10-v2-vs-cr-10-v3-3d-printer-what-are-the-differences
+  kind: manufacturer
+  date: '2020-08-24'
+  note: Read 2026-12-27.
+- id: klipper-v3
+  title: 'Klipper: printer-creality-cr10-v3-2020.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-cr10-v3-2020.cfg
+  kind: source-code
+  note: Read 2026-12-27.

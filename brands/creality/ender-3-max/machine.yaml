@@ -1,0 +1,133 @@
+id: ender-3-max
+brand: creality
+name: Ender-3 Max
+aliases:
+- Ender 3 Max
+tagline: A larger Ender 3
+summary: A bigger Ender 3 with a 300 × 300 × 340 mm build volume, a glass plate, a metal Bowden extruder and two
+  part-cooling blowers. The Ender 3 Max Neo is a later model with its own page.
+released:
+  value: 2020
+  display: '2020'
+  confidence: sourced
+  sources:
+  - wiki-creality
+  - store-e3max
+price:
+  value: 329
+  display: US$329, Creality store, December 2020
+  unit: USD
+  confidence: sourced
+  sources:
+  - store-e3max
+kinematics: cartesian-bed-y
+frame: Aluminium V-slot extrusion
+key_facts:
+- value: 300 × 300 × 340
+  label: build volume, mm
+- value: Glass
+  label: build plate
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 340
+    display: 300 × 300 × 340 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - store-e3max
+    - jake-e3max
+    - klipper-e3max
+  bed:
+    value: Carborundum glass plate, heated
+    confidence: sourced
+    sources:
+    - store-e3max
+    - jake-e3max
+  bed_levelling:
+    value: Manual; BLTouch sold as an option
+    confidence: sourced
+    sources:
+    - jake-e3max
+    - klipper-e3max
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-e3max
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-e3max
+  extruder:
+    value: All-metal Bowden
+    confidence: sourced
+    sources:
+    - store-e3max
+  max_hotend_temp:
+    confidence: needs-source
+    note: No rated figure on the pages read.
+  max_bed_temp:
+    confidence: needs-source
+    note: No rated figure on the pages read.
+electronics:
+  mainboard:
+    value: Creality 4.2.2 (32-bit, STM32F103)
+    confidence: sourced
+    sources:
+    - marlin-e3max
+    - klipper-e3max
+    note: The Marlin example names the machine Ender-3 Max 4.2.2; the revision fitted may vary.
+  drivers:
+    value: TMC2208 on X and Y
+    confidence: sourced
+    sources:
+    - store-e3max
+  display:
+    value: 3.5 inch LCD
+    confidence: sourced
+    sources:
+    - jake-e3max
+  psu:
+    value: Mean Well
+    confidence: sourced
+    sources:
+    - jake-e3max
+model:
+  status: wanted
+sources:
+- id: wiki-creality
+  title: 'Wikipedia: Creality'
+  url: https://en.wikipedia.org/wiki/Creality
+  kind: community
+  note: Model years. Read 2026-12-27.
+- id: store-e3max
+  title: 'Creality3D Store: Ender-3 Max (archived 2020)'
+  url: https://web.archive.org/web/20201214173141/https://www.creality3dofficial.com/products/ender-3-max-3d-printer
+  kind: manufacturer
+  date: '2020-12-14'
+  note: Read 2026-12-27.
+- id: jake-e3max
+  title: '3DJake: Creality Ender 3 Max'
+  url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-3-max
+  kind: listing
+  note: Read 2026-12-27.
+- id: klipper-e3max
+  title: 'Klipper: printer-creality-ender3max-2021.cfg'
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-ender3max-2021.cfg
+  kind: source-code
+  note: Read 2026-12-27.
+- id: marlin-e3max
+  title: 'Marlin: Creality Ender-3 Max Configuration.h'
+  url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Creality/Ender-3%20Max/Configuration.h
+  kind: source-code
+  note: Read 2026-12-27.

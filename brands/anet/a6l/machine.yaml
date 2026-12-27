@@ -1,0 +1,142 @@
+id: a6l
+brand: anet
+name: A6L
+aliases:
+- A6-L
+- Anet A6-L
+tagline: The A6 with a levelling probe and a text screen
+summary: A version of the Anet A6 acrylic kit sold with an inductive levelling probe. It has a 2004 text screen
+  like the A8 in place of the A6 graphic screen.
+built_on:
+  relation: derived
+  name: Anet A6
+  machine: anet/a6
+  note: An owner describes it as partly A6 and partly A8.
+  sources:
+  - gh-a6l-harakiwi
+released:
+  confidence: needs-source
+  note: No launch date was found.
+kinematics: cartesian-bed-y
+frame: Acrylic plates
+key_facts:
+- value: 220 × 220 × 250
+  label: build volume, mm
+- value: SN04-N
+  label: inductive probe
+- value: 9 kg
+  label: weight
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - bg-a6l
+  bed:
+    value: Heated aluminium plate
+    confidence: sourced
+    sources:
+    - bg-a6l
+  bed_levelling:
+    value: Inductive probe (ROKO SN04-N)
+    confidence: sourced
+    sources:
+    - gh-a6l-harakiwi
+    - bg-a6l
+    note: The probe needs a metal plate.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - bg-a6l
+    note: 0.2, 0.3 and 0.5 mm were options.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - bg-a6l
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - bg-a6l
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - bg-a6l
+  max_speed:
+    value: 100
+    display: 100 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - bg-a6l
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+    - bg-a6l
+  weight:
+    value: 9
+    display: 9 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - bg-a6l
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+    - bg-a6l
+electronics:
+  display:
+    value: 2004 text LCD with five buttons
+    confidence: sourced
+    sources:
+    - gh-a6l-harakiwi
+    - bg-a6l
+  psu:
+    value: 12 V, 20 A
+    confidence: sourced
+    sources:
+    - bg-a6l
+  probe:
+    value: ROKO SN04-N induction sensor
+    confidence: sourced
+    sources:
+    - gh-a6l-harakiwi
+electronics_note: The author of one A6-L Marlin configuration says the stock firmware had no thermal runaway protection.
+model:
+  status: wanted
+sources:
+- id: bg-a6l
+  title: 'Banggood: Anet A6-L kit with auto leveling (archived 2021)'
+  url: https://web.archive.org/web/20210507045939/https://www.banggood.com/Anet-A6-L-DIY-3D-Printer-Kit-With-Auto-Leveling-220+220+250mm-Printing-Size-1_75mm-0_4mm-Nozzle-p-1209606.html
+  kind: listing
+  note: Read 2026-12-27.
+- id: gh-a6l-harakiwi
+  title: harakiwi1/Anet-A6L-with-Marlin-2.0
+  url: https://github.com/harakiwi1/Anet-A6L-with-Marlin-2.0
+  kind: community
+  note: Read 2026-12-27.
+- id: gh-a6l-chandler
+  title: matthew-chandler/marlin-anet-a6l-config
+  url: https://github.com/matthew-chandler/marlin-anet-a6l-config
+  kind: community
+  note: Read 2026-12-27.
