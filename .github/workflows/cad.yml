@@ -19,7 +19,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .cache/cad
-          key: cad-${{ hashFiles('brands/**/model/*.sc') }}
+          key: cad-${{ hashFiles('brands/**/model/*.sc', 'tools/render-cad.mjs', '.github/actions/solidcraft-cli/action.yml') }}
           restore-keys: cad-
       - name: Measure the changed CAD
         env:

@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import sharp from 'sharp';
 import { loadAll } from './lib/data.mjs';
 
 const cli = process.env.SOLIDCRAFT_CLI || 'solidcraft-cli';
@@ -24,6 +25,9 @@ fs.mkdirSync(CACHE, { recursive: true });
 const CLEAN = JSON.stringify([{ command: 'browser.visibility', params: { visible: false, folder: 'routes' } }]);
 const clean = path.join(CACHE, 'parts-only.json');
 fs.writeFileSync(clean, CLEAN);
+// Drawn at twice the size, then reduced: at the final size the lines of a fine thread run together into a black rod.
+const SIZE = [1600, 1100];
+const LOOK = ['--width', String(SIZE[0] * 2), '--height', String(SIZE[1] * 2), '--no-grid', '--no-axes', '--transparent', '--threads'];
 const version = execFileSync(cli, ['--version'], { encoding: 'utf8' });
 const used = new Set(['parts-only.json']);
 let n = 0;
@@ -35,13 +39,16 @@ for (const b of loadAll()) {
     for (const v of m.data.model?.versions || []) {
       const sc = path.join(m.dir, v.file);
       const base = sc.replace(/\.sc$/, '');
-      // A whole printer takes minutes to render, so results are kept by content: the .sc file and the CLI version.
-      const key = crypto.createHash('sha256').update(version).update(CLEAN).update(fs.readFileSync(sc)).update(v.camera ? JSON.stringify(v.camera) : '').digest('hex');
+      // A whole printer takes minutes to render, so results are kept by content: the .sc file, the CLI version and the look.
+      const key = crypto.createHash('sha256').update(version).update(CLEAN).update(LOOK.join(' ')).update(fs.readFileSync(sc)).update(v.camera ? JSON.stringify(v.camera) : '').digest('hex');
       const kept = (ext) => path.join(CACHE, `${key}.${ext}`);
       used.add(`${key}.png`).add(`${key}.step`);
       try {
         if (!['png', 'step'].every((ext) => fs.existsSync(kept(ext)))) {
-          execFileSync(cli, ['snapshot', clean, '--in', sc, '--out', `${base}.png`, ...(v.camera ? ['--camera', JSON.stringify(v.camera)] : ['--view', 'iso']), '--width', '1600', '--height', '1100', '--no-grid', '--no-axes', '--transparent'], { stdio: ['ignore', 'ignore', 'inherit'] });
+          const big = path.join(CACHE, 'big.png');
+          execFileSync(cli, ['snapshot', clean, '--in', sc, '--out', big, ...(v.camera ? ['--camera', JSON.stringify(v.camera)] : ['--view', 'iso']), ...LOOK], { stdio: ['ignore', 'ignore', 'inherit'] });
+          await sharp(big).resize(...SIZE).png().toFile(`${base}.png`);
+          fs.rmSync(big);
           execFileSync(cli, ['run', '--in', sc, '--out', `${base}.step`, '--quiet'], { stdio: 'inherit' });
           for (const ext of ['png', 'step']) fs.copyFileSync(`${base}.${ext}`, kept(ext));
           n++;
