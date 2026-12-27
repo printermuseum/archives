@@ -41,20 +41,34 @@ specs:
     sources:
       - d1-page
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
+    value: Heated carborundum glass plate
+    confidence: sourced
+    sources:
+    - jake-spec
   bed_levelling:
     confidence: needs-source
     note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-config
+    note: Diameter in the Klipper configuration for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-config
+    note: Diameter in the Klipper configuration for this model.
   extruder:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
+    value: All-metal direct drive
+    confidence: sourced
+    sources:
+    - jake-spec
   max_hotend_temp:
     confidence: needs-source
     note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
@@ -71,12 +85,17 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
+    value: SD card and Micro-USB
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D1; creality.com: Sermoon D1.'
+    value: Creality Rev. 4.3.1
+    confidence: sourced
+    sources:
+    - klipper-config
+    note: Board revision named in the Sermoon D1 pin map.
   motion:
     value: Two Z axes
     confidence: sourced
@@ -96,3 +115,15 @@ sources:
     url: https://www.creality.com/products/sermoon-d1-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: klipper-config
+    title: Klipper — printer-creality-sermoonD1-2021.cfg
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-sermoonD1-2021.cfg
+    kind: source-code
+    date: '2026-12-22'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Sermoon D1
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/sermoon-d1
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

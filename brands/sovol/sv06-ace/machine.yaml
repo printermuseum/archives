@@ -33,8 +33,12 @@ flags:
   open_hardware_note: Sovol says the printer is open source. Its GitHub repository names no licence.
 specs:
   build_volume:
-    confidence: needs-source
-    note: The review gives the bed as 220 × 220 mm. The height was not on the pages read.
+    value: {"x": 220, "y": 220, "z": 250}
+    display: "220 × 220 × 250 mm"
+    unit: mm
+    confidence: sourced
+    sources: [toms-ace, orca-machine]
+    note: "Printable area and height in OrcaSlicer."
   bed:
     value: Heated
     confidence: sourced
@@ -54,9 +58,12 @@ specs:
     sources:
       - ace-page
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE; Tom''s Hardware: Sovol
-      SV06 ACE review; Sovol: list of repositories on GitHub.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's printer.cfg firmware file."
   extruder:
     value: Direct drive, planetary gears, 1:7.5
     confidence: sourced
@@ -86,13 +93,15 @@ specs:
       - ace-page
     note: Sovol suggests 250 to 300 mm/s.
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE; Tom''s Hardware: Sovol
-      SV06 ACE review; Sovol: list of repositories on GitHub.'
+    value: 9
+    display: "9 kg"
+    unit: kg
+    confidence: sourced
+    sources: [toms-ace]
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE; Tom''s Hardware: Sovol
-      SV06 ACE review; Sovol: list of repositories on GitHub.'
+    value: "497 × 388 × 611 mm"
+    confidence: sourced
+    sources: [toms-ace]
   connectivity:
     value: Wi-Fi (2.4 GHz)
     confidence: sourced
@@ -100,9 +109,10 @@ specs:
       - ace-page
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE; Tom''s Hardware: Sovol
-      SV06 ACE review; Sovol: list of repositories on GitHub.'
+    value: "Sovol RG-4Z V1.1"
+    confidence: sourced
+    sources: [board-layout]
+    note: "Sovol gives the name in the board drawing file name."
   display:
     value: 4.3 in touchscreen
     confidence: sourced
@@ -138,6 +148,24 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: orca-machine
+    title: "OrcaSlicer, Sovol SV06 ACE 0.4 mm printer profile"
+    url: "https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Sovol/machine/Sovol%20SV06%20ACE%200.4%20nozzle.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. See printable_area and printable_height."
+  - id: board-layout
+    title: "Sovol SV06 ACE, RG-4Z V1.1 board dimensions and pin assignments"
+    url: "https://raw.githubusercontent.com/Sovol3d/SV06-ACE/b8b1275a258dddbeda2ec964e4beb953ce1d6583/Motherboard/Sovol%20RG-4Z%20V1.1%20SIZE.pdf"
+    kind: manufacturer
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date."
+  - id: stock-config
+    title: "Sovol SV06 ACE firmware settings, printer.cfg"
+    url: "https://raw.githubusercontent.com/Sovol3d/SV06-ACE/b8b1275a258dddbeda2ec964e4beb953ce1d6583/sovol/printer_data/config/printer.cfg"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The extruder section gives the nozzle and filament diameters."
   - id: ace-page
     title: 'Sovol: SV06 ACE shop page, with a table of the SV06 and SV06 ACE (archived)'
     url: https://web.archive.org/web/20241105055924/https://sovol3d.com/products/sovol-sv06-ace
@@ -149,7 +177,7 @@ sources:
     url: https://www.tomshardware.com/3d-printing/sovol-sv06-ace-review
     kind: review
     date: '2024-12-13'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.
   - id: github
     title: 'Sovol: list of repositories on GitHub'
     url: https://github.com/Sovol3d

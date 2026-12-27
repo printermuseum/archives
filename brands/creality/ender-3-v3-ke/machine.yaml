@@ -64,8 +64,13 @@ specs:
     sources:
       - toms-v3ke
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: Ender 3 V3 KE review; creality.com: Ender-3 V3 KE.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-config
+    note: Diameter in the extruder settings of Creality’s printer.cfg for this model.
   extruder:
     value: Direct drive (Sprite)
     confidence: sourced
@@ -86,8 +91,13 @@ specs:
       - toms-v3ke
       - v3ke-page
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: Ender 3 V3 KE review; creality.com: Ender-3 V3 KE.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: Recommended upper limit in the specification table.
   max_speed:
     value: 500
     display: 500 mm/s
@@ -116,8 +126,11 @@ specs:
       - toms-v3ke
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: Ender 3 V3 KE review; creality.com: Ender-3 V3 KE.'
+    value: Creality CR4NS200323C10
+    confidence: sourced
+    sources:
+    - creality-config
+    note: The configuration lists this version for the main MCU.
   display:
     value: 4.3 in touchscreen
     confidence: sourced
@@ -167,3 +180,15 @@ sources:
     url: https://www.creality.com/products/creality-ender-3-v3-ke
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: creality-config
+    title: Creality — F005 printer.cfg
+    url: https://github.com/CrealityOfficial/Ender-3_V3_KE_Klipper/blob/a63fb1a71672b91b505e0bda68fae2ede49f1168/config/F005/printer.cfg
+    kind: source-code
+    date: '2024-01-09'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Ender 3 V3 KE
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-3-v3-ke
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

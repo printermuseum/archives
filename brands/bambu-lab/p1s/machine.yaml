@@ -14,8 +14,13 @@ released:
   confidence: sourced
   sources: [wiki]
 price:
-  confidence: needs-source
-  note: Not on Bambu Lab's P1 page or wiki, and the shop page could not be read.
+  value: 699
+  display: US$699 in July and August 2023
+  unit: USD
+  confidence: sourced
+  sources:
+  - toms-p1s
+  - toms-m5c-price
 kinematics: corexy
 kinematics_note: Two fixed motors move the head. Three linked screws lift the bed.
 frame: Closed, with plastic side panels, a metal back and a glass door and lid
@@ -52,9 +57,13 @@ specs:
     sources: [p1-intro, p1-page]
     note: Three knobs under the bed are there for setting it by hand if needed.
   nozzle:
-    confidence: needs-source
-    note: >-
-      The P1 pages read say the fibre-ready nozzle is an extra, but not which size the printer comes with.
+    value: 0.4
+    display: 0.4 mm stainless steel
+    unit: mm
+    confidence: sourced
+    sources:
+    - toms-p1s
+    - li3d
   extruder:
     value: Direct drive
     confidence: sourced
@@ -65,8 +74,12 @@ specs:
     confidence: sourced
     sources: [p1-intro, p1-page]
   max_hotend_temp:
-    confidence: needs-source
-    note: Not on the P1 pages read. The P1P is listed at 300 °C.
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - toms-p1s
   max_bed_temp:
     value: 100
     display: 100 °C
@@ -157,3 +170,21 @@ sources:
     kind: manufacturer
     date: '2026-12-24'
     note: Read 2026-12-24.
+  - id: toms-m5c-price
+    title: Tom’s Hardware — AnkerMake M5C review, comparison with the P1S
+    url: https://www.tomshardware.com/reviews/ankermake-m5c
+    kind: review
+    date: '2023-08-21'
+    note: Read 2026-12-26.
+  - id: toms-p1s
+    title: 'Tom’s Hardware — Bambu Lab P1S Review: A New Standard for 3D Printing'
+    url: https://www.tomshardware.com/reviews/bambu-lab-p1s
+    kind: review
+    date: '2023-07-23'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Bambu Lab P1S
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/bambu-lab/p1s/
+    kind: listing
+    date: '2023-07-13'
+    note: Read 2026-12-26.

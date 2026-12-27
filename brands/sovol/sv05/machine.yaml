@@ -54,8 +54,12 @@ specs:
     sources:
       - sv05-page
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV05 shop page; Sovol: list of repositories on GitHub.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's Marlin firmware file."
   extruder:
     value: Direct drive, metal
     confidence: sourced
@@ -103,10 +107,16 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV05 shop page; Sovol: list of repositories on GitHub.'
+    note: "Sovol’s SV05 Configuration.h uses the Creality V4 pin layout. It does not confirm a board revision."
 model:
   status: wanted
 sources:
+  - id: stock-config
+    title: "Sovol SV05 firmware settings, Configuration.h"
+    url: "https://raw.githubusercontent.com/Sovol3d/SV05-Source-Code/58970c7587b7bd9b034f5155346e1959f2a12d9b/Marlin/Configuration.h"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. Marlin uses DEFAULT_NOMINAL_FILAMENT_DIA for the filament diameter."
   - id: sv05-page
     title: 'Sovol: SV05 shop page (archived)'
     url: https://web.archive.org/web/20220810183201/https://sovol3d.com/products/sv05-cubic-structure-direct-drive-3d-printer-220-220-300mm-auto-leveling

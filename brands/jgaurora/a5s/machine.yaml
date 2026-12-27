@@ -61,11 +61,19 @@ specs:
     sources:
       - a5s-shop
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: JGAurora Wiki (unofficial): A5S and A1; jgmaker3d.com: A5S.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-extruder]
+    note: "From the Cura profile shared by the A5 and A5S."
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: JGAurora Wiki (unofficial): A5S and A1; jgmaker3d.com: A5S.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-extruder]
+    note: "From the Cura profile shared by the A5 and A5S."
   extruder:
     value: Bowden
     confidence: sourced
@@ -119,6 +127,18 @@ electronics:
 model:
   status: wanted
 sources:
+  - id: cura-extruder
+    title: "UltiMaker Cura, JGAurora A5 and A5S extruder"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/extruders/jgaurora_a5_extruder_0.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. These are the nozzle and filament defaults for this model."
+  - id: cura-machine
+    title: "UltiMaker Cura, JGAurora A5 and A5S printer definition"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/definitions/jgaurora_a5.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The printer definition links the extruder profile."
   - id: wiki-a5s
     title: 'JGAurora Wiki (unofficial): A5S and A1 (archived)'
     url: https://web.archive.org/web/20200811105153/https://jgaurorawiki.com/a5s

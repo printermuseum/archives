@@ -51,13 +51,21 @@ specs:
       - 3dpi-neo
       - fab-e3
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    note: Creality Print lists one nozzle size for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    note: Creality specifies this diameter in its Ender-3 Max Neo PLA profile.
   extruder:
     value: Bowden, all metal
     confidence: sourced
@@ -129,3 +137,15 @@ sources:
     kind: review
     date: '2022-08-30'
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Generic PLA @Creality Ender-3 Max Neo 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Generic%20PLA%20%40Creality%20Ender-3%20Max%20Neo%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: cp-machine
+    title: Creality Print — Creality Ender-3 Max Neo_model
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/machine/Creality%20Ender-3%20Max%20Neo_model.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.

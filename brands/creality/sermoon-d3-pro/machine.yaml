@@ -6,7 +6,8 @@ summary: The D3 with two hot ends that share one extruder, so it can print suppo
   out of the way. The chamber heats to 60 °C and has a HEPA filter.
 released:
   confidence: needs-source
-  note: Not on the page read, which has no date.
+  note: The maker’s page and slicer profile give no launch date or board model. Checked creality.com, 3DJake,
+    OrcaSlicer, Creality Print on 2026-12-26.
 price:
   value: 2999
   display: US$2,999
@@ -30,8 +31,16 @@ flags:
   open_hardware_note: Creality's GitHub pages were not searched for this model.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3 Pro.'
+    value:
+      x: 290
+      y: 220
+      z: 300
+    display: 290 × 220 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    note: Printable area and height in Creality Print.
   bed:
     value: Heated, coated plate that bends
     confidence: sourced
@@ -43,11 +52,21 @@ specs:
     sources:
       - d3pro-page
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3 Pro.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    note: Creality Print lists one nozzle size for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3 Pro.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    note: Creality specifies this diameter in its Sermoon D3 Pro PLA profile.
   extruder:
     value: One extruder for two hot ends
     confidence: sourced
@@ -61,8 +80,12 @@ specs:
     sources:
       - d3pro-page
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3 Pro.'
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     value: 300
     display: 300 mm/s
@@ -71,18 +94,29 @@ specs:
     sources:
       - d3pro-page
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3 Pro.'
+    value: 43
+    display: 43 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - jake-spec
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3 Pro.'
+    value: 553 × 578 × 656 mm
+    confidence: sourced
+    sources:
+    - jake-spec
   connectivity:
-    confidence: needs-source
-    note: Not on the page read. It says that many printers can be run over the local network.
+    value: Wi-Fi, USB and Ethernet
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3 Pro.'
+    value: 32-bit silent board
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: The comparison table does not name the board model.
   probe:
     value: Pressure sensor in the print head
     confidence: sourced
@@ -96,3 +130,21 @@ sources:
     url: https://www.creality.com/products/sermoon-d3-pro-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality Sermoon D3 Pro 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20Sermoon%20D3%20Pro%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: cp-machine
+    title: Creality Print — Creality Sermoon D3 Pro 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/machine/Creality%20Sermoon%20D3%20Pro%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Sermoon D3 Pro
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/sermoon-d3-pro
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

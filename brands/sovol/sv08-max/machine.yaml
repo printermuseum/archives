@@ -70,9 +70,12 @@ specs:
       - toms-sv08m
     note: Hardened steel.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Sovol SV08 Max review; Sovol: SV08 Max shop page; Sovol: list of repositories
-      on GitHub.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's printer.cfg firmware file."
   extruder:
     value: Direct drive, with a second feeder for the long tube
     confidence: sourced
@@ -142,6 +145,12 @@ electronics_note: With the case on, the height in the printer's settings must be
 model:
   status: wanted
 sources:
+  - id: stock-config
+    title: "Sovol SV08 Max firmware settings, printer.cfg"
+    url: "https://raw.githubusercontent.com/Sovol3d/SV08MAX/68c28ea4ef5a81279d69c0e7d3b6433f0945192b/home/sovol/printer_data/config/printer.cfg"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The extruder section gives the nozzle and filament diameters."
   - id: toms-sv08m
     title: 'Tom''s Hardware: Sovol SV08 Max review'
     url: https://www.tomshardware.com/3d-printing/sovol-sv08-max-review

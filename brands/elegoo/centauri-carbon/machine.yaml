@@ -65,9 +65,16 @@ specs:
     note: Tom's Hardware describes a brass nozzle with a hardened steel one as an extra. Fabbaloo says the hardened nozzle
       is included.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Elegoo Centauri Carbon review; Fabbaloo: the US$199 Centauri; Fabbaloo:
-      Elegoo publishes the Centauri Carbon firmware.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    - elegoo-pla-2
+    - elegoo-pla-3
+    - elegoo-pla-4
+    note: The model’s PLA profile inherits the diameter from Elegoo’s common filament settings.
   extruder:
     value: Direct drive
     confidence: sourced
@@ -81,9 +88,12 @@ specs:
     sources:
       - cc-toms
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Elegoo Centauri Carbon review; Fabbaloo: the US$199 Centauri; Fabbaloo:
-      Elegoo publishes the Centauri Carbon firmware.'
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     value: 500
     display: 500 mm/s
@@ -111,8 +121,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Elegoo Centauri Carbon review; Fabbaloo: the US$199 Centauri; Fabbaloo:
-      Elegoo publishes the Centauri Carbon firmware.'
+    note: Checked Tom’s Hardware, 3DJake, ElegooSlicer on 2026-12-26.
   display:
     value: 4.3 in colour touchscreen
     confidence: sourced
@@ -146,3 +155,33 @@ sources:
     kind: review
     date: '2025-09-30'
     note: Read 2026-12-24.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Elegoo PLA @ECC
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/ECC/Elegoo%20PLA%20%40ECC.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-2
+    title: ElegooSlicer — Elegoo PLA @base
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/BASE/Elegoo%20PLA%20%40base.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-3
+    title: ElegooSlicer — fdm_filament_pla
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/fdm_filament_pla.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-4
+    title: ElegooSlicer — fdm_filament_common
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/fdm_filament_common.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Elegoo Centauri Carbon
+    url: https://www.3djake.com/elegoo/centauri-carbon
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

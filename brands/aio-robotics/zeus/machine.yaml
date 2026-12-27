@@ -38,9 +38,15 @@ flags:
     not need it.
 specs:
   build_volume:
-    confidence: needs-source
-    note: Looked at two articles in 3D Printing Industry and the review by Tom’s 3D. Two archived pages of the maker
-      were empty.
+    value:
+      x: 204
+      y: 153
+      z: 145
+    display: 204 × 153 × 145 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - li3d
   bed:
     value: Smoked glass turntable, not heated; needs glue stick
     confidence: sourced
@@ -54,9 +60,12 @@ specs:
       - toms
       - 3dpi-review
   nozzle:
-    confidence: needs-source
-    note: Looked at two articles in 3D Printing Industry and the review by Tom’s 3D. Two archived pages of the maker
-      were empty.
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - li3d
   filament:
     value: 1.75
     display: 1.75 mm, PLA
@@ -131,3 +140,9 @@ sources:
     kind: review
     date: '2014-11-13'
     note: Read 2026-12-24. The author works for Voltivo, which supplied the filament for the printer.
+  - id: li3d
+    title: Les Imprimantes 3D — Imprimante/scanner/fax 3D Zeus
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/aio-robotics/zeus/
+    kind: listing
+    date: '2014-05-17'
+    note: Read 2026-12-26.

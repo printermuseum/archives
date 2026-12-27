@@ -64,8 +64,13 @@ specs:
     sources:
       - n2s-shop
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 2S; Tom''s Hardware: Elegoo Neptune 2S review.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    note: Elegoo lists this model in the compatible printers for its 1.75 mm PLA profile.
   extruder:
     value: Bowden, metal, dual gear
     confidence: sourced
@@ -115,7 +120,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 2S; Tom''s Hardware: Elegoo Neptune 2S review.'
+    note: Checked Tom’s Hardware, 3DJake, Cura 5.10.0, ElegooSlicer on 2026-12-26.
   mcu:
     value: STM32, 32-bit
     confidence: sourced
@@ -155,3 +160,9 @@ sources:
     kind: review
     date: '2022-06-07'
     note: Read 2026-12-24.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Generic PLA @Elegoo
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/Generic/Generic%20PLA%20%40Elegoo.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.

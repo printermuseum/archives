@@ -6,7 +6,8 @@ summary: A delta printer that FLSUN sold mostly put together, with a touchscreen
   area of 260 mm across and 370 mm high.
 released:
   confidence: needs-source
-  note: On the maker's site by August 2018. No page read gives a launch date.
+  note: On the maker's site by August 2018. No page read gives a launch date. Checked lesimprimantes3d.fr, Cura
+    5.10.0 on 2026-12-26.
 successor: qq-s
 kinematics: delta
 key_facts:
@@ -35,8 +36,14 @@ specs:
     sources:
       - qq-page
   nozzle:
-    confidence: needs-source
-    note: Not on the maker's 2018 page, which has only four lines.
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - li3d
+    note: Cura lists this as the default for this printer.
 electronics:
   display:
     value: Touchscreen
@@ -62,3 +69,15 @@ sources:
     kind: manufacturer
     date: '2018-08-25'
     note: Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — Extruder
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/extruders/flsun_qq_extruder.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Caractéristiques techniques de l’imprimante 3D FLSUN QQ
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/flsun/qq/
+    kind: listing
+    date: '2018-02-25'
+    note: Read 2026-12-26.

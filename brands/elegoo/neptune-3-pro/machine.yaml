@@ -67,8 +67,13 @@ specs:
       - n3pro-toms
     note: MK8 type.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 Pro; Tom''s Hardware: Elegoo Neptune 3 Pro review.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    note: Elegoo lists this model in the compatible printers for its 1.75 mm PLA profile.
   extruder:
     value: Direct drive, dual gear, 3:1
     confidence: sourced
@@ -113,8 +118,11 @@ specs:
       - n3pro-shop
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 Pro; Tom''s Hardware: Elegoo Neptune 3 Pro review.'
+    value: ZNP Robin Nano_DW V2.2
+    confidence: sourced
+    sources:
+    - klipper-config
+    note: The pin map identifies this as the stock board.
   mcu:
     value: STM32
     confidence: sourced
@@ -160,3 +168,15 @@ sources:
     kind: review
     date: '2022-11-21'
     note: Read 2026-12-24.
+  - id: klipper-config
+    title: Klipper — printer-elegoo-neptune3-pro-2023.cfg
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-elegoo-neptune3-pro-2023.cfg
+    kind: source-code
+    date: '2026-12-22'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Generic PLA @Elegoo
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/Generic/Generic%20PLA%20%40Elegoo.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.

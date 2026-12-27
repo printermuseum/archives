@@ -36,9 +36,16 @@ flags:
   open_hardware: unknown
 specs:
   build_volume:
-    confidence: needs-source
-    note: Not in the text of the maker’s page of April 2020 or of the reports read. 3DPrint.com gives 420 × 300 ×
-      220 mm for the later, smaller Epsilon 27.
+    value:
+      x: 420
+      y: 300
+      z: 400
+    display: 420 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - page-epsilon
+    note: BCN3D gives length, width and height under “Massive print volume”.
   bed:
     value: Heated, up to 120 °C
     confidence: sourced
@@ -49,10 +56,14 @@ specs:
     note: Not on the pages read.
   nozzle:
     confidence: needs-source
-    note: Not on the pages read.
+    note: Checked bcn3d.com (2020-04-08), bcn3d.com, 3D Printing Industry, lesimprimantes3d.fr on 2026-12-26.
   filament:
-    confidence: needs-source
-    note: Not on the pages read.
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - li3d
   extruder:
     value: Two print heads on separate X carriages (IDEX); the idle one parks at the side. Bondtech drive gears
     confidence: sourced
@@ -81,7 +92,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: Not on the pages read. The maker has a Marlin version for the Epsilon on GitHub; its code was not opened.
+    note: Checked bcn3d.com (2020-04-08), bcn3d.com, 3D Printing Industry, lesimprimantes3d.fr on 2026-12-26.
 workflow:
   - step: Slicer
     text: BCN3D Cura, later replaced by BCN3D Stratos.
@@ -103,10 +114,16 @@ sources:
     url: https://web.archive.org/web/20200408190813/https://www.bcn3d.com/bcn3d-epsilon/
     kind: manufacturer
     date: '2020-04-08'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24. Checked the dimensions on 2026-12-26.
   - id: 3dp-epsilon27
     title: '3DPrint.com: With BCN3D’s New Epsilon and Sigma 3D Printers, How Will the Desktop Market Fare?'
     url: https://3dprint.com/273090/
     kind: review
     date: '2020-09-22'
     note: Read 2026-12-24.
+  - id: li3d
+    title: Les Imprimantes 3D — BCN3D Epsilon W50
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/bcn3d/epsilon/
+    kind: listing
+    date: '2019-11-18'
+    note: Read 2026-12-26.

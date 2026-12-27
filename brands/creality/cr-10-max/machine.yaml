@@ -13,7 +13,7 @@ released:
   note: On Creality's website by December 2020. No launch date was found.
 price:
   confidence: needs-source
-  note: 'Not on the pages read: creality.com: CR-10 Max.'
+  note: Checked creality.com (2020-12-22), 3DJake, lesimprimantes3d.fr, Creality Print on 2026-12-26.
 kinematics: cartesian-bed-y
 kinematics_note: Not named on the page read. The CR-10 printers have a bed that moves on Y.
 frame: Braced with diagonal bars
@@ -40,14 +40,31 @@ specs:
     sources:
       - cr10max-page
   bed_levelling:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10 Max.'
+    value: Automatic, with a BLTouch
+    confidence: sourced
+    sources:
+    - jake-spec
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10 Max.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    - jake-spec
+    - li3d
+    note: Cura defaults to 0.4 mm. The listing includes 0.4 and 0.8 mm nozzles.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10 Max.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    - li3d
+    note: Cura lists this as the default for this printer.
   extruder:
     value: Two gears, with a Capricorn PTFE tube
     confidence: sourced
@@ -66,15 +83,22 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: creality.com: CR-10 Max.'
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10 Max.'
+    value: 650 × 785 × 735 mm
+    confidence: sourced
+    sources:
+    - li3d
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10 Max.'
+    value: SD card
+    confidence: sourced
+    sources:
+    - li3d
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10 Max.'
+    value: Creality RAMPS
+    confidence: sourced
+    sources:
+    - marlin-config
+    note: Marlin uses BOARD_RAMPS_CREALITY for this model. The revision is unknown.
 model:
   status: wanted
 sources:
@@ -84,3 +108,33 @@ sources:
     kind: manufacturer
     date: '2020-12-22'
     note: The specs on this page are pictures, so only its text and description could be read. Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — Creality CR-10 Max
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/creality_cr10max.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-2
+    title: Cura 5.10.0 — Creality Base Printer
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/creality_base.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: marlin-config
+    title: Marlin — Creality/CR-10 Max Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Creality/CR-10%20Max/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality CR-10 Max
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/cr-10-max
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Creality CR-10 Max
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/creality-3d/cr-10-max/
+    kind: listing
+    date: '2021-12-13'
+    note: Read 2026-12-26.

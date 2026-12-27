@@ -61,13 +61,23 @@ specs:
       - x2-fab
       - x2-shop
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: Sidewinder X2; artillery3d.com: Sidewinder X1 V4; Fabbaloo: Sidewinder
-      X2.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-config
+    - li3d
+    note: Diameter in the Klipper configuration for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: Sidewinder X2; artillery3d.com: Sidewinder X1 V4; Fabbaloo: Sidewinder
-      X2.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-config
+    - li3d
+    note: Diameter in the Klipper configuration for this model.
   extruder:
     value: Direct drive, Titan type
     confidence: sourced
@@ -97,17 +107,22 @@ specs:
       - x2-fab
     note: 100 mm/s is normal.
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: Sidewinder X2; artillery3d.com: Sidewinder X1 V4; Fabbaloo: Sidewinder
-      X2.'
+    value: 12.9
+    display: 12.9 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - li3d
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: Sidewinder X2; artillery3d.com: Sidewinder X1 V4; Fabbaloo: Sidewinder
-      X2.'
+    value: 550 × 405 × 640 mm
+    confidence: sourced
+    sources:
+    - li3d
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: Sidewinder X2; artillery3d.com: Sidewinder X1 V4; Fabbaloo: Sidewinder
-      X2.'
+    value: USB and SD card
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
     value: Artillery's own 32-bit board
@@ -145,3 +160,21 @@ sources:
     kind: review
     date: '2023-05-15'
     note: Read 2026-12-24.
+  - id: klipper-config
+    title: Klipper — printer-artillery-sidewinder-x2-2022.cfg
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-artillery-sidewinder-x2-2022.cfg
+    kind: source-code
+    date: '2026-12-22'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Artillery Sidewinder X2
+    url: https://www.3djake.com/artillery/sidewinder-x2
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Artillery Sidewinder X2
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/artillery/sidewinder-x2/
+    kind: listing
+    date: '2021-08-03'
+    note: Read 2026-12-26.

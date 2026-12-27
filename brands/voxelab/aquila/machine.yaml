@@ -72,13 +72,16 @@ specs:
       - aq-shop
       - aq-tom
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila; Tom Sanladerer: the FlashForge Voxelab Aquila; voxelab3dp.com:
-      Aquila Pro; voxelab3dp.com: Aquila X2.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's Marlin firmware file."
   extruder:
-    confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila; Tom Sanladerer: the FlashForge Voxelab Aquila; voxelab3dp.com:
-      Aquila Pro; voxelab3dp.com: Aquila X2.'
+    value: "Bowden"
+    confidence: sourced
+    sources: [aq-tom]
   max_hotend_temp:
     value: 250
     display: 250 °C
@@ -127,8 +130,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila; Tom Sanladerer: the FlashForge Voxelab Aquila; voxelab3dp.com:
-      Aquila Pro; voxelab3dp.com: Aquila X2.'
+    note: "Not on the pages read: voxelab3dp.com: Aquila; Tom Sanladerer: the FlashForge Voxelab Aquila; voxelab3dp.com: Aquila Pro; voxelab3dp.com: Aquila X2. Voxelab’s Marlin configuration uses the Creality V4 pin layout. It does not establish the physical board model."
   mcu:
     value: 32-bit
     confidence: sourced
@@ -178,12 +180,18 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: stock-config
+    title: "Voxelab Aquila firmware settings, Configuration.h"
+    url: "https://raw.githubusercontent.com/Voxelab-64/Aquila/4027ad9a768e87a4229c6c26952e1f86690cb9f2/firmware/Sources/Marlin/Configuration.h"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. Marlin uses DEFAULT_NOMINAL_FILAMENT_DIA for the filament diameter."
   - id: aq-tom
     title: 'Tom Sanladerer: the FlashForge Voxelab Aquila'
     url: https://toms3d.org/2021/08/13/its-a-cheeseburger-the-flashforge-voxelab-aquila/
     kind: review
     date: '2021-08-13'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.
   - id: aq-shop
     title: 'voxelab3dp.com: Aquila (archived)'
     url: https://web.archive.org/web/20210415135151/https://www.voxelab3dp.com/product/aquila-diy-fdm-3d-printer

@@ -63,8 +63,12 @@ specs:
       - acep-page
     note: 0.6 and 0.8 mm were options.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV06 Plus ACE shop page; Sovol: list of repositories on GitHub.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's printer.cfg firmware file."
   extruder:
     value: Direct drive, planetary gears, 1:7.5
     confidence: sourced
@@ -108,7 +112,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV06 Plus ACE shop page; Sovol: list of repositories on GitHub.'
+    note: "Not on the pages read: Sovol: SV06 Plus ACE shop page; Sovol: list of repositories on GitHub. The SV06 Plus ACE printer.cfg names the pins but gives no controller model."
   mcu:
     value: 3308 chip, 8 GB of storage
     confidence: sourced
@@ -140,6 +144,12 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: stock-config
+    title: "Sovol SV06 Plus ACE firmware settings, printer.cfg"
+    url: "https://raw.githubusercontent.com/Sovol3d/SV06-ACE-PLUS/6a0a2457fddba16721412fc79432e2cd7edf398b/SV06%20PLUS%20ACE%E5%BC%80%E6%BA%90%E8%B5%84%E6%96%99/sovol/printer_data/printer_data/config/printer.cfg"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The extruder section gives the nozzle and filament diameters."
   - id: acep-page
     title: 'Sovol: SV06 Plus ACE shop page (archived)'
     url: https://web.archive.org/web/20250218141000/https://sovol3d.com/products/sovol-sv06-plus-ace-3d-printer

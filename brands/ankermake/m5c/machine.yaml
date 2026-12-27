@@ -69,9 +69,16 @@ specs:
     sources:
       - toms-m5c
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: AnkerMake M5C review; Fabbaloo: introducing the M5C; Fabbaloo: the AnkerMake
-      M5C disappears from the website.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - orca-pla-1
+    - orca-pla-2
+    - orca-pla-3
+    - orca-pla-4
+    note: The PLA profile for this printer inherits the diameter from the common filament settings.
   extruder:
     value: Direct drive
     confidence: sourced
@@ -90,9 +97,12 @@ specs:
     sources:
       - toms-m5c
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: AnkerMake M5C review; Fabbaloo: introducing the M5C; Fabbaloo: the AnkerMake
-      M5C disappears from the website.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - li3d
   max_speed:
     value: 500
     display: 500 mm/s
@@ -121,8 +131,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: AnkerMake M5C review; Fabbaloo: introducing the M5C; Fabbaloo: the AnkerMake
-      M5C disappears from the website.'
+    note: Checked Tom’s Hardware, 3DJake, lesimprimantes3d.fr, OrcaSlicer on 2026-12-26.
   display:
     value: None. One button
     confidence: sourced
@@ -158,3 +167,33 @@ sources:
     kind: review
     date: '2025-07-28'
     note: Read 2026-12-24.
+  - id: orca-pla-1
+    title: OrcaSlicer — Anker Generic PLA+ @Anker
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Anker/filament/Generic%20PLA%2B%20%40Anker.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: orca-pla-2
+    title: OrcaSlicer — Anker Generic PLA+ @Anker base
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Anker/filament/Generic%20PLA%2B%20%40Anker%20base.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: orca-pla-3
+    title: OrcaSlicer — Anker fdm_filament_pla
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Anker/filament/fdm_filament_pla.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: orca-pla-4
+    title: OrcaSlicer — Anker fdm_filament_common
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Anker/filament/fdm_filament_common.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — AnkerMake M5C
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/ankermake/m5c/
+    kind: listing
+    date: '2023-08-02'
+    note: Read 2026-12-26.

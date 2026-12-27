@@ -5,9 +5,12 @@ summary: >-
   A low-cost printer in the Mega line with an aluminium frame and a 220 x 220 x 250 mm build volume. The store page
   gives no bed temperature and lists only PLA, TPU and HIPS.
 released:
-  confidence: needs-source
-  note: >-
-    No page that was read gives the release date. The store page was archived on 26 September 2020.
+  value: 2020-03
+  display: March 2020
+  confidence: sourced
+  sources:
+  - li3d
+  note: The catalogue gives the release month. It does not distinguish announcement from shipment.
 price:
   value: 139
   display: "US$139 on sale, US$169 list, September 2020"
@@ -82,8 +85,13 @@ specs:
     sources: [ st-zero ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: "Not named on the store page."
+    value: Board that uses the Melzi Creality pin map in Marlin
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-readme
+    note: Read from Marlin's example settings, which follow Anycubic firmware v0.0.4. The folder is called "Anycubic V1",
+      but no source that was read names the board itself.
 model:
   status: wanted
 sources:
@@ -92,3 +100,21 @@ sources:
     url: https://web.archive.org/web/20200926053009/https://www.anycubic.com/collections/3d-printers/products/mega-zero
     kind: manufacturer
     note: "Read 2026-12-24."
+  - id: marlin-config
+    title: Marlin — AnyCubic/Mega Zero/Anycubic V1 Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/AnyCubic/Mega%20Zero/Anycubic%20V1/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-readme
+    title: Marlin — AnyCubic/Mega Zero/Anycubic V1 README.md
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/AnyCubic/Mega%20Zero/Anycubic%20V1/README.md
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Mega Zero
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/anycubic/mega-zero/
+    kind: listing
+    date: '2020-03-27'
+    note: Read 2026-12-26.

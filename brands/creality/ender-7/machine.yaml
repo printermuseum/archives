@@ -39,20 +39,32 @@ specs:
     sources:
       - 3dpi-ender7
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-7; creality.com: Ender-7.'
+    value: Heated bed
+    confidence: sourced
+    sources:
+    - jake-spec
   bed_levelling:
     confidence: needs-source
     note: 'Not on the pages read: 3D Printing Industry: the Ender-7; creality.com: Ender-7.'
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-7; creality.com: Ender-7.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - li3d
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-7; creality.com: Ender-7.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - jake-spec
   extruder:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-7; creality.com: Ender-7.'
+    value: All-metal Bowden extruder with two drive gears
+    confidence: sourced
+    sources:
+    - jake-spec
   max_hotend_temp:
     value: 260
     display: 260 °C
@@ -94,8 +106,11 @@ specs:
       - 3dpi-ender7
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-7; creality.com: Ender-7.'
+    value: Creality CR-FDM-v2.4.S1_v101
+    confidence: sourced
+    sources:
+    - marlin-boards
+    note: Marlin lists this board as BOARD_CREALITY_V24S1.
   motion:
     value: Linear rails, two motors for X and Y
     confidence: sourced
@@ -116,3 +131,21 @@ sources:
     url: https://www.creality.com/products/ender-7-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Ender 7
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-7
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Creality Ender 7
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/creality-3d/ender-7/
+    kind: listing
+    date: '2021-06-24'
+    note: Read 2026-12-26.

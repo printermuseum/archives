@@ -65,12 +65,10 @@ specs:
       - raptor2p-page
   nozzle:
     confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
-      Vivedino Raptor 2+.'
+    note: Checked Tom’s 3D, Marlin’s board list on 2026-12-26.
   filament:
     confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
-      Vivedino Raptor 2+.'
+    note: Checked Tom’s 3D, Marlin’s board list on 2026-12-26.
   extruder:
     value: One
     confidence: sourced
@@ -116,9 +114,11 @@ specs:
       Vivedino Raptor 2+.'
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: Vivedino T-Rex 3.0; Thomas Sanladerer: Vivedino Raptor 2 review; formbot3d.com:
-      Vivedino Raptor 2+.'
+    value: Formbot Raptor 2
+    confidence: sourced
+    sources:
+    - marlin-boards
+    note: Marlin lists this board as BOARD_FORMBOT_RAPTOR2.
   mcu:
     value: ATmega2560
     confidence: sourced
@@ -188,3 +188,9 @@ sources:
     kind: manufacturer
     date: '2021-06-23'
     note: Read 2026-12-24.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

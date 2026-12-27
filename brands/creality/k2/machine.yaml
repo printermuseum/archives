@@ -21,9 +21,14 @@ released:
     - wiki-creality
   note: Fabbaloo tested it in October 2025.
 price:
-  confidence: needs-source
-  note: 'Not on the pages read: Fabbaloo: K2 Combo, hands on, part 1; Wikipedia: Creality; creality.com: K2 series, with
-    a table of the K2, K2 Pro and K2 Plus; Tom''s Hardware: K2 Pro Combo review.'
+  value: 499
+  display: €499 without CFS
+  unit: EUR
+  confidence: sourced
+  sources:
+  - li3d
+  note: From a page published in October 2025 and updated since, so the price may be a later one. It quotes €659 at launch
+    for the Combo with CFS.
 successor_note: The K2 Pro and K2 Plus are the larger models.
 kinematics: corexy
 kinematics_note: CoreXY is named in Tom's Hardware's review of the K2 Pro, the next model up. The pages read for the K2
@@ -63,13 +68,26 @@ specs:
       - k2-table
       - fab-k2
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: K2 Combo, hands on, part 1; Wikipedia: Creality; creality.com: K2 series, with
-      a table of the K2, K2 Pro and K2 Plus; Tom''s Hardware: K2 Pro Combo review.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - k2-1
+    - k2-2
+    - k2-3
+    - k2-4
+    - li3d
+    note: All four K2 series configurations give this diameter. The headers all say F008.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: K2 Combo, hands on, part 1; Wikipedia: Creality; creality.com: K2 series, with
-      a table of the K2, K2 Pro and K2 Plus; Tom''s Hardware: K2 Pro Combo review.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    - li3d
+    note: Creality specifies this diameter in its K2 PLA profile.
   extruder:
     value: Direct drive
     confidence: sourced
@@ -126,8 +144,8 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: K2 Combo, hands on, part 1; Wikipedia: Creality; creality.com: K2 series, with
-      a table of the K2, K2 Pro and K2 Plus; Tom''s Hardware: K2 Pro Combo review.'
+    note: The K2 series files repeat the F008 header for different configurations. Checked store.creality.com, creality.com,
+      Fabbaloo, Creality Print on 2026-12-26.
   display:
     value: 4 in touchscreen
     confidence: sourced
@@ -167,3 +185,39 @@ sources:
     kind: review
     date: '2025-12-08'
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality K2 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20K2%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: k2-1
+    title: Creality K2 series — F008 printer.cfg
+    url: https://github.com/CrealityOfficial/K2_Series_Klipper/blob/bc0a52078ace1e4d82995e396b38457b9f441024/config/F008/printer.cfg
+    kind: source-code
+    date: '2025-10-22'
+    note: Read 2026-12-26.
+  - id: k2-2
+    title: Creality K2 series — F008_CR0CN240319C13 printer.cfg
+    url: https://github.com/CrealityOfficial/K2_Series_Klipper/blob/bc0a52078ace1e4d82995e396b38457b9f441024/config/F008_CR0CN240319C13/printer.cfg
+    kind: source-code
+    date: '2025-10-22'
+    note: Read 2026-12-26.
+  - id: k2-3
+    title: Creality K2 series — F012_CR0CN200400C10 printer.cfg
+    url: https://github.com/CrealityOfficial/K2_Series_Klipper/blob/bc0a52078ace1e4d82995e396b38457b9f441024/config/F012_CR0CN200400C10/printer.cfg
+    kind: source-code
+    date: '2025-10-22'
+    note: Read 2026-12-26.
+  - id: k2-4
+    title: Creality K2 series — F021_CR0CN200400C10 printer.cfg
+    url: https://github.com/CrealityOfficial/K2_Series_Klipper/blob/bc0a52078ace1e4d82995e396b38457b9f441024/config/F021_CR0CN200400C10/printer.cfg
+    kind: source-code
+    date: '2025-10-22'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Creality K2 (Combo)
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/creality-3d/k2/
+    kind: listing
+    date: '2025-10-03'
+    note: Read 2026-12-26.

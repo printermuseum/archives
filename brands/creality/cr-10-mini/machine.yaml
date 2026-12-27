@@ -7,10 +7,10 @@ kinematics_note: Axis layout unconfirmed in the listed sources.
 frame: Metal
 released:
   confidence: needs-source
-  note: Not established by 3DJake CR-10 Mini listing.
+  note: Checked 3DJake, lesimprimantes3d.fr, the Klipper example configuration, Klipper pin maps on 2026-12-26.
 price:
   confidence: needs-source
-  note: Not established by 3DJake CR-10 Mini listing.
+  note: Checked 3DJake, lesimprimantes3d.fr, the Klipper example configuration, Klipper pin maps on 2026-12-26.
 specs:
   build_volume:
     confidence: disputed
@@ -74,8 +74,12 @@ specs:
     display: 7.5 kg
 electronics:
   mainboard:
-    confidence: needs-source
-    note: Not established by 3DJake CR-10 Mini listing.
+    value: Creality V1
+    confidence: sourced
+    sources:
+    - mini-fw
+    - klipper-config
+    note: The Creality V1 example uses the Melzi pin map. Klipper also identifies the ATmega1284P.
   motion:
     confidence: needs-source
     note: Not established by 3DJake CR-10 Mini listing.
@@ -83,7 +87,8 @@ firmware:
   mainboard:
     name: Unknown
     confidence: needs-source
-    note: Not established by 3DJake CR-10 Mini listing.
+    note: The Creality V1 pin map does not establish which firmware shipped. Checked 3DJake, lesimprimantes3d.fr,
+      the Klipper example configuration, Klipper pin maps on 2026-12-26.
 model:
   status: wanted
 sources:
@@ -101,4 +106,10 @@ sources:
   title: Marlin CR-10 Mini example for Creality V1 boards
   url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Creality/CR-10%20Mini/CrealityV1/Configuration.h
   kind: community
-  note: Read 2026-12-25.
+  note: Read 2026-12-25 and 2026-12-26.
+- id: klipper-config
+  title: Klipper — printer-creality-cr10mini-2017.cfg
+  url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-cr10mini-2017.cfg
+  kind: source-code
+  date: '2026-12-22'
+  note: Read 2026-12-26.

@@ -51,22 +51,28 @@ specs:
     sources:
       - zero-page
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
-      on GitHub.'
+    value: "Double-sided PEI spring steel plate"
+    confidence: sourced
+    sources: [toms-zero]
   bed_levelling:
     value: Automatic
     confidence: sourced
     sources:
       - zero-page
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
-      on GitHub.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [toms-zero, stock-config]
+    note: "Listed by Tom's Hardware and set in the maker's printer.cfg firmware file."
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
-      on GitHub.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's printer.cfg firmware file."
   extruder:
     value: Direct drive, two gears
     confidence: sourced
@@ -103,9 +109,9 @@ specs:
       - toms-zero
     note: The review says 30 pounds.
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
-      on GitHub.'
+    value: "350 × 450 × 475 mm"
+    confidence: sourced
+    sources: [toms-zero]
   connectivity:
     value: Wi-Fi and USB stick
     confidence: sourced
@@ -114,8 +120,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Sovol: Zero shop page; Tom''s Hardware: Sovol Zero review; Sovol: list of repositories
-      on GitHub.'
+    note: "Not on the pages read: Sovol: Zero shop page; Tom's Hardware: Sovol Zero review; Sovol: list of repositories on GitHub. Sovol’s Zero wiring diagram gives pin assignments without a board model."
   motion:
     value: Linear rails on X, Y and Z
     confidence: sourced
@@ -128,12 +133,18 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: stock-config
+    title: "Sovol Zero firmware settings, printer.cfg"
+    url: "https://raw.githubusercontent.com/Sovol3d/SOVOL-ZERO/d745b00b87eab492a1917b6f16550f740fa1cffe/sovol/printer_data/config/printer.cfg"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The extruder section gives the nozzle and filament diameters."
   - id: toms-zero
     title: 'Tom''s Hardware: Sovol Zero review'
     url: https://www.tomshardware.com/3d-printing/sovol-zero-review
     kind: review
     date: '2025-04-06'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.
   - id: zero-page
     title: 'Sovol: Zero shop page (archived)'
     url: https://web.archive.org/web/20250318164833/https://sovol3d.com/products/sovol-zero-3d-printer

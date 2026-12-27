@@ -68,8 +68,13 @@ specs:
       - toms-hi
     note: 0.6 and 0.8 mm nozzles also fit.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: Creality at CES 2025; Tom''s Hardware: Hi Combo review; creality.com: Hi Combo.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - hi-page
+    note: Creality lists this diameter in the Combo specification table.
   extruder:
     value: Direct drive
     confidence: sourced
@@ -126,7 +131,8 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: Creality at CES 2025; Tom''s Hardware: Hi Combo review; creality.com: Hi Combo.'
+    note: The Hi configuration directory and MCU header give different identifiers. Checked creality.com, Creality’s
+      printer.cfg on 2026-12-26.
   display:
     value: 3.2 in colour touchscreen
     confidence: sourced
@@ -168,4 +174,4 @@ sources:
     title: 'creality.com: Hi Combo'
     url: https://www.creality.com/products/creality-hi-combo
     kind: manufacturer
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.

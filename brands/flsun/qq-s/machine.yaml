@@ -6,7 +6,8 @@ summary: The version between the QQ and the QQ-S Pro. The maker's later pages de
   automatic levelling added. Little else about it could be read.
 released:
   confidence: needs-source
-  note: All3DP's review page is dated 10 April 2019. No page read gives a launch date.
+  note: All3DP's review page is dated 10 April 2019. No page read gives a launch date. Checked all3dp.com, lesimprimantes3d.fr,
+    Cura 5.10.0 on 2026-12-26.
 predecessor: qq
 successor: qq-s-pro
 kinematics: delta
@@ -15,9 +16,26 @@ flags:
   open_hardware_note: Design files were not looked for.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 'All3DP''s page has a specification but its text did not load. The maker''s 2021 page is headed QQ-S in places, but it is
-      the QQ-S Pro page: see that machine.'
+    confidence: disputed
+    unit: mm
+    values:
+    - value:
+        x: 260
+        y: 260
+        z: 370
+      display: 260 mm diameter × 370 mm high
+      sources:
+      - cura-1
+      note: Cura gives these dimensions for the QQ-S.
+    - value:
+        x: 255
+        y: 255
+        z: 360
+      display: 255 mm diameter × 360 mm high
+      sources:
+      - li3d
+      note: The catalogue gives a round bed and a maximum print height.
+    note: Both sources name the QQ-S. The bed is round.
 workflow:
   - step: Slicer
     text: Any slicer that writes G-code.
@@ -38,3 +56,15 @@ sources:
     kind: manufacturer
     date: '2021-10-26'
     note: Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — Flsun QQ-S
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/flsun_qq_s.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — FLSUN QQ-S
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/flsun/qq-s/
+    kind: listing
+    date: '2020-06-06'
+    note: Read 2026-12-26.

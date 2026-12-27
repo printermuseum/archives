@@ -77,11 +77,19 @@ specs:
     confidence: needs-source
     note: Looked at 3D Systems’ specification pages and the reviews listed below.
   nozzle:
-    confidence: needs-source
-    note: Looked at 3D Systems’ specification pages and the reviews listed below.
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - li3d
   filament:
-    confidence: needs-source
-    note: CubeX cartridges only, which do not fit the Cube. The diameter was not on the pages read.
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - li3d
   max_hotend_temp:
     value: 280
     display: 280 °C
@@ -112,8 +120,10 @@ specs:
     sources:
       - cubex-specs
   connectivity:
-    confidence: needs-source
-    note: A USB stick was sold as a spare part. The connection table was not read.
+    value: USB
+    confidence: sourced
+    sources:
+    - li3d
 workflow:
   - step: Slicer
     text: CubeX software, a free program for Windows and Mac. A launch report by 3D Printing Industry named Axon 2, the 3DTouch
@@ -152,3 +162,9 @@ sources:
     kind: review
     date: '2012-11-08'
     note: Read 2026-12-24.
+  - id: li3d
+    title: Les Imprimantes 3D — Imprimante 3D Systems CubeX
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/3d-systems/cubex/
+    kind: listing
+    date: '2014-02-06'
+    note: Read 2026-12-26.

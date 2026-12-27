@@ -5,9 +5,12 @@ summary: >-
   A very large delta with a 370 mm round bed and 455 mm of height. It probes 37 points, and the extruder hangs near the
   print head to help with flexible filament.
 released:
-  confidence: needs-source
-  note: >-
-    No page that was read gives the release date. The files on the store page are in folders of March 2019.
+  value: 2019-03
+  display: March 2019
+  confidence: sourced
+  sources:
+  - li3d
+  note: The catalogue gives the release month. It does not distinguish announcement from shipment.
 kinematics: delta
 frame: "Metal"
 key_facts:
@@ -73,8 +76,12 @@ specs:
     sources: [ st-pred ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: "Not named on the store page."
+    value: Anycubic TriGorilla Pro
+    confidence: sourced
+    sources:
+    - marlin-readme
+    - marlin-config
+    note: The Predator guide identifies the original board.
   display:
     value: "Colour touch screen"
     confidence: sourced
@@ -87,3 +94,21 @@ sources:
     url: https://web.archive.org/web/20190720141021/https://www.anycubic.com/collections/3d-printers/products/anycubic-predator-fdm-printer
     kind: manufacturer
     note: "Read 2026-12-24."
+  - id: marlin-readme
+    title: Marlin — delta/Anycubic/Predator README.md
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/delta/Anycubic/Predator/README.md
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-config
+    title: Marlin — delta/Anycubic/Predator Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/delta/Anycubic/Predator/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Anycubic D Predator
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/anycubic/predator/
+    kind: listing
+    date: '2019-03-08'
+    note: Read 2026-12-26.

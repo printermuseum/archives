@@ -10,8 +10,13 @@ released:
   sources:
     - wiki-creality
 price:
-  confidence: needs-source
-  note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+  value: 389
+  display: €389 at launch
+  unit: EUR
+  confidence: sourced
+  sources:
+  - li3d
+  note: The catalogue dates the release to August 2024.
 predecessor: k1
 kinematics: corexy
 kinematics_note: Not named on the page read. The K1, which it follows, is a CoreXY printer.
@@ -25,31 +30,63 @@ flags:
     looked for.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    - li3d
+    note: Printable area and height in Creality Print.
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value: Heated bed
+    confidence: sourced
+    sources:
+    - jake-spec
   bed_levelling:
     value: Automatic
     confidence: sourced
     sources:
       - k1se-page
   nozzle:
-    confidence: needs-source
-    note: A size is not on the page read. It names a quick-swap nozzle of three metals.
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - jake-spec
+    - li3d
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    - li3d
+    note: Creality specifies this diameter in its K1 SE PLA profile.
   extruder:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value: Dual-gear direct drive
+    confidence: sourced
+    sources:
+    - jake-spec
   max_hotend_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     value: 600
     display: 600 mm/s
@@ -58,18 +95,37 @@ specs:
     sources:
       - k1se-page
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    confidence: disputed
+    values:
+    - value: 14.84
+      display: 14.84 kg
+      sources:
+      - jake-spec
+      note: Device weight.
+    - value: 10.2
+      display: 10.2 kg
+      sources:
+      - li3d
+      note: Weight in the specification table.
+    note: The listings give different weights.
+    unit: kg
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value: 355 × 355 × 482 mm
+    confidence: sourced
+    sources:
+    - jake-spec
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value: USB drive and Wi-Fi
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: K1 SE.'
+    value: Creality CR4CU220812S12
+    confidence: sourced
+    sources:
+    - creality-config
+    note: The configuration lists this version for the main MCU.
 firmware:
   mainboard:
     name: Klipper
@@ -94,3 +150,33 @@ sources:
     url: https://www.creality.com/products/creality-k1-se-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: creality-config
+    title: Creality — K1_SE_CR4CU220812S12 printer.cfg
+    url: https://github.com/CrealityOfficial/K1_Series_Klipper/blob/e09f36e6ada60e5467b0bef731a96263b5d8095b/config/K1_SE_CR4CU220812S12/printer.cfg
+    kind: source-code
+    date: '2025-12-12'
+    note: The K1 SE directory names this board. The printer.cfg header says K1C. Read 2026-12-26.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality K1 SE 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20K1%20SE%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: cp-machine
+    title: Creality Print — Creality K1 SE 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/machine/Creality%20K1%20SE%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality K1 SE
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/k1-se
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Creality K1 SE
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/creality-3d/k1-se/
+    kind: listing
+    date: '2024-11-11'
+    note: Read 2026-12-26.

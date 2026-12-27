@@ -50,20 +50,25 @@ specs:
       - x-plus-3-page
       - x3-3dpi
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus 3; 3D Printing Industry: QIDI Tech X-Plus3 and X-Max3; Fabbaloo: QIDI
-      Tech Q1 Pro.'
+    value: "Heated, with a double-sided flexible magnetic plate"
+    confidence: sourced
+    sources: [x-plus-3-page, qidi-profile, qidi-base]
   bed_levelling:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus 3; 3D Printing Industry: QIDI Tech X-Plus3 and X-Max3; Fabbaloo: QIDI
-      Tech Q1 Pro.'
+    value: "Automatic"
+    confidence: sourced
+    sources: [x-plus-3-page, qidi-profile]
   nozzle:
-    confidence: needs-source
-    note: 'A size is not on the pages read. Two hot ends were on sale: copper alloy and hardened steel.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [x-plus-3-page, qidi-extruder]
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus 3; 3D Printing Industry: QIDI Tech X-Plus3 and X-Max3; Fabbaloo: QIDI
-      Tech Q1 Pro.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [x-plus-3-page, qidi-extruder]
   extruder:
     value: Direct drive, hardened steel gears, 9.5:1
     confidence: sourced
@@ -77,9 +82,11 @@ specs:
     sources:
       - x3-3dpi
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus 3; 3D Printing Industry: QIDI Tech X-Plus3 and X-Max3; Fabbaloo: QIDI
-      Tech Q1 Pro.'
+    value: 120
+    display: "120 °C"
+    unit: °C
+    confidence: sourced
+    sources: [x-plus-3-page]
   max_speed:
     value: 600
     display: 600 mm/s
@@ -94,18 +101,19 @@ specs:
     note: 'Not on the pages read: qidi3d.com: X-Plus 3; 3D Printing Industry: QIDI Tech X-Plus3 and X-Max3; Fabbaloo: QIDI
       Tech Q1 Pro.'
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus 3; 3D Printing Industry: QIDI Tech X-Plus3 and X-Max3; Fabbaloo: QIDI
-      Tech Q1 Pro.'
+    value: "511 × 527 × 529 mm"
+    confidence: sourced
+    sources: [x-plus-3-page]
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus 3; 3D Printing Industry: QIDI Tech X-Plus3 and X-Max3; Fabbaloo: QIDI
-      Tech Q1 Pro.'
+    value: "Wi-Fi, USB flash drive and Ethernet"
+    confidence: sourced
+    sources: [x-plus-3-page]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus 3; 3D Printing Industry: QIDI Tech X-Plus3 and X-Max3; Fabbaloo: QIDI
-      Tech Q1 Pro.'
+    value: "MKS"
+    confidence: sourced
+    sources: [qidi-profile]
+    note: "QIDI lists the board family in its printer profile. The revision is unknown."
   motion:
     value: Hollow steel rods
     confidence: sourced
@@ -124,12 +132,30 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: qidi-base
+    title: "QIDI Print, CoreXY base printer settings"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/definitions/qidi_corexy.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The inherited profile enables machine_heated_bed. The model profile waits for the bed with M190."
+  - id: qidi-extruder
+    title: "QIDI Print, X-Plus 3 extruder definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/extruders/x-plus_3_extruder.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. QIDI sets machine_nozzle_size and material_diameter in this profile."
+  - id: qidi-profile
+    title: "QIDI Print, X-Plus 3 printer definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/definitions/x-plus_3.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. See the board field in the profile metadata and the machine settings."
   - id: x-plus-3-page
     title: 'qidi3d.com: X-Plus 3 (archived)'
     url: https://web.archive.org/web/20230328143925/https://qidi3d.com/products/qidi-x-plus-3
     kind: manufacturer
     date: '2023-03-28'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.
   - id: x3-3dpi
     title: '3D Printing Industry: QIDI Tech X-Plus3 and X-Max3'
     url: https://3dprintingindustry.com/news/discounts-for-new-qidi-tech-x-plus3-and-x-max3-ultra-fast-high-performance-3d-printers-224182/

@@ -7,8 +7,8 @@ summary: >-
   It is still a kit.
 released:
   confidence: needs-source
-  note: >-
-    No page that was read gives the release date. A copy of the manual on a shop server is dated 14 January 2019.
+  note: No page that was read gives the release date. A copy of the manual on a shop server is dated 14 January
+    2019. Checked myosuploads3.banggood.com, Marlin’s Anet/A8plus example, Marlin’s board list on 2026-12-26.
 predecessor: a8
 kinematics: cartesian-bed-y
 frame: "Aluminium profile, a kit"
@@ -60,10 +60,12 @@ specs:
     sources: [ an-a8p ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: >-
-      The Anet page only calls it an upgraded board with over-current and short-circuit protection. The manual was read
-      for the frame and power only.
+    value: Anet board with the Anet 1.0 pin map
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-boards
+    note: The Marlin example uses BOARD_ANET_10. This identifies the pin map. The exact revision fitted may vary.
   psu:
     value: "Mean Well, 360 W, 115 or 230 V"
     confidence: sourced
@@ -81,3 +83,15 @@ sources:
     url: http://myosuploads3.banggood.com/products/20190114/20190114030812A8PLusUserManualDIY.pdf
     kind: manufacturer
     note: "A copy of the maker manual, 49 pages, on a shop server. Read 2026-12-24."
+  - id: marlin-config
+    title: Marlin — Anet/A8plus Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Anet/A8plus/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

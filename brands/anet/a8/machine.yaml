@@ -17,10 +17,12 @@ built_on:
     Anet sold it as a do-it-yourself Prusa i3 kit. Hackaday says it was billed as a Prusa i3 clone.
   sources: [ an-list, had-a8 ]
 released:
-  confidence: needs-source
-  note: >-
-    Not stated by Anet. The build guide is dated 30 June 2016, the A8-B page is dated 5 July 2016, and the wiki says
-    Repetier-Firmware added the A8 on 14 June 2016.
+  value: 2016-11
+  display: November 2016
+  confidence: sourced
+  sources:
+  - li3d
+  note: The catalogue gives the release month. It does not distinguish announcement from shipment.
 price:
   value: 150
   display: "About US$150, December 2017"
@@ -172,12 +174,12 @@ safety:
     sources: [ fab-fire ]
 firmware:
   mainboard:
-    name: "Anet firmware"
+    name: Anet firmware
     confidence: needs-source
-    note: >-
-      The wiki lists an original Anet firmware but not what it is based on. Anet later posted an open-source firmware
-      page for the A8. The source was not read. The wiki says Repetier-Firmware listed the A8 as a clone of the Zonestar
-      P802M; no other source for that was found.
+    note: The wiki lists an original Anet firmware but not what it is based on. Anet later posted an open-source
+      firmware page for the A8. The source was not read. The wiki says Repetier-Firmware listed the A8 as a clone
+      of the Zonestar P802M; no other source for that was found. Checked the assembly guide, lesimprimantes3d.fr,
+      Marlin configurations on 2026-12-26.
 workflow:
   - step: Slicer
     text: "Anet names Cura. Any slicer that writes G-code for a 220 x 220 x 240 mm bed works."
@@ -268,3 +270,9 @@ sources:
     kind: manufacturer
     date: "2016-07-05"
     note: "Read 2026-12-24."
+  - id: li3d
+    title: Les Imprimantes 3D — Anet A8
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/anet/a8/
+    kind: listing
+    date: '2017-07-31'
+    note: Read 2026-12-26.

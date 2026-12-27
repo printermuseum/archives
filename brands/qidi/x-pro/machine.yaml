@@ -32,8 +32,12 @@ flags:
   open_hardware_note: No design files were found on the pages read. They were not searched for elsewhere.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Pro.'
+    value: {"x": 230, "y": 150, "z": 150}
+    display: "230 × 150 × 150 mm"
+    unit: mm
+    confidence: sourced
+    sources: [qidi-profile]
+    note: "Printable size in QIDI's Qidi-Print profile."
   bed:
     value: Heated, 6 mm aluminium, with a metal plate that comes off and bends
     confidence: sourced
@@ -43,11 +47,19 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: qidi3d.com: X-Pro.'
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Pro.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [qidi-right, qidi-extruder]
+    note: "From QIDI's Qidi-Print profile for this printer."
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Pro.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [qidi-right, qidi-extruder]
+    note: "From QIDI's Qidi-Print profile for this printer."
   extruder:
     value: Two extruders
     confidence: sourced
@@ -80,8 +92,10 @@ specs:
     note: The page title names Wi-Fi. Other ways to send a file are not listed.
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Pro.'
+    value: "CBD"
+    confidence: sourced
+    sources: [qidi-profile]
+    note: "QIDI lists the board family in its printer profile. The revision is unknown."
   display:
     value: 4.3 in touchscreen
     confidence: sourced
@@ -90,6 +104,24 @@ electronics:
 model:
   status: wanted
 sources:
+  - id: qidi-right
+    title: "QIDI Print, X-Pro right extruder definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/extruders/x-pro_extruder_right.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. Both extruders have the same nozzle and filament diameters."
+  - id: qidi-extruder
+    title: "QIDI Print, X-Pro left extruder definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/extruders/x-pro_extruder_left.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. QIDI sets machine_nozzle_size and material_diameter in this profile."
+  - id: qidi-profile
+    title: "QIDI Print, X-Pro printer definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/definitions/x-pro.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. See the board field in the profile metadata and the machine settings."
   - id: x-pro-page
     title: 'qidi3d.com: X-Pro (archived)'
     url: https://web.archive.org/web/20210925085550/https://qidi3d.com/products/qidi-technology-3d-printer-new-model-x-pro

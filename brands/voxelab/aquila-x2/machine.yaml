@@ -62,13 +62,16 @@ specs:
     sources:
       - x2-shop
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila X2; Fabbaloo: Aquila X2, hands on, part 2; Fabbaloo: Aquila X2,
-      hands on, part 1.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's Marlin firmware file."
   extruder:
-    confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila X2; Fabbaloo: Aquila X2, hands on, part 2; Fabbaloo: Aquila X2,
-      hands on, part 1.'
+    value: "Bowden"
+    confidence: sourced
+    sources: [x2-fab2]
   max_hotend_temp:
     value: 250
     display: 250 °C
@@ -116,8 +119,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila X2; Fabbaloo: Aquila X2, hands on, part 2; Fabbaloo: Aquila X2,
-      hands on, part 1.'
+    note: "Not on the pages read: voxelab3dp.com: Aquila X2; Fabbaloo: Aquila X2, hands on, part 2; Fabbaloo: Aquila X2, hands on, part 1. Voxelab’s Marlin configuration uses the Creality V4 pin layout. It does not establish the physical board model."
   drivers:
     value: Silent drivers
     confidence: sourced
@@ -145,6 +147,12 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: stock-config
+    title: "Voxelab Aquila X2 firmware settings, Configuration.h"
+    url: "https://raw.githubusercontent.com/Voxelab-64/Aquila_X2/d1f23adf96920996b979bc31023d1dce236d05db/firmware/Sources/Marlin/Configuration.h"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. Marlin uses DEFAULT_NOMINAL_FILAMENT_DIA for the filament diameter."
   - id: x2-shop
     title: 'voxelab3dp.com: Aquila X2 (archived)'
     url: https://web.archive.org/web/20210703043913/https://voxelab3dp.com/product/aquila-x2-fdm-3d-printer
@@ -156,7 +164,7 @@ sources:
     url: https://www.fabbaloo.com/news/hands-on-with-the-voxelab-aquila-x2-desktop-3d-printer-part-2
     kind: review
     date: '2021-10-08'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.
   - id: x2-fab1
     title: 'Fabbaloo: Aquila X2, hands on, part 1'
     url: https://www.fabbaloo.com/news/hands-on-with-the-voxelab-aquila-x2-desktop-3d-printer-part-1

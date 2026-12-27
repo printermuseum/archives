@@ -5,7 +5,8 @@ tagline: "Second JellyBOX, with a door, two fans and a heated bed as an option"
 summary: "The second version of the zip-tied acrylic kit. It adds a clear front door and a second filament fan. A heated bed with a PEI surface was an option. The kit came with the hot end, extruder and electronics already put together."
 released:
   confidence: needs-source
-  note: "Sold as new in May 2019. We found no source for the first sale."
+  note: Sold as new in May 2019. We found no source for the first sale. Checked shop.imade3d.com (2019-05-15),
+    Cura 5.10.0 on 2026-12-26.
 price:
   value: 990
   display: "US$990; US$1,075 with the heated bed"
@@ -24,8 +25,16 @@ flags:
   open_hardware_note: "The designs are published under CC BY-NC-SA 4.0, the maker says. That licence bars commercial use."
 specs:
   build_volume:
-    confidence: needs-source
-    note: "Not on the two shop pages we read."
+    value:
+      x: 180
+      y: 165
+      z: 145
+    display: 180 × 165 × 145 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    note: Cura lists the printable dimensions.
   bed:
     value: "Unheated; heated with a PEI plate as an option"
     confidence: sourced
@@ -41,11 +50,23 @@ specs:
     confidence: sourced
     sources: [ jb2-heated ]
   nozzle:
-    confidence: needs-source
-    note: "Not on the two shop pages we read."
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    note: Cura lists this as the default for this printer.
   filament:
-    confidence: needs-source
-    note: "Not on the two shop pages we read."
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    note: Cura lists this as the default for this printer.
 electronics:
   mainboard:
     value: "RAMPS with an Arduino"
@@ -82,3 +103,15 @@ sources:
     kind: manufacturer
     date: "2022-01-18"
     note: "Read 2026-12-25."
+  - id: cura-1
+    title: Cura 5.10.0 — Imade3D JellyBOX 2
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/imade3d_jellybox_2.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-2
+    title: Cura 5.10.0 — Extruder 1
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/extruders/imade3d_jellybox_2_extruder_0.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.

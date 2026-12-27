@@ -54,11 +54,25 @@ specs:
     sources:
       - n3plus-shop
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 Plus.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    - cura-3
+    - li3d
+    note: Cura lists this as the default for this printer.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 Plus.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    - li3d
+    note: Elegoo lists this model in the compatible printers for its 1.75 mm PLA profile.
   extruder:
     value: Direct drive, dual gear
     confidence: sourced
@@ -79,8 +93,12 @@ specs:
     sources:
       - n3plus-shop
   max_speed:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 Plus.'
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - li3d
   weight:
     value: 14.2
     display: 14.2 kg
@@ -100,8 +118,11 @@ specs:
       - n3plus-shop
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 Plus.'
+    value: ZNP Robin Nano_DW V2.2
+    confidence: sourced
+    sources:
+    - marlin-readme
+    note: Marlin uses the MKS E3D V2 pin map for this board.
   mcu:
     value: STM32, 32-bit
     confidence: sourced
@@ -131,3 +152,39 @@ sources:
     kind: manufacturer
     date: '2022-12-24'
     note: Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — ELEGOO NEPTUNE 3 Plus
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_neptune_3plus.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-2
+    title: Cura 5.10.0 — ELEGOO NEPTUNE 3 Pro
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_neptune_3pro.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-3
+    title: Cura 5.10.0 — ELEGOO Base Printer
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_base.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: marlin-readme
+    title: Marlin — Elegoo/Neptune 3 Plus README.md
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Elegoo/Neptune%203%20Plus/README.md
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Generic PLA @Elegoo
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/Generic/Generic%20PLA%20%40Elegoo.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Elegoo Neptune 3 Plus
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/elegoo/neptune-3-plus/
+    kind: listing
+    date: '2022-11-28'
+    note: Read 2026-12-26.

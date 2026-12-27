@@ -52,8 +52,13 @@ specs:
     sources:
       - x4plus-shop
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: Sidewinder X4 Plus.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - orca-model
+    note: OrcaSlicer lists this as the only nozzle diameter for the model.
   filament:
     value: 1.75
     display: 1.75 mm
@@ -112,8 +117,11 @@ specs:
       - x4plus-shop
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: Sidewinder X4 Plus.'
+    value: Klipper board with a 64-bit quad-core ARM processor
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: The listing gives no board number.
   mcu:
     value: 64-bit ARM, four cores, 1.5 GHz
     confidence: sourced
@@ -153,3 +161,15 @@ sources:
     kind: manufacturer
     date: '2024-02-25'
     note: Read 2026-12-24.
+  - id: orca-model
+    title: OrcaSlicer — Artillery Sidewinder X4 Plus
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Artillery/machine/Artillery%20Sidewinder%20X4%20Plus.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Artillery Sidewinder X4 Plus
+    url: https://www.3djake.com/artillery/sidewinder-x4-plus
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
