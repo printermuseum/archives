@@ -59,8 +59,13 @@ specs:
     sources:
       - toms-v3se
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Ender 3 V3 SE review; creality.com: Ender-3 V3 SE.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    note: Creality specifies this diameter in its Ender-3 V3 SE PLA profile.
   extruder:
     value: Direct drive (Sprite)
     confidence: sourced
@@ -75,8 +80,13 @@ specs:
     sources:
       - toms-v3se
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Ender 3 V3 SE review; creality.com: Ender-3 V3 SE.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: Recommended upper limit in the specification table.
   max_speed:
     value: 250
     display: 250 mm/s
@@ -105,8 +115,11 @@ specs:
       - toms-v3se
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Ender 3 V3 SE review; creality.com: Ender-3 V3 SE.'
+    value: Creality CR4NS200320C13
+    confidence: sourced
+    sources:
+    - marlin-boards
+    note: Marlin lists this board as BOARD_CREALITY_CR4NS.
   display:
     value: 3.2 in colour screen with a knob
     confidence: sourced
@@ -129,6 +142,12 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
   - id: toms-v3se
     title: 'Tom''s Hardware: Ender 3 V3 SE review'
     url: https://www.tomshardware.com/reviews/creality-ender-3-v3-se
@@ -140,3 +159,15 @@ sources:
     url: https://www.creality.com/products/creality-ender-3-v3-se
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality Ender-3 V3 SE 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20Ender-3%20V3%20SE%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Ender 3 V3 SE
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-3-v3-se
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

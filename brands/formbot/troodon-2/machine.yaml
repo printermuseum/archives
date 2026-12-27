@@ -40,8 +40,17 @@ flags:
   open_hardware_note: The maker has a GitHub project for it with a GPL-3.0 licence. The files were not opened.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: Troodon 2.0; formbot3d.com: parts for the Troodon 2.0.'
+    value:
+      x: 350
+      y: 350
+      z: 330
+    display: 350 × 350 × 330 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - orca-volume
+    - orca-klipper
+    note: Printable area and height in the OrcaSlicer profile.
   bed:
     value: Heated, double-sided flexible PEI plate
     confidence: sourced
@@ -51,11 +60,17 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: formbot3d.com: Troodon 2.0; formbot3d.com: parts for the Troodon 2.0.'
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: Troodon 2.0; formbot3d.com: parts for the Troodon 2.0.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - orca-model
+    - orca-klipper-model
+    note: OrcaSlicer lists this as the only nozzle diameter for the model.
   filament:
     confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: Troodon 2.0; formbot3d.com: parts for the Troodon 2.0.'
+    note: Checked formbot3d.com (2023-09-23), OrcaSlicer on 2026-12-26.
   extruder:
     confidence: needs-source
     note: 'Not on the pages read: formbot3d.com: Troodon 2.0; formbot3d.com: parts for the Troodon 2.0.'
@@ -80,7 +95,8 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: formbot3d.com: Troodon 2.0; formbot3d.com: parts for the Troodon 2.0.'
+    note: The store listing and the two slicer profiles do not identify a single controller. Checked formbot3d.com
+      (2023-09-23), OrcaSlicer on 2026-12-26.
   drivers:
     value: TMC2209
     confidence: sourced
@@ -108,3 +124,27 @@ sources:
     kind: manufacturer
     date: '2023-09-23'
     note: Read 2026-12-24.
+  - id: orca-volume
+    title: OrcaSlicer — Troodon 2.0 RRF 0.4 nozzle
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Vivedino/machine/Troodon%202.0%20RRF%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: orca-klipper
+    title: OrcaSlicer — Troodon 2.0 Klipper 0.4 nozzle
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Vivedino/machine/Troodon%202.0%20Klipper%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: orca-model
+    title: OrcaSlicer — Troodon2RRF
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Vivedino/machine/Troodon2RRF.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: orca-klipper-model
+    title: OrcaSlicer — Troodon2Klipper
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Vivedino/machine/Troodon2Klipper.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.

@@ -16,8 +16,13 @@ released:
   sources:
     - wiki-creality
 price:
-  confidence: needs-source
-  note: 'Not on the pages read: Wikipedia: Creality; creality.com: Ender-3 V3 Mega.'
+  value: 699
+  display: €699 including tax for the Combo with CFS Nano
+  unit: EUR
+  confidence: sourced
+  sources:
+  - li3d
+  note: Announced price in October 2026. The page gives no exact price for the printer alone.
 kinematics: other
 kinematics_note: The page does not name the motion system.
 frame: Metal
@@ -41,30 +46,51 @@ specs:
     sources:
       - v3mega-page
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: Ender-3 V3 Mega.'
+    value: Heated, epoxy-coated build plate
+    confidence: sourced
+    sources:
+    - jake-spec
   bed_levelling:
     value: Automatic, 81 points
     confidence: sourced
     sources:
       - v3mega-page
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: Ender-3 V3 Mega.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - jake-spec
+    - li3d
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: Ender-3 V3 Mega.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    - li3d
+    note: Creality specifies this diameter in its Ender-3 V3 Mega PLA profile.
   extruder:
     value: Sprite 2
     confidence: sourced
     sources:
       - v3mega-page
   max_hotend_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: Ender-3 V3 Mega.'
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: Ender-3 V3 Mega.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     value: 300
     display: 300 mm/s typical
@@ -93,7 +119,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; creality.com: Ender-3 V3 Mega.'
+    note: Checked creality.com, 3DJake, lesimprimantes3d.fr, Creality Print on 2026-12-26.
   display:
     value: 3.2 in colour touchscreen
     confidence: sourced
@@ -121,3 +147,21 @@ sources:
     url: https://en.wikipedia.org/wiki/Creality
     kind: community
     note: Used for model years. Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality Ender-3 V3 Mega 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20Ender-3%20V3%20Mega%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Ender 3 V3 Mega
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-3-v3-mega
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Creality Ender-3 V3 Mega
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/creality-3d/ender-3-v3-mega/
+    kind: listing
+    date: '2026-10-15'
+    note: Read 2026-12-26.

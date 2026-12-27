@@ -54,13 +54,21 @@ specs:
       - 3dpi-s1plus
       - s1plus-page
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Plus; 3D Printing Industry: the Ender-3 S1 Plus; creality.com:
-      Ender-3 S1 Plus; creality.com: Ender-5 S1.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    note: Creality Print lists one nozzle size for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Plus; 3D Printing Industry: the Ender-3 S1 Plus; creality.com:
-      Ender-3 S1 Plus; creality.com: Ender-5 S1.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    note: Creality specifies this diameter in its Ender-3 S1 Plus PLA profile.
   extruder:
     value: Direct drive, two gears, 3.5:1 (Sprite)
     confidence: sourced
@@ -113,9 +121,10 @@ specs:
     sources:
       - 3dpi-s1plus
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Plus; 3D Printing Industry: the Ender-3 S1 Plus; creality.com:
-      Ender-3 S1 Plus; creality.com: Ender-5 S1.'
+    value: USB-C and SD card
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
     value: 32-bit board
@@ -165,3 +174,21 @@ sources:
     url: https://www.creality.com/products/ender-5-s1-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality Ender-3 S1 Plus 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20Ender-3%20S1%20Plus%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: cp-machine
+    title: Creality Print — Creality Ender-3 S1 Plus_model
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/machine/Creality%20Ender-3%20S1%20Plus_model.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Ender 3 S1 Plus
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-3-s1-plus
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

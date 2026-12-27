@@ -44,17 +44,26 @@ specs:
       - x-plus-page
     note: The page gives 10.6 × 7.9 × 7.9 in. The millimetres are rounded from that.
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus.'
+    value: "Heated"
+    confidence: sourced
+    sources: [qidi-profile, qidi-base]
   bed_levelling:
     confidence: needs-source
     note: 'Not on the pages read: qidi3d.com: X-Plus.'
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [qidi-extruder]
+    note: "From QIDI's Qidi-Print profile for this printer."
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [qidi-extruder]
+    note: "From QIDI's Qidi-Print profile for this printer."
   extruder:
     value: One at a time. Extruder A is fitted and extruder B is in the box
     confidence: sourced
@@ -85,8 +94,10 @@ specs:
     note: 'Not on the pages read: qidi3d.com: X-Plus.'
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Plus.'
+    value: "CBD"
+    confidence: sourced
+    sources: [qidi-profile]
+    note: "QIDI lists the board family in its printer profile. The revision is unknown."
   motion:
     value: Two Z drives
     confidence: sourced
@@ -95,6 +106,24 @@ electronics:
 model:
   status: wanted
 sources:
+  - id: qidi-base
+    title: "QIDI Print, base printer settings"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/definitions/qidi.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The inherited profile enables machine_heated_bed. The model profile waits for the bed with M190."
+  - id: qidi-extruder
+    title: "QIDI Print, X-Plus extruder definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/extruders/x-plus_extruder.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. QIDI sets machine_nozzle_size and material_diameter in this profile."
+  - id: qidi-profile
+    title: "QIDI Print, X-Plus printer definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/definitions/x-plus.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. See the board field in the profile metadata and the machine settings."
   - id: x-plus-page
     title: 'qidi3d.com: X-Plus (archived)'
     url: https://web.archive.org/web/20210925095723/https://qidi3d.com/products/qidi-technology-large-size-3d-printer-x-plus

@@ -12,8 +12,13 @@ released:
     - n4max-shop
   note: In the shop on 21 September 2023.
 price:
-  confidence: needs-source
-  note: 'Not on the pages read: elegoo.com: Neptune 4 Max; Tom''s Hardware: Elegoo Neptune 4 Max review.'
+  value: 430
+  display: US$430 on 4 April 2024
+  unit: USD
+  confidence: sourced
+  sources:
+  - n4max-toms
+  note: The review gives the sale price in its conclusion.
 predecessor: neptune-3-max
 kinematics: cartesian-bed-y
 frame: Aluminium extrusion
@@ -58,8 +63,13 @@ specs:
     sources:
       - n4max-toms
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 4 Max; Tom''s Hardware: Elegoo Neptune 4 Max review.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    note: Elegoo lists this model in the compatible printers for its 1.75 mm PLA profile.
   extruder:
     value: Direct drive, dual gear, 5.2:1
     confidence: sourced
@@ -111,7 +121,8 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 4 Max; Tom''s Hardware: Elegoo Neptune 4 Max review.'
+    note: The dated review describes the firmware but does not identify the controller board. Checked Tom’s Hardware,
+      lesimprimantes3d.fr, Cura 5.10.0, ElegooSlicer on 2026-12-26.
   mcu:
     value: 64-bit ARM, four cores, 1.5 GHz
     confidence: sourced
@@ -147,4 +158,10 @@ sources:
     url: https://www.tomshardware.com/3d-printing/elegoo-neptune-4-max-review
     kind: review
     date: '2024-04-04'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Generic PLA @Elegoo
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/Generic/Generic%20PLA%20%40Elegoo.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.

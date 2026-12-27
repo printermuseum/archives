@@ -28,8 +28,12 @@ flags:
   open_hardware_note: Voxelab publishes firmware files on GitHub. No drawings were found.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila C2.'
+    value: {"x": 220, "y": 220, "z": 250}
+    display: "220 × 220 × 250 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "Bed size and height in Voxelab's Marlin firmware file."
   bed:
     value: Heated, removable coated glass plate
     confidence: sourced
@@ -40,10 +44,14 @@ specs:
     note: 'Not on the pages read: voxelab3dp.com: Aquila C2.'
   nozzle:
     confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila C2.'
+    note: "The C2 shop page lists spare nozzles for the Aquila. The C2 firmware does not give a stock nozzle diameter."
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila C2.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's Marlin firmware file."
   extruder:
     confidence: needs-source
     note: 'Not on the pages read: voxelab3dp.com: Aquila C2.'
@@ -68,7 +76,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: voxelab3dp.com: Aquila C2.'
+    note: "Voxelab’s Configuration.h selects BOARD_CREALITY_V4. This pin layout does not identify the physical board."
 workflow:
   - step: Slicing
     text: Cura, Simplify3D or VoxelMaker, the maker's own.
@@ -76,6 +84,12 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: stock-config
+    title: "Voxelab Aquila C2 firmware settings, Configuration.h"
+    url: "https://raw.githubusercontent.com/Voxelab-64/Aquila_C2/c11595d78c7bc0277ff9378805f5869ce66ea90b/Marlin/Configuration.h"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. Marlin uses DEFAULT_NOMINAL_FILAMENT_DIA for the filament diameter. X_BED_SIZE and Y_BED_SIZE give the printable area. Z_MAX_POS sets the height limit."
   - id: c2-shop
     title: 'voxelab3dp.com: Aquila C2 (archived)'
     url: https://web.archive.org/web/20211021183607/https://voxelab3dp.com/product/aquila-c2-fdm-3d-printer

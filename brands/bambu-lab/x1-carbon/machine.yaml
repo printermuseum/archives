@@ -59,11 +59,15 @@ flags:
     prints with nobody there.
 specs:
   build_volume:
-    confidence: needs-source
-    note: >-
-      No page that could be opened gives the number. Read: Bambu Lab's X1 page and wiki, the Kickstarter page (its
-      table is a lost picture) and Make's review. The P1P, which shares its motion system, is listed at 256 × 256
-      × 256 mm.
+    value:
+      x: 256
+      y: 256
+      z: 256
+    display: 256 × 256 × 256 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - li3d
   bed:
     value: Heated, with a removable plate
     confidence: sourced
@@ -75,8 +79,12 @@ specs:
     sources: [x1-page]
     note: Three knobs under the bed are there for setting it by hand if needed.
   nozzle:
-    confidence: needs-source
-    note: The pages read give the material, hardened steel, but not the size.
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - li3d
   extruder:
     value: Direct drive, hardened steel gears
     confidence: sourced
@@ -119,8 +127,10 @@ specs:
     sources: [x1-page]
     note: The X1 weighs 13.18 kg.
   footprint:
-    confidence: needs-source
-    note: Not on the pages read.
+    value: 389 × 389 × 457 mm
+    confidence: sourced
+    sources:
+    - li3d
   connectivity:
     value: Wi-Fi and SD card
     confidence: sourced
@@ -212,3 +222,9 @@ sources:
     kind: manufacturer
     date: '2026-12-24'
     note: Read 2026-12-24.
+  - id: li3d
+    title: Les Imprimantes 3D — Bambu Lab X1 Carbon
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/bambu-lab/x1-carbon/
+    kind: listing
+    date: '2022-12-19'
+    note: Read 2026-12-26.

@@ -55,10 +55,16 @@ specs:
       - thunder-tpi
   nozzle:
     confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: BIQU Thunder; biqu.equipment: BIQU B1.'
+    note: The launch report gives a layer range. It does not specify the nozzle bore. Checked biqu.equipment (2020-09-26),
+      3D Printing Industry, lesimprimantes3d.fr (redirect to another printer), Marlin’s board list on 2026-12-26.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: BIQU Thunder; biqu.equipment: BIQU B1.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - marlin-config
+    note: Nominal filament diameter in the Thunder Standard configuration.
   extruder:
     confidence: needs-source
     note: 'Not on the pages read: 3D Printing Industry: BIQU Thunder; biqu.equipment: BIQU B1.'
@@ -97,8 +103,13 @@ specs:
       - thunder-tpi
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: BIQU Thunder; biqu.equipment: BIQU B1.'
+    value: BIQU B300 V1.0
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-boards
+    note: The Marlin example uses BOARD_BIQU_B300_V1_0. This identifies the pin map. The exact revision fitted may
+      vary.
 model:
   status: wanted
 sources:
@@ -114,3 +125,15 @@ sources:
     kind: manufacturer
     date: '2020-09-26'
     note: Read 2026-12-24.
+  - id: marlin-config
+    title: Marlin — BIQU/Thunder Standard Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/BIQU/Thunder%20Standard/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

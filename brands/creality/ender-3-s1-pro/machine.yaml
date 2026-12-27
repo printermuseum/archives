@@ -52,11 +52,21 @@ specs:
       - fab-s1pro
       - s1p-page
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Pro; creality.com: Ender-3 S1 Pro; Fabbaloo: the Ender-3 S1 Plus.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    note: Creality Print lists one nozzle size for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Pro; creality.com: Ender-3 S1 Pro; Fabbaloo: the Ender-3 S1 Plus.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    note: Creality specifies this diameter in its Ender-3 S1 Pro PLA profile.
   extruder:
     value: Direct drive, two gears (Sprite)
     confidence: sourced
@@ -77,20 +87,32 @@ specs:
       - s1p-page
       - fab-s1plus
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Pro; creality.com: Ender-3 S1 Pro; Fabbaloo: the Ender-3 S1 Plus.'
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     confidence: needs-source
     note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Pro; creality.com: Ender-3 S1 Pro; Fabbaloo: the Ender-3 S1 Plus.'
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Pro; creality.com: Ender-3 S1 Pro; Fabbaloo: the Ender-3 S1 Plus.'
+    value: 8.6
+    display: 8.6 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - jake-spec
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: Fabbaloo: the Ender-3 S1 Pro; creality.com: Ender-3 S1 Pro; Fabbaloo: the Ender-3 S1 Plus.'
+    value: 490 × 455 × 625 mm
+    confidence: sourced
+    sources:
+    - jake-spec
   connectivity:
-    confidence: needs-source
-    note: Not on the pages read. Fabbaloo names the Creality Box 2.0, an extra that adds Wi-Fi.
+    value: USB-C and SD card
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
     value: 32-bit board with quiet drivers
@@ -123,3 +145,21 @@ sources:
     kind: review
     date: '2022-07-12'
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality Ender-3 S1 Pro 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20Ender-3%20S1%20Pro%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: cp-machine
+    title: Creality Print — Creality Ender-3 S1 Pro_model
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/machine/Creality%20Ender-3%20S1%20Pro_model.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Ender 3 S1 Pro
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-3-s1-pro
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

@@ -39,7 +39,8 @@ flags:
 specs:
   build_volume:
     confidence: needs-source
-    note: 200 × 170 mm wide and high, with no limit on length, says 3D Printing Industry. This field needs three numbers.
+    note: 200 × 170 mm wide and high, with no limit on length, says 3D Printing Industry. This field needs three
+      numbers. Checked creality.com, 3DJake (redirect), the Klipper example configuration on 2026-12-26.
   bed:
     value: Nylon belt over a 220 W aluminium heater
     confidence: sourced
@@ -58,9 +59,13 @@ specs:
     sources:
       - 3dpi-cr30
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the CR-30 on Kickstarter; creality.com: CR-30; Fabbaloo: the CR-30
-      Kickstarter.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-config
+    note: Diameter in the Klipper configuration for this model.
   extruder:
     confidence: needs-source
     note: 'Not on the pages read: 3D Printing Industry: the CR-30 on Kickstarter; creality.com: CR-30; Fabbaloo: the CR-30
@@ -135,3 +140,9 @@ sources:
     kind: review
     date: '2020-12-18'
     note: Read 2026-12-24.
+  - id: klipper-config
+    title: Klipper — printer-creality-cr30-2021.cfg
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-cr30-2021.cfg
+    kind: source-code
+    date: '2026-12-22'
+    note: Read 2026-12-26.

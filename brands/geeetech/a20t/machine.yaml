@@ -10,9 +10,9 @@ built_on:
   sources: [ p-a20t ]
 released:
   confidence: needs-source
-  note: >-
-    No page that was read gives the release date. Buyers were already writing comments on the store page in October
-    2020.
+  note: No page that was read gives the release date. Buyers were already writing comments on the store page in
+    October 2020. Checked Marlin’s Geeetech/A20T example, Marlin’s board list on 2026-12-26. Could not open geeetech.com
+    (2021-07-28) on 2026-12-26.
 price:
   value: 389
   display: "US$389, July 2021"
@@ -80,8 +80,13 @@ specs:
     sources: [ p-a20t ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: "Not named in the specification list on the store page."
+    value: Geeetech GT2560 V3 for A20
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-boards
+    note: The Marlin example uses BOARD_GT2560_V3_A20. This identifies the pin map. The exact revision fitted may
+      vary.
   display:
     value: "LCD12864"
     confidence: sourced
@@ -98,3 +103,15 @@ sources:
     url: https://web.archive.org/web/20210728022629/https://www.geeetech.com/a20t-mix-color-3d-printer-p-1108.html
     kind: manufacturer
     note: "Read 2026-12-24."
+  - id: marlin-config
+    title: Marlin — Geeetech/A20T Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Geeetech/A20T/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

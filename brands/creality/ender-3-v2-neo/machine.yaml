@@ -30,9 +30,27 @@ flags:
   open_hardware_note: Creality's GitHub pages were not searched for this model.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    confidence: disputed
+    values:
+    - value:
+        x: 230
+        y: 230
+        z: 250
+      display: 230 × 230 × 250 mm
+      sources:
+      - cura-1
+      note: Cura machine dimensions.
+    - value:
+        x: 220
+        y: 220
+        z: 250
+      display: 220 × 220 × 250 mm
+      sources:
+      - orca-volume
+      - jake-spec
+      note: OrcaSlicer and 3DJake give these printable dimensions.
+    note: The slicers give different X and Y limits.
+    unit: mm
   bed:
     value: Heated, steel plate, magnetic
     confidence: sourced
@@ -45,26 +63,42 @@ specs:
       - 3dpi-neo
       - fab-e3
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    note: Cura lists this as the default for this printer.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    note: Cura lists this as the default for this printer.
   extruder:
     value: Bowden, all metal
     confidence: sourced
     sources:
       - 3dpi-neo
   max_hotend_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     value: 120
     display: 120 mm/s
@@ -81,9 +115,10 @@ specs:
     note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
       of 2022.'
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: Micro-USB and Mini SD card
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
     value: 32-bit board with quiet drivers
@@ -116,3 +151,27 @@ sources:
     kind: review
     date: '2022-08-30'
     note: Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — Creality Ender-3 v2 Neo
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/creality_ender3v2neo.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-2
+    title: Cura 5.10.0 — Creality Base Printer
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/creality_base.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: orca-volume
+    title: OrcaSlicer — Creality Ender-3 V2 Neo 0.4 nozzle
+    url: https://github.com/SoftFever/OrcaSlicer/blob/07a536bc23763bc1cf8b17f714aa0ae3cb6399dc/resources/profiles/Creality/machine/Creality%20Ender-3%20V2%20Neo%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-26'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Ender 3 V2 Neo
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-3-v2-neo
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

@@ -54,11 +54,22 @@ specs:
     sources:
       - n4-shop
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 4; Fabbaloo: Saturn 3 and Neptune 4 series.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    note: Cura lists this as the default for this printer.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 4; Fabbaloo: Saturn 3 and Neptune 4 series.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    note: Elegoo lists this model in the compatible printers for its 1.75 mm PLA profile.
   extruder:
     value: Direct drive, dual gear, 5.2:1
     confidence: sourced
@@ -105,8 +116,11 @@ specs:
       - n4-shop
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 4; Fabbaloo: Saturn 3 and Neptune 4 series.'
+    value: 64-bit quad-core board, 1.5 GHz, 8 GB storage
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: The table does not name the board model.
   mcu:
     value: 64-bit ARM, four cores, 1.5 GHz
     confidence: sourced
@@ -138,3 +152,27 @@ sources:
     kind: review
     date: '2023-05-24'
     note: Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — ELEGOO NEPTUNE 4
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_neptune_4.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-2
+    title: Cura 5.10.0 — ELEGOO Base Printer
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_base.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Generic PLA @Elegoo
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/Generic/Generic%20PLA%20%40Elegoo.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Elegoo Neptune 4
+    url: https://www.3djake.com/elegoo/neptune-4
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

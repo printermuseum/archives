@@ -68,8 +68,16 @@ specs:
       - cc2-toms
     note: Hardened steel.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Elegoo Centauri Carbon 2 review.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    - elegoo-pla-2
+    - elegoo-pla-3
+    - elegoo-pla-4
+    note: The model’s PLA profile inherits the diameter from Elegoo’s common filament settings.
   extruder:
     value: Direct drive
     confidence: sourced
@@ -90,8 +98,12 @@ specs:
     sources:
       - cc2-toms
   max_speed:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Elegoo Centauri Carbon 2 review.'
+    value: 500
+    display: 500 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - li3d
   weight:
     value: 19.35
     display: 19.35 kg
@@ -112,7 +124,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Elegoo Centauri Carbon 2 review.'
+    note: Checked Tom’s Hardware, lesimprimantes3d.fr, ElegooSlicer on 2026-12-26.
   display:
     value: 5 in colour touchscreen
     confidence: sourced
@@ -133,3 +145,33 @@ sources:
     kind: review
     date: '2026-08-21'
     note: Read 2026-12-24.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Elegoo PLA @ECC2
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/ECC2/Elegoo%20PLA%20%40ECC2.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-2
+    title: ElegooSlicer — Elegoo PLA @base
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/BASE/Elegoo%20PLA%20%40base.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-3
+    title: ElegooSlicer — fdm_filament_pla
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/fdm_filament_pla.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-4
+    title: ElegooSlicer — fdm_filament_common
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/fdm_filament_common.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Elegoo Centauri Carbon 2 Combo
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/elegoo/centauri-carbon-2/
+    kind: listing
+    date: '2026-01-27'
+    note: Read 2026-12-26.

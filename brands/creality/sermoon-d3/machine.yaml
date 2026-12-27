@@ -5,8 +5,12 @@ tagline: An enclosed 300 mm printer for workshops
 summary: A heavy enclosed printer for workshops. It has a metal frame, steel rods on all axes and a Sprite direct extruder
   for 300 °C. One computer can run many of them.
 released:
-  confidence: needs-source
-  note: Not on the page read, which has no date.
+  value: 2022-09
+  display: September 2022
+  confidence: sourced
+  sources:
+  - li3d
+  note: The catalogue gives the release month. It does not distinguish announcement from shipment.
 price:
   value: 2499
   display: US$2,499
@@ -51,11 +55,23 @@ specs:
     sources:
       - d3-page
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    - li3d
+    note: Creality Print lists one nozzle size for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    - li3d
+    note: Creality specifies this diameter in its Sermoon D3 PLA profile.
   extruder:
     value: Direct drive, two gears (Sprite)
     confidence: sourced
@@ -76,14 +92,25 @@ specs:
     sources:
       - d3-page
   max_speed:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3.'
+    value: 250
+    display: 250 mm/s with ABS, 150 mm/s with PLA
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: The listing gives separate limits for ABS and PLA.
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3.'
+    value: 45
+    display: 45 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - jake-spec
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3.'
+    value: 553 × 576 × 656 mm
+    confidence: sourced
+    sources:
+    - jake-spec
   connectivity:
     value: Wi-Fi and network cable
     confidence: sourced
@@ -91,8 +118,11 @@ specs:
       - d3-page
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: Sermoon D3.'
+    value: Integrated 32-bit silent board
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: The listing gives no board model.
   motion:
     value: Steel rods on all axes
     confidence: sourced
@@ -110,3 +140,27 @@ sources:
     url: https://www.creality.com/products/sermoon-d3-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality Sermoon D3 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20Sermoon%20D3%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: cp-machine
+    title: Creality Print — Creality Sermoon D3_model
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/machine/Creality%20Sermoon%20D3_model.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Sermoon D3
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/sermoon-d3
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Creality Sermoon D3
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/creality-3d/sermoon-d3/
+    kind: listing
+    date: '2022-09-12'
+    note: Read 2026-12-26.

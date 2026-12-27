@@ -75,8 +75,12 @@ specs:
       - fab-q1
     note: Two metals.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: Q1 Pro; Tom''s Hardware: QIDI Q1 Pro review; Fabbaloo: QIDI Tech Q1 Pro.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's printer.cfg firmware file."
   extruder:
     value: Direct drive, two gears, 9.5:1
     confidence: sourced
@@ -160,6 +164,12 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: stock-config
+    title: "Qidi Q1 Pro firmware settings, printer.cfg"
+    url: "https://raw.githubusercontent.com/QIDITECH/QIDI_Q1_Pro/main/config/printer.cfg"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The extruder section gives the nozzle and filament diameters."
   - id: q1-pro-page
     title: 'qidi3d.com: Q1 Pro (archived)'
     url: https://web.archive.org/web/20240320153116/https://qidi3d.com/products/q1-pro-3d-printer

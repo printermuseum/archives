@@ -6,9 +6,9 @@ summary: >-
   and it has a graphic screen in place of the A8 text screen.
 released:
   confidence: needs-source
-  note: >-
-    No page that was read gives the release date. Anet has a page headed New Version Anet A6 dated 5 July 2016, so an
-    earlier version was already on sale.
+  note: No page that was read gives the release date. Anet has a page headed New Version Anet A6 dated 5 July
+    2016, so an earlier version was already on sale. Checked anet3d.com (2018-05-02), Marlin’s Anet/A6 example,
+    Marlin’s board list on 2026-12-26.
 kinematics: cartesian-bed-y
 frame: "Acrylic plates"
 key_facts:
@@ -91,8 +91,12 @@ specs:
     note: "The same three numbers in a different order."
 electronics:
   mainboard:
-    confidence: needs-source
-    note: "Not named on the Anet page or on the wiki page for the A6."
+    value: Anet board with the Anet 1.0 pin map
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-boards
+    note: The Marlin example uses BOARD_ANET_10. This identifies the pin map. The exact revision fitted may vary.
   display:
     confidence: disputed
     values:
@@ -126,3 +130,15 @@ sources:
     kind: manufacturer
     date: "2016-07-05"
     note: "Read 2026-12-24."
+  - id: marlin-config
+    title: Marlin — Anet/A6 Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Anet/A6/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

@@ -61,8 +61,13 @@ specs:
     sources:
       - se-manual
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: biqu.equipment: BIQU B1 SE Plus; BIQU-B1-SE-Plus manual.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-config
+    note: Diameter in the Klipper configuration for this model.
   extruder:
     value: All metal
     confidence: sourced
@@ -108,8 +113,14 @@ specs:
       - se-manual
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: biqu.equipment: BIQU B1 SE Plus; BIQU-B1-SE-Plus manual.'
+    value: BIGTREETECH SKR 2
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-boards
+    - marlin-readme
+    note: The Marlin example uses BOARD_BTT_SKR_V2_0_REV_B. This identifies the pin map. The exact revision fitted
+      may vary.
   mcu:
     value: 32-bit
     confidence: sourced
@@ -148,3 +159,27 @@ sources:
     url: https://github.com/bigtreetech/BIQU-B1-SE-PLUS/blob/HEAD/TF%20card%20data/BIQU-B1-SE-Plus%20Manual.pdf
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: klipper-config
+    title: Klipper — printer-biqu-b1-se-plus-2022.cfg
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-biqu-b1-se-plus-2022.cfg
+    kind: source-code
+    date: '2026-12-22'
+    note: Read 2026-12-26.
+  - id: marlin-config
+    title: Marlin — BIQU/B1 SE Plus Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/BIQU/B1%20SE%20Plus/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: marlin-readme
+    title: Marlin — BIQU/B1 SE Plus README.md
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/BIQU/B1%20SE%20Plus/README.md
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.

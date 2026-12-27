@@ -6,8 +6,8 @@ summary: >-
   screen.
 released:
   confidence: needs-source
-  note: >-
-    No page that was read gives the release date. Anet named it as a current model in its 2021 notice.
+  note: No page that was read gives the release date. Anet named it as a current model in its 2021 notice. Checked
+    anet3d.com (2021-08-16), Marlin’s Anet/ET5-Pro example, Marlin’s board list on 2026-12-26.
 predecessor: et5
 kinematics: cartesian-bed-y
 key_facts:
@@ -64,8 +64,12 @@ specs:
     sources: [ an-et5p ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: "Not named on the Anet page."
+    value: Anet ET4P V1.x
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-boards
+    note: The Marlin example uses BOARD_ANET_ET4P. This identifies the pin map. The exact revision fitted may vary.
   drivers:
     value: "TMC2208"
     confidence: sourced
@@ -86,3 +90,15 @@ sources:
     url: https://web.archive.org/web/20210816080426/https://anet3d.com/pages/et5-pro
     kind: manufacturer
     note: "Read 2026-12-24."
+  - id: marlin-config
+    title: Marlin — Anet/ET5-Pro Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Anet/ET5-Pro/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

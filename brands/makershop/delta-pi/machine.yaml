@@ -16,7 +16,7 @@ released:
   note: The wiki article begins on 27 January 2013.
 price:
   confidence: needs-source
-  note: Not given in the sources listed on this page.
+  note: "Neither the Delta-Pi wiki article nor the Makershop parts list specifies this."
 built_on:
   relation: derived
   name: Johann Rocholl's Rostock
@@ -37,10 +37,11 @@ flags:
 specs:
   build_volume:
     confidence: needs-source
-    note: Not on the wiki page.
+    note: "Neither the Delta-Pi wiki article nor the Makershop parts list specifies this."
   bed:
-    confidence: needs-source
-    note: The CAD has a part called HBP; the wiki page does not describe the bed.
+    value: "Heated plate with four mounting springs"
+    confidence: sourced
+    sources: [delta-pi-bom]
   bed_levelling:
     value: By hand
     confidence: sourced
@@ -49,10 +50,10 @@ specs:
     note: A probe was tried and dropped by January 2014.
   nozzle:
     confidence: needs-source
-    note: Not given in the sources listed on this page.
+    note: "Neither the Delta-Pi wiki article nor the Makershop parts list specifies this."
   filament:
     confidence: needs-source
-    note: Not on the wiki page.
+    note: "Neither the Delta-Pi wiki article nor the Makershop parts list specifies this."
   extruder:
     value: One, Bowden, after the Airtripper design
     confidence: sourced
@@ -66,7 +67,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: Not given in the sources listed on this page.
+    note: "Neither the Delta-Pi wiki article nor the Makershop parts list specifies this."
   motion:
     value: S2M or GT2 belts, 6 mm; ten 623ZZ bearings to each tower
     confidence: sourced
@@ -83,6 +84,12 @@ model:
   status: wanted
   note: SolidWorks files of the whole machine are in the repository. There is no STEP file.
 sources:
+  - id: delta-pi-bom
+    title: "Makershop, Delta-Pi RepRap Bill of Materials"
+    url: "https://api.github.com/repos/Makershop/DeltaPi/git/blobs/b0f5b9ef6068a9fe38a98a61fcd5a98682326743"
+    kind: manufacturer
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. This is the spreadsheet in the DeltaPi repository."
   - id: wiki
     title: 'RepRap wiki: Delta-Pi'
     url: https://github.com/printermuseum/reprap-wiki/blob/main/pages/Delta-Pi.md

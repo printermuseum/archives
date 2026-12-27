@@ -14,8 +14,11 @@ released:
   sources:
     - 3dp-hs
 price:
-  confidence: needs-source
-  note: Looked at the maker’s Creatr’14 page and five news articles.
+  value: 1799
+  display: "€1,799 (June 2014)"
+  unit: EUR
+  confidence: sourced
+  sources: [3dp-hs]
 predecessor: creatr
 successor_note: The smaller Creatr HS Lite followed in October 2015.
 kinematics: other
@@ -53,11 +56,19 @@ specs:
     note: Looked at the maker’s Creatr’14 page and five news articles. The reviewer of 2015 had trouble calibrating
       the plate at first.
   nozzle:
-    confidence: needs-source
-    note: Looked at the maker’s Creatr’14 page and five news articles. The Creatr has 0.35 mm.
+    value: 0.35
+    display: "0.35 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-right, cura-extruder]
+    note: "From the Cura profile for this printer."
   filament:
-    confidence: needs-source
-    note: Looked at the maker’s Creatr’14 page and five news articles. The Creatr takes 1.75 mm.
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-right, cura-extruder]
+    note: "From the Cura profile for this printer."
   extruder:
     value: Two
     confidence: sourced
@@ -122,12 +133,30 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: cura-right
+    title: "UltiMaker Cura, Leapfrog Creatr HS right extruder"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/extruders/leapfrog_creatr_hs_extruder_right.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. Both extruders have the same diameters."
+  - id: cura-extruder
+    title: "UltiMaker Cura, Leapfrog Creatr HS left extruder"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/extruders/leapfrog_creatr_hs_extruder_left.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. These are the nozzle and filament defaults for this model."
+  - id: cura-machine
+    title: "UltiMaker Cura, Leapfrog Creatr HS printer definition"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/definitions/leapfrog_creatr_hs.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The printer definition links the extruder profile."
   - id: 3dp-hs
     title: '3DPrint.com: Leapfrog launches new Creatr HS'
     url: https://3dprint.com/6077/leapfrog-creatr-hs-faster/
     kind: review
     date: '2014-06-13'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.
   - id: 3dpi-hs
     title: '3D Printing Industry: I finally tamed the 3D printing robot (Creatr HS review)'
     url: https://3dprintingindustry.com/news/finally-tamed-robot-now-leapfrog-creatr-hs-friend-43046/

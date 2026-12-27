@@ -70,8 +70,13 @@ specs:
       - toms-k1max
     note: Hardened steel, says Creality.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the K1 Max; Tom''s Hardware: K1 Max review; creality.com: K1 Max.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-config
+    note: Diameter in the extruder settings of Creality’s printer.cfg for this model.
   extruder:
     value: Direct drive
     confidence: sourced
@@ -122,8 +127,11 @@ specs:
       - toms-k1max
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the K1 Max; Tom''s Hardware: K1 Max review; creality.com: K1 Max.'
+    value: Creality CR4CU220812S12
+    confidence: sourced
+    sources:
+    - creality-config
+    note: The configuration lists this version for the main MCU.
   mcu:
     value: Dual-core processor at 1.2 GHz
     confidence: sourced
@@ -174,3 +182,9 @@ sources:
     url: https://www.creality.com/products/k1-max-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: creality-config
+    title: Creality — K1_MAX_CR4CU220812S12 printer.cfg
+    url: https://github.com/CrealityOfficial/K1_Series_Klipper/blob/e09f36e6ada60e5467b0bef731a96263b5d8095b/config/K1_MAX_CR4CU220812S12/printer.cfg
+    kind: source-code
+    date: '2025-12-12'
+    note: Read 2026-12-26.

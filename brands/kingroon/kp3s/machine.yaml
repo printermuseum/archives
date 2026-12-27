@@ -62,8 +62,12 @@ specs:
       - toms-kp3s
     note: MK8 type.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Tom''s Hardware: Kingroon KP3S review.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-base, cura-extruder]
+    note: "From the Cura profile for this printer."
   extruder:
     value: Direct drive, copy of a Titan, 3:1 gears
     confidence: sourced
@@ -129,6 +133,24 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: cura-extruder
+    title: "UltiMaker Cura, Kingroon base extruder"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/extruders/kingroon_base_extruder_0.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. These are the defaults inherited by the model."
+  - id: cura-base
+    title: "UltiMaker Cura, Kingroon base definition"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/definitions/kingroon_base.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The model inherits this definition, which selects the extruder profile."
+  - id: cura-machine
+    title: "UltiMaker Cura, Kingroon KP3S definition"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/definitions/kingroon_kp3s.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. This definition inherits the Kingroon base settings."
   - id: toms-kp3s
     title: 'Tom''s Hardware: Kingroon KP3S review'
     url: https://www.tomshardware.com/reviews/kingroon-kp3s

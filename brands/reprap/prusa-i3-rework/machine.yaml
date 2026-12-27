@@ -12,7 +12,7 @@ released:
   sources: [github-rework]
 price:
   confidence: needs-source
-  note: The wiki page and the readme give no price. eMotion Tech's shop pages were not searched.
+  note: "The Rework introduction links to a Replikeo kit from $249. It gives no price for an eMotion Tech kit."
 predecessor: prusa-i3
 kinematics: cartesian-bed-y
 frame: One 6 mm aluminium sheet with threaded rods
@@ -28,8 +28,12 @@ flags:
   open_hardware_note: 'GPL, for the design files and the guide. Maker: eMotion Tech. Source: github.com/eMotion-Tech/Prusai3_EINSTEIN_Reworked.'
 specs:
   build_volume:
-    confidence: needs-source
-    note: Not given on the wiki pages read or in the readme.
+    value: {"x": 215, "y": 210, "z": 180}
+    display: "About 215 × 210 × 180 mm"
+    unit: mm
+    confidence: sourced
+    sources: [rework-firmware]
+    note: "Default print area in the Rework guide. Builders can change the limits in firmware."
   bed:
     value: Heated
     confidence: sourced
@@ -78,6 +82,12 @@ built_on:
   note: The maker names the EiNSTeiN variant as the parent.
   sources: [wiki-rework, github-rework]
 sources:
+- id: rework-firmware
+  title: "RepRap wiki, Prusa i3 Rework Firmware"
+  url: "https://github.com/printermuseum/reprap-wiki/blob/8e3402fda9b17fdba9e72c490730f0c9b89e23e5/pages/Prusa_i3_Rework_Firmware.md"
+  kind: community
+  date: "2017-08-23"
+  note: "Read 2026-12-26. Step 9 gives the print area and the limits on each axis."
 - id: github-rework
   title: 'GitHub: eMotion-Tech/Prusai3_EINSTEIN_Reworked'
   url: https://github.com/eMotion-Tech/Prusai3_EINSTEIN_Reworked/tree/a22f00b1ea36b0c81ba73b62a3dfb91863582fdc

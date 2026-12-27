@@ -11,7 +11,8 @@ variants:
     sources: [ an-restructure ]
 released:
   confidence: needs-source
-  note: "No page that was read gives the release date. The page was archived on 7 May 2020."
+  note: No page that was read gives the release date. The page was archived on 7 May 2020. Checked anet3d.com
+    (2021-05-24), Marlin’s Anet/ET5 example, Marlin’s board list on 2026-12-26.
 successor: et5-pro
 kinematics: cartesian-bed-y
 key_facts:
@@ -56,8 +57,12 @@ specs:
     sources: [ an-et5 ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: "Not named. Anet says it has thermal runaway protection."
+    value: Anet ET4 V1.x
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-boards
+    note: The Marlin example uses BOARD_ANET_ET4. This identifies the pin map. The exact revision fitted may vary.
   display:
     confidence: disputed
     values:
@@ -85,3 +90,15 @@ sources:
     url: https://web.archive.org/web/20200507052405/https://anet3d.com/pages/et5
     kind: manufacturer
     note: "Read 2026-12-24."
+  - id: marlin-config
+    title: Marlin — Anet/ET5 Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Anet/ET5/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

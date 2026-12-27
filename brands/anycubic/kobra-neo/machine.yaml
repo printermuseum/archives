@@ -5,8 +5,12 @@ summary: >-
   The Kobra Go with the extruder on the print head and a steel plate that is coated on both sides. It has the same 220 x
   220 x 250 mm build volume and the same screen with a knob.
 released:
-  confidence: needs-source
-  note: "No page that was read gives the release date. The store page was archived on 4 December 2022."
+  value: 2022-09
+  display: September 2022
+  confidence: sourced
+  sources:
+  - li3d
+  note: The catalogue gives the release month. It does not distinguish announcement from shipment.
 price:
   value: 229
   display: "US$229 on sale, US$249 list, December 2022"
@@ -82,8 +86,17 @@ specs:
     sources: [ st-kneo ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: "Not named on the store page."
+    confidence: disputed
+    values:
+    - value: BOARD_AC_TRI_F1_V1
+      sources:
+      - neo-stock
+      note: Anycubic’s Kobra Neo firmware selects this board.
+    - value: TriGorilla Gen V3.0.6
+      sources:
+      - marlin-boards
+      note: Marlin lists BOARD_TRIGORILLA_V306 for the Kobra Neo.
+    note: The identifiers differ. It is unclear whether they describe different boards.
   display:
     value: "2.4-inch LCD with a knob"
     confidence: sourced
@@ -96,3 +109,21 @@ sources:
     url: https://web.archive.org/web/20221204201303/https://www.anycubic.com/collections/3d-printers/products/kobra-neo
     kind: manufacturer
     note: "Read 2026-12-24."
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: neo-stock
+    title: Anycubic Kobra Neo — Marlin configuration
+    url: https://github.com/ANYCUBIC-3D/Kobra_Neo/blob/3e43557ccfe29a3e480114045cfb183b028e9475/source/Marlin/Configuration.h
+    kind: source-code
+    date: '2022-10-13'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Anycubic Kobra Neo
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/anycubic/kobra-neo/
+    kind: listing
+    date: '2023-01-27'
+    note: Read 2026-12-26.

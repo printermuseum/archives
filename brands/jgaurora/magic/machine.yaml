@@ -51,11 +51,19 @@ specs:
     sources:
       - magic-shop
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: JGAurora Wiki (unofficial): A3; jgmaker3d.com: Magic.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-extruder]
+    note: "From the Cura profile for this printer."
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: JGAurora Wiki (unofficial): A3; jgmaker3d.com: Magic.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-extruder]
+    note: "From the Cura profile for this printer."
   extruder:
     confidence: needs-source
     note: 'Not on the pages read: JGAurora Wiki (unofficial): A3; jgmaker3d.com: Magic.'
@@ -82,7 +90,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: JGAurora Wiki (unofficial): A3; jgmaker3d.com: Magic.'
+    note: "Not on the pages read: JGAurora Wiki (unofficial): A3; jgmaker3d.com: Magic. Cura’s Magic profile does not name a controller."
   mcu:
     value: 32-bit
     confidence: sourced
@@ -91,6 +99,18 @@ electronics:
 model:
   status: wanted
 sources:
+  - id: cura-extruder
+    title: "UltiMaker Cura, JGAurora Magic extruder"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/extruders/jgaurora_jgmaker_magic_extruder_0.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. These are the nozzle and filament defaults for this model."
+  - id: cura-machine
+    title: "UltiMaker Cura, JGAurora Magic printer definition"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/definitions/jgaurora_jgmaker_magic.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The printer definition links the extruder profile."
   - id: wiki-a3
     title: 'JGAurora Wiki (unofficial): A3 (archived)'
     url: https://web.archive.org/web/20200806063118/https://jgaurorawiki.com/a3

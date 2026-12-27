@@ -5,8 +5,12 @@ tagline: A 450 mm printer with rails under the bed
 summary: A large printer with 450 × 450 × 470 mm of space. The bed runs on two linear rails. It has the Sprite direct extruder,
   a 300 °C hot end, a 50 W heater and an 800 W power supply.
 released:
-  confidence: needs-source
-  note: Not on the page read, which has no date.
+  value: 2023-02
+  display: February 2023
+  confidence: sourced
+  sources:
+  - li3d
+  note: The catalogue gives the release month. It does not distinguish announcement from shipment.
 price:
   value: 1099
   display: US$1,099
@@ -47,11 +51,23 @@ specs:
     sources:
       - crm4-page
   nozzle:
-    confidence: needs-source
-    note: A size for the fitted nozzle is not on the page. 0.6 and 0.8 mm nozzles also fit.
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    - li3d
+    note: Creality Print lists one nozzle size for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-M4.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    - li3d
+    note: Creality specifies this diameter in its CR-M4 PLA profile.
   extruder:
     value: Direct drive, two gears (Sprite)
     confidence: sourced
@@ -65,17 +81,31 @@ specs:
     sources:
       - crm4-page
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-M4.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - li3d
   max_speed:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-M4.'
+    value: 120
+    display: 120 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - li3d
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-M4.'
+    value: 22.5
+    display: 22.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - li3d
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-M4.'
+    value: 655 × 700 × 865 mm
+    confidence: sourced
+    sources:
+    - li3d
   connectivity:
     value: USB stick, USB-C, network cable and Wi-Fi
     confidence: sourced
@@ -84,7 +114,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-M4.'
+    note: Checked store.creality.com, creality.com, 3DJake, Creality Print on 2026-12-26.
   probe:
     value: CR Touch
     confidence: sourced
@@ -112,3 +142,21 @@ sources:
     url: https://www.creality.com/products/cr-m4-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Generic PLA @Creality CR-M4 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Generic%20PLA%20%40Creality%20CR-M4%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: cp-machine
+    title: Creality Print — Creality CR-M4_model
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/machine/Creality%20CR-M4_model.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Creality CR-M4
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/creality-3d/cr-m4/
+    kind: listing
+    date: '2022-11-25'
+    note: Read 2026-12-26.

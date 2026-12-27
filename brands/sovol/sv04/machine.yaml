@@ -19,9 +19,11 @@ released:
     - sv04-page
   note: The invitation page was public in March 2021. General sale followed; its date was not found.
 price:
-  confidence: needs-source
-  note: The invitation page shows US$249 for the first five invited buyers. A normal price in the 2021 pages read was not
-    found; the SV04 Pro is US$599 on its page.
+  value: 489
+  display: "US$489 (August 2022 sale)"
+  unit: USD
+  confidence: sourced
+  sources: [sovol-sale]
 kinematics: cartesian-bed-y
 key_facts:
   - value: '2'
@@ -66,9 +68,12 @@ specs:
     sources:
       - sv04-page
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Sovol: SV04 invitation page; Sovol: SV04 Pro page, with a table of the SV04 and SV04 Pro;
-      Sovol: list of repositories on GitHub.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [stock-config]
+    note: "From the maker's Marlin firmware file."
   extruder:
     value: Two direct-drive extruders, one on each head
     confidence: sourced
@@ -144,6 +149,18 @@ electronics:
 model:
   status: wanted
 sources:
+  - id: sovol-sale
+    title: "Sovol SV05 shop page, back-to-school sale banner"
+    url: "https://web.archive.org/web/20220810183201/https://sovol3d.com/products/sv05-cubic-structure-direct-drive-3d-printer-220-220-300mm-auto-leveling"
+    kind: manufacturer
+    date: "2022-08-10"
+    note: "Read 2026-12-26. The banner lists the SV04 separately at $489."
+  - id: stock-config
+    title: "Sovol SV04 firmware settings, Configuration.h"
+    url: "https://raw.githubusercontent.com/Sovol3d/SV04-IDEX-3D-Printer-Mainboard-Source-code/1867fcba75354a5c65e0631d6972dd19f1bd6cbe/Marlin/Configuration.h"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. Marlin uses DEFAULT_NOMINAL_FILAMENT_DIA for the filament diameter."
   - id: sv04pro-page
     title: 'Sovol: SV04 Pro page, with a table of the SV04 and SV04 Pro (archived)'
     url: https://web.archive.org/web/20211008022525/https://sovol3d.com/products/sv04-pro-idex-3d-printer

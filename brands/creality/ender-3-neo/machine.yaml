@@ -30,9 +30,16 @@ flags:
   open_hardware_note: Creality's GitHub pages were not searched for this model.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    note: Printable area and height in Creality Print.
   bed:
     value: Heated, carborundum glass
     confidence: sourced
@@ -46,26 +53,40 @@ specs:
       - 3dpi-neo
       - fab-e3
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-machine
+    note: Creality Print lists one nozzle size for this model.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    note: Creality specifies this diameter in its Ender-3 Neo PLA profile.
   extruder:
     value: Bowden, all metal
     confidence: sourced
     sources:
       - 3dpi-neo
   max_hotend_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     confidence: needs-source
     note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
@@ -79,9 +100,10 @@ specs:
     note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
       of 2022.'
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the Ender-3 Neo printers; Fabbaloo: Creality''s Ender-3 printers
-      of 2022.'
+    value: USB and Mini SD card
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
     value: 32-bit board with quiet drivers
@@ -109,3 +131,21 @@ sources:
     kind: review
     date: '2022-08-30'
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Generic PLA @Creality Ender-3 Neo 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Generic%20PLA%20%40Creality%20Ender-3%20Neo%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: cp-machine
+    title: Creality Print — Creality Ender-3 Neo 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/machine/Creality%20Ender-3%20Neo%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality Ender 3 Neo
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/ender-3-neo
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

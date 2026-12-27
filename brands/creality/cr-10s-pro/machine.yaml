@@ -51,8 +51,10 @@ specs:
       - cr10spro-page
     note: For the V2.
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
+    value: Heated aluminium plate
+    confidence: sourced
+    sources:
+    - jake-spec
   bed_levelling:
     value: Automatic, with a BLTouch, on the V2
     confidence: sourced
@@ -60,11 +62,21 @@ specs:
       - cr10spro-old
       - cr10spro-page
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-config
+    note: The Klipper pin map for the CR-10S Pro V2 gives this diameter.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - klipper-config
+    note: The Klipper pin map for the CR-10S Pro V2 gives this diameter.
   extruder:
     value: Two gears
     confidence: sourced
@@ -75,8 +87,12 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     confidence: needs-source
     note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
@@ -87,12 +103,17 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
+    value: SD card
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: creality.com: CR-10S Pro V2; creality.com: CR-10S Pro V2.'
+    value: Creality V2.4.1
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: For the CR-10S Pro V2.
   display:
     value: Touchscreen
     confidence: sourced
@@ -118,3 +139,15 @@ sources:
     url: https://www.creality.com/products/cr-10s-pro-v2-3d-printer
     kind: manufacturer
     note: Read 2026-12-24.
+  - id: klipper-config
+    title: Klipper — printer-creality-cr10s-pro-v2-2020.cfg
+    url: https://github.com/Klipper3d/klipper/blob/f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19/config/printer-creality-cr10s-pro-v2-2020.cfg
+    kind: source-code
+    date: '2026-12-22'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality CR-10S Pro V2
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/cr-10s-pro-v2
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

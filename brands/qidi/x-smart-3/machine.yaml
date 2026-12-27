@@ -62,11 +62,17 @@ specs:
       - x-smart-3-page
       - smart3-3dpi
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Smart 3; 3D Printing Industry: QIDI Tech X-Smart3.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [x-smart-3-page, qidi-extruder]
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Smart 3; 3D Printing Industry: QIDI Tech X-Smart3.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [x-smart-3-page, qidi-extruder]
   extruder:
     value: Hardened steel gears, 9.5:1
     confidence: sourced
@@ -74,11 +80,17 @@ specs:
       - x-smart-3-page
       - smart3-3dpi
   max_hotend_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Smart 3; 3D Printing Industry: QIDI Tech X-Smart3.'
+    value: 280
+    display: "280 °C"
+    unit: °C
+    confidence: sourced
+    sources: [x-smart-3-page]
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Smart 3; 3D Printing Industry: QIDI Tech X-Smart3.'
+    value: 120
+    display: "120 °C"
+    unit: °C
+    confidence: sourced
+    sources: [x-smart-3-page]
   max_speed:
     value: 500
     display: 500 mm/s
@@ -92,15 +104,19 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: qidi3d.com: X-Smart 3; 3D Printing Industry: QIDI Tech X-Smart3.'
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Smart 3; 3D Printing Industry: QIDI Tech X-Smart3.'
+    value: "370 × 362 × 397 mm"
+    confidence: sourced
+    sources: [x-smart-3-page]
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Smart 3; 3D Printing Industry: QIDI Tech X-Smart3.'
+    value: "Wi-Fi and USB flash drive"
+    confidence: sourced
+    sources: [x-smart-3-page]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-Smart 3; 3D Printing Industry: QIDI Tech X-Smart3.'
+    value: "MKS"
+    confidence: sourced
+    sources: [qidi-profile]
+    note: "QIDI lists the board family in its printer profile. The revision is unknown."
   mcu:
     value: 64-bit Cortex-A53 at 1.5 GHz, with 1 GB of memory and 8 GB of storage
     confidence: sourced
@@ -127,12 +143,24 @@ firmware:
 model:
   status: wanted
 sources:
+  - id: qidi-extruder
+    title: "QIDI Print, X-Smart 3 extruder definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/extruders/x-smart_3_extruder.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. QIDI sets machine_nozzle_size and material_diameter in this profile."
+  - id: qidi-profile
+    title: "QIDI Print, X-Smart 3 printer definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/definitions/x-smart_3.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. See the board field in the profile metadata and the machine settings."
   - id: x-smart-3-page
     title: 'qidi3d.com: X-Smart 3 (archived)'
     url: https://web.archive.org/web/20230328143925/https://qidi3d.com/products/qidi-x-smart-3
     kind: manufacturer
     date: '2023-03-28'
-    note: Read 2026-12-24.
+    note: Read 2026-12-24 and 2026-12-26.
   - id: smart3-3dpi
     title: '3D Printing Industry: QIDI Tech X-Smart3'
     url: https://3dprintingindustry.com/news/zbanx-discount-on-new-qidi-tech-x-smart3-3d-printer-221884/

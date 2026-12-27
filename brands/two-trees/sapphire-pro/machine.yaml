@@ -34,8 +34,12 @@ flags:
   open_hardware_note: No design files were looked for.
 specs:
   build_volume:
-    confidence: needs-source
-    note: CNC Kitchen gives a 235 mm build area of which about 220 mm can be used. The height is not in the review.
+    value: {"x": 220, "y": 220, "z": 220}
+    display: "220 × 220 × 220 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine]
+    note: "Printable dimensions in the Cura profile."
   bed:
     value: Heated, with a sheet like BuildTak
     confidence: sourced
@@ -45,11 +49,19 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: CNC Kitchen: Two Trees Sapphire Pro review.'
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: CNC Kitchen: Two Trees Sapphire Pro review.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-base, cura-extruder]
+    note: "From the Cura profile for this printer."
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: CNC Kitchen: Two Trees Sapphire Pro review.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-base, cura-extruder]
+    note: "From the Cura profile for this printer."
   extruder:
     value: BMG type
     confidence: sourced
@@ -106,6 +118,24 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: cura-extruder
+    title: "UltiMaker Cura, Two Trees base extruder"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/extruders/two_trees_base_extruder_0.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. These are the defaults inherited by the model."
+  - id: cura-base
+    title: "UltiMaker Cura, Two Trees base definition"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/definitions/two_trees_base.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. The model inherits this definition, which selects the extruder profile."
+  - id: cura-machine
+    title: "UltiMaker Cura, Two Trees Sapphire Pro printer definition"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/definitions/two_trees_sapphirepro.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. See machine_width, machine_depth and machine_height."
   - id: pro-ck
     title: 'CNC Kitchen: Two Trees Sapphire Pro review'
     url: https://www.cnckitchen.com/blog/two-trees-sapphire-pro-3d-printer-review

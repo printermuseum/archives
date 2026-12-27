@@ -73,9 +73,17 @@ specs:
       - giga-toms
     note: Spare nozzles from 0.4 to 1 mm are in the box.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: OrangeStorm Giga; Fabbaloo: OrangeStorm Giga; Tom''s Hardware: Elegoo
-      OrangeStorm Giga review; elegoo.com: OrangeStorm Giga.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    - elegoo-pla-2
+    - elegoo-pla-3
+    - elegoo-pla-4
+    - li3d
+    note: The model’s PLA profile inherits the diameter from Elegoo’s common filament settings.
   extruder:
     value: Direct drive, dual gear
     confidence: sourced
@@ -127,8 +135,8 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: OrangeStorm Giga; Fabbaloo: OrangeStorm Giga; Tom''s Hardware: Elegoo
-      OrangeStorm Giga review; elegoo.com: OrangeStorm Giga.'
+    note: The catalogue names an RK3328 processor but does not identify the mainboard. Checked lesimprimantes3d.fr,
+      ElegooSlicer on 2026-12-26.
   mcu:
     value: 64-bit, four cores, 1.5 GHz
     confidence: sourced
@@ -182,3 +190,33 @@ sources:
     kind: manufacturer
     date: '2024-05-21'
     note: Read 2026-12-24.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Elegoo PLA @Elegoo Giga
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/EOSGIGA/Elegoo%20PLA%20%40Elegoo%20Giga.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-2
+    title: ElegooSlicer — Elegoo PLA @base
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/BASE/Elegoo%20PLA%20%40base.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-3
+    title: ElegooSlicer — fdm_filament_pla
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/fdm_filament_pla.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: elegoo-pla-4
+    title: ElegooSlicer — fdm_filament_common
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/fdm_filament_common.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Elegoo OrangeStorm Giga
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/elegoo/orangestorm-giga/
+    kind: listing
+    date: '2024-09-25'
+    note: Read 2026-12-26.

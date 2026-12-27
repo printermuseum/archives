@@ -12,8 +12,12 @@ released:
   sources:
     - blog-neva
 price:
-  confidence: needs-source
-  note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry.
+  value: 499
+  display: €499 at launch in 2017
+  unit: EUR
+  confidence: sourced
+  sources:
+  - li3d
 kinematics: other
 kinematics_note: How the axes move is not confirmed. Looked at five pages of the maker’s blog and a report in 3D Printing
   Industry. The build space is round, but no page read names the type.
@@ -47,11 +51,21 @@ specs:
     sources:
       - blog-neva
   nozzle:
-    confidence: needs-source
-    note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry.
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    note: Cura lists this as the default for this printer.
   filament:
-    confidence: needs-source
-    note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry.
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    note: Cura lists this as the default for this printer.
   hotend:
     value: Head held by magnets
     confidence: sourced
@@ -76,12 +90,15 @@ specs:
       - blog-neva
     note: The maker calls it the precision.
   connectivity:
-    confidence: needs-source
-    note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry.
+    value: SD card
+    confidence: sourced
+    sources:
+    - li3d
 electronics:
   mainboard:
     confidence: needs-source
-    note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry.
+    note: Looked at five pages of the maker’s blog and a report in 3D Printing Industry. Checked blog.dagoma.fr
+      (2017-06-08), lesimprimantes3d.fr, Cura 5.10.0 on 2026-12-26.
   display:
     value: None named; one button
     confidence: sourced
@@ -96,3 +113,15 @@ sources:
     kind: manufacturer
     date: '2017-05-30'
     note: Read 2026-12-24. In French.
+  - id: cura-1
+    title: Cura 5.10.0 — Extruder
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/extruders/dagoma_neva_extruder.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Dagoma Neva (Delta)
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/dagoma/neva/
+    kind: listing
+    date: '2017-01-29'
+    note: Read 2026-12-26.

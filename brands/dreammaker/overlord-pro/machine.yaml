@@ -8,7 +8,8 @@ summary: >-
   about £250,000 raised over 45 days. The report gives no backer count or confirmation of delivery.
 released:
   confidence: needs-source
-  note: The previews forecast March 2015 shipping. The October shop still listed preorders. Neither confirms first delivery.
+  note: The previews forecast March 2015 shipping. The October shop still listed preorders. Neither confirms first
+    delivery. Checked dreammaker.cc (2015-06-08), Marlin’s board list on 2026-12-26.
 price:
   value: 499
   unit: GBP
@@ -41,7 +42,12 @@ specs:
   max_speed: {value: 100, unit: mm/s, confidence: sourced, sources: [od]}
 electronics:
   motion: {value: Stepper motors, confidence: sourced, sources: [dp]}
-  mainboard: {confidence: needs-source, note: Neither the store listing nor the previews name the board.}
+  mainboard:
+    value: DreamMaker Overlord
+    confidence: sourced
+    sources:
+    - marlin-boards
+    note: Marlin lists this board as BOARD_OVERLORD.
   psu:
     value: 220 W, 24 V DC at 9.2 A
     confidence: sourced
@@ -51,7 +57,8 @@ firmware:
   mainboard:
     name: Unknown
     confidence: needs-source
-    note: The previews describe automatic calibration without naming the firmware.
+    note: The previews describe automatic calibration without naming the firmware. Checked dreammaker.cc (2015-06-08),
+      Marlin’s board list on 2026-12-26.
 model: { status: wanted }
 sources:
   - id: o
@@ -84,3 +91,9 @@ sources:
     kind: manufacturer
     date: "2016-02-17"
     note: Read 2026-12-25.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

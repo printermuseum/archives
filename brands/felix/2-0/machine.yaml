@@ -11,7 +11,7 @@ kinematics_note: Axis layout unconfirmed in the listed sources.
 frame: Aluminium extrusions with printed parts
 released:
   confidence: needs-source
-  note: Not established by Make review of the Felix 2.0.
+  note: Checked Make, Marlin’s board list, Marlin’s Felix/Single example on 2026-12-26.
 price:
   value: 1949
   confidence: sourced
@@ -60,8 +60,13 @@ specs:
     display: 275 °C
 electronics:
   mainboard:
-    confidence: needs-source
-    note: Not established by Make review of the Felix 2.0.
+    value: Felix 2.0+ Electronics Board
+    confidence: sourced
+    sources:
+    - marlin-boards
+    - marlin-config
+    - marlin-readme
+    note: Marlin lists this board as BOARD_FELIX2.
   motion:
     confidence: needs-source
     note: Not established by Make review of the Felix 2.0.
@@ -74,7 +79,8 @@ firmware:
   mainboard:
     name: Unknown
     confidence: needs-source
-    note: Not established by Make review of the Felix 2.0.
+    note: Make describes the host software. The Marlin example covers installation. Checked Make, Marlin’s board
+      list, Marlin’s Felix/Single example on 2026-12-26.
 model:
   status: wanted
 sources:
@@ -84,3 +90,21 @@ sources:
   kind: review
   note: Read 2026-12-25.
   date: '2013-11-08'
+- id: marlin-boards
+  title: Marlin — mainboard identifiers in boards.h
+  url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+  kind: source-code
+  date: '2026-12-26'
+  note: Undated. The date records access on 2026-12-26.
+- id: marlin-config
+  title: Marlin — Felix/Single Configuration.h
+  url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Felix/Single/Configuration.h
+  kind: source-code
+  date: '2026-12-25'
+  note: Read 2026-12-26.
+- id: marlin-readme
+  title: Marlin — Felix/Single README.md
+  url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/Felix/Single/README.md
+  kind: source-code
+  date: '2026-12-25'
+  note: Read 2026-12-26.

@@ -52,11 +52,19 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: qidi3d.com: X-one2.'
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-one2.'
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [qidi-extruder]
+    note: "From QIDI's Qidi-Print profile for this printer."
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-one2.'
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [qidi-extruder]
+    note: "From QIDI's Qidi-Print profile for this printer."
   extruder:
     value: One extruder
     confidence: sourced
@@ -82,8 +90,10 @@ specs:
     note: 'Not on the pages read: qidi3d.com: X-one2.'
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: qidi3d.com: X-one2.'
+    value: "CBD"
+    confidence: sourced
+    sources: [qidi-profile]
+    note: "QIDI lists the board family in its printer profile. The revision is unknown."
   display:
     value: 3.5 in colour touchscreen
     confidence: sourced
@@ -92,6 +102,18 @@ electronics:
 model:
   status: wanted
 sources:
+  - id: qidi-extruder
+    title: "QIDI Print, X-one2 extruder definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/extruders/x-one2_extruder.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. QIDI sets machine_nozzle_size and material_diameter in this profile."
+  - id: qidi-profile
+    title: "QIDI Print, X-one2 printer definition"
+    url: "https://raw.githubusercontent.com/QIDITECH/Qidi-Print/a04e4b5c55ec913e13b19396c6076f0cda841454/resources/definitions/x-one2.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. See the board field in the profile metadata and the machine settings."
   - id: x-one2-page
     title: 'qidi3d.com: X-one2 (archived)'
     url: https://web.archive.org/web/20210925100147/https://qidi3d.com/products/qidi-technology-new-generation-3d-printer-x-one2

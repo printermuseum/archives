@@ -55,38 +55,74 @@ specs:
     sources:
       - n3-shop
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    - li3d
+    note: Cura lists this as the default for this printer.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    - li3d
+    note: Elegoo lists this model in the compatible printers for its 1.75 mm PLA profile.
   extruder:
     value: Metal, dual gear
     confidence: sourced
     sources:
       - n3-shop
   max_hotend_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: 180
+    display: 180 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - li3d
   weight:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: 8.1
+    display: 8.1 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - jake-spec
   footprint:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: 442 × 452 × 530 mm
+    confidence: sourced
+    sources:
+    - jake-spec
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: USB and SD card
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune 3 pre-order.'
+    value: MKS Neptune 3
+    confidence: sourced
+    sources:
+    - marlin-boards
+    note: Marlin lists this board as BOARD_MKS_NEPTUNE_3.
   drivers:
     value: TMC2225 on X, Y and Z, TMC2209 on the extruder
     confidence: sourced
@@ -116,3 +152,39 @@ sources:
     kind: manufacturer
     date: '2022-05-31'
     note: Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — ELEGOO NEPTUNE 3
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_neptune_3.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-2
+    title: Cura 5.10.0 — ELEGOO Base Printer
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_base.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Generic PLA @Elegoo
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/Generic/Generic%20PLA%20%40Elegoo.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Elegoo Neptune 3
+    url: https://www.3djake.com/elegoo/neptune-3
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Elegoo Neptune 3
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/elegoo/neptune-3/
+    kind: listing
+    date: '2022-05-27'
+    note: Read 2026-12-26.

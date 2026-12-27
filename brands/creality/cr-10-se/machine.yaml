@@ -58,8 +58,13 @@ specs:
       - toms-cr10se
     note: Hardened steel.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: CR10 SE review.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cp-filament
+    note: Creality specifies this diameter in its CR-10 SE PLA profile.
   extruder:
     value: Direct drive (Sprite)
     confidence: sourced
@@ -73,8 +78,12 @@ specs:
     sources:
       - toms-cr10se
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: CR10 SE review.'
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
     value: 600
     display: 600 mm/s
@@ -102,8 +111,11 @@ specs:
       - toms-cr10se
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: Wikipedia: Creality; Tom''s Hardware: CR10 SE review.'
+    value: 32-bit board
+    confidence: sourced
+    sources:
+    - jake-spec
+    note: The table gives no board model.
   display:
     value: 4.3 in touchscreen
     confidence: sourced
@@ -147,3 +159,15 @@ sources:
     kind: review
     date: '2024-02-07'
     note: Read 2026-12-24.
+  - id: cp-filament
+    title: Creality Print — Hyper PLA @Creality CR-10 SE 0.4 nozzle
+    url: https://github.com/CrealityOfficial/CrealityPrint/blob/0ca06cbc37a23d96681dc9641e4c22516590fb18/resources/profiles/Creality/filament/Hyper%20PLA%20%40Creality%20CR-10%20SE%200.4%20nozzle.json
+    kind: source-code
+    date: '2026-12-19'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Creality CR-10 SE
+    url: https://www.3djake.com/creality-3d-printers-spare-parts/cr-10-se
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.

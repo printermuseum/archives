@@ -6,8 +6,9 @@ summary: >-
   220 x 220 x 250 mm.
 released:
   confidence: needs-source
-  note: >-
-    No page that was read gives the release date. The store page was archived on 27 November 2020.
+  note: No page that was read gives the release date. The store page was archived on 27 November 2020. Checked
+    Marlin’s AnyCubic/Mega Zero 2.0/Anycubic V1 example on 2026-12-26. Could not open anycubic.com (2020-11-27)
+    on 2026-12-26.
 price:
   value: 199
   display: "US$199 on sale, US$219 list, November 2020"
@@ -81,8 +82,13 @@ specs:
     sources: [ st-zero2 ]
 electronics:
   mainboard:
-    confidence: needs-source
-    note: "Not named on the store page."
+    value: Board that uses the Melzi Creality pin map in Marlin
+    confidence: sourced
+    sources:
+    - marlin-config
+    - marlin-readme
+    note: Read from Marlin's example settings, which follow Anycubic firmware v0.0.4. The folder is called "Anycubic V1",
+      but no source that was read names the board itself.
   psu:
     value: "24 V, 15 A, 360 W"
     confidence: sourced
@@ -95,3 +101,15 @@ sources:
     url: https://web.archive.org/web/20201127200145/https://www.anycubic.com/collections/3d-printers/products/mega-zero-2-0-fdm-3d-printer
     kind: manufacturer
     note: "Read 2026-12-24."
+  - id: marlin-config
+    title: Marlin — AnyCubic/Mega Zero 2.0/Anycubic V1 Configuration.h
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/AnyCubic/Mega%20Zero%202.0/Anycubic%20V1/Configuration.h
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.
+  - id: marlin-readme
+    title: Marlin — AnyCubic/Mega Zero 2.0/Anycubic V1 README.md
+    url: https://github.com/MarlinFirmware/Configurations/blob/ffda4c4613e773d83d16de4691b9ffbc55aa1979/config/examples/AnyCubic/Mega%20Zero%202.0/Anycubic%20V1/README.md
+    kind: source-code
+    date: '2026-12-25'
+    note: Read 2026-12-26.

@@ -36,20 +36,31 @@ flags:
   open_hardware_note: 3DPrint.com calls it open source. The design files and their licence were not found.
 specs:
   build_volume:
-    confidence: needs-source
-    note: Looked at the maker’s archived product pages and the reports listed below. Fabbaloo only says that it is
-      large. The R1 +Plus is 10 × 9 × 8 in.
+    value: {"x": 225, "y": 245, "z": 210}
+    display: "225 × 245 × 210 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine]
+    note: "Printable dimensions in the Cura profile."
   bed:
     value: Heated
     confidence: sourced
     sources:
       - fab-2014
   nozzle:
-    confidence: needs-source
-    note: Looked at the maker’s archived product pages and the reports listed below.
+    value: 0.4
+    display: "0.4 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-extruder]
+    note: "From the Cura profile for this printer."
   filament:
-    confidence: needs-source
-    note: Looked at the maker’s archived product pages and the reports listed below.
+    value: 1.75
+    display: "1.75 mm"
+    unit: mm
+    confidence: sourced
+    sources: [cura-machine, cura-extruder]
+    note: "From the Cura profile for this printer."
   layer_height:
     value: 0.1
     display: down to 0.1 mm
@@ -66,7 +77,7 @@ specs:
 electronics:
   mainboard:
     confidence: needs-source
-    note: Looked at the maker’s archived product pages and the reports listed below.
+    note: "Looked at the maker’s archived product pages and the reports listed below. Cura’s R1 profile does not identify the controller."
 workflow:
   - step: Slicer
     text: It takes G-code from common open slicers. The maker’s own choice was MatterControl.
@@ -74,6 +85,18 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: cura-extruder
+    title: "UltiMaker Cura, Robo 3D R1 extruder"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/extruders/robo_3d_r1_extruder_0.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. These are the nozzle and filament defaults for this model."
+  - id: cura-machine
+    title: "UltiMaker Cura, Robo 3D R1 printer definition"
+    url: "https://raw.githubusercontent.com/Ultimaker/Cura/c08abd532e83567e2a5c530bbf418e8e020a43af/resources/definitions/robo_3d_r1.def.json"
+    kind: source-code
+    date: "2026-12-26"
+    note: "Read 2026-12-26. The date is the access date. See machine_width, machine_depth and machine_height."
   - id: fab-2014
     title: 'Fabbaloo: The Robo3D Printer (archived 8 February 2014)'
     url: https://web.archive.org/web/20140208000024/http://fabbaloo.com/blog/2014/2/7/the-robo3d-printer.html

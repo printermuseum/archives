@@ -54,14 +54,29 @@ specs:
       - nx-shop
     note: Automatic levelling is listed as an extension.
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune X pre-order.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    - li3d
+    note: Cura lists this as the default for this printer.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune X pre-order.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - elegoo-pla-1
+    - li3d
+    note: Elegoo lists this model in the compatible printers for its 1.75 mm PLA profile.
   extruder:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune X pre-order.'
+    value: Bowden
+    confidence: sourced
+    sources:
+    - li3d
   max_hotend_temp:
     value: 260
     display: 260 °C
@@ -98,8 +113,11 @@ specs:
       - nx-shop
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: elegoo.com: Neptune X pre-order.'
+    value: MKS Neptune X
+    confidence: sourced
+    sources:
+    - marlin-boards
+    note: Marlin lists this board as BOARD_MKS_NEPTUNE_X.
   mcu:
     value: STM32
     confidence: sourced
@@ -129,3 +147,33 @@ sources:
     kind: manufacturer
     date: '2021-06-19'
     note: Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — ELEGOO NEPTUNE X
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_neptune_x.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-2
+    title: Cura 5.10.0 — ELEGOO Base Printer
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/elegoo_base.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: marlin-boards
+    title: Marlin — mainboard identifiers in boards.h
+    url: https://raw.githubusercontent.com/MarlinFirmware/Marlin/93b55f3bb50047eca6851eb46df781d3a752eb7a/Marlin/src/core/boards.h
+    kind: source-code
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
+  - id: elegoo-pla-1
+    title: ElegooSlicer — Generic PLA @Elegoo
+    url: https://github.com/ELEGOO-3D/ElegooSlicer/blob/2d507e39a96ab9562b35d06b23ef5df8fe613297/resources/profiles/Elegoo/filament/Generic/Generic%20PLA%20%40Elegoo.json
+    kind: source-code
+    date: '2026-09-23'
+    note: Read 2026-12-26.
+  - id: li3d
+    title: Les Imprimantes 3D — Elegoo Neptune X
+    url: https://www.lesimprimantes3d.fr/comparateur/imprimante3d/elegoo/neptune-x/
+    kind: listing
+    date: '2021-06-16'
+    note: Read 2026-12-26.

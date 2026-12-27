@@ -41,29 +41,53 @@ specs:
     sources:
       - genius-shop
   bed:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
+    value: Heated bed
+    confidence: sourced
+    sources:
+    - jake-spec
   bed_levelling:
     confidence: needs-source
     note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
   nozzle:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cura-1
+    - cura-2
+    - cura-3
+    note: Cura lists this as the default for this printer.
   filament:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - genius-firmware
+    note: Nominal filament diameter in Artillery’s firmware.
   extruder:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
+    value: Direct drive
+    confidence: sourced
+    sources:
+    - jake-spec
   max_hotend_temp:
     confidence: needs-source
     note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
   max_bed_temp:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
+    value: 130
+    display: 130 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - jake-spec
   max_speed:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
+    value: 150
+    display: 150 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - jake-spec
   weight:
     confidence: needs-source
     note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
@@ -71,12 +95,17 @@ specs:
     confidence: needs-source
     note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
   connectivity:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
+    value: USB and Mini SD card
+    confidence: sourced
+    sources:
+    - jake-spec
 electronics:
   mainboard:
-    confidence: needs-source
-    note: 'Not on the pages read: artillery3d.com: brand history; artillery3d.com: about Artillery; artillery3d.com: Genius.'
+    value: MKS Gen L
+    confidence: sourced
+    sources:
+    - genius-firmware
+    note: Artillery sets MOTHERBOARD to BOARD_MKS_GEN_L.
   drivers:
     value: Quiet drivers
     confidence: sourced
@@ -108,3 +137,33 @@ sources:
     kind: manufacturer
     date: '2021-11-18'
     note: Read 2026-12-24.
+  - id: cura-1
+    title: Cura 5.10.0 — Artillery Genius
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/artillery_genius.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-2
+    title: Cura 5.10.0 — Artillery Base Printer
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/definitions/artillery_base.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: cura-3
+    title: Cura 5.10.0 — Extruder 1
+    url: https://github.com/Ultimaker/Cura/blob/5.10.0/resources/extruders/artillery_base_extruder_0.def.json
+    kind: source-code
+    date: '2025-03-24'
+    note: Read 2026-12-26.
+  - id: genius-firmware
+    title: Artillery Genius — Marlin configuration
+    url: https://github.com/artillery3d/genius-firmware/blob/716d73ecc614487c5ebdefd2f6236834ac66bf7f/Marlin/Configuration.h
+    kind: source-code
+    date: '2019-12-24'
+    note: Read 2026-12-26.
+  - id: jake-spec
+    title: 3DJake — Artillery Genius
+    url: https://www.3djake.com/artillery/genius
+    kind: listing
+    date: '2026-12-26'
+    note: Undated. The date records access on 2026-12-26.
