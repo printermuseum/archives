@@ -57,6 +57,8 @@ export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press, builds
   h('3D models', (m.model.versions || []).map((v) => `- [${v.name}](${abs(v.download)})${mark(v)}: ${flat(v.summary)} (${cadWords(v.official, v.checked)}; licence: ${v.licence})${v.exports?.step ? ` [STEP](${abs(v.exports.step)})` : ''}`));
   h('Running it today', [...m.workflow.map((s, i) => `${i + 1}. ${s.step}${s.alive ? '' : ' (offline now)'}: ${flat(s.text)}`), ...(m.workflow_note ? ['', flat(m.workflow_note)] : [])]);
   h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}${x.author ? ` By ${x.author}.` : ''}${x.licence ? ` Licence: ${x.licence}.` : ''}${(x.links || []).map((l) => ` [${l.title}](${l.url})`).join('')}`));
+  const from = (x) => (x.based_on ? ` Based on ${x.based_on.map((b) => (b.url ? `[${b.name}](${b.url})` : b.machine ? `[${b.name}](${site}/${b.machine}/index.md)` : b.name)).join(', ')}.` : '');
+  h('More changes people made (not stock; we link to these and have not tested them)', (m.mod_links || []).map((x) => `- [${x.title}](${x.url}) (${x.type}) by ${x.author}: ${flat(x.summary)}${from(x)}${x.licence ? ` Licence: ${x.licence}.` : ''}`));
   if (m.flags.open_hardware_note) h('Design files', [flat(m.flags.open_hardware_note)]);
   h('Community builds from this design', builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md) by ${b.designer}, ${b.year}: ${flat(b.summary)}`));
   h('Reviews and reports', press.map((i) => `- ${i.date}: [${i.title}](${i.url})`));
