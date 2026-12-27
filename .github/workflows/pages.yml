@@ -24,12 +24,12 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .cache/cad
-          key: cad-${{ hashFiles('brands/**/model/*.sc') }}
+          key: cad-${{ hashFiles('brands/**/model/*.sc', 'tools/render-cad.mjs', '.github/actions/solidcraft-cli/action.yml') }}
           restore-keys: cad-
       - uses: actions/cache@v4
         with:
           path: .cache/img
-          key: img-${{ hashFiles('brands/**/photos/*', 'brands/**/model/*.sc') }}
+          key: img-${{ hashFiles('brands/**/photos/*', 'brands/**/model/*.sc', 'tools/render-cad.mjs', '.github/actions/solidcraft-cli/action.yml') }}
           restore-keys: img-
       - name: Render SolidCraft models (preview, STEP)
         run: node tools/render-cad.mjs
