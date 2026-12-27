@@ -1,5 +1,5 @@
 name: Add a mod
-description: An upgrade, firmware swap or software for a machine. Mods are kept apart from the stock data.
+description: An upgrade, firmware swap or software for a machine, yours or someone else's. A link and one line are enough.
 title: "[mod] "
 labels: [add-mod]
 body:
@@ -21,8 +21,11 @@ body:
     validations: { required: true }
   - type: dropdown
     id: reversible
-    attributes: { label: Can it be undone?, options: ["Yes", "No", Partly] }
+    attributes: { label: Can it be undone?, options: ["Yes", "No", Partly, "Don't know"] }
     validations: { required: true }
+  - type: input
+    id: based_on
+    attributes: { label: Based on, description: 'The mod or design it was made from, with a link. Leave empty if it stands on its own.' }
   - type: textarea
     id: reversal
     attributes: { label: How to go back to stock }
@@ -38,4 +41,4 @@ body:
     attributes: { label: Steps, description: 'One per line.' }
   - type: textarea
     id: links
-    attributes: { label: Links and files, description: 'Repos, files (with licence), guides.' }
+    attributes: { label: Links and files, description: 'Where it is published: repository, Thingiverse or Printables page, blog. Files with their licence.' }

@@ -54,6 +54,7 @@ export function loadAll() {
       if (!fs.existsSync(mfile)) continue;
       const filesFile = path.join(mdir, 'files.yaml');
       const photosFile = path.join(mdir, 'photos', 'photos.yaml');
+      const modLinksFile = path.join(mdir, 'mod-links.yaml');
       brand.machines.push({
         id: machineId,
         brand: brandId,
@@ -63,6 +64,7 @@ export function loadAll() {
         files: fs.existsSync(filesFile) ? { file: filesFile, data: readYaml(filesFile) } : null,
         photos: fs.existsSync(photosFile) ? { file: photosFile, data: readYaml(photosFile) } : null,
         mods: readYamlDir(path.join(mdir, 'mods')),
+        modLinks: fs.existsSync(modLinksFile) ? { file: modLinksFile, data: readYaml(modLinksFile) || [] } : null,
       });
     }
     brands.push(brand);

@@ -81,6 +81,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   const machineSummaries = [];
   const allFiles = [];
   const allMods = [];
+  const allModLinks = [];
 
   for (const b of brands) {
     const bd = b.data;
@@ -99,6 +100,8 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
         allMods.push(mod);
         return mod;
       });
+      const modLinks = (m.modLinks?.data || []).map((x) => ({ ...x, machine: key, edit_url: editUrl(m.modLinks.file) }));
+      allModLinks.push(...modLinks);
       const photos = photoList(m.photos, m.dir);
       let model = md.model ? { ...md.model } : { status: 'wanted' };
       if (model.versions) {
@@ -181,6 +184,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
         model,
         files,
         mods,
+        mod_links: modLinks,
         photos,
         sources: md.sources || [],
         brand_info: { id: b.id, name: bd.name, accent: bd.accent, accent_dark: bd.accent_dark || bd.accent, status: bd.status, family: bd.family || [] },
@@ -252,6 +256,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     files: allFiles.length,
     files_archived: allFiles.filter((f) => f.status === 'archived').length,
     mods: allMods.length,
+    mod_links: allModLinks.length,
     family_models: brandSummaries.reduce((n, b) => n + b.family_count, 0),
   };
   // Community builds: apart from brands and machines, so they are in no count, timeline or comparison.
@@ -327,7 +332,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title)),
   });
   put('files.json', { api_version: API_VERSION, generated, collections: readYaml(path.join(ROOT, 'mirrors', 'collections.yaml')).collections, files: allFiles });
-  put('mods.json', { api_version: API_VERSION, generated, mods: allMods });
+  put('mods.json', { api_version: API_VERSION, generated, mods: allMods, links: allModLinks });
   put('timeline.json', {
     api_version: API_VERSION,
     generated,
@@ -381,7 +386,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       }),
       ...allFiles.map((f) => ({ type: 'file', key: `${f.machine}#${f.id}`, title: f.name, text: `${f.description} ${f.kind} ${f.licence}`, url: `machines/${f.machine}.json` })),
       ...builds.map((c) => ({ type: 'community', key: c.id, title: c.name, text: `${c.summary} Designed by ${c.designer}.`, url: 'community.json' })),
-      ...allMods.map((x) => ({ type: 'mod', key: `${x.machine}#${x.id}`, title: x.title, text: `${x.summary} ${x.author}`, url: `machines/${x.machine}.json` })),
+      ...[...allMods, ...allModLinks].map((x) => ({ type: 'mod', key: `${x.machine}#${x.id}`, title: x.title, text: `${x.summary} ${x.author}`, url: `machines/${x.machine}.json` })),
     ],
   });
   return { files: out.files, assets };

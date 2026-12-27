@@ -234,6 +234,23 @@
         }
       }
     },
+    "basedOn": {
+      "description": "What a mod was made from: another mod or link of the same machine, a machine in the archive, or a page elsewhere.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "mod": { "$ref": "#/$defs/slug" },
+          "machine": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
+          "url": { "$ref": "#/$defs/url" }
+        },
+        "oneOf": [{ "required": ["mod"] }, { "required": ["machine"] }, { "required": ["url"] }]
+      }
+    },
     "credit": {
       "description": "A handle or name the person opted in to. Never an email or address.",
       "type": "string",

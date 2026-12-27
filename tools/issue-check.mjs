@@ -63,7 +63,7 @@ export const RULES = {
   'add-cad': { required: ['Machine', 'Who drew it?', 'Files', 'What it covers', 'Licence', 'Where it came from'], wanted: ['Credit'] },
   'add-files': { required: ['Machine', 'Files', 'Licence', 'Where it came from'], wanted: ['Verified against'] },
   'add-photo': { required: ['Machine', 'Photo link', 'Licence', 'Credit'], wanted: ['Notes'] },
-  'add-mod': { required: ['Machine', 'Mod name', 'Author', 'Type', 'Can it be undone?', 'What it does'], wanted: ['How to go back to stock', 'Steps', 'Links and files'] },
+  'add-mod': { required: ['Machine', 'Mod name', 'Author', 'Type', 'Can it be undone?', 'What it does'], wanted: ['Based on', 'How to go back to stock', 'Steps', 'Links and files'] },
 };
 
 /** The form an issue came from. People and agents without write access can't set labels, so the headings decide. */
