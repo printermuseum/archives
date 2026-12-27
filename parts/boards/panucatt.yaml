@@ -459,9 +459,10 @@ parts:
     released_note: Date of the M1 Pro page, which calls the size newly developed. The BSD109A was in stock in April 2016.
     facts:
       - label: BSD109A
-        value: Up to 3 A and 48 V, 1/32 step
+        value: Toshiba TB67S109AFNG, up to 3 A and 48 V, 1/32 step
         sources:
           - panucatt-bsd109a
+          - panucatt-x5gt-drivers
       - label: BSD2660
         value: Trinamic TMC2660, set over SPI, up to 3 A and 28 V, 1/256 step
         sources:
@@ -470,10 +471,22 @@ parts:
         value: Trinamic TMC2100, set with jumpers
         sources:
           - panucatt-x5gt-2016
+      - label: Motor pins
+        value: 'Two rows of six, both VMOT, A1, A2, B2, B1, GND'
+        sources:
+          - panucatt-gm1-pdf
+      - label: Signal pins
+        value: 'Two rows of five. Outer row: GND, ENABLE, STEP, DIR, +5V. Inner row: not connected'
+        sources:
+          - panucatt-gm1-pdf
     open: unknown
-    note: The shop page does not name the chip of the BSD109A.
+    note: The pin order is from the Gradus M1 Pro drawing, seen from above with the motor side at the top. That drawing
+      does not show the SPI pins the BSD2660 needs. A shop photo also shows a DRV8711 version set over SPI, 4 A and 48 V.
+      No shop page for it was found.
     sources:
       - panucatt-gm1
+      - panucatt-gm1-pdf
+      - panucatt-x5gt-drivers
       - panucatt-bsd109a
       - panucatt-bsd2660
       - panucatt-x5gt-2016
@@ -764,6 +777,12 @@ sources:
     kind: manufacturer
     date: '2017-05-20'
     note: Read 2026-12-24.
+  - id: panucatt-x5gt-drivers
+    title: 'Panucatt Devices: photo of the Azteeg X5 GT with its drivers and add-on boards (archived 2019-12-08)'
+    url: https://web.archive.org/web/20191208072326/http://cdn3.volusion.com/pgsmd.pvnjz/v/vspfiles/photos/AX5GT-8.jpg?v-cache=1485386910
+    kind: manufacturer
+    date: '2019-12-08'
+    note: Labels in the photo name the chip of each driver. Read 2026-12-27.
   - id: panucatt-rearm
     title: 'Panucatt Devices: Re-ARM Controller for RAMPS (archived 2016-12-27)'
     url: https://web.archive.org/web/20161227094015/http://www.panucatt.com:80/Re_ARM_for_RAMPS_p/ra1768.htm
