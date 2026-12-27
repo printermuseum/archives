@@ -20,8 +20,12 @@ try {
 }
 const CACHE = path.join(import.meta.dirname, '..', '.cache', 'cad');
 fs.mkdirSync(CACHE, { recursive: true });
+// SolidCraft draws the guide paths of wires and belts over everything, also through closed covers. A picture shows the parts only.
+const CLEAN = JSON.stringify([{ command: 'browser.visibility', params: { visible: false, folder: 'routes' } }]);
+const clean = path.join(CACHE, 'parts-only.json');
+fs.writeFileSync(clean, CLEAN);
 const version = execFileSync(cli, ['--version'], { encoding: 'utf8' });
-const used = new Set();
+const used = new Set(['parts-only.json']);
 let n = 0;
 let reused = 0;
 let failed = 0;
@@ -32,12 +36,12 @@ for (const b of loadAll()) {
       const sc = path.join(m.dir, v.file);
       const base = sc.replace(/\.sc$/, '');
       // A whole printer takes minutes to render, so results are kept by content: the .sc file and the CLI version.
-      const key = crypto.createHash('sha256').update(version).update(fs.readFileSync(sc)).update(v.camera ? JSON.stringify(v.camera) : '').digest('hex');
+      const key = crypto.createHash('sha256').update(version).update(CLEAN).update(fs.readFileSync(sc)).update(v.camera ? JSON.stringify(v.camera) : '').digest('hex');
       const kept = (ext) => path.join(CACHE, `${key}.${ext}`);
       used.add(`${key}.png`).add(`${key}.step`);
       try {
         if (!['png', 'step'].every((ext) => fs.existsSync(kept(ext)))) {
-          execFileSync(cli, ['snapshot', '--in', sc, '--out', `${base}.png`, ...(v.camera ? ['--camera', JSON.stringify(v.camera)] : ['--view', 'iso']), '--width', '1600', '--height', '1100', '--no-grid', '--no-axes', '--transparent'], { stdio: ['ignore', 'ignore', 'inherit'] });
+          execFileSync(cli, ['snapshot', clean, '--in', sc, '--out', `${base}.png`, ...(v.camera ? ['--camera', JSON.stringify(v.camera)] : ['--view', 'iso']), '--width', '1600', '--height', '1100', '--no-grid', '--no-axes', '--transparent'], { stdio: ['ignore', 'ignore', 'inherit'] });
           execFileSync(cli, ['run', '--in', sc, '--out', `${base}.step`, '--quiet'], { stdio: 'inherit' });
           for (const ext of ['png', 'step']) fs.copyFileSync(`${base}.${ext}`, kept(ext));
           n++;
