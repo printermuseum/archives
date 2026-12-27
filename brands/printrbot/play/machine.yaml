@@ -173,20 +173,6 @@ model:
       note: "Not under the CC licence: the Micro-USB and microSD connector models (10118194-0001LF, 114-00841-68) are by Amphenol Communications Solutions, and some screws, spacers, the insert and the press-in nuts are catalogue models by McMaster-Carr and PEM. Their makers' terms apply."
       licence: CC-BY-SA-3.0
       credit: Printrbot (original CAD and Printrboard); Amphenol Communications Solutions (USB and microSD connector models)
-    - id: constrained
-      kind: constrained
-      name: Working axes
-      file: model/play-constrained.sc
-      summary: The factory CAD with joints added, so X, Y and Z move and turning a motor shaft moves its axis. X travels 100 mm, Y 103 mm and Z 136 mm. All 292 bodies start where Printrbot's file has them, and no parts were added.
-      based_on: play-step
-      assumed:
-        - The joints are ours, worked out from the shapes in Printrbot's STEP. Its file has none.
-        - The Z screw moves 1.584 mm per turn, worked out from the published steps per mm. The file shows a plain rod.
-        - The belt clamp is taken as fixed to the bed. The file shows no fastener there.
-        - The X carriage plate and the two fans are open surfaces in the file, so they are left out of the travel limits.
-      note: The yellow mark on the first History step is SolidCraft's note about seams it adds to round faces on import. No body moved or changed size.
-      licence: CC-BY-SA-3.0
-      credit: Printrbot (original CAD)
     - id: factory
       kind: factory
       name: Factory CAD

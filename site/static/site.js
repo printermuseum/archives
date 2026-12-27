@@ -244,6 +244,13 @@ const make = {
     return box;
   },
 };
+// On a phone the moving printer says how tall it is, and its frame grows when a part of it unfolds
+addEventListener('message', (e) => {
+  if (e.data?.type !== 'viewer-height') return;
+  const f = [...document.querySelectorAll('.live iframe')].find((x) => x.contentWindow === e.source);
+  const n = Number(e.data.height);
+  if (f) f.style.height = n > 0 ? `${Math.min(3000, Math.max(300, n))}px` : '';
+});
 for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', async () => {
   b.disabled = true;
   const label = b.querySelector('.btn');
@@ -253,7 +260,7 @@ for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('cl
     const el = await make[b.dataset.view](b.dataset.src.split(' '), b.dataset.title);
     b.parentElement.classList.add('open');
     b.replaceWith(el);
-    if (matchMedia('(max-width:44rem)').matches && el.querySelector('iframe')) el.querySelector('iframe').scrollIntoView({ block: 'center' });
+    if (matchMedia('(max-width:44rem)').matches && el.querySelector('iframe')) el.querySelector('iframe').scrollIntoView({ block: 'start' });
   } catch {
     b.disabled = false;
     label.textContent = `${was}: it did not load, try again`;
