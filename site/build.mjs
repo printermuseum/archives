@@ -94,7 +94,7 @@ const TYPE = [[/\.(sc|step|stp|stl|3mf|igs|iges|glb|f3d|scad)$/i, 'cad'], [/\.(d
 const iconFor = (name, kind) => ICON[kind] || TYPE.find(([re]) => re.test(name))?.[1] || 'archive';
 // who made an upgrade, its licence and where to get it
 const modFoot = (x) => { const who = [x.author ? `By ${x.author}` : '', x.licence].filter(Boolean).map(esc).join('. '); const links = (x.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.title)}</a>`).join(', '); return who || links ? `<small class="modfoot">${who}${who && links ? '. ' : ''}${links}</small>` : ''; };
-const fileRow = ({ url, name, file = '', about = '', small = [], mark, sum, kind, thumb }) => `<li><span class="fpic${thumb ? ' shot' : ''}">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<svg aria-hidden="true"><use href="${BASE}files.svg#${iconFor(file || name, kind)}"/></svg>`}</span><div><span>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<b>${esc(name)}</b>`}${badge(mark)}</span>${about ? `<span>${esc(about)}</span>` : ''}${small.filter(Boolean).length || sum ? `<small>${small.filter(Boolean).map(esc).join(', ')}${sum ? ` <details><summary>checksum</summary><code>${sum}</code></details>` : ''}</small>` : ''}</div></li>`;
+const fileRow = ({ url, name, file = '', about = '', small = [], mark, sum, kind, thumb, gets = [] }) => `<li><span class="fpic${thumb ? ' shot' : ''}">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<svg aria-hidden="true"><use href="${BASE}files.svg#${iconFor(file || name, kind)}"/></svg>`}</span><div><span>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<b>${esc(name)}</b>`}${badge(mark)}</span>${about ? `<span>${esc(about)}</span>` : ''}${small.filter(Boolean).length || sum ? `<small>${small.filter(Boolean).map(esc).join(', ')}${sum ? ` <details><summary>checksum</summary><code>${sum}</code></details>` : ''}</small>` : ''}${gets.length ? `<span class="gets">${gets.map(([u, l, n]) => `<a class="btn" href="${esc(u)}" aria-label="${esc(`${name}, ${l}`)}">${esc(l)}${n ? ` <small>${kb(n)}</small>` : ''}</a>`).join('')}</span>` : ''}</div></li>`;
 // The button keeps what to load; site.js puts the viewer in the button's place.
 const viewer = (kind, src, label, title, { picture: pic, links = [] } = {}) => `<div class="viewer ${kind}"><button type="button" data-view="${kind}" data-src="${esc(src.join(' '))}" data-title="${esc(title)}">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : ''}<span class="btn">${esc(label)}</span></button>${links.length ? `<noscript><p>${links.map((l) => `<a href="${esc(l.url)}">${esc(l.name)}</a>`).join(', ')}</p></noscript>` : ''}</div>`;
 
@@ -324,6 +324,9 @@ async function brand(id) {
 }
 
 const KIND = { factory: 'Original CAD, untouched', constrained: 'Original CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
+const MODELABOUT = { factory: "The maker's own CAD as published. Nothing moves.", constrained: "The maker's CAD with joints added: drag an axis and it moves.", complete: 'Every part in place, and the axes move.', modelled: 'Modelled from measurements.' };
+// STEP holds shapes, not joints: a model that only adds joints has nothing to give in STEP when the maker's CAD is there too
+const stepOf = (x, all) => x.exports?.step && !(x.kind === 'constrained' && all.some((v) => v !== x && v.exports?.step)) && x.exports.step;
 const FWSTATE = { active: 'Still developed', ended: 'No longer developed', unknown: 'Unknown' };
 const FILEKIND = { docs: 'Guides and data sheets', image: 'System images', hardware: 'Hardware', source: 'Firmware source', profile: 'Slicer profiles', drawing: 'Drawings', firmware: 'Firmware', cad: 'CAD', manual: 'Manuals', 'parts-list': 'Parts lists', schematic: 'Electronics', software: 'Software', config: 'Settings' };
 const cadNote = (official, checked) => { const w = cadWords(official, checked); return w[0].toUpperCase() + w.slice(1); };
@@ -365,21 +368,22 @@ async function machine(key) {
     // The same parts in the same pose give the same picture: show each picture once per page.
     const hash = (s) => crypto.createHash('sha256').update(fs.readFileSync(path.join(api, s))).digest('hex');
     const seen = new Set(main ? [hash(src(main[0]))] : []);
+    // Where the page has a moving model above, SolidCraft opens in its own tab only: inside the page the complete Play needs over 13 minutes to load (27 December 2026)
     for (const x of vs) {
       const has = x.preview && fs.existsSync(path.join(api, x.preview));
       const pv = has && !seen.has(hash(x.preview)) ? await picture(x.preview, 700) : null;
       if (has) seen.add(hash(x.preview));
-      body += `<article>${pv ? `<img src="${pv.url}" width="${pv.w}" height="${pv.h}" loading="lazy" alt="${esc(`${m.full_name}, ${x.name}`)}">` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><p class="acts">${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a>` : ''}<a href="${apiUrl(x.download)}">Download .sc</a>${x.exports?.step ? `<a href="${apiUrl(x.exports.step)}">Download STEP</a>` : ''}${badge(x.badge)}</p>${x.embed_url ? viewer('frame', [x.embed_url], 'Open the 3D model here (about 100 MB the first time)', `${m.full_name}: ${x.name} in SolidCraft`) : ''}${x.assumed?.length || x.note ? `<details><summary>What we assumed</summary>${x.assumed?.length ? `<ul>${x.assumed.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}</details>` : ''}<p class="quiet">${esc(x.official || x.kind === 'modelled' ? KIND[x.kind] : KIND[x.kind].replace('Original CAD', 'CAD'))}${x.official ? '' : `. ${esc(cadNote(false, x.checked))}`}. ${esc(x.licence || '')}${x.credit ? `, ${esc(x.credit)}` : ''}</p></article>`;
+      body += `<article>${pv ? `<img src="${pv.url}" width="${pv.w}" height="${pv.h}" loading="lazy" alt="${esc(`${m.full_name}, ${x.name}`)}">` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><p class="acts">${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a>` : ''}<a href="${apiUrl(x.download)}">Download .sc</a>${stepOf(x, vs) ? `<a href="${apiUrl(x.exports.step)}">Download STEP</a>` : ''}${badge(x.badge)}</p>${x.embed_url && !views.length ? viewer('frame', [x.embed_url], 'Open the 3D model here (about 100 MB the first time)', `${m.full_name}: ${x.name} in SolidCraft`) : ''}${x.assumed?.length || x.note ? `<details><summary>What we assumed</summary>${x.assumed?.length ? `<ul>${x.assumed.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}</details>` : ''}<p class="quiet">${esc(x.official || x.kind === 'modelled' ? KIND[x.kind] : KIND[x.kind].replace('Original CAD', 'CAD'))}${x.official ? '' : `. ${esc(cadNote(false, x.checked))}`}. ${esc(x.licence || '')}${x.credit ? `, ${esc(x.credit)}` : ''}</p></article>`;
     }
     body += '</div></section>';
   }
   if (m.files.length || vs.length) {
     const kinds = [...new Set(m.files.map((f) => f.kind))];
     const thumbs = new Map(); for (const x of vs) if (x.preview && fs.existsSync(path.join(api, x.preview))) thumbs.set(x, (await picture(x.preview, 320)).url);
-    const models = vs.flatMap((x) => [
-      fileRow({ url: apiUrl(x.download), name: `${x.name} (.sc)`, about: 'SolidCraft file of this model, with its history.', small: [x.size ? kb(x.size) : '', x.licence], mark: x.badge, kind: 'cad', thumb: thumbs.get(x) }),
-      ...(x.exports?.step ? [fileRow({ url: apiUrl(x.exports.step), name: `${x.name} (STEP)`, about: 'STEP export of this model.', small: [x.step_size ? kb(x.step_size) : '', x.licence], mark: x.badge, kind: 'cad', thumb: thumbs.get(x) })] : []),
-    ]).join('');
+    // One row for each model, with a button for each format
+    const models = vs.map((x) => fileRow({ name: x.name, about: MODELABOUT[x.kind] || '', small: [x.licence], mark: x.badge, kind: 'cad', thumb: thumbs.get(x), gets: [
+      [apiUrl(x.download), 'SolidCraft', x.size], ...(stepOf(x, vs) ? [[apiUrl(x.exports.step), 'STEP', x.step_size]] : []),
+    ] })).join('');
     const listed = m.files.filter((f) => fileUrl(f));
     body += `<section><h2>Files</h2>${badgeKey([...listed, ...m.files, ...vs].map((f) => f.badge))}${models ? `<h3>3D models</h3><ul class="files">${models}</ul>` : ''}${kinds.map((k) => `<h3>${esc(FILEKIND[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' '))}</h3><ul class="files">${m.files.filter((f) => f.kind === k).map((f) => fileRow({ url: fileUrl(f), name: f.name, kind: f.kind, thumb: f.thumbnail && apiUrl(f.thumbnail), about: f.description, small: [f.size ? kb(f.size) : '', /^(not|none) stated$/i.test(f.licence) ? 'licence not stated' : /^not confirmed/i.test(f.licence) ? 'licence not confirmed' : f.licence, f.status === 'archived' ? '' : (f.sha256 ? 'copy kept, not published here' : 'not archived yet'), f.cad_origin === 'unofficial' ? cadWords(false, f.cad_check) : ''], mark: f.badge, sum: f.sha256 })).join('')}</ul>`).join('')}</section>`;
   }
