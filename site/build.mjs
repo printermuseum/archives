@@ -266,7 +266,7 @@ const years = [...new Set(machines.map((m) => m.year))];
 const known = years.filter(Boolean);
 
 async function home() {
-  let body = `<section class="intro"><h1>${machines.length} printers, ${known[0]} to ${known.at(-1)}, as they were made.</h1><p>Specs with their sources, manuals, firmware and CAD, kept so these machines can be run, repaired and rebuilt.</p>
+  let body = `<section class="intro"><h1>${machines.length.toLocaleString('en-US')} printers, ${known[0]} to ${known.at(-1)}, as they were made.</h1><p>Specs with their sources, manuals, firmware and CAD, kept so these machines can be run, repaired and rebuilt.</p>
   <div class="filter needs-js"><div role="group" aria-label="Show one kind of printer">${[['', 'All printers'], ['filament', 'Filament'], ['resin', 'Resin']].map(([k, n]) => `<button type="button" data-kind-filter="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div><select id="brand" aria-label="Show one brand"><option value="">All brands</option>${idx.brands.filter((b) => machines.some((m) => m.brand === b.id)).map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></div></section>`;
   body += `<section class="wall time" aria-label="Printers by year">${(await Promise.all(machines.map((m, i) => exhibit(m, 'brand', m.year !== machines[i - 1]?.year)))).join('')}</section>`;
   body += `<p class="key">${volume({ x: 200, y: 200, z: 200 }, 0.1)}<span>The box beside each name is what it can print, all drawn to one scale. This one is 200 mm on each side.</span></p>`;
@@ -354,8 +354,14 @@ async function machine(key) {
   const top = body; body = `<section class="prose">${paras(m.summary)}</section>${m.safety.length ? `<section class="safety"><h2>Safety</h2><ul>${m.safety.map((x) => `<li>${inline(x.text)}${cite(x, S)}</li>`).join('')}</ul></section>` : ''}`; const start = body.length;
   const vs = m.model.versions || [];
   const views = m.model.viewers || [];
-  if (vs.length || views.length) {
-    body += `<section><h2>3D model</h2>${m.model.note ? `<p>${esc(m.model.note)}</p>` : ''}${views.map((x) => `${viewer('frame', [x.url], `${x.title} (${x.size_mb} MB)`, `${m.full_name}: ${x.title}`, { links: [{ url: x.url, name: x.title }] })}<p class="quiet">CAD: ${esc(x.credit)}.${x.note ? ` ${esc(x.note)}` : ''}</p>`).join('')}<div class="models">`;
+  // The moving models get the full width of the page, above the columns: their controls need the room. A recorded print comes first.
+  const simOf = (u) => new URL(u).searchParams.get('sim'), liveName = (u) => simOf(u) || new URL(u).searchParams.get('model');
+  const live = views.length ? `<section class="live"><h2>See it move</h2>${vs.length || !m.model.note ? '' : `<p>${esc(m.model.note)}</p>`}<div class="lives">${[...views].sort((a, b) => !!simOf(b.url) - !!simOf(a.url)).map((x) => {
+    const pic = `live/${liveName(x.url)}.jpg`;
+    return viewer('frame', [x.url], `${x.title} (${x.size_mb} MB)`, `${m.full_name}: ${x.title}`, { picture: fs.existsSync(path.join(here, 'static', pic)) ? `${BASE}${pic}` : null, links: [{ url: x.url, name: x.title }] });
+  }).join('')}</div><p class="quiet">${[...new Set(views.map((x) => `CAD: ${esc(x.credit)}.${x.note ? ` ${esc(x.note)}` : ''}`))].join('<br>')}</p></section>` : '';
+  if (vs.length) {
+    body += `<section><h2>3D model</h2>${m.model.note ? `<p>${esc(m.model.note)}</p>` : ''}<div class="models">`;
     // The same parts in the same pose give the same picture: show each picture once per page.
     const hash = (s) => crypto.createHash('sha256').update(fs.readFileSync(path.join(api, s))).digest('hex');
     const seen = new Set(main ? [hash(src(main[0]))] : []);
@@ -391,7 +397,7 @@ async function machine(key) {
   noteSources = S;
   if (m.flags.open_hardware_note) body += `<section class="prose"><h2>${OPENHW[m.flags.open_hardware] || (m.flags.open_hardware === 'none' ? 'Closed hardware' : 'Design files')}</h2><p>${note(m.flags.open_hardware_note)}</p></section>`;
   const thin = body.length - start < 1500 && shots.length < 2; // too little for a column of its own
-  body = `${top}<div class="columns${thin ? ' thin' : ''}"><div class="main">${body}`;
+  body = `${top}${live}<div class="columns${thin ? ' thin' : ''}"><div class="main">${body}`;
   noteSources = S;
   const gaps = [...id.missing, ...sp.missing, ...el.missing];
   body += `</div><aside class="sheet"><h2>${read(`brands/${m.brand}.json`).kind === 'open-design' ? 'As designed' : 'As sold'}</h2><dl class="facts">${sp.html}${shape}</dl>${el.html || m.electronics_note ? `<h2>Electronics</h2>${el.html ? `<dl class="facts">${el.html}</dl>` : ''}${m.electronics_note ? `<p class="quiet">${note(m.electronics_note)}</p>` : ''}` : ''}${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, 'fact')} we couldn't confirm</summary><ul>${gaps.map(([l, n]) => `<li><b>${esc(l)}</b>${n ? `: ${note(n)}` : ''}</li>`).join('')}</ul><p><a href="${ask('1-fix-fact.yml', { title: `[fix] ${m.full_name}: `, page: `${SITE}/${key}/` })}">Know one? Tell us, with a source.</a></p></details>` : ''}</aside></div>`;
@@ -478,7 +484,7 @@ function slicers() {
 function software() {
   const s = readIf('software.json');
   if (!s) return page('software/', { title: 'Software', desc: 'Firmware and software for 3D printers.', body: '<h1>Software</h1><p>The list is being built.</p>' });
-  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section>${SLICERS.length || SOFTGUIDES.length ? `<section><h2>Start here</h2><ul class="guides">${SLICERS.length ? `<li><a href="${BASE}software/slicers/"><b>Slicers and where they came from</b></a><span>${SLICERS.length} programs from Skeinforge to today, with a family tree and old versions.</span></li>` : ''}${guideList(SOFTGUIDES).replace(/^<ul class="guides">|<\/ul>$/g, '')}</ul></section>` : ''}<div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
+  page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length.toLocaleString('en-US')} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section>${SLICERS.length || SOFTGUIDES.length ? `<section><h2>Start here</h2><ul class="guides">${SLICERS.length ? `<li><a href="${BASE}software/slicers/"><b>Slicers and where they came from</b></a><span>${SLICERS.length} programs from Skeinforge to today, with a family tree and old versions.</span></li>` : ''}${guideList(SOFTGUIDES).replace(/^<ul class="guides">|<\/ul>$/g, '')}</ul></section>` : ''}<div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
 }
 // ---- Boards, stepper drivers, hotends and extruders: one timeline each, with what each grew out of and led to. Accessories: by group.
 const partLink = (x) => (x.part ? `<a href="${BASE}parts/${x.part}/">${esc(x.name)}</a>` : esc(x.name));
@@ -574,7 +580,8 @@ async function parts() {
   const tabs = (now) => `<nav class="jump" aria-label="Parts">${kinds.map((k) => `<a href="${BASE}parts/${k}/"${k === now ? ' aria-current="page"' : ''}>${PARTKIND[k][0]}</a>`).join('')}</nav>`;
   const seen = (list) => list.filter((p) => thumbs.get(p.key));
   const span = (list) => { const y = list.map((p) => p.year).filter(Boolean); return y.length ? `, ${Math.min(...y)} to ${Math.max(...y)}` : ''; };
-  const tile = (href, name, list, words) => { const p = seen(list)[0]; return `<a class="exhibit" href="${href}"><span class="stand">${p ? img({ ...thumbs.get(p.key), alt: '' }, true) : ''}</span><span class="placard"><b>${name}</b><span>${words}</span></span></a>`; };
+  const FACE = { hotends: 'hotends/e3d/v6', extruders: 'extruders/bondtech/lgx' }; // else the oldest with a picture
+  const tile = (href, name, list, words) => { const all = seen(list), p = all.find((x) => x.key === FACE[x.kind]) || all[0]; return `<a class="exhibit" href="${href}"><span class="stand">${p ? img({ ...thumbs.get(p.key), alt: '' }, true) : ''}</span><span class="placard"><b>${name}</b><span>${words}</span></span></a>`; };
   page('parts/', { title: 'Parts', desc: 'How printer boards, stepper drivers, hotends and extruders developed year by year, and the accessories people add beside a printer.', body: `<section class="intro small"><h1>Parts and accessories</h1><p>What printers were built from, where each part came from, and what people add beside a printer.</p></section><div class="wall kinds">${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); return tile(`${BASE}parts/${k}/`, PARTKIND[k][1], l, `${l.length}${span(l)}`); }).join('')}</div>` });
   for (const k of kinds) {
     const list = PARTS.filter((p) => p.kind === k);
