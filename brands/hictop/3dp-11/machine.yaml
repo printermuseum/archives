@@ -1,0 +1,283 @@
+id: 3dp-11
+brand: hictop
+name: 3DP-11
+aliases:
+- 3DP-12
+- 3DP-17
+- 3DP-17BK
+- HICTOP 3DP-11
+- HICTOP 3DP-12
+- HICTOP 3DP-17
+tagline: HICTOP's aluminium-frame i3 kit, also sold as 3DP-12 and 3DP-17
+summary: 'A Prusa i3 kit with an aluminium frame from HIC Technology. HICTOP sold it under several model numbers
+  on one frame: the 3DP-12 adds a bed levelling sensor, and the 3DP-17 adds the sensor and a filament monitor. BK
+  and WT in a model number are the black and white versions.'
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: HIC Technology names it a RepRap Prusa i3.
+  sources:
+  - h-shop11
+variants:
+- id: 3dp-12
+  name: 3DP-12
+  differences: With a bed levelling sensor.
+  sources:
+  - h-man12
+  - h-manpage
+- id: 3dp-17
+  name: 3DP-17
+  differences: With a bed levelling sensor and a filament monitor that pauses the print when the filament runs out.
+  sources:
+  - h-man17
+  - h-shop17
+- id: 3dp-17bk
+  name: 3DP-17BK
+  differences: The 3DP-17 in black.
+  sources:
+  - h-shop17
+  - hatena-17bk
+- id: 3dp-17wt
+  name: 3DP-17-WT
+  differences: The 3DP-17 in white.
+  sources:
+  - h-shop17
+released:
+  confidence: needs-source
+  note: Sold by mid-2016, when HIC Technology's own pages listed the 3DP-11 and 3DP-17. No launch date was found.
+price:
+  unit: USD
+  confidence: disputed
+  values:
+  - value: 350
+    display: US$350 to 399 (3DP-11 bk)
+    sources:
+    - h-shop11
+  - value: 545
+    display: US$545 (3DP-17)
+    sources:
+    - h-shop17
+  note: Prices on HIC Technology's own product pages in 2016.
+kinematics: cartesian-bed-y
+frame: Aluminium extrusion with acrylic parts
+key_facts:
+- value: 270 × 210 × 200
+  label: build volume, mm
+- value: Aluminium
+  label: frame
+- value: 8 kg
+  label: weight
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    unit: mm
+    confidence: disputed
+    values:
+    - value:
+        x: 270
+        y: 210
+        z: 200
+      display: 270 × 210 × 200 mm
+      sources:
+      - h-shop11
+      - h-shop17
+      - h-cura
+      note: HIC Technology's figure. Its Marlin builds set travel to 210 × 270 × 200 mm.
+    - value:
+        x: 270
+        y: 210
+        z: 178
+      display: 10.6 × 8.3 × 7.0 in (about 270 × 210 × 178 mm)
+      sources:
+      - az-17
+      note: The black kit on Amazon.
+    - value:
+        x: 210
+        y: 270
+        z: 185
+      display: 210 × 270 × 185 mm
+      sources:
+      - hatena-17bk
+      note: The 3DP-17BK listing title.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - h-shop17
+    - h-cura
+  bed_levelling:
+    confidence: disputed
+    values:
+    - value: Manual on the 3DP-11
+      display: Manual on the 3DP-11; sensor on the 3DP-12 and 3DP-17
+      sources:
+      - h-man11
+      - h-man12
+      - h-man17
+    - value: Auto level on the 3DP-11 bk
+      display: Automatic on the 3DP-11 bk as well
+      sources:
+      - h-shop11
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - h-shop11
+    - h-shop17
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - h-shop11
+    - h-shop17
+  max_hotend_temp:
+    value: 250
+    display: 250 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - h-shop11
+    - h-shop17
+    - h-cura
+  max_bed_temp:
+    unit: °C
+    confidence: disputed
+    values:
+    - value: 70
+      display: 70 °C
+      sources:
+      - h-shop11
+    - value: 110
+      display: 110 °C
+      sources:
+      - h-shop17
+      - h-cura
+  max_speed:
+    value: 120
+    display: 120 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - h-shop11
+    - h-shop17
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+    - h-shop17
+    - az-17
+  weight:
+    value: 8
+    display: 8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - h-shop17
+    - az-17
+  footprint:
+    value: 430 × 505 × 380 mm
+    confidence: sourced
+    sources:
+    - h-shop17
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+    - h-cura
+electronics:
+  mainboard:
+    value: ATmega2560 board with RAMPS 1.4 built in
+    confidence: sourced
+    sources:
+    - az-17
+  display:
+    value: LCD2004
+    confidence: sourced
+    sources:
+    - h-list
+    note: Named for the 3DP-11-WT.
+  psu:
+    confidence: disputed
+    values:
+    - value: 12 V
+      display: 12 V
+      sources:
+      - h-shop17
+    - value: 24 V 15 A
+      display: 24 V 15 A
+      sources:
+      - az-17
+      note: The black kit sold on Amazon in 2018.
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - h-fw
+    note: HICTOP posts separate Marlin builds for the 3DP-11, 3DP-12 and 3DP-17.
+model:
+  status: wanted
+sources:
+- id: h-man11
+  title: 'HICTOP: 3DP-11 user manual, Japanese V1.0 (PDF)'
+  url: https://cdn.shopify.com/s/files/1/1671/6015/files/2._7dfed30a-3750-42bf-8aba-df2be514ed4c.pdf
+  kind: manufacturer
+  note: Assembly guide with a Z limit switch and no levelling sensor. Read 2026-12-27.
+- id: h-man12
+  title: 'HICTOP: 3DP-12 user manual, Japanese V1.0 (PDF)'
+  url: https://cdn.shopify.com/s/files/1/1671/6015/files/2..pdf
+  kind: manufacturer
+  note: Assembly guide with a levelling sensor. Read 2026-12-27.
+- id: h-man17
+  title: 'HICTOP: 3DP-17 user manual, Japanese V1.0 (PDF)'
+  url: https://cdn.shopify.com/s/files/1/1671/6015/files/2._171cf1fa-25e0-442d-9356-6f4c87567e6f.pdf
+  kind: manufacturer
+  note: Assembly guide with a levelling sensor and a filament monitor. Read 2026-12-27.
+- id: h-manpage
+  title: 'HICTOP: user manual downloads'
+  url: https://www.hictop3dprinter.com/pages/user-manual
+  kind: manufacturer
+  note: Read 2026-12-27.
+- id: h-cura
+  title: 'HICTOP: user manual and Cura guide for 3DP-11, 12, 16 and 17 (PPTX)'
+  url: https://cdn.shopify.com/s/files/1/1671/6015/files/Manual_for_HICTOP_3DP11_beginner-carol-Michael.pptx
+  kind: manufacturer
+  note: Read 2026-12-27.
+- id: h-fw
+  title: 'HICTOP: firmware downloads'
+  url: https://www.hictop3dprinter.com/pages/firmware
+  kind: manufacturer
+  note: Lists Marlin builds by model; 3DP-03 and 3DP-11 share one heading. Read 2026-12-27.
+- id: h-shop11
+  title: 'HIC Technology: 3DP-11 bk product page (archived)'
+  url: https://web.archive.org/web/20161105080803/http://www.hictop3dprinter.com/sale-8038764-high-quality-precision-reprap-prusa-i3-table-3d-printer-big-size-270-210-200mm.html
+  kind: manufacturer
+  note: Read 2026-12-27.
+- id: h-shop17
+  title: 'HIC Technology: 3DP-17 product page (archived)'
+  url: https://web.archive.org/web/20160903061134/http://www.hictop3dprinter.com/sale-7806330-hic-3d-printer-with-multi-function-auto-levleing-and-filaments-monitor.html
+  kind: manufacturer
+  note: Read 2026-12-27.
+- id: h-list
+  title: 'HIC Technology: product list (archived)'
+  url: https://web.archive.org/web/20160702021150/http://www.hictop3dprinter.com:80/products.html
+  kind: manufacturer
+  date: '2016-07-02'
+  note: Read 2026-12-27.
+- id: az-17
+  title: 'Amazon: HICTOP Desktop 3D Printer, Black (archived 2018)'
+  url: https://web.archive.org/web/20180909132655/https://www.amazon.com/HICTOP-Desktop-3D-Printer-Black/dp/B01E8LPNGC
+  kind: listing
+  note: Read 2026-12-27.
+- id: hatena-17bk
+  title: Blog post on changing a HICTOP 3DP-17BK, quoting its listing title (Japanese)
+  url: https://mmttx.hatenablog.com/entry/2019/10/17/180905
+  kind: community
+  date: '2019-10-17'
+  note: Read 2026-12-27.

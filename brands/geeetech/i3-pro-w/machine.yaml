@@ -1,0 +1,137 @@
+id: i3-pro-w
+brand: geeetech
+name: Prusa i3 Pro W
+aliases:
+- Geeetech I3 pro W
+tagline: The i3 Pro with a wooden frame
+summary: A Geeetech Prusa i3 kit with a wooden frame and a GT2560 board. Geeetech says the frame is much simpler
+  and more portable than on its other i3 Pro kits.
+built_on:
+  relation: derived
+  name: Prusa i3
+  machine: reprap/prusa-i3
+  note: Geeetech sells it as a Prusa I3.
+  sources:
+  - g-man-prow
+released:
+  confidence: needs-source
+  note: No launch date was found. The manual read is a 2017 file.
+kinematics: cartesian-bed-y
+frame: Wood
+key_facts:
+- value: 200 × 200 × 180
+  label: build volume, mm
+- value: Wood
+  label: frame
+- value: GT2560
+  label: board
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 180
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - steemit-prow
+  bed:
+    value: Borosilicate glass on a heated bed
+    confidence: sourced
+    sources:
+    - g-man-prow
+    - steemit-prow
+  nozzle:
+    value: 0.3
+    display: 0.3 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - steemit-prow
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - steemit-prow
+  extruder:
+    value: MK8
+    confidence: sourced
+    sources:
+    - g-man-prow
+  max_hotend_temp:
+    value: 230
+    display: About 230 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - g-man-prow
+    note: The manual says the nozzle can run at about this.
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - g-man-prow
+  layer_height:
+    value: 0.1 to 0.3 mm
+    confidence: sourced
+    sources:
+    - steemit-prow
+  weight:
+    value: 7.56
+    display: 7.56 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - steemit-prow
+  connectivity:
+    value: SD card; Wi-Fi module sold separately
+    confidence: sourced
+    sources:
+    - g-man-prow
+    - steemit-prow
+electronics:
+  mainboard:
+    value: GT2560 with four A4988 drivers
+    confidence: sourced
+    sources:
+    - g-man-prow
+  display:
+    value: LCD2004
+    confidence: sourced
+    sources:
+    - g-man-prow
+  motion:
+    value: M8 threaded rods on Z, M10 threaded rods along Y in the frame
+    confidence: sourced
+    sources:
+    - g-man-prow
+  psu:
+    value: 12 V, up to 15 A
+    confidence: sourced
+    sources:
+    - g-man-prow
+model:
+  status: wanted
+sources:
+- id: g-man-prow
+  title: 'Geeetech: Prusa I3 Pro W manual (archived PDF)'
+  url: https://web.archive.org/web/20240617122450/https://www.geeetech.com/Documents/I3_pro%20W%20manual.pdf
+  kind: manufacturer
+  note: Read 2026-12-27.
+- id: g-build-prow
+  title: 'Geeetech: pro W building instruction (archived PDF)'
+  url: https://web.archive.org/web/20240527074113/https://www.geeetech.com/Documents/pro%20W%20building%20instruction.pdf
+  kind: manufacturer
+  note: Read 2026-12-27.
+- id: steemit-prow
+  title: Steemit post repeating the Geeetech I3 Pro W product text and spec table
+  url: https://steemit.com/advertisement/@exyle1/geeetech-r-prusa-i3-pro-w-diy-3d-printer
+  kind: community
+  note: Read 2026-12-27.

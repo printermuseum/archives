@@ -1,0 +1,141 @@
+id: duplicator-6-plus
+brand: wanhao
+name: Duplicator 6 Plus
+aliases:
+- Wanhao D6 Plus
+- D6+
+tagline: The D6 with a levelling sensor and an enclosure
+summary: The later version of the Duplicator 6. A review lists a closed chamber with side covers, door and top,
+  an inductive levelling sensor on the print head, and resume after a power cut. No Wanhao data sheet for it was
+  found.
+built_on:
+  relation: derived
+  name: Ultimaker 2
+  note: It is a new version of the Duplicator 6, which Wanhao based on the Ultimaker 2.
+  sources:
+  - top3d-d6p
+released:
+  confidence: needs-source
+  note: No launch date from Wanhao was found. The review read is dated August 2020.
+predecessor: duplicator-6
+kinematics: cartesian-bed-z
+frame: Metal box frame, closed with covers and a door
+key_facts:
+- value: 200 × 200 × 180
+  label: build volume, mm
+- value: Inductive
+  label: levelling sensor
+flags:
+  open_hardware: unknown
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 200
+      z: 180
+    display: 200 × 200 × 180 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  bed:
+    value: Heated aluminium plate
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  bed_levelling:
+    value: Automatic, with an inductive sensor on the print head
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  extruder:
+    value: MK11, all metal
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  max_speed:
+    unit: mm/s
+    confidence: disputed
+    values:
+    - value: 150
+      display: 30 to 150 mm/s
+      sources:
+      - top3d-d6p
+      note: The specification table.
+    - value: 300
+      display: 300 mm/s
+      sources:
+      - top3d-d6p
+      note: The text of the same review.
+  layer_height:
+    value: From 0.02 mm
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  weight:
+    value: 18
+    display: 18 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  footprint:
+    value: 348 × 364 × 480 mm
+    confidence: sourced
+    sources:
+    - top3d-d6p
+  connectivity:
+    value: SD card and USB
+    confidence: sourced
+    sources:
+    - top3d-d6p
+electronics:
+  mainboard:
+    value: Wanhao board with a 20-pin head cable
+    confidence: sourced
+    sources:
+    - top3d-d6p
+    - pw-d6plus
+    note: An owner found connections on it for a probe and for filament detection (3dprint.wiki).
+model:
+  status: wanted
+sources:
+- id: top3d-d6p
+  title: 'Top 3D Shop: Wanhao Duplicator 6 Plus review'
+  url: https://top3dshop.com/blog/wanhao-duplicator-6-plus-3d-printer-review
+  kind: review
+  date: '2020-08-07'
+  note: Read 2026-12-27.
+- id: pw-d6plus
+  title: '3dprint.wiki: Duplicator 6 Plus'
+  url: https://3dprint.wiki/printers/wanhao/duplicator6plus
+  kind: community
+  note: Read 2026-12-27.
