@@ -45,7 +45,7 @@ for (const m of hi.machines) {
     for (const k of ks) if (!same(a[group]?.[k], b[group]?.[k])) rows.push(`| ${m.full_name} | ${group}.${k} | ${show(a[group]?.[k])} | ${show(b[group]?.[k])} |`);
   }
   for (const k of ['released', 'discontinued', 'price', 'summary', 'kinematics', 'frame']) if (!same(a[k], b[k])) rows.push(`| ${m.full_name} | ${k} | ${show(a[k])} | ${show(b[k])} |`);
-  for (const k of ['files', 'mods', 'sources', 'photos']) {
+  for (const k of ['files', 'mods', 'mod_links', 'sources', 'photos']) {
     const n = (x) => (x[k] || []).length;
     if (!same(a[k], b[k])) rows.push(`| ${m.full_name} | ${k} | ${n(a)} | ${n(b)}${n(a) === n(b) ? ' (edited)' : ''} |`);
   }
@@ -60,5 +60,5 @@ for (const br of hi.brands) {
 }
 if (rows.length) lines.push('', '| Page | Field | Before | After |', '|---|---|---|---|', ...rows);
 if (lines.length === 3) lines.push('No data changes (code, docs or tooling only).');
-lines.push('', `Archive after this PR: ${hi.counts.brands} brands, ${hi.counts.machines} machines, ${hi.counts.files_archived}/${hi.counts.files} files archived, ${hi.counts.mods} mods.`);
+lines.push('', `Archive after this PR: ${hi.counts.brands} brands, ${hi.counts.machines} machines, ${hi.counts.files_archived}/${hi.counts.files} files archived, ${hi.counts.mods} mods, ${hi.counts.mod_links} mod links.`);
 console.log(lines.join('\n'));

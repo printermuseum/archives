@@ -31,6 +31,7 @@ brands/<brand>/<machine>/files.yaml         archived files: sha256, size, licenc
 brands/<brand>/<machine>/files/             small files (< 20 MB) stored in the repo
 brands/<brand>/<machine>/thumbs/<id>.webp   small picture for a file in files.yaml (see File pictures below)
 brands/<brand>/<machine>/mods/<id>.yaml     changes to the machine, kept apart from stock
+brands/<brand>/<machine>/mod-links.yaml     mods we link to but have not written up yet (see Mods below)
 brands/<brand>/<machine>/photos/photos.yaml + images (≤ 1.5 MB each, licence per photo; the first stock photo is the card picture)
 brands/<brand>/photos/photos.yaml           optional brand picture (otherwise the brand card uses a machine's)
 brands/<brand>/<machine>/model/<name>.sc    SolidCraft models of the stock machine, listed in machine.yaml
@@ -39,6 +40,21 @@ brands/<brand>/<machine>/simulation/        the machine moved by its own firmwar
 
 Start a machine with `npm run new-machine -- <brand> <id> "<Model name>"`. The worked example is
 `brands/printrbot/simple-pro/`. Schemas are in `schema/`; `docs/research-brief.md` has the rules in one page.
+
+## Mods
+
+There are two ways to list a mod, and one mod is only ever in one of them:
+
+- **A link** in `mod-links.yaml`: title, author, address, type, one line in your own words, and the day you opened the page
+  (`checked`). Anyone can add one in a few minutes. Example: `brands/p3steel/p3steel/mod-links.yaml`.
+- **Written up** in `mods/<id>.yaml`: what it needs, the steps, and how to go back to stock. When you write up a link, keep its
+  `id` and take it out of `mod-links.yaml`.
+
+`based_on` says what a mod was made from, so people get credit for the work others built on. Give a name and one of `mod` (another
+mod or link of this machine), `machine` (a printer in the archive) or `url`. Add it only where the author says so. Write a
+`licence` only as the page states it. Your own mod counts: publish it anywhere public, then link it here.
+
+A whole printer that somebody rebuilt from another one is a community build.
 
 ## Community builds
 

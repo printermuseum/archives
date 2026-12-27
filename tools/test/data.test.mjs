@@ -176,3 +176,22 @@ test('unofficial CAD is an error until it has been checked', () => {
   for (const v of m.data.model.versions) v.checked = ok;
   assert.equal(seen(), 0);
 });
+
+test('mod links: a mod is written up or a link, never both, and based_on leads somewhere', () => {
+  const brands = printrbot();
+  const m = brands[0].machines.find((x) => x.id === 'simple-pro');
+  const link = { id: 'a-link', title: 'A link', author: 'someone', url: 'https://example.com/a', type: 'hardware', summary: 'One line.', checked: '2026-12-27' };
+  const run = (...data) => {
+    m.modLinks = { file: `${m.dir}/mod-links.yaml`, data };
+    return validate({ brands, checkFiles: false }).errors.filter((e) => /mod-links/.test(e.file)).map((e) => e.msg).join('\n');
+  };
+  const mod = m.mods.find((x) => x.data.links?.length).data;
+  assert.equal(run(link, { ...link, id: 'b-link', url: 'https://example.com/b', based_on: [{ name: 'A link', mod: 'a-link' }, { name: 'Play', machine: 'printrbot/play' }] }), '');
+  assert.match(run({ ...link, id: mod.id }), /not both/);
+  assert.match(run({ ...link, url: `${mod.links[0].url}/` }), /is already in brands/);
+  assert.match(run(link, { ...link, id: 'b-link' }), /already in this list/);
+  assert.match(run({ ...link, based_on: [{ name: 'Nothing', mod: 'nothing' }] }), /not another mod or link/);
+  assert.match(run({ ...link, based_on: [{ name: 'Nothing', machine: 'printrbot/nothing' }] }), /not in the archive/);
+  assert.match(run({ ...link, based_on: [{ name: 'No address' }] }), /based_on/);
+  assert.match(run({ ...link, checked: undefined }), /checked/);
+});

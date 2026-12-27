@@ -27,6 +27,7 @@ for (const b of loadAll()) {
     scan(m.data, rel(m.file));
     if (m.files) scan(m.files.data, rel(m.files.file));
     m.mods.forEach((x) => scan(x.data, rel(x.file)));
+    if (m.modLinks) scan(m.modLinks.data, rel(m.modLinks.file));
   }
 }
 

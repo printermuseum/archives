@@ -48,6 +48,34 @@ export function simulationProblems(dir) {
   return out;
 }
 
+const sameLink = (u) => String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '').toLowerCase();
+
+/** mod-links.yaml against mods/: no id or link twice, and every based_on leads somewhere. */
+export function modLinkProblems(m, machineKeys) {
+  const out = [];
+  const links = (Array.isArray(m.modLinks?.data) ? m.modLinks.data : []).filter((l) => l && typeof l === 'object');
+  const ids = new Map();
+  const urls = new Map();
+  for (const mod of m.mods) {
+    ids.set(mod.data.id, rel(mod.file));
+    for (const l of mod.data.links || []) urls.set(sameLink(l.url), rel(mod.file));
+  }
+  for (const l of links) {
+    const file = m.modLinks.file;
+    if (ids.has(l.id)) out.push({ file, msg: `"${l.id}" is already in ${ids.get(l.id)}: a mod is written up or listed as a link, not both` });
+    else ids.set(l.id, 'this list');
+    if (!l.url) continue;
+    if (urls.has(sameLink(l.url))) out.push({ file, msg: `"${l.id}": ${l.url} is already in ${urls.get(sameLink(l.url))}` });
+    else urls.set(sameLink(l.url), 'this list');
+  }
+  const refs = [...m.mods.map((x) => [x.file, x.data]), ...links.map((l) => [m.modLinks.file, l])];
+  for (const [file, x] of refs) for (const b of Array.isArray(x.based_on) ? x.based_on : []) {
+    if (b.mod && (b.mod === x.id || !ids.has(b.mod))) out.push({ file, msg: `"${x.id}": based_on mod "${b.mod}" is not another mod or link of this machine` });
+    if (b.machine && !machineKeys.has(b.machine)) out.push({ file, msg: `"${x.id}": based_on machine "${b.machine}" is not in the archive` });
+  }
+  return out;
+}
+
 export function makeAjv() {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
@@ -370,6 +398,8 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
     if (`${mod.data.id}.yaml` !== path.basename(mod.file) && `${mod.data.id}.yml` !== path.basename(mod.file)) err(mod.file, `id "${mod.data.id}" must match the file name`);
     for (const f of mod.data.files || []) if (!fileIds.has(f)) err(mod.file, `file "${f}" is not in files.yaml`);
   }
+  if (m.modLinks) check('mod-links', m.modLinks.data, m.modLinks.file);
+  for (const x of modLinkProblems(m, machineIndex)) err(x.file, x.msg);
   // Photos
   if (m.photos) checkPhotos(m.photos, m.dir, sources);
   const unsourced = countFacts(d).needs;
