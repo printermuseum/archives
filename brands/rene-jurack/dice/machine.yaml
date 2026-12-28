@@ -129,7 +129,24 @@ workflow:
   - { step: Firmware, text: Copy the Smoothieware file and config.txt to the SD card and press reset., alive: true }
   - { step: Slicing, text: The package has a Simplify3D profile. Other slicers can be used., alive: true }
   - { step: Printing, text: Move the head to the front left corner by hand. The start G-code sets that spot as zero in X and Y., alive: true }
-model: { status: wanted }
+model:
+  status: in-progress
+  note: Put together from the designer's CAD. Small details are still open, such as some screw heads and the exact foot positions.
+  viewers:
+    - title: Watch it print
+      url: "https://raykholo.github.io/printer-simulations/view/?sim=dice-benchy&embed=1"
+      size_mb: 4.8
+      credit: DICE by René Jurack, CC-BY-NC-SA, non-commercial use only. Cohesion3D Mini by Ray Kholodovsky, CC-BY-SA-4.0
+      note: A 3DBenchy with the 0.4 mm V6 nozzle, on the designer's own Smoothieware and settings.
+    - title: Watch it print with the airbrush nozzle
+      url: "https://raykholo.github.io/printer-simulations/view/?sim=dice-airbrush-half-benchy&embed=1"
+      size_mb: 5.9
+      credit: DICE by René Jurack, CC-BY-NC-SA, non-commercial use only. Cohesion3D Mini by Ray Kholodovsky, CC-BY-SA-4.0
+      note: A half-size 3DBenchy with a 0.2 mm airbrush nozzle on the designer's brass adapter.
+    - title: Move it in your browser
+      url: "https://raykholo.github.io/printer-simulations/view/?model=dice&embed=1"
+      size_mb: 2.5
+      credit: DICE by René Jurack, CC-BY-NC-SA, non-commercial use only. Cohesion3D Mini by Ray Kholodovsky, CC-BY-SA-4.0
 sources:
   - { id: ible, title: 'Instructables: DICE, a Tiny, Rigid and Superfast 3D-printer', url: 'https://web.archive.org/web/20180111082036/http://www.instructables.com:80/id/DICE-a-Tiny-Rigid-and-Superfast-3D-printer/', kind: manufacturer, date: '2016-04-28', note: "Written by René Jurack, with their answers in the comments. Read 2026-12-26." }
   - { id: page, title: 'well-engineered.net: DICE, tiny, compact, rigid and superfast', url: 'https://web.archive.org/web/20190716024736/https://well-engineered.net/index.php/en/projects/10-dice-en/12-dice-english', kind: manufacturer, note: The designer's site. Describes the first version. Read 2026-12-26. }
