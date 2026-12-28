@@ -125,7 +125,35 @@ workflow:
   text: 'Sailfish builds are listed for it up to 4.7 r1428.'
   alive: true
 model:
-  status: wanted
+  status: in-progress
+  note: The complete version is here, put together from MakerBot's own drawings. Small details are still open.
+  viewers:
+    - title: Watch it print
+      url: "https://raykholo.github.io/printer-simulations/view/?sim=thing-o-matic-benchy&embed=1"
+      size_mb: 5.6
+      credit: MakerBot Industries (original drawings, boards and firmware), GPL-3.0
+      note: Both processors run MakerBot's own firmware, 3.0 and 3.1. At the end the conveyor carries the boat out.
+    - title: Move it in your browser
+      url: "https://raykholo.github.io/printer-simulations/view/?model=thing-o-matic&embed=1"
+      size_mb: 4.7
+      credit: MakerBot Industries (original drawings and boards), GPL-3.0
+  versions:
+    - id: complete
+      kind: complete
+      name: Complete stock model
+      file: model/thing-o-matic-complete.sc
+      summary: Every plywood and acrylic sheet cut from MakerBot's drawings and put together, with the MK5 plastruder, the Automated
+        Build Platform, the Generation 4 boards, screws, belts and wiring. X, Y and Z move.
+      based_on: plywood-rev-i
+      assumed:
+        - The wiper of the build platform. As drawn, the nozzle would touch its screw in the lowest front corner; the guide's photos don't show how it sat.
+        - Hidden wire paths, cable lengths and the sizes of small electronic parts. The boards' part places, copper and lettering come from MakerBot's board files.
+        - Diameter of the conveyor's roller sleeves and of the MK5's spacers, and the thickness of its steel plate.
+        - Details of the motors, power supply and roller bearings.
+        - The Arduino Mega under the motherboard follows Arduino's reference design. Kits may have had another revision.
+      note: "40 small overlaps between touching parts are still open, such as roller seats and heater screws. MakerBot's specification sheet and its boards say GNU GPLv3; its Thingiverse pages say GNU GPL 2.0. The Arduino Mega is under CC BY-SA."
+      licence: GPL-3.0
+      credit: MakerBot Industries (original drawings and boards); Arduino (Mega reference design); Printer Museum (assembly and missing parts)
 sources:
 - id: make-tom-announced
   title: 'Make: Thing-O-Matic announced at Maker Faire'
