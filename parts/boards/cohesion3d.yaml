@@ -1,0 +1,75 @@
+maker: Cohesion3D
+about: Ray Kholodovsky's own make of controller boards for 3D printers and laser cutters that run Smoothieware.
+parts:
+  - id: remix
+    name: Cohesion3D ReMix
+    designer: Ray Kholodovsky
+    summary: A Smoothieware board with six sockets for plug-in motor drivers and a place for a WiFi module.
+    known_by: '2016-07-06'
+    released_note: The day version 2 was put on GitHub. The first files there are from 31 May 2016. No sale date was found.
+    based_on:
+      - name: Smoothieboard
+        part: smoothieware/smoothieboard
+        note: The processor section and its signal names. The board itself also credits openhardwarecoza.
+        sources: [c3d-files, c3d-remix-repo]
+    facts:
+      - { label: Processor, value: NXP LPC1769, sources: [c3d-files] }
+      - { label: Drivers, value: Six sockets for plug-in drivers, sources: [c3d-files] }
+      - { label: Network, value: Place for an ESP8266 WiFi module; Ethernet as an add-on, sources: [c3d-files] }
+      - { label: Voltage, value: 24 V at most, sources: [c3d-files] }
+      - { label: Firmware, value: Smoothieware, sources: [c3d-files] }
+      - { label: Size, value: 101 x 101 mm, sources: [c3d-files] }
+    open: full
+    licence: CERN-OHL-1.2
+    files:
+      - title: 'Our copy: ReMix 2.2'
+        url: https://github.com/printermuseum/boards/tree/main/cohesion3d/remix/2.2
+        note: Eagle layout and schematic, Gerber files and parts list, from the designer.
+      - title: 3D model for SolidCraft
+        url: https://github.com/printermuseum/printer-parts/tree/main/Cohesion3D%20parts
+      - title: 'GitHub: Cohesion3D/Cohesion3D-ReMix'
+        url: https://github.com/Cohesion3D/Cohesion3D-ReMix
+        note: Work in progress from June and July 2016.
+    sources: [c3d-files, c3d-remix-repo]
+  - id: mini
+    name: Cohesion3D Mini
+    designer: Ray Kholodovsky
+    summary: A smaller Smoothieware board with four sockets for plug-in motor drivers. It also has the plugs for the K40, a
+      cheap laser cutter.
+    known_by: '2017-02-15'
+    released_note: The date of the version 2.3 layout. Version 2.4 is from 2018. No sale date was found.
+    based_on:
+      - name: Smoothieboard
+        part: smoothieware/smoothieboard
+        note: The processor section and its signal names.
+        sources: [c3d-files]
+    facts:
+      - { label: Processor, value: NXP LPC1769, sources: [c3d-files] }
+      - { label: Drivers, value: Four sockets for plug-in drivers, sources: [c3d-files] }
+      - { label: Network, value: Ethernet as an add-on, sources: [c3d-files] }
+      - { label: Firmware, value: Smoothieware, sources: [c3d-files] }
+      - { label: Size, value: 100 x 65 mm, sources: [c3d-files] }
+    open: full
+    licence: CERN-OHL-1.2
+    files:
+      - title: 'Our copy: Mini 2.3 and 2.4'
+        url: https://github.com/printermuseum/boards/tree/main/cohesion3d/mini
+        note: Eagle layouts and schematics, from the designer.
+      - title: 3D model for SolidCraft
+        url: https://github.com/printermuseum/printer-parts/tree/main/Cohesion3D%20parts
+    used_in:
+      - rene-jurack/dice
+      - reprap/helios
+    sources: [c3d-files]
+sources:
+  - id: c3d-files
+    title: Design files of the Cohesion3D Mini and ReMix, from the designer
+    url: https://github.com/printermuseum/boards/tree/main/cohesion3d
+    kind: manufacturer
+    note: Published by the designer in December 2026. Read 2026-12-28.
+  - id: c3d-remix-repo
+    title: 'GitHub: Cohesion3D/Cohesion3D-ReMix, file list and history'
+    url: https://github.com/Cohesion3D/Cohesion3D-ReMix
+    kind: manufacturer
+    date: '2016-07-06'
+    note: Read 2026-12-28.
