@@ -214,10 +214,10 @@ if (results) {
 // Viewers: nothing big loads until its button is pressed. Then the viewer takes the button's place.
 const addStyle = (el, attrs) => { for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
 const make = {
-  async model(src, title) {
+  async model(src, title, from) {
     self.ModelViewerElement = { ...self.ModelViewerElement, meshoptDecoderLocation: `${base}vendor/meshopt_decoder.js` };
     await import(`${base}vendor/model-viewer.min.js`);
-    return addStyle(document.createElement('model-viewer'), { src: src[0], alt: title, 'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '0deg 35deg auto', 'shadow-intensity': '0.6', exposure: '1' });
+    return addStyle(document.createElement('model-viewer'), { src: src[0], alt: title, 'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': from || '0deg 35deg auto', 'shadow-intensity': '0.6', exposure: '1' });
   },
   async kicad(src, title) {
     await import(`${base}vendor/kicanvas.js`);
@@ -258,7 +258,7 @@ for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('cl
   const was = label.textContent;
   label.textContent = 'Loading';
   try {
-    const el = await make[b.dataset.view](b.dataset.src.split(' '), b.dataset.title);
+    const el = await make[b.dataset.view](b.dataset.src.split(' '), b.dataset.title, b.dataset.from);
     b.parentElement.classList.add('open');
     b.replaceWith(el);
     if (matchMedia('(max-width:44rem)').matches && el.querySelector('iframe')) el.querySelector('iframe').scrollIntoView({ block: 'start' });

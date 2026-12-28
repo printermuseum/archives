@@ -118,6 +118,11 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
             out.exports = { step: addAsset(made('step')) };
             out.step_size = fs.statSync(made('step')).size;
           }
+          // A light copy for the page's own 3D view: small, no joints. Made again whenever the .sc changes.
+          if (fs.existsSync(made('glb'))) {
+            out.light = addAsset(made('glb'));
+            out.light_size = fs.statSync(made('glb')).size;
+          }
           out.badge = versionBadge(out);
           return out;
         });

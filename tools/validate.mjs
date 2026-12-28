@@ -231,7 +231,7 @@ export function validate({ brands = loadAll(), community = loadCommunity(), gene
       const size = fs.statSync(p).size;
       const limit = p.endsWith('.sc') ? LIMITS.modelBytes : LIMITS.repoFileBytes;
       // Renders that tools/render-cad.mjs put next to a model are git-ignored, so the repo limit isn't theirs.
-      const generated = /\/model\/[^/]+\.(step|png)$/.test(p) && fs.existsSync(p.replace(/\.\w+$/, '.sc'));
+      const generated = /\/model\/[^/]+\.(step|png|glb)$/.test(p) && fs.existsSync(p.replace(/\.\w+$/, '.sc'));
       if (size > limit && !generated) err(p, `${(size / 1048576).toFixed(0)} MB is over the ${limit / 1048576} MB repo limit. Store it as a release asset.`);
     }
   }

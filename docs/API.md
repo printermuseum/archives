@@ -78,7 +78,8 @@ Every fact has the same shape everywhere:
 and `model.embed_url` (viewer for an iframe: lazy-load it, it boots a wasm app).
 
 A machine can have several models. `model.versions[]` lists them, best first, each with `id`, `kind`, `name`,
-`summary`, `licence`, its own `download`, `open_url`, `embed_url`, `preview` and `exports`, and optionally `credit`,
+`summary`, `licence`, `opens_in` (how long it takes to open in SolidCraft, when measured), `light` (a small GLB for a web page, with
+`light_size` in bytes, only where the machine has no `viewers`), its own `download`, `open_url`, `embed_url`, `preview` and `exports`, and optionally `credit`,
 `based_on` (an id in `files`), `variants` (ids in `variants` that the file holds as configurations) and `assumed`
 (what was not sourced or measured). `kind` is `factory` (the maker's CAD, untouched), `constrained` (the same, with
 joints so the axes move), `complete` (also fasteners, belts, wiring and official variants) or `modelled` (drawn from
