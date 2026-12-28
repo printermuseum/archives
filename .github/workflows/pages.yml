@@ -31,7 +31,7 @@ jobs:
           path: .cache/img
           key: img-${{ hashFiles('brands/**/photos/*', 'brands/**/model/*.sc', 'tools/render-cad.mjs', '.github/actions/solidcraft-cli/action.yml') }}
           restore-keys: img-
-      - name: Render SolidCraft models (preview, STEP)
+      - name: Render SolidCraft models (preview, STEP, light 3D view)
         run: node tools/render-cad.mjs
       - name: Export the API
         env:

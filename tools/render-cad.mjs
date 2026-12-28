@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders every version of every machine's SolidCraft model: model/<name>.png and .step, next to its .sc
-// file. The export (tools/export.mjs) then publishes them. Generated files are git-ignored; CI makes
+// file. A machine without a moving model (model.viewers) also gets model/<name>.glb, a light copy for the page's own 3D view. The export (tools/export.mjs) then publishes them. Generated files are git-ignored; CI makes
 // them on every Pages build.
 //   SOLIDCRAFT_CLI=/path/to/solidcraft-cli node tools/render-cad.mjs [--only brand/machine]
 import fs from 'node:fs';
@@ -28,6 +28,9 @@ fs.writeFileSync(clean, CLEAN);
 // Drawn at twice the size, then reduced: at the final size the lines of a fine thread run together into a black rod.
 const SIZE = [1600, 1100];
 const LOOK = ['--width', String(SIZE[0] * 2), '--height', String(SIZE[1] * 2), '--no-grid', '--no-axes', '--transparent', '--threads'];
+// The light copy: fine enough for a screen. Whole-number positions would bend thin sheet metal, so they stay decimal.
+const PACK = ['-cc', '-km', '-si', '0.35', '-se', '0.001', '-vpf'];
+const gltfpack = path.join(import.meta.dirname, '..', 'node_modules', '.bin', 'gltfpack');
 const version = execFileSync(cli, ['--version'], { encoding: 'utf8' });
 const used = new Set(['parts-only.json']);
 let n = 0;
@@ -56,6 +59,18 @@ for (const b of loadAll()) {
         } else {
           for (const ext of ['png', 'step']) fs.copyFileSync(kept(ext), `${base}.${ext}`);
           reused++;
+        }
+        if (!m.data.model.viewers?.length) {
+          const light = path.join(CACHE, `${crypto.createHash('sha256').update(version).update(CLEAN).update(PACK.join(' ')).update(fs.readFileSync(sc)).digest('hex')}.glb`);
+          used.add(path.basename(light));
+          if (!fs.existsSync(light)) {
+            const full = path.join(CACHE, 'full.glb');
+            execFileSync(cli, ['run', clean, '--in', sc, '--out', full, '--quiet'], { stdio: 'inherit' });
+            execFileSync(gltfpack, ['-i', full, '-o', light, ...PACK], { stdio: 'inherit' });
+            fs.rmSync(full);
+            console.log(`light view ${b.id}/${m.id}: ${v.id}, ${(fs.statSync(light).size / 1e6).toFixed(1)} MB`);
+          }
+          fs.copyFileSync(light, `${base}.glb`);
         }
       } catch (e) {
         failed++;
