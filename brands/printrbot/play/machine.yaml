@@ -32,8 +32,10 @@ variants:
   - id: extended-bed
     name: Extended bed
     differences: Printrbot's longer Y axis, about US$75 (September 2015). Doubles Y for a 4 × 8 × 5 in build volume; heated bed optional.
+      The kit has a 6 × 11 in plate of MIC 6 aluminium and two 8 mm rods, 268 mm long.
     sources:
       - threedprint-upgrades
+      - play-y-upgrade-page
   - id: play-hb
     name: Extended heated bed
     differences: Both upgrades together, Printrbot's own extended heated bed. Printrbot's Adaptrboard repo carries a separate Play HB
@@ -181,7 +183,29 @@ model:
       based_on: play-step
       licence: CC-BY-SA-3.0
       credit: Printrbot (original CAD)
+    - id: extended-bed
+      kind: modelled
+      name: Extended bed plate, from a scan
+      file: model/play-extended-bed.sc
+      summary: The plate of Printrbot's Y axis upgrade with its warning label. Printrbot published no CAD of it. We put a real plate on a
+        flatbed scanner, both sides at 600 dpi, measured the scans, took the thickness with a caliper and drew it. 152.4 × 281 × 6.35 mm,
+        four mounting holes, five M3 threads for the heat plate.
+      variants: [extended-bed, play-hb]
+      assumed:
+        - The five small holes are drawn as M3 threads because Printrbot's guide screws the heat plate on there with M3 x 6 screws. The threads were not tried with a screw.
+        - The depth of the shallow countersinks on the four mounting holes. Their 4.8 mm width is measured.
+        - Width and corner radius are rounded to 152.4 mm (scans 152.5 and 152.8) and 3 mm (scans 2.9).
+        - The label's lettering is a similar typeface, stretched to the scan.
+      note: "Only the plate, not the longer rods, belt or heat plate. The kit also had a 4 × 8 in sheet of Kapton tape for the top; it isn't drawn. The scanned plate carries another owner's tape: a 6 × 8 in Kapton sheet and blue tape. Printrbot's page gives the plate as 6 × 11 in (279.4 mm); this one measures 281 mm. The scans are under Files."
+      licence: CC-BY-SA-3.0
+      credit: Printrbot (original design); Printer Museum (scan and model)
 sources:
+  - id: play-y-upgrade-page
+    title: 'printrbot.com: Smalls X or Play Y Upgrade with Heat (archived 8 May 2017)'
+    url: https://web.archive.org/web/20170508053851/https://printrbot.com/shop/play-y-axis-upgrade-heated-bed-optional/
+    kind: manufacturer
+    date: '2017-05-08'
+    note: Its list of contents names the plate, the rods and Kapton tape.
   - id: threedprint-upgrades
     title: '3DPrint.com: Printrbot upgrades and features'
     url: https://3dprint.com/96235/printrbot-upgrades-features/
