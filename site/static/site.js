@@ -164,9 +164,9 @@ function apart(a, b) {
 const results = document.getElementById('results');
 if (results) {
   const input = document.querySelector('.bigsearch input');
-  const load = Promise.all(['search', 'files', 'software', 'parts'].map((n) => fetch(`${base}api/v1/${n}.json`).then((r) => (r.ok ? r.json() : null), () => null)));
+  const load = Promise.all(['search', 'files', 'software', 'parts', 'electronics'].map((n) => fetch(`${base}api/v1/${n}.json`).then((r) => (r.ok ? r.json() : null), () => null)));
   const run = async () => {
-    const [s, f, w, q] = await load;
+    const [s, f, w, q, e] = await load;
     const terms = words(input.value); const whole = plain(input.value);
     history.replaceState(null, '', terms.length ? `?q=${encodeURIComponent(input.value)}` : location.pathname);
     if (!s) { results.textContent = 'The search list did not load. Reload the page to try again.'; return; }
@@ -176,6 +176,7 @@ if (results) {
       ...s.entries.filter((e) => e.type === 'mod').map((e) => { const [at, id] = e.key.split('#'); return { kind: 'Mods', title: e.title, text: e.text, url: `${base}${at === 'general' ? 'mods' : at}/#mod-${id}` }; }),
       ...(f?.files || []).map((x) => ({ kind: 'Files', title: x.name, text: x.description || '', url: `${base}${x.machine}/` })),
       ...(q?.parts || []).map((x) => ({ kind: 'Parts', title: x.name, text: `${x.maker}. ${x.summary} ${x.aliases.join(' ')}`, url: `${base}parts/${x.key}/` })),
+      ...(e?.items || []).map((x) => ({ kind: 'Electronics', title: x.name, text: `${x.maker}. ${x.summary} ${x.aliases.join(' ')}`, url: `${base}${x.key}/` })),
       ...(w?.projects || []).map((x) => ({ kind: 'Software', title: x.name, text: `${x.description || ''} ${x.source}`, url: x.url })),
     ];
     for (const h of all) { h.name = plain(h.title); h.all = `${h.name} ${plain(h.text)}`; }

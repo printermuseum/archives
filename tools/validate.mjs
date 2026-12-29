@@ -7,8 +7,8 @@ import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { gunzipSync } from 'node:zlib';
-import { ROOT, BRANDS_DIR, COMMUNITY_DIR, GENERAL_MODS_FILE, loadAll, loadCommunity, loadGeneralMods, loadGuides, loadParts, readYaml, rel, PART_KINDS, partRef } from './lib/data.mjs';
-import { loadDesigns, designProblems, DESIGNS_FILE } from './lib/designs.mjs';
+import { ROOT, BRANDS_DIR, COMMUNITY_DIR, GENERAL_MODS_FILE, loadAll, loadCommunity, loadGeneralMods, loadGuides, loadParts, loadElectronics, kindDir, readYaml, rel, PART_KINDS, ELECTRONICS, partRef, partPhoto } from './lib/data.mjs';
+import { loadDesigns, designProblems, DESIGNS_FILE, ELECTRONICS_DESIGNS_FILE } from './lib/designs.mjs';
 
 export const LIMITS = {
   modelBytes: 50 * 1024 * 1024, // .sc models: GitHub warns above 50 MB
@@ -210,7 +210,7 @@ export function validate({ brands = loadAll(), community = loadCommunity(), gene
 
   // Personal data and image sizes across the whole data tree.
   {
-    for (const p of [BRANDS_DIR, COMMUNITY_DIR].filter((d) => fs.existsSync(d)).flatMap((d) => walk(d))) {
+    for (const p of [BRANDS_DIR, COMMUNITY_DIR, path.join(ROOT, 'parts'), path.join(ROOT, ELECTRONICS)].filter((d) => fs.existsSync(d)).flatMap((d) => walk(d))) {
       if (/\.ya?ml$/.test(p)) {
         const lines = fs.readFileSync(p, 'utf8').split('\n');
         lines.forEach((line, i) => {
@@ -235,10 +235,10 @@ export function validate({ brands = loadAll(), community = loadCommunity(), gene
       if (size > limit && !generated) err(p, `${(size / 1048576).toFixed(0)} MB is over the ${limit / 1048576} MB repo limit. Store it as a release asset.`);
     }
   }
-  const parts = loadParts();
-  for (const { file, data } of parts) check('parts', data, file);
-  for (const kind of PART_KINDS) {
-    const dir = path.join(ROOT, 'parts', kind, 'photos');
+  const parts = [...loadParts(), ...loadElectronics()];
+  for (const { kind, file, data } of parts) check(kind === ELECTRONICS ? ELECTRONICS : 'parts', data, file);
+  for (const kind of [...PART_KINDS, ELECTRONICS]) {
+    const dir = path.join(kindDir(kind), 'photos');
     const names = new Set(parts.filter((f) => f.kind === kind).flatMap((f) => (f.data.parts || []).map((p) => `${f.maker}-${p.id}`)));
     for (const n of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => !x.startsWith('.')) : []) {
       const file = path.join(dir, n);
@@ -246,11 +246,16 @@ export function validate({ brands = loadAll(), community = loadCommunity(), gene
       if (fs.statSync(file).size > LIMITS.imageBytes) err(file, `image is over ${LIMITS.imageBytes / 1048576} MB. Resize it.`);
     }
   }
+  for (const [a, b] of samePictures(path.join(kindDir(ELECTRONICS), 'photos'))) err(b, `the same picture as ${a}: a photo must show this very product`);
   for (const x of partProblems(parts, machineIndex)) (x.warn ? warn : err)(x.file, x.msg);
   try {
     const partKeys = new Set(parts.flatMap((f) => (f.data.parts || []).map((p) => `${f.kind}/${f.maker}/${p.id}`)));
     for (const msg of designProblems(designs === undefined ? loadDesigns() : designs, partKeys)) err(DESIGNS_FILE, msg);
   } catch (e) { err(DESIGNS_FILE, e.message); }
+  try {
+    const keys = new Set(parts.filter((f) => f.kind === ELECTRONICS).flatMap((f) => (f.data.parts || []).map((p) => `${f.kind}/${f.maker}/${p.id}`)));
+    for (const msg of designProblems(loadDesigns(ELECTRONICS_DESIGNS_FILE), keys)) err(ELECTRONICS_DESIGNS_FILE, msg);
+  } catch (e) { err(ELECTRONICS_DESIGNS_FILE, e.message); }
   const slicerFile = path.join(ROOT, 'software', 'slicers.yaml');
   const programs = readYaml(slicerFile).programs;
   for (const p of programs) {
@@ -283,14 +288,37 @@ export function partProblems(parts, machineIndex) {
       if (seen.has(p.id)) say('listed twice');
       if (f.kind === 'accessories' && !p.group) say('an accessory needs a group');
       const boardGroup = ['toolhead-boards', 'add-ons', 'computers', 'hats', 'screens', 'board-software', 'smoothie-designs'].includes(p.group);
-      if (p.group && !(f.kind === 'accessories' ? !boardGroup : f.kind === 'boards' && boardGroup)) say(`the group ${p.group} does not belong to ${f.kind}`);
+      if (f.kind === ELECTRONICS) electronicsProblems(f, p, say);
+      else if (p.group && !(f.kind === 'accessories' ? !boardGroup : f.kind === 'boards' && boardGroup)) say(`the group ${p.group} does not belong to ${f.kind}`);
       seen.add(p.id);
-      for (const id of [...(p.sources || []), ...(p.based_on || []).flatMap((b) => b.sources || []), ...(p.facts || []).flatMap((x) => x.sources || [])]) if (!ids.has(id)) say(`unknown source "${id}"`);
+      for (const id of [...(p.sources || []), ...(p.based_on || []).flatMap((b) => b.sources || []), ...(p.facts || []).flatMap((x) => x.sources || []), ...(p.revisions || []).flatMap((x) => x.sources || [])]) if (!ids.has(id)) say(`unknown source "${id}"`);
       for (const b of p.based_on || []) if (b.part && !keys.has(partRef(f.kind, b.part))) say(`based_on "${b.part}" has no entry yet`, true);
       for (const m of p.used_in || []) if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(m) && !machineIndex.has(m)) say(`used_in "${m}" has no page yet`, true);
     }
   }
   return out;
+}
+
+// Pictures in one folder with the same content under two names: at least one of them shows the wrong thing.
+export function samePictures(dir) {
+  const seen = new Map(), out = [];
+  for (const n of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => !x.startsWith('.')).sort() : []) {
+    const sum = sha256File(path.join(dir, n));
+    if (seen.has(sum)) out.push([seen.get(sum), path.join(dir, n)]); else seen.set(sum, n);
+  }
+  return out;
+}
+
+// What only hobby electronics has: revisions in order, facts that say where they come from, and a free licence for every photo.
+function electronicsProblems(f, p, say) {
+  const dates = (p.revisions || []).map((r) => r.date).filter(Boolean);
+  if (dates.some((d, i) => i && d < dates[i - 1])) say('revisions must be oldest first');
+  for (const x of p.facts || []) if (!x.sources?.length) say(`fact "${x.label}" has no source`);
+  for (const b of p.based_on || []) if (b.part && partRef(f.kind, b.part) === `${f.kind}/${f.maker}/${p.id}`) say('based_on names itself');
+  const photo = partPhoto(f.kind, f.maker, p.id);
+  if (photo && !p.photo) say('the picture needs `photo` with licence, credit and url');
+  if (p.photo && !photo) say('`photo` is filled in but there is no picture');
+  if (p.photo && !/^(CC0|public domain|CC[ -]BY(-SA)?)([ -][\d.]+)?$/i.test(p.photo.licence)) say(`photo licence "${p.photo.licence}" is not CC0, public domain, CC BY or CC BY-SA`);
 }
 
 function checkFieldsDictionary(err) {

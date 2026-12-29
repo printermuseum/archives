@@ -15,9 +15,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { ROOT, loadAll, loadCommunity, loadGeneralMods, GENERAL_MODS_FILE, loadGuides, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
+import { ROOT, loadAll, loadCommunity, loadGeneralMods, GENERAL_MODS_FILE, loadGuides, loadParts, loadElectronics, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
 import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
-import { loadDesigns } from './lib/designs.mjs';
+import { loadDesigns, ELECTRONICS_DESIGNS_FILE } from './lib/designs.mjs';
 import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL, COMMUNITY } from './lib/badges.mjs';
 
 export const API_VERSION = 1;
@@ -25,7 +25,7 @@ const SOLIDCRAFT_APP = 'https://docs.solidcraft.io/app/';
 
 const env = (k, d = '') => (process.env[k] || d).replace(/\/+$/, '');
 
-export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true, designs = loadDesigns(), community = loadCommunity(), generalMods = loadGeneralMods() } = {}) {
+export function buildApi({ brands = loadAll(), partFiles = loadParts(), electronicsFiles = loadElectronics(), siteUrl = env('ARCHIVES_SITE_URL'), repoUrl = env('ARCHIVES_REPO_URL'), branch = env('ARCHIVES_BRANCH', 'main'), history = true, designs = loadDesigns(), electronicsDesigns = loadDesigns(ELECTRONICS_DESIGNS_FILE), community = loadCommunity(), generalMods = loadGeneralMods() } = {}) {
   const allKeys = new Set(brands.flatMap((b) => b.machines.map((m) => `${b.id}/${m.id}`)));
   const fields = readYaml(path.join(ROOT, 'schema', 'fields.yaml'));
   const generated = new Date().toISOString();
@@ -300,6 +300,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       guides: 'guides.json',
       slicers: 'slicers.json',
       parts: 'parts.json',
+      electronics: 'electronics.json',
       coverage: 'coverage.json',
       community: 'community.json',
       search: 'search.json',
@@ -312,23 +313,34 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   put('slicers.json', { api_version: API_VERSION, generated, programs: readYaml(path.join(ROOT, 'software', 'slicers.yaml')).programs });
   put('software.json', { api_version: API_VERSION, generated, groups: software.groups, projects: software.projects });
   const names = new Map(machineSummaries.map((m) => [m.key, m.full_name]));
-  const partKeys = new Set(partFiles.flatMap((f) => f.data.parts.map((p) => `${f.kind}/${f.maker}/${p.id}`)));
+  // Parts and hobby electronics share their shape and link to each other; each has a file of its own.
+  const everyFile = [...partFiles, ...electronicsFiles];
+  const partKeys = new Set(everyFile.flatMap((f) => f.data.parts.map((p) => `${f.kind}/${f.maker}/${p.id}`)));
   const brandOf = new Map(brands.map((b) => [b.id, b.data]));
-  const designsOf = (key) => (designs?.designs || []).filter((d) => d.parts.includes(key)).map((d) => designDoc(d, designs));
-  const parts = partFiles.flatMap((f) => f.data.parts.map((p) => ({
+  const designsOf = (key) => [designs, electronicsDesigns].flatMap((doc) => (doc?.designs || []).filter((d) => d.parts.includes(key)).map((d) => designDoc(d, doc)));
+  const partDocs = (files) => files.flatMap((f) => f.data.parts.map((p) => ({
     kind: f.kind, key: `${f.kind}/${f.maker}/${p.id}`, name: p.name, maker: f.data.maker, aliases: p.aliases || [], designer: p.designer || null, summary: p.summary,
     released: p.released || null, known_by: p.released ? null : p.known_by || null, released_note: p.released_note || null, ended: p.ended || null, year: Number((p.released || p.known_by || '').slice(0, 4)) || null,
     based_on: (p.based_on || []).map((b) => ({ name: b.name, part: b.part && partKeys.has(partRef(f.kind, b.part)) ? partRef(f.kind, b.part) : null, note: b.note || null })),
-    led_to: partFiles.flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part && partRef(x.kind, b.part) === `${f.kind}/${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
+    led_to: everyFile.flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part && partRef(x.kind, b.part) === `${f.kind}/${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
     facts: (p.facts || []).map(({ label, value }) => ({ label, value })), open: p.open || null, licence: p.licence || null, files: (p.files || []).map((x) => ({ ...x, badge: fromMaker(x.url, brandOf.get(f.maker)) ? OFFICIAL : null })),
     designs: designsOf(`${f.kind}/${f.maker}/${p.id}`),
     group: p.group || null, software: p.software || [],
     picture: partPhoto(f.kind, f.maker, p.id) ? addAsset(partPhoto(f.kind, f.maker, p.id)) : null,
     used_in: (p.used_in || []).map((m) => (names.has(m) ? { name: names.get(m), machine: m } : { name: m, machine: null })),
+    ...(f.kind === 'electronics' ? {
+      came_as: p.came_as || null, revisions: (p.revisions || []).map((r) => ({ name: r.name, date: r.date || null, note: r.note || null })),
+      photo: p.photo ? { licence: p.photo.licence, credit: p.photo.credit, url: p.photo.url, note: p.photo.note || null } : null,
+    } : {}),
     note: p.note || null, edit_url: editUrl(f.file),
     sources: [...new Set(p.sources)].map((id) => f.data.sources.find((s) => s.id === id)).filter(Boolean).map((s) => ({ title: s.title, ...(s.url ? { url: s.url } : {}) })),
   }))).sort((a, b) => (a.released || a.known_by || '9999').localeCompare(b.released || b.known_by || '9999') || a.name.localeCompare(b.name));
-  put('parts.json', { api_version: API_VERSION, generated, parts });
+  put('parts.json', { api_version: API_VERSION, generated, parts: partDocs(partFiles) });
+  put('electronics.json', {
+    api_version: API_VERSION, generated,
+    makers: electronicsFiles.map((f) => ({ id: f.maker, name: f.data.maker, about: f.data.about || null, home: f.data.home || null, ended: f.data.ended || null, count: f.data.parts.length })),
+    items: partDocs(electronicsFiles),
+  });
   // Dated posts and videos: what people were writing and filming, and when.
   const coverDir = path.join(ROOT, 'coverage');
   const covers = (fs.existsSync(coverDir) ? fs.readdirSync(coverDir) : []).filter((f) => f.endsWith('.yaml')).sort()

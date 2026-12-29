@@ -27,6 +27,7 @@ name, so open the sources yourself.
 community/<id>.yaml                          a community build (see Community builds below)
 brands/<brand>/brand.yaml
 brands/<brand>/<machine>/machine.yaml       stock data only
+electronics/<maker>.yaml                    hobby electronics (see Hobby electronics below)
 brands/<brand>/<machine>/files.yaml         archived files: sha256, size, licence, origin, where stored
 brands/<brand>/<machine>/files/             small files (< 20 MB) stored in the repo
 brands/<brand>/<machine>/thumbs/<id>.webp   small picture for a file in files.yaml (see File pictures below)
@@ -141,6 +142,28 @@ An accessory is something added beside a printer and needs a `group`: `multi-mat
 `computers`, `hats`, `screens`, `board-software` or `smoothie-designs`. Any part may list `software` (name, url, `by`: maker or community, `state`: works, old or gone,
 note with the date you looked). A picture goes in `parts/<kind>/photos/<maker>-<id>.jpg` (or png, webp; 1.5 MB at
 most), under the same rules as printer photos.
+
+## Hobby electronics
+
+The boards and kits people learned electronics with: `electronics/<maker>.yaml` (`schema/electronics.schema.json`). It is a
+collection of its own. A board made for a 3D printer goes in `parts/boards/`. The worked example is the Digg Button in
+`electronics/adafruit.yaml`.
+
+- One entry per product. A new version of the same board is a line under `revisions`, oldest first. A board that got a new
+  name (Arduino NG, then Diecimila) is an entry of its own, joined by `based_on`.
+- `group` says what it is, one each: `controllers`, `small-boards`, `shields`, `breakouts`, `displays`, `kits`, `programmers`,
+  `tools`, `computers` or `other`. `came_as` is `kit`, `assembled` or `both`.
+- `released` only when a page you opened gives the date. Otherwise `known_by`, the earliest dated sign of it, and say in
+  `released_note` what that sign is. A year alone is fine.
+- Every fact has a source. Labels to use where they fit: Processor, Clock, Memory, Voltage, Pins, USB, Power, Size, Price.
+- **Design files:** find the licence of each design first. "Open source" without a licence name is not a licence: leave
+  `licence` out, link the files under `files`, and say so in `note`. Files that may be shared go through
+  `electronics/designs.json`, which works like `parts/designs.json` below.
+- **Photos:** `electronics/photos/<maker>-<id>.jpg` (or png, webp; 1.5 MB at most) with `photo: {licence, credit, url}` on the
+  entry. Only CC0, public domain, CC BY or CC BY-SA, or your own photo under one of these. It must show this very product,
+  not a later version or a copy of it.
+- `based_on.part` is `maker/id` for another entry here, or `boards/arduino/mega` for one under `parts/`.
+- Respect a site that refuses automatic visitors: use an archived copy or another source.
 
 ## Board design files
 

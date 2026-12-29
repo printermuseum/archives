@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
-import { form, cadWords, machineMd, brandMd, partsMd, partMd, printersMd, llms, communityMd, modsMd, GROUPS, BOARDGROUPS, SOFTWARE } from './agents.mjs';
+import { form, cadWords, machineMd, brandMd, partsMd, partMd, partPath, printersMd, llms, communityMd, modsMd, GROUPS, BOARDGROUPS, HOBBYGROUPS, CAME, SOFTWARE } from './agents.mjs';
 
 const [api, out] = process.argv.slice(2);
 if (!api || !out) throw new Error('usage: build.mjs <api dir> <out dir>');
@@ -223,6 +223,7 @@ const GUIDES = readIf('guides.json')?.guides || [];
 const SOFTGUIDES = GUIDES.filter((g) => g.section !== 'community');
 const SITE_HOME = 'https://printermuseum.xyz/';
 const PARTS = readIf('parts.json')?.parts || [];
+const HOBBY = readIf('electronics.json') || { makers: [], items: [] }; // hobby electronics: the same shape, a section of its own
 const PARTKIND = { boards: ['Boards', 'Control boards'], drivers: ['Drivers', 'Stepper drivers'], hotends: ['Hotends', 'Hotends'], extruders: ['Extruders', 'Extruders'], accessories: ['Accessories', 'Accessories'] };
 const COVER = readIf('coverage.json') || { authors: [], items: [] };
 const BUILDS = readIf('community.json')?.builds || [];
@@ -230,7 +231,7 @@ const AUTHOR = new Map(COVER.authors.map((a) => [a.id, a]));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const day = (d, year) => { const [y, m, n] = d.split('-').map(Number); return [n, m && MONTHS[m - 1].slice(0, 3), year && y].filter(Boolean).join(' '); };
 const coverList = (list, year) => `<ul class="cover">${list.map((i) => `<li><time datetime="${esc(i.date)}">${day(i.date, year)}</time><span><a href="${esc(i.url)}">${esc(i.title)}</a><small>${esc(AUTHOR.get(i.author).name)}${i.kind === 'post' ? '' : `, ${i.kind}`}</small></span></li>`).join('')}</ul>`;
-const NAV = [['', 'Timeline'], ...(COVER.items.length ? [['years/', 'Years']] : []), ['brands/', 'Brands'], ...(PARTS.length ? [['parts/', 'Parts']] : []), ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['help/', 'Help'], ['about/', 'About']];
+const NAV = [['', 'Timeline'], ...(COVER.items.length ? [['years/', 'Years']] : []), ['brands/', 'Brands'], ...(PARTS.length ? [['parts/', 'Parts']] : []), ...(HOBBY.items.length ? [['electronics/', 'Electronics']] : []), ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['help/', 'Help'], ['about/', 'About']];
 const pages = [];
 function page(url, { title, desc, body, image, md, cls = '' }) {
   const at = NAV.find(([u]) => u && url.startsWith(u))?.[0] ?? (url === '' ? '' : null);
@@ -510,12 +511,12 @@ function software() {
   page('software/', { title: 'Software', desc: `${s.projects.length} firmware and software projects for 3D printers, copied and kept up to date.`, body: `<section class="intro small"><h1>${s.projects.length.toLocaleString('en-US')} firmware, software and open hardware projects</h1><p>Each has a copy here that is brought up to date every day. If a project disappears, or rewrites its history, the copy stays.</p></section>${SLICERS.length || SOFTGUIDES.length ? `<section><h2>Start here</h2><ul class="guides">${SLICERS.length ? `<li><a href="${BASE}software/slicers/"><b>Slicers and where they came from</b></a><span>${SLICERS.length} programs from Skeinforge to today, with a family tree and old versions.</span></li>` : ''}${guideList(SOFTGUIDES).replace(/^<ul class="guides">|<\/ul>$/g, '')}</ul></section>` : ''}${MODS.general?.length ? `<p>Changes to a printer, such as a new toolhead or a Klipper setup, are on the <a href="${BASE}mods/">Mods</a> page.</p>` : ''}<div class="filter needs-js">${finder(".projects li", "main>section[id]", "Find a project")}</div><nav class="jump" aria-label="Kinds">${s.groups.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>${s.groups.map((g) => `<section id="${g.id}"><h2>${esc(g.name)}</h2><ul class="projects">${s.projects.filter((p) => p.group === g.id).map((p) => `<li><a href="${esc(p.url)}"><b>${esc(p.name)}</b></a><span>${esc(p.description || '')}</span><small>from <a href="${esc(p.source_url)}">${esc(p.source)}</a>${p.licence ? `, ${esc(p.licence)}` : ', no licence stated'}${p.archived ? ', no longer developed' : ''}</small></li>`).join('')}</ul></section>`).join('')}` });
 }
 // ---- Boards, stepper drivers, hotends and extruders: one timeline each, with what each grew out of and led to. Accessories: by group.
-const partLink = (x) => (x.part ? `<a href="${BASE}parts/${x.part}/">${esc(x.name)}</a>` : esc(x.name));
+const partLink = (x) => (x.part ? `<a href="${BASE}${partPath(x.part)}/">${esc(x.name)}</a>` : esc(x.name));
 const OPEN = { full: 'Design files published', partial: 'Some design files published', no: 'Design never published' };
 const row = (a, b) => (b ? `<div class="fact"><dt>${a}</dt><dd>${b}</dd></div>` : '');
 const partBy = (p) => [p.maker, p.designer ? `designed by ${p.designer}` : ''].filter(Boolean).join(', ');
 const partSources = (p) => `<ul>${p.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}</li>`).join('')}</ul>`;
-const partFacts = (p) => `${row(p.known_by ? 'Known by' : 'Released', [p.known_by ? day(p.known_by, true) : p.released ? day(p.released, true) : '', p.released_note ? `<small>${esc(p.released_note)}</small>` : ''].join(''))}${row('Grew out of', p.based_on.map((b) => partLink(b) + (b.note ? ` (${esc(b.note)})` : '')).join(', '))}${row('Led to', p.led_to.map(partLink).join(', '))}${p.facts.map((f) => row(esc(f.label), esc(f.value))).join('')}${row('Used in', p.used_in.map((m) => (m.machine ? `<a href="${BASE}${m.machine}/">${esc(m.name)}</a>` : esc(m.name))).join(', '))}${row('Design', [OPEN[p.open], p.licence].filter(Boolean).map(esc).join(', '))}`;
+const partFacts = (p) => `${row(p.known_by ? 'Known by' : 'Released', [p.known_by ? day(p.known_by, true) : p.released ? day(p.released, true) : '', p.released_note ? `<small>${esc(p.released_note)}</small>` : ''].join(''))}${row('Grew out of', p.based_on.map((b) => partLink(b) + (b.note ? ` (${esc(b.note)})` : '')).join(', '))}${row('Led to', p.led_to.map(partLink).join(', '))}${p.facts.map((f) => row(esc(f.label), esc(f.value))).join('')}${row('Used in', p.used_in.map((m) => (m.machine ? `<a href="${BASE}${m.machine}/">${esc(m.name)}</a>` : esc(m.name))).join(', '))}${row('Came as', CAME[p.came_as])}${row('Design', [OPEN[p.open], p.licence].filter(Boolean).map(esc).join(', '))}`;
 
 // ---- One page for each part, with its design files when the files repository has them.
 const designName = (d) => (d.rev && !d.title.includes(d.rev) ? `${d.title}, ${/^[\d.]+$/.test(d.rev) ? `version ${d.rev}` : d.rev}` : d.title);
@@ -562,18 +563,19 @@ async function partPicture(p, size) {
 }
 const img = (x, lazy) => `<img src="${esc(x.url)}"${x.w ? ` width="${x.w}" height="${x.h}"` : ''} alt="${esc(x.alt)}"${lazy ? ' loading="lazy"' : ''}>`;
 async function partPages() {
-  for (const p of PARTS) {
-    const url = `parts/${p.key}/`;
-    const [title, group] = [PARTKIND[p.kind][0], p.designs];
+  for (const p of [...PARTS, ...HOBBY.items]) {
+    const url = `${partPath(p.key)}/`, hobby = p.kind === 'electronics', group = p.designs;
+    const crumb = hobby ? `<a href="${BASE}electronics/">Electronics</a> / <a href="${BASE}electronics/${p.key.split('/')[1]}/">${esc(p.maker)}</a>` : `<a href="${BASE}parts/">Parts</a> / <a href="${BASE}parts/${p.kind}/#${esc(cardId(p))}">${PARTKIND[p.kind][0]}</a>`;
     const pic = await partPicture(p, 1100);
     const many = group.length > 1;
-    const intro = `<p class="crumb"><a href="${BASE}parts/">Parts</a> / <a href="${BASE}parts/${p.kind}/#${esc(p.key.split('/').slice(1).join('-'))}">${title}</a></p><h1>${esc(p.name)}</h1><p class="quiet">${esc(partBy(p))}${p.aliases.length ? `. Also called ${esc(p.aliases.join(', '))}` : ''}</p><p class="lead">${esc(p.summary)}</p>${p.note ? `<p>${esc(p.note)}</p>` : ''}`;
+    const intro = `<p class="crumb">${crumb}</p><h1>${esc(p.name)}</h1><p class="quiet">${esc(partBy(p))}${p.aliases.length ? `. Also called ${esc(p.aliases.join(', '))}` : ''}</p><p class="lead">${esc(p.summary)}</p>${p.note ? `<p>${esc(p.note)}</p>` : ''}`;
     let body = pic
-      ? `<header class="hero parthead"><div class="plinth">${img(pic)}</div><div class="label">${intro}<dl class="facts">${partFacts(p)}</dl></div></header>`
+      ? `<header class="hero parthead"><div class="plinth">${img(pic)}${p.photo ? `<p class="quiet">Photo: <a href="${esc(p.photo.url)}">${esc(p.photo.credit)}</a>, ${esc(p.photo.licence)}${p.photo.note ? `. ${esc(p.photo.note)}` : ''}</p>` : ''}</div><div class="label">${intro}<dl class="facts">${partFacts(p)}</dl></div></header>`
       : `<header class="hero parthead"><div>${intro}</div><dl class="facts">${partFacts(p)}</dl></header>`;
     if (many) body += `<nav class="jump designs" aria-label="Designs">${group.map((d, i) => `<a href="#design-${i + 1}">${esc(designName(d))}</a>`).join('')}</nav>`;
     body += group.map((d, i) => `<div class="design" id="design-${i + 1}">${many ? `<h2>${esc(designName(d))}</h2>` : ''}${designBody(p, d, many ? 'h3' : 'h2', `design-${i + 1}`)}</div>`).join('');
     const files = p.files.length ? `<section><h2>${group.length ? 'Elsewhere' : 'Files'}</h2>${badgeKey(p.files.map((f) => f.badge))}<ul class="files">${p.files.map((f) => fileRow({ url: f.url, name: f.title, file: /^https:\/\/(www\.)?git(hub|lab)\.com\/[^/]+\/[^/]+\/?$/.test(f.url) ? 'x' : new URL(f.url).pathname, kind: /^https:\/\/(www\.)?git(hub|lab)\.com\/[^/]+\/[^/]+\/?$/.test(f.url) ? 'source' : null, small: [f.note], mark: f.badge })).join('')}</ul></section>` : '';
+    if (p.revisions?.length) body += `<section class="prose"><h2>Revisions</h2><ul>${p.revisions.map((r) => `<li><b>${esc(r.name)}</b>${r.date ? `, ${day(r.date, true)}` : ''}${r.note ? `: ${esc(r.note)}` : ''}</li>`).join('')}</ul></section>`;
     body += partSoftware(p);
     body += `<div class="partfoot">${files}<section><h2>Sources</h2>${partSources(p).replace('<ul>', '<ul class="sources">')}</section></div>${p.edit_url ? `<p><a href="${esc(p.edit_url)}">Edit this entry</a> or <a href="${ask('1-fix-fact.yml', { title: `[fix] ${p.name}: `, page: `${SITE}/${url}` })}">tell us what is wrong</a>.</p>` : ''}`;
     page(url, { title: p.name, desc: p.summary, body, image: p.picture && await shareCard(url.replace(/\/$/, ''), [pic]), md: partMd(p, { site: SITE, byKey }) });
@@ -596,38 +598,61 @@ function movedPages() {
 const CHIPS = [['a49', 'Allegro A4988 family', /\bA(3982|498[2-8]|5984)|StepStick$/], ['drv88', 'Texas Instruments DRV8825 family', /DRV88|Cool Stepper/], ['tmc', 'Trinamic TMC', /TMC|Silent2|\bS2(209|210|240)|5160|5161|2160|SD22|BSD2/], ['other', 'Other chips', /./]];
 const chipOf = (p) => CHIPS.find(([, , re]) => re.test(p.name) || re.test(p.facts.find((f) => f.label === 'Chip')?.value || ''))[0];
 const cardId = (p) => p.key.split('/').slice(1).join('-');
+// Pictures first; what has none yet is a short list below them, so there are no empty frames.
+const shelfMaker = (thumbs, sub) => {
+  const card = (p) => `<a class="exhibit" id="${esc(cardId(p))}" href="${BASE}${partPath(p.key)}/" data-maker="${esc(p.maker)}"><span class="stand">${img(thumbs.get(p.key), true)}</span><span class="placard"><b>${esc(p.name)}</b><span>${sub(p)}</span></span></a>`;
+  const line = (p) => `<li id="${esc(cardId(p))}" data-maker="${esc(p.maker)}"><a href="${BASE}${partPath(p.key)}/">${esc(p.name)}</a> <span class="quiet">${sub(p)}</span></li>`;
+  return ({ id, name, items, cls = 'partgroup' }) => {
+    const [shown, rest] = [items.filter((p) => thumbs.get(p.key)), items.filter((p) => !thumbs.get(p.key))];
+    return `<section class="${cls}" id="${id}"><h2>${name}</h2><div>${shown.length ? `<div class="wall">${shown.map(card).join('')}</div>` : ''}${rest.length ? `<ul class="more">${rest.map(line).join('')}</ul>` : ''}</div></section>`;
+  };
+};
+const byYear = (l) => [...new Set(l.map((p) => p.year))].map((y) => ({ id: `year-${y ?? 'unknown'}`, name: y ?? 'Year not known', items: l.filter((p) => p.year === y), cls: 'partyear' }));
+const thumbsOf = async (list) => new Map(await Promise.all(list.map(async (p) => [p.key, await partPicture(p, 440)])));
+const span = (list) => { const y = list.map((p) => p.year).filter(Boolean); return y.length ? `, ${[...new Set([Math.min(...y), Math.max(...y)])].join(' to ')}` : ''; };
+// The family tree: each part under the first one it grew out of.
+function familyTree(list, when) {
+  const by = new Map(list.map((p) => [p.key, p]));
+  const under = Map.groupBy(list, (p) => p.based_on.map((b) => b.part).find((x) => by.has(x) && x !== p.key));
+  const branch = (p) => `<li>${partLink({ part: p.key, name: p.name })}${when(p)}${under.has(p.key) ? `<ul>${under.get(p.key).map(branch).join('')}</ul>` : ''}</li>`;
+  const roots = (under.get(undefined) || []).filter((p) => under.has(p.key));
+  return roots.length ? `<section id="tree"><h2>Family tree</h2><p>Each one sits under what it grew out of. Where it had two parents, the closer one is used.</p><div class="tree">${roots.map((p) => `<ul>${branch(p)}</ul>`).join('')}</div></section>` : '';
+}
+const whenOf = (p) => (p.year ? ` <span class="quiet">${p.known_by ? 'by ' : ''}${p.year}</span>` : '');
+// ---- Hobby electronics: all makers year by year, and a page for each maker by what the things are.
+async function electronics() {
+  const { makers, items } = HOBBY;
+  if (!items.length) return;
+  const thumbs = await thumbsOf(items);
+  const of = (m) => items.filter((p) => p.key.split('/')[1] === m.id);
+  const sorted = [...makers].sort((a, b) => a.name.localeCompare(b.name));
+  const tabs = (now) => `<nav class="jump" aria-label="Makers"><a href="${BASE}electronics/"${now ? '' : ' aria-current="page"'}>All</a>${sorted.map((m) => `<a href="${BASE}electronics/${m.id}/"${m === now ? ' aria-current="page"' : ''}>${esc(m.name)}</a>`).join('')}</nav>`;
+  const help = `<p class="quiet">Something missing, or a photo of your own? <a href="${REPO}/blob/main/CONTRIBUTING.md#hobby-electronics">How to add it</a>.</p>`;
+  const search = `<div class="filter needs-js">${finder('[data-maker]', '.partgroup,.partyear', 'Find a board or kit')}</div>`;
+  page('electronics/', { title: 'Hobby electronics', md: partsMd('Hobby electronics', items, { site: SITE, byKey, hobby: true }), desc: 'Boards and kits that people learned electronics with, by maker and year by year.', cls: 'parts', body: `<section class="intro small"><h1>Hobby electronics</h1><p>The boards and kits that people learned electronics with, year by year. Boards made for 3D printers are under <a href="${BASE}parts/boards/">parts</a>.</p></section>${tabs()}${search}${byYear(items).map(shelfMaker(thumbs, (p) => esc(p.maker))).join('')}${help}` });
+  for (const m of sorted) {
+    const list = of(m), groups = Object.entries(HOBBYGROUPS).map(([g, name]) => ({ id: `group-${g}`, name, items: list.filter((p) => p.group === g) })).filter((x) => x.items.length);
+    const printer = PARTS.filter((p) => p.maker === m.name);
+    page(`electronics/${m.id}/`, { title: `${m.name} boards and kits`, md: partsMd(`${m.name} boards and kits`, list, { site: SITE, byKey, hobby: true }), desc: `${m.name} boards and kits${span(list)}, by what they are.`, cls: 'parts', body: `<section class="intro small"><p class="crumb"><a href="${BASE}electronics/">Electronics</a></p><h1>${esc(m.name)}</h1>${m.about ? `<p>${esc(m.about)}</p>` : ''}${m.ended ? `<p>${esc(m.ended)}</p>` : ''}${m.home ? `<p><a href="${esc(m.home)}">${esc(new URL(m.home).hostname.replace(/^www\./, ''))}</a></p>` : ''}</section>${tabs(m)}${list.length > 12 ? search : ''}${groups.map(shelfMaker(thumbs, (p) => p.year ?? '')).join('')}${printer.length ? `<section class="prose"><h2>In 3D printers</h2><p>${printer.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${familyTree(list, whenOf)}${help}` });
+  }
+}
 async function parts() {
   if (!PARTS.length) return;
   const kinds = Object.keys(PARTKIND).filter((k) => PARTS.some((p) => p.kind === k));
-  const thumbs = new Map(await Promise.all(PARTS.map(async (p) => [p.key, await partPicture(p, 440)])));
+  const thumbs = await thumbsOf(PARTS);
   const tabs = (now) => `<nav class="jump" aria-label="Parts">${kinds.map((k) => `<a href="${BASE}parts/${k}/"${k === now ? ' aria-current="page"' : ''}>${PARTKIND[k][0]}</a>`).join('')}</nav>`;
   const seen = (list) => list.filter((p) => thumbs.get(p.key));
-  const span = (list) => { const y = list.map((p) => p.year).filter(Boolean); return y.length ? `, ${Math.min(...y)} to ${Math.max(...y)}` : ''; };
   const FACE = { hotends: 'hotends/e3d/v6', extruders: 'extruders/bondtech/lgx' }; // else the oldest with a picture
   const tile = (href, name, list, words) => { const all = seen(list), p = all.find((x) => x.key === FACE[x.kind]) || all[0]; return `<a class="exhibit" href="${href}"><span class="stand">${p ? img({ ...thumbs.get(p.key), alt: '' }, true) : ''}</span><span class="placard"><b>${name}</b><span>${words}</span></span></a>`; };
   page('parts/', { title: 'Parts', desc: 'How printer boards, stepper drivers, hotends and extruders developed year by year, and the accessories people add beside a printer.', body: `<section class="intro small"><h1>Parts and accessories</h1><p>What printers were built from, where each part came from, and what people add beside a printer.</p></section><div class="wall kinds">${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); return tile(`${BASE}parts/${k}/`, PARTKIND[k][1], l, `${l.length}${span(l)}`); }).join('')}</div>` });
   for (const k of kinds) {
     const list = PARTS.filter((p) => p.kind === k);
-    const when = (p) => (p.year ? ` <span class="quiet">${p.known_by ? 'by ' : ''}${p.year}</span>` : '');
     const yr = (p) => (p.year && (k === 'accessories' || k === 'drivers' || p.group) ? ` <span class="yy">${p.year}</span>` : ''); // under a year heading it would say it twice
-    // Pictures first; what has none yet is a short list below them, so there are no empty frames.
-    const card = (p) => `<a class="exhibit" id="${esc(cardId(p))}" href="${BASE}parts/${p.key}/" data-maker="${esc(p.maker)}"><span class="stand">${img(thumbs.get(p.key), true)}</span><span class="placard"><b>${esc(p.name)}</b><span>${esc(p.maker)}${yr(p)}</span></span></a>`;
-    const line = (p) => `<li id="${esc(cardId(p))}" data-maker="${esc(p.maker)}"><a href="${BASE}parts/${p.key}/">${esc(p.name)}</a> <span class="quiet">${esc(p.maker)}${yr(p)}</span></li>`;
-    const shelf = ({ id, name, items, cls = 'partgroup' }) => {
-      const rest = items.filter((p) => !thumbs.get(p.key));
-      return `<section class="${cls}" id="${id}"><h2>${name}</h2><div>${seen(items).length ? `<div class="wall">${seen(items).map(card).join('')}</div>` : ''}${rest.length ? `<ul class="more">${rest.map(line).join('')}</ul>` : ''}</div></section>`;
-    };
-    const byYear = (l) => [...new Set(l.map((p) => p.year))].map((y) => ({ id: `year-${y ?? 'unknown'}`, name: y ?? 'Year not known', items: l.filter((p) => p.year === y), cls: 'partyear' }));
+    const shelf = shelfMaker(thumbs, (p) => esc(p.maker) + yr(p));
     const named = (groups, of) => groups.map(([g, name]) => ({ id: `group-${g}`, name, items: list.filter((p) => of(p) === g) })).filter((x) => x.items.length);
     const side = k === 'boards' ? named(Object.entries(BOARDGROUPS), (p) => p.group) : [];
     const shelves = k === 'accessories' ? named(Object.entries(GROUPS), (p) => p.group) : k === 'drivers' ? named(CHIPS, chipOf) : byYear(list.filter((p) => !p.group));
-    // The family tree: each part under the first one it grew out of.
-    const by = new Map(list.map((p) => [p.key, p]));
-    const parent = (p) => p.based_on.map((b) => b.part).find((x) => by.has(x) && x !== p.key);
-    const under = Map.groupBy(list, parent);
-    const branch = (p) => `<li>${partLink({ part: p.key, name: p.name })}${when(p)}${under.has(p.key) ? `<ul>${under.get(p.key).map(branch).join('')}</ul>` : ''}</li>`;
-    const roots = (under.get(undefined) || []).filter((p) => under.has(p.key));
-    const tree = k === 'accessories' || !roots.length ? '' : `<section id="tree"><h2>Family tree</h2><p>Each one sits under what it grew out of. Where it had two parents, the closer one is used.</p><div class="tree">${roots.map((p) => `<ul>${branch(p)}</ul>`).join('')}</div></section>`;
+    const tree = k === 'accessories' ? '' : familyTree(list, whenOf);
     const makers = [...new Set(list.map((p) => p.maker))].sort((a, b) => a.localeCompare(b));
     const pick = `<div class="filter needs-js">${finder("[data-maker]", ".partgroup,.partyear", "Find a part")}<select id="maker" aria-label="Show one maker"><option value="">All makers</option>${makers.map((m) => `<option>${esc(m)}</option>`).join('')}</select></div>`;
     const jump = [...(k === 'drivers' ? shelves : side).map((s) => [s.id, s.name]), ...(tree ? [['tree', 'Family tree']] : [])];
@@ -643,13 +668,13 @@ async function parts() {
 async function yearPages() {
   if (!COVER.items.length) return;
   const all = [...new Set([...known, ...COVER.items.map((i) => Number(i.date.slice(0, 4)))])].sort((a, b) => a - b);
-  const of = (y) => ({ out: machines.filter((m) => m.year === y), said: COVER.items.filter((i) => i.date.startsWith(`${y}`)), inside: PARTS.filter((p) => p.year === y) });
+  const of = (y) => ({ out: machines.filter((m) => m.year === y), said: COVER.items.filter((i) => i.date.startsWith(`${y}`)), inside: PARTS.filter((p) => p.year === y), hobby: HOBBY.items.filter((p) => p.year === y) });
   page('years/', { title: 'Years', desc: 'What came out each year, and what people wrote and filmed about it at the time.', body: `<section class="intro small"><h1>What came out when</h1><p>Each year has its new printers, and the posts and videos people made at the time, in the order they appeared.</p></section><ol class="years">${all.map((y) => { const x = of(y); return `<li><a href="${BASE}years/${y}/">${y}</a><span>${x.out.length ? esc(x.out.slice(0, 5).map((m) => m.full_name).join(', ')) + (x.out.length > 5 ? ` and ${x.out.length - 5} more` : '') : 'No printers dated to this year yet'}<small>${plural(x.said.length, 'post or video', 'posts and videos')}</small></span></li>`; }).join('')}</ol>
 <section class="prose"><h2>Whose posts and videos</h2>${COVER.authors.map((a) => `<h3><a href="${esc(a.home)}">${esc(a.name)}</a></h3><p>${esc(a.about || '')} ${a.count.toLocaleString('en')} listed.</p>${a.missing ? `<details><summary>What is left out</summary><p>${esc(a.missing)}</p></details>` : ''}`).join('')}</section>` });
   for (const [n, y] of all.entries()) {
     const x = of(y);
     const months = [...new Set(x.said.map((i) => i.date.slice(5, 7)))].sort((a, b) => (a || '99').localeCompare(b || '99'));
-    page(`years/${y}/`, { title: `${y}`, desc: `3D printers that came out in ${y}, and what people wrote and filmed about them.`, body: `<section class="intro small"><h1>${y}</h1></section>${x.out.length ? `<section><h2>New printers</h2>${await wall(x.out, 'brand')}</section>` : ''}${x.inside.length ? `<section><h2>New parts</h2><p>${x.inside.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.said.length ? `<section><h2>Written and filmed that year</h2>${months.map((k) => `<div class="month"><h3>${k ? MONTHS[Number(k) - 1] : 'Month not known'}</h3>${coverList(x.said.filter((i) => i.date.slice(5, 7) === k))}</div>`).join('')}</section>` : ''}<nav class="pager" aria-label="Other years">${n ? `<a rel="prev" href="${BASE}years/${all[n - 1]}/">${all[n - 1]}</a>` : '<span></span>'}${n < all.length - 1 ? `<a rel="next" href="${BASE}years/${all[n + 1]}/">${all[n + 1]}</a>` : ''}</nav>` });
+    page(`years/${y}/`, { title: `${y}`, desc: `3D printers that came out in ${y}, and what people wrote and filmed about them.`, body: `<section class="intro small"><h1>${y}</h1></section>${x.out.length ? `<section><h2>New printers</h2>${await wall(x.out, 'brand')}</section>` : ''}${x.inside.length ? `<section><h2>New parts</h2><p>${x.inside.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.hobby.length ? `<section><h2>Hobby electronics</h2><p>${x.hobby.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.said.length ? `<section><h2>Written and filmed that year</h2>${months.map((k) => `<div class="month"><h3>${k ? MONTHS[Number(k) - 1] : 'Month not known'}</h3>${coverList(x.said.filter((i) => i.date.slice(5, 7) === k))}</div>`).join('')}</section>` : ''}<nav class="pager" aria-label="Other years">${n ? `<a rel="prev" href="${BASE}years/${all[n - 1]}/">${all[n - 1]}</a>` : '<span></span>'}${n < all.length - 1 ? `<a rel="next" href="${BASE}years/${all[n + 1]}/">${all[n + 1]}</a>` : ''}</nav>` });
   }
 }
 // ---- Mods that fit many printers, and which printers have mods of their own
@@ -723,7 +748,7 @@ function rest() {
 
 function forAgents() {
   write('printers.md', printersMd(machines, { site: SITE }));
-  write('llms.txt', llms({ site: SITE, repo: REPO, brands: idx.brands, machines, agentRepo: AGENT, builds: BUILDS, kinds: Object.entries(PARTKIND).map(([k, v]) => [k, v[1], PARTS.filter((p) => p.kind === k).length]).filter((x) => x[2]) }));
+  write('llms.txt', llms({ site: SITE, repo: REPO, brands: idx.brands, machines, agentRepo: AGENT, builds: BUILDS, hobby: HOBBY.makers, kinds: Object.entries(PARTKIND).map(([k, v]) => [k, v[1], PARTS.filter((p) => p.kind === k).length]).filter((x) => x[2]) }));
   write('robots.txt', `User-agent: *\nAllow: /\n\n${idx.site_url ? `Sitemap: ${idx.site_url}/sitemap.txt\n` : ''}`);
 }
 
@@ -732,7 +757,7 @@ fs.cpSync(path.join(here, 'static'), out, { recursive: true });
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); mods(); await guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
+compare(); files(); mods(); await guides(); slicers(); software(); await parts(); await electronics(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
 console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);
