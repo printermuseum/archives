@@ -166,14 +166,26 @@ electronics:
       - paper-2011
 model:
   status: in-progress
-  note: The axes work. A complete version, with the parts the project's file leaves out, is next.
+  note: Complete, with motors, belts, screws, the Gen3 boards and every cable. Small details are still open.
   viewers:
     - title: Move it in your browser
       url: "https://raykholo.github.io/printer-simulations/view/?model=reprap-mendel&embed=1"
-      size_mb: 3.2
-      credit: Ed Sells and the RepRap project (original CAD), GPL-2.0-or-later
-      note: "Colours are ours: the CAD has none."
+      size_mb: 5.4
+      credit: Ed Sells and the RepRap project (original CAD), GPL-2.0-or-later; RepRap Research Foundation and MakerBot Industries (Gen3 boards), GPL-2.0; Printer Museum (missing parts, wiring, joints)
+      note: Colours follow the RepRap project's own photo of a finished Mendel. The belts stand still.
   versions:
+    - id: complete
+      kind: complete
+      name: Complete Mendel
+      file: model/mendel-complete.sc
+      summary: The project's CAD with everything its file leaves out - motors, belts, screws, bearings, the Gen3 boards with their parts, and all cables. All 442 bodies kept from the project's file were compared with it and are unchanged. X, Y and Z move.
+      based_on: general-assembly-step
+      assumed:
+        - Sizes inside bought parts, such as bearing balls, motor shafts and spring lengths.
+        - Cable lengths and paths, plug housings and crimps.
+        - The USB plug-in on the motherboard is simplified, and the cable converter is left out.
+      licence: GPL-2.0-only
+      credit: Ed Sells and the RepRap project (original CAD); RepRap Research Foundation and MakerBot Industries (Gen3 boards, GPL-2.0); Printer Museum (assembly and missing parts)
     - id: constrained
       kind: constrained
       name: Working axes
