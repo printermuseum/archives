@@ -128,6 +128,26 @@ async function shareCard(name, pics) {
   await sharp({ create: { width: SHARE.w, height: SHARE.h, channels: 3, background: '#fff' } }).composite(layers).jpeg({ quality: 84 }).toFile(path.join(out, file));
   return BASE + file;
 }
+// A page without a picture of its own gets a card of words: who and when, the title, and one line about it.
+const CARD_TITLE = path.join(here, 'fonts', 'card-title.ttf'); const CARD_TEXT = path.join(here, 'fonts', 'card-text.ttf');
+const words = (text, font, size, colour, width) => sharp({ text: { text: `<span foreground="${colour}">${esc(text)}</span>`, font: `${font === CARD_TITLE ? 'Museum Card Title' : 'Museum Card Text'} ${size}`, fontfile: font, width, wrap: 'word', rgba: true } }).png().toBuffer({ resolveWithObject: true });
+const firstLine = (s, max = 150) => { const all = String(s || '').replace(/\s+/g, ' ').trim(); const one = all.match(/^.{20,}?[.!?](?= [A-Z0-9]|$)/)?.[0] || all; return one.length <= max ? one : `${one.slice(0, max).replace(/[\s,;:.(]+\S*$/, '')}…`; };
+async function wordCard(file, { over, title, text }) {
+  const left = 70; const width = SHARE.w - 2 * left; const layers = [];
+  const top = over ? await words(over, CARD_TEXT, 48, '#0b5fa8', width) : null;
+  const low = text ? await words(firstLine(text), CARD_TEXT, 44, '#56616d', width) : null;
+  const room = SHARE.floor - 80 - (top ? top.info.height + 30 : 0) - (low ? low.info.height + 38 : 0);
+  let head;
+  for (const size of [150, 124, 100, 84, 70, 58, 48]) { head = await words(title, CARD_TITLE, size, '#17202a', width); if (head.info.width <= width && head.info.height <= room) break; }
+  const parts = [[top, 30], [head, 38], [low, 0]].filter(([x]) => x);
+  let y = Math.round((SHARE.floor - parts.reduce((n, [x], i) => n + x.info.height + (i < parts.length - 1 ? parts[i][1] : 0), 0)) / 2);
+  for (const [x, gap] of parts) { layers.push({ input: x.data, left, top: y }); y += x.info.height + gap; }
+  layers.push({ input: { create: { width: SHARE.w - 2 * SHARE.side, height: 4, channels: 3, background: '#17202a' } }, left: SHARE.side, top: SHARE.floor });
+  layers.push({ input: path.join(here, 'static', 'share-strip.png'), left: 0, top: SHARE.h - 96 });
+  await sharp({ create: { width: SHARE.w, height: SHARE.h, channels: 3, background: '#fff' } }).composite(layers).jpeg({ quality: 88 }).toFile(path.join(out, file));
+}
+const wordCards = []; // page() only notes them; drawn together at the end
+const cardOf = async (name, list) => shareCard(name, await Promise.all(spread(list.filter((m) => m?.picture?.src), 4).map((m) => picture(m.picture.src, 440))));
 // Evenly spread over a brand's list, so the card shows its whole history.
 const spread = (list, n) => (list.length <= n ? list : Array.from({ length: n }, (_, i) => list[Math.round((i * (list.length - 1)) / (n - 1))]));
 
@@ -232,7 +252,12 @@ const day = (d, year) => { const [y, m, n] = d.split('-').map(Number); return [n
 const coverList = (list, year) => `<ul class="cover">${list.map((i) => `<li><time datetime="${esc(i.date)}">${day(i.date, year)}</time><span><a href="${esc(i.url)}">${esc(i.title)}</a><small>${esc(AUTHOR.get(i.author).name)}${i.kind === 'post' ? '' : `, ${i.kind}`}</small></span></li>`).join('')}</ul>`;
 const NAV = [['', 'Timeline'], ...(COVER.items.length ? [['years/', 'Years']] : []), ['brands/', 'Brands'], ...(PARTS.length ? [['parts/', 'Parts']] : []), ['software/', 'Software'], ['compare/', 'Compare'], ['files/', 'Files'], ['help/', 'Help'], ['about/', 'About']];
 const pages = [];
-function page(url, { title, desc, body, image, md, cls = '' }) {
+function page(url, { title, desc, body, image, card, md, cls = '' }) {
+  if (!image && url && !url.endsWith('.html')) {
+    const file = `img/share-${url.replace(/\/$/, '').replace(/\//g, '-')}.jpg`;
+    wordCards.push([file, { title, text: desc, ...card }]);
+    image = BASE + file;
+  }
   const at = NAV.find(([u]) => u && url.startsWith(u))?.[0] ?? (url === '' ? '' : null);
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -304,7 +329,7 @@ async function brands() {
     if (letter !== last) letters.push(letter); last = letter;
   }
   const body = `<section class="intro small"><h1>${idx.brands.length} brands</h1></section><div class="filter needs-js">${finder('[data-brandcard]', 'main>section', 'Find a brand')}</div><nav class="jump letters" aria-label="Letters">${letters.map((l) => `<a href="#letter-${l}">${l}</a>`).join('')}</nav><section><div class="wall brandwall">${cards.join('')}</div></section>${plain.length ? `<section><h2>No picture yet</h2><ul class="more">${plain.join('')}</ul></section>` : ''}${BUILDS.length ? `<section class="prose"><h2>Not from a brand</h2><p>Printers that people designed and built themselves are under <a href="${BASE}community/">Community builds</a>.</p></section>` : ''}`;
-  page('brands/', { title: 'Brands', desc: 'The makers in the archive.', body });
+  page('brands/', { image: await cardOf('brands', idx.brands.toSorted((a, b) => b.machine_count - a.machine_count).slice(0, 4).map((b) => machines.find((m) => m.brand === b.id && m.picture?.src))), title: 'Brands', desc: 'The makers in the archive.', body });
 }
 
 async function brand(id) {
@@ -332,9 +357,9 @@ async function brand(id) {
   if (b.mirror?.note && b.mirror.status === 'complete') body += `<section class="prose"><h2>Complete file archive</h2><p>${esc(b.mirror.note)}${/^https?:/.test(b.mirror.manifest || '') ? ` <a href="${esc(b.mirror.manifest)}">Browse the files</a>.` : ''}</p></section>`;
   const links = [...b.links, ...(b.community_repos || [])];
   if (links.length) body += `<section class="prose"><h2>Links</h2><ul>${links.map((l) => `<li><a href="${esc(l.alive === false && l.archived_url ? l.archived_url : l.url)}">${esc(l.title)}</a>${l.alive === false && l.archived_url ? ' (saved copy)' : ''}</li>`).join('')}</ul></section>`;
-  const shown = spread(machines.filter((m) => m.brand === id && m.picture?.src), 4);
-  const image = await shareCard(id, await Promise.all(shown.map((m) => picture(m.picture.src, 440))));
-  page(`${id}/`, { title: b.name, desc: b.summary, image, body: body + sourceList(b.sources), md: brandMd(b, { site: SITE, repo: REPO, byKey }) });
+  const own = machines.filter((m) => m.brand === id);
+  const image = await cardOf(id, own);
+  page(`${id}/`, { title: b.name, desc: b.summary, image, card: { over: own.length ? plural(own.length, 'printer') : '' }, body: body + sourceList(b.sources), md: brandMd(b, { site: SITE, repo: REPO, byKey }) });
 }
 
 const KIND = { factory: 'Original CAD, untouched', constrained: 'Original CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
@@ -427,7 +452,7 @@ async function machine(key) {
   if (main?.[0].licence) body += `<p class="quiet">Main picture: ${main[0].caption === 'CAD model' ? 'CAD model, ' : ''}${esc(main[0].credit || 'unknown')}, ${esc(main[0].licence)}</p>`;
   const same = machines.filter((x) => x.brand === m.brand); const i = same.findIndex((x) => x.key === key);
   body += sourceList(S) + `<nav class="pager" aria-label="Same brand">${i > 0 ? `<a rel="prev" href="${BASE}${same[i - 1].key}/">${esc(same[i - 1].name)}</a>` : '<span></span>'}${i < same.length - 1 ? `<a rel="next" href="${BASE}${same[i + 1].key}/">${esc(same[i + 1].name)}</a>` : ''}</nav>${helpRow(m)}`;
-  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main && await shareCard(key, [main[1]]), md: machineMd(m, { F, site: SITE, repo: REPO, fileUrl, abs: (p) => (/^https?:/.test(p) ? p : p.startsWith(BASE) ? `${SITE}/${p.slice(BASE.length)}` : `${SITE}/api/v1/${p}`), parts: PARTS.filter((p) => p.used_in.some((x) => x.machine === key)), press, builds: from }) });
+  page(`${key}/`, { title: m.full_name, desc: m.tagline || m.summary, body, image: main && await shareCard(key, [main[1]]), card: { over: [byKey.get(key).brand_name, byKey.get(key).year].filter(Boolean).join(', '), title: m.name }, md: machineMd(m, { F, site: SITE, repo: REPO, fileUrl, abs: (p) => (/^https?:/.test(p) ? p : p.startsWith(BASE) ? `${SITE}/${p.slice(BASE.length)}` : `${SITE}/api/v1/${p}`), parts: PARTS.filter((p) => p.used_in.some((x) => x.machine === key)), press, builds: from }) });
 }
 
 // Community firmware next to each other, then what to check before changing it.
@@ -445,16 +470,16 @@ function helpRow(m) {
 }
 const prompt = (text) => `<div class="prompt"><code>${esc(text)}</code><button type="button" data-copy="${esc(text)}">Copy</button></div>`;
 
-function compare() {
+async function compare() {
   const row = (m) => { const all = m.build_volume?.value; const v = all && [all.x, all.y, all.z].every(Number.isFinite) ? all : null; const l = v ? (v.x * v.y * v.z) / 1e6 : null; const price = read(`machines/${m.key}.json`).price;
     return `<tr data-key="${m.key}"><th scope="row"><a href="${BASE}${m.key}/">${esc(m.full_name)}</a></th><td data-v="${m.year ?? ''}">${m.year ?? ''}</td><td data-v="${price?.value ?? ''}">${typeof price?.value === 'number' ? `$${price.value.toLocaleString('en')}` : ''}</td><td data-v="${l ?? ''}">${v ? `${[v.x, v.y, v.z].map(Math.round).join(' × ')}` : ''}</td><td data-v="${l ?? ''}">${l ? l.toFixed(1) : ''}</td><td class="g">${v ? volume(v, 0.06) : ''}</td><td>${esc(F.kinematics[m.kinematics] || '')}</td></tr>`; };
-  page('compare/', { title: 'Compare', desc: 'Every printer in one table: year, price, build volume and motion.', body: `<h1>Compare</h1><p>Tick the printers you want side by side, or choose a column heading to sort. Blank means we have no source for it yet.</p><div class="filter needs-js">${finder(".compare tbody tr", "", "Find a printer")}<button type="button" id="ticked" aria-pressed="false" disabled>Show only the ticked ones</button></div><div class="scroll"><table class="compare"><thead><tr>${['Printer', 'Year', 'Price', 'Build volume, mm', 'Litres', 'To scale', 'Motion'].map((h, i) => `<th scope="col">${i === 5 ? h : `<button type="button" data-sort="${i}">${h}</button>`}</th>`).join('')}</tr></thead><tbody>${machines.map(row).join('')}</tbody></table></div>` });
+  page('compare/', { image: await cardOf('compare', machines), title: 'Compare', desc: 'Every printer in one table: year, price, build volume and motion.', body: `<h1>Compare</h1><p>Tick the printers you want side by side, or choose a column heading to sort. Blank means we have no source for it yet.</p><div class="filter needs-js">${finder(".compare tbody tr", "", "Find a printer")}<button type="button" id="ticked" aria-pressed="false" disabled>Show only the ticked ones</button></div><div class="scroll"><table class="compare"><thead><tr>${['Printer', 'Year', 'Price', 'Build volume, mm', 'Litres', 'To scale', 'Motion'].map((h, i) => `<th scope="col">${i === 5 ? h : `<button type="button" data-sort="${i}">${h}</button>`}</th>`).join('')}</tr></thead><tbody>${machines.map(row).join('')}</tbody></table></div>` });
 }
-function files() {
+async function files() {
   const { files: all, collections = [] } = read('files.json');
   const by = new Map(); for (const f of all) { if (!by.has(f.machine)) by.set(f.machine, []); by.get(f.machine).push(f); }
   const big = idx.brands.map((b) => read(`brands/${b.id}.json`)).filter((b) => /^https?:/.test(b.mirror?.manifest || ''));
-  page('files/', { title: 'Files', desc: 'Firmware, CAD and manuals in the archive.', body: `<h1>Files</h1><div class="filter needs-js">${finder(".pf", "main>section", "Find a printer or file")}</div><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${big.length + collections.length ? '<a href="#collections">Complete collections</a>' : ''}</nav>${badgeKey(all.map((f) => f.badge))}${big.length + collections.length ? `<section class="wide" id="collections"><h2>Complete collections</h2>${big.map((b) => `<p class="pf"><a href="${esc(b.mirror.manifest)}"><b>${esc(b.name)}</b></a>: ${esc(b.mirror.note)}</p>`).join('')}${collections.map((c) => `<p class="pf"><a href="${esc(c.url)}"><b>${esc(c.name)}</b></a>: ${esc(c.note)}</p>`).join('')}<p>Website copies are ours, not the shops'. Text and pictures belong to each shop; buy there.</p></section>` : ''}<section id="by-printer"><h2>By printer</h2>${[...by].sort((a, b) => order(byKey.get(a[0]), byKey.get(b[0]))).map(([k, fs_]) => `<div class="pf"><h3><a href="${BASE}${k}/">${esc(byKey.get(k)?.full_name || k)}</a></h3><ul class="files">${fs_.map((f) => fileRow({ url: fileUrl(f), orig: original(f), name: f.name, kind: f.kind, thumb: f.thumbnail && apiUrl(f.thumbnail), about: f.description, small: [f.size ? kb(f.size) : '', f.licence], mark: f.badge })).join('')}</ul></div>`).join('')}</section>` });
+  page('files/', { image: await cardOf('files', machines.filter((m) => m.picture?.src && by.has(m.key)).sort((a, b) => by.get(b.key).length - by.get(a.key).length).filter((m, i, l) => l.findIndex((x) => x.brand === m.brand) === i).slice(0, 4)), title: 'Files', desc: 'Firmware, CAD and manuals in the archive.', body: `<h1>Files</h1><div class="filter needs-js">${finder(".pf", "main>section", "Find a printer or file")}</div><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${big.length + collections.length ? '<a href="#collections">Complete collections</a>' : ''}</nav>${badgeKey(all.map((f) => f.badge))}${big.length + collections.length ? `<section class="wide" id="collections"><h2>Complete collections</h2>${big.map((b) => `<p class="pf"><a href="${esc(b.mirror.manifest)}"><b>${esc(b.name)}</b></a>: ${esc(b.mirror.note)}</p>`).join('')}${collections.map((c) => `<p class="pf"><a href="${esc(c.url)}"><b>${esc(c.name)}</b></a>: ${esc(c.note)}</p>`).join('')}<p>Website copies are ours, not the shops'. Text and pictures belong to each shop; buy there.</p></section>` : ''}<section id="by-printer"><h2>By printer</h2>${[...by].sort((a, b) => order(byKey.get(a[0]), byKey.get(b[0]))).map(([k, fs_]) => `<div class="pf"><h3><a href="${BASE}${k}/">${esc(byKey.get(k)?.full_name || k)}</a></h3><ul class="files">${fs_.map((f) => fileRow({ url: fileUrl(f), orig: original(f), name: f.name, kind: f.kind, thumb: f.thumbnail && apiUrl(f.thumbnail), about: f.description, small: [f.size ? kb(f.size) : '', f.licence], mark: f.badge })).join('')}</ul></div>`).join('')}</section>` });
 }
 // A guide about printers themselves sits with the community builds, the rest under Software.
 const guideUrl = (g) => `${g.section === 'community' ? 'community' : 'software'}/guides/${g.id}/`;
@@ -480,7 +505,7 @@ async function guides() {
     const heads = [...g.text.matchAll(/^## (.+)$/gm)].map((x) => x[1]);
     const html = markdown(g.text);
     const text = (g.pictures ? await withPictures(html) : html).replaceAll(`href="${SITE_HOME}`, `href="${BASE}`);
-    page(guideUrl(g), { title: g.title, desc: g.summary, md: `# ${g.title}\n\n${g.text}\n`, body: `<article class="prose guide"><p class="crumb">${g.section === 'community' ? `<a href="${BASE}community/">Community builds</a>` : `<a href="${BASE}software/">Software</a>`}</p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.summary)}</p><nav class="jump" aria-label="On this page">${heads.map((x) => `<a href="#${anchor(x)}">${esc(x)}</a>`).join('')}</nav>${text}${on.length ? `<h2>Printers this is for</h2><p>${on.map((m) => `<a href="${BASE}${m.key}/">${esc(m.full_name)}</a>`).join(', ')}</p>` : ''}</article>` });
+    page(guideUrl(g), { card: { over: 'Guide' }, title: g.title, desc: g.summary, md: `# ${g.title}\n\n${g.text}\n`, body: `<article class="prose guide"><p class="crumb">${g.section === 'community' ? `<a href="${BASE}community/">Community builds</a>` : `<a href="${BASE}software/">Software</a>`}</p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.summary)}</p><nav class="jump" aria-label="On this page">${heads.map((x) => `<a href="#${anchor(x)}">${esc(x)}</a>`).join('')}</nav>${text}${on.length ? `<h2>Printers this is for</h2><p>${on.map((m) => `<a href="${BASE}${m.key}/">${esc(m.full_name)}</a>`).join(', ')}</p>` : ''}</article>` });
   }
 }
 const SLICERS = readIf('slicers.json')?.programs || [];
@@ -576,7 +601,7 @@ async function partPages() {
     const files = p.files.length ? `<section><h2>${group.length ? 'Elsewhere' : 'Files'}</h2>${badgeKey(p.files.map((f) => f.badge))}<ul class="files">${p.files.map((f) => fileRow({ url: f.url, name: f.title, file: /^https:\/\/(www\.)?git(hub|lab)\.com\/[^/]+\/[^/]+\/?$/.test(f.url) ? 'x' : new URL(f.url).pathname, kind: /^https:\/\/(www\.)?git(hub|lab)\.com\/[^/]+\/[^/]+\/?$/.test(f.url) ? 'source' : null, small: [f.note], mark: f.badge })).join('')}</ul></section>` : '';
     body += partSoftware(p);
     body += `<div class="partfoot">${files}<section><h2>Sources</h2>${partSources(p).replace('<ul>', '<ul class="sources">')}</section></div>${p.edit_url ? `<p><a href="${esc(p.edit_url)}">Edit this entry</a> or <a href="${ask('1-fix-fact.yml', { title: `[fix] ${p.name}: `, page: `${SITE}/${url}` })}">tell us what is wrong</a>.</p>` : ''}`;
-    page(url, { title: p.name, desc: p.summary, body, image: p.picture && await shareCard(url.replace(/\/$/, ''), [pic]), md: partMd(p, { site: SITE, byKey }) });
+    page(url, { title: p.name, desc: p.summary, body, image: p.picture && await shareCard(url.replace(/\/$/, ''), [pic]), card: { over: [p.maker, p.year].filter(Boolean).join(', ') }, md: partMd(p, { site: SITE, byKey }) });
   }
 }
 // Entries that moved to another kind: their old anchors and addresses point on.
@@ -605,7 +630,7 @@ async function parts() {
   const span = (list) => { const y = list.map((p) => p.year).filter(Boolean); return y.length ? `, ${Math.min(...y)} to ${Math.max(...y)}` : ''; };
   const FACE = { hotends: 'hotends/e3d/v6', extruders: 'extruders/bondtech/lgx' }; // else the oldest with a picture
   const tile = (href, name, list, words) => { const all = seen(list), p = all.find((x) => x.key === FACE[x.kind]) || all[0]; return `<a class="exhibit" href="${href}"><span class="stand">${p ? img({ ...thumbs.get(p.key), alt: '' }, true) : ''}</span><span class="placard"><b>${name}</b><span>${words}</span></span></a>`; };
-  page('parts/', { title: 'Parts', desc: 'How printer boards, stepper drivers, hotends and extruders developed year by year, and the accessories people add beside a printer.', body: `<section class="intro small"><h1>Parts and accessories</h1><p>What printers were built from, where each part came from, and what people add beside a printer.</p></section><div class="wall kinds">${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); return tile(`${BASE}parts/${k}/`, PARTKIND[k][1], l, `${l.length}${span(l)}`); }).join('')}</div>` });
+  page('parts/', { image: await shareCard('parts', kinds.map((k) => { const l = seen(PARTS.filter((p) => p.kind === k && p.picture)); return thumbs.get((l.find((x) => x.key === FACE[k]) || l[0])?.key); })), title: 'Parts', desc: 'How printer boards, stepper drivers, hotends and extruders developed year by year, and the accessories people add beside a printer.', body: `<section class="intro small"><h1>Parts and accessories</h1><p>What printers were built from, where each part came from, and what people add beside a printer.</p></section><div class="wall kinds">${kinds.map((k) => { const l = PARTS.filter((p) => p.kind === k); return tile(`${BASE}parts/${k}/`, PARTKIND[k][1], l, `${l.length}${span(l)}`); }).join('')}</div>` });
   for (const k of kinds) {
     const list = PARTS.filter((p) => p.kind === k);
     const when = (p) => (p.year ? ` <span class="quiet">${p.known_by ? 'by ' : ''}${p.year}</span>` : '');
@@ -636,7 +661,7 @@ async function parts() {
     const where = [...new Set(moved.map(([, p]) => p.kind))];
     const pointer = moved.length ? `<p class="quiet">${moved.map(([from]) => `<span id="${from.split('/').slice(1).join('-')}"></span>`).join('')}${where.includes('drivers') ? 'Stepper drivers' : "Mosaic's Palette boxes"} are now under ${where.map((w) => `<a href="${BASE}parts/${w}/${w === 'accessories' ? '#group-multi-material' : ''}">${PARTKIND[w][0].toLowerCase()}</a>`).join(' and ')}.</p>` : '';
     const how = k === 'accessories' ? 'by what they do' : k === 'drivers' ? 'by chip' : 'year by year';
-    page(`parts/${k}/`, { title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: `${PARTKIND[k][1]} for desktop 3D printers, ${how}.`, cls: 'parts', body: `<section class="intro small"><h1>${PARTKIND[k][1]}, ${how}</h1></section>${tabs(k)}${menu}${pick}${[...shelves, ...side].map(shelf).join('')}${tree}${pointer}` });
+    page(`parts/${k}/`, { image: await shareCard(`parts-${k}`, spread(list.filter((p) => p.picture), 4).map((p) => thumbs.get(p.key))), title: PARTKIND[k][1], md: partsMd(PARTKIND[k][1], list, { site: SITE, byKey }), desc: `${PARTKIND[k][1]} for desktop 3D printers, ${how}.`, cls: 'parts', body: `<section class="intro small"><h1>${PARTKIND[k][1]}, ${how}</h1></section>${tabs(k)}${menu}${pick}${[...shelves, ...side].map(shelf).join('')}${tree}${pointer}` });
   }
 }
 // ---- One page for each year: what came out, and what people wrote and filmed at the time.
@@ -644,17 +669,17 @@ async function yearPages() {
   if (!COVER.items.length) return;
   const all = [...new Set([...known, ...COVER.items.map((i) => Number(i.date.slice(0, 4)))])].sort((a, b) => a - b);
   const of = (y) => ({ out: machines.filter((m) => m.year === y), said: COVER.items.filter((i) => i.date.startsWith(`${y}`)), inside: PARTS.filter((p) => p.year === y) });
-  page('years/', { title: 'Years', desc: 'What came out each year, and what people wrote and filmed about it at the time.', body: `<section class="intro small"><h1>What came out when</h1><p>Each year has its new printers, and the posts and videos people made at the time, in the order they appeared.</p></section><ol class="years">${all.map((y) => { const x = of(y); return `<li><a href="${BASE}years/${y}/">${y}</a><span>${x.out.length ? esc(x.out.slice(0, 5).map((m) => m.full_name).join(', ')) + (x.out.length > 5 ? ` and ${x.out.length - 5} more` : '') : 'No printers dated to this year yet'}<small>${plural(x.said.length, 'post or video', 'posts and videos')}</small></span></li>`; }).join('')}</ol>
+  page('years/', { image: await cardOf('years', all.map((y) => of(y).out.find((m) => m.picture?.src))), title: 'Years', desc: 'What came out each year, and what people wrote and filmed about it at the time.', body: `<section class="intro small"><h1>What came out when</h1><p>Each year has its new printers, and the posts and videos people made at the time, in the order they appeared.</p></section><ol class="years">${all.map((y) => { const x = of(y); return `<li><a href="${BASE}years/${y}/">${y}</a><span>${x.out.length ? esc(x.out.slice(0, 5).map((m) => m.full_name).join(', ')) + (x.out.length > 5 ? ` and ${x.out.length - 5} more` : '') : 'No printers dated to this year yet'}<small>${plural(x.said.length, 'post or video', 'posts and videos')}</small></span></li>`; }).join('')}</ol>
 <section class="prose"><h2>Whose posts and videos</h2>${COVER.authors.map((a) => `<h3><a href="${esc(a.home)}">${esc(a.name)}</a></h3><p>${esc(a.about || '')} ${a.count.toLocaleString('en')} listed.</p>${a.missing ? `<details><summary>What is left out</summary><p>${esc(a.missing)}</p></details>` : ''}`).join('')}</section>` });
   for (const [n, y] of all.entries()) {
     const x = of(y);
     const months = [...new Set(x.said.map((i) => i.date.slice(5, 7)))].sort((a, b) => (a || '99').localeCompare(b || '99'));
-    page(`years/${y}/`, { title: `${y}`, desc: `3D printers that came out in ${y}, and what people wrote and filmed about them.`, body: `<section class="intro small"><h1>${y}</h1></section>${x.out.length ? `<section><h2>New printers</h2>${await wall(x.out, 'brand')}</section>` : ''}${x.inside.length ? `<section><h2>New parts</h2><p>${x.inside.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.said.length ? `<section><h2>Written and filmed that year</h2>${months.map((k) => `<div class="month"><h3>${k ? MONTHS[Number(k) - 1] : 'Month not known'}</h3>${coverList(x.said.filter((i) => i.date.slice(5, 7) === k))}</div>`).join('')}</section>` : ''}<nav class="pager" aria-label="Other years">${n ? `<a rel="prev" href="${BASE}years/${all[n - 1]}/">${all[n - 1]}</a>` : '<span></span>'}${n < all.length - 1 ? `<a rel="next" href="${BASE}years/${all[n + 1]}/">${all[n + 1]}</a>` : ''}</nav>` });
+    page(`years/${y}/`, { image: await cardOf(`years-${y}`, x.out), title: `${y}`, desc: `3D printers that came out in ${y}, and what people wrote and filmed about them.`, body: `<section class="intro small"><h1>${y}</h1></section>${x.out.length ? `<section><h2>New printers</h2>${await wall(x.out, 'brand')}</section>` : ''}${x.inside.length ? `<section><h2>New parts</h2><p>${x.inside.map((p) => partLink({ part: p.key, name: p.name })).join(', ')}</p></section>` : ''}${x.said.length ? `<section><h2>Written and filmed that year</h2>${months.map((k) => `<div class="month"><h3>${k ? MONTHS[Number(k) - 1] : 'Month not known'}</h3>${coverList(x.said.filter((i) => i.date.slice(5, 7) === k))}</div>`).join('')}</section>` : ''}<nav class="pager" aria-label="Other years">${n ? `<a rel="prev" href="${BASE}years/${all[n - 1]}/">${all[n - 1]}</a>` : '<span></span>'}${n < all.length - 1 ? `<a rel="next" href="${BASE}years/${all[n + 1]}/">${all[n + 1]}</a>` : ''}</nav>` });
   }
 }
 // ---- Mods that fit many printers, and which printers have mods of their own
 const MODGROUPS = { toolheads: 'Toolheads, extruders and probes', motion: 'Frame and motion', 'multi-material': 'Multi-material', electronics: 'Electronics', firmware: 'Firmware', remote: 'Remote control and cameras', slicing: 'Slicing', accessories: 'Accessories' };
-function mods() {
+async function mods() {
   const general = MODS.general || [];
   if (!general.length) return;
   const groups = [...new Set([...Object.keys(MODGROUPS), ...general.map((x) => x.group)])].filter((g) => general.some((x) => x.group === g));
@@ -664,7 +689,7 @@ function mods() {
   const total = [...count.values()].reduce((a, b) => a + b, 0);
   const brands = idx.brands.map((b) => [b, machines.filter((m) => m.brand === b.id && count.has(m.key)).sort((x, y) => count.get(y.key) - count.get(x.key))]).filter(([, l]) => l.length);
   const desc = `${general.length} mods that fit many printers, and ${total.toLocaleString('en-US')} more on the pages of ${count.size} printers.`;
-  page('mods/', { title: 'Mods', desc, md: modsMd({ general, groups, name, brands, count, desc, site: SITE }), body: `<section class="intro small"><h1>Mods</h1><p>${desc} We link to them; we have not tested them. <a href="${REPO}/issues/new?template=7-add-mod.yml">Add a mod</a></p></section><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${groups.map((g) => `<a href="#${g}">${esc(name(g))}</a>`).join('')}</nav><section id="by-printer"><h2>Mods for one printer</h2><dl class="facts wide">${brands.map(([b, l]) => `<div class="fact"><dt>${esc(b.name)}</dt><dd>${l.map((m) => `<a href="${BASE}${m.key}/#mods">${esc(m.name)}</a> (${count.get(m.key)})`).join(', ')}</dd></div>`).join('')}</dl></section>${groups.map((g) => `<section id="${g}"><h2>${esc(name(g))}</h2>${modList(general.filter((x) => x.group === g), { mods: general })}</section>`).join('')}` });
+  page('mods/', { image: await cardOf('mods', machines.filter((m) => m.picture?.src && count.has(m.key)).sort((a, b) => count.get(b.key) - count.get(a.key)).slice(0, 4)), title: 'Mods', desc, md: modsMd({ general, groups, name, brands, count, desc, site: SITE }), body: `<section class="intro small"><h1>Mods</h1><p>${desc} We link to them; we have not tested them. <a href="${REPO}/issues/new?template=7-add-mod.yml">Add a mod</a></p></section><nav class="jump" aria-label="On this page"><a href="#by-printer">By printer</a>${groups.map((g) => `<a href="#${g}">${esc(name(g))}</a>`).join('')}</nav><section id="by-printer"><h2>Mods for one printer</h2><dl class="facts wide">${brands.map(([b, l]) => `<div class="fact"><dt>${esc(b.name)}</dt><dd>${l.map((m) => `<a href="${BASE}${m.key}/#mods">${esc(m.name)}</a> (${count.get(m.key)})`).join(', ')}</dd></div>`).join('')}</dl></section>${groups.map((g) => `<section id="${g}"><h2>${esc(name(g))}</h2>${modList(general.filter((x) => x.group === g), { mods: general })}</section>`).join('')}` });
 }
 // ---- Community builds: printers somebody designed and built. They are not machines, so no timeline, brand or count has them.
 const buildsFrom = (key) => BUILDS.filter((b) => b.based_on.some((x) => x.machine === key));
@@ -677,7 +702,7 @@ async function community() {
     return `<a class="exhibit" href="${BASE}community/${b.id}/"><span class="stand">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="" loading="lazy">` : `<span class="words" aria-hidden="true">${esc(b.name)}</span>`}</span><span class="placard"><b>${esc(b.name)}</b><span>${esc(b.designer)}, ${b.year}</span><span>${esc(b.summary)}</span></span></a>`;
   }));
   const about = 'Printers that somebody designed and built, but that were never a product or a widely built design.';
-  page('community/', { title: 'Community builds', desc: about, md: communityMd.list(BUILDS, { site: SITE }), body: `<section class="intro small"><h1>Community builds</h1><p>${about} <a href="${REPO}/blob/main/CONTRIBUTING.md#community-builds">Add yours</a>.</p>${GUIDES.filter((g) => g.section === 'community').map((g) => `<p><a href="${BASE}${guideUrl(g)}">${esc(g.link)}</a></p>`).join('')}</section><div class="wall builds">${cards.join('')}</div>` });
+  page('community/', { image: await shareCard('community', await Promise.all(spread(BUILDS.map(plainShot).filter(Boolean), 4).map((s) => picture(s.src, 440)))), title: 'Community builds', desc: about, md: communityMd.list(BUILDS, { site: SITE }), body: `<section class="intro small"><h1>Community builds</h1><p>${about} <a href="${REPO}/blob/main/CONTRIBUTING.md#community-builds">Add yours</a>.</p>${GUIDES.filter((g) => g.section === 'community').map((g) => `<p><a href="${BASE}${guideUrl(g)}">${esc(g.link)}</a></p>`).join('')}</section><div class="wall builds">${cards.join('')}</div>` });
   for (const b of BUILDS) {
     const S = b.sources;
     noteSources = S;
@@ -694,7 +719,7 @@ async function community() {
     const how = GUIDES.filter((g) => g.text.includes(`${SITE_HOME}community/${b.id}/`));
     if (how.length) body += `<section><h2>Guides</h2>${guideList(how, 'link')}</section>`;
     body += `<section class="prose"><h2>Links</h2><ul>${b.links.map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`).join('')}</ul></section>${sourceList(S)}${b.edit_url ? `<p><a href="${esc(b.edit_url)}">Edit this entry</a> or <a href="${ask('1-fix-fact.yml', { title: `[fix] ${b.name}: `, page: `${SITE}/community/${b.id}/` })}">tell us what is wrong</a>.</p>` : ''}`;
-    page(`community/${b.id}/`, { title: b.name, desc: b.summary, body, image: shots[0] && await shareCard(`community-${b.id}`, [shots[0][1]]), md: communityMd.one(b, { site: SITE, byKey, fileUrl, abs: (p) => `${SITE}/api/v1/${p}` }) });
+    page(`community/${b.id}/`, { title: b.name, desc: b.summary, body, image: shots[0] && await shareCard(`community-${b.id}`, [shots[0][1]]), card: { over: `${b.designer}, ${b.year}` }, md: communityMd.one(b, { site: SITE, byKey, fileUrl, abs: (p) => `${SITE}/api/v1/${p}` }) });
   }
 }
 function help() {
@@ -732,7 +757,10 @@ fs.cpSync(path.join(here, 'static'), out, { recursive: true });
 await home(); await brands();
 await Promise.all(idx.brands.map((b) => brand(b.id)));
 for (let i = 0; i < machines.length; i += 6) await Promise.all(machines.slice(i, i + 6).map((m) => machine(m.key)));
-compare(); files(); mods(); await guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
+await compare(); await files(); await mods(); await guides(); slicers(); software(); await parts(); await partPages(); movedPages(); await yearPages(); await community(); help(); rest(); forAgents();
+const cardFiles = pages.filter((u) => u && !u.endsWith('.html')).map((u) => fs.readFileSync(path.join(out, u, 'index.html'), 'utf8').match(/property="og:image" content="[^"]*\/(img\/[^"]+)"/)?.[1]);
+if (idx.site_url && new Set(cardFiles).size !== cardFiles.length) throw new Error(`two pages share one preview picture: ${cardFiles.find((f, i) => cardFiles.indexOf(f) !== i)}`);
+for (let i = 0; i < wordCards.length; i += 8) await Promise.all(wordCards.slice(i, i + 8).map(([file, c]) => wordCard(file, c)));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (idx.site_url) fs.writeFileSync(path.join(out, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).map((p) => `${idx.site_url}/${p}`).join('\n') + '\n');
-console.log(`${pages.length} pages, ${cut.size} pictures → ${out}`);
+console.log(`${pages.length} pages, ${cut.size} pictures, ${wordCards.length} cards of words → ${out}`);
