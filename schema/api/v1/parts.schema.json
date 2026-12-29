@@ -569,6 +569,56 @@
               "null"
             ],
             "description": "A photo of the part, relative to the API root."
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pictures": {
+            "type": "array",
+            "description": "More pictures besides `picture`.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "src",
+                "caption"
+              ],
+              "properties": {
+                "src": {
+                  "type": "string"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "credit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "licence": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "licence_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "origin_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
           }
         }
       }

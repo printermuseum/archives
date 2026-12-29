@@ -593,11 +593,15 @@ async function partPages() {
     const pic = await partPicture(p, 1100);
     const many = group.length > 1;
     const intro = `<p class="crumb"><a href="${BASE}parts/">Parts</a> / <a href="${BASE}parts/${p.kind}/#${esc(p.key.split('/').slice(1).join('-'))}">${title}</a></p><h1>${esc(p.name)}</h1><p class="quiet">${esc(partBy(p))}${p.aliases.length ? `. Also called ${esc(p.aliases.join(', '))}` : ''}</p><p class="lead">${esc(p.summary)}</p>${p.note ? `<p>${esc(p.note)}</p>` : ''}`;
+    const about = p.text ? `<section class="prose${pic ? ' under' : ''}"><h2>About it</h2>${paras(p.text)}</section>` : ''; // beside the facts on a wide screen
     let body = pic
-      ? `<header class="hero parthead"><div class="plinth">${img(pic)}</div><div class="label">${intro}<dl class="facts">${partFacts(p)}</dl></div></header>`
+      ? `<header class="hero parthead${about ? ' story' : ''}"><div class="plinth">${img(pic)}</div><div class="label">${intro}<dl class="facts">${partFacts(p)}</dl></div>${about}</header>`
       : `<header class="hero parthead"><div>${intro}</div><dl class="facts">${partFacts(p)}</dl></header>`;
     if (many) body += `<nav class="jump designs" aria-label="Designs">${group.map((d, i) => `<a href="#design-${i + 1}">${esc(designName(d))}</a>`).join('')}</nav>`;
     body += group.map((d, i) => `<div class="design" id="design-${i + 1}">${many ? `<h2>${esc(designName(d))}</h2>` : ''}${designBody(p, d, many ? 'h3' : 'h2', `design-${i + 1}`)}</div>`).join('');
+    if (about && !pic) body += about;
+    const more = await Promise.all((p.pictures || []).map(async (x) => [x, await picture(x.src, 700)]));
+    if (more.length) body += `<section><h2>Pictures</h2><div class="shots">${more.map(([x, i]) => `<figure><img src="${i.url}" width="${i.w}" height="${i.h}" loading="lazy" alt="${esc(x.caption)}"><figcaption>${esc(x.caption)}${x.licence ? `. ${esc(x.credit || 'Unknown')}, ${x.licence_url ? `<a href="${esc(x.licence_url)}">${esc(x.licence)}</a>` : esc(x.licence)}` : ''}</figcaption></figure>`).join('')}</div></section>`;
     const files = p.files.length ? `<section><h2>${group.length ? 'Elsewhere' : 'Files'}</h2>${badgeKey(p.files.map((f) => f.badge))}<ul class="files">${p.files.map((f) => fileRow({ url: f.url, name: f.title, file: /^https:\/\/(www\.)?git(hub|lab)\.com\/[^/]+\/[^/]+\/?$/.test(f.url) ? 'x' : new URL(f.url).pathname, kind: /^https:\/\/(www\.)?git(hub|lab)\.com\/[^/]+\/[^/]+\/?$/.test(f.url) ? 'source' : null, small: [f.note], mark: f.badge })).join('')}</ul></section>` : '';
     body += partSoftware(p);
     body += `<div class="partfoot">${files}<section><h2>Sources</h2>${partSources(p).replace('<ul>', '<ul class="sources">')}</section></div>${p.edit_url ? `<p><a href="${esc(p.edit_url)}">Edit this entry</a> or <a href="${ask('1-fix-fact.yml', { title: `[fix] ${p.name}: `, page: `${SITE}/${url}` })}">tell us what is wrong</a>.</p>` : ''}`;

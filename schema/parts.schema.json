@@ -47,7 +47,34 @@
             }
           },
           "group": {
-            "enum": ["multi-material", "probes", "displays", "remote-control", "filament-sensors", "filament-care", "filament-making", "toolheads", "print-surfaces", "finishing", "motion", "cooling", "power", "electronics", "stands", "automation", "other", "toolhead-boards", "add-ons", "computers", "screens", "board-software", "smoothie-designs", "hats", "lights", "cameras"],
+            "enum": [
+              "multi-material",
+              "probes",
+              "displays",
+              "remote-control",
+              "filament-sensors",
+              "filament-care",
+              "filament-making",
+              "toolheads",
+              "print-surfaces",
+              "finishing",
+              "motion",
+              "cooling",
+              "power",
+              "electronics",
+              "stands",
+              "automation",
+              "other",
+              "toolhead-boards",
+              "add-ons",
+              "computers",
+              "screens",
+              "board-software",
+              "smoothie-designs",
+              "hats",
+              "lights",
+              "cameras"
+            ],
             "description": "Accessories only, and required there: what kind of add-on it is."
           },
           "software": {
@@ -56,13 +83,37 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["name", "url", "by", "state"],
+              "required": [
+                "name",
+                "url",
+                "by",
+                "state"
+              ],
               "properties": {
-                "name": { "type": "string", "minLength": 1 },
-                "url": { "$ref": "common.schema.json#/$defs/url" },
-                "by": { "enum": ["maker", "community"] },
-                "state": { "enum": ["works", "old", "gone"], "description": "old: no longer kept up. Say the date you looked in note." },
-                "note": { "type": "string" }
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "$ref": "common.schema.json#/$defs/url"
+                },
+                "by": {
+                  "enum": [
+                    "maker",
+                    "community"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "works",
+                    "old",
+                    "gone"
+                  ],
+                  "description": "old: no longer kept up. Say the date you looked in note."
+                },
+                "note": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -192,6 +243,44 @@
               "type": "string"
             },
             "minItems": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The story, for a part that deserves more than a summary. Paragraphs; links as [words](https://…) or [words](/page/)."
+          },
+          "pictures": {
+            "type": "array",
+            "minItems": 1,
+            "description": "More pictures, shown below. Each file is parts/{kind}/photos/{maker}-{id}--{name}.(jpg|png|webp). The main photo is not listed here.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "caption"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "credit": {
+                  "type": "string"
+                },
+                "licence": {
+                  "type": "string"
+                },
+                "licence_url": {
+                  "$ref": "common.schema.json#/$defs/url"
+                },
+                "origin_url": {
+                  "$ref": "common.schema.json#/$defs/url"
+                }
+              }
+            }
           }
         }
       }

@@ -324,6 +324,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     designs: designsOf(`${f.kind}/${f.maker}/${p.id}`),
     group: p.group || null, software: p.software || [],
     picture: partPhoto(f.kind, f.maker, p.id) ? addAsset(partPhoto(f.kind, f.maker, p.id)) : null,
+    text: p.text || null, pictures: (p.pictures || []).map((x) => ({ src: addAsset(path.join(ROOT, 'parts', f.kind, 'photos', x.file)), caption: x.caption, credit: x.credit || null, licence: x.licence || null, licence_url: x.licence_url || null, origin_url: x.origin_url || null })),
     used_in: (p.used_in || []).map((m) => (names.has(m) ? { name: names.get(m), machine: m } : { name: m, machine: null })),
     note: p.note || null, edit_url: editUrl(f.file),
     sources: [...new Set(p.sources)].map((id) => f.data.sources.find((s) => s.id === id)).filter(Boolean).map((s) => ({ title: s.title, ...(s.url ? { url: s.url } : {}) })),

@@ -142,6 +142,7 @@ export function partMd(p, { site, byKey }) {
     ...(p.open || p.licence ? [`- Design: ${[p.open, p.licence].filter(Boolean).join(', ')}`] : []),
     ...(p.note ? ['', flat(p.note)] : []),
   ]);
+  h('About it', p.text ? [p.text.trim().replaceAll('](/', `](${site}/`)] : []);
   for (const d of p.designs) {
     h(`Design files: ${d.title}${d.rev ? ` (${d.rev})` : ''}`, [
       `- Licence: ${d.licence}, ${d.credit}. [Where they came from](${d.source_url})`,

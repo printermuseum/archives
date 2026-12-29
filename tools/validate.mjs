@@ -240,9 +240,13 @@ export function validate({ brands = loadAll(), community = loadCommunity(), gene
   for (const kind of PART_KINDS) {
     const dir = path.join(ROOT, 'parts', kind, 'photos');
     const names = new Set(parts.filter((f) => f.kind === kind).flatMap((f) => (f.data.parts || []).map((p) => `${f.maker}-${p.id}`)));
+    const listed = new Set(parts.filter((f) => f.kind === kind).flatMap((f) => (f.data.parts || []).flatMap((p) => (p.pictures || []).map((x) => {
+      if (!x.file.startsWith(`${f.maker}-${p.id}--`) || !fs.existsSync(path.join(dir, x.file))) err(f.file, `${p.id}: picture ${x.file} must be a file in parts/${kind}/photos/ named ${f.maker}-${p.id}--NAME`);
+      return x.file;
+    }))));
     for (const n of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => !x.startsWith('.')) : []) {
       const file = path.join(dir, n);
-      if (!/\.(jpg|png|webp)$/.test(n) || !names.has(n.replace(/\.\w+$/, ''))) err(file, 'a part picture is named MAKER-ID.jpg, .png or .webp after an entry of this kind');
+      if (!/\.(jpg|png|webp)$/.test(n) || !(listed.has(n) || names.has(n.replace(/\.\w+$/, '')))) err(file, 'a part picture is named MAKER-ID.jpg, .png or .webp after an entry of this kind');
       if (fs.statSync(file).size > LIMITS.imageBytes) err(file, `image is over ${LIMITS.imageBytes / 1048576} MB. Resize it.`);
     }
   }
