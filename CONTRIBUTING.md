@@ -109,6 +109,9 @@ python3 tools/file-pictures.py --keep /some/folder <brand>/<machine>       PDF, 
 python3 tools/file-pictures.py --from render.png <brand>/<machine>/<id>    your own render, for STEP and other CAD
 ```
 
+For a file on a part page, name the picture in the file's `picture` field and make it with
+`python3 tools/file-pictures.py --out parts/<kind>/thumbs/<maker>-<name>.webp drawing.dxf` (PDF, DXF, STL or a picture).
+
 The name is the file's `id` in `files.yaml`. Leaving the picture out is fine; the file then shows an icon.
 
 ## Photos

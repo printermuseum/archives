@@ -3,6 +3,7 @@
 
     python3 tools/file-pictures.py --keep DIR [BRAND/MACHINE ...]    every listed PDF, DXF and STL that has none yet
     python3 tools/file-pictures.py --from PICTURE BRAND/MACHINE/ID   use this picture (a CAD program's own render)
+    python3 tools/file-pictures.py --out FILE.webp SOURCE            one picture of SOURCE, for a file on a part page
 
 Writes brands/<brand>/<machine>/thumbs/<file id>.webp, 360 x 270 at most, on white. Everything else gets an icon on the site.
 Files are read from the repository when they are stored there, or else downloaded once into DIR, one at a time with a pause.
@@ -56,8 +57,8 @@ def dxf(path):
         import matplotlib
         fonts.font_manager.build([os.path.join(matplotlib.get_data_path(), 'fonts', 'ttf')])
     raw = open(path, 'rb').read()
-    if not raw.startswith(b'AutoCAD Binary'):   # layer names with characters that ezdxf refuses, such as / and "
-        raw = re.sub(rb'(?m)^(\s*[28]\r?\n)([^\r\n]*[<>/\\":;?*|=`][^\r\n]*)', lambda m: m[1] + re.sub(rb'[<>/\\":;?*|=`]', b'_', m[2]), raw)
+    if not raw.startswith(b'AutoCAD Binary'):   # layer names with characters that ezdxf refuses, such as / and "; not *Model_Space
+        raw = re.sub(rb'(?m)^([ \t]*[28]\r?\n)((?!\*)[^\r\n]*[<>/\\":;?*|=`][^\r\n]*)', lambda m: m[1] + re.sub(rb'[<>/\\":;?*|=`]', b'_', m[2]), raw)
     doc, _ = recover.read(io.BytesIO(raw))
     fig = plt.figure(figsize=(9, 6.75))
     ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
@@ -168,8 +169,12 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--keep')
     a.add_argument('--from', dest='pic')
+    a.add_argument('--out')
     a.add_argument('what', nargs='*')
     o = a.parse_args()
+    if o.out:
+        read = {'.pdf': pdf, '.dxf': dxf, '.stl': stl}.get(os.path.splitext(o.what[0])[1].lower(), Image.open)
+        return save(read(o.what[0]), o.out)
     if o.pic:
         b, m, i = o.what[0].split('/')
         img = Image.open(o.pic).convert('RGBA')
