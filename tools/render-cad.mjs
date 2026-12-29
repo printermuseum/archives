@@ -11,6 +11,7 @@ import sharp from 'sharp';
 import { loadAll } from './lib/data.mjs';
 
 const cli = process.env.SOLIDCRAFT_CLI || 'solidcraft-cli';
+const LIMIT = 25 * 60 * 1000; // one model that hangs must not hold up the whole build
 process.env.SOLIDCRAFT_NO_TELEMETRY = '1'; // inherited by every CLI call below
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 try {
@@ -49,10 +50,10 @@ for (const b of loadAll()) {
       try {
         if (!['png', 'step'].every((ext) => fs.existsSync(kept(ext)))) {
           const big = path.join(CACHE, 'big.png');
-          execFileSync(cli, ['snapshot', clean, '--in', sc, '--out', big, ...(v.camera ? ['--camera', JSON.stringify(v.camera)] : ['--view', 'iso']), ...LOOK], { stdio: ['ignore', 'ignore', 'inherit'] });
+          execFileSync(cli, ['snapshot', clean, '--in', sc, '--out', big, ...(v.camera ? ['--camera', JSON.stringify(v.camera)] : ['--view', 'iso']), ...LOOK], { stdio: ['ignore', 'ignore', 'inherit'], timeout: LIMIT });
           await sharp(big).resize(...SIZE).png().toFile(`${base}.png`);
           fs.rmSync(big);
-          execFileSync(cli, ['run', '--in', sc, '--out', `${base}.step`, '--quiet'], { stdio: 'inherit' });
+          execFileSync(cli, ['run', '--in', sc, '--out', `${base}.step`, '--quiet'], { stdio: 'inherit', timeout: LIMIT });
           for (const ext of ['png', 'step']) fs.copyFileSync(`${base}.${ext}`, kept(ext));
           n++;
           console.log(`rendered ${b.id}/${m.id}: ${v.id}`);
@@ -65,7 +66,7 @@ for (const b of loadAll()) {
           used.add(path.basename(light));
           if (!fs.existsSync(light)) {
             const full = path.join(CACHE, 'full.glb');
-            execFileSync(cli, ['run', clean, '--in', sc, '--out', full, '--quiet'], { stdio: 'inherit' });
+            execFileSync(cli, ['run', clean, '--in', sc, '--out', full, '--quiet'], { stdio: 'inherit', timeout: LIMIT });
             execFileSync(gltfpack, ['-i', full, '-o', light, ...PACK], { stdio: 'inherit' });
             fs.rmSync(full);
             console.log(`light view ${b.id}/${m.id}: ${v.id}, ${(fs.statSync(light).size / 1e6).toFixed(1)} MB`);
