@@ -129,8 +129,31 @@ electronics:
       - simple-metal-page
 model:
   status: in-progress
-  note: The factory import is ready. A version with moving axes is next.
+  note: The 1403 version, complete with its Rev F4 Printrboard and wiring. Small details are still open.
+  viewers:
+    - title: Watch it print
+      url: "https://raykholo.github.io/printer-simulations/view/?sim=simple-metal-benchy&embed=1"
+      size_mb: 8
+      credit: Printrbot (original CAD and Printrboard), CC-BY-SA-3.0; Creative Tools and NTI Group (3DBenchy)
+      note: Printrbot's own firmware, simulated down to the motor pulses.
+    - title: Move it in your browser
+      url: "https://raykholo.github.io/printer-simulations/view/?model=simple-metal&embed=1"
+      size_mb: 4.4
+      credit: Printrbot (original CAD and Printrboard), CC-BY-SA-3.0
   versions:
+    - id: complete-1403
+      kind: complete
+      name: Complete Simple Metal 1403
+      file: model/simple-metal-1403-complete.sc
+      summary: Printrbot's CAD with toothed belts, the threaded lift screw, the ceramic Ubis hot end, bed sensor, Rev F4 Printrboard, screws and all cables added. The 122 bodies kept from Printrbot's file are unchanged. X, Y and Z move, and the frame comes in black, grey, red and white.
+      based_on: simple-metal-step
+      assumed:
+        - The Printrboard's revision (F4). Printrbot's pictures of March 2014 hide the board.
+        - Tooth shape and clip of the belts, the feed wheel's size, the spring and the sensor's nuts.
+        - Cable lengths and paths, plugs and strain relief.
+      note: At its lowest point the lift block touches the Y motor by a few cubic millimetres, as Printrbot's own parts are drawn.
+      licence: CC-BY-SA-3.0
+      credit: Printrbot (original CAD and Printrboard); Printer Museum (assembly and missing parts)
     - id: factory
       kind: factory
       name: Factory CAD
