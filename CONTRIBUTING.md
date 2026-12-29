@@ -140,7 +140,8 @@ An accessory is something added beside a printer and needs a `group`: `multi-mat
 `motion`, `cooling`, `lights`, `cameras`, `power`, `electronics`, `stands`, `automation` or `other`. A board that is not a printer's main board has one too: `toolhead-boards`, `add-ons`,
 `computers`, `hats`, `screens`, `board-software` or `smoothie-designs`. Any part may list `software` (name, url, `by`: maker or community, `state`: works, old or gone,
 note with the date you looked). A picture goes in `parts/<kind>/photos/<maker>-<id>.jpg` (or png, webp; 1.5 MB at
-most), under the same rules as printer photos.
+most), under the same rules as printer photos. More pictures
+go beside it as `<maker>-<id>--<name>.jpg` and are listed under `pictures`; a longer story goes in `text`.
 
 ## Board design files
 

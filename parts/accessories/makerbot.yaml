@@ -70,29 +70,208 @@ parts:
   - mbu-rg
 - id: automated-build-platform
   group: automation
-  name: MakerBot Automated Build Platform
+  name: MakerBot Automated Build Platform v1.0
+  aliases:
+  - ABP
   designer: Charles Pax
-  summary: A heated conveyor-belt bed that pushed a finished print off so the next could start.
+  summary: A heated conveyor belt for the Cupcake CNC. It rolled a finished print off the front, wiped the nozzle and
+    let the next print start by itself.
   released: '2010-09-13'
   released_note: Date Make reported the announcement.
-  facts:
-  - label: Price
-    value: US$160 with relay board (December 2010)
+  based_on:
+  - name: Charles Pax's heated conveyor belt
+    note: April 2010. Its belt was two layers of Kapton tape, sticky sides together.
     sources:
-    - mba-store
+    - mba-proto
+  facts:
   - label: Fits
     value: Cupcake CNC; made for the MK5 extruder
     sources:
     - mba-store
-  - label: In the box
-    value: Three PET belts and two heat spreaders
+  - label: Price
+    value: US$160 with relay board (December 2010)
     sources:
     - mba-store
+  - label: Belt
+    value: PET film, 0.005 inch thick, taped into a loop; three in the box
+    sources:
+    - mba-drawing
+    - mba-store
+  - label: Heated surface
+    value: Heater board with an aluminium heat spreader, 103 × 86 mm
+    sources:
+    - mba-drawing
+    - mba-guide
+  - label: Belt drive
+    value: 20 mm DC gear motor and two spur gears
+    sources:
+    - mba-guide
+  - label: Frame
+    value: Laser-cut plywood
+    sources:
+    - mba-guide
+  - label: Assembly
+    value: About 1.5 hours, with soldering
+    sources:
+    - mba-guide
+  open: full
+  licence: GPL-2.0
+  text: |
+    Until this, somebody had to take each print off the bed before the next one could start. MakerBot called the platform the first automated 3D printing. In April 2010 Make showed a heated conveyor belt that Charles Pax was building at NYC Resistor. MakerBot sold the finished kit from September 2010, and also put it in the Cupcake Ultimate Kit.
+
+    A print is made on a belt that lies over a heated board. When it is done, a small motor turns the belt and the part drops off the front. A brush at the side cleans the nozzle. Every print starts and ends at the same point, so print files can simply be joined end to end: ten copies are the same file ten times. ReplicatorG 19 came with a profile for it.
+
+    MakerBot warned that the surface gets hotter than 140 °C and that the platform was for printing without handling, not without somebody watching.
+
+    MakerBot published the drawings under the GPL, and was then granted three US patents on the idea in 2012: [8,226,395](https://patents.google.com/patent/US8226395B2/en), [8,282,380](https://patents.google.com/patent/US8282380B2/en) and [8,287,794](https://patents.google.com/patent/US8287794B2/en). By October 2013 Hackaday found it gone from MakerBot's store and asked for an open one. Google Patents now lists all three patents as expired because fees were not paid.
+  pictures:
+  - file: makerbot-automated-build-platform--gears.jpg
+    caption: Finished, with the drive gears at the front and the nozzle brush at the side
+    credit: MakerBot Industries
+    licence: GFDL
+    origin_url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1-assembly.md
+  - file: makerbot-automated-build-platform--back.jpg
+    caption: The back roller. The belt runs over the aluminium heat spreader
+    credit: MakerBot Industries
+    licence: GFDL
+    origin_url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1-assembly.md
+  - file: makerbot-automated-build-platform--parts.jpg
+    caption: The laser-cut parts of the kit
+    credit: MakerBot Industries
+    licence: GFDL
+    origin_url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1-assembly.md
+  - file: makerbot-automated-build-platform--drawing.jpg
+    caption: MakerBot's line drawing, from the side and from below
+    credit: MakerBot Industries
+    licence: GFDL
+    origin_url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1.md
+  - file: makerbot-automated-build-platform--plan.png
+    caption: The DXF drawing, with the shapes of the belt and the heat spreader
+    credit: MakerBot Industries
+    licence: GPL-2.0
+    origin_url: https://www.thingiverse.com/thing:4056
+  files:
+  - title: Laser-cut drawing (DXF)
+    url: https://github.com/printermuseum/makerbot-designs/raw/main/automated-build-platform/v1.0/automated-build-platform.dxf
+    note: The file from MakerBot's Thingiverse page, unchanged. Millimetres. GPL-2.0.
+  - title: MakerBot's page on Thingiverse
+    url: https://www.thingiverse.com/thing:4056
+  - title: Overview and warnings
+    url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1.md
+    note: MakerBot's wiki, September 2010.
+  - title: Build guide with photos
+    url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1-assembly.md
+    note: MakerBot's wiki, September 2010. A few photos were not saved.
+  - title: How to print with it
+    url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1-usage.md
+    note: Printing many copies, or several different parts, one after the other.
+  - title: Relay board build guide
+    url: https://github.com/printermuseum/makerbot-wiki/blob/main/others/rb1.md
+  software:
+  - name: ReplicatorG
+    url: https://github.com/printermuseum/ReplicatorG
+    by: maker
+    state: old
+    note: Version 19 has a print profile for this platform.
   used_in:
-  - makerbot/thing-o-matic
+  - makerbot/cupcake-cnc
   sources:
   - mba-make
   - mba-store
+  - mba-thing
+  - mba-guide
+  - mba-overview
+  - mba-drawing
+  - mba-proto
+  - mba-had
+  - mba-ultimate
+- id: automated-build-platform-2
+  group: automation
+  name: MakerBot Automated Build Platform v2.0
+  aliases:
+  - Thing-O-Matic Automated Build Platform
+  summary: The conveyor bed of the Thing-O-Matic kit, with a new body, acrylic sides and a heater board of its own.
+  known_by: '2010-12-07'
+  released_note: Date of the oldest saved copy of its build guide.
+  based_on:
+  - name: Automated Build Platform v1.0
+    part: makerbot/automated-build-platform
+    sources:
+    - mba2-guide
+  facts:
+  - label: Fits
+    value: Thing-O-Matic
+    sources:
+    - mba2-guide
+  - label: Heater
+    value: Thing-O-Matic Heater Board v1.1 with an aluminium foil heat spreader
+    sources:
+    - mba2-guide
+  - label: Belt drive
+    value: 20 mm DC gear motor and two 18-tooth spur gears
+    sources:
+    - mba2-guide
+  - label: Rollers
+    value: 3 × 140 mm steel shafts in silicone tubing
+    sources:
+    - mba2-guide
+  - label: Frame
+    value: 5 mm plywood with 5 mm acrylic sides
+    sources:
+    - mba2-drawing
+  - label: Nozzle cleaner
+    value: Silicone wiper, in place of the first version's brush
+    sources:
+    - mba2-guide
+    - mba-overview
+  - label: Assembly
+    value: About 1 hour
+    sources:
+    - mba2-guide
+  open: full
+  licence: GPL-2.0
+  text: |
+    The Thing-O-Matic came with this platform. It works like the [first one](/parts/accessories/makerbot/automated-build-platform/): a heated belt that carries a finished print off the front. This one is part of the printer: its body holds the Y stage's bearings and belt.
+
+    You can see it in place, and turn it round, in the [3D model of the Thing-O-Matic](/makerbot/thing-o-matic/).
+  pictures:
+  - file: makerbot-automated-build-platform-2--front.jpg
+    caption: The front, with the acrylic sides
+    credit: MakerBot Industries
+    licence: GFDL
+    origin_url: https://github.com/printermuseum/makerbot-wiki/blob/main/thing-o-matic/automated-build-platform-v2-0.md
+  - file: makerbot-automated-build-platform-2--plate.jpg
+    caption: The plywood support plate inside the belt. The heater board goes on top of it
+    credit: MakerBot Industries
+    licence: GFDL
+    origin_url: https://github.com/printermuseum/makerbot-wiki/blob/main/thing-o-matic/automated-build-platform-v2-0.md
+  - file: makerbot-automated-build-platform-2--bits.jpg
+    caption: Roller shafts and tubing, spur gears, sandpaper and the orange nozzle wiper
+    credit: MakerBot Industries
+    licence: GFDL
+    origin_url: https://github.com/printermuseum/makerbot-wiki/blob/main/thing-o-matic/automated-build-platform-v2-0.md
+  - file: makerbot-automated-build-platform-2--plan.png
+    caption: Drawing MP1018, revision F
+    credit: MakerBot Industries
+    licence: GPL-2.0
+    origin_url: https://www.thingiverse.com/thing:4973
+  files:
+  - title: Laser-cut drawing MP1018, revision F (DXF)
+    url: https://github.com/printermuseum/makerbot-designs/raw/main/automated-build-platform/v2.0/Makerbot_ABP_MP1018_REV-F.dxf
+    note: From MakerBot's Thing-O-Matic page on Thingiverse, unchanged. Millimetres. GPL-2.0.
+  - title: MakerBot's Thing-O-Matic page on Thingiverse
+    url: https://www.thingiverse.com/thing:4973
+  - title: Build guide with photos
+    url: https://github.com/printermuseum/makerbot-wiki/blob/main/thing-o-matic/automated-build-platform-v2-0.md
+    note: MakerBot's wiki, December 2010. Some photos were not saved.
+  - title: Making your own belt
+    url: https://github.com/printermuseum/makerbot-wiki/blob/main/thing-o-matic/automated-build-platform-v2-0-diy-belt.md
+  used_in:
+  - makerbot/thing-o-matic
+  sources:
+  - mba2-guide
+  - mba2-drawing
+  - mba-overview
 - id: replicator-onboard-camera
   name: MakerBot Replicator onboard camera
   group: cameras
@@ -235,3 +414,56 @@ sources:
   url: https://web.archive.org/web/20101229232248/http://svn.makerbot.com:80/tags/electronics/thingomatic-heater-board-1.1/
   kind: archive
   note: Read 2026-12-25.
+- id: mba-proto
+  title: 'Make: MakerBot heated conveyor belt'
+  url: https://makezine.com/2010/04/24/makerbot-heated-conveyor-belt/
+  kind: review
+  date: '2010-04-24'
+  note: Read 2026-12-29.
+- id: mba-thing
+  title: "MakerBot's Thingiverse page: Automated Build Platform (archived 18 September 2010)"
+  url: https://web.archive.org/web/20100918031154/http://www.thingiverse.com:80/thing:4056
+  kind: manufacturer
+  date: '2010-09-18'
+  note: Read 2026-12-29.
+- id: mba-overview
+  title: 'MakerBot wiki: Automated Build Platform (copy of 18 September 2010)'
+  url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1.md
+  kind: manufacturer
+  date: '2010-09-18'
+  note: Read 2026-12-29.
+- id: mba-guide
+  title: 'MakerBot wiki: Automated Build Platform assembly (copy of 24 September 2010)'
+  url: https://github.com/printermuseum/makerbot-wiki/blob/main/cupcake/abpv1-assembly.md
+  kind: manufacturer
+  date: '2010-09-24'
+  note: Read 2026-12-29.
+- id: mba-drawing
+  title: MakerBot's DXF drawing of the Automated Build Platform v1.0
+  url: https://github.com/printermuseum/makerbot-designs/tree/main/automated-build-platform/v1.0
+  kind: manufacturer
+  date: '2010-09'
+  note: Read 2026-12-29.
+- id: mba-ultimate
+  title: 'MakerBot store: Cupcake CNC Ultimate Kit (archived)'
+  url: https://web.archive.org/web/20100928003328/http://store.makerbot.com:80/3d-printers/cupcake-cnc/cupcake-cnc-ultimate.html
+  kind: manufacturer
+  note: Read 2026-12-24.
+- id: mba-had
+  title: 'Hackaday: A call for an open source automated build platform'
+  url: https://hackaday.com/2013/10/23/3d-printering-a-call-for-an-open-source-automated-build-platform
+  kind: review
+  date: '2013-10-23'
+  note: Read 2026-12-29.
+- id: mba2-guide
+  title: 'MakerBot wiki: Thing-O-Matic Automated Build Platform (archived 7 December 2010)'
+  url: https://web.archive.org/web/20101207010412/http://wiki.makerbot.com/thingomatic-doc:automated-build-platform-v2-0
+  kind: manufacturer
+  date: '2010-12-07'
+  note: Read 2026-12-29.
+- id: mba2-drawing
+  title: MakerBot's DXF drawing MP1018, revision F
+  url: https://github.com/printermuseum/makerbot-designs/tree/main/automated-build-platform/v2.0
+  kind: manufacturer
+  date: '2011'
+  note: Read 2026-12-29.
