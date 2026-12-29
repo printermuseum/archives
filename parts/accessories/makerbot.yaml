@@ -25,6 +25,13 @@ parts:
     sources:
     - mbf-had
     - mbf-store
+  files:
+  - title: Laser-cut drawings (DXF)
+    url: https://github.com/printermuseum/makerbot-designs/tree/main/extruders/frostruder-mk2
+    note: MakerBot's files, unchanged. GPL-2.0.
+    picture: makerbot-frostruder-mk2.webp
+  - title: MakerBot's page on Thingiverse
+    url: https://www.thingiverse.com/thing:1143
   sources:
   - mbf-store
   - mbf-make
@@ -64,6 +71,13 @@ parts:
     by: maker
     state: old
     note: Used to run the G-code. GPL-2.0. Last change 2021-02-16.
+  files:
+  - title: Laser-cut drawing MP858, revision C (DXF)
+    url: https://github.com/printermuseum/makerbot-designs/tree/main/accessories/unicorn-pen-plotter
+    note: MakerBot's files, unchanged. GPL-2.0.
+    picture: makerbot-unicorn-pen-plotter.webp
+  - title: MakerBot's page on Thingiverse
+    url: https://www.thingiverse.com/thing:4185
   sources:
   - mbu-store
   - mbu-ink
@@ -338,8 +352,105 @@ parts:
   - makerbot/thing-o-matic
   open: partial
   note: Only folder listings were archived for these boards, not the files.
+  files:
+  - title: 'Cupcake heated platform v2.0: board, schematic and drawings'
+    url: https://github.com/printermuseum/makerbot-designs/tree/main/cupcake-cnc/heated-build-platform-v2.0
+    note: MakerBot's files, unchanged. GPL-2.0.
+    picture: makerbot-heated-build-platform-v2.0.webp
+  - title: 'Thing-O-Matic heater board 1.1: board, schematic and parts list'
+    url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/thingomatic-heater-board-v1.1
+    note: MakerBot's files, unchanged. GPL-2.0.
+  - title: 'Replicator heater board REVB: board, schematic and fabrication drawing'
+    url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/replicator-heater-board-rev-b
+    note: MakerBot's files, unchanged. CC BY-SA 3.0.
+    picture: makerbot-replicator-heater-board-rev-b.webp
   sources:
   - tree
+- id: filament-spindle-mk1
+  group: filament-care
+  name: MakerBot Filament Spindle MK1
+  summary: A laser-cut spindle and box that holds a coil of filament while it feeds the printer. MakerBot meant it for any
+    filament printer.
+  known_by: '2010-07-05'
+  released_note: Date the files went on Thingiverse.
+  facts:
+  - label: Fits
+    value: MakerBot, RepRap and other filament printers
+    sources:
+    - t3116
+  - label: Made by
+    value: Laser cutting
+    sources:
+    - t3116
+  open: full
+  licence: GPL-2.0
+  files:
+  - title: Laser-cut drawings (DXF)
+    url: https://github.com/printermuseum/makerbot-designs/tree/main/accessories/filament-spindle-mk1
+    note: MakerBot's files, unchanged. GPL-2.0.
+    picture: makerbot-filament-spindle-mk1.webp
+  - title: MakerBot's page on Thingiverse
+    url: https://www.thingiverse.com/thing:3116
+  sources:
+  - t3116
+- id: filament-spool-holder
+  group: filament-care
+  name: MakerBot Filament Spool Holder
+  summary: A printed holder for a 0.25 lb spool from MakerBot's PLA sample pack. It hooks into the back of the printer.
+  known_by: '2014-05-22'
+  released_note: Date the file went on Thingiverse.
+  based_on:
+  - name: davidatkinson's Dave's Spool Holder
+    note: MakerBot says it remixed this design.
+    sources:
+    - t316520
+  facts:
+  - label: Fits
+    value: Replicator and Replicator 2, either side of the back
+    sources:
+    - t316520
+  - label: Printing
+    value: Standard settings, with a raft and no supports
+    sources:
+    - t316520
+  open: full
+  licence: CC BY 3.0
+  files:
+  - title: STL file
+    url: https://github.com/printermuseum/makerbot-designs/tree/main/accessories/filament-spool-holder
+    note: MakerBot's files, unchanged. CC BY 3.0.
+    picture: makerbot-filament-spool-holder.webp
+  - title: MakerBot's page on Thingiverse
+    url: https://www.thingiverse.com/thing:316520
+  used_in:
+  - makerbot/replicator
+  - makerbot/replicator-2
+  sources:
+  - t316520
+- id: method-labs-spool-mount
+  group: filament-care
+  name: Spool mount for Method and Method X
+  designer: Quincy, an industrial designer at MakerBot
+  summary: A printed mount that holds a filament spool on the side of a METHOD or METHOD X, shared through MakerBot Labs.
+  known_by: '2020-04-06'
+  released_note: Date the files went on Thingiverse.
+  facts:
+  - label: Spindles
+    value: Swappable; 3 inch and 4 inch holders are in the files
+    sources:
+    - t4258719
+  open: full
+  licence: CC BY-NC-SA
+  files:
+  - title: STL files
+    url: https://github.com/printermuseum/makerbot-designs/tree/main/method/spool-mount
+    note: MakerBot's files, unchanged. CC BY-NC-SA 4.0. Not for commercial use.
+    picture: makerbot-spool-mount.webp
+  used_in:
+  - makerbot/method
+  - makerbot/method-x
+  sources:
+  - t4258719
 sources:
 - id: mbf-store
   title: 'MakerBot store: Frostruder MK2 Kit (archived 19 November 2010)'
@@ -466,4 +577,22 @@ sources:
   url: https://github.com/printermuseum/makerbot-designs/tree/main/automated-build-platform/v2.0
   kind: manufacturer
   date: '2011'
+  note: Read 2026-12-29.
+- id: t3116
+  title: 'MakerBot''s Thingiverse page: Filament Spindle MK1 (archived)'
+  url: https://web.archive.org/web/20130507112425/http://www.thingiverse.com/thing:3116
+  kind: manufacturer
+  date: '2010-07-05'
+  note: Read 2026-12-29.
+- id: t316520
+  title: 'MakerBot''s Thingiverse page: Filament Spool Holder (archived)'
+  url: https://web.archive.org/web/20140928165347/http://www.thingiverse.com/thing:316520
+  kind: manufacturer
+  date: '2014-05-22'
+  note: Read 2026-12-29.
+- id: t4258719
+  title: 'Internet Archive: copy of Thingiverse 4258719, Spool Mount for MakerBot Labs'
+  url: https://archive.org/details/thingiverse-4258719
+  kind: archive
+  date: '2020-04-06'
   note: Read 2026-12-29.

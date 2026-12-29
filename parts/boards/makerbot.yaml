@@ -43,6 +43,18 @@ parts:
     open: full
     licence: GPL 2.0 on the RepRap wiki
     files:
+      - title: Motherboard v2.4 design files
+        url: https://github.com/printermuseum/boards/tree/main/makerbot/gen4/motherboard-2.4
+        note: MakerBot's Eagle files with KiCad conversions. GPL-2.0.
+      - title: Extruder Controller v3.6 design files
+        url: https://github.com/printermuseum/boards/tree/main/makerbot/gen4/extruder-controller-3.6
+        note: MakerBot's Eagle files with KiCad conversions. GPL-2.0.
+      - title: Stepper Driver v3.3 design files
+        url: https://github.com/printermuseum/boards/tree/main/makerbot/gen4/stepper-driver-3.3
+        note: MakerBot's Eagle files with KiCad conversions. GPL-2.0.
+      - title: Mechanical Endstop v1.2 design files
+        url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/mechanical-endstop-v1.2
+        note: MakerBot's files, unchanged. GPL-2.0.
       - title: 'Thingiverse: Motherboard v2.4 (archived page)'
         url: https://web.archive.org/web/20130616092044/http://www.thingiverse.com/thing:4968
         note: Things 4968 to 4971 held the four boards. Only the page was opened, not the files.
@@ -93,9 +105,24 @@ parts:
     open: full
     licence: CC BY-SA
     files:
+      - title: MightyBoard RevE design files
+        url: https://github.com/printermuseum/boards/tree/main/makerbot/mightyboard/e
+        note: MakerBot's Eagle files with KiCad conversions. CC BY-SA 3.0.
+      - title: 'BotStep17 stepper driver REVE: artwork, schematic and parts list'
+        url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/botstep17-rev-e
+        note: MakerBot's files, unchanged. CC BY-SA 3.0.
+        picture: makerbot-botstep17-rev-e.webp
+      - title: 'Interface board REVB: Altium files and schematic'
+        url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/replicator-interface-board-rev-b
+        note: MakerBot's files, unchanged. CC BY-SA 3.0.
+        picture: makerbot-replicator-interface-board-rev-b.webp
+      - title: 'Heater board REVB: design files'
+        url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/replicator-heater-board-rev-b
+        note: MakerBot's files, unchanged. CC BY-SA 3.0.
+        picture: makerbot-replicator-heater-board-rev-b.webp
       - title: 'Thingiverse: MightyBoard RevE (archived page)'
         url: https://web.archive.org/web/20120728034317/http://www.thingiverse.com/thing:16058
-        note: Lists Eagle board and schematic files, a parts list and PDFs. The files themselves were not found in the archive.
+        note: Lists Eagle board and schematic files, a parts list and PDFs.
     used_in:
       - makerbot/replicator
     note: The Replicator 2 and 2X run the same firmware, so they have a later MightyBoard, but no published design files
@@ -123,6 +150,12 @@ parts:
       - fw
     open: full
     files:
+    - title: 'Extruder Controller 2.1: board and schematic'
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/extruder-controller-v2.1
+      note: MakerBot's files, unchanged. GPL-2.0.
+    - title: 'Extruder Controller 2.2: board and schematic'
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/extruder-controller-v2.2
+      note: MakerBot's files, unchanged. GPL-2.0.
     - title: Extruder Controller 3.6 board (Eagle, archived)
       url: https://web.archive.org/web/20110116001226/http://svn.makerbot.com:80/tags/electronics/extruder-controller-3.6/extruder-controller.brd
     - title: Extruder Controller 3.6 schematic (Eagle, archived)
@@ -153,6 +186,16 @@ parts:
     - makerbot/cupcake-cnc
     - makerbot/thing-o-matic
     note: Board and schematic files for 3.3 are on the page of the MakerBot Generation 4 electronics.
+    files:
+    - title: 'Stepper Motor Driver 2.3: board and schematic'
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/stepper-driver-v2.3
+      note: MakerBot's files, unchanged. GPL-2.0.
+    - title: 'Stepper Motor Driver 3.0: board and schematic'
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/stepper-driver-v3.0
+      note: MakerBot's files, unchanged. GPL-2.0.
+    - title: Stepper Driver 3.3 design files
+      url: https://github.com/printermuseum/boards/tree/main/makerbot/gen4/stepper-driver-3.3
+      note: MakerBot's Eagle files with KiCad conversions. GPL-2.0.
     sources:
     - ult
     - st31
@@ -166,6 +209,10 @@ parts:
     licence: GPL-3.0
     open: full
     files:
+    - title: Board, schematic and housing drawing
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/gen4-interface-kit
+      note: MakerBot's files, unchanged. GPL-2.0 on Thingiverse.
+      picture: makerbot-gen4-interface-kit.webp
     - title: Gen4 Interface Kit instructions
       url: https://web.archive.org/web/20150313040025/http://downloads.makerbot.com/support/pdf/Thing-O-Matic/Docs/MakerBot%20Gen4%20Interface%20Kit.pdf
     - title: Subversion folder, interface-1.0 (listing only)
@@ -219,6 +266,153 @@ parts:
     sources:
     - lx
     - qt
+  - id: endstops
+    name: MakerBot endstops
+    group: add-ons
+    summary: Small boards that tell the printer an axis has reached its end. MakerBot made optical ones and then ones with
+      a mechanical switch.
+    known_by: '2009-06-30'
+    released_note: Date the v3.0 optical and v1.0 mechanical files went on Thingiverse.
+    facts:
+    - label: Optical
+      value: v2.1 and v3.0; v3.0 has a Molex connector, smaller than the RJ45 jacks before it
+      sources:
+      - t940
+      - t761
+    - label: Mechanical
+      value: v1.0 and v1.2
+      sources:
+      - t762
+      - t4971
+    - label: Fit
+      value: The v1.0 mechanical board has the same mounting holes as the optical boards
+      sources:
+      - t762
+    - label: Switch life
+      value: Rated for 1 million operations
+      sources:
+      - t762
+      - t4971
+    open: full
+    licence: GPL-2.0
+    files:
+    - title: Opto Endstop v2.1
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/opto-endstop-v2.1
+      note: MakerBot's files, unchanged. GPL-2.0.
+    - title: Opto Endstop v3.0
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/opto-endstop-v3.0
+      note: MakerBot's files, unchanged. GPL-2.0.
+    - title: Mechanical Endstop v1.0
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/mechanical-endstop-v1.0
+      note: MakerBot's files, unchanged. GPL-2.0.
+    - title: Mechanical Endstop v1.2
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/mechanical-endstop-v1.2
+      note: MakerBot's files, unchanged. GPL-2.0.
+    used_in:
+    - makerbot/cupcake-cnc
+    - makerbot/thing-o-matic
+    sources:
+    - t940
+    - t761
+    - t762
+    - t4971
+  - id: magnetic-encoders
+    name: MakerBot magnetic encoders
+    group: add-ons
+    summary: Boards that measure the position of a linear axis or a motor shaft with a magnet, to close the loop around a
+      motor.
+    known_by: '2009-11-10'
+    released_note: Date the first prototype went on Thingiverse.
+    facts:
+    - label: Linear
+      value: v1.2, with an AS5306 chip
+      sources:
+      - t5608
+    - label: Rotary
+      value: v2.1, with an AS5040 chip
+      sources:
+      - t5609
+    - label: First prototype
+      value: Linear v1.0 had a wrong footprint and did not work
+      sources:
+      - t1197
+    open: full
+    licence: GPL-2.0
+    files:
+    - title: Magnetic Linear Encoder v1.2
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/magnetic-linear-encoder-v1.2
+      note: MakerBot's files, unchanged. GPL-2.0.
+    - title: Magnetic Rotary Encoder v2.1
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/magnetic-rotary-encoder-v2.1
+      note: MakerBot's files, unchanged. GPL-2.0.
+    - title: Magnetic Linear Encoder v1.0 (does not work)
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/magnetic-linear-encoder-v1.0
+      note: MakerBot's files, unchanged. GPL-2.0.
+    sources:
+    - t1197
+    - t5608
+    - t5609
+  - id: dc-servo-controller
+    name: MakerBot DC Servo Controller
+    group: add-ons
+    summary: An Arduino-type board that drives a DC motor with feedback from an encoder, so the motor works as a servo.
+    known_by: '2011-02-04'
+    released_note: Date the files went on Thingiverse.
+    facts:
+    - label: Motor current
+      value: Up to 2.8 A
+      sources:
+      - t5614
+    - label: Works with
+      value: MakerBot's magnetic linear and rotary encoders
+      sources:
+      - t5614
+    open: full
+    licence: GPL-2.0
+    files:
+    - title: Board and schematic
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/dc-servo-controller-v1.0
+      note: MakerBot's files, unchanged. GPL-2.0.
+    sources:
+    - t5614
+  - id: thermocouple-sensor
+    name: MakerBot Thermocouple Sensor
+    group: add-ons
+    summary: A small board to measure high temperatures with a thermocouple.
+    known_by: '2009-11-23'
+    released_note: Date the files went on Thingiverse.
+    open: full
+    licence: GPL-2.0
+    files:
+    - title: Board and schematic
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/thermocouple-sensor-v1.0
+      note: MakerBot's files, unchanged. GPL-2.0.
+    sources:
+    - t1334
+  - id: safety-cutoff
+    name: MakerBot Safety Cutoff Switch Kit
+    group: add-ons
+    summary: A board between the extruder controller and the heater, for cartridge heaters that can get much hotter than the
+      earlier ones.
+    known_by: '2011-04-28'
+    released_note: Date the Rev B files went on Thingiverse.
+    facts:
+    - label: Input
+      value: A normally closed thermostat
+      sources:
+      - t8108
+    - label: E-stop
+      value: A port for use with a Gen4 motherboard
+      sources:
+      - t8108
+    open: full
+    licence: GPL-2.0
+    files:
+    - title: Board and schematic, Rev B
+      url: https://github.com/printermuseum/makerbot-designs/tree/main/electronics/safety-cutoff-rev-b
+      note: MakerBot's files, unchanged. GPL-2.0.
+    sources:
+    - t8108
 sources:
   - id: mb-tom
     title: 'MakerBot blog: Announcing MakerBot''s new 3D printer, the Thing-O-Matic (archived 2011-05-04)'
@@ -332,3 +526,63 @@ sources:
     url: https://github.com/makerbot/Birdwing-Qt/tree/46b15a1df5202cd2e38b69e6895d649db1cd2700
     kind: source-code
     note: Read 2026-12-25.
+  - id: t940
+    title: 'MakerBot''s Thingiverse page: Opto Endstop v2.1 (archived)'
+    url: https://web.archive.org/web/20130314153659/http://www.thingiverse.com/thing:940
+    kind: manufacturer
+    date: '2009-08-26'
+    note: Read 2026-12-29.
+  - id: t761
+    title: 'MakerBot''s Thingiverse page: Opto Endstop v3.0 (archived)'
+    url: https://web.archive.org/web/20130618121701/http://www.thingiverse.com/thing:761
+    kind: manufacturer
+    date: '2009-06-30'
+    note: Read 2026-12-29.
+  - id: t762
+    title: 'MakerBot''s Thingiverse page: Mechanical Endstop v1.0 (archived)'
+    url: https://web.archive.org/web/20121122145956/http://www.thingiverse.com/thing:762
+    kind: manufacturer
+    date: '2009-06-30'
+    note: Read 2026-12-29.
+  - id: t4971
+    title: 'MakerBot''s Thingiverse page: Mechanical Endstop v1.2 (archived)'
+    url: https://web.archive.org/web/20130627203944/http://www.thingiverse.com/thing:4971
+    kind: manufacturer
+    date: '2010-12-09'
+    note: Read 2026-12-29.
+  - id: t1197
+    title: 'MakerBot''s Thingiverse page: Magnetic Linear Encoder v1.0 (archived)'
+    url: https://web.archive.org/web/20130618112650/http://www.thingiverse.com/thing:1197
+    kind: manufacturer
+    date: '2009-11-10'
+    note: Read 2026-12-29.
+  - id: t5608
+    title: 'MakerBot''s Thingiverse page: Magnetic Linear Encoder v1.2 (archived)'
+    url: https://web.archive.org/web/20130209005335/http://www.thingiverse.com/thing:5608
+    kind: manufacturer
+    date: '2011-02-04'
+    note: Read 2026-12-29.
+  - id: t5609
+    title: 'MakerBot''s Thingiverse page: Magnetic Rotary Encoder v2.1 (archived)'
+    url: https://web.archive.org/web/20130209013404/http://www.thingiverse.com/thing:5609
+    kind: manufacturer
+    date: '2011-02-04'
+    note: Read 2026-12-29.
+  - id: t5614
+    title: 'MakerBot''s Thingiverse page: DC Servo Controller v1.0 (archived)'
+    url: https://web.archive.org/web/20130209005340/http://www.thingiverse.com/thing:5614
+    kind: manufacturer
+    date: '2011-02-04'
+    note: Read 2026-12-29.
+  - id: t1334
+    title: 'MakerBot''s Thingiverse page: Thermocouple Sensor v1.0 (archived)'
+    url: https://web.archive.org/web/20121118155858/http://www.thingiverse.com/thing:1334
+    kind: manufacturer
+    date: '2009-11-23'
+    note: Read 2026-12-29.
+  - id: t8108
+    title: 'MakerBot''s Thingiverse page: Safety Cutoff Switch Kit, Rev B (archived)'
+    url: https://web.archive.org/web/20130209013420/http://www.thingiverse.com/thing:8108
+    kind: manufacturer
+    date: '2011-04-28'
+    note: Read 2026-12-29.

@@ -320,7 +320,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     released: p.released || null, known_by: p.released ? null : p.known_by || null, released_note: p.released_note || null, ended: p.ended || null, year: Number((p.released || p.known_by || '').slice(0, 4)) || null,
     based_on: (p.based_on || []).map((b) => ({ name: b.name, part: b.part && partKeys.has(partRef(f.kind, b.part)) ? partRef(f.kind, b.part) : null, note: b.note || null })),
     led_to: partFiles.flatMap((x) => x.data.parts.filter((y) => (y.based_on || []).some((b) => b.part && partRef(x.kind, b.part) === `${f.kind}/${f.maker}/${p.id}`)).map((y) => ({ name: y.name, part: `${x.kind}/${x.maker}/${y.id}`, note: null }))),
-    facts: (p.facts || []).map(({ label, value }) => ({ label, value })), open: p.open || null, licence: p.licence || null, files: (p.files || []).map((x) => ({ ...x, badge: fromMaker(x.url, brandOf.get(f.maker)) ? OFFICIAL : null })),
+    facts: (p.facts || []).map(({ label, value }) => ({ label, value })), open: p.open || null, licence: p.licence || null, files: (p.files || []).map(({ picture, ...x }) => ({ ...x, thumbnail: picture ? addAsset(path.join(ROOT, 'parts', f.kind, 'thumbs', picture)) : null, badge: fromMaker(x.url, brandOf.get(f.maker)) ? OFFICIAL : null })),
     designs: designsOf(`${f.kind}/${f.maker}/${p.id}`),
     group: p.group || null, software: p.software || [],
     picture: partPhoto(f.kind, f.maker, p.id) ? addAsset(partPhoto(f.kind, f.maker, p.id)) : null,

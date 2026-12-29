@@ -250,6 +250,19 @@ export function validate({ brands = loadAll(), community = loadCommunity(), gene
       if (fs.statSync(file).size > LIMITS.imageBytes) err(file, `image is over ${LIMITS.imageBytes / 1048576} MB. Resize it.`);
     }
   }
+  // Small pictures for the files of a part: parts/<kind>/thumbs/<maker>-<name>.webp
+  for (const kind of PART_KINDS) {
+    const dir = path.join(ROOT, 'parts', kind, 'thumbs');
+    const used = new Set();
+    for (const f of parts.filter((x) => x.kind === kind)) for (const p of f.data.parts || []) for (const x of p.files || []) if (x.picture) {
+      if (!x.picture.startsWith(`${f.maker}-`) || !fs.existsSync(path.join(dir, x.picture))) err(f.file, `${p.id}: file picture ${x.picture} must be a file in parts/${kind}/thumbs/ named ${f.maker}-NAME.webp`);
+      used.add(x.picture);
+    }
+    for (const n of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => !x.startsWith('.')) : []) {
+      if (!used.has(n)) err(path.join(dir, n), 'this picture belongs to no file of a part');
+      else if (fs.statSync(path.join(dir, n)).size > 100e3) err(path.join(dir, n), 'a file picture is 100 kB at most (tools/file-pictures.py makes them)');
+    }
+  }
   for (const x of partProblems(parts, machineIndex)) (x.warn ? warn : err)(x.file, x.msg);
   try {
     const partKeys = new Set(parts.flatMap((f) => (f.data.parts || []).map((p) => `${f.kind}/${f.maker}/${p.id}`)));
