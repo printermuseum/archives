@@ -1,4 +1,5 @@
-// Design files of boards: parts/designs.json, an index of the files repository (printermuseum/boards).
+// Design files of boards: parts/designs.json, an index of the files repository (printermuseum/boards), and electronics/designs.json,
+// the same for hobby electronics.
 // Paths in it are relative to its `base`. The file may be missing: then no part has designs.
 // A design may list the `versions` it was sold in: {id, name, about, picture?}. The first one is shown at first, and each
 // `id` is the name of a material variant (KHR_materials_variants) in the 3D model. `version_sources` says who says so.
@@ -7,6 +8,7 @@ import path from 'node:path';
 import { ROOT } from './data.mjs';
 
 export const DESIGNS_FILE = path.join(ROOT, 'parts', 'designs.json');
+export const ELECTRONICS_DESIGNS_FILE = path.join(ROOT, 'electronics', 'designs.json');
 export const loadDesigns = (file = DESIGNS_FILE) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null);
 
 const REQUIRED = ['id', 'parts', 'title', 'licence', 'credit', 'source_url', 'format', 'route', 'files'];
@@ -28,7 +30,7 @@ export function designProblems(doc, partKeys) {
     seen.add(key);
     for (const k of REQUIRED) if (!d[k] || (Array.isArray(d[k]) && !d[k].length)) say(`${k} is missing`);
     if (d.licence && /^(none|not stated|unknown)$/i.test(d.licence)) say('licence is not set: without one the archive keeps no copy');
-    for (const p of Array.isArray(d.parts) ? d.parts : []) if (!partKeys.has(p)) say(`part "${p}" has no entry in parts/`);
+    for (const p of Array.isArray(d.parts) ? d.parts : []) if (!partKeys.has(p)) say(`part "${p}" has no entry`);
     if (d.source_url && !https(d.source_url)) say('source_url must be an https address');
     if (typeof d.native !== 'boolean') say('native must be true or false');
     if (d.placeholders !== null && (!Number.isInteger(d.placeholders) || d.placeholders < 0)) say('placeholders must be a whole number, or null when they were not counted');

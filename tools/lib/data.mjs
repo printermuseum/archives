@@ -142,11 +142,17 @@ export const PART_KINDS = ['boards', 'drivers', 'hotends', 'extruders', 'accesso
 // `based_on.part` is maker/id in the same kind, or kind/maker/id in another one.
 export const partRef = (kind, ref) => (ref.split('/').length === 3 ? ref : `${kind}/${ref}`);
 export function partPhoto(kind, maker, id) {
-  return ['jpg', 'png', 'webp'].map((e) => path.join(ROOT, 'parts', kind, 'photos', `${maker}-${id}.${e}`)).find((p) => fs.existsSync(p)) || null;
+  return ['jpg', 'png', 'webp'].map((e) => path.join(kindDir(kind), 'photos', `${maker}-${id}.${e}`)).find((p) => fs.existsSync(p)) || null;
 }
-export function loadParts() {
-  return PART_KINDS.flatMap((kind) => {
-    const dir = path.join(ROOT, 'parts', kind);
+// Hobby electronics (Arduino, Adafruit, SparkFun and others): electronics/{maker}.yaml, in the same shape as a parts file, with a few
+// fields of its own. Its keys are electronics/{maker}/{id}, so a part and a hobby board can name each other in `based_on`.
+export const ELECTRONICS = 'electronics';
+export const kindDir = (kind) => (kind === ELECTRONICS ? path.join(ROOT, ELECTRONICS) : path.join(ROOT, 'parts', kind));
+export const loadElectronics = () => loadKinds([ELECTRONICS]);
+export const loadParts = () => loadKinds(PART_KINDS);
+function loadKinds(kinds) {
+  return kinds.flatMap((kind) => {
+    const dir = kindDir(kind);
     return (fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /\.ya?ml$/.test(n)).sort() : []).map((n) => ({ kind, maker: n.replace(/\.ya?ml$/, ''), file: path.join(dir, n), data: readYaml(path.join(dir, n)) || {} }));
   });
 }

@@ -1,0 +1,1507 @@
+maker: Arduino
+about: Boards, shields and adapters from Arduino and its partners. The early boards follow Arduino’s revision
+  history. Dates from drawings and later records show when a board was known to exist.
+parts:
+  - id: serial
+    name: Arduino Serial
+    group: controllers
+    summary: Students could assemble the Serial from common parts. One RS-232 port handled both programming and communication.
+    known_by: '2005-03-30'
+    released_note: Arduino dates the first production run to this day.
+    based_on:
+      - name: Wiring
+        sources: [origin, story]
+    facts:
+      - label: Processor
+        value: ATmega8 in a 28-pin package
+        sources: [serial]
+      - label: Clock
+        value: 16 MHz quartz crystal
+        sources: [serial]
+    revisions:
+      - name: Version 1
+        date: '2005-03-30'
+        note: The first production design.
+        sources: [serial]
+      - name: Version 2
+        date: '2005-10-02'
+        note: Arduino dates the revised design to October 2005.
+        sources: [serial]
+    open: full
+    licence: CC BY-SA 2.5
+    files:
+      - title: Serial v2 (Eagle)
+        url: https://docs.arduino.cc/retired/boards/arduino-serial/
+    photo:
+      licence: CC BY-SA 3.0
+      credit: Nicholas Zambetti
+      url: https://commons.wikimedia.org/wiki/File:Arduino316.jpg
+      note: Serial v1. The first board address appears below the ATmega8. Re-encoded without metadata.
+    sources: [serial, origin, story, old, pserial]
+  - id: serial-single-sided
+    name: Arduino Single-Sided Serial
+    aliases:
+      - Arduino Severino
+      - S3V3
+    group: controllers
+    summary: Builders could etch this layout at home. Wire bridges carried connections across a single copper layer.
+    known_by: '2008-02-16'
+    released_note: The Severino schematic in Arduino’s archive carries this file date.
+    based_on:
+      - name: Arduino Serial
+        part: arduino/serial
+        sources: [old]
+    facts:
+      - label: Designer
+        value: Adilson Akashi (Severino)
+        sources: [ss3]
+    revisions:
+      - name: Version 2
+        note: The first single-sided layout needed six bridges.
+        sources: [old]
+      - name: Version 3 (Severino)
+        note: Three bridges remained. The power and programming headers now matched the Diecimila.
+        sources: [old]
+    open: full
+    licence: CC BY-SA 2.5
+    files:
+      - title: Single-Sided Serial v2 CAD files
+        url: https://docs.arduino.cc/retired/boards/arduino-serial-single-sided/
+      - title: Severino S3V3 R2 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/Arduino%5FS3v3%5FR2%5FEAGLE%5Fagain.zip
+        note: Creative Commons Attribution Share-Alike 2.5 License.
+    sources: [ss, old, ss3]
+  - id: usb
+    name: Arduino USB (original and v2.0)
+    group: controllers
+    summary: Arduino mostly sold the USB as a kit. Builders soldered a surface-mount FTDI chip to connect the microcontroller
+      to a computer.
+    known_by: '2005'
+    released_note: The photographed USB v2.0 carries a 2005 board marking.
+    came_as: kit
+    facts:
+      - label: Processor
+        value: ATmega8 (v2.0)
+        sources: [usb]
+      - label: USB
+        value: FTDI FT232BM or BL (v2.0)
+        sources: [usb]
+    revisions:
+      - name: Original
+        note: The USB connector had the wrong pinout.
+        sources: [old]
+      - name: v2.0
+        note: The second layout corrected the USB wiring.
+        sources: [old]
+    photo:
+      licence: CC BY-SA 2.0
+      credit: Matt Biddulph
+      url: https://commons.wikimedia.org/wiki/File:A_hand-soldered_Arduino.jpg
+      note: USB v2.0. Reduced to 1600 pixels wide and stripped of metadata.
+    note: Arduino calls the USB the first board labelled Arduino. Wikipedia gives that distinction to the Serial.
+      The older boards page mentions Eagle files for v2.0 but gives no working file link.
+    sources: [old, usb, wiki, pusb]
+  - id: extreme
+    name: Arduino Extreme
+    group: controllers
+    summary: Arduino fitted the Extreme with female headers and used more surface-mount parts. Two LEDs showed when
+      the board sent or received data.
+    known_by: '2009-03-01'
+    released_note: Wikipedia cites a March 2009 Arduino catalog for the Extreme. Arduino places it between USB and
+      NG.
+    based_on:
+      - name: Arduino USB (original and v2.0)
+        part: arduino/usb
+        sources: [old, story]
+    facts:
+      - label: Processor
+        value: ATmega8
+        sources: [wiki]
+    revisions:
+      - name: Original
+        note: The board had transmit and receive lights.
+        sources: [old]
+      - name: v2
+        note: The ground plane became a grid.
+        sources: [old]
+    sources: [old, wiki, story]
+  - id: ng
+    name: Arduino NG
+    aliases:
+      - Arduino Nuova Generazione
+    group: controllers
+    summary: The NG needed fewer parts around its USB converter. A light on digital pin 13 let users see the output
+      without wiring an LED.
+    known_by: '2007-03-04'
+    released_note: The Commons description says March 2006. The camera date and upload agree on March 2007.
+    facts:
+      - label: USB
+        value: FTDI FT232RL
+        sources: [old]
+      - label: Processor
+        value: ATmega8, then ATmega168
+        sources: [old]
+    revisions:
+      - name: Original
+        note: An LED on pin 13 could interfere with SPI.
+        sources: [old]
+      - name: Rev C
+        note: The LED was left off. Two solder pads and the resistor remained.
+        sources: [old]
+    open: partial
+    licence: CC BY-SA 2.5
+    files:
+      - title: NG v.4.0 schematic (PNG)
+        url: https://www.arduino.cc/en/uploads/Main/arduino%5FNG%5Fschematic.png
+    note: Arduino links the same schematic for the NG and Rev C. The photo description and camera date disagree.
+    sources: [old, png, ng-drawing]
+  - id: mini
+    name: Arduino Mini
+    group: small-boards
+    summary: The Mini fitted a breadboard and left USB conversion to a separate adapter. Revision 05 moved all parts
+      to one side.
+    known_by: '2007-01-20'
+    released_note: Arduino’s Mini 03 schematic carries this date. Stamp 02 came earlier.
+    facts:
+      - label: Processor
+        value: ATmega168, later ATmega328
+        sources: [mini]
+      - label: Pins
+        value: 14 digital I/O and 8 analog inputs
+        sources: [mini]
+    revisions:
+      - name: Stamp 02
+        note: The first production Mini carried the Stamp name.
+        sources: [old]
+      - name: Mini 03
+        note: A pad for digital pin 7 appeared at the edge.
+        sources: [old]
+      - name: Mini 04
+        note: Pins three and four became reset and ground.
+        sources: [old]
+      - name: Mini 05
+        note: Arduino added a reset button and retained the 04 pinout.
+        sources: [mini]
+    open: full
+    files:
+      - title: Mini 03 schematic (PDF)
+        url: https://www.arduino.cc/en/uploads/Main/arduino_mini_schematic03.pdf
+      - title: Mini 04 (Gerber)
+        url: https://www.arduino.cc/en/uploads/Main/ArduinoMini04-gerber.zip
+      - title: Mini 05 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/ArduinoMini05-EAGLE.zip
+    note: The download page names no hardware licence.
+    sources: [mini, old]
+  - id: mini-usb-adapter
+    name: Arduino Mini USB Adapter
+    group: breakouts
+    summary: This adapter gave the Mini a USB connection. The 03 layout brought more pins of the FTDI converter out
+      to the user.
+    known_by: '2008-05-15'
+    released_note: Arduino named the adapter in the Nano announcement.
+    revisions:
+      - name: Arduino Stamp 02
+        note: The first adapter shared its label with the Mini.
+        sources: [old]
+      - name: USB Mini 03
+        note: More converter pins were accessible.
+        sources: [old]
+    note: Arduino’s Mini page links its USB adapter download to the same archive as the Mini 04 Gerbers.
+    sources: [old, bnano, mini]
+  - id: diecimila
+    name: Arduino Diecimila
+    group: controllers
+    summary: The Diecimila let the computer reset the board before an upload. Users could leave the reset button alone.
+    known_by: '2007-08-11'
+    released_note: Arduino announced that it had just released the board.
+    based_on:
+      - name: Arduino NG
+        part: arduino/ng
+        sources: [bdiec]
+    facts:
+      - label: Processor
+        value: ATmega168
+        sources: [diecimila]
+      - label: Power
+        value: The new regulator allowed a 6 V supply from four AA cells.
+        sources: [bdiec]
+    open: full
+    licence: CC BY-SA 2.5
+    files:
+      - title: Diecimila reference design (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-diecimila-reference-design.zip
+    sources: [bdiec, diecimila, blic]
+  - id: xbee-shield
+    name: Arduino XBee Shield
+    group: shields
+    designer: Marcos Yarza, Libelium
+    summary: The shield carried a MaxStream XBee radio. Two boards could exchange serial data over Zigbee.
+    known_by: '2007-08-11'
+    released_note: Arduino announced assembled shields available to order.
+    came_as: assembled
+    facts:
+      - label: Pins
+        value: Each XBee pin has a through-hole solder pad.
+        sources: [xbee]
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: XBee Shield (Eagle)
+        url: https://docs.arduino.cc/retired/shields/arduino-xbee-shield/
+        note: Arduino describes the Eagle files. Libelium’s former download link now redirects to another product.
+    sources: [bxbee, xbee]
+  - id: lilypad
+    name: LilyPad Arduino Main Board
+    group: small-boards
+    designer: Leah Buechley and SparkFun Electronics
+    summary: Conductive thread connected the LilyPad to sensors and lights sewn into clothing. SparkFun produced the
+      boards with Leah Buechley.
+    known_by: '2007-10-17'
+    released_note: Arduino said the board had been out for a couple of weeks.
+    facts:
+      - label: Programming
+        value: The first board used a 10-pin ICSP header.
+        sources: [old]
+    revisions:
+      - name: '00'
+        note: The ATmega168 used its internal clock.
+        sources: [old]
+      - name: '01'
+        note: A six-pin ICSP header replaced the ten-pin one.
+        sources: [old]
+      - name: '02'
+        note: An external 8 MHz oscillator set the clock.
+        sources: [old]
+      - name: '03'
+        note: The FTDI header supported automatic reset.
+        sources: [old]
+      - name: '04'
+        note: The ATmega328P replaced the ATmega168V.
+        sources: [old]
+    open: full
+    files:
+      - title: LilyPad 02 schematic, Mainboard-v17 (PDF)
+        url: https://www.arduino.cc/en/uploads/Main/LilyPad%5Fschematic.pdf
+        note: The linked page names no licence for this design.
+      - title: LilyPad 328 Main Board v21 (Eagle)
+        url: https://cdn.sparkfun.com/datasheets/E-Textiles/Lilypad/SparkFun_LilyPad_Main_Board_v21.zip
+        note: Creative Commons Attribution Share-Alike 4.0 License.
+    note: Arduino lists Mainboard-v17 as the LilyPad 02 schematic.
+    sources: [blily, bpro, old, slily]
+  - id: bt
+    name: Arduino BT
+    group: controllers
+    summary: The BT used a Bluetooth module for wireless serial communication. It could exchange data with a computer
+      over the radio link.
+    known_by: '2007-10-22'
+    released_note: Arduino published the board layout and schematic.
+    facts:
+      - label: Radio
+        value: Bluegiga WT11
+        sources: [bt]
+    revisions:
+      - name: ATmega168
+        note: The original processor.
+        sources: [bt]
+      - name: ATmega328P
+        note: The later board used a 328P.
+        sources: [bt]
+    open: full
+    licence: CC BY-SA 2.5
+    files:
+      - title: BT 06 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-bt-reference-design.zip
+    sources: [bt, blic]
+  - id: nano
+    name: Arduino Nano
+    group: small-boards
+    designer: Gravitech
+    summary: Gravitech put the USB converter and a Mini-B socket on a breadboard-sized board. The Nano had two more
+      analog inputs than the Diecimila.
+    known_by: '2008-05-15'
+    released_note: Arduino opened preorders and gave a future shipping date.
+    facts:
+      - label: Manufacturer
+        value: Gravitech
+        sources: [bnano]
+      - label: Power
+        value: No dedicated power jack
+        sources: [nano]
+      - label: Price
+        value: $35 for version 3.0, or $30 on preorder from Gravitech
+        sources: [bn3]
+    revisions:
+      - name: 2.x
+        note: The ATmega168 sat on a four-layer board.
+        sources: [old]
+      - name: '3.0'
+        note: The ATmega328 version used two layers and moved the power light to the top.
+        sources: [old]
+    open: full
+    licence: CC BY-SA 4.0
+    files:
+      - title: Classic Nano V3.3 (Eagle)
+        url: https://docs.arduino.cc/static/e3c4fe1f9bee7ec63df398422b3257f4/A000005-cad-files.zip
+    sources: [bnano, nano, old, bn3]
+  - id: pro
+    name: Arduino Pro
+    group: small-boards
+    designer: SparkFun Electronics
+    summary: SparkFun left the headers off so builders could solder wires directly into permanent installations. The
+      layout still accepted standard shields.
+    released: '2008-08-23'
+    facts:
+      - label: Manufacturer
+        value: SparkFun Electronics
+        sources: [pro]
+      - label: Clock
+        value: 8 MHz at 3.3 V or 16 MHz at 5 V
+        sources: [pro]
+      - label: Price
+        value: $20 at launch
+        sources: [bpro]
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: Pro v14 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-pro-reference-design.zip
+    sources: [pro, bpro]
+  - id: pro-mini
+    name: Arduino Pro Mini
+    group: small-boards
+    designer: SparkFun Electronics
+    summary: SparkFun kept the Mini pin layout and left the headers off. A six-pin connection took an external FTDI
+      cable for power and data.
+    released: '2008-08-23'
+    facts:
+      - label: Manufacturer
+        value: SparkFun Electronics
+        sources: [bpro]
+      - label: Clock
+        value: 8 MHz at 3.3 V or 16 MHz at 5 V
+        sources: [promini]
+      - label: Price
+        value: $19 at launch
+        sources: [bpro]
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: Pro Mini reference design (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-pro-mini-reference-design.zip
+    sources: [promini, bpro]
+  - id: duemilanove
+    name: Arduino Duemilanove
+    group: controllers
+    summary: The Duemilanove selected USB or external power automatically. The user no longer had to move a jumper.
+    released: '2008-10-19'
+    released_note: Arduino announced the release in October 2008.
+    based_on:
+      - name: Arduino Diecimila
+        part: arduino/diecimila
+        sources: [bdue]
+    facts:
+      - label: Reset
+        value: A solder jumper could restore automatic reset after the trace was cut.
+        sources: [bdue]
+      - label: Memory
+        value: Flash doubled from 16 KB to 32 KB on the ATmega328.
+        sources: [bd328]
+    revisions:
+      - name: ATmega168
+        note: The original processor.
+        sources: [old]
+      - name: ATmega328P
+        note: The change took place around the start of March 2009.
+        sources: [old]
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: Duemilanove reference design (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-duemilanove-reference-design.zip
+    note: The board page calls 2009 the release year. The dated announcement says 2008.
+    sources: [bdue, duemilanove, old, bd328]
+  - id: ethernet-shield
+    name: Arduino Ethernet Shield
+    group: shields
+    summary: The W5100 gave an Arduino a wired network connection. A later layout added a card slot so the board could
+      serve files.
+    known_by: '2008-11-06'
+    released_note: Arduino announced that it had produced the shield.
+    facts:
+      - label: Network
+        value: Wiznet W5100 and RJ45 socket
+        sources: [es]
+    revisions:
+      - name: Original
+        note: The W5100 handled four network sockets at once.
+        sources: [netpost]
+      - name: microSD update
+        date: '2010-08-09'
+        note: The card slot and reset controller arrived with support for the Mega.
+        sources: [bes]
+      - name: Ethernet Shield 2
+        note: The V2 schematic shows a W5500 Ethernet controller.
+        sources: [es2]
+    open: full
+    files:
+      - title: Ethernet Shield 06 Rev3 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-ethernet-shield-06-reference-design.zip
+        note: The linked page names no licence for this design.
+      - title: Ethernet Shield 2 V2 (Eagle)
+        url: https://docs.arduino.cc/static/0b6a0c1161bd080e3749d3c636864afa/A000024-cad-files.zip
+        note: Creative Commons Attribution-ShareAlike 4.0 International License.
+    note: Arduino’s Rev2 page calls the controller W550. The schematic identifies it as W5500.
+    sources: [es, netpost, bes, es2]
+  - id: fio
+    name: Arduino Fio
+    group: small-boards
+    designer: Shigeru Kobayashi and SparkFun Electronics
+    summary: The Fio had a socket underneath for an XBee radio. Its USB port charged a lithium polymer battery while
+      a separate serial cable or the radio carried sketches.
+    known_by: '2010-03-18'
+    released_note: Arduino reported the presentation at Uno Punto Zero in New York.
+    based_on:
+      - name: LilyPad Arduino Main Board
+        part: arduino/lilypad
+        sources: [sfio]
+    facts:
+      - label: Manufacturer
+        value: SparkFun Electronics
+        sources: [fio]
+      - label: Processor
+        value: ATmega328P
+        sources: [fio]
+      - label: Clock
+        value: 8 MHz at 3.3 V
+        sources: [fio]
+      - label: USB
+        value: Mini-USB for charging only
+        sources: [fio]
+    open: full
+    licence: CC BY-SA 3.0
+    files:
+      - title: Fio v22 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-fio-reference-design.zip
+      - title: Fio v23 (Eagle)
+        url: https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/Arduino-Fio-v23.zip
+    sources: [fio, bfio, sfio]
+  - id: uno
+    name: Arduino Uno
+    group: controllers
+    summary: The Uno replaced the Duemilanove’s FTDI converter with a programmable AVR. It kept a socketed ATmega328P
+      that owners could replace.
+    known_by: '2010-09-24'
+    released_note: Arduino previewed the board before Maker Faire in New York.
+    based_on:
+      - name: Arduino Duemilanove
+        part: arduino/duemilanove
+        sources: [buno]
+    facts:
+      - label: Processor
+        value: Replaceable ATmega328P on the socketed R3
+        sources: [uno]
+      - label: Pins
+        value: 14 digital I/O and 6 analog inputs
+        sources: [uno]
+    revisions:
+      - name: R1
+        note: An ATmega8U2 handled USB.
+        sources: [old]
+      - name: R2
+        note: A pull-down resistor made it easier to put the ATmega8U2 in DFU mode.
+        sources: [wiki, unorev]
+      - name: R3
+        note: The ATmega16U2 took over USB. Arduino added SDA, SCL and IOREF pins.
+        sources: [wiki, unorev]
+    open: full
+    licence: CC BY-SA 4.0
+    files:
+      - title: Uno R3e (Eagle)
+        url: https://docs.arduino.cc/static/6bb7a3ca51ebee82a252f60c0b418787/A000066-cad-files.zip
+    sources: [wiki, buno, uno, old, unorev]
+  - id: ethernet
+    name: Arduino Ethernet
+    group: controllers
+    summary: Arduino combined a controller and an Ethernet Shield on one board. Users uploaded sketches through a
+      serial header.
+    released: '2011-07-13'
+    based_on:
+      - name: Arduino Ethernet Shield
+        part: arduino/ethernet-shield
+        sources: [sale]
+    facts:
+      - label: Processor
+        value: ATmega328
+        sources: [eth]
+      - label: Programming
+        value: Six-pin serial header
+        sources: [eth]
+      - label: Power
+        value: Optional Power over Ethernet module
+        sources: [eth]
+    open: full
+    files:
+      - title: Ethernet Rev3 (Eth08d) (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-ethernet-R3-reference-design.zip
+    note: The download page names no hardware licence.
+    sources: [sale, eth]
+  - id: mega-adk
+    name: Arduino Mega ADK
+    group: controllers
+    summary: Arduino added a USB host and a stronger supply to the Mega 2560. The board could communicate with an
+      Android phone and charge it.
+    released: '2011-07-13'
+    released_note: Arduino offered the Mega ADK for sale alongside the Ethernet board.
+    based_on:
+      - name: Arduino Mega 2560
+        part: boards/arduino/mega
+        sources: [adk]
+    facts:
+      - label: Processor
+        value: ATmega2560
+        sources: [adk]
+      - label: USB
+        value: MAX3421E host controller
+        sources: [adk]
+    revisions:
+      - name: Rev2
+        note: A pull-down resistor made it easier to enter DFU mode.
+        sources: [adk]
+      - name: Rev3
+        note: Arduino added SDA, SCL and IOREF pins and strengthened the reset circuit.
+        sources: [adk]
+    open: full
+    files:
+      - title: Mega ADK V3e (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-mega-adk-reference-design.zip
+    note: The download page names no hardware licence.
+    sources: [sale, adk]
+  - id: usb2serial
+    name: Arduino USB2Serial
+    aliases:
+      - Arduino USB 2 Serial Micro
+    group: breakouts
+    summary: Arduino put the Uno’s USB conversion circuit on a separate board. It could program the Ethernet board
+      through its serial header.
+    released: '2011-07-13'
+    based_on:
+      - name: Arduino Uno
+        part: arduino/uno
+        sources: [sale]
+    facts:
+      - label: Processor
+        value: ATmega8U2 at launch
+        sources: [sale]
+    revisions:
+      - name: USB2Serial
+        note: The original module used the ATmega8U2.
+        sources: [sale]
+      - name: USB 2 Serial Micro
+        note: An ATmega16U2 provided serial data and a reset signal.
+        sources: [microadapter]
+    open: full
+    files:
+      - title: USB 2 Serial Micro V5 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/Arduino-USB2SERIAL-V5.zip
+    note: The download page names no hardware licence.
+    sources: [sale, microadapter]
+  - id: leonardo
+    name: Arduino Leonardo
+    group: controllers
+    summary: A single ATmega32U4 ran sketches and handled USB. A sketch could act as a mouse or keyboard.
+    known_by: '2011-09-17'
+    released_note: Arduino announced a preview at Maker Faire in New York.
+    facts:
+      - label: Processor
+        value: ATmega32U4 with built-in USB
+        sources: [wiki]
+      - label: Clock
+        value: 16 MHz
+        sources: [leonardo]
+      - label: Headers
+        value: Sold with or without headers
+        sources: [bleo]
+    open: full
+    licence: CC BY-SA 4.0
+    files:
+      - title: Leonardo Rev3d (Eagle)
+        url: https://docs.arduino.cc/static/fd50e8f3be44a3217bbfd5d123295bdf/A000057-cad-files.zip
+    sources: [fair, wiki, leonardo, bleo]
+  - id: motor-shield
+    name: Arduino Motor Shield
+    group: shields
+    summary: Two independent bridges controlled the speed and direction of two DC motors. The shield could also drive
+      a stepper motor.
+    known_by: '2011-11-01'
+    released_note: The Motor Shield Rev3c schematic in Arduino’s archive carries this file date.
+    facts:
+      - label: Driver
+        value: L298 dual full bridge
+        sources: [motor]
+      - label: Measurement
+        value: Motor current
+        sources: [motor]
+    open: full
+    licence: CC BY-SA 4.0
+    files:
+      - title: Motor Shield Rev3c (Eagle)
+        url: https://docs.arduino.cc/static/63cfbe1b31ba392673687910680912dd/A000079-cad-files.zip
+    sources: [motor]
+  - id: wifi-shield
+    name: Arduino WiFi Shield
+    group: shields
+    summary: An AVR32 on the shield handled TCP/IP. The Arduino exchanged data with it over SPI.
+    released: '2012-08-16'
+    facts:
+      - label: Network
+        value: 802.11b/g
+        sources: [bwifi]
+    revisions:
+      - name: HDG104
+        note: The launch version used a radio module from H&D Wireless.
+        sources: [bwifi]
+      - name: HDG204
+        note: The wireless module changed to an HDG204.
+        sources: [wifi]
+    open: full
+    files:
+      - title: WiFi Shield reference design (Eagle)
+        url: https://docs.arduino.cc/retired/shields/arduino-wifi-shield/
+    note: The download page names no hardware licence.
+    sources: [bwifi, wifi]
+  - id: gsm-shield
+    name: Arduino GSM Shield
+    group: shields
+    summary: The shield used a SIM card for mobile data and text messages. Adding a speaker and microphone circuit
+      let it make voice calls.
+    known_by: '2012-10-30'
+    released_note: The Quectel v1.3 schematic in Arduino’s archive carries this file date.
+    facts:
+      - label: Modem
+        value: Quectel M10
+        sources: [gsm]
+      - label: Pins
+        value: Digital pins 2 and 3 carried serial data.
+        sources: [gsm]
+    revisions:
+      - name: GSM Shield 2, antenna connector
+        note: This model accepted an external antenna.
+        sources: [gsm2]
+    open: full
+    files:
+      - title: GSM Shield V1 (Quectel v1.3) (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-gsm-shield-06-reference-design.zip
+      - title: GSM Shield 2, antenna connector (Eagle)
+        url: https://docs.arduino.cc/retired/shields/arduino-gsm-shield-2-antenna-connector/
+    note: The download page names no hardware licence.
+    sources: [gsm, bgsm, gsm2]
+  - id: lilypad-usb
+    name: LilyPad Arduino USB
+    group: small-boards
+    summary: This sewable board could plug directly into a computer. Its processor handled USB and could appear as
+      a mouse or keyboard.
+    known_by: '2012-11-01'
+    released_note: The v10 schematic in Arduino’s archive carries this file date.
+    facts:
+      - label: LilyPad family
+        value: Leah Buechley and SparkFun designed the family together.
+        sources: [slily]
+      - label: Processor
+        value: ATmega32U4
+        sources: [lilyusb]
+      - label: Clock
+        value: 8 MHz
+        sources: [lilyusb]
+      - label: Pins
+        value: 9 digital I/O, including 4 analog inputs
+        sources: [lilyusb]
+    open: full
+    files:
+      - title: LilyPad USB v10 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-lilypad-usb-reference-design.zip
+        note: Creative Commons Attribution Share-Alike 3.0 License.
+      - title: LilyPad USB v12 (Eagle)
+        url: https://cdn.sparkfun.com/datasheets/E-Textiles/Lilypad/Lilypad_Arduino_USB_v12.zip
+        note: Creative Commons Attribution Share-Alike 4.0 License.
+    note: The v10 schematic says CC BY-SA 3.0. SparkFun’s v12 uses CC BY-SA 4.0.
+    sources: [lilyusb, slily, slusb]
+  - id: micro
+    name: Arduino Micro
+    group: small-boards
+    designer: Arduino and Adafruit Industries
+    summary: Arduino and Adafruit put the Leonardo’s USB capabilities on a board that straddled a breadboard. Builders
+      could also solder the module onto a custom circuit board.
+    released: '2012-11-08'
+    based_on:
+      - name: Arduino Leonardo
+        part: arduino/leonardo
+        sources: [bmicro]
+    facts:
+      - label: Processor
+        value: ATmega32U4
+        sources: [micro]
+      - label: Size
+        value: 48 × 18 mm
+        sources: [bmicro]
+      - label: USB
+        value: Mouse, keyboard and virtual serial port
+        sources: [micro]
+    open: full
+    licence: CC BY-SA 4.0
+    files:
+      - title: Micro Rev1j (Eagle)
+        url: https://docs.arduino.cc/static/fbaf4379bdbabd0510bf198934d2d6c8/A000053-cad-files.zip
+    sources: [bmicro, micro]
+  - id: esplora
+    name: Arduino Esplora
+    group: controllers
+    summary: The Esplora put a joystick, slider and sensors on a board shaped like a game controller. Beginners could
+      try inputs and outputs without soldering.
+    known_by: '2012-12-10'
+    released_note: Arduino introduced the board and described its retail versions.
+    based_on:
+      - name: Arduino Leonardo
+        part: arduino/leonardo
+        sources: [esplora]
+    facts:
+      - label: Processor
+        value: ATmega32U4
+        sources: [esplora]
+      - label: Inputs
+        value: Joystick, slider, temperature, acceleration, sound and light
+        sources: [esplora]
+    open: full
+    files:
+      - title: Esplora 06 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-esplora-reference-design.zip
+    note: The download page names no hardware licence.
+    sources: [besplora, esplora]
+  - id: yun
+    name: Arduino Yún
+    group: controllers
+    summary: The Yún paired a Leonardo with a second processor running Linux. It had both Ethernet and Wi-Fi.
+    released: '2013-09-10'
+    based_on:
+      - name: Arduino Leonardo
+        part: arduino/leonardo
+        sources: [byun]
+    facts:
+      - label: Processors
+        value: ATmega32U4 and Atheros AR9331
+        sources: [yun]
+      - label: Price
+        value: $69 or €52 before VAT at launch
+        sources: [byun]
+    revisions:
+      - name: R5
+        note: The revised layout brought out two USB signals.
+        sources: [yun]
+    open: partial
+    files:
+      - title: Yún V04 schematic (DSN)
+        url: https://www.arduino.cc/en/uploads/Main/YUN-V04(20150114).DSN.zip
+    note: The download page names no hardware licence.
+    sources: [yun, byun]
+  - id: robot
+    name: Arduino Robot
+    group: kits
+    designer: Arduino and Complubot
+    summary: Two programmable boards shared the work of driving a wheeled robot. One read sensors and made decisions
+      while the other controlled the motors.
+    released: '2013-09-17'
+    facts:
+      - label: Processor
+        value: One ATmega32U4 on each board
+        sources: [robot]
+      - label: Price
+        value: From €189 at launch
+        sources: [brobot]
+    open: full
+    files:
+      - title: Robot reference design (Eagle)
+        url: https://docs.arduino.cc/retired/other/arduino-robot/
+    note: The download page names no hardware licence.
+    sources: [robot, brobot]
+  - id: galileo
+    name: Intel Galileo
+    group: controllers
+    summary: Intel and Arduino announced the Galileo together in Rome. It was the first Arduino Certified board in
+      Intel’s new family.
+    known_by: '2013-10-03'
+    released_note: Arduino announced the board with Intel and gave a future availability date.
+    facts:
+      - label: Processor
+        value: Intel Quark SoC X1000
+        sources: [intel]
+      - label: Architecture
+        value: 32-bit Pentium class
+        sources: [intel]
+    sources: [intel]
+  - id: usb-host-shield
+    name: Arduino USB Host Shield
+    group: shields
+    summary: The shield let Arduino act as the host for USB devices such as keyboards, cameras and memory sticks.
+    known_by: '2014-04-10'
+    released_note: The Rev2 schematic in Arduino’s archive carries this file date.
+    facts:
+      - label: Controller
+        value: MAX3421E
+        sources: [host]
+      - label: Interface
+        value: SPI on the ICSP header
+        sources: [host]
+    open: full
+    files:
+      - title: USB Host Shield Rev2 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/USBHostShield-Rev2.zip
+    note: The download page names no hardware licence.
+    sources: [host]
+  - id: tre
+    name: Arduino TRE
+    group: computers
+    summary: The TRE combined a Linux computer with a full Leonardo. Arduino offered 50 pre-production Developer Edition
+      boards through its store for beta testing.
+    released: '2014-05-13'
+    released_note: This dates the Developer Edition sale. Arduino had previewed the TRE in October 2013.
+    based_on:
+      - name: Arduino Leonardo
+        part: arduino/leonardo
+        sources: [beta]
+    facts:
+      - label: Processor
+        value: Texas Instruments Sitara AM335x, 1 GHz
+        sources: [btre]
+      - label: Software
+        value: The editor ran on the board and opened in a browser.
+        sources: [beta]
+    note: Arduino lists the TRE as discontinued. The announcement left the final release dependent on beta results.
+    sources: [beta, btre, tre]
+  - id: gemma
+    name: Arduino Gemma
+    group: small-boards
+    summary: Adafruit made this small wearable board around the ATtiny85. The Arduino version had a switch and a Micro-USB
+      socket.
+    known_by: '2014-10-04'
+    released_note: Arduino previewed the collaboration at Maker Faire Rome.
+    based_on:
+      - name: Adafruit Gemma
+        sources: [bgemma]
+    facts:
+      - label: Manufacturer
+        value: Adafruit
+        sources: [gemma]
+      - label: Processor
+        value: ATtiny85
+        sources: [gemma]
+      - label: Pins
+        value: 3 digital I/O
+        sources: [gemma]
+    open: full
+    files:
+      - title: Arduino Gemma reference design (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-gemma-reference-design.zip
+    note: The download page names no hardware licence.
+    sources: [bgemma, gemma]
+  - id: zero
+    name: Arduino Zero
+    group: controllers
+    summary: The Zero brought a 32-bit ARM processor to the Uno layout. An onboard debugger let developers inspect
+      a running program without a separate probe.
+    released: '2015-06-15'
+    based_on:
+      - name: Arduino Uno
+        part: arduino/uno
+        sources: [bzero]
+    facts:
+      - label: Processor
+        value: Atmel SAMD21, ARM Cortex-M0+
+        sources: [zero]
+      - label: Debugger
+        value: Atmel EDBG with a virtual serial port
+        sources: [zero]
+    open: full
+    licence: CC BY-SA 4.0
+    files:
+      - title: Zero V4.0 (Eagle)
+        url: https://docs.arduino.cc/static/64eea561d095f6d7e66dccfdd0cd2918/ABX00003-cad-files.zip
+    sources: [bzero, zero]
+  - id: wireless-sd-shield
+    name: Arduino Wireless SD Shield
+    group: shields
+    summary: An XBee socket and a microSD card slot shared the shield. A switch routed the radio to the microcontroller
+      or the USB converter.
+    known_by: '2015-07-22'
+    released_note: The v3 schematic in Arduino’s archive carries this file date.
+    facts:
+      - label: Pins
+        value: Pin 4 selects the card.
+        sources: [sd]
+      - label: Radio
+        value: Accepts other modules with the XBee footprint
+        sources: [sd]
+    open: full
+    files:
+      - title: Wireless SD Shield v3 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-wireless-SD-shield-reference-design.zip
+    note: The download page names no hardware licence.
+    sources: [sd]
+  - id: wireless-proto-shield
+    name: Arduino Wireless Proto Shield
+    group: shields
+    summary: The shield routed an XBee radio to the Arduino or directly to the computer. Solder pads exposed the radio
+      pins.
+    known_by: '2015-07-22'
+    released_note: The Rev3 schematic in Arduino’s archive carries this file date.
+    facts:
+      - label: Switch
+        value: Serial Select chooses the connection.
+        sources: [wp]
+    open: full
+    files:
+      - title: Wireless Proto Shield Rev3 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/arduino-wireless-proto-shield-reference-design.zip
+    note: The download page names no hardware licence.
+    sources: [wp]
+  - id: lilypad-simple
+    name: LilyPad Arduino Simple
+    group: small-boards
+    designer: Leah Buechley and SparkFun Electronics
+    summary: The Simple pared the Main Board down to nine input and output pins. A JST socket and charging circuit
+      let it run from a rechargeable battery.
+    known_by: '2015-10-27'
+    released_note: SparkFun shows the Simple in its ProtoSnap kit. The kit photograph carries this file date.
+    facts:
+      - label: Processor
+        value: ATmega328
+        sources: [simple]
+      - label: Programming
+        value: External FTDI adapter
+        sources: [guide]
+    files:
+      - title: LilyPad Simple v25 (Eagle)
+        url: https://docs.arduino.cc/retired/boards/lilypad-arduino-simple/
+    note: Arduino lists Eagle files without naming a licence. The download could not be verified.
+    sources: [simple, guide, kit-photo]
+  - id: lilypad-simplesnap
+    name: LilyPad Arduino SimpleSnap
+    group: small-boards
+    designer: Leah Buechley and SparkFun Electronics
+    summary: Conductive snaps replaced the Simple’s through-holes. The whole board could come off before the garment
+      went in the wash.
+    known_by: '2015-08-17'
+    released_note: The SparkFun comparison guide’s SimpleSnap photograph carries this camera date.
+    based_on:
+      - name: LilyPad Arduino Simple
+        part: arduino/lilypad-simple
+        sources: [guide]
+    facts:
+      - label: Power
+        value: Built-in rechargeable 110 mAh lithium polymer battery
+        sources: [guide]
+      - label: Pins
+        value: 9 I/O
+        sources: [snap]
+    files:
+      - title: LilyPad SimpleSnap v13 (Eagle)
+        url: https://docs.arduino.cc/retired/boards/lilypad-arduino-simplesnap/
+    note: Arduino lists Eagle files without naming a licence. The download could not be verified.
+    sources: [snap, guide, snap-photo]
+  - id: wifi-shield-101
+    name: Arduino WiFi Shield 101
+    group: shields
+    summary: Arduino and Atmel combined a Wi-Fi controller with a separate chip for hardware authentication. The controller
+      handled TCP and UDP.
+    known_by: '2015-10-26'
+    released_note: The WiFi Shield 101 schematic in Arduino’s archive carries this file date.
+    facts:
+      - label: Radio
+        value: Atmel WINC1500, 802.11b/g/n
+        sources: [wifi101]
+    open: full
+    files:
+      - title: WiFi Shield 101 (Eagle)
+        url: https://www.arduino.cc/en/uploads/Main/ArduinoWiFiShield101.zip
+    note: The download page names no hardware licence.
+    sources: [wifi101]
+  - id: '101'
+    name: Arduino 101
+    aliases:
+      - Genuino 101
+    group: controllers
+    designer: Arduino and Intel
+    summary: Arduino and Intel put a Curie module, Bluetooth Low Energy and motion sensing on a board the size of
+      an Uno. It sold as the Genuino 101 outside the US.
+    released: '2015-12-17'
+    based_on:
+      - name: Arduino Uno
+        part: arduino/uno
+        sources: [b101]
+    facts:
+      - label: Processor
+        value: Intel Curie with Quark and ARC cores
+        sources: [curie]
+      - label: Clock
+        value: 32 MHz for both cores
+        sources: [curie]
+      - label: Price
+        value: $30 before tax in the US
+        sources: [b101]
+    files:
+      - title: Arduino 101 CAD files
+        url: https://docs.arduino.cc/retired/boards/arduino-101-619/
+    note: The download page names no hardware licence.
+    sources: [curie, b101]
+  - id: uno-wifi
+    name: Arduino Uno WiFi
+    group: controllers
+    summary: The first Uno WiFi combined the Uno R3 with an ESP8266 radio. Rev2 changed both the processor and the
+      wireless module.
+    known_by: '2018-05-17'
+    released_note: Arduino announced Rev2 on this date. The original ESP8266 board came earlier.
+    based_on:
+      - name: Arduino Uno
+        part: arduino/uno
+        sources: [unowifi]
+    facts:
+      - label: Radio
+        value: NINA-W102 on Rev2, according to Arduino
+        sources: [wifi2, uno2]
+    revisions:
+      - name: Original
+        note: An ATmega328P ran sketches alongside the ESP8266.
+        sources: [unowifi]
+      - name: Rev2
+        note: Arduino and Microchip switched to the ATmega4809 and added an inertial sensor.
+        sources: [wifi2]
+    open: full
+    files:
+      - title: Uno WiFi Rev2 V4.0 (Eagle)
+        url: https://docs.arduino.cc/static/357ba7ba0060d2ddf310b3bc28bce961/ABX00021-cad-files.zip
+        note: Creative Commons Attribution-ShareAlike 4.0 International License.
+    note: Arduino’s announcement and Rev2 documentation name the W102. Wikipedia lists the W132.
+    sources: [unowifi, wifi2, uno2, wiki]
+  - id: proto-shield
+    name: Arduino Proto Shield
+    group: shields
+    summary: The Proto Shield gave builders room to solder a circuit straight onto a shield. It took both through-hole
+      and surface-mount chips.
+    known_by: '2024-03-14'
+    released_note: This is the revision date of Arduino’s legacy documentation. The product may be older.
+    facts:
+      - label: Pins
+        value: Connections for every Arduino I/O pin
+        sources: [protoext]
+      - label: Extension kit
+        value: Two pushbuttons and red, yellow and green LEDs
+        sources: [protoext]
+    sources: [protoext, proto]
+  - id: mega-proto-shield
+    name: Arduino Mega Proto Shield Rev3 Kit
+    group: shields
+    summary: The Mega kit supplied a bare shield and headers for wiring a custom circuit on an Arduino Mega.
+    known_by: '2024-03-14'
+    released_note: This is the revision date of Arduino’s legacy documentation. The product may be older.
+    came_as: kit
+    facts:
+      - label: Components
+        value: Two pushbuttons and three LEDs
+        sources: [megaproto]
+    sources: [megaproto]
+  - id: usb-serial-converter
+    name: Arduino USB/Serial Converter
+    group: breakouts
+    summary: The converter gave a Mini a direct connection to a computer. It translated USB into 5 V transmit and
+      receive signals.
+    known_by: '2024-03-14'
+    released_note: This is the revision date of Arduino’s legacy documentation. The product may be older.
+    facts:
+      - label: USB
+        value: FTDI FT232RL
+        sources: [adapter]
+    sources: [adapter]
+sources:
+  - id: serial
+    title: Arduino legacy documentation, Arduino Board Serial
+    url: https://docs.arduino.cc/retired/boards/arduino-serial/
+    kind: manufacturer
+  - id: origin
+    title: Arduino history (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Arduino
+    kind: community
+  - id: story
+    title: Hernando Barragán, The Untold History of Arduino
+    url: https://arduinohistory.github.io/
+    kind: community
+  - id: old
+    title: Arduino legacy documentation, Arduino Older Boards
+    url: https://docs.arduino.cc/retired/other/arduino-older-boards/
+    kind: manufacturer
+  - id: pserial
+    title: Wikimedia Commons, Arduino316.jpg
+    url: https://commons.wikimedia.org/wiki/File:Arduino316.jpg
+    kind: community
+  - id: ss
+    title: Arduino legacy documentation, Arduino Board Serial Single Sided
+    url: https://docs.arduino.cc/retired/boards/arduino-serial-single-sided/
+    kind: manufacturer
+  - id: ss3
+    title: Arduino legacy documentation, Arduino Board Serial Single Sided v3
+    url: https://docs.arduino.cc/retired/boards/arduino-serial-single-sided-3/
+    kind: manufacturer
+  - id: usb
+    title: Arduino legacy documentation, Arduino USB
+    url: https://docs.arduino.cc/retired/boards/arduino-usb/
+    kind: manufacturer
+  - id: wiki
+    title: List of Arduino boards and compatible systems (Wikipedia)
+    url: https://en.wikipedia.org/wiki/List_of_Arduino_boards_and_compatible_systems
+    kind: community
+  - id: pusb
+    title: Wikimedia Commons, A hand-soldered Arduino.jpg
+    url: https://commons.wikimedia.org/wiki/File:A_hand-soldered_Arduino.jpg
+    kind: community
+  - id: png
+    title: Wikimedia Commons, Arduino top-1.jpg
+    url: https://commons.wikimedia.org/wiki/File:Arduino_top-1.jpg
+    kind: community
+  - id: mini
+    title: Arduino legacy documentation, Arduino Mini 05
+    url: https://docs.arduino.cc/retired/boards/arduino-mini-05/
+    kind: manufacturer
+  - id: bnano
+    title: 'Arduino Blog, Arduino Nano: all-in-one design for breadboard use'
+    url: https://blog.arduino.cc/2008/05/15/arduino-nano-all-in-one-design-for-breadboard-use/
+    kind: manufacturer
+    date: '2008-05-15'
+  - id: bdiec
+    title: 'Arduino Blog, Arduino Diecimila: new improvements to commemorate 10,000 boards.'
+    url: https://blog.arduino.cc/2007/08/11/arduino-diecimila-new-improvements-to-commemorate-10000-boards/
+    kind: manufacturer
+    date: '2007-08-11'
+  - id: diecimila
+    title: Arduino legacy documentation, Arduino Diecimila
+    url: https://docs.arduino.cc/retired/boards/arduino-diecimila/
+    kind: manufacturer
+  - id: blic
+    title: Arduino Blog, Arduino Diecimila and BT reference designs now available.
+    url: https://blog.arduino.cc/2007/10/22/arduino-diecimila-reference-design-now-available/
+    kind: manufacturer
+    date: '2007-10-22'
+  - id: bxbee
+    title: Arduino Blog, Arduino Xbee shields are here.
+    url: https://blog.arduino.cc/2007/08/11/arduino-xbee-shields-are-here/
+    kind: manufacturer
+    date: '2007-08-11'
+  - id: xbee
+    title: Arduino legacy documentation, Arduino Xbee Shield
+    url: https://docs.arduino.cc/retired/shields/arduino-xbee-shield/
+    kind: manufacturer
+  - id: blily
+    title: Arduino Blog, LilyPad Arduino and Arduino 0010
+    url: https://blog.arduino.cc/2007/10/17/lilypad-arduino-and-arduino-0010/
+    kind: manufacturer
+    date: '2007-10-17'
+  - id: bpro
+    title: Arduino Blog, Arduino Pro and Pro Mini
+    url: https://blog.arduino.cc/2008/08/23/arduino-pro-and-pro-mini/
+    kind: manufacturer
+    date: '2008-08-23'
+  - id: slily
+    title: LilyPad Arduino 328 Main Board - SparkFun Electronics
+    url: https://www.sparkfun.com/lilypad-arduino-328-main-board.html
+    kind: manufacturer
+  - id: nano
+    title: Arduino documentation, Nano
+    url: https://docs.arduino.cc/hardware/nano/
+    kind: manufacturer
+  - id: bn3
+    title: Arduino Blog, Arduino Nano 3.0 now available for pre-order (upgraded and cheaper)
+    url: https://blog.arduino.cc/2009/07/13/arduino-nano-30-now-available-for-pre-order-upgraded-and-cheaper/
+    kind: manufacturer
+    date: '2009-07-13'
+  - id: pro
+    title: Arduino legacy documentation, Arduino Pro
+    url: https://docs.arduino.cc/retired/boards/arduino-pro/
+    kind: manufacturer
+  - id: promini
+    title: Arduino legacy documentation, Arduino Pro Mini
+    url: https://docs.arduino.cc/retired/boards/arduino-pro-mini/
+    kind: manufacturer
+  - id: bdue
+    title: Arduino Blog, Arduino Duemilanove
+    url: https://blog.arduino.cc/2008/10/19/arduino-duemilanove/
+    kind: manufacturer
+    date: '2008-10-19'
+  - id: duemilanove
+    title: Arduino legacy documentation, Arduino Duemilanove
+    url: https://docs.arduino.cc/retired/boards/arduino-duemilanove/
+    kind: manufacturer
+  - id: bd328
+    title: Arduino Blog, Arduino Duemilanove upgraded to the ATmega328
+    url: https://blog.arduino.cc/2009/02/28/arduino-duemilanove-upgraded-to-the-atmega328/
+    kind: manufacturer
+    date: '2009-02-28'
+  - id: fio
+    title: Arduino legacy documentation, Arduino Fio
+    url: https://docs.arduino.cc/retired/boards/arduino-fio/
+    kind: manufacturer
+  - id: bfio
+    title: Arduino Blog, Arduino FIO presented at Uno Punto Zero
+    url: https://blog.arduino.cc/2010/03/18/arduino-fio-presented-at-uno-punto-zero/
+    kind: manufacturer
+    date: '2010-03-18'
+  - id: sfio
+    title: Arduino Fio - SparkFun Electronics
+    url: https://www.sparkfun.com/arduino-fio.html
+    kind: manufacturer
+  - id: es
+    title: Arduino legacy documentation, Arduino Ethernet Shield
+    url: https://docs.arduino.cc/retired/shields/arduino-ethernet-shield-without-poe-module/
+    kind: manufacturer
+  - id: netpost
+    title: Arduino Blog, The Internet of Arduino
+    url: https://blog.arduino.cc/2008/11/06/the-internet-of-arduino/
+    kind: manufacturer
+    date: '2008-11-06'
+  - id: bes
+    title: 'Arduino Blog, Updated Ethernet Shield: micro-SD card slot, Mega support, and reset controller.'
+    url: https://blog.arduino.cc/2010/08/09/updated-ethernet-shield-micro-sd-card-slot-mega-support-and-reset-controller/
+    kind: manufacturer
+    date: '2010-08-09'
+  - id: es2
+    title: Arduino documentation, Ethernet Shield Rev2
+    url: https://docs.arduino.cc/hardware/ethernet-shield-rev2/
+    kind: manufacturer
+  - id: buno
+    title: Arduino Blog, Dinner is Ready
+    url: https://blog.arduino.cc/2010/09/24/dinner-is-ready/
+    kind: manufacturer
+    date: '2010-09-24'
+  - id: uno
+    title: Arduino documentation, UNO R3
+    url: https://docs.arduino.cc/hardware/uno-rev3/
+    kind: manufacturer
+  - id: unorev
+    title: Arduino legacy documentation, Arduino UNO Rev3 with Long Pins
+    url: https://docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/
+    kind: manufacturer
+  - id: bt
+    title: Arduino legacy documentation, Arduino BT (Bluetooth)
+    url: https://docs.arduino.cc/retired/boards/arduino-BT/
+    kind: manufacturer
+  - id: sale
+    title: Arduino Blog, Arduino Ethernet, ADK Available for purchase
+    url: https://blog.arduino.cc/2011/07/13/arduino-ethernet-adk-available-for-purchase/
+    kind: manufacturer
+    date: '2011-07-13'
+  - id: eth
+    title: Arduino legacy documentation, Arduino Ethernet Rev3 without PoE
+    url: https://docs.arduino.cc/retired/boards/arduino-ethernet-rev3-without-poe/
+    kind: manufacturer
+  - id: adk
+    title: Arduino legacy documentation, Arduino Mega ADK Rev3
+    url: https://docs.arduino.cc/retired/boards/arduino-mega-adk-rev3/
+    kind: manufacturer
+  - id: microadapter
+    title: Arduino legacy documentation, Arduino USB 2 Serial Micro
+    url: https://docs.arduino.cc/retired/boards/arduino-usb-2-serial-micro/
+    kind: manufacturer
+  - id: fair
+    title: Arduino Blog, Breakfast at Arduino
+    url: https://blog.arduino.cc/2011/09/17/arduino-launches-new-products-in-maker-faire/
+    kind: manufacturer
+    date: '2011-09-17'
+  - id: leonardo
+    title: Arduino documentation, Leonardo
+    url: https://docs.arduino.cc/hardware/leonardo/
+    kind: manufacturer
+  - id: bleo
+    title: Arduino Blog, Massimo Introduces Arduino Leonardo
+    url: https://blog.arduino.cc/2012/07/23/massimo-introduces-arduino-leonardo/
+    kind: manufacturer
+    date: '2012-07-23'
+  - id: motor
+    title: Arduino documentation, Motor Shield Rev3
+    url: https://docs.arduino.cc/hardware/motor-shield-rev3/
+    kind: manufacturer
+  - id: bwifi
+    title: Arduino Blog, The Arduino Wifi Shield is now available
+    url: https://blog.arduino.cc/2012/08/16/the-arduino-wifi-shield-is-now-available/
+    kind: manufacturer
+    date: '2012-08-16'
+  - id: wifi
+    title: Arduino legacy documentation, Arduino WiFi Shield
+    url: https://docs.arduino.cc/retired/shields/arduino-wifi-shield/
+    kind: manufacturer
+  - id: bmicro
+    title: Arduino Blog, New Arduino Micro available
+    url: https://blog.arduino.cc/2012/11/08/new-arduino-micro-available/
+    kind: manufacturer
+    date: '2012-11-08'
+  - id: micro
+    title: Arduino documentation, Micro
+    url: https://docs.arduino.cc/hardware/micro/
+    kind: manufacturer
+  - id: besplora
+    title: Arduino Blog, Meet The Arduino Esplora
+    url: https://blog.arduino.cc/2012/12/10/meet-the-arduino-esplora/
+    kind: manufacturer
+    date: '2012-12-10'
+  - id: esplora
+    title: Arduino legacy documentation, Arduino Esplora
+    url: https://docs.arduino.cc/retired/boards/arduino-esplora/
+    kind: manufacturer
+  - id: gsm
+    title: Arduino legacy documentation, Arduino GSM Shield
+    url: https://docs.arduino.cc/retired/shields/arduino-gsm-shield/
+    kind: manufacturer
+  - id: bgsm
+    title: Arduino Blog, A thermometer of future temps with the Arduino GSM Shield
+    url: https://blog.arduino.cc/2013/03/13/a-thermometer-of-future-temps-with-the-arduino-gsm-shield/
+    kind: manufacturer
+    date: '2013-03-13'
+  - id: gsm2
+    title: Arduino legacy documentation, Arduino GSM Shield 2 (Antenna Connector)
+    url: https://docs.arduino.cc/retired/shields/arduino-gsm-shield-2-antenna-connector/
+    kind: manufacturer
+  - id: yun
+    title: Arduino legacy documentation, Arduino Yún
+    url: https://docs.arduino.cc/retired/boards/arduino-yun/
+    kind: manufacturer
+  - id: byun
+    title: 'Arduino Blog, It’s time to enjoy the Arduino Yún: now available for purchase!'
+    url: https://blog.arduino.cc/2013/09/10/its-time-to-enjoy-the-arduino-yun-now-available-for-purchase/
+    kind: manufacturer
+    date: '2013-09-10'
+  - id: robot
+    title: Arduino legacy documentation, Arduino Robot
+    url: https://docs.arduino.cc/retired/other/arduino-robot/
+    kind: manufacturer
+  - id: brobot
+    title: Arduino Blog, The new Arduino Robot is now in the store!
+    url: https://blog.arduino.cc/2013/09/17/the-new-arduino-robot-is-now-in-the-store/
+    kind: manufacturer
+    date: '2013-09-17'
+  - id: intel
+    title: Arduino Blog, Massimo Banzi reveals an exciting new product and collaboration with Intel
+    url: https://blog.arduino.cc/2013/10/03/massimo-banzi-reveals-an-exciting-new-product-and-collaboration-with-intel/
+    kind: manufacturer
+    date: '2013-10-03'
+  - id: beta
+    title: Arduino Blog, Arduino TRE Dev. Edition is now available! Join us in the Beta Testing Program
+    url: https://blog.arduino.cc/2014/05/13/arduino-tre-developer-edition/
+    kind: manufacturer
+    date: '2014-05-13'
+  - id: btre
+    title: Arduino Blog, A sneak preview of Arduino TRE powered by Texas Instruments
+    url: https://blog.arduino.cc/2013/10/03/a-sneak-preview-of-arduino-tre/
+    kind: manufacturer
+    date: '2013-10-03'
+  - id: tre
+    title: Arduino legacy documentation, Arduino Tre
+    url: https://docs.arduino.cc/retired/boards/arduino-tre/
+    kind: manufacturer
+  - id: simple
+    title: Arduino legacy documentation, LilyPad Arduino Simple
+    url: https://docs.arduino.cc/retired/boards/lilypad-arduino-simple/
+    kind: manufacturer
+  - id: guide
+    title: Choosing a LilyPad Arduino for Your Project - SparkFun Learn
+    url: https://learn.sparkfun.com/tutorials/choosing-a-lilypad-arduino-for-your-project/all
+    kind: manufacturer
+  - id: snap
+    title: Arduino legacy documentation, LilyPad Arduino SimpleSnap
+    url: https://docs.arduino.cc/retired/boards/lilypad-arduino-simplesnap/
+    kind: manufacturer
+  - id: lilyusb
+    title: Arduino legacy documentation, LilyPad Arduino USB
+    url: https://docs.arduino.cc/retired/boards/lilypad-arduino-usb/
+    kind: manufacturer
+  - id: slusb
+    title: LilyPad Arduino USB - ATmega32U4 Board - SparkFun Electronics
+    url: https://www.sparkfun.com/lilypad-arduino-usb-atmega32u4-board.html
+    kind: manufacturer
+  - id: host
+    title: Arduino legacy documentation, Arduino USB Host Shield
+    url: https://docs.arduino.cc/retired/shields/arduino-usb-host-shield/
+    kind: manufacturer
+  - id: bgemma
+    title: 'Arduino Blog, Announcing a collaboration with Adafruit: Arduino Gemma'
+    url: https://blog.arduino.cc/2014/10/04/announcing-a-wearable-collaboration-with-adafruit-arduino-gemma/
+    kind: manufacturer
+    date: '2014-10-04'
+  - id: gemma
+    title: Arduino legacy documentation, Arduino Gemma
+    url: https://docs.arduino.cc/retired/boards/arduino-gemma/
+    kind: manufacturer
+  - id: bzero
+    title: Arduino Blog, Arduino Zero now available for purchase!
+    url: https://blog.arduino.cc/2015/06/15/arduino-zero-now-available-for-purchase/
+    kind: manufacturer
+    date: '2015-06-15'
+  - id: zero
+    title: Arduino documentation, Zero
+    url: https://docs.arduino.cc/hardware/zero/
+    kind: manufacturer
+  - id: sd
+    title: Arduino legacy documentation, Arduino Wireless SD Shield
+    url: https://docs.arduino.cc/retired/shields/arduino-wireless-sd-shield/
+    kind: manufacturer
+  - id: wp
+    title: Arduino legacy documentation, Arduino Wireless Proto Shield
+    url: https://docs.arduino.cc/retired/shields/arduino-wireless-proto-shield/
+    kind: manufacturer
+  - id: curie
+    title: Arduino legacy documentation, Arduino 101
+    url: https://docs.arduino.cc/retired/boards/arduino-101-619/
+    kind: manufacturer
+  - id: b101
+    title: Arduino Blog, Arduino and Genuino 101 Available in the Arduino Stores
+    url: https://blog.arduino.cc/2015/12/17/arduino-and-genuino-101-available-in-the-arduino-stores/
+    kind: manufacturer
+    date: '2015-12-17'
+  - id: unowifi
+    title: Arduino legacy documentation, Arduino Uno WiFi
+    url: https://docs.arduino.cc/retired/boards/arduino-uno-wifi/
+    kind: manufacturer
+  - id: wifi2
+    title: Arduino Blog, Say hello to the next generation of Arduino boards!
+    url: https://blog.arduino.cc/2018/05/17/say-hello-to-the-next-generation-of-arduino-boards/
+    kind: manufacturer
+    date: '2018-05-17'
+  - id: uno2
+    title: Arduino documentation, UNO WiFi Rev2
+    url: https://docs.arduino.cc/hardware/uno-wifi-rev2/
+    kind: manufacturer
+  - id: protoext
+    title: Arduino legacy documentation, Arduino Proto Extension Kit
+    url: https://docs.arduino.cc/retired/kits/arduino-proto-extension-kit/
+    kind: manufacturer
+  - id: proto
+    title: Arduino documentation, Proto Shield Rev3
+    url: https://docs.arduino.cc/hardware/proto-shield-rev3/
+    kind: manufacturer
+  - id: megaproto
+    title: Arduino legacy documentation, Shield - MEGA Proto KIT Rev3
+    url: https://docs.arduino.cc/retired/kits/shield-mega-proto-kit-rev3/
+    kind: manufacturer
+  - id: adapter
+    title: Arduino legacy documentation, USB/Serial Converter
+    url: https://docs.arduino.cc/retired/other/usb-serial-converter/
+    kind: manufacturer
+  - id: wifi101
+    title: Arduino legacy documentation, Arduino WiFi Shield 101
+    url: https://docs.arduino.cc/retired/shields/arduino-wifi-shield-101/
+    kind: manufacturer
+  - id: ng-drawing
+    title: Arduino NG v.4.0 schematic
+    url: https://www.arduino.cc/en/uploads/Main/arduino%5FNG%5Fschematic.png
+    kind: manufacturer
+  - id: kit-photo
+    title: SparkFun, ProtoSnap LilyPad Development Board photograph
+    url: https://cdn.sparkfun.com/assets/learn_tutorials/4/3/8/ProtosnapDev_crop.jpg
+    kind: manufacturer
+  - id: snap-photo
+    title: SparkFun, SimpleSnap photograph
+    url: https://cdn.sparkfun.com/assets/learn_tutorials/4/3/8/LilyPadSnap.jpg
+    kind: manufacturer

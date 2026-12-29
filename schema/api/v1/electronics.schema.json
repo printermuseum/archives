@@ -1,0 +1,687 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printermuseum.xyz/schema/api/v1/electronics.schema.json",
+  "title": "electronics.json: hobby electronics, oldest first",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "api_version",
+    "generated",
+    "makers",
+    "items"
+  ],
+  "properties": {
+    "api_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "key",
+          "name",
+          "maker",
+          "year",
+          "summary",
+          "based_on",
+          "led_to",
+          "facts",
+          "files",
+          "used_in",
+          "sources",
+          "group",
+          "came_as",
+          "revisions",
+          "photo"
+        ],
+        "properties": {
+          "kind": {
+            "const": "electronics"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "maker": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "designer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "released": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "known_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Set when there is no release date: the earliest dated sign of the part."
+          },
+          "released_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ended": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "based_on": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "part"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "part": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "led_to": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "part"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "part": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "value"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "open": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "licence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "url"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "badge": {
+                  "$ref": "defs.schema.json#/$defs/badge"
+                }
+              }
+            }
+          },
+          "used_in": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "machine"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "machine": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "edit_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "designs": {
+            "type": "array",
+            "description": "Design files, from electronics/designs.json. Full addresses.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "rev",
+                "licence",
+                "credit",
+                "source_url",
+                "format",
+                "route",
+                "native",
+                "colour",
+                "colour_known",
+                "components",
+                "placeholders",
+                "picture",
+                "model",
+                "model_size",
+                "board",
+                "schematics",
+                "repo",
+                "files"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "rev": {
+                  "type": "string"
+                },
+                "licence": {
+                  "type": "string"
+                },
+                "credit": {
+                  "type": "string"
+                },
+                "source_url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "route": {
+                  "type": "string"
+                },
+                "native": {
+                  "type": "boolean"
+                },
+                "colour": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "colour_known": {
+                  "type": "boolean"
+                },
+                "components": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "placeholders": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "Parts still drawn as a box. null: not counted."
+                },
+                "picture": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^https://"
+                },
+                "model": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^https://"
+                },
+                "model_size": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "board": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "url",
+                    "name",
+                    "size"
+                  ],
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "pattern": "^https://"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "schematics": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "required": [
+                      "url",
+                      "name",
+                      "size"
+                    ],
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "versions": {
+                  "type": "array",
+                  "description": "The versions the board was sold in, when there was more than one. The first is shown at first. id names a material variant (KHR_materials_variants) in the model.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "name",
+                      "about",
+                      "picture"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9-]+$"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "about": {
+                        "type": "string"
+                      },
+                      "picture": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^https://"
+                      }
+                    }
+                  }
+                },
+                "version_sources": {
+                  "type": "array",
+                  "description": "Where the list of versions comes from.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "title",
+                      "url"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      }
+                    }
+                  }
+                },
+                "repo": {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                "files": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "path",
+                      "url",
+                      "kind",
+                      "label",
+                      "size",
+                      "badge"
+                    ],
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://"
+                      },
+                      "kind": {
+                        "enum": [
+                          "original",
+                          "converted",
+                          "view"
+                        ]
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "badge": {
+                        "$ref": "defs.schema.json#/$defs/badge"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Accessories only."
+          },
+          "software": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "url",
+                "by",
+                "state"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "by": {
+                  "enum": [
+                    "maker",
+                    "community"
+                  ]
+                },
+                "state": {
+                  "enum": [
+                    "works",
+                    "old",
+                    "gone"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "picture": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A photo of the part, relative to the API root."
+          },
+          "came_as": {
+            "enum": [
+              "kit",
+              "assembled",
+              "both",
+              null
+            ]
+          },
+          "revisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "date",
+                "note"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "photo": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "licence",
+              "credit",
+              "url",
+              "note"
+            ],
+            "properties": {
+              "licence": {
+                "type": "string"
+              },
+              "credit": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "makers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "about",
+          "home",
+          "ended",
+          "count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "home": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ended": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

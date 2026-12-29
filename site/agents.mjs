@@ -108,15 +108,21 @@ export const GROUPS = { 'multi-material': 'Multi-material', probes: 'Bed probes'
 export const SOFTWARE = { by: { maker: 'by the maker', community: 'by the community' }, state: { works: 'works', old: 'no longer kept up', gone: 'gone' } };
 
 export const BOARDGROUPS = { 'toolhead-boards': 'Toolhead boards', 'add-ons': 'Add-on boards and adapters', computers: 'Computers that run a printer', hats: 'Boards that plug onto them', screens: 'Screens', 'board-software': 'Software for these boards', 'smoothie-designs': 'Smoothieboard extension designs, not known to be built' };
-export function partsMd(title, list, { site, byKey }) {
+// Hobby electronics: what a thing is, in the order the pages show it.
+export const HOBBYGROUPS = { controllers: 'Microcontroller boards', 'small-boards': 'Small and wearable boards', shields: 'Shields', breakouts: 'Breakout boards and sensors', displays: 'Displays and lights', kits: 'Kits to solder', programmers: 'Programmers and serial adapters', tools: 'Tools', computers: 'Small computers', other: 'Other' };
+export const CAME = { kit: 'A kit to solder', assembled: 'Ready made', both: 'A kit to solder, or ready made' };
+// A part's page: parts/<kind>/<maker>/<id>/, or electronics/<maker>/<id>/ for hobby electronics.
+export const partPath = (key) => (key.startsWith('electronics/') ? key : `parts/${key}`);
+
+export function partsMd(title, list, { site, byKey, hobby = false }) {
   const grouped = list.some((p) => p.group);
-  const o = [`# ${title} for desktop 3D printers, ${grouped ? 'by group, ' : ''}oldest first`, '', `Data (JSON): ${site}/api/v1/parts.json`, ''];
-  const names = { ...GROUPS, ...BOARDGROUPS };
+  const o = [`# ${title}${hobby ? '' : ' for desktop 3D printers'}, ${grouped ? 'by group, ' : ''}oldest first`, '', `Data (JSON): ${site}/api/v1/${hobby ? 'electronics' : 'parts'}.json`, ''];
+  const names = hobby ? HOBBYGROUPS : { ...GROUPS, ...BOARDGROUPS };
   const order = Object.keys(names);
   let group;
   for (const p of grouped ? [...list].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)) : list) {
     if (p.group && p.group !== group) o.push(`# ${names[(group = p.group)]}`, '');
-    o.push(`## ${p.name}${p.year ? ` (${p.year})` : ''}`, '', `${p.maker}. ${flat(p.summary)}`, '', `Page: ${site}/parts/${p.key}/index.md`, '');
+    o.push(`## ${p.name}${p.year ? ` (${p.year})` : ''}`, '', `${p.maker}. ${flat(p.summary)}`, '', `Page: ${site}/${partPath(p.key)}/index.md`, '');
     for (const f of p.facts || []) o.push(`- ${f.label}: ${flat(f.value)}`);
     if (p.based_on?.length) o.push(`- Based on: ${p.based_on.map((b) => b.name || b.part).join(', ')}`);
     const used = (p.used_in || []).map((u) => { const m = byKey.get(u.machine); return m ? `[${m.full_name}](${site}/${m.key}/index.md)` : u.name || u.machine; }).filter(Boolean);
@@ -128,9 +134,9 @@ export function partsMd(title, list, { site, byKey }) {
 }
 
 export function partMd(p, { site, byKey }) {
-  const o = [`# ${p.name}`, '', `> ${flat(p.summary)}`, '', `Page: ${site}/parts/${p.key}/`, `Data (JSON): ${site}/api/v1/parts.json (key "${p.key}")`, ''];
+  const o = [`# ${p.name}`, '', `> ${flat(p.summary)}`, '', `Page: ${site}/${partPath(p.key)}/`, `Data (JSON): ${site}/api/v1/${p.kind === 'electronics' ? 'electronics' : 'parts'}.json (key "${p.key}")`, ''];
   const h = (t, lines) => { if (lines.length) o.push(`## ${t}`, '', ...lines, ''); };
-  const part = (x) => (x.part ? `[${x.name}](${site}/parts/${x.part}/index.md)` : x.name);
+  const part = (x) => (x.part ? `[${x.name}](${site}/${partPath(x.part)}/index.md)` : x.name);
   h('Facts', [
     `- Maker: ${p.maker}${p.designer ? `, designed by ${p.designer}` : ''}`,
     ...(p.aliases.length ? [`- Also called: ${p.aliases.join(', ')}`] : []),
@@ -139,6 +145,8 @@ export function partMd(p, { site, byKey }) {
     ...(p.led_to.length ? [`- Led to: ${p.led_to.map(part).join(', ')}`] : []),
     ...p.facts.map((f) => `- ${f.label}: ${flat(f.value)}`),
     ...(p.used_in.length ? [`- Used in: ${p.used_in.map((u) => { const m = byKey.get(u.machine); return m ? `[${m.full_name}](${site}/${m.key}/index.md)` : u.name; }).join(', ')}`] : []),
+    ...(p.came_as ? [`- Came as: ${CAME[p.came_as]}`] : []),
+    ...(p.revisions || []).map((r) => `- Revision ${r.name}${r.date ? ` (${r.date})` : ''}${r.note ? `: ${flat(r.note)}` : ''}`),
     ...(p.open || p.licence ? [`- Design: ${[p.open, p.licence].filter(Boolean).join(', ')}`] : []),
     ...(p.note ? ['', flat(p.note)] : []),
   ]);
@@ -151,7 +159,7 @@ export function partMd(p, { site, byKey }) {
       ...d.files.map((f) => `- [${f.label}](${f.url})${mark(f)}`),
       ...(d.versions ? [
         `- Versions sold: ${d.versions.length}. The 3D model shows ${d.versions[0].name} at first.`,
-        ...d.versions.map((v) => `  - [${v.name}](${site}/parts/${p.key}/#version=${v.id}): ${flat(v.about)}`),
+        ...d.versions.map((v) => `  - [${v.name}](${site}/${partPath(p.key)}/#version=${v.id}): ${flat(v.about)}`),
         `- Versions, from: ${d.version_sources.map((s) => `[${flat(s.title)}](${s.url})`).join(', ')}`,
       ] : []),
     ]);
@@ -166,7 +174,7 @@ export function printersMd(machines, { site }) {
   return [`# All ${machines.length} printers, oldest first`, '', ...machines.map((m) => `- [${m.full_name}](${site}/${m.key}/index.md)${m.year ? ` (${m.year})` : ''}${m.aliases?.length ? `, also ${m.aliases.join(', ')}` : ''}`), ''].join('\n');
 }
 
-export function llms({ site, repo, brands, machines, kinds, agentRepo, builds = [] }) {
+export function llms({ site, repo, brands, machines, hobby = [], kinds, agentRepo, builds = [] }) {
   return `# Printer Museum Archives
 
 > Facts, sources, manuals, firmware and CAD for ${machines.length} desktop 3D printers from ${brands.length} makers, as they were sold. Free to use, no account and no key.
@@ -231,7 +239,13 @@ ${builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md): ${b.desi
 Each board, stepper driver, hotend, extruder and accessory also has its own page: \`${site}/parts/<kind>/<maker>/<part>/index.md\`. Boards with published design files list them there.
 
 ${kinds.map(([k, t, n]) => `- [${t}](${site}/parts/${k}/index.md): ${n}, oldest first`).join('\n')}
+${hobby.length ? `
+## Hobby electronics
 
+A collection of its own: boards and kits that are not printer parts. Data: [electronics.json](${site}/api/v1/electronics.json). Each has a page at \`${site}/electronics/<maker>/<id>/index.md\`.
+
+${hobby.map((m) => `- [${m.name}](${site}/electronics/${m.id}/index.md): ${m.count}, oldest first`).join('\n')}
+` : ''}
 ## Brands
 
 ${brands.map((b) => `- [${b.name}](${site}/${b.id}/index.md)`).join('\n')}

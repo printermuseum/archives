@@ -3,7 +3,7 @@
 **Only want to look up a printer?** You don't need this repo. Read https://printermuseum.xyz/llms.txt.
 
 This repo holds the data and website of the Printer Museum Archives: desktop 3D printers as they were made. The YAML in
-`brands/`, `parts/` and `coverage/` is the source of truth. `tools/export.mjs` makes the JSON API from it, and
+`brands/`, `parts/`, `electronics/` and `coverage/` is the source of truth. `tools/export.mjs` makes the JSON API from it, and
 `site/build.mjs` makes the website from the API.
 
 ## Who decides
@@ -33,6 +33,8 @@ node tools/cad-report.mjs <file.step>                 # measure CAD
 - `brands/<brand>/<printer>/mod-links.yaml`: mods we only link to, one line each (CONTRIBUTING.md, Mods). The ones that fit many printers are in `mods/general.yaml`.
 - `parts/{boards,drivers,hotends,extruders,accessories}/<maker>.yaml`: the history of parts and accessories. A picture is
   `parts/<kind>/photos/<maker>-<id>.jpg|png|webp`.
+- `electronics/<maker>.yaml`: hobby electronics that are not printer parts, such as old Arduino boards and Adafruit and SparkFun
+  kits (CONTRIBUTING.md, Hobby electronics). Example: `electronics/adafruit.yaml`.
 - Schemas: `schema/`. Field names: `schema/fields.yaml`.
 
 ## Rules
