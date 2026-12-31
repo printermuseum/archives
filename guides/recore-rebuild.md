@@ -1,6 +1,6 @@
 ---
 title: Put the current system on a Recore, step by step
-summary: How to back up an older Recore, install Rebuild 1.1.0 with a USB stick, and get it on Wi-Fi. Done on a Recore A7.
+summary: How to back up an older Recore, install Rebuild with a USB stick, get it on Wi-Fi, and stop it freezing after a restart. Done on a Recore A7.
 link: Install Rebuild on a Recore
 printers: []
 ---
@@ -69,7 +69,7 @@ Our A7 crashed within minutes of every warm restart, on Rebuild 1.1.0 and on 1.2
 The [maker's issue](https://github.com/intelligent-agent/Rebuild/issues/170) describes the same crash on another A7.
 
 On our board the cause is one Linux driver, `sun8i_a33_mbus`, which changes the speed of the memory. On 1.2.0-RC1, with only that driver off, the board
-survived 6 of 6 warm restarts, four minutes each. With either of two other drivers off instead, it survived none of 12.
+survived 9 of 9 warm restarts, four minutes each. With either of two other drivers off instead, it survived none of 12.
 
 To switch it off, log in and add this to the end of the `extraargs=` line in `/boot/armbianEnv.txt`, then restart:
 
