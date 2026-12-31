@@ -1,0 +1,119 @@
+id: one
+brand: ifactory3d
+name: iFactory One
+tagline: Triangular belt printer from Germany, Kickstarter 2020
+summary: A triangular desktop belt printer with a 45 degree hotend, first sold on Kickstarter in November 2020 as
+  a kit or partly assembled. It came with a Bowden extruder; a direct-drive version and upgrade kit followed in
+  2021.
+released:
+  value: 2020-11
+  display: November 2020 (Kickstarter)
+  confidence: sourced
+  sources:
+    - 3dn
+    - pc-one
+  note: iFactory3D wrote that early-bird units were shipped to backers the same year.
+variants:
+  - id: kit
+    name: Kit
+    differences: Sold as parts to assemble.
+    sources:
+      - manuals
+  - id: semi
+    name: Semi-assembled
+    differences: Sold partly assembled.
+    sources:
+      - manuals
+  - id: plus
+    name: One Plus / Upgraded One
+    differences: Direct-drive extruder, new nozzle, changed belt tensioning and cooling, for flexible filament and
+      higher temperatures. Announced in April 2021.
+    sources:
+      - 3dpi-plus
+      - manuals
+price:
+  value: 1000
+  display: About US$1,000
+  unit: USD
+  confidence: sourced
+  sources:
+    - 3dn
+  note: Kickstarter, as given by 3Dnatives.
+kinematics: belt
+kinematics_note: Head at 45 degrees over the belt.
+key_facts:
+  - value: 290 × 180 × ∞
+    label: build volume, mm
+  - value: 45°
+    label: hotend angle
+  - value: '434'
+    label: Kickstarter backers
+specs:
+  build_volume:
+    value: 290 × 180 mm, endless length
+    confidence: disputed
+    sources:
+      - pc-one
+      - news
+    values:
+      - value: 290 × 180 mm, endless length
+        sources:
+          - pc-one
+          - 3dpi-plus
+      - value: 280 × 170 mm, endless length
+        sources:
+          - news
+        note: iFactory3D, May 2021.
+    note: Width × height.
+  extruder:
+    value: Bowden; direct drive on the upgraded version
+    confidence: sourced
+    sources:
+      - 3dpi-plus
+      - manuals
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - manuals
+    note: The kit manual names a Marlin display and the software manual uses Marlin commands.
+workflow:
+  - step: Slicing
+    text: iFactory3D's own build of Cura.
+    alive: true
+  - step: Printing
+    text: From a web page or the touch screen over WiFi.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: 3dn
+    title: '3Dnatives: iFactory3D develops a conveyor belt printer'
+    url: https://www.3dnatives.com/en/3dstartup-ifactory3d-develops-conveyer-belt-3d-printer-141220204/
+    kind: review
+    date: '2020-12-14'
+    note: Read 2026-12-30.
+  - id: pc-one
+    title: '3DPrint.com: iFactory One'
+    url: https://3dprint.com/275112/german-startup-launching-angled-ifactory-one-3d-printer-with-ai-based-error-protection/
+    kind: review
+    date: '2020-11-04'
+    note: Read 2026-12-30.
+  - id: 3dpi-plus
+    title: '3D Printing Industry: iFactory One Plus'
+    url: https://3dprintingindustry.com/news/ifactory3d-launches-ifactory-one-plus-conveyor-belt-3d-printer-technical-specifications-and-pricing-coming-soon-187940/
+    kind: review
+    date: '2021-04-01'
+    note: Read 2026-12-30.
+  - id: news
+    title: 'ifactory3d.com: plans for the next launch'
+    url: https://ifactory3d.com/en/ifactory3d-plans-next-launch-of-3d-belt-printer/
+    kind: manufacturer
+    date: '2021-05-25'
+    note: Read 2026-12-30.
+  - id: manuals
+    title: 'ifactory3d.com: other manuals'
+    url: https://ifactory3d.com/en/support/other-manuals/
+    kind: manufacturer
+    note: Read 2026-12-30.

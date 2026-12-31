@@ -1,0 +1,136 @@
+id: sliding-3d
+brand: robot-factory
+name: Sliding-3D
+tagline: Italian professional belt printer with a 45° head
+summary: A large printer with a sliding belt bed and an extruder at 45 degrees, so parts of any length can be printed.
+  The bed is 410 mm wide and 380 mm high. It was shown at Maker Faire Rome in October 2018; Robot Factory sold it
+  on request.
+released:
+  value: '2018'
+  confidence: disputed
+  sources:
+    - pc-s3d
+    - pc-plus
+  values:
+    - value: '2018'
+      display: '2018'
+      sources:
+        - pc-s3d
+        - rf-pdf
+      note: Shown at Maker Faire Rome in October 2018; the brochure is dated March 2018.
+    - value: '2017'
+      display: '2017'
+      sources:
+        - pc-plus
+      note: 3DPrint.com wrote in 2019 that it was launched in 2017.
+variants:
+  - id: plus
+    name: Sliding-3D Plus
+    differences: A hotend for 280 to 480 °C, reported in 2019.
+    sources:
+      - pc-plus
+price:
+  confidence: needs-source
+  note: 3D Printing Industry wrote in October 2018 that the price was given on request.
+kinematics: belt
+kinematics_note: Extruder at 45 degrees; 35 or 25 degrees can also be set.
+key_facts:
+  - value: 410 × 380 × ∞
+    label: build volume, mm
+  - value: 45°
+    label: head angle
+  - value: 280 °C
+    label: extruder
+specs:
+  build_volume:
+    value: 410 × 380 mm, endless length
+    confidence: sourced
+    sources:
+      - rf-page
+      - rf-pdf
+  bed:
+    value: Heated, with a composite belt
+    confidence: sourced
+    sources:
+      - rf-page
+  nozzle:
+    value: 0.4
+    display: 0.4 or 0.6 mm (0.8 and 1.0 mm also listed)
+    unit: mm
+    confidence: sourced
+    sources:
+      - rf-pdf
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - rf-pdf
+  max_hotend_temp:
+    value: 280
+    display: 280 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - rf-pdf
+      - 3dpi-s3d
+  layer_height:
+    value: 0.15 to 1.0 mm
+    confidence: sourced
+    sources:
+      - rf-pdf
+  weight:
+    value: 36
+    display: 36 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - rf-pdf
+      - pc-plus
+  footprint:
+    value: 1100 × 570 × 770 mm
+    confidence: sourced
+    sources:
+      - rf-pdf
+  connectivity:
+    value: USB and SD card; colour touch screen and WiFi as options
+    confidence: sourced
+    sources:
+      - rf-pdf
+workflow:
+  - step: Slicing
+    text: Simplify3D, then Robot Factory's program that translates the axes for the tilted head.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: rf-page
+    title: 'robotfactory.it: Sliding-3D'
+    url: https://www.robotfactory.it/it/sliding-3d/
+    kind: manufacturer
+    note: Read 2026-12-30.
+  - id: rf-pdf
+    title: 'Robot Factory: Sliding-3D brochure (PDF, Italian)'
+    url: https://www.robotfactory.it/it/sliding-3d/
+    kind: manufacturer
+    date: '2018-03-06'
+    note: Read 2026-12-30.
+  - id: pc-s3d
+    title: '3DPrint.com: Robot Factory introduces the Sliding-3D'
+    url: https://3dprint.com/227064/robot-factory-introduces-sliding-3d-conveyor-belt-3d-printer-for-uninterrupted-3d-printing/
+    kind: review
+    date: '2018-10-11'
+    note: Read 2026-12-30.
+  - id: 3dpi-s3d
+    title: '3D Printing Industry: Sliding-3D'
+    url: https://3dprintingindustry.com/news/141838/
+    kind: review
+    date: '2018-10-22'
+    note: Read 2026-12-30.
+  - id: pc-plus
+    title: '3DPrint.com: Sliding-3D Plus'
+    url: https://3dprint.com/242312/
+    kind: review
+    date: '2019-04-26'
+    note: Read 2026-12-30.

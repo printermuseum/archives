@@ -13,7 +13,7 @@ released:
   confidence: sourced
   sources:
     - 3dpi-cr30
-  note: The Kickstarter was running on 1 December 2020. When parcels went out was not found.
+  note: The Kickstarter was running on 1 December 2020, with deliveries expected from May 2021.
 price:
   value: 949
   display: US$949
@@ -21,7 +21,8 @@ price:
   confidence: sourced
   sources:
     - cr30-page
-  note: The price on Creality's page, read in December 2026. The Kickstarter price was not on the pages read.
+  note: The price on Creality's page, read in December 2026. Kickstarter pledges began at US$538 and the planned retail
+    price was US$999.
 kinematics: belt
 kinematics_note: A CoreXY head at 45 degrees over a belt.
 frame: All metal
@@ -38,9 +39,11 @@ flags:
     US$1.4 million, Fabbaloo wrote in December 2020.
 specs:
   build_volume:
-    confidence: needs-source
-    note: 200 × 170 mm wide and high, with no limit on length, says 3D Printing Industry. This field needs three
-      numbers. Checked creality.com, 3DJake (redirect), the Klipper example configuration on 2026-12-26.
+    value: 200 × 170 mm, endless length
+    confidence: sourced
+    sources:
+      - 3dpi-cr30
+    note: Width × height.
   bed:
     value: Nylon belt over a 220 W aluminium heater
     confidence: sourced
@@ -48,9 +51,10 @@ specs:
       - 3dpi-cr30
     note: A spare belt cost US$45.
   bed_levelling:
-    confidence: needs-source
-    note: 'Not on the pages read: 3D Printing Industry: the CR-30 on Kickstarter; creality.com: CR-30; Fabbaloo: the CR-30
-      Kickstarter.'
+    value: Manual, with knobs along the edges of the belt
+    confidence: sourced
+    sources:
+      - 3dpi-cr30
   nozzle:
     value: 0.4
     display: 0.4 mm
@@ -112,10 +116,24 @@ specs:
       - 3dpi-cr30
 electronics:
   mainboard:
-    value: 32-bit quiet board
+    value: Creality V4 board (32-bit, quiet drivers)
     confidence: sourced
     sources:
       - 3dpi-cr30
+      - repo-cr30
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+      - repo-cr30
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+      - repo-cr30
+      - 3dpi-cr30
+    note: Creality published its source in March 2022, under GPL-3.0.
 workflow:
   - step: Slicing
     text: CrealityBelt, a slicer made for this printer. It can put several models in a row.
@@ -123,6 +141,12 @@ workflow:
 model:
   status: wanted
 sources:
+  - id: repo-cr30
+    title: CrealityOfficial/cr-30 on GitHub
+    url: https://github.com/CrealityOfficial/cr-30
+    kind: source-code
+    date: '2022-03-15'
+    note: Read 2026-12-30.
   - id: 3dpi-cr30
     title: '3D Printing Industry: the CR-30 on Kickstarter'
     url: https://3dprintingindustry.com/news/creality-launches-its-3dprintmill-cr-30-conveyor-belt-3d-printer-on-kickstarter-technical-specifications-and-pricing-180256/

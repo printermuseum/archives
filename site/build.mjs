@@ -484,7 +484,8 @@ async function files() {
 // A guide about printers themselves sits with the community builds, the rest under Software.
 const guideUrl = (g) => `${g.section === 'community' ? 'community' : 'software'}/guides/${g.id}/`;
 const guideList = (list, name = 'title') => `<ul class="guides">${list.map((g) => `<li><a href="${BASE}${guideUrl(g)}"><b>${esc(g[name])}</b></a><span>${esc(g.summary)}</span></li>`).join('')}</ul>`;
-// In a guide with `pictures: true`, each list item that starts with a link to a printer or a build gets its picture.
+// In a guide with `pictures: true`, each list item that starts with a link to a printer or a build gets its picture:
+// the catalogue shot, else any photo of the machine as sold. An item without one stays a plain bullet.
 async function withPictures(html) {
   const parts = html.split(/(<li><a href="[^"]+")/);
   for (let i = 1; i < parts.length; i += 2) {
@@ -493,8 +494,10 @@ async function withPictures(html) {
     const build = at.startsWith('community/') && BUILDS.find((b) => b.id === at.slice(10));
     const m = byKey.get(at);
     if (!build && !m) continue;
-    const p = await picture(build ? plainShot(build)?.src : m.picture?.src, 220);
-    parts[i] = parts[i].replace('<li>', `<li class="pic">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="" loading="lazy">` : '<span></span>'}<div>`);
+    const any = (build || read(`machines/${at}.json`)).photos.find((x) => x.stock);
+    const p = await picture((build ? plainShot(build)?.src : m.picture?.src) || (any && (any.src || `assets/brands/${at}/photos/${any.file}`)), 220);
+    if (!p) continue;
+    parts[i] = parts[i].replace('<li>', `<li class="pic"><img src="${p.url}" width="${p.w}" height="${p.h}" alt="" loading="lazy"><div>`);
     parts[i + 1] = parts[i + 1].replace('</li>', '</div></li>');
   }
   return parts.join('');

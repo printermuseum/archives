@@ -1,0 +1,125 @@
+id: ma20
+brand: malyan
+name: MA20
+tagline: Malyan's belt printer with touch screen
+summary: A desktop belt printer 200 mm wide and 180 mm high with no limit on length, sold as the MA20 and later
+  the MA20 V2. The V2 has a touch screen, WiFi and a filament sensor. Malyan lists it as sold out.
+variants:
+  - id: v2
+    name: MA20 V2
+    differences: Touch screen, WiFi and filament sensor.
+    sources:
+      - page
+kinematics: belt
+kinematics_note: Head at 45 degrees over a nylon belt.
+specs:
+  build_volume:
+    value: 200 × 180 mm, endless length
+    confidence: sourced
+    sources:
+      - page
+      - manual
+    note: 200 mm wide, 180 mm high.
+  bed:
+    value: Nylon belt over a heated plate
+    confidence: sourced
+    sources:
+      - page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page
+    note: PLA and PETG.
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: disputed
+    sources:
+      - page
+      - manual
+    values:
+      - value: 240
+        display: 240 °C
+        sources:
+          - page
+      - value: 260
+        display: 260 °C
+        sources:
+          - manual
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page
+      - manual
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - page
+  max_speed:
+    value: 180
+    display: Under 180 mm/s, normally 30 to 60
+    unit: mm/s
+    confidence: disputed
+    sources:
+      - page
+      - manual
+    values:
+      - value: 100
+        display: Under 100 mm/s
+        sources:
+          - page
+      - value: 180
+        display: Under 180 mm/s
+        sources:
+          - manual
+  weight:
+    value: 15
+    display: 15 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page
+  footprint:
+    value: 599 × 399 × 409 mm
+    confidence: sourced
+    sources:
+      - page
+  connectivity:
+    value: microSD, USB-C and WiFi
+    confidence: sourced
+    sources:
+      - page
+model:
+  status: wanted
+sources:
+  - id: page
+    title: 'malyansys.com: MA20 V2 belt printer'
+    url: https://malyansys.com/products/malyan-ma20-v2-belt-3d-printer
+    kind: manufacturer
+    note: Read 2026-12-30.
+  - id: manual
+    title: 'Malyan: MA20 user manual V3.0 (PDF, in the beltwiki repository)'
+    url: https://github.com/MalyanSystem/beltwiki
+    kind: manufacturer
+    date: 2022-10
+    note: Read 2026-12-30.
+  - id: wiki
+    title: MalyanSystem/beltwiki on GitHub
+    url: https://github.com/MalyanSystem/beltwiki
+    kind: source-code
+    note: Read 2026-12-30.

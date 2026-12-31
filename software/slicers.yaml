@@ -617,9 +617,13 @@ programs:
     version: 2.3.0
     what: Release on GitHub.
     source: t-orca
+  - date: '2026-10-16'
+    version: 2.5.0-alpha
+    what: Added support for belt printers.
+    source: belt-orca-alpha
   - date: '2026-11-07'
     version: 2.5.0
-    what: Release on GitHub.
+    what: Release on GitHub, with belt printer support.
     source: t-orca
   repo: https://github.com/OrcaSlicer/OrcaSlicer
   our_copy: OrcaSlicer
@@ -627,6 +631,11 @@ programs:
   downloads:
   - https://github.com/OrcaSlicer/OrcaSlicer/releases
   sources:
+  - id: belt-orca-alpha
+    title: OrcaSlicer 2.5.0 alpha release notes
+    url: https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.0-alpha
+    kind: release notes
+    date: '2026-10-16'
   - id: r-orca
     title: OrcaSlicer/OrcaSlicer readme
     url: https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer/main/README.md
@@ -2432,3 +2441,111 @@ programs:
     url: https://github.com/printermuseum/reprap-wiki
     kind: wiki history
     date: '2025-06-12'
+- id: blackbelt-cura
+  name: Blackbelt Cura
+  maker: Blackbelt 3D, with code by fieldOfView
+  kind: slicer
+  based_on: cura
+  based_on_note: A fork of Cura 3.6 changed for a belt printer with a tilted head.
+  state: dormant
+  licence: LGPL-3.0
+  open: 'yes'
+  summary: The first slicer made for a belt printer on sale. White Knight and other open builds used it too.
+  milestones:
+  - date: '2020-12-15'
+    what: Last commit to the bb-3.6 branch.
+    source: bb-repo
+  repo: https://github.com/PodoPrinter/Cura
+  our_copy: BlackBelt-Cura
+  used_by:
+  - blackbelt-3d
+  downloads:
+  - https://blackbelt-3d.com/download-area
+  sources:
+  - id: bb-repo
+    title: PodoPrinter/Cura, branch bb-3.6 (Blackbelt's repository under its current name)
+    url: https://github.com/PodoPrinter/Cura
+    kind: repository
+    date: '2020-12-15'
+- id: crealitybelt
+  name: CrealityBelt
+  maker: Creality
+  kind: slicer
+  based_on: cura
+  based_on_note: Built from Cura 3.6.0, says Tom's Hardware.
+  state: dormant
+  open: 'no'
+  summary: Creality's first slicer for the CR-30 belt printer. No source code for it was found.
+  used_by:
+  - creality
+  sources:
+  - id: toms-cr30
+    title: 'Tom''s Hardware: Creality CR-30 review'
+    url: https://www.tomshardware.com/reviews/creality-cr-30-3d-printer
+    kind: news
+- id: beltengine
+  name: BeltEngine
+  maker: Autodrop3d
+  kind: slicer
+  based_on: cura
+  based_on_note: Runs CuraEngine, with code ported from Blackbelt Cura by fieldOfView.
+  state: dormant
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A command line slicer for belt printers.
+  milestones:
+  - date: '2022-05-09'
+    what: Last commit found.
+    source: beltengine-repo
+  repo: https://github.com/Autodrop3d/BeltEngine
+  our_copy: BeltEngine
+  sources:
+  - id: beltengine-repo
+    title: Autodrop3d/BeltEngine readme
+    url: https://github.com/Autodrop3d/BeltEngine
+    kind: readme
+    date: '2022-05-09'
+- id: beltprinterslicing
+  name: BeltPrinterSlicing
+  maker: BirthT
+  kind: slicer
+  based_on: cura
+  based_on_note: A plugin for current Cura, written with Blackbelt Cura as the model.
+  state: dormant
+  licence: LGPL-3.0
+  open: 'yes'
+  summary: A Cura plugin that slices for belt printers without a separate fork of Cura.
+  milestones:
+  - date: '2022-04-15'
+    what: Last commit found.
+    source: bps-repo
+  repo: https://github.com/tokoshie3d/BeltPrinterSlicing
+  our_copy: BeltPrinterSlicing
+  sources:
+  - id: bps-repo
+    title: tokoshie3d/BeltPrinterSlicing readme
+    url: https://github.com/tokoshie3d/BeltPrinterSlicing
+    kind: readme
+    date: '2022-04-15'
+- id: shidaoslicer
+  name: ShidaoSlicer
+  maker: tommasobbianchi
+  kind: slicer
+  based_on: orcaslicer
+  based_on_note: A fork of OrcaSlicer for belt printers.
+  state: active
+  licence: AGPL-3.0
+  open: 'yes'
+  summary: A fork of OrcaSlicer made for belt printers.
+  milestones:
+  - date: '2026-05-13'
+    what: Repository begun.
+    source: shidao-repo
+  repo: https://github.com/tommasobbianchi/ShidaoSlicer
+  our_copy: ShidaoSlicer
+  sources:
+  - id: shidao-repo
+    title: tommasobbianchi/ShidaoSlicer readme
+    url: https://github.com/tommasobbianchi/ShidaoSlicer
+    kind: readme
+    date: '2026-06-04'
