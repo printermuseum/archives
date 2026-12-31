@@ -309,6 +309,9 @@ parts:
         url: https://github.com/intelligent-agent/Recore
         note: PDF circuit diagrams for A2 to A8, STEP models for A4, A6, A7 and A8, and the test results of each board. No
           licence file.
+      - title: Put the current system on a Recore, step by step
+        url: https://printermuseum.xyz/software/guides/recore-rebuild/
+        note: Our guide.
     note: The maker calls it "open schematic" and does not publish the board layout. As designed, the A6 could not take 24
       V; the maker's fix was a capacitor across the input, added to the boards still in stock. The maker's wiki starts at
       A2; nothing was found about an A0 or A1. The A8 was still on sale in December 2026.
@@ -358,6 +361,49 @@ parts:
     sources:
       - ia-shop-restep
       - ia-shop-revolt
+      - recore-repo
+  - id: remove
+    group: add-ons
+    name: Remove
+    aliases:
+      - Remove A1
+    summary: A small USB accelerometer board for measuring a printer's vibrations, to tune input shaping in Klipper.
+    known_by: '2023-07-11'
+    released_note: Date the 3D model of the Remove A1 was put on GitHub.
+    facts:
+      - label: Sensor
+        value: ADXL345
+        sources:
+          - ia-shop-remove
+      - label: Processor
+        value: RP2040, delivered with Klipper firmware on it
+        sources:
+          - ia-shop-remove
+          - ia-wiki-remove
+      - label: Connection
+        value: USB-C socket. It has no plug of its own, so it needs a cable that carries data.
+        sources:
+          - ia-wiki-remove
+      - label: Weight
+        value: 2 g without the cable
+        sources:
+          - ia-shop-remove
+      - label: Price
+        value: $20 without VAT (December 2026)
+        sources:
+          - ia-shop-remove
+    open: partial
+    files:
+      - title: 'GitHub: intelligent-agent/Recore'
+        url: https://github.com/intelligent-agent/Recore
+        note: STEP model only.
+      - title: Settings for Klipper, firmware and pinout
+        url: https://wiki.iagent.no/wiki/Remove_A1
+    note: The maker says the first reading after a start of Klipper can fail with "Invalid adxl345 id (got f2 vs e5)". It is
+      harmless; try again.
+    sources:
+      - ia-shop-remove
+      - ia-wiki-remove
       - recore-repo
   - id: retool
     group: toolhead-boards
@@ -766,6 +812,16 @@ sources:
     url: https://wiki.iagent.no/wiki/Retool_A3
     kind: manufacturer
     note: 'Read 2026-12-24.'
+  - id: ia-shop-remove
+    title: 'Intelligent Agent shop: Remove A1'
+    url: https://www.iagent.no/product/remove-a1/
+    kind: manufacturer
+    note: 'Read 2026-12-30.'
+  - id: ia-wiki-remove
+    title: 'Maker''s wiki: Remove A1'
+    url: https://wiki.iagent.no/wiki/Remove_A1
+    kind: manufacturer
+    note: 'Read 2026-12-30. The connector is in its pictures.'
   - id: ia-product-list
     title: 'Intelligent Agent shop: list of product pages with the date each was last changed'
     url: https://www.iagent.no/product-sitemap.xml
