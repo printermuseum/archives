@@ -410,7 +410,7 @@ async function machine(key) {
     // The same parts in the same pose give the same picture: show each picture once per page.
     const hash = (s) => crypto.createHash('sha256').update(fs.readFileSync(path.join(api, s))).digest('hex');
     const seen = new Set(main ? [hash(src(main[0]))] : []);
-    // Where the page has a moving model above, SolidCraft opens in its own tab only: inside the page the complete Play needs over 13 minutes to load (27 December 2026)
+    // Where the page has a moving model above, SolidCraft opens in its own tab only: it is a 100 MB program, and the moving model is ready in seconds
     for (const x of vs) {
       const has = x.preview && fs.existsSync(path.join(api, x.preview));
       const pv = has && !seen.has(hash(x.preview)) ? await picture(x.preview, 700) : null;
