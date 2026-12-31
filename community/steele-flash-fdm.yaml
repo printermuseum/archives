@@ -1,0 +1,55 @@
+id: steele-flash-fdm
+name: Flash FDM (tilted conveyor printer)
+designer: Bill Steele
+year: 2016
+summary: A hacked MakerBot Replicator with its conveyor platform tilted 45 degrees, so that a print could be longer than the machine.
+text: |-
+  Bill Steele, then of Polar3D, built this one-off printer on a MakerBot Replicator. The build platform is a conveyor belt tilted against the plane that the nozzle moves in, so every layer is a slanted slice and the finished end of a part rides away on the belt. The designer's Thingiverse page calls it the Flash FDM printer and says that it was shown at Rapid 2016 and at the Midwest RepRap Festival in 2017.
+
+  Hackaday saw it at the festival in March 2017. It had already printed a chain four feet long. The belt had no tensioner, and Steele was looking for a better belt material than coated paper. Steele later told Hackaday that there were no plans to sell it.
+
+  Steele published the script that shifts the G-code of an ordinary slicer, so that others could print on a tilted belt. Other builders used it, among them Zechy Coyte-King.
+facts:
+  - { label: Base printer, value: MakerBot Replicator, sources: [had-mrrf] }
+  - { label: Bed, value: 'Conveyor belt at 45 degrees, on a turned MakerBot heated bed', sources: [had-mrrf] }
+  - { label: Belt, value: Paper coated with Kapton, note: 'As shown in March 2017.', sources: [had-mrrf] }
+  - { label: Shown, value: 'Rapid 2016 and Midwest RepRap Festival 2017', sources: [thing, had-ip] }
+  - { label: Longest print reported, value: A chain 4 feet (about 1.2 m) long, sources: [had-mrrf] }
+  - { label: Slicing, value: 'An ordinary slicer, then the G-Code Shifter script', sources: [thing] }
+based_on:
+  - { name: MakerBot Replicator, what: The printer that was converted, url: 'https://hackaday.com/2017/03/25/mrrf-17-the-infinite-build-volume-printer/', sources: [had-mrrf] }
+files:
+  - id: gcode-shifter
+    name: 'G-Code Shifter post processor (thing 2358314)'
+    kind: software
+    description: The script that shifts each layer of sliced G-code for a tilted belt, with an example part and screenshots.
+    status: archived
+    sha256: 1dcb9bf14fe9da8697ef4ff04b487646e0c61392c243942b02af9d22ec450b5f
+    size: 4115015
+    licence: CC-BY-SA-3.0
+    licence_note: As stated on the Thingiverse page, read from the Internet Archive's copy of the item.
+    origin_url: https://www.thingiverse.com/thing:2358314
+    retrieved: '2026-12-30'
+    storage:
+      - { type: repo, path: steele-flash-fdm/files/Tilted_Conveyor_FDM_Printer_Post_Processor_2358314.zip }
+      - { type: origin, url: 'https://archive.org/download/thingiverse-2358314/Tilted_Conveyor_FDM_Printer_Post_Processor_2358314.zip' }
+photos:
+  - file: flash-fdm-print.jpg
+    caption: A part being printed on the tilted belt
+    licence: CC BY-SA 3.0
+    credit: Bill Steele (wjsteele)
+    origin_url: https://www.thingiverse.com/thing:2358314
+  - file: flash-fdm-belt.jpg
+    caption: The conveyor belt platform
+    licence: CC BY-SA 3.0
+    credit: Bill Steele (wjsteele)
+    origin_url: https://www.thingiverse.com/thing:2358314
+links:
+  - { title: 'Thingiverse: Tilted Conveyor FDM Printer Post Processor', url: 'https://www.thingiverse.com/thing:2358314', kind: repo }
+  - { title: 'Video: the printer in action', url: 'https://youtu.be/ByQY0iIToW0', kind: community }
+  - { title: 'Hackaday: MRRF 17, the infinite build volume printer', url: 'https://hackaday.com/2017/03/25/mrrf-17-the-infinite-build-volume-printer/', kind: community }
+sources:
+  - { id: had-mrrf, title: 'Hackaday: MRRF 17: The Infinite Build Volume Printer', url: 'https://hackaday.com/2017/03/25/mrrf-17-the-infinite-build-volume-printer/', kind: review, date: '2017-03-25' }
+  - { id: had-another, title: 'Hackaday: Another Printer With An Infinite Build Volume', url: 'https://hackaday.com/2017/05/12/another-printer-with-an-infinite-build-volume/', kind: review, date: '2017-05-12' }
+  - { id: had-ip, title: 'Hackaday: The IP Of The Infinite Build Volume 3D Printer', url: 'https://hackaday.com/2017/06/06/the-ip-of-the-infinite-build-volume-3d-printer', kind: review, date: '2017-06-06' }
+  - { id: thing, title: 'Thingiverse 2358314 by wjsteele (Internet Archive copy)', url: 'https://archive.org/details/thingiverse-2358314', kind: community, date: '2017-06-01' }

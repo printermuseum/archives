@@ -1,0 +1,156 @@
+id: infi-20
+brand: sainsmart
+name: INFI-20
+tagline: SainSmart's assembled belt printer, 2021
+summary: A desktop belt printer with a 45 degree head, sold assembled from autumn 2021, with or without a roller
+  table for long parts. It prints 200 mm wide and 180 mm high. SainSmart links Malyan's Marlin fork as its firmware
+  source.
+released:
+  value: 2021-09
+  display: September 2021
+  confidence: sourced
+  sources:
+    - shop
+  note: The shop page was published on 21 September 2021. Notebookcheck announced it on 1 October 2021, shipping
+    to the USA from October.
+discontinued:
+  confidence: needs-source
+  note: The shop page is now marked discontinued; no date was found.
+variants:
+  - id: roller
+    name: With roller table
+    differences: Adds a roller table that carries long parts off the belt.
+    sources:
+      - shop
+price:
+  value: 749
+  display: US$749 early bird
+  unit: USD
+  confidence: sourced
+  sources:
+    - nbc
+  note: At launch. The shop later listed US$849 (US$899 with the roller table) and sold the last ones for US$424
+    and US$529.
+kinematics: belt
+kinematics_note: Head at 45 degrees over a textured nylon belt.
+key_facts:
+  - value: 200 × 180 × ∞
+    label: build volume, mm
+  - value: 45°
+    label: head angle
+  - value: US$749
+    label: early bird, 2021
+specs:
+  build_volume:
+    value: 200 × 180 mm, endless length
+    confidence: sourced
+    sources:
+      - shop
+      - manual
+  bed:
+    value: Textured nylon belt, heated to 100 °C
+    confidence: sourced
+    sources:
+      - shop
+      - manual
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - manual
+    note: PLA and PETG.
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - manual
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - manual
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - manual
+  max_speed:
+    value: 180
+    display: Under 180 mm/s, normally 30 to 60
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - manual
+  connectivity:
+    value: SD card and WiFi (ESP3D)
+    confidence: sourced
+    sources:
+      - manual
+      - shop
+electronics:
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+      - shop
+  psu:
+    value: 12 V 29.5 A, 350 W
+    confidence: sourced
+    sources:
+      - manual
+firmware:
+  mainboard:
+    name: Marlin (Malyan Marlin-for-Belt)
+    version: V245.215
+    confidence: sourced
+    sources:
+      - changelog
+      - resources
+    note: Last version in SainSmart's change log, 10 May 2022.
+workflow:
+  - step: Slicing
+    text: SainSmart Slicer, or ideaMaker with SainSmart's profile.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: shop
+    title: 'sainsmart.com: INFI-20'
+    url: https://www.sainsmart.com/products/sainsmart-infi-20-belt-3d-printer-infinite-z
+    kind: manufacturer
+    note: Read 2026-12-30.
+  - id: manual
+    title: 'SainSmart: INFI-20 user manual V1.1 (PDF)'
+    url: https://docs.sainsmart.com/article/x1wtob4n5i-sain-smart-infi-20-resources
+    kind: manufacturer
+    date: '2021-11-26'
+    note: Read 2026-12-30.
+  - id: resources
+    title: 'docs.sainsmart.com: INFI-20 resources'
+    url: https://docs.sainsmart.com/article/x1wtob4n5i-sain-smart-infi-20-resources
+    kind: manufacturer
+    note: Read 2026-12-30.
+  - id: changelog
+    title: 'docs.sainsmart.com: INFI-20 firmware change log'
+    url: https://docs.sainsmart.com/article/46mwwhy5t1-sain-smart-infi-20-firmware-changlog
+    kind: manufacturer
+    note: Read 2026-12-30.
+  - id: nbc
+    title: 'Notebookcheck: SainSmart INFI-20 (German)'
+    url: https://www.notebookcheck.com/Unendlich-Drucken-SainSmart-stellt-den-INFI-20-Foerderband-3D-Drucker-vor.568472.0.html
+    kind: review
+    date: '2021-10-01'
+    note: Read 2026-12-30.

@@ -1,0 +1,132 @@
+id: ir3-v2
+brand: ideaformer
+name: IR3 V2
+tagline: Klipper belt printer with a metal belt, 2024
+summary: 'The second IR3: a 250 mm belt printer with a PEI-coated metal belt, a heated bed, Klipper, a touch screen
+  and a camera. Extension rollers and an enclosure are sold as options.'
+released:
+  value: 2024-11
+  display: November 2024
+  confidence: sourced
+  sources:
+    - sp
+predecessor: ir3
+variants:
+  - id: bundles
+    name: Bundles
+    differences: Sold alone or with the extended roller rack, an enclosure or a 0.4 mm hotend kit.
+    sources:
+      - page
+price:
+  value: 839
+  display: US$839
+  unit: USD
+  confidence: sourced
+  sources:
+    - page
+  note: Maker's shop, December 2026.
+kinematics: belt
+kinematics_note: CoreXY head at 45 degrees.
+key_facts:
+  - value: 250 × 250 × ∞
+    label: build volume, mm
+  - value: 400 mm/s
+    label: maker's top speed
+  - value: Klipper
+    label: firmware
+specs:
+  build_volume:
+    value: 250 × 250 mm, endless length
+    confidence: sourced
+    sources:
+      - page
+  bed:
+    value: PEI-coated metal belt, heated in the print area
+    confidence: sourced
+    sources:
+      - page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm, hardened steel
+    unit: mm
+    confidence: sourced
+    sources:
+      - wu
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+      - sp
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sp
+      - wu
+  max_bed_temp:
+    value: 90
+    display: 90 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - sp
+      - wu
+  max_speed:
+    value: 400
+    display: 400 mm/s
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - page
+  bed_levelling:
+    value: Automatic, probed by the print head
+    confidence: sourced
+    sources:
+      - page
+  connectivity:
+    value: WiFi with camera, USB drive
+    confidence: sourced
+    sources:
+      - page
+      - wu
+electronics:
+  display:
+    value: 4.3 inch touch screen
+    confidence: sourced
+    sources:
+      - page
+firmware:
+  mainboard:
+    name: Klipper
+    confidence: sourced
+    sources:
+      - page
+workflow:
+  - step: Slicing
+    text: IdeaFormer Orca Slicer, a build of OrcaSlicer for the IR3 V2.
+    alive: true
+model:
+  status: wanted
+sources:
+  - id: page
+    title: 'ideaformer-3d.com: IR3 V2'
+    url: https://www.ideaformer-3d.com/products/ideaformer-ir3-v2-conveyor-belt-3d-printer
+    kind: manufacturer
+    note: Read 2026-12-30.
+  - id: fw
+    title: 'ideaformer-3d.com: firmware downloads'
+    url: https://www.ideaformer-3d.com/pages/firmware-downloads
+    kind: manufacturer
+    note: Read 2026-12-30.
+  - id: sp
+    title: 'SimplyPrint: IdeaFormer IR3 V2'
+    url: https://simplyprint.io/compatibility/ideaformer-ir3-v2
+    kind: community
+    note: Read 2026-12-30.
+  - id: wu
+    title: '3DWithUs: conveyor belt 3D printers'
+    url: https://3dwithus.com/conveyor-belt-3d-printers
+    kind: review
+    note: Read 2026-12-30.

@@ -1,0 +1,113 @@
+id: ma21
+brand: malyan
+name: MA21
+tagline: Malyan's semi-assembled belt printer
+summary: A desktop belt printer sold partly assembled, with a knob and screen instead of a touch screen. It prints
+  200 mm wide and 180 mm high with no limit on length.
+released:
+  value: '2022'
+  confidence: sourced
+  sources:
+    - manual
+  note: Year of the first manual, V1.0, June 2022. The first sale date was not found.
+kinematics: belt
+kinematics_note: Head at 45 degrees over a nylon belt.
+specs:
+  build_volume:
+    value: 200 × 180 mm, endless length
+    confidence: sourced
+    sources:
+      - page
+      - manual
+    note: 200 mm wide, 180 mm high.
+  bed:
+    value: Nylon belt over a heated plate
+    confidence: sourced
+    sources:
+      - page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+      - page
+    note: PLA and PETG.
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: disputed
+    sources:
+      - page
+      - manual
+    values:
+      - value: 240
+        display: 240 °C
+        sources:
+          - page
+      - value: 260
+        display: 260 °C
+        sources:
+          - manual
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+      - page
+      - manual
+  layer_height:
+    value: 0.1 to 0.4 mm
+    confidence: sourced
+    sources:
+      - page
+  max_speed:
+    value: 180
+    display: Under 180 mm/s, normally 30 to 60
+    unit: mm/s
+    confidence: sourced
+    sources:
+      - manual
+  weight:
+    value: 12.7
+    display: 12.7 kg
+    unit: kg
+    confidence: sourced
+    sources:
+      - page
+  connectivity:
+    value: microSD and USB-C
+    confidence: sourced
+    sources:
+      - page
+  footprint:
+    confidence: needs-source
+    note: 'Not on the pages read: the maker''s MA21 page and manual give the box size, 670 × 505 × 510 mm.'
+model:
+  status: wanted
+sources:
+  - id: page
+    title: 'malyansys.com: MA21 belt printer'
+    url: https://malyansys.com/products/malyan-ma21-belt-3d-printer
+    kind: manufacturer
+    note: Read 2026-12-30.
+  - id: manual
+    title: 'Malyan: MA21 user manual V1.0 (PDF, in the beltwiki repository)'
+    url: https://github.com/MalyanSystem/beltwiki
+    kind: manufacturer
+    date: 2022-06
+    note: Read 2026-12-30.
+  - id: wiki
+    title: MalyanSystem/beltwiki on GitHub
+    url: https://github.com/MalyanSystem/beltwiki
+    kind: source-code
+    note: Read 2026-12-30.
