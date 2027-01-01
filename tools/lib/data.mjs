@@ -42,8 +42,7 @@ export function addAddresses(machine, list = loadSites()) {
     const kind = v.sim ? 'sim' : 'model';
     if (!v.url && list[v.site] && v[kind]) v.url = `${list[v.site]}view/?${kind}=${v[kind]}&embed=1`;
   }
-  const g = machine?.model?.guide;
-  if (g && list[g.site] && g.name) g.url = `${list[g.site]}guides/${g.name}/`;
+  for (const g of machine?.model?.guides || []) if (list[g.site] && g.name) g.url = `${list[g.site]}guides/${g.name}/`;
   return machine;
 }
 

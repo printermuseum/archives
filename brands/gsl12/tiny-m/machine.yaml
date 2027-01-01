@@ -83,8 +83,18 @@ workflow:
     text: Any slicer that writes G-code.
     alive: true
 model:
-  status: wanted
-  note: The designer's STEP model of the whole printer is under Files.
+  status: in-progress
+  guides:
+    - site: other
+      name: tiny-m
+      steps: 110
+  viewers:
+    - title: Move it in your browser
+      site: other
+      model: tiny-m
+      size_mb: 7.5
+      credit: gsl12 and contributors (original CAD), GPL-3.0
+      note: This is the Tiny-M V4.
 built_on:
   relation: derived
   name: Voron V0

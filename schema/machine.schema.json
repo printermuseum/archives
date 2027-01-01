@@ -599,33 +599,41 @@
         "note": {
           "type": "string"
         },
-        "guide": {
-          "description": "Our build guide in 3D, which the page links to.",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "site",
-            "name",
-            "steps",
-            "url"
-          ],
-          "properties": {
-            "site": {
-              "description": "The site that has it, from models/sites.yaml.",
-              "type": "string"
-            },
-            "name": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "steps": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "url": {
-              "description": "Made from site and name; don't write it.",
-              "type": "string",
-              "pattern": "^https://"
+        "guides": {
+          "description": "Our build guides in 3D, which the page links to.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "site",
+              "name",
+              "steps",
+              "url"
+            ],
+            "properties": {
+              "site": {
+                "description": "The site that has it, from models/sites.yaml.",
+                "type": "string"
+              },
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "version": {
+                "description": "Which version of the printer it builds, where a page has guides for several.",
+                "type": "string"
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "url": {
+                "description": "Made from site and name; don't write it.",
+                "type": "string",
+                "pattern": "^https://"
+              }
             }
           }
         },
