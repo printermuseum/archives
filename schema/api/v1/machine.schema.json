@@ -331,6 +331,28 @@
             }
           }
         },
+        "guides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "steps",
+              "url"
+            ],
+            "properties": {
+              "version": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "integer"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
         "viewers": {
           "type": "array",
           "items": {

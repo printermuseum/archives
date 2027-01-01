@@ -32,6 +32,20 @@ function readYamlDir(dir) {
     .map((n) => ({ file: path.join(dir, n), data: readYaml(path.join(dir, n)) }));
 }
 
+/** The addresses of the sites with moving models: models/sites.yaml. */
+export const SITES_FILE = path.join(ROOT, 'models', 'sites.yaml');
+let sites;
+export const loadSites = () => (sites ??= readYaml(SITES_FILE));
+/** A machine's viewers and build guide name a site and a model. This adds the address. An unknown site is left without one, and the schema check then names it. */
+export function addAddresses(machine, list = loadSites()) {
+  for (const v of machine?.model?.viewers || []) {
+    const kind = v.sim ? 'sim' : 'model';
+    if (!v.url && list[v.site] && v[kind]) v.url = `${list[v.site]}view/?${kind}=${v[kind]}&embed=1`;
+  }
+  for (const g of machine?.model?.guides || []) if (list[g.site] && g.name) g.url = `${list[g.site]}guides/${g.name}/`;
+  return machine;
+}
+
 const rel = (p) => path.relative(ROOT, p);
 
 /** Every data file with its parsed content and the schema it must match. */
@@ -60,7 +74,7 @@ export function loadAll() {
         brand: brandId,
         dir: mdir,
         file: mfile,
-        data: readYaml(mfile),
+        data: addAddresses(readYaml(mfile)),
         files: fs.existsSync(filesFile) ? { file: filesFile, data: readYaml(filesFile) } : null,
         photos: fs.existsSync(photosFile) ? { file: photosFile, data: readYaml(photosFile) } : null,
         mods: readYamlDir(path.join(mdir, 'mods')),

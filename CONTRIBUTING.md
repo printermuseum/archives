@@ -154,7 +154,10 @@ other than the maker changed the board. No licence, no copy: link to the source 
 `model` and `picture` stay null while any part of the board is a placeholder box. The viewers are vendored in
 `site/static/vendor/` (see its README).
 
-A printer page can show a web viewer of its CAD: `model.viewers` in `machine.yaml` (title, url, size_mb, credit, note).
+A printer page can show a moving model, a recorded print and a build guide. `model.viewers` in `machine.yaml` names the
+`site`, the `model` or `sim`, and gives title, size_mb, credit and note. `model.guides` names the `site`, the guide's `name`
+and its `steps`. The addresses of the sites are in one list, [models/sites.yaml](models/sites.yaml). How to make them:
+[printermuseum/viewer](https://github.com/printermuseum/viewer).
 
 ## CAD
 

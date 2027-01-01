@@ -599,6 +599,44 @@
         "note": {
           "type": "string"
         },
+        "guides": {
+          "description": "Our build guides in 3D, which the page links to.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "site",
+              "name",
+              "steps",
+              "url"
+            ],
+            "properties": {
+              "site": {
+                "description": "The site that has it, from models/sites.yaml.",
+                "type": "string"
+              },
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "version": {
+                "description": "Which version of the printer it builds, where a page has guides for several.",
+                "type": "string"
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "url": {
+                "description": "Made from site and name; don't write it.",
+                "type": "string",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
         "viewers": {
           "description": "Web viewers of the machine's CAD that the page can show in place.",
           "type": "array",
@@ -616,7 +654,22 @@
                 "type": "string",
                 "minLength": 1
               },
+              "site": {
+                "description": "The site that has it, from models/sites.yaml.",
+                "type": "string"
+              },
+              "model": {
+                "description": "The model's name there: a printer to move by hand.",
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "sim": {
+                "description": "Instead of model: the name of a recorded print.",
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
               "url": {
+                "description": "Made from site and model or sim. Write it yourself only for a viewer on another site.",
                 "type": "string",
                 "pattern": "^https://"
               },
