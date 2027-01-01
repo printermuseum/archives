@@ -100,9 +100,11 @@ specs:
     note: The launch post says acrylic. The store page of mid-2014 says melamine-faced MDF. A heated basalt bed was
       an option.
   bed_levelling:
-    confidence: needs-source
-    note: 'Not stated in the pages read: the store, the product page and the electronics manual. The assembly manual
-      was not readable.'
+    value: By hand, four sprung screws at the corners
+    confidence: sourced
+    sources:
+      - assembly-manual
+    note: The manual has the owner bring each corner up to the nozzle.
   nozzle:
     value: 0.4
     display: 0.4 mm
@@ -145,8 +147,9 @@ specs:
     value: By hand; no endstops
     confidence: sourced
     sources:
+      - assembly-manual
       - ramps-manual-v1
-    note: From the manual for the kits with RAMPS electronics.
+    note: Endstops could be added; the board has the pins for them.
   max_speed:
     value: 100
     display: 100 mm/s printing, 150 mm/s travel
@@ -178,13 +181,14 @@ specs:
       - site-two-up
 electronics:
   mainboard:
-    value: Printrboard-style board; RAMPS 1.4 in the last kits
+    value: Printrboard Rev D; RAMPS 1.4 in the last kits
     confidence: sourced
     sources:
+      - assembly-manual
       - launch-post
       - store-two-2015
       - ramps-manual-v1
-    note: The launch post says the board is based on the open Printrboard. The store calls it “Printrboard Electronics”.
+    note: The manual shows a black board for kits up to 15 August 2014 and a red one made by Geeetech from the day after.
   drivers:
     value: soldered
     display: Four on the board (QU-BD writes “Allegro 4983”)
@@ -197,7 +201,9 @@ electronics:
     confidence: sourced
     sources:
       - bom-2013
+      - assembly-manual
       - site-two-up
+    note: The Z screw is glued straight onto the motor shaft, without a coupler, in the manual of August 2014.
   psu:
     confidence: disputed
     values:
@@ -252,6 +258,12 @@ sources:
     kind: manufacturer
     date: '2014-06-29'
     note: Read 2026-12-24.
+  - id: assembly-manual
+    title: 'QU-BD: OneUp and TwoUp Printer Assembly Instructions, revision C'
+    url: https://web.archive.org/web/20150329211336/http://q3dprinter.com/files/oneup/manual.pdf
+    kind: manufacturer
+    date: '2014-08-29'
+    note: PDF, 67 pages. Read 2027-01-01.
   - id: ramps-manual-v1
     title: 'Q3D: OneUp/TwoUp w/ RAMPS Electronics Manual, version 1 folder (archived 2015-05-13)'
     url: https://web.archive.org/web/20150513212536/http://q3dprinter.com:80/files/OneUp-and-TwoUp/Version1-ThroughApril2015/For%20RAMPS%20Electronics/electronics_manual_for_RAMPS.pdf
