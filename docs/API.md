@@ -94,6 +94,7 @@ own file (`cad_origin: official`, or an address on the maker's site or GitHub or
 and `repo` links). `ours` ("Built by us …"): our .sc, STEP and conversions. `community`: somebody else's. Show the label.
 
 `model.viewers[]` (`{title, url, size_mb, credit, note}`) are web viewers to put in an iframe after a click.
+`model.guide` (`{steps, url}`), where there is one, is our build guide in 3D.
 
 ## Versioning rules
 

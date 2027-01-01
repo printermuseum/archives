@@ -401,10 +401,12 @@ async function machine(key) {
   const views = m.model.viewers || [];
   // The moving models get the full width of the page, above the columns: their controls need the room. A recorded print comes first.
   const simOf = (u) => new URL(u).searchParams.get('sim'), liveName = (u) => simOf(u) || new URL(u).searchParams.get('model');
-  const live = views.length ? `<section class="live"><h2>See it move</h2>${vs.length || !m.model.note ? '' : `<p>${esc(m.model.note)}</p>`}<div class="lives">${[...views].sort((a, b) => !!simOf(b.url) - !!simOf(a.url)).map((x) => {
+  const guide = m.model.guide, guidePic = guide && `live/guide-${guide.name}.jpg`;
+  const guideCard = guide ? `<a class="guidecard" href="${esc(guide.url)}">${fs.existsSync(path.join(here, 'static', guidePic)) ? `<img src="${BASE}${guidePic}" width="480" height="480" alt="" loading="lazy">` : ''}<span class="btn">Build it step by step (${guide.steps} steps)</span></a>` : '';
+  const live = views.length || guide ? `<section class="live"><h2>See it move</h2>${vs.length || !m.model.note ? '' : `<p>${esc(m.model.note)}</p>`}<div class="lives">${[...views].sort((a, b) => !!simOf(b.url) - !!simOf(a.url)).map((x) => {
     const pic = `live/${liveName(x.url)}.jpg`;
     return viewer('frame', [x.url], `${x.title} (${x.size_mb} MB)`, `${m.full_name}: ${x.title}`, { picture: fs.existsSync(path.join(here, 'static', pic)) ? `${BASE}${pic}` : null, links: [{ url: x.url, name: x.title }] });
-  }).join('')}</div><p class="quiet">${[...new Set(views.map((x) => `CAD: ${esc(x.credit)}.${x.note ? ` ${esc(x.note)}` : ''}`))].join('<br>')}</p></section>` : '';
+  }).join('')}${guideCard}</div><p class="quiet">${[...new Set(views.map((x) => `CAD: ${esc(x.credit)}.${x.note ? ` ${esc(x.note)}` : ''}`))].join('<br>')}</p></section>` : '';
   if (vs.length) {
     body += `<section><h2>3D model</h2>${m.model.note ? `<p>${esc(m.model.note)}</p>` : ''}<div class="models">`;
     // The same parts in the same pose give the same picture: show each picture once per page.
