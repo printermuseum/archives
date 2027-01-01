@@ -290,7 +290,7 @@ function feedback(url) {
 async function exhibit(m, by, first) {
   const p = await picture(m.picture?.src, 440);
   const v = m.build_volume?.value;
-  return `<a class="exhibit" href="${BASE}${m.key}/" data-brand="${esc(m.brand)}" data-kind="${m.process?.startsWith('resin') ? 'resin' : 'filament'}" data-year="${m.year ?? 'Year not known'}">${first === undefined ? '' : `<span class="yr">${first ? m.year ?? 'Year not known' : ''}</span>`}<span class="stand">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="${esc(m.picture.alt)}" loading="lazy">` : '<span class="nopic">No picture yet</span>'}</span><span class="placard"><b>${esc(by !== 'year' && VAGUE.test(m.name) ? m.full_name : m.name)}</b><span>${by === 'year' ? m.year ?? 'Year not known' : esc(m.brand_name)}</span></span>${v ? `<span class="scale">${volume(v, 0.1)}</span>` : ''}</a>`;
+  return `<a class="exhibit" href="${BASE}${m.key}/" data-brand="${esc(m.brand)}" data-kind="${m.process?.startsWith('resin') ? 'resin' : 'filament'}" data-year="${m.year ?? 'Year not known'}">${first === undefined ? '' : `<span class="yr${first && !m.year ? ' none' : ''}">${first ? m.year ?? 'Year not known' : ''}</span>`}<span class="stand">${p ? `<img src="${p.url}" width="${p.w}" height="${p.h}" alt="${esc(m.picture.alt)}" loading="lazy">` : '<span class="nopic">No picture yet</span>'}</span><span class="placard"><b>${esc(by !== 'year' && VAGUE.test(m.name) ? m.full_name : m.name)}</b><span>${by === 'year' ? m.year ?? 'Year not known' : esc(m.brand_name)}</span></span>${v ? `<span class="scale">${volume(v, 0.1)}</span>` : ''}</a>`;
 }
 // Names that say nothing without the maker: "2", "4", "Original+".
 const VAGUE = /^(\d+( \w+)?\+?|original\+?|\d(st|nd|rd|th) generation)$/i;
