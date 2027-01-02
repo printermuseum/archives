@@ -10,7 +10,8 @@
 // Environment (all optional):
 //   ARCHIVES_SITE_URL   public base URL the API is served under, e.g. https://example.github.io/archives
 //                         (absolute URLs such as the SolidCraft "open" link need it)
-//   ARCHIVES_REPO_URL   e.g. https://github.com/printermuseum/archives (edit and issue links)
+//   ARCHIVES_REPO_URL   e.g. https://github.com/printermuseum/archives (edit and issue links, and big downloads:
+//                         tools/lib/offsite.mjs)
 //   ARCHIVES_BRANCH     default main
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +19,8 @@ import crypto from 'node:crypto';
 import { ROOT, loadAll, loadCommunity, loadGeneralMods, GENERAL_MODS_FILE, loadGuides, loadParts, partPhoto, partRef, readYaml, gitHistory, gitFolderHistory, rel } from './lib/data.mjs';
 import { validate, makeAjv, countFacts, isOfficial } from './validate.mjs';
 import { loadDesigns } from './lib/designs.mjs';
+import { offsite, packed, rawBase, rawUrl } from './lib/offsite.mjs';
+import zlib from 'node:zlib';
 import { fileBadge, fromMaker, versionBadge, designBadge, OFFICIAL, COMMUNITY } from './lib/badges.mjs';
 
 export const API_VERSION = 1;
@@ -43,6 +46,19 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     assets.push([abs, p]);
     return p;
   };
+  // Stored compressed: the site's download button unpacks it again.
+  const addPacked = (abs) => {
+    if (!packed(rel(abs).split(path.sep).join('/'), fs.statSync(abs).size)) return addAsset(abs);
+    const p = `${assetPath(abs)}.gz`;
+    assets.push([abs, p]);
+    return p;
+  };
+  // A download: big ones are not copied, their address is the repository's (tools/lib/offsite.mjs).
+  const filesUrl = rawBase(repoUrl, branch);
+  const addDownload = (abs) => {
+    const file = rel(abs).split(path.sep).join('/');
+    return filesUrl && offsite(file, fs.statSync(abs).size) ? rawUrl(filesUrl, file) : addAsset(abs);
+  };
 
   // A card picture: the photo and everything needed to credit it.
   // Manufacturer photos publish no credit or source (Ray, 2026-12-21); the repo keeps origin_url for takedowns.
@@ -61,13 +77,13 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
   // A listed file with its download address. `dir` holds what `storage` names; `thumbs` is the folder with thumbs/.
   const fileEntry = (f, dir, thumbs, extra, badge) => {
     const repo = (f.storage || []).find((s) => s.type === 'repo');
-    const download = repo ? addAsset(path.join(dir, repo.path)) : null;
+    const download = repo ? addDownload(path.join(dir, repo.path)) : null;
     const thumb = path.join(thumbs, 'thumbs', `${f.id}.webp`);
     return {
       ...f,
       ...extra,
       download,
-      download_url: download ? absolute(download) : (f.storage || []).find((s) => s.type === 'release' || s.type === 'ia' || (s.type === 'git-mirror' && s.url?.includes('/raw/')))?.url || null,
+      download_url: download ? (/^https:/.test(download) ? download : absolute(download)) : (f.storage || []).find((s) => s.type === 'release' || s.type === 'ia' || (s.type === 'git-mirror' && s.url?.includes('/raw/')))?.url || null,
       // A snapshot of what is in the file, made by tools/file-pictures.py.
       thumbnail: fs.existsSync(thumb) ? addAsset(thumb) : null,
       badge,
@@ -108,14 +124,14 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
       if (model.versions) {
         model.versions = model.versions.map(({ file, camera, ...v }) => {
           const abs = path.join(m.dir, file);
-          const download = addAsset(abs);
-          const url = absolute(download);
+          const download = addDownload(abs);
+          const url = /^https:/.test(download) ? download : absolute(download);
           const out = { ...v, official: isOfficial(v, files), checked: v.checked || null, download, size: fs.statSync(abs).size, open_url: url ? `${SOLIDCRAFT_APP}?open=${encodeURIComponent(url)}` : null, embed_url: url ? `${SOLIDCRAFT_APP}?embed&open=${encodeURIComponent(url)}` : null };
           // Rendered next to the .sc by tools/render-cad.mjs.
           const made = (ext) => abs.replace(/\.sc$/, `.${ext}`);
           if (fs.existsSync(made('png'))) out.preview = addAsset(made('png'));
           if (fs.existsSync(made('step'))) {
-            out.exports = { step: addAsset(made('step')) };
+            out.exports = { step: addPacked(made('step')) };
             out.step_size = fs.statSync(made('step')).size;
           }
           // A light copy for the page's own 3D view: small, no joints. Made again whenever the .sc changes.
@@ -285,6 +301,7 @@ export function buildApi({ brands = loadAll(), partFiles = loadParts(), siteUrl 
     generated,
     site_url: siteUrl || null,
     repo_url: repoUrl || null,
+    files_url: filesUrl,
     counts,
     fields,
     brands: brandSummaries,
@@ -468,9 +485,11 @@ function writeOut(outDir, { files, assets }) {
   for (const [abs, p] of assets) {
     const dest = path.join(outDir, p);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
+    const pack = p.endsWith('.gz') && !abs.endsWith('.gz');
     const from = fs.statSync(abs), have = fs.statSync(dest, { throwIfNoEntry: false });
-    if (have && have.size === from.size && Math.abs(have.mtimeMs - from.mtimeMs) < 2) continue;
-    fs.copyFileSync(abs, dest);
+    if (have && (pack || have.size === from.size) && Math.abs(have.mtimeMs - from.mtimeMs) < 2) continue;
+    if (pack) fs.writeFileSync(dest, zlib.gzipSync(fs.readFileSync(abs), { level: 9 }));
+    else fs.copyFileSync(abs, dest);
     fs.utimesSync(dest, from.atime, from.mtime);
   }
   // Publish the schemas with the API so consumers can validate what they read.

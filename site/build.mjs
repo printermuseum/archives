@@ -4,6 +4,7 @@
 // SITE_BASE: path the site is served under (default /archives/). Pages are plain HTML; site.js only adds filtering,
 // sorting and search.
 import { markdown, anchor } from './md.mjs';
+import { needsSave, TEXT_KINDS, OFFSITE } from '../tools/lib/offsite.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -26,6 +27,8 @@ const ask = (template, fields) => esc(form(REPO, template, fields));
 const write = (p, s) => { const f = path.join(out, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const apiUrl = (p) => (/^https?:/.test(p) ? p : `${BASE}api/v1/${p}`);
+// site.js saves these itself: a big download that GitHub would show as text, and a STEP file stored compressed.
+const save = (u) => (u.startsWith(`${BASE}api/v1/assets/`) && u.endsWith('.step.gz') ? ' data-save title="Without scripts you get this file packed (.gz)"' : idx.files_url && u.startsWith(idx.files_url) && needsSave(u) ? ' data-save' : '');
 const inline = (s) => esc(s).replace(/\[([^\]]+)\]\((\/|https:\/\/)([^\s)]+)\)/g, (all, t, at, to) => `<a href="${at === '/' ? BASE : at}${to}">${t}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:)]|$)/g, '$1<em>$2</em>');
 // A small part of Markdown: paragraphs, ### headings, numbered and dashed lists.
 const block = (p) => {
@@ -108,12 +111,14 @@ const modLinks = (m) => {
   }).join('');
 };
 const modFoot = (x) => { const who = [x.author ? `By ${x.author}` : '', x.licence].filter(Boolean).map(esc).join('. '); const links = (x.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.title)}</a>`).join(', '); return who || links ? `<small class="modfoot">${who}${who && links ? '. ' : ''}${links}</small>` : ''; };
-const fileRow = ({ url, name, file = '', about = '', small = [], mark, sum, kind, thumb, orig, gets = [] }) => `<li><span class="fpic${thumb ? ' shot' : ''}">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<svg aria-hidden="true"><use href="${BASE}files.svg#${iconFor(file || name, kind)}"/></svg>`}</span><div><span>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<b>${esc(name)}</b>`}${badge(mark)}</span>${about ? `<span>${esc(about)}</span>` : ''}${small.filter(Boolean).length || sum || orig ? `<small>${[...small.filter(Boolean).map(esc), ...(orig ? [`<a href="${esc(orig)}" aria-label="${esc(`${name}, original address`)}">original</a>`] : [])].join(', ')}${sum ? ` <details><summary>checksum</summary><code>${sum}</code></details>` : ''}</small>` : ''}${gets.length ? `<span class="gets">${gets.map(([u, l, n]) => `<a class="btn" href="${esc(u)}" aria-label="${esc(`${name}, ${l}`)}">${esc(l)}${n ? ` <small>${kb(n)}</small>` : ''}</a>`).join('')}</span>` : ''}</div></li>`;
+const fileRow = ({ url, name, file = '', about = '', small = [], mark, sum, kind, thumb, orig, gets = [] }) => `<li><span class="fpic${thumb ? ' shot' : ''}">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<svg aria-hidden="true"><use href="${BASE}files.svg#${iconFor(file || name, kind)}"/></svg>`}</span><div><span>${url ? `<a href="${esc(url)}"${save(url)}>${esc(name)}</a>` : `<b>${esc(name)}</b>`}${badge(mark)}</span>${about ? `<span>${esc(about)}</span>` : ''}${small.filter(Boolean).length || sum || orig ? `<small>${[...small.filter(Boolean).map(esc), ...(orig ? [`<a href="${esc(orig)}" aria-label="${esc(`${name}, original address`)}">original</a>`] : [])].join(', ')}${sum ? ` <details><summary>checksum</summary><code>${sum}</code></details>` : ''}</small>` : ''}${gets.length ? `<span class="gets">${gets.map(([u, l, n]) => `<a class="btn" href="${esc(u)}"${save(u)} aria-label="${esc(`${name}, ${l}`)}">${esc(l)}${n ? ` <small>${kb(n)}</small>` : ''}</a>`).join('')}</span>` : ''}</div></li>`;
 // The button keeps what to load; site.js puts the viewer in the button's place.
 const viewer = (kind, src, label, title, { picture: pic, from, links = [] } = {}) => `<div class="viewer ${kind}"><button type="button" data-view="${kind}" data-src="${esc(src.join(' '))}" data-title="${esc(title)}"${from ? ` data-from="${esc(from)}"` : ''}>${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : ''}<span class="btn">${esc(label)}</span></button>${links.length ? `<noscript><p>${links.map((l) => `<a href="${esc(l.url)}">${esc(l.name)}</a>`).join(', ')}</p></noscript>` : ''}</div>`;
 
 // ---- The picture that shows when a page is shared: up to four printers on the floor line, 1200 x 630 for every app.
 const SHARE = { w: 1200, h: 630, floor: 504, top: 30, side: 50 };
+// Every page has one, thousands in all: mozjpeg makes them a third smaller with no difference to see.
+const CARD_JPEG = { quality: 80, mozjpeg: true };
 async function shareCard(name, pics) {
   pics = pics.filter(Boolean).slice(0, 4);
   if (!pics.length) return null;
@@ -125,7 +130,7 @@ async function shareCard(name, pics) {
   }));
   layers.push({ input: { create: { width: SHARE.w - 2 * SHARE.side, height: 4, channels: 3, background: '#17202a' } }, left: SHARE.side, top: SHARE.floor });
   layers.push({ input: path.join(here, 'static', 'share-strip.png'), left: 0, top: SHARE.h - 96 });
-  await sharp({ create: { width: SHARE.w, height: SHARE.h, channels: 3, background: '#fff' } }).composite(layers).jpeg({ quality: 84 }).toFile(path.join(out, file));
+  await sharp({ create: { width: SHARE.w, height: SHARE.h, channels: 3, background: '#fff' } }).composite(layers).jpeg(CARD_JPEG).toFile(path.join(out, file));
   return BASE + file;
 }
 // A page without a picture of its own gets a card of words: who and when, the title, and one line about it.
@@ -144,7 +149,7 @@ async function wordCard(file, { over, title, text }) {
   for (const [x, gap] of parts) { layers.push({ input: x.data, left, top: y }); y += x.info.height + gap; }
   layers.push({ input: { create: { width: SHARE.w - 2 * SHARE.side, height: 4, channels: 3, background: '#17202a' } }, left: SHARE.side, top: SHARE.floor });
   layers.push({ input: path.join(here, 'static', 'share-strip.png'), left: 0, top: SHARE.h - 96 });
-  await sharp({ create: { width: SHARE.w, height: SHARE.h, channels: 3, background: '#fff' } }).composite(layers).jpeg({ quality: 88 }).toFile(path.join(out, file));
+  await sharp({ create: { width: SHARE.w, height: SHARE.h, channels: 3, background: '#fff' } }).composite(layers).jpeg(CARD_JPEG).toFile(path.join(out, file));
 }
 const wordCards = []; // page() only notes them; drawn together at the end
 const cardOf = async (name, list) => shareCard(name, await Promise.all(spread(list.filter((m) => m?.picture?.src), 4).map((m) => picture(m.picture.src, 440))));
@@ -421,7 +426,7 @@ async function machine(key) {
       const pv = has && !seen.has(hash(x.preview)) ? await picture(x.preview, 700) : null;
       if (has) seen.add(hash(x.preview));
       const light = x.light && !views.length; // its button carries the picture
-      body += `<article>${pv && !light ? `<img src="${pv.url}" width="${pv.w}" height="${pv.h}" loading="lazy" alt="${esc(`${m.full_name}, ${x.name}`)}">` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><p class="acts">${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a>` : ''}<a href="${apiUrl(x.download)}">Download .sc</a>${stepOf(x, vs) ? `<a href="${apiUrl(x.exports.step)}">Download STEP</a>` : ''}${badge(x.badge)}</p>${x.opens_in ? `<p class="quiet">SolidCraft takes ${esc(x.opens_in)} to open this model.${views.length || x.light ? ' The 3D view on this page is ready in seconds.' : ''}</p>` : ''}${light ? viewer('model', [apiUrl(x.light)], `Load the 3D view (${(x.light_size / 1e6).toFixed(1)} MB)`, `3D view of ${m.full_name}, ${x.name}`, { picture: pv?.url, from: '35deg 70deg auto' }) : x.embed_url && !views.length ? viewer('frame', [x.embed_url], 'Open the 3D model here (about 100 MB the first time)', `${m.full_name}: ${x.name} in SolidCraft`) : ''}${x.assumed?.length || x.note ? `<details><summary>What we assumed</summary>${x.assumed?.length ? `<ul>${x.assumed.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}</details>` : ''}<p class="quiet">${esc(x.official || x.kind === 'modelled' ? KIND[x.kind] : KIND[x.kind].replace('Original CAD', 'CAD'))}${x.official ? '' : `. ${esc(cadNote(false, x.checked))}`}. ${esc(x.licence || '')}${x.credit ? `, ${esc(x.credit)}` : ''}</p></article>`;
+      body += `<article>${pv && !light ? `<img src="${pv.url}" width="${pv.w}" height="${pv.h}" loading="lazy" alt="${esc(`${m.full_name}, ${x.name}`)}">` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><p class="acts">${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a>` : ''}<a href="${apiUrl(x.download)}">Download .sc</a>${stepOf(x, vs) ? `<a href="${apiUrl(x.exports.step)}"${save(apiUrl(x.exports.step))}>Download STEP</a>` : ''}${badge(x.badge)}</p>${x.opens_in ? `<p class="quiet">SolidCraft takes ${esc(x.opens_in)} to open this model.${views.length || x.light ? ' The 3D view on this page is ready in seconds.' : ''}</p>` : ''}${light ? viewer('model', [apiUrl(x.light)], `Load the 3D view (${(x.light_size / 1e6).toFixed(1)} MB)`, `3D view of ${m.full_name}, ${x.name}`, { picture: pv?.url, from: '35deg 70deg auto' }) : x.embed_url && !views.length ? viewer('frame', [x.embed_url], 'Open the 3D model here (about 100 MB the first time)', `${m.full_name}: ${x.name} in SolidCraft`) : ''}${x.assumed?.length || x.note ? `<details><summary>What we assumed</summary>${x.assumed?.length ? `<ul>${x.assumed.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}</details>` : ''}<p class="quiet">${esc(x.official || x.kind === 'modelled' ? KIND[x.kind] : KIND[x.kind].replace('Original CAD', 'CAD'))}${x.official ? '' : `. ${esc(cadNote(false, x.checked))}`}. ${esc(x.licence || '')}${x.credit ? `, ${esc(x.credit)}` : ''}</p></article>`;
     }
     body += '</div></section>';
   }
@@ -755,9 +760,15 @@ function rest() {
 <h2>Add something</h2><p>A missing printer, a better source, a manual from a drawer: <a href="${REPO}/issues/new/choose">open an issue</a>. No coding needed. To edit the data yourself, see <a href="${REPO}/blob/main/CONTRIBUTING.md">how to contribute</a>.</p>
 <h2>Files and licences</h2><p>Archived files belong to their makers and keep their own licences, shown beside each one. Something here that shouldn't be? <a href="${ask('9-other.yml', { page: '' })}">Open an issue</a> and we will review it.</p>
 <h2>Use the data</h2><p>Everything on this site comes from a <a href="${BASE}api/v1/index.json">JSON API</a> you can use too. <a href="${REPO}/blob/main/docs/API.md">How it works</a>.</p></article>` });
-  page('404.html', { title: 'Page not found', desc: 'Page not found', body: `<h1>There is no page here</h1><p><a href="${BASE}">Go to the timeline</a>, search for the printer above, or <a href="${ask('2-request-machine.yml')}">request it</a>.</p>` });
+  page('404.html', { title: 'Page not found', desc: 'Page not found', body: `<h1>There is no page here</h1><p><a href="${BASE}">Go to the timeline</a>, search for the printer above, or <a href="${ask('2-request-machine.yml')}">request it</a>.</p>${moved()}` });
 }
 
+// Files that used to be at api/v1/assets keep working: site.js sends their old address on to the repository,
+// or for a STEP file to its compressed copy.
+function moved() {
+  if (!idx.files_url) return '';
+  return `<div id="moved" data-from="${BASE}api/v1/assets/" data-to="${esc(idx.files_url)}" data-text="${TEXT_KINDS.join(' ')}" data-packed="${OFFSITE.packed.join(' ')}"><p hidden><a>Get the file</a></p></div><noscript><p>Looking for a file under api/v1/assets? It is in <a href="${REPO}/tree/main">our repository on GitHub</a>, at the path that follows "assets/" in the address. STEP files are on this site, with ".gz" added to the address.</p></noscript>`;
+}
 function forAgents() {
   write('printers.md', printersMd(machines, { site: SITE }));
   write('llms.txt', llms({ site: SITE, repo: REPO, brands: idx.brands, machines, agentRepo: AGENT, builds: BUILDS, kinds: Object.entries(PARTKIND).map(([k, v]) => [k, v[1], PARTS.filter((p) => p.kind === k).length]).filter((x) => x[2]) }));
