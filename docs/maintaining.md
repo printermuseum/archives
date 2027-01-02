@@ -1,6 +1,6 @@
 # For maintainers
 
-All issues for the archive come here, to `printermuseum/archives`. The other repos in the organisation hold copies.
+All issues for the archive come here, to `printermuseum/archives`. The other repos in the organization hold copies.
 
 ## Issues
 
@@ -33,7 +33,7 @@ Theirs is the starting point. Finish it yourself instead of sending a list of sm
 
    This works when "Allow edits by maintainers" is ticked, which is the default. Small edits can be made on the
    pull request's **Files** tab.
-3. If the branch can't be edited (forks owned by an organisation), copy it: `gh pr checkout 123`,
+3. If the branch can't be edited (forks owned by an organization), copy it: `gh pr checkout 123`,
    `git switch -c finish-123`, push that to this repo, open a pull request that says "Finishes #123", and close theirs with
    a link. Their commits stay in it, so they keep the credit.
 4. Merge with **Squash and merge**. Keep the `Co-authored-by` lines.

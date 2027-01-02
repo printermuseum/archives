@@ -8,7 +8,7 @@ be run, repaired and rebuilt.
 | Where | What |
 |---|---|
 | [`brands/`](brands) | The data, one folder per printer, in YAML. This is the source of everything else. |
-| [`software/`](software) | The list of firmware, software and open hardware projects copied into this organisation, updated daily. |
+| [`software/`](software) | The list of firmware, software and open hardware projects copied into this organization, updated daily. |
 | [`site/`](site) | The website. It reads only the JSON API, so it can be redesigned without touching the data. |
 | [`docs/API.md`](docs/API.md) | The JSON API, free for anyone to use. |
 
@@ -46,5 +46,5 @@ There is also a [skill and MCP server](https://github.com/printermuseum/agent). 
 npm ci && npm run validate && npm test && npm run serve   # http://127.0.0.1:18790/archives/
 ```
 
-Data: [CC BY-SA 4.0](LICENSE-DATA.md). Code: [MIT](LICENSE). Archived files keep their makers' licences.
+Data: [CC BY-SA 4.0](LICENSE-DATA.md). Code: [MIT](LICENSE). Archived files keep their makers' licenses.
 To have something removed, see [TAKEDOWN.md](TAKEDOWN.md).

@@ -28,7 +28,7 @@ node tools/cad-report.mjs <file.step>                 # measure CAD
 
 - `brands/<brand>/<printer>/machine.yaml`: facts, as sold. Example: `brands/printrbot/simple-pro/`.
 - `community/<id>.yaml`: a printer somebody designed and built that was never a product (CONTRIBUTING.md, Community builds).
-- `brands/<brand>/<printer>/files.yaml`: firmware, manuals, CAD, each with licence and origin.
+- `brands/<brand>/<printer>/files.yaml`: firmware, manuals, CAD, each with license and origin.
 - `brands/<brand>/<printer>/mods/`: changes people made. Never mix them into `machine.yaml`.
 - `brands/<brand>/<printer>/mod-links.yaml`: mods we only link to, one line each (CONTRIBUTING.md, Mods). The ones that fit many printers are in `mods/general.yaml`.
 - `parts/{boards,drivers,hotends,extruders,accessories}/<maker>.yaml`: the history of parts and accessories. A picture is
@@ -41,7 +41,7 @@ node tools/cad-report.mjs <file.step>                 # measure CAD
    If you can't find one, use `confidence: needs-source`. If sources disagree, use `disputed` and list both.
 2. **Stock machines only.** Not one person's printer: no serial numbers, readings or wear.
 3. **No personal data:** no email addresses, home addresses, host names or local paths.
-4. **Only add files that may be shared**, with licence and origin. Otherwise link to them with `status: link-only`.
+4. **Only add files that may be shared**, with license and origin. Otherwise link to them with `status: link-only`.
 5. **CAD:** `cad_origin` is `official` only if the maker drew it. Unofficial CAD needs a check by a person against a real
    machine (`docs/cad.md`). Do not write a `cad_check` or `checked` entry for a check that nobody did.
 6. Write plain, short sentences. Say what a thing is; no marketing words.

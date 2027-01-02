@@ -52,14 +52,14 @@ export function machineMd(m, { F, site, repo, fileUrl, abs, parts, press, builds
   h('Versions', m.variants.map((v) => `- **${v.name}**: ${flat(v.differences)}`));
   const link = (f) => { const u = fileUrl(f); return u ? `[${f.name}](${u.startsWith('http') ? u : abs(u)})` : f.name; };
   const mirror = (f) => (f.storage || []).find((s) => s.type === 'git-mirror' && s.url !== fileUrl(f))?.url;
-  h('Files', m.files.map((f) => `- ${link(f)}${mark(f)}: ${flat(f.description)} (${[f.kind, `licence: ${f.licence}`, f.kind === 'cad' && f.cad_origin ? cadWords(f.cad_origin === 'official', f.cad_check) : '', f.status !== 'archived' ? 'link to the original' : mirror(f) ? `our copy: ${mirror(f)}` : `copy kept here${f.origin_url && !f.download && f.origin_url !== fileUrl(f) ? `; original: ${f.origin_url}` : ''}`].filter(Boolean).join('; ')})`).concat((m.model.versions || []).flatMap((v) => [`- [${v.name} (.sc)](${abs(v.download)})${mark(v)}: SolidCraft file of this model (licence: ${v.licence})`, ...(v.exports?.step && !(v.kind === 'constrained' && m.model.versions.some((o) => o !== v && o.exports?.step)) ? [`- [${v.name} (STEP)](${abs(v.exports.step)})${mark(v)}: STEP export of this model${v.exports.step.endsWith('.gz') ? ', gzip-compressed' : ''} (licence: ${v.licence})`] : [])])));
+  h('Files', m.files.map((f) => `- ${link(f)}${mark(f)}: ${flat(f.description)} (${[f.kind, `licence: ${f.licence}`, f.kind === 'cad' && f.cad_origin ? cadWords(f.cad_origin === 'official', f.cad_check) : '', f.status !== 'archived' ? 'link to the original' : mirror(f) ? `our copy: ${mirror(f)}` : `copy kept here${f.origin_url && !f.download && f.origin_url !== fileUrl(f) ? `; original: ${f.origin_url}` : ''}`].filter(Boolean).join('; ')})`).concat((m.model.versions || []).flatMap((v) => [`- [${v.name} (.sc)](${abs(v.download)})${mark(v)}: SolidCraft file of this model (license: ${v.licence})`, ...(v.exports?.step && !(v.kind === 'constrained' && m.model.versions.some((o) => o !== v && o.exports?.step)) ? [`- [${v.name} (STEP)](${abs(v.exports.step)})${mark(v)}: STEP export of this model${v.exports.step.endsWith('.gz') ? ', gzip-compressed' : ''} (licence: ${v.licence})`] : [])])));
   h('3D in the browser', (m.model.viewers || []).map((x) => `- [${x.title}](${x.url}) (${x.size_mb} MB): CAD: ${x.credit}.${x.note ? ` ${x.note}` : ''}`));
   h('Build guide in 3D', (m.model.guides || []).map((g) => `- [Build ${g.version ? `the ${g.version}` : 'it'} step by step](${g.url}) (${g.steps} steps)`));
   h('3D models', (m.model.versions || []).map((v) => `- [${v.name}](${abs(v.download)})${mark(v)}: ${flat(v.summary)} (${cadWords(v.official, v.checked)}; licence: ${v.licence})${v.exports?.step ? ` [STEP${v.exports.step.endsWith('.gz') ? ', gzipped' : ''}](${abs(v.exports.step)})` : ''}`));
   h('Running it today', [...m.workflow.map((s, i) => `${i + 1}. ${s.step}${s.alive ? '' : ' (offline now)'}: ${flat(s.text)}`), ...(m.workflow_note ? ['', flat(m.workflow_note)] : [])]);
-  h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}${x.author ? ` By ${x.author}.` : ''}${x.licence ? ` Licence: ${x.licence}.` : ''}${(x.links || []).map((l) => ` [${l.title}](${l.url})`).join('')}`));
+  h('Changes people made (not stock)', m.mods.map((x) => `- **${x.name || x.title}**: ${flat(x.summary || x.description)}${x.author ? ` By ${x.author}.` : ''}${x.licence ? ` License: ${x.licence}.` : ''}${(x.links || []).map((l) => ` [${l.title}](${l.url})`).join('')}`));
   const from = (x) => (x.based_on ? ` Based on ${x.based_on.map((b) => (b.url ? `[${b.name}](${b.url})` : b.machine ? `[${b.name}](${site}/${b.machine}/index.md)` : b.name)).join(', ')}.` : '');
-  h('More changes people made (not stock; we link to these and have not tested them)', [...(m.mod_links || []), ...(m.general_mods || [])].map((x) => `- [${x.title}](${x.url}) (${x.type}) by ${x.author}: ${flat(x.summary)}${from(x)}${x.licence ? ` Licence: ${x.licence}.` : ''}`));
+  h('More changes people made (not stock; we link to these and have not tested them)', [...(m.mod_links || []), ...(m.general_mods || [])].map((x) => `- [${x.title}](${x.url}) (${x.type}) by ${x.author}: ${flat(x.summary)}${from(x)}${x.licence ? ` License: ${x.licence}.` : ''}`));
   if (m.flags.open_hardware_note) h('Design files', [flat(m.flags.open_hardware_note)]);
   h('Community builds from this design', builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md) by ${b.designer}, ${b.year}: ${flat(b.summary)}`));
   h('Reviews and reports', press.map((i) => `- ${i.date}: [${i.title}](${i.url})`));
@@ -87,7 +87,7 @@ export function brandMd(b, { site, repo, byKey }) {
 }
 
 export const modsMd = ({ general, groups, name, brands, count, desc, site }) => ['# Mods', '', `${desc} We link to them and have not tested them. Data: ${site}/api/v1/mods.json`, '',
-  ...groups.flatMap((g) => [`## ${name(g)}`, '', ...general.filter((x) => x.group === g).map((x) => `- [${x.title}](${x.url}) (${x.type}) by ${x.author}: ${flat(x.summary)}${x.licence ? ` Licence: ${x.licence}.` : ''}`), '']),
+  ...groups.flatMap((g) => [`## ${name(g)}`, '', ...general.filter((x) => x.group === g).map((x) => `- [${x.title}](${x.url}) (${x.type}) by ${x.author}: ${flat(x.summary)}${x.licence ? ` License: ${x.licence}.` : ''}`), '']),
   '## Mods for one printer', '', ...brands.map(([b, l]) => `- ${b.name}: ${l.map((m) => `[${m.name}](${site}/${m.key}/index.md) (${count.get(m.key)})`).join(', ')}`), ''].join('\n');
 export const communityMd = {
   list: (builds, { site }) => ['# Community builds', '', 'Printers that somebody designed and built, but that were never a product or a widely built design. They are not in the list of printers.', '', ...builds.map((b) => `- [${b.name}](${site}/community/${b.id}/index.md) by ${b.designer}, ${b.year}: ${flat(b.summary)}`), ''].join('\n'),
@@ -146,9 +146,9 @@ export function partMd(p, { site, byKey }) {
   h('About it', p.text ? [p.text.trim().replaceAll('](/', `](${site}/`)] : []);
   for (const d of p.designs) {
     h(`Design files: ${d.title}${d.rev ? ` (${d.rev})` : ''}`, [
-      `- Licence: ${d.licence}, ${d.credit}. [Where they came from](${d.source_url})`,
+      `- License: ${d.licence}, ${d.credit}. [Where they came from](${d.source_url})`,
       `- ${flat(d.route)}${d.native ? '' : " Compare with the maker's file before you order boards from it."}`,
-      ...(d.colour_known ? [] : ["- The board's colour is not known."]),
+      ...(d.colour_known ? [] : ["- The board's color is not known."]),
       ...(d.model ? [`- [3D model (GLB)](${d.model})`] : [`- No 3D view yet${d.placeholders ? `: ${d.placeholders} parts have no model` : ''}.`]),
       ...d.files.map((f) => `- [${f.label}](${f.url})${mark(f)}`),
       ...(d.versions ? [
@@ -241,6 +241,6 @@ ${brands.map((b) => `- [${b.name}](${site}/${b.id}/index.md)`).join('\n')}
 ## Optional
 
 - [About](${site}/about/): what the archive keeps and why
-- Licence: the data is CC BY-SA 4.0. Archived files keep their makers' licences.
+- License: the data is CC BY-SA 4.0. Archived files keep their makers' licences.
 `;
 }

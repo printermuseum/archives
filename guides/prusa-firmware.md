@@ -143,7 +143,7 @@ Integration tests support only the MK4 `noboot` build ([README](https://github.c
 
 1. Switch off and unplug. Pull out the power switch to reach the appendix.
 2. Put a thin screwdriver in the long hole furthest from the case wall. Remove the middle part.
-3. On three-pin boards, check the jumper sits on the two pins nearer the board centre. Read the article: a jumper on the wrong pins can block updates.
+3. On three-pin boards, check the jumper sits on the two pins nearer the board center. Read the article: a jumper on the wrong pins can block updates.
 
 **XL:** the seal is on the XLBuddy board ([error 17606](https://help.prusa3d.com/article/imposter-fake-signature-17606-xl_399880)). No step by step article was found. Use the XL's own photos and take care.
 
@@ -226,4 +226,4 @@ Source: [Prusa-Firmware-MMU at `48d4d920`](https://github.com/prusa3d/Prusa-Firm
 - The exact XL appendix steps.
 - What the plain `mini` preset includes for languages.
 - Whether a custom build changes anything on the helper boards beyond what the README says.
-- The licence: firmware code is GPLv3, graphics CC BY-NC-SA 4.0, fonts differ ([LICENSE.md](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/cf37f497cc034886fbd0d87f95111f624ae99c1c/LICENSE.md)). Read it before you share a build.
+- The license: firmware code is GPLv3, graphics CC BY-NC-SA 4.0, fonts differ ([LICENSE.md](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/cf37f497cc034886fbd0d87f95111f624ae99c1c/LICENSE.md)). Read it before you share a build.
