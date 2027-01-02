@@ -211,6 +211,46 @@ if (results) {
   run();
 }
 
+// Some big downloads are saved by the page: text files from our repository, which a browser would show, and STEP
+// files, which are stored compressed (.step.gz) and unpacked here.
+async function saveFile(link) {
+  if (link.getAttribute('aria-busy')) return;
+  link.setAttribute('aria-busy', 'true');
+  try {
+    const r = await fetch(link.href);
+    if (!r.ok) throw new Error(r.status);
+    let file = await r.blob();
+    let name = decodeURIComponent(new URL(link.href).pathname.split('/').pop());
+    if (name.endsWith('.step.gz')) {
+      const [x, y] = new Uint8Array(await file.slice(0, 2).arrayBuffer()); // a server may have unpacked it already
+      if (x === 0x1f && y === 0x8b) file = await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+      name = name.slice(0, -3);
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch { location.href = link.href; }
+  link.removeAttribute('aria-busy');
+}
+addEventListener('click', (e) => {
+  const link = e.target.closest?.('a[data-save]');
+  if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  saveFile(link);
+});
+// The "page not found" page: an old address of a file goes on to where the file is now.
+const moved = document.getElementById('moved');
+if (moved && location.pathname.startsWith(moved.dataset.from)) {
+  const link = moved.querySelector('a');
+  const kind = location.pathname.split('.').pop().toLowerCase();
+  const packed = moved.dataset.packed.split(' ').includes(kind);
+  link.href = packed ? `${location.pathname}.gz` : moved.dataset.to + location.pathname.slice(moved.dataset.from.length);
+  link.parentElement.hidden = false;
+  if (packed || moved.dataset.text.split(' ').includes(kind)) { link.setAttribute('data-save', ''); saveFile(link); } else location.replace(link.href);
+}
+
 // Viewers: nothing big loads until its button is pressed. Then the viewer takes the button's place.
 const addStyle = (el, attrs) => { for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
 const make = {

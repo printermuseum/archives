@@ -35,11 +35,28 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | `search.json` | A compact index (brands, machines, files, mods, community builds) for client-side search. |
 | `../../llms.txt`, `../../printers.md` | For AI assistants: how to use the archive, and a list of all printers. Every printer, brand and parts page also has a Markdown version at `index.md`. |
 | `schema/` | The data schemas and the API contract schemas. |
-| `assets/brands/...` | Copies of repo-stored files (firmware, manuals, drawings, CAD, photos). |
+| `assets/brands/...` | Copies of repo-stored files (firmware, manuals, drawings, CAD, photos). Big downloads are not copied, see below. |
 
 All paths inside documents (`url`, `download`, `drawing`, `thumbnail`, `model.preview`) are **relative to the API
 root**. Absolute URLs (`download_url`, `model.open_url`, `model.embed_url`, `edit_url`, `history[].url`) are filled
 when the export knows the site and repo URLs (it does on Pages).
+
+## Where the files are
+
+The site has a size limit, so a big download or SolidCraft model (`.sc`) is
+not copied under `assets/`. Its `download` and
+`download_url` are the full address of the same file in the repository, under `index.json` → `files_url`
+(`https://raw.githubusercontent.com/...`, CORS open). So `download` is either relative to the API root or a full
+`https://` address: resolve it as a URL, don't glue it onto the API root. Which files move is set in
+`tools/lib/offsite.mjs` (size and kinds). A model's `open_url` and `embed_url` open it from the same address.
+Pictures, PDFs and the Printrbot Play models stay on the site.
+
+A big STEP export (`model.exports.step`) is stored compressed, so its address ends in `.step.gz`: unpack it with any
+gzip tool. `step_size` is the size unpacked. The site's download buttons unpack it for the visitor.
+
+GitHub serves text files such as `.stp` and `.dxf` as plain text. A program gets the file as it is; the site's pages
+save it for the visitor. An old `api/v1/assets/...` address of a moved or compressed file is sent on by the site's "page not found"
+page, in a browser with scripts. A build without a repo address (`ARCHIVES_REPO_URL`) copies everything.
 
 ## Pictures
 
