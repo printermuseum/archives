@@ -4,7 +4,7 @@ Both are welcome. They are kept apart, and each page says which is which.
 
 | | Who drew it | When we publish it |
 |---|---|---|
-| **Official** | The maker, or the project itself for an open design | As soon as its origin and licence are clear. The file stays untouched. |
+| **Official** | The maker, or the project itself for an open design | As soon as its origin and license are clear. The file stays untouched. |
 | **Unofficial** | Anyone else: from measurements, a scan, or the maker's separate parts | After someone has compared it with the real machine |
 
 In `files.yaml` every CAD file has `cad_origin: official` or `unofficial`. A SolidCraft model in `machine.yaml` counts
@@ -16,7 +16,7 @@ Use the [Add CAD form](https://github.com/printermuseum/archives/issues/new?temp
 
 - STEP or the native CAD file. STL alone is hard to check and hard to repair from.
 - The stock machine. Upgrades belong with a mod.
-- The licence, and whose files you started from. CAD made from share-alike files stays share-alike. Do not send files
+- The license, and whose files you started from. CAD made from share-alike files stays share-alike. Do not send files
   that were leaked, or bought under terms that forbid sharing.
 - For your own work: how each size was found, and which parts are guesses. A guess is fine when it is marked.
 - No maker logos added to parts that don't have them, and nothing personal in the file's properties.

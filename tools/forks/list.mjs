@@ -60,7 +60,7 @@ for (const r of repos) {
   const d = (r.description || '').replace(/\s+/g, ' ').replace(/:[a-z_]+:|\p{Extended_Pictographic}\uFE0F?/gu, '').trim();
   if (d) p.description = d;
   if (r.licenseInfo?.key && r.licenseInfo.key !== 'other') p.licence = r.licenseInfo.key === 'other' ? 'other' : r.licenseInfo.key.toUpperCase();
-  if (r.licenseInfo?.key === 'other') p.licence = "the project's own licence file";
+  if (r.licenseInfo?.key === 'other') p.licence = "the project's own license file";
   projects.push(p);
 }
 projects.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));

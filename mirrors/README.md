@@ -15,7 +15,7 @@ Internet Archive items); this folder holds only the manifests and the plan for e
 MIRROR_ROOT=/path/to/storage tools/mirror.sh <name> <url> <manifest-folder>
 ```
 
-- `tools/mirror.sh` runs a polite, resumable `wget --mirror` (2 MB/s, 1 s wait, honours robots.txt, never
+- `tools/mirror.sh` runs a polite, resumable `wget --mirror` (2 MB/s, 1 s wait, honors robots.txt, never
   deletes), then `tools/manifest.mjs`.
 - `tools/manifest.mjs` writes `manifest-<host>.tsv`: `path, size, sha256, retrieved, status, mtime`. Re-running
   hashes only new or changed files; files gone upstream stay listed as `missing`, taken-down files as `removed`.

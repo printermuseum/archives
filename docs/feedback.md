@@ -139,7 +139,7 @@ has one rate limiting rule for a zone (dashboard, **Security**). It can block an
 - **No Turnstile** (Cloudflare's "are you human" check): it must load a script from Cloudflare on our pages, and its answer must be
   checked with a secret. That is a lot for a thumb. The harm it would prevent is small: a person reads every note, and the day has a
   limit. Think again if rubbish comes every day.
-- **No rate limit binding** (Cloudflare's counter for Workers): it counts for 10 or 60 seconds, for each data centre apart, and
+- **No rate limit binding** (Cloudflare's counter for Workers): it counts for 10 or 60 seconds, for each data center apart, and
   roughly. Cloudflare advises against using addresses with it. Our own day limits are exact and already protect the database.
 - **Votes make no issues:** a thumb says something about a page, but not what to do.
 
@@ -183,7 +183,7 @@ mistake here can take the site down, so steps 3 to 10 go slowly.
    - a `CNAME` for `www`, if there is one now;
    - a `TXT` record that starts with `_github-pages-challenge-`, if there is one now. It proves to GitHub that the domain is ours;
    - `MX` and `TXT` records for mail, and `CAA` records, if there are any now.
-7. Set **every** `A`, `AAAA` and `CNAME` record to **DNS only** (grey cloud). Cloudflare turns the proxy on by default. Our site must
+7. Set **every** `A`, `AAAA` and `CNAME` record to **DNS only** (gray cloud). Cloudflare turns the proxy on by default. Our site must
    not go through it, because GitHub makes the certificate.
 8. Compare the answers of the old and the new nameservers. Put one of the two names that Cloudflare gave you in the first line:
 

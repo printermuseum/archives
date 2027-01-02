@@ -22,13 +22,13 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | `index.json` | Start here: counts, every brand and machine summary, field labels (`fields`), endpoints. |
 | `brands/{brand}.json` | A brand: facts, story, links, `family` (every model, with `machine` keys for those with pages), `series` (the same models grouped into product lines, larger models last), `picture`, photos, machines, mirror, history. |
 | `machines/{brand}/{machine}.json` | A machine as it shipped: specs, electronics, firmware, workflow, model (CAD), files, mods, photos, `picture`, sources, history, edit links. |
-| `files.json` | Every archived file, flat, with licence, checksum and download URL. `collections` lists copies of whole websites. |
+| `files.json` | Every archived file, flat, with license, checksum and download URL. `collections` lists copies of whole websites. |
 | `mods.json` | Every mod, flat, and under `links` every mod we only link to (`mod-links.yaml`); `general` holds the ones that fit many printers. |
 | `timeline.json` | Brand founded/closed and machine release events, sorted, each with its confidence. |
 | `compare.json` | Every comparable field of every machine, for compare tables without N requests. |
 | `guides.json` | How-to guides: title, summary, the printers each is for, and the text in Markdown. |
 | `slicers.json` | Slicers and printing programs: dates, what each grew out of, milestones, our copy. |
-| `software.json` | Firmware, software and open hardware projects copied into the printermuseum organisation, by group. |
+| `software.json` | Firmware, software and open hardware projects copied into the printermuseum organization, by group. |
 | `coverage.json` | Dated posts and videos about 3D printers by eight authors, oldest first, each linked to the printers it covers. |
 | `parts.json` | Boards, stepper drivers (`kind: drivers`), hotends, extruders and accessories. Accessories have a `group`; any part may have `software` (`{name, url, by, state, note}`) and a `picture`. `designs` lists a board's design files with full addresses (picture, 3D model, KiCad board, schematics, files), from `parts/designs.json`. `model` and `picture` are null while a part still has no 3D model. A board sold in several versions has `versions` (`{id, name, about, picture}`, the first is shown at first; `id` names a material variant in the model) and `version_sources`. Each part also has a page at `parts/{kind}/{maker}/{id}/`, with `index.md`. |
 | `community.json` | Community builds: printers somebody designed and built that were never a product or a widely built design. Each has `id`, `name`, `designer`, `year`, `summary`, `facts`, `differences`, `based_on` (with `machine` keys for our pages), `files` (as on a machine), `links`, `photos` and `sources`. They are in no machine list, timeline, comparison or count. Pages: `community/{id}/`, with `index.md`. |
@@ -63,7 +63,7 @@ page, in a browser with scripts. A build without a repo address (`ARCHIVES_REPO_
 Brand and machine summaries carry `picture`: `{src, alt, caption, licence, licence_url, credit, origin_url}` or
 null. A machine's picture is its first stock photo with `background: plain` (a catalog-style shot or a cut-out; photos have `background` plain|scene and, when edited, `edit`). A brand's is its own photo, else its `cover` machine's, else the
 first machine in family order that has one. Family and series entries carry the model's `picture` and `thumbnail`
-(the page's catalog photo, else its model render, else its drawing). A picture that carries a licence must be shown with its credit.
+(the page's catalog photo, else its model render, else its drawing). A picture that carries a license must be shown with its credit.
 
 ## Series
 
@@ -107,7 +107,7 @@ The links directly on `model` are those of the first version.
 ## Badges
 
 Files, model versions and part links carry `badge`: `{kind, label}` or null. `official` ("Official source"): the maker's
-own file (`cad_origin: official`, or an address on the maker's site or GitHub organisation, from the brand's `official`
+own file (`cad_origin: official`, or an address on the maker's site or GitHub organization, from the brand's `official`
 and `repo` links). `ours` ("Built by us …"): our .sc, STEP and conversions. `community`: somebody else's. Show the label.
 
 `model.viewers[]` (`{title, url, size_mb, credit, note}`) are web viewers to put in an iframe after a click.

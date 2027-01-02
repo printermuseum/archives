@@ -21,7 +21,7 @@ export function parseForm(body) {
     const label = (nl === -1 ? part : part.slice(0, nl)).trim();
     let value = nl === -1 ? '' : part.slice(nl + 1).trim();
     if (value === '_No response_' || value === 'None') value = '';
-    out[label] = value;
+    out[label === 'Licence' ? 'License' : label] = value;   // issues opened before 2027 have the other spelling
   }
   return out;
 }
@@ -60,9 +60,9 @@ export const RULES = {
   'new-brand': { required: ['Name', 'Kind', 'Status', 'Sources'], wanted: ['Country and city', 'Founded / closed', 'Founders', 'Models', 'Links'] },
   'fix-fact': { required: ['Page', 'What is wrong', 'How do you know?'], wanted: ['What the page says now', 'Correct value'] },
   request: { required: ['Brand', 'Model'], wanted: ['Links', 'Can you help?'] },
-  'add-cad': { required: ['Machine', 'Who drew it?', 'Files', 'What it covers', 'Licence', 'Where it came from'], wanted: ['Credit'] },
-  'add-files': { required: ['Machine', 'Files', 'Licence', 'Where it came from'], wanted: ['Verified against'] },
-  'add-photo': { required: ['Machine', 'Photo link', 'Licence', 'Credit'], wanted: ['Notes'] },
+  'add-cad': { required: ['Machine', 'Who drew it?', 'Files', 'What it covers', 'License', 'Where it came from'], wanted: ['Credit'] },
+  'add-files': { required: ['Machine', 'Files', 'License', 'Where it came from'], wanted: ['Verified against'] },
+  'add-photo': { required: ['Machine', 'Photo link', 'License', 'Credit'], wanted: ['Notes'] },
   'add-mod': { required: ['Machine', 'Mod name', 'Author', 'Type', 'Can it be undone?', 'What it does'], wanted: ['Based on', 'How to go back to stock', 'Steps', 'Links and files'] },
 };
 

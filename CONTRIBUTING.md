@@ -14,7 +14,7 @@ printer is fully covered and everyone in it agrees; anyone can add facts, photos
 1. Fork this repo, or press the pencil on a file, and change the data under `brands/`. An issue first is optional.
 2. Send it, even when it's rough. Say what you are unsure of. Leave **Allow edits by maintainers** ticked: we finish it
    with you by adding to your branch, and you keep the credit.
-3. CI checks the schema, sources, checksums, licences and sizes. A comment lists what to fix and what your pull request
+3. CI checks the schema, sources, checksums, licenses and sizes. A comment lists what to fix and what your pull request
    changes in the archive.
 4. We merge it and the site rebuilds. Each page's history comes from git.
 
@@ -66,9 +66,9 @@ A printer that was sold, or a design that many people built, belongs in the time
 
 To add your own, copy `community/micro-kossel.yaml` to `community/<id>.yaml` and change it (`schema/community.schema.json`):
 name, designer (a name or handle you want shown), year, a one-line summary, facts with sources, what it is based on, links
-and files. Your blog, repository or forum thread is a fine source. Files go in `community/<id>/files/` and need a licence;
+and files. Your blog, repository or forum thread is a fine source. Files go in `community/<id>/files/` and need a license;
 without one we link to them. Pictures go in `community/<id>/photos/` and are listed under `photos:`, with the same fields
-as `photos.yaml`, so say under which licence we may show them. No git? [Open an issue](https://github.com/printermuseum/archives/issues/new/choose)
+as `photos.yaml`, so say under which license we may show them. No git? [Open an issue](https://github.com/printermuseum/archives/issues/new/choose)
 with a link to your build.
 
 ## Rules
@@ -80,7 +80,7 @@ with a link to your build.
 - **Dead links:** add `archived_url` (web.archive.org) instead of deleting the source. Use the capture's full
   14-digit timestamp; a rough one (`/web/2016/…`) redirects to the nearest capture and the validator rejects it.
 - **Only archive what may be shared:** open hardware and software, or files the maker offered publicly. Anything
-  else is listed with `status: link-only`. Every file states its licence.
+  else is listed with `status: link-only`. Every file states its license.
 - **Big files** (≥ 20 MB) go to a GitHub Release asset with a copy on the Internet Archive, listed in
   `storage:` with their sha256. CI re-checks them weekly.
 - **No personal data.** No emails, no addresses. Credits are a handle or name, only with the person's OK.
@@ -94,9 +94,9 @@ npm test
 npm run export       # writes build/api/v1
 ```
 
-## Licences
+## Licenses
 
-Data: CC BY-SA 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`). Each archived file keeps its own licence.
+Data: CC BY-SA 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`). Each archived file keeps its own license.
 
 ## File pictures
 
@@ -122,16 +122,16 @@ magazine's or shop's (`--publisher NAME`). The site shows no credit or source fo
 Cards only use catalog-style shots: the whole machine on a white, light or seamless background (`--plain`).
 Anything else (a room, a bench, an event) still shows on the machine page. A good scene photo can become a card
 picture with `python3 tools/cutout-photo.py brands/<brand>/<machine> <photo file>` (needs `pip install "rembg[cpu]"`):
-it cuts the machine out onto white, keeps the licence and credit, and records the edit. Check the result by eye.
+it cuts the machine out onto white, keeps the license and credit, and records the edit. Check the result by eye.
 
 ```
 node tools/commons-photo.mjs brands/<brand>/<machine> "File:<Commons file>.jpg" [--plain] --caption "<Brand Model>" --alt "<what's visible>"
 node tools/add-photo.mjs brands/<brand>/<machine> <url or file> [--plain] --caption "…" --licence "CC BY-SA 4.0" --credit "…" --origin-url <page>
 ```
 
-A plain grey studio background becomes white with `python3 tools/whiten-photo.py IN OUT`.
+A plain gray studio background becomes white with `python3 tools/whiten-photo.py IN OUT`.
 
-Both resize the photo, record its licence, author and source, and add it to `photos.yaml`. `add-photo` also strips
+Both resize the photo, record its license, author and source, and add it to `photos.yaml`. `add-photo` also strips
 metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lists its credit.
 
 ## Parts and accessories
@@ -150,7 +150,7 @@ go beside it as `<maker>-<id>--<name>.jpg` and are listed under `pictures`; a lo
 
 `parts/designs.json` lists the files of the repository `printermuseum/boards` that each board page shows (it is made
 there, not by hand; `tools/lib/designs.mjs` says what it must hold). Give a design `"official": false` when somebody
-other than the maker changed the board. No licence, no copy: link to the source from the part's `files` instead.
+other than the maker changed the board. No license, no copy: link to the source from the part's `files` instead.
 `model` and `picture` stay null while any part of the board is a placeholder box. The viewers are vendored in
 `site/static/vendor/` (see its README).
 
@@ -204,7 +204,7 @@ brands/BRAND/MODEL/simulation/prints/NAME/    sim.json, run.json.gz, print.gcode
 
 The tools, the scoring rules and the instructions for an AI agent are at https://github.com/printermuseum/simulations. You can point your own AI at them and say "make this one".
 
-- The same rules as for models: stock machine only, only files that may be shared, a licence for what you add.
+- The same rules as for models: stock machine only, only files that may be shared, a license for what you add.
 - "Allow edits by maintainers" must be on, from a fork under your own account. We go through the whole design, comment on every small thing, and fix it in your branch if you can't or don't want to.
 - `made_with` in `simulation/machine.json` and in each print's `sim.json` says which AI models, at which effort, built and checked it, how many rounds it took and what a person did by hand. The pull request has the same, with a box you tick. It is your own word: nobody can verify it, and the checks on the model are what count.
 - Recommended: Opus 5.6 or Astra 6.3 on high, with a second AI checking the work. Less is not refused; we look at it more closely. Work done by hand is welcome; say so.

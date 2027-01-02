@@ -57,6 +57,6 @@ Nicholas Seward, a teacher, keeps asking the same question: does a printer have 
 
 ## The files
 
-- [seward-printers](https://github.com/printermuseum/seward-printers): design files, one folder per machine, with licences
+- [seward-printers](https://github.com/printermuseum/seward-printers): design files, one folder per machine, with licenses
 - [ConceptFORGE](https://github.com/printermuseum/ConceptFORGE): our fork of Seward's repository, with its history
 - [proto_RepRap_HELIOS](https://github.com/printermuseum/proto_RepRap_HELIOS): the Helios prototype files
